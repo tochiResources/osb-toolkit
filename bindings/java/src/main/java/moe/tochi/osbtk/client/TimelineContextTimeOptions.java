@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.TimelineContextInput;
+import moe.tochi.osbtk.model.TimelineContext;
 import java.util.List;
 
 /**
@@ -14,7 +14,7 @@ public final class TimelineContextTimeOptions {
     /**
      * The timeline to inspect.
      */
-    public final TimelineContextInput timeline;
+    public final TimelineContext timeline;
 
     private TimelineContextTimeOptions(Builder builder) {
         this.time = builder.time;
@@ -35,7 +35,7 @@ public final class TimelineContextTimeOptions {
      */
     public static final class Builder {
         private Double time;
-        private TimelineContextInput timeline;
+        private TimelineContext timeline;
 
         /**
          * The time in milliseconds used for the BPM sample (default `0`).
@@ -48,7 +48,7 @@ public final class TimelineContextTimeOptions {
         /**
          * The timeline to inspect.
          */
-        public Builder timeline(TimelineContextInput value) {
+        public Builder timeline(TimelineContext value) {
             this.timeline = value;
             return this;
         }

@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 from ....api.subdivision_api import SubdivisionAPI
-from ....models.projection_context_input import ProjectionContextInput
-from ....models.sprite_projection_input import SpriteProjectionInput
+from ....models.projection_context import ProjectionContext
+from ....models.sprite_projection import SpriteProjection
 from ....models.subdivision_request import SubdivisionRequest
 from ....models.subdivision_result import SubdivisionResult
 from ....models.vector2 import Vector2
@@ -26,7 +26,7 @@ class Subdivision:
 
     @overload
     @classmethod
-    def sprite(cls, anchor: List[float], bitmapSize: Vector2, context: ProjectionContextInput, projection: SpriteProjectionInput) -> SubdivisionResult:
+    def sprite(cls, anchor: List[float], bitmapSize: Vector2, context: ProjectionContext, projection: SpriteProjection) -> SubdivisionResult:
         """Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
         Args:

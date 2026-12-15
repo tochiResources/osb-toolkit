@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.scene_input import SceneInput
-from osbtk.models.world_input import WorldInput
+from osbtk.models.scene import Scene
+from osbtk.models.world import World
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +29,8 @@ class WorldAddSceneRequest(BaseModel):
     """
     Wire request for `World.addScene` with its payload fields.
     """ # noqa: E501
-    scene: SceneInput = Field(description="The scene to add.")
-    world: WorldInput = Field(description="The world to update.")
+    scene: Scene = Field(description="The scene to add.")
+    world: World = Field(description="The world to update.")
     __properties: ClassVar[List[str]] = ["scene", "world"]
 
     model_config = ConfigDict(
@@ -90,8 +90,8 @@ class WorldAddSceneRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "scene": SceneInput.from_dict(obj["scene"]) if obj.get("scene") is not None else None,
-            "world": WorldInput.from_dict(obj["world"]) if obj.get("world") is not None else None
+            "scene": Scene.from_dict(obj["scene"]) if obj.get("scene") is not None else None,
+            "world": World.from_dict(obj["world"]) if obj.get("world") is not None else None
         })
         return _obj
 

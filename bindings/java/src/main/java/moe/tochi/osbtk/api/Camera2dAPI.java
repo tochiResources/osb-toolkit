@@ -27,7 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import moe.tochi.osbtk.model.Camera2dInput;
+import moe.tochi.osbtk.model.Camera2d;
 import moe.tochi.osbtk.model.Camera2dState;
 import moe.tochi.osbtk.model.Camera2dStateRequest;
 
@@ -139,7 +139,7 @@ public class Camera2dAPI {
     /**
      * Create an empty 2D camera value to keyframe in a scene.
      * Create an empty 2D camera value to keyframe in a scene.
-     * @return Camera2dInput
+     * @return Camera2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -148,15 +148,15 @@ public class Camera2dAPI {
         <tr><td> 200 </td><td> A new 2D camera value </td><td>  -  </td></tr>
      </table>
      */
-    public Camera2dInput create() throws ApiException {
-        ApiResponse<Camera2dInput> localVarResp = _createWithHttpInfo();
+    public Camera2d create() throws ApiException {
+        ApiResponse<Camera2d> localVarResp = _createWithHttpInfo();
         return localVarResp.getData();
     }
 
     /**
      * Create an empty 2D camera value to keyframe in a scene.
      * Create an empty 2D camera value to keyframe in a scene.
-     * @return ApiResponse&lt;Camera2dInput&gt;
+     * @return ApiResponse&lt;Camera2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -165,9 +165,9 @@ public class Camera2dAPI {
         <tr><td> 200 </td><td> A new 2D camera value </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Camera2dInput> _createWithHttpInfo() throws ApiException {
+    protected ApiResponse<Camera2d> _createWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<Camera2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Camera2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -184,10 +184,10 @@ public class Camera2dAPI {
         <tr><td> 200 </td><td> A new 2D camera value </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAsync(final ApiCallback<Camera2dInput> _callback) throws ApiException {
+    public okhttp3.Call createAsync(final ApiCallback<Camera2d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<Camera2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Camera2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

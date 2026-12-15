@@ -9,13 +9,13 @@ use crate::curve::CurveSpec;
 use crate::enums::{CubicBezierEasing, Easing, OsbLayer, OsbLoopType, OsbOrigin, ParameterType};
 use crate::math::{Box2, Color4, Vector2};
 use crate::storyboard::{CommandValue, StoryboardCommandKind};
-use crate::storyboarding3d::Scene3dInput;
+use crate::storyboarding3d::Scene3d;
 
 /// A `Scene3d.generate` request: a plain 3D scene.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 pub struct Scene3dGenerateRequest {
     /// The 3D scene.
-    pub input: Scene3dInput,
+    pub input: Scene3d,
 }
 
 /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
@@ -246,7 +246,7 @@ pub struct SpriteWriteOsbRequest {
     pub sprite: usize,
     /// Optional writer/export settings.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub export_settings: Option<crate::optimize::ExportSettingsInput>,
+    pub export_settings: Option<crate::optimize::ExportSettings>,
 }
 
 /// Set a sprite's excluded flag.
@@ -487,7 +487,7 @@ pub struct SampleWriteOsbRequest {
     pub sample: usize,
     /// Optional writer/export settings.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub export_settings: Option<crate::optimize::ExportSettingsInput>,
+    pub export_settings: Option<crate::optimize::ExportSettings>,
 }
 
 /// Set a sample's excluded flag.

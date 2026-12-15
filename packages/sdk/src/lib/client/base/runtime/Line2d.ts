@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../runtime';
 import type { Line2dAPI } from '../../../api/Line2dAPI';
-import type { Node2dInput } from '../../../models/Node2dInput';
+import type { Node2d } from '../../../models/Node2d';
 import type { OsbOrigin } from '../../../models/OsbOrigin';
 import type { Line2dCreateOptions } from '../../options';
 import { isLine2dCreateOptions } from '../../options';
@@ -26,7 +26,7 @@ export class Line2d {
      *
      * @returns A new 2D line node
      */
-    static async create(texturePath: string): Promise<Node2dInput>;
+    static async create(texturePath: string): Promise<Node2d>;
     /**
      * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
@@ -35,7 +35,7 @@ export class Line2d {
      *
      * @returns A new 2D line node
      */
-    static async create(texturePath: string, bitmapSize: number[] | null): Promise<Node2dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null): Promise<Node2d>;
     /**
      * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
@@ -45,7 +45,7 @@ export class Line2d {
      *
      * @returns A new 2D line node
      */
-    static async create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Node2dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Node2d>;
     /**
      * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
@@ -53,7 +53,7 @@ export class Line2d {
      *
      * @returns A new 2D line node
      */
-    static async create(options: Line2dCreateOptions): Promise<Node2dInput>;
+    static async create(options: Line2dCreateOptions): Promise<Node2d>;
     /**
      * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      *
@@ -61,7 +61,7 @@ export class Line2d {
      *
      * @returns A new 2D line node
      */
-    static async create(optionsOrTexturePath?: Line2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null): Promise<Node2dInput> {
+    static async create(optionsOrTexturePath?: Line2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null): Promise<Node2d> {
         const options: Line2dCreateOptions = isLine2dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin } as Line2dCreateOptions);

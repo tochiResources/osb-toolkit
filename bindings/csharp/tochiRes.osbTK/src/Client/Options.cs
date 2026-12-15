@@ -144,7 +144,7 @@ public sealed class Camera2dStateOptions
     /// <summary>
     /// The camera to sample.
     /// </summary>
-    public Camera2dInput Camera { get; set; }
+    public Camera2d Camera { get; set; }
 
     /// <summary>
     /// The sample time in milliseconds.
@@ -203,7 +203,7 @@ public sealed class Camera3dStateOptions
     /// <summary>
     /// The camera to sample.
     /// </summary>
-    public Camera3dInput Camera { get; set; }
+    public Camera3d Camera { get; set; }
 
     /// <summary>
     /// The sample time in milliseconds.
@@ -500,7 +500,7 @@ public sealed class ColorGradientChannelOptions
     /// <summary>
     /// The gradient stops.
     /// </summary>
-    public List<ColorStopInput> Stops { get; set; }
+    public List<ColorStop> Stops { get; set; }
 }
 
 /// <summary>
@@ -521,7 +521,7 @@ public sealed class ColorGradientOptions
     /// <summary>
     /// The gradient stops.
     /// </summary>
-    public List<ColorStopInput> Stops { get; set; }
+    public List<ColorStop> Stops { get; set; }
 
     /// <summary>
     /// The sample time.
@@ -1771,7 +1771,7 @@ public sealed class EasingRemapEasingOptions
     /// <summary>
     /// The piecewise remap segments.
     /// </summary>
-    public List<EasingSegmentInput> Segments { get; set; }
+    public List<EasingSegment> Segments { get; set; }
 
     /// <summary>
     /// The normalized time.
@@ -1996,7 +1996,7 @@ public sealed class ExportOsbOptions
     /// <summary>
     /// Optional writer/export settings.
     /// </summary>
-    public ExportSettingsInput ExportSettings { get; set; }
+    public ExportSettings ExportSettings { get; set; }
 
     /// <summary>
     /// The `.osb` storyboard text to re-export.
@@ -2023,7 +2023,7 @@ public sealed class ExportStoryboardOptions
     /// <summary>
     /// Optional writer/export settings.
     /// </summary>
-    public ExportSettingsInput ExportSettings { get; set; }
+    public ExportSettings ExportSettings { get; set; }
 
     /// <summary>
     /// The storyboard model to export.
@@ -2220,7 +2220,7 @@ public sealed class GeneratorAssignMapsetOptions
     /// <summary>
     /// The mapset to assign.
     /// </summary>
-    public MapsetInput Mapset { get; set; }
+    public Mapset Mapset { get; set; }
 
     /// <summary>
     /// Whether to activate the mapset (default `true`).
@@ -3555,7 +3555,7 @@ public sealed class LoopDetectOptions
     /// <summary>
     /// The sampled signal.
     /// </summary>
-    public List<LoopSampleInput> Samples { get; set; }
+    public List<LoopSample> Samples { get; set; }
 
     /// <summary>
     /// Maximum allowed mismatch.
@@ -3624,12 +3624,12 @@ public sealed class Node2dAddChildOptions
     /// <summary>
     /// The child to append.
     /// </summary>
-    public Node2dInput Child { get; set; }
+    public Node2d Child { get; set; }
 
     /// <summary>
     /// The node to update.
     /// </summary>
-    public Node2dInput Node { get; set; }
+    public Node2d Node { get; set; }
 }
 
 /// <summary>
@@ -3656,7 +3656,7 @@ public sealed class Node2dTimeRangeOptions
     /// <summary>
     /// The node to inspect.
     /// </summary>
-    public Node2dInput Node { get; set; }
+    public Node2d Node { get; set; }
 }
 
 /// <summary>
@@ -3667,12 +3667,12 @@ public sealed class Node3dAddChildOptions
     /// <summary>
     /// The child to append.
     /// </summary>
-    public Node3dInput Child { get; set; }
+    public Node3d Child { get; set; }
 
     /// <summary>
     /// The node to update.
     /// </summary>
-    public Node3dInput Node { get; set; }
+    public Node3d Node { get; set; }
 }
 
 /// <summary>
@@ -3699,7 +3699,7 @@ public sealed class Node3dTimeRangeOptions
     /// <summary>
     /// The node to inspect.
     /// </summary>
-    public Node3dInput Node { get; set; }
+    public Node3d Node { get; set; }
 }
 
 /// <summary>
@@ -3710,7 +3710,7 @@ public sealed class Object2dStateOptions
     /// <summary>
     /// The node to sample.
     /// </summary>
-    public Node2dInput Node { get; set; }
+    public Node2d Node { get; set; }
 
     /// <summary>
     /// The sample time in milliseconds.
@@ -3742,7 +3742,7 @@ public sealed class Object3dStateOptions
     /// <summary>
     /// The node to sample.
     /// </summary>
-    public Node3dInput Node { get; set; }
+    public Node3d Node { get; set; }
 
     /// <summary>
     /// The sample time in milliseconds.
@@ -3764,17 +3764,17 @@ public sealed class OptimizeOsuOptions
 /// <summary>
 /// An `.osb` optimization request.
 /// </summary>
-public sealed class OptimizeOptions
+public sealed class OptimizeRequestOptions
 {
     /// <summary>
     /// Optional writer/export settings for the optimized `.osb` text.
     /// </summary>
-    public ExportSettingsInput ExportSettings { get; set; }
+    public ExportSettings ExportSettings { get; set; }
 
     /// <summary>
     /// The optimization options.
     /// </summary>
-    public OptimizeOptionsInput Options { get; set; }
+    public OptimizeOptions Options { get; set; }
 
     /// <summary>
     /// The `.osb` storyboard text.
@@ -3790,12 +3790,12 @@ public sealed class OptimizeStoryboardOptions
     /// <summary>
     /// Optional writer/export settings for the optimized `.osb` text.
     /// </summary>
-    public ExportSettingsInput ExportSettings { get; set; }
+    public ExportSettings ExportSettings { get; set; }
 
     /// <summary>
     /// The optimization options.
     /// </summary>
-    public OptimizeOptionsInput Options { get; set; }
+    public OptimizeOptions Options { get; set; }
 
     /// <summary>
     /// The storyboard model (`Generator.storyboard` shape).
@@ -3811,12 +3811,12 @@ public sealed class OrientationResolveOptions
     /// <summary>
     /// The projected sprite context.
     /// </summary>
-    public ProjectionContextInput Context { get; set; }
+    public ProjectionContext Context { get; set; }
 
     /// <summary>
     /// The orientation algorithm.
     /// </summary>
-    public SpriteOrientationInput Orientation { get; set; }
+    public SpriteOrientation Orientation { get; set; }
 }
 
 /// <summary>
@@ -3963,7 +3963,7 @@ public sealed class ParseBytesOptions
     /// <summary>
     /// Parsing/material options.
     /// </summary>
-    public ObjParseOptionsInput ParseOptions { get; set; }
+    public ObjParseOptions ParseOptions { get; set; }
 }
 
 /// <summary>
@@ -3974,7 +3974,7 @@ public sealed class ParseObjOptions
     /// <summary>
     /// Parsing/material options.
     /// </summary>
-    public ObjParseOptionsInput ParseOptions { get; set; }
+    public ObjParseOptions ParseOptions { get; set; }
 
     /// <summary>
     /// The OBJ text.
@@ -4091,7 +4091,7 @@ public sealed class SampleWriteOsbOptions
     /// <summary>
     /// Optional writer/export settings.
     /// </summary>
-    public ExportSettingsInput ExportSettings { get; set; }
+    public ExportSettings ExportSettings { get; set; }
 }
 
 /// <summary>
@@ -4102,7 +4102,7 @@ public sealed class Scene2dActiveCameraOptions
     /// <summary>
     /// The scene to inspect.
     /// </summary>
-    public Scene2dInput Scene { get; set; }
+    public Scene2d Scene { get; set; }
 
     /// <summary>
     /// The query time in milliseconds (any time when omitted).
@@ -4118,12 +4118,12 @@ public sealed class Scene2dAddCameraOptions
     /// <summary>
     /// The camera to add.
     /// </summary>
-    public Camera2dInput Camera { get; set; }
+    public Camera2d Camera { get; set; }
 
     /// <summary>
     /// The scene to update.
     /// </summary>
-    public Scene2dInput Scene { get; set; }
+    public Scene2d Scene { get; set; }
 }
 
 /// <summary>
@@ -4134,12 +4134,12 @@ public sealed class Scene2dAddChildOptions
     /// <summary>
     /// The node to append.
     /// </summary>
-    public Node2dInput Child { get; set; }
+    public Node2d Child { get; set; }
 
     /// <summary>
     /// The scene to update.
     /// </summary>
-    public Scene2dInput Scene { get; set; }
+    public Scene2d Scene { get; set; }
 }
 
 /// <summary>
@@ -4150,12 +4150,12 @@ public sealed class Scene2dAddTimelineOptions
     /// <summary>
     /// The scene to update.
     /// </summary>
-    public Scene2dInput Scene { get; set; }
+    public Scene2d Scene { get; set; }
 
     /// <summary>
     /// The timeline to add.
     /// </summary>
-    public TimelineContextInput Timeline { get; set; }
+    public TimelineContext Timeline { get; set; }
 }
 
 /// <summary>
@@ -4182,7 +4182,7 @@ public sealed class Scene2dGenerateOptions
     /// <summary>
     /// The 2D scene.
     /// </summary>
-    public Scene2dInput Input { get; set; }
+    public Scene2d Input { get; set; }
 }
 
 /// <summary>
@@ -4193,7 +4193,7 @@ public sealed class Scene2dTimeRangeOptions
     /// <summary>
     /// The scene to inspect.
     /// </summary>
-    public Scene2dInput Scene { get; set; }
+    public Scene2d Scene { get; set; }
 }
 
 /// <summary>
@@ -4204,7 +4204,7 @@ public sealed class Scene3dActiveCameraOptions
     /// <summary>
     /// The scene to inspect.
     /// </summary>
-    public Scene3dInput Scene { get; set; }
+    public Scene3d Scene { get; set; }
 
     /// <summary>
     /// The query time in milliseconds (any time when omitted).
@@ -4220,12 +4220,12 @@ public sealed class Scene3dAddCameraOptions
     /// <summary>
     /// The camera to add.
     /// </summary>
-    public Camera3dInput Camera { get; set; }
+    public Camera3d Camera { get; set; }
 
     /// <summary>
     /// The scene to update.
     /// </summary>
-    public Scene3dInput Scene { get; set; }
+    public Scene3d Scene { get; set; }
 }
 
 /// <summary>
@@ -4236,12 +4236,12 @@ public sealed class Scene3dAddChildOptions
     /// <summary>
     /// The node to append.
     /// </summary>
-    public Node3dInput Child { get; set; }
+    public Node3d Child { get; set; }
 
     /// <summary>
     /// The scene to update.
     /// </summary>
-    public Scene3dInput Scene { get; set; }
+    public Scene3d Scene { get; set; }
 }
 
 /// <summary>
@@ -4252,12 +4252,12 @@ public sealed class Scene3dAddTimelineOptions
     /// <summary>
     /// The scene to update.
     /// </summary>
-    public Scene3dInput Scene { get; set; }
+    public Scene3d Scene { get; set; }
 
     /// <summary>
     /// The timeline to add.
     /// </summary>
-    public TimelineContextInput Timeline { get; set; }
+    public TimelineContext Timeline { get; set; }
 }
 
 /// <summary>
@@ -4268,7 +4268,7 @@ public sealed class Scene3dGenerateOptions
     /// <summary>
     /// The 3D scene.
     /// </summary>
-    public Scene3dInput Input { get; set; }
+    public Scene3d Input { get; set; }
 }
 
 /// <summary>
@@ -4279,7 +4279,7 @@ public sealed class Scene3dTimeRangeOptions
     /// <summary>
     /// The scene to inspect.
     /// </summary>
-    public Scene3dInput Scene { get; set; }
+    public Scene3d Scene { get; set; }
 }
 
 /// <summary>
@@ -4311,7 +4311,7 @@ public sealed class SceneGenerateOptions
     /// <summary>
     /// The 2D or 3D scene.
     /// </summary>
-    public SceneInput Scene { get; set; }
+    public Scene Scene { get; set; }
 }
 
 /// <summary>
@@ -4432,7 +4432,7 @@ public sealed class SpriteGenerateOptions
     /// <summary>
     /// The projected sprite context.
     /// </summary>
-    public ProjectionContextInput Context { get; set; }
+    public ProjectionContext Context { get; set; }
 
     /// <summary>
     /// The output directory.
@@ -4442,7 +4442,7 @@ public sealed class SpriteGenerateOptions
     /// <summary>
     /// The subdivision strategy.
     /// </summary>
-    public SpriteProjectionInput Projection { get; set; }
+    public SpriteProjection Projection { get; set; }
 
     /// <summary>
     /// The source sprite path.
@@ -4551,7 +4551,7 @@ public sealed class SpriteWriteOsbOptions
     /// <summary>
     /// Optional writer/export settings.
     /// </summary>
-    public ExportSettingsInput ExportSettings { get; set; }
+    public ExportSettings ExportSettings { get; set; }
 }
 
 /// <summary>
@@ -4706,12 +4706,12 @@ public sealed class SubdivisionOptions
     /// <summary>
     /// The projected sprite context.
     /// </summary>
-    public ProjectionContextInput Context { get; set; }
+    public ProjectionContext Context { get; set; }
 
     /// <summary>
     /// The subdivision strategy.
     /// </summary>
-    public SpriteProjectionInput Projection { get; set; }
+    public SpriteProjection Projection { get; set; }
 }
 
 /// <summary>
@@ -4722,12 +4722,12 @@ public sealed class TextLayoutOptions
     /// <summary>
     /// The glyph atlas.
     /// </summary>
-    public GlyphAtlasInput Atlas { get; set; }
+    public GlyphAtlas Atlas { get; set; }
 
     /// <summary>
     /// The layout options.
     /// </summary>
-    public TextOptionsInput LayoutOptions { get; set; }
+    public TextOptions LayoutOptions { get; set; }
 
     /// <summary>
     /// The text.
@@ -4738,7 +4738,7 @@ public sealed class TextLayoutOptions
 /// <summary>
 /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
 /// </summary>
-public sealed class TextOptions
+public sealed class TextRequestOptions
 {
     /// <summary>
     /// The text payload.
@@ -4824,7 +4824,7 @@ public sealed class TimelineContextAddCameraOptions
     /// <summary>
     /// The timeline to update.
     /// </summary>
-    public TimelineContextInput Timeline { get; set; }
+    public TimelineContext Timeline { get; set; }
 }
 
 /// <summary>
@@ -4835,12 +4835,12 @@ public sealed class TimelineContextAddSceneOptions
     /// <summary>
     /// The scene to add.
     /// </summary>
-    public SceneInput Scene { get; set; }
+    public Scene Scene { get; set; }
 
     /// <summary>
     /// The timeline to update.
     /// </summary>
-    public TimelineContextInput Timeline { get; set; }
+    public TimelineContext Timeline { get; set; }
 }
 
 /// <summary>
@@ -4866,7 +4866,7 @@ public sealed class TimelineContextAssignDifficultyOptions
     /// <summary>
     /// The timeline to update.
     /// </summary>
-    public TimelineContextInput Timeline { get; set; }
+    public TimelineContext Timeline { get; set; }
 }
 
 /// <summary>
@@ -4877,7 +4877,7 @@ public sealed class TimelineContextAssignMapsetOptions
     /// <summary>
     /// The mapset to assign (replaces a same-named mapset).
     /// </summary>
-    public MapsetInput Mapset { get; set; }
+    public Mapset Mapset { get; set; }
 
     /// <summary>
     /// Whether to select the newly assigned mapset (default `true`).
@@ -4887,7 +4887,7 @@ public sealed class TimelineContextAssignMapsetOptions
     /// <summary>
     /// The timeline to update.
     /// </summary>
-    public TimelineContextInput Timeline { get; set; }
+    public TimelineContext Timeline { get; set; }
 }
 
 /// <summary>
@@ -4924,7 +4924,7 @@ public sealed class TimelineContextOptions
     /// <summary>
     /// The timeline to inspect.
     /// </summary>
-    public TimelineContextInput Timeline { get; set; }
+    public TimelineContext Timeline { get; set; }
 }
 
 /// <summary>
@@ -4945,7 +4945,7 @@ public sealed class TimelineContextSelectDifficultyOptions
     /// <summary>
     /// The timeline to update.
     /// </summary>
-    public TimelineContextInput Timeline { get; set; }
+    public TimelineContext Timeline { get; set; }
 }
 
 /// <summary>
@@ -4961,7 +4961,7 @@ public sealed class TimelineContextSelectMapsetOptions
     /// <summary>
     /// The timeline to update.
     /// </summary>
-    public TimelineContextInput Timeline { get; set; }
+    public TimelineContext Timeline { get; set; }
 }
 
 /// <summary>
@@ -4977,7 +4977,7 @@ public sealed class TimelineContextTimeOptions
     /// <summary>
     /// The timeline to inspect.
     /// </summary>
-    public TimelineContextInput Timeline { get; set; }
+    public TimelineContext Timeline { get; set; }
 }
 
 /// <summary>
@@ -5268,7 +5268,7 @@ public sealed class WorldAddCameraOptions
     /// <summary>
     /// The world to update.
     /// </summary>
-    public WorldInput World { get; set; }
+    public World World { get; set; }
 }
 
 /// <summary>
@@ -5279,12 +5279,12 @@ public sealed class WorldAddSceneOptions
     /// <summary>
     /// The scene to add.
     /// </summary>
-    public SceneInput Scene { get; set; }
+    public Scene Scene { get; set; }
 
     /// <summary>
     /// The world to update.
     /// </summary>
-    public WorldInput World { get; set; }
+    public World World { get; set; }
 }
 
 /// <summary>
@@ -5295,12 +5295,12 @@ public sealed class WorldAddTimelineOptions
     /// <summary>
     /// The timeline to add.
     /// </summary>
-    public TimelineContextInput Timeline { get; set; }
+    public TimelineContext Timeline { get; set; }
 
     /// <summary>
     /// The world to update.
     /// </summary>
-    public WorldInput World { get; set; }
+    public World World { get; set; }
 }
 
 /// <summary>
@@ -5321,7 +5321,7 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// The world space configuration.
     /// </summary>
-    public WorldSpaceInput Space { get; set; }
+    public WorldSpace Space { get; set; }
 }
 
 /// <summary>
@@ -5337,7 +5337,7 @@ public sealed class WorldDistanceOptions
     /// <summary>
     /// The world to inspect.
     /// </summary>
-    public WorldInput World { get; set; }
+    public World World { get; set; }
 }
 
 /// <summary>
@@ -5348,12 +5348,12 @@ public sealed class WorldGenerateOptions
     /// <summary>
     /// The bake options.
     /// </summary>
-    public BakeOptionsInput Options { get; set; }
+    public BakeOptions Options { get; set; }
 
     /// <summary>
     /// The world to bake.
     /// </summary>
-    public WorldInput World { get; set; }
+    public World World { get; set; }
 }
 
 /// <summary>
@@ -5364,7 +5364,7 @@ public sealed class WorldOptions
     /// <summary>
     /// The world to inspect.
     /// </summary>
-    public WorldInput World { get; set; }
+    public World World { get; set; }
 }
 
 /// <summary>
@@ -5380,5 +5380,5 @@ public sealed class WorldTimeOptions
     /// <summary>
     /// The world to inspect.
     /// </summary>
-    public WorldInput World { get; set; }
+    public World World { get; set; }
 }

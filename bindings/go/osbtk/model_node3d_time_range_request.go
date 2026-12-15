@@ -22,7 +22,7 @@ var _ MappedNullable = &Node3dTimeRangeRequest{}
 // Node3dTimeRangeRequest Return the 3D node subtree's keyframed time span.
 type Node3dTimeRangeRequest struct {
 	// The node to inspect.
-	Node Node3dInput `json:"node"`
+	Node Node3d `json:"node"`
 }
 
 type _Node3dTimeRangeRequest Node3dTimeRangeRequest
@@ -31,7 +31,7 @@ type _Node3dTimeRangeRequest Node3dTimeRangeRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewNode3dTimeRangeRequest(node Node3dInput) *Node3dTimeRangeRequest {
+func NewNode3dTimeRangeRequest(node Node3d) *Node3dTimeRangeRequest {
 	this := Node3dTimeRangeRequest{}
 	this.Node = node
 	return &this
@@ -46,9 +46,9 @@ func NewNode3dTimeRangeRequestWithDefaults() *Node3dTimeRangeRequest {
 }
 
 // GetNode returns the Node field value
-func (o *Node3dTimeRangeRequest) GetNode() Node3dInput {
+func (o *Node3dTimeRangeRequest) GetNode() Node3d {
 	if o == nil {
-		var ret Node3dInput
+		var ret Node3d
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *Node3dTimeRangeRequest) GetNode() Node3dInput {
 
 // GetNodeOk returns a tuple with the Node field value
 // and a boolean to check if the value has been set.
-func (o *Node3dTimeRangeRequest) GetNodeOk() (*Node3dInput, bool) {
+func (o *Node3dTimeRangeRequest) GetNodeOk() (*Node3d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +65,7 @@ func (o *Node3dTimeRangeRequest) GetNodeOk() (*Node3dInput, bool) {
 }
 
 // SetNode sets field value
-func (o *Node3dTimeRangeRequest) SetNode(v Node3dInput) {
+func (o *Node3dTimeRangeRequest) SetNode(v Node3d) {
 	o.Node = v
 }
 

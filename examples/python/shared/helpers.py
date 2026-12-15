@@ -21,7 +21,7 @@ from osbtk.client import Layer as LayerClient
 from osbtk.models import (
     Camera3dState,
     Matrix4,
-    ProjectionContextInput,
+    ProjectionContext,
     Vector2,
     Vector3,
 )
@@ -56,7 +56,7 @@ RGB = {"r": 1, "g": 0.5, "b": 0.25, "a": 1}
 
 IDENTITY = Matrix4(m=[1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1])
 
-CAMERA_CONTEXT = ProjectionContextInput(
+CAMERA_CONTEXT = ProjectionContext(
     wvp=IDENTITY,
     camera=Camera3dState(
         view_projection=IDENTITY,

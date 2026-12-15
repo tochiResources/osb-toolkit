@@ -25,7 +25,7 @@ from osbtk.client.options import (
     ControlPointValueOptions,
     DifficultyRangeOptions,
     PathOptions,
-    TextOptions,
+    TextRequestOptions,
     TimeOptions,
     TimingTickOptions,
     TimingTickSpanOptions,
@@ -39,7 +39,7 @@ def main() -> None:
 
     def author(sb: Generator) -> None:
         generator = sb
-        loaded = generator.load_beatmap(TextOptions(text=OSU))
+        loaded = generator.load_beatmap(TextRequestOptions(text=OSU))
         loaded_file = attempt(
             "Generator.loadBeatmapFile",
             lambda: generator.load_beatmap_file(PathOptions(path=str(osu_path))),

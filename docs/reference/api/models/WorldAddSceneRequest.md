@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **scene** | [**SceneInput**](SceneInput.md) | The scene to add. | [default to null] |
-| **world** | [**WorldInput**](WorldInput.md) | The world to update. | [default to null] |
+| **scene** | [**Scene**](Scene.md) | The scene to add. | [default to null] |
+| **world** | [**World**](World.md) | The world to update. | [default to null] |
 
 
 

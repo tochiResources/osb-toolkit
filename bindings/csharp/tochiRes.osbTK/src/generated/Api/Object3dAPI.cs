@@ -37,8 +37,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
-        /// <returns>Node3dInput</returns>
-        Node3dInput AddChild(Node3dAddChildRequest node3dAddChildRequest);
+        /// <returns>Node3d</returns>
+        Node3d AddChild(Node3dAddChildRequest node3dAddChildRequest);
 
         /// <summary>
         /// Append a child to a 3D object node and return the updated node.
@@ -48,7 +48,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
+        /// <returns>ApiResponse of Node3d</returns>
         /// <summary>
         /// Parse a glTF binary or text mesh into a 3D mesh node.
         /// </summary>
@@ -57,8 +57,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
-        /// <returns>Node3dInput</returns>
-        Node3dInput ParseGltf(ParseBytesRequest parseBytesRequest);
+        /// <returns>Node3d</returns>
+        Node3d ParseGltf(ParseBytesRequest parseBytesRequest);
 
         /// <summary>
         /// Parse a glTF binary or text mesh into a 3D mesh node.
@@ -68,7 +68,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
+        /// <returns>ApiResponse of Node3d</returns>
         /// <summary>
         /// Parse Wavefront OBJ text into a 3D mesh node.
         /// </summary>
@@ -77,8 +77,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseObjRequest"></param>
-        /// <returns>Node3dInput</returns>
-        Node3dInput ParseObj(ParseObjRequest parseObjRequest);
+        /// <returns>Node3d</returns>
+        Node3d ParseObj(ParseObjRequest parseObjRequest);
 
         /// <summary>
         /// Parse Wavefront OBJ text into a 3D mesh node.
@@ -88,7 +88,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseObjRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
+        /// <returns>ApiResponse of Node3d</returns>
         /// <summary>
         /// Parse binary or text STL mesh data into a 3D mesh node.
         /// </summary>
@@ -97,8 +97,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
-        /// <returns>Node3dInput</returns>
-        Node3dInput ParseStl(ParseBytesRequest parseBytesRequest);
+        /// <returns>Node3d</returns>
+        Node3d ParseStl(ParseBytesRequest parseBytesRequest);
 
         /// <summary>
         /// Parse binary or text STL mesh data into a 3D mesh node.
@@ -108,7 +108,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
+        /// <returns>ApiResponse of Node3d</returns>
         /// <summary>
         /// Apply a rotation-flip operation to a sampled 3D object state.
         /// </summary>
@@ -167,8 +167,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        System.Threading.Tasks.Task<Node3dInput> AddChildAsync(Node3dAddChildRequest node3dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> AddChildAsync(Node3dAddChildRequest node3dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Append a child to a 3D object node and return the updated node.
@@ -179,7 +179,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
         /// <summary>
         /// Parse a glTF binary or text mesh into a 3D mesh node.
         /// </summary>
@@ -189,8 +189,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        System.Threading.Tasks.Task<Node3dInput> ParseGltfAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> ParseGltfAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Parse a glTF binary or text mesh into a 3D mesh node.
@@ -201,7 +201,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
         /// <summary>
         /// Parse Wavefront OBJ text into a 3D mesh node.
         /// </summary>
@@ -211,8 +211,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseObjRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        System.Threading.Tasks.Task<Node3dInput> ParseObjAsync(ParseObjRequest parseObjRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> ParseObjAsync(ParseObjRequest parseObjRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Parse Wavefront OBJ text into a 3D mesh node.
@@ -223,7 +223,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseObjRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
         /// <summary>
         /// Parse binary or text STL mesh data into a 3D mesh node.
         /// </summary>
@@ -233,8 +233,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        System.Threading.Tasks.Task<Node3dInput> ParseStlAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> ParseStlAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Parse binary or text STL mesh data into a 3D mesh node.
@@ -245,7 +245,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
         /// <summary>
         /// Apply a rotation-flip operation to a sampled 3D object state.
         /// </summary>
@@ -508,10 +508,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
-        /// <returns>Node3dInput</returns>
-        public Node3dInput AddChild(Node3dAddChildRequest node3dAddChildRequest)
+        /// <returns>Node3d</returns>
+        public Node3d AddChild(Node3dAddChildRequest node3dAddChildRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _AddChildWithHttpInfo(node3dAddChildRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _AddChildWithHttpInfo(node3dAddChildRequest);
             return localVarResponse.Data;
         }
 
@@ -520,8 +520,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _AddChildWithHttpInfo(Node3dAddChildRequest node3dAddChildRequest)
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _AddChildWithHttpInfo(Node3dAddChildRequest node3dAddChildRequest)
         {
             // verify the required parameter 'node3dAddChildRequest' is set
             if (node3dAddChildRequest == null)
@@ -548,7 +548,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node3dInput>("/bridge/Object3d.addChild", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node3d>("/bridge/Object3d.addChild", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -565,10 +565,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        public async System.Threading.Tasks.Task<Node3dInput> AddChildAsync(Node3dAddChildRequest node3dAddChildRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> AddChildAsync(Node3dAddChildRequest node3dAddChildRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _AddChildWithHttpInfoAsync(node3dAddChildRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _AddChildWithHttpInfoAsync(node3dAddChildRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -578,8 +578,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node3dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _AddChildWithHttpInfoAsync(Node3dAddChildRequest node3dAddChildRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _AddChildWithHttpInfoAsync(Node3dAddChildRequest node3dAddChildRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'node3dAddChildRequest' is set
             if (node3dAddChildRequest == null)
@@ -609,7 +609,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/bridge/Object3d.addChild", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/bridge/Object3d.addChild", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -625,10 +625,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
-        /// <returns>Node3dInput</returns>
-        public Node3dInput ParseGltf(ParseBytesRequest parseBytesRequest)
+        /// <returns>Node3d</returns>
+        public Node3d ParseGltf(ParseBytesRequest parseBytesRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _ParseGltfWithHttpInfo(parseBytesRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _ParseGltfWithHttpInfo(parseBytesRequest);
             return localVarResponse.Data;
         }
 
@@ -637,8 +637,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _ParseGltfWithHttpInfo(ParseBytesRequest parseBytesRequest)
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _ParseGltfWithHttpInfo(ParseBytesRequest parseBytesRequest)
         {
             // verify the required parameter 'parseBytesRequest' is set
             if (parseBytesRequest == null)
@@ -665,7 +665,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node3dInput>("/bridge/Object3d.parseGltf", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node3d>("/bridge/Object3d.parseGltf", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -682,10 +682,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        public async System.Threading.Tasks.Task<Node3dInput> ParseGltfAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> ParseGltfAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _ParseGltfWithHttpInfoAsync(parseBytesRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _ParseGltfWithHttpInfoAsync(parseBytesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -695,8 +695,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _ParseGltfWithHttpInfoAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _ParseGltfWithHttpInfoAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'parseBytesRequest' is set
             if (parseBytesRequest == null)
@@ -726,7 +726,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/bridge/Object3d.parseGltf", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/bridge/Object3d.parseGltf", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -742,10 +742,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseObjRequest"></param>
-        /// <returns>Node3dInput</returns>
-        public Node3dInput ParseObj(ParseObjRequest parseObjRequest)
+        /// <returns>Node3d</returns>
+        public Node3d ParseObj(ParseObjRequest parseObjRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _ParseObjWithHttpInfo(parseObjRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _ParseObjWithHttpInfo(parseObjRequest);
             return localVarResponse.Data;
         }
 
@@ -754,8 +754,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseObjRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _ParseObjWithHttpInfo(ParseObjRequest parseObjRequest)
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _ParseObjWithHttpInfo(ParseObjRequest parseObjRequest)
         {
             // verify the required parameter 'parseObjRequest' is set
             if (parseObjRequest == null)
@@ -782,7 +782,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node3dInput>("/bridge/Object3d.parseObj", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node3d>("/bridge/Object3d.parseObj", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -799,10 +799,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseObjRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        public async System.Threading.Tasks.Task<Node3dInput> ParseObjAsync(ParseObjRequest parseObjRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> ParseObjAsync(ParseObjRequest parseObjRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _ParseObjWithHttpInfoAsync(parseObjRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _ParseObjWithHttpInfoAsync(parseObjRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -812,8 +812,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseObjRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _ParseObjWithHttpInfoAsync(ParseObjRequest parseObjRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _ParseObjWithHttpInfoAsync(ParseObjRequest parseObjRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'parseObjRequest' is set
             if (parseObjRequest == null)
@@ -843,7 +843,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/bridge/Object3d.parseObj", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/bridge/Object3d.parseObj", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -859,10 +859,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
-        /// <returns>Node3dInput</returns>
-        public Node3dInput ParseStl(ParseBytesRequest parseBytesRequest)
+        /// <returns>Node3d</returns>
+        public Node3d ParseStl(ParseBytesRequest parseBytesRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _ParseStlWithHttpInfo(parseBytesRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _ParseStlWithHttpInfo(parseBytesRequest);
             return localVarResponse.Data;
         }
 
@@ -871,8 +871,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _ParseStlWithHttpInfo(ParseBytesRequest parseBytesRequest)
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _ParseStlWithHttpInfo(ParseBytesRequest parseBytesRequest)
         {
             // verify the required parameter 'parseBytesRequest' is set
             if (parseBytesRequest == null)
@@ -899,7 +899,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node3dInput>("/bridge/Object3d.parseStl", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node3d>("/bridge/Object3d.parseStl", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -916,10 +916,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        public async System.Threading.Tasks.Task<Node3dInput> ParseStlAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> ParseStlAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _ParseStlWithHttpInfoAsync(parseBytesRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _ParseStlWithHttpInfoAsync(parseBytesRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -929,8 +929,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="parseBytesRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _ParseStlWithHttpInfoAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _ParseStlWithHttpInfoAsync(ParseBytesRequest parseBytesRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'parseBytesRequest' is set
             if (parseBytesRequest == null)
@@ -960,7 +960,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/bridge/Object3d.parseStl", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/bridge/Object3d.parseStl", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

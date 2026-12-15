@@ -21,7 +21,7 @@ pub struct SceneCameraValue {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub camera2d: Option<Option<Box<models::Camera2dInput>>>,
+    pub camera2d: Option<Option<Box<models::Camera2d>>>,
     /// A 3D camera.
     #[serde(
         rename = "camera3d",
@@ -29,7 +29,7 @@ pub struct SceneCameraValue {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub camera3d: Option<Option<Box<models::Camera3dInput>>>,
+    pub camera3d: Option<Option<Box<models::Camera3d>>>,
 }
 
 impl SceneCameraValue {

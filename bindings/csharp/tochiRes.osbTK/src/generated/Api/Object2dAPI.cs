@@ -37,8 +37,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
-        /// <returns>Node2dInput</returns>
-        Node2dInput AddChild(Node2dAddChildRequest node2dAddChildRequest);
+        /// <returns>Node2d</returns>
+        Node2d AddChild(Node2dAddChildRequest node2dAddChildRequest);
 
         /// <summary>
         /// Append a child to a 2D object node and return the updated node.
@@ -48,7 +48,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
-        /// <returns>ApiResponse of Node2dInput</returns>
+        /// <returns>ApiResponse of Node2d</returns>
         /// <summary>
         /// Sample a 2D object node&#39;s transform, opacity and color state at a time.
         /// </summary>
@@ -87,8 +87,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node2dInput</returns>
-        System.Threading.Tasks.Task<Node2dInput> AddChildAsync(Node2dAddChildRequest node2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node2d</returns>
+        System.Threading.Tasks.Task<Node2d> AddChildAsync(Node2dAddChildRequest node2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Append a child to a 2D object node and return the updated node.
@@ -99,7 +99,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node2dInput)</returns>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
         /// <summary>
         /// Sample a 2D object node&#39;s transform, opacity and color state at a time.
         /// </summary>
@@ -340,10 +340,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
-        /// <returns>Node2dInput</returns>
-        public Node2dInput AddChild(Node2dAddChildRequest node2dAddChildRequest)
+        /// <returns>Node2d</returns>
+        public Node2d AddChild(Node2dAddChildRequest node2dAddChildRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node2dInput> localVarResponse = _AddChildWithHttpInfo(node2dAddChildRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = _AddChildWithHttpInfo(node2dAddChildRequest);
             return localVarResponse.Data;
         }
 
@@ -352,8 +352,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
-        /// <returns>ApiResponse of Node2dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node2dInput> _AddChildWithHttpInfo(Node2dAddChildRequest node2dAddChildRequest)
+        /// <returns>ApiResponse of Node2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node2d> _AddChildWithHttpInfo(Node2dAddChildRequest node2dAddChildRequest)
         {
             // verify the required parameter 'node2dAddChildRequest' is set
             if (node2dAddChildRequest == null)
@@ -380,7 +380,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node2dInput>("/bridge/Object2d.addChild", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node2d>("/bridge/Object2d.addChild", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -397,10 +397,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node2dInput</returns>
-        public async System.Threading.Tasks.Task<Node2dInput> AddChildAsync(Node2dAddChildRequest node2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node2d</returns>
+        public async System.Threading.Tasks.Task<Node2d> AddChildAsync(Node2dAddChildRequest node2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node2dInput> localVarResponse = await _AddChildWithHttpInfoAsync(node2dAddChildRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = await _AddChildWithHttpInfoAsync(node2dAddChildRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -410,8 +410,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="node2dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node2dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2dInput>> _AddChildWithHttpInfoAsync(Node2dAddChildRequest node2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2d>> _AddChildWithHttpInfoAsync(Node2dAddChildRequest node2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'node2dAddChildRequest' is set
             if (node2dAddChildRequest == null)
@@ -441,7 +441,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2dInput>("/bridge/Object2d.addChild", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2d>("/bridge/Object2d.addChild", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

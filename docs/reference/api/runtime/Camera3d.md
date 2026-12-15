@@ -13,9 +13,9 @@ unwrapped into ordinary values.
 Create an empty 3D camera value of the requested kind.
 
 ```ts
-static create(): Camera3dInput
-static create(kind: Camera3dKind | null): Camera3dInput
-static create(options: Camera3dCreateOptions): Camera3dInput
+static create(): Camera3dModel
+static create(kind: Camera3dKind | null): Camera3dModel
+static create(options: Camera3dCreateOptions): Camera3dModel
 ```
 
 **Options — `Camera3dCreateOptions`**
@@ -67,7 +67,7 @@ Evaluate the camera's near/far distance fade opacity at a depth.
 Sample a 3D camera's projection and view state at a time.
 
 ```ts
-static stateAt(camera: Camera3dInput, time: number): Camera3dState
+static stateAt(camera: Camera3d, time: number): Camera3dState
 static stateAt(options: Camera3dStateOptions): Camera3dState
 ```
 
@@ -77,7 +77,7 @@ A request to sample a 3D camera.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `camera` | `Camera3dInput` | yes | The camera to sample. |
+| `camera` | `Camera3d` | yes | The camera to sample. |
 | `time` | `number` | yes | The sample time in milliseconds. |
 
 ### `toScreenSpace`

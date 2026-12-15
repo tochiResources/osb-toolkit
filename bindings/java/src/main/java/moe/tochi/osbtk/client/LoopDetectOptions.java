@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.LoopSampleInput;
+import moe.tochi.osbtk.model.LoopSample;
 import java.util.List;
 
 /**
@@ -18,7 +18,7 @@ public final class LoopDetectOptions {
     /**
      * The sampled signal.
      */
-    public final List<LoopSampleInput> samples;
+    public final List<LoopSample> samples;
     /**
      * Maximum allowed mismatch.
      */
@@ -46,7 +46,7 @@ public final class LoopDetectOptions {
     public static final class Builder {
         private Double maxPeriod;
         private Double minPeriod;
-        private List<LoopSampleInput> samples;
+        private List<LoopSample> samples;
         private Double tolerance;
 
         /**
@@ -68,7 +68,7 @@ public final class LoopDetectOptions {
         /**
          * The sampled signal.
          */
-        public Builder samples(List<LoopSampleInput> value) {
+        public Builder samples(List<LoopSample> value) {
             this.samples = value;
             return this;
         }

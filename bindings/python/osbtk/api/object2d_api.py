@@ -15,8 +15,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
+from osbtk.models.node2d import Node2d
 from osbtk.models.node2d_add_child_request import Node2dAddChildRequest
-from osbtk.models.node2d_input import Node2dInput
 from osbtk.models.object2d_state import Object2dState
 from osbtk.models.object2d_state_request import Object2dStateRequest
 
@@ -54,7 +54,7 @@ class Object2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node2dInput:
+    ) -> Node2d:
         """Append a child to a 2D object node and return the updated node.
 
         Append a child to a 2D object node and return the updated node.
@@ -92,7 +92,7 @@ class Object2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -121,7 +121,7 @@ class Object2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node2dInput]:
+    ) -> ApiResponse[Node2d]:
         """Append a child to a 2D object node and return the updated node.
 
         Append a child to a 2D object node and return the updated node.
@@ -159,7 +159,7 @@ class Object2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -226,7 +226,7 @@ class Object2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,

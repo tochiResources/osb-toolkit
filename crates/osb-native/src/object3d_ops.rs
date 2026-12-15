@@ -4,13 +4,15 @@ use std::collections::BTreeMap;
 use std::path::PathBuf;
 
 use osb_api::object3d::{
-    AxisAnchorInput, BillboardKindInput, Camera3dState, GeneratedSpriteOutput, GlyphAtlasInput,
-    LegacyAxisInput, LoopDetectRequest, LoopDetectResult, LoopDetectionOutput,
-    ObjParseOptionsInput, OrientationResolveRequest, ParseBytesRequest, ParseObjRequest,
-    PlacedGlyphOutput, ProjectionContextInput, ResolvedSpriteOutput, SpriteGenerateRequest,
-    SpriteManifestResult, SpriteOrientationInput, SpriteProjectionInput, SubSpriteOutput,
-    SubdivisionRequest, SubdivisionResult, TextLayoutRequest, TextLayoutResult, TextOptionsInput,
-    UpAxis,
+    AxisAnchor as ApiAxisAnchor, BillboardKind as ApiBillboardKind, Camera3dState,
+    GeneratedSpriteOutput, GlyphAtlas as ApiGlyphAtlas, LegacyAxis as ApiLegacyAxis,
+    LoopDetectRequest, LoopDetectResult, LoopDetectionOutput,
+    ObjParseOptions as ApiObjParseOptions, OrientationResolveRequest, ParseBytesRequest,
+    ParseObjRequest, PlacedGlyphOutput, ProjectionContext as ApiProjectionContext,
+    ResolvedSpriteOutput, SpriteGenerateRequest, SpriteManifestResult,
+    SpriteOrientation as ApiSpriteOrientation, SpriteProjection as ApiSpriteProjection,
+    SubSpriteOutput, SubdivisionRequest, SubdivisionResult, TextLayoutRequest, TextLayoutResult,
+    TextOptions as ApiTextOptions, UpAxis,
 };
 use osb_runtime::math::Vec2;
 use osb_runtime::storyboarding::OsbOrigin;
@@ -28,7 +30,7 @@ fn parse<T: DeserializeOwned>(value: &Value) -> Result<T, String> {
     serde_json::from_value(value.clone()).map_err(|error| error.to_string())
 }
 
-fn parse_options(input: &ObjParseOptionsInput) -> ObjParseOptions {
+fn parse_options(input: &ApiObjParseOptions) -> ObjParseOptions {
     let mut options = ObjParseOptions::default();
     if let Some(scale) = input.scale {
         options.scale = scale;
@@ -112,7 +114,7 @@ fn camera_state(input: &Camera3dState) -> CameraState {
     }
 }
 
-fn context(input: &ProjectionContextInput) -> ProjectionContext {
+fn context(input: &ApiProjectionContext) -> ProjectionContext {
     ProjectionContext {
         wvp: input.wvp,
         camera: camera_state(&input.camera),
@@ -123,14 +125,14 @@ fn context(input: &ProjectionContextInput) -> ProjectionContext {
     }
 }
 
-fn projection(input: SpriteProjectionInput) -> SpriteProjection {
+fn projection(input: ApiSpriteProjection) -> SpriteProjection {
     match input {
-        SpriteProjectionInput::Affine => SpriteProjection::Affine,
-        SpriteProjectionInput::Strips { slices } => SpriteProjection::Strips { slices },
-        SpriteProjectionInput::Grid { slices_x, slices_y } => {
+        ApiSpriteProjection::Affine => SpriteProjection::Affine,
+        ApiSpriteProjection::Strips { slices } => SpriteProjection::Strips { slices },
+        ApiSpriteProjection::Grid { slices_x, slices_y } => {
             SpriteProjection::Grid { slices_x, slices_y }
         }
-        SpriteProjectionInput::Adaptive {
+        ApiSpriteProjection::Adaptive {
             threshold_px,
             max_slices,
         } => SpriteProjection::Adaptive {
@@ -139,45 +141,43 @@ fn projection(input: SpriteProjectionInput) -> SpriteProjection {
         },
     }
 }
-
-fn legacy_axis(axis: LegacyAxisInput) -> LegacyAxis {
+fn legacy_axis(axis: ApiLegacyAxis) -> LegacyAxis {
     match axis {
-        LegacyAxisInput::Fixed => LegacyAxis::Fixed,
-        LegacyAxisInput::UnitX => LegacyAxis::UnitX,
-        LegacyAxisInput::UnitY => LegacyAxis::UnitY,
+        ApiLegacyAxis::Fixed => LegacyAxis::Fixed,
+        ApiLegacyAxis::UnitX => LegacyAxis::UnitX,
+        ApiLegacyAxis::UnitY => LegacyAxis::UnitY,
     }
 }
-
-fn orientation(input: SpriteOrientationInput) -> SpriteOrientation {
+fn orientation(input: ApiSpriteOrientation) -> SpriteOrientation {
     match input {
-        SpriteOrientationInput::Legacy { axis } => SpriteOrientation::Legacy(legacy_axis(axis)),
-        SpriteOrientationInput::AutoFlip { axis, auto_flip } => SpriteOrientation::AutoFlip {
+        ApiSpriteOrientation::Legacy { axis } => SpriteOrientation::Legacy(legacy_axis(axis)),
+        ApiSpriteOrientation::AutoFlip { axis, auto_flip } => SpriteOrientation::AutoFlip {
             axis: legacy_axis(axis),
             auto_flip: AutoFlipSettings {
                 enabled: auto_flip.enabled,
                 threshold: auto_flip.threshold,
             },
         },
-        SpriteOrientationInput::Free {
+        ApiSpriteOrientation::Free {
             anchor,
             origin_correction,
         } => SpriteOrientation::Free {
             anchor: match anchor {
-                AxisAnchorInput::Auto => AxisAnchor::Auto,
-                AxisAnchorInput::X => AxisAnchor::X,
-                AxisAnchorInput::Y => AxisAnchor::Y,
+                ApiAxisAnchor::Auto => AxisAnchor::Auto,
+                ApiAxisAnchor::X => AxisAnchor::X,
+                ApiAxisAnchor::Y => AxisAnchor::Y,
             },
             origin_correction,
         },
-        SpriteOrientationInput::Mesh => SpriteOrientation::Mesh,
-        SpriteOrientationInput::Billboard { kind } => SpriteOrientation::Billboard(match kind {
-            BillboardKindInput::ScreenAligned => BillboardKind::ScreenAligned,
-            BillboardKindInput::ViewAligned => BillboardKind::ViewAligned,
-            BillboardKindInput::AxisY => BillboardKind::AxisY,
-            BillboardKindInput::AxisX => BillboardKind::AxisX,
-            BillboardKindInput::Fixed => BillboardKind::Fixed,
+        ApiSpriteOrientation::Mesh => SpriteOrientation::Mesh,
+        ApiSpriteOrientation::Billboard { kind } => SpriteOrientation::Billboard(match kind {
+            ApiBillboardKind::ScreenAligned => BillboardKind::ScreenAligned,
+            ApiBillboardKind::ViewAligned => BillboardKind::ViewAligned,
+            ApiBillboardKind::AxisY => BillboardKind::AxisY,
+            ApiBillboardKind::AxisX => BillboardKind::AxisX,
+            ApiBillboardKind::Fixed => BillboardKind::Fixed,
         }),
-        SpriteOrientationInput::Hybrid {
+        ApiSpriteOrientation::Hybrid {
             upgrade_threshold_px,
             max_slices,
         } => SpriteOrientation::Hybrid {
@@ -186,7 +186,6 @@ fn orientation(input: SpriteOrientationInput) -> SpriteOrientation {
         },
     }
 }
-
 pub fn orientation_resolve(value: &Value) -> String {
     let request: OrientationResolveRequest = match parse(value) {
         Ok(request) => request,
@@ -290,7 +289,7 @@ pub fn procedural_generate(value: &Value) -> String {
     }
 }
 
-fn atlas(input: &GlyphAtlasInput) -> GlyphAtlas {
+fn atlas(input: &ApiGlyphAtlas) -> GlyphAtlas {
     let glyphs: BTreeMap<String, Glyph> = input
         .glyphs
         .iter()
@@ -318,7 +317,7 @@ fn atlas(input: &GlyphAtlasInput) -> GlyphAtlas {
     }
 }
 
-fn text_options(input: &TextOptionsInput) -> TextOptions {
+fn text_options(input: &ApiTextOptions) -> TextOptions {
     let mut options = TextOptions::default();
     if let Some(value) = input.size {
         options.size = value;

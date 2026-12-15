@@ -24,10 +24,10 @@ from osbtk.client.options import (
     CreateSampleOptions,
     CreateSpriteOptions,
     DiagnoseStoryboardOptions,
-    ExportSettingsInput,
-    OptimizeOptionsInput,
+    ExportSettings,
+    OptimizeOptions,
     OptimizeStoryboardOptions,
-    TextOptions,
+    TextRequestOptions,
 )
 from osbtk.models import CubicBezierEasing, Easing, OsbLoopType, OsbOrigin, Vector2
 
@@ -144,18 +144,18 @@ def main() -> None:
             exported = osb.optimize.optimize_storyboard(
                 OptimizeStoryboardOptions(
                     storyboard=storyboard,
-                    options=OptimizeOptionsInput(),
-                    exportSettings=ExportSettingsInput(
+                    options=OptimizeOptions(),
+                    exportSettings=ExportSettings(
                         useFloatForTime=False, numberPrecision=3
                     ),
                 )
             )
-            parsed = osb.parsing.parse_osb(TextOptions(text=exported.osb))
+            parsed = osb.parsing.parse_osb(TextRequestOptions(text=exported.osb))
 
             # Round-trip `.osu` text through the parser/exporter, and load it
             # into the live generator context.
-            beatmap = osb.parsing.parse_osu(TextOptions(text=OSU))
-            loaded = sb.load_beatmap(TextOptions(text=OSU))
+            beatmap = osb.parsing.parse_osu(TextRequestOptions(text=OSU))
+            loaded = sb.load_beatmap(TextRequestOptions(text=OSU))
             beatmap_count = sb.beatmap_count()
 
             # Write the generated `.osb` with the standard library (the Python

@@ -213,11 +213,11 @@ int main() {
                                    "\"numberPrecision\":3}}");
         const std::string exported_osb = exported.at("osb").string();
 
-        osbtk::osb_client::TextOptions osb_text;
+        osbtk::osb_client::TextRequestOptions osb_text;
         osb_text.text = exported_osb;
         const osbtk::sdk::Json parsed = osbtk::osb_client::Parsing::parse_osb(osb_text);
 
-        osbtk::osb_client::TextOptions osu_text;
+        osbtk::osb_client::TextRequestOptions osu_text;
         osu_text.text = examples::OSU;
         const osbtk::sdk::Beatmap beatmap = osbtk::osb_client::Parsing::parse_osu(osu_text);
 

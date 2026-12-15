@@ -223,27 +223,27 @@ func main() {
 			panic(err)
 		}
 
-		var exportSettings osbtk.ExportSettingsInput
+		var exportSettings osbtk.ExportSettings
 		exportSettings.SetUseFloatForTime(false)
 		exportSettings.SetNumberPrecision(3)
 		optimized, _, err := client.Optimize.OptimizeStoryboard(ctx, options.OptimizeStoryboardOptions{
 			Storyboard:     *storyboard,
-			Options:        osbtk.OptimizeOptionsInput{},
+			Options:        osbtk.OptimizeOptions{},
 			ExportSettings: &exportSettings,
 		})
 		if err != nil {
 			panic(err)
 		}
-		parsed, _, err := client.Parsing.ParseOsb(ctx, options.TextOptions{Text: optimized.Osb})
+		parsed, _, err := client.Parsing.ParseOsb(ctx, options.TextRequestOptions{Text: optimized.Osb})
 		if err != nil {
 			panic(err)
 		}
 
-		beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextOptions{Text: shared.OSU})
+		beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: shared.OSU})
 		if err != nil {
 			panic(err)
 		}
-		loaded, _, err := sb.LoadBeatmap(ctx, options.TextOptions{Text: shared.OSU})
+		loaded, _, err := sb.LoadBeatmap(ctx, options.TextRequestOptions{Text: shared.OSU})
 		if err != nil {
 			panic(err)
 		}

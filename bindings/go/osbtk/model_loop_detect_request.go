@@ -26,7 +26,7 @@ type LoopDetectRequest struct {
 	// Minimum candidate period.
 	MinPeriod float64 `json:"minPeriod"`
 	// The sampled signal.
-	Samples []LoopSampleInput `json:"samples"`
+	Samples []LoopSample `json:"samples"`
 	// Maximum allowed mismatch.
 	Tolerance float64 `json:"tolerance"`
 }
@@ -37,7 +37,7 @@ type _LoopDetectRequest LoopDetectRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewLoopDetectRequest(maxPeriod float64, minPeriod float64, samples []LoopSampleInput, tolerance float64) *LoopDetectRequest {
+func NewLoopDetectRequest(maxPeriod float64, minPeriod float64, samples []LoopSample, tolerance float64) *LoopDetectRequest {
 	this := LoopDetectRequest{}
 	this.MaxPeriod = maxPeriod
 	this.MinPeriod = minPeriod
@@ -103,9 +103,9 @@ func (o *LoopDetectRequest) SetMinPeriod(v float64) {
 }
 
 // GetSamples returns the Samples field value
-func (o *LoopDetectRequest) GetSamples() []LoopSampleInput {
+func (o *LoopDetectRequest) GetSamples() []LoopSample {
 	if o == nil {
-		var ret []LoopSampleInput
+		var ret []LoopSample
 		return ret
 	}
 
@@ -114,7 +114,7 @@ func (o *LoopDetectRequest) GetSamples() []LoopSampleInput {
 
 // GetSamplesOk returns a tuple with the Samples field value
 // and a boolean to check if the value has been set.
-func (o *LoopDetectRequest) GetSamplesOk() ([]LoopSampleInput, bool) {
+func (o *LoopDetectRequest) GetSamplesOk() ([]LoopSample, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -122,7 +122,7 @@ func (o *LoopDetectRequest) GetSamplesOk() ([]LoopSampleInput, bool) {
 }
 
 // SetSamples sets field value
-func (o *LoopDetectRequest) SetSamples(v []LoopSampleInput) {
+func (o *LoopDetectRequest) SetSamples(v []LoopSample) {
 	o.Samples = v
 }
 

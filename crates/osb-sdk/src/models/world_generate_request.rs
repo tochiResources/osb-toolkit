@@ -16,15 +16,15 @@ use serde::{Deserialize, Serialize};
 pub struct WorldGenerateRequest {
     /// The bake options.
     #[serde(rename = "options", skip_serializing_if = "Option::is_none")]
-    pub options: Option<Box<models::BakeOptionsInput>>,
+    pub options: Option<Box<models::BakeOptions>>,
     /// The world to bake.
     #[serde(rename = "world")]
-    pub world: Box<models::WorldInput>,
+    pub world: Box<models::World>,
 }
 
 impl WorldGenerateRequest {
     /// Wire request for `World.generate` with its payload fields.
-    pub fn new(world: models::WorldInput) -> WorldGenerateRequest {
+    pub fn new(world: models::World) -> WorldGenerateRequest {
         WorldGenerateRequest {
             options: None,
             world: Box::new(world),

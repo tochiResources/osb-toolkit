@@ -71,7 +71,7 @@ type BooleanOptions struct {
 // A request to sample a 2D camera.
 type Camera2dStateOptions struct {
 	// The camera to sample.
-	Camera osbtk.Camera2dInput
+	Camera osbtk.Camera2d
 	// The sample time in milliseconds.
 	Time float64
 }
@@ -101,7 +101,7 @@ type Camera3dOpacityAtOptions struct {
 // A request to sample a 3D camera.
 type Camera3dStateOptions struct {
 	// The camera to sample.
-	Camera osbtk.Camera3dInput
+	Camera osbtk.Camera3d
 	// The sample time in milliseconds.
 	Time float64
 }
@@ -239,7 +239,7 @@ type ColorGradientChannelOptions struct {
 	// The range start.
 	Start *float64
 	// The gradient stops.
-	Stops []osbtk.ColorStopInput
+	Stops []osbtk.ColorStop
 }
 
 // Sample a multi-stop gradient at a normalized time in the chosen color space.
@@ -249,7 +249,7 @@ type ColorGradientOptions struct {
 	// The color space (default `rgb`).
 	Space *string
 	// The gradient stops.
-	Stops []osbtk.ColorStopInput
+	Stops []osbtk.ColorStop
 	// The sample time.
 	T float64
 }
@@ -842,7 +842,7 @@ type EasingPingPongEasingOptions struct {
 // Evaluate a piecewise easing remap defined by segments.
 type EasingRemapEasingOptions struct {
 	// The piecewise remap segments.
-	Segments []osbtk.EasingSegmentInput
+	Segments []osbtk.EasingSegment
 	// The normalized time.
 	T float64
 }
@@ -948,7 +948,7 @@ type EncodeVideoOptions struct {
 // A direct `.osb` export request from raw text.
 type ExportOsbOptions struct {
 	// Optional writer/export settings.
-	ExportSettings *osbtk.ExportSettingsInput
+	ExportSettings *osbtk.ExportSettings
 	// The `.osb` storyboard text to re-export.
 	Text string
 }
@@ -962,7 +962,7 @@ type ExportOsuOptions struct {
 // A direct `.osb` export request from a storyboard model.
 type ExportStoryboardOptions struct {
 	// Optional writer/export settings.
-	ExportSettings *osbtk.ExportSettingsInput
+	ExportSettings *osbtk.ExportSettings
 	// The storyboard model to export.
 	Storyboard osbtk.Storyboard
 }
@@ -1052,7 +1052,7 @@ type GeneratorAssignDifficultyOptions struct {
 // A generator runtime mapset assignment request.
 type GeneratorAssignMapsetOptions struct {
 	// The mapset to assign.
-	Mapset osbtk.MapsetInput
+	Mapset osbtk.Mapset
 	// Whether to activate the mapset (default `true`).
 	Select *bool
 	// The target timeline index (defaults to the active timeline).
@@ -1666,7 +1666,7 @@ type LoopDetectOptions struct {
 	// Minimum candidate period.
 	MinPeriod float64
 	// The sampled signal.
-	Samples []osbtk.LoopSampleInput
+	Samples []osbtk.LoopSample
 	// Maximum allowed mismatch.
 	Tolerance float64
 }
@@ -1700,9 +1700,9 @@ type Mesh3dCreateOptions struct {
 // Append a child node to a 2D group node and return the updated node.
 type Node2dAddChildOptions struct {
 	// The child to append.
-	Child osbtk.Node2dInput
+	Child osbtk.Node2d
 	// The node to update.
-	Node osbtk.Node2dInput
+	Node osbtk.Node2d
 }
 
 // Create an empty 2D group node with an optional name and layer.
@@ -1716,15 +1716,15 @@ type Node2dCreateOptions struct {
 // Return the 2D node subtree's keyframed time span.
 type Node2dTimeRangeOptions struct {
 	// The node to inspect.
-	Node osbtk.Node2dInput
+	Node osbtk.Node2d
 }
 
 // Append a child node to a 3D group node and return the updated node.
 type Node3dAddChildOptions struct {
 	// The child to append.
-	Child osbtk.Node3dInput
+	Child osbtk.Node3d
 	// The node to update.
-	Node osbtk.Node3dInput
+	Node osbtk.Node3d
 }
 
 // A `Node3d.create` request: an empty group node.
@@ -1738,13 +1738,13 @@ type Node3dCreateOptions struct {
 // Return the 3D node subtree's keyframed time span.
 type Node3dTimeRangeOptions struct {
 	// The node to inspect.
-	Node osbtk.Node3dInput
+	Node osbtk.Node3d
 }
 
 // A request to sample a 2D node.
 type Object2dStateOptions struct {
 	// The node to sample.
-	Node osbtk.Node2dInput
+	Node osbtk.Node2d
 	// The sample time in milliseconds.
 	Time float64
 }
@@ -1760,7 +1760,7 @@ type Object3dRotationFlipOptions struct {
 // A request to sample a 3D node.
 type Object3dStateOptions struct {
 	// The node to sample.
-	Node osbtk.Node3dInput
+	Node osbtk.Node3d
 	// The sample time in milliseconds.
 	Time float64
 }
@@ -1772,11 +1772,11 @@ type OptimizeOsuOptions struct {
 }
 
 // An `.osb` optimization request.
-type OptimizeOptions struct {
+type OptimizeRequestOptions struct {
 	// Optional writer/export settings for the optimized `.osb` text.
-	ExportSettings *osbtk.ExportSettingsInput
+	ExportSettings *osbtk.ExportSettings
 	// The optimization options.
-	Options osbtk.OptimizeOptionsInput
+	Options osbtk.OptimizeOptions
 	// The `.osb` storyboard text.
 	Text string
 }
@@ -1784,9 +1784,9 @@ type OptimizeOptions struct {
 // A live-model optimization/export request.
 type OptimizeStoryboardOptions struct {
 	// Optional writer/export settings for the optimized `.osb` text.
-	ExportSettings *osbtk.ExportSettingsInput
+	ExportSettings *osbtk.ExportSettings
 	// The optimization options.
-	Options osbtk.OptimizeOptionsInput
+	Options osbtk.OptimizeOptions
 	// The storyboard model (`Generator.storyboard` shape).
 	Storyboard osbtk.Storyboard
 }
@@ -1794,9 +1794,9 @@ type OptimizeStoryboardOptions struct {
 // Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 type OrientationResolveOptions struct {
 	// The projected sprite context.
-	Context osbtk.ProjectionContextInput
+	Context osbtk.ProjectionContext
 	// The orientation algorithm.
-	Orientation osbtk.SpriteOrientationInput
+	Orientation osbtk.SpriteOrientation
 }
 
 // Return an anchor origin's offset vector for an image size.
@@ -1866,13 +1866,13 @@ type ParseBytesOptions struct {
 	// The file bytes.
 	Bytes []int32
 	// Parsing/material options.
-	ParseOptions *osbtk.ObjParseOptionsInput
+	ParseOptions *osbtk.ObjParseOptions
 }
 
 // A text-based OBJ parsing request.
 type ParseObjOptions struct {
 	// Parsing/material options.
-	ParseOptions *osbtk.ObjParseOptionsInput
+	ParseOptions *osbtk.ObjParseOptions
 	// The OBJ text.
 	Text string
 }
@@ -1930,13 +1930,13 @@ type SampleExcludeOptions struct {
 // Write one sample to its `.osb` text line with writer settings.
 type SampleWriteOsbOptions struct {
 	// Optional writer/export settings.
-	ExportSettings *osbtk.ExportSettingsInput
+	ExportSettings *osbtk.ExportSettings
 }
 
 // Wire request for `Scene2d.activeCamera` with its payload fields.
 type Scene2dActiveCameraOptions struct {
 	// The scene to inspect.
-	Scene osbtk.Scene2dInput
+	Scene osbtk.Scene2d
 	// The query time in milliseconds (any time when omitted).
 	Time *float64
 }
@@ -1944,25 +1944,25 @@ type Scene2dActiveCameraOptions struct {
 // Wire request for `Scene2d.addCamera` with its payload fields.
 type Scene2dAddCameraOptions struct {
 	// The camera to add.
-	Camera osbtk.Camera2dInput
+	Camera osbtk.Camera2d
 	// The scene to update.
-	Scene osbtk.Scene2dInput
+	Scene osbtk.Scene2d
 }
 
 // A `Scene2d.addChild` request: append a node to a scene's root.
 type Scene2dAddChildOptions struct {
 	// The node to append.
-	Child osbtk.Node2dInput
+	Child osbtk.Node2d
 	// The scene to update.
-	Scene osbtk.Scene2dInput
+	Scene osbtk.Scene2d
 }
 
 // Wire request for `Scene2d.addTimeline` with its payload fields.
 type Scene2dAddTimelineOptions struct {
 	// The scene to update.
-	Scene osbtk.Scene2dInput
+	Scene osbtk.Scene2d
 	// The timeline to add.
-	Timeline osbtk.TimelineContextInput
+	Timeline osbtk.TimelineContext
 }
 
 // A `Scene2d.createNode` request: an empty group node.
@@ -1976,19 +1976,19 @@ type Scene2dCreateNodeOptions struct {
 // A `Scene2d.generate` request: a plain 2D scene.
 type Scene2dGenerateOptions struct {
 	// The 2D scene.
-	Input osbtk.Scene2dInput
+	Input osbtk.Scene2d
 }
 
 // A `Scene2d.timeRange` request: read a scene's keyframed span.
 type Scene2dTimeRangeOptions struct {
 	// The scene to inspect.
-	Scene osbtk.Scene2dInput
+	Scene osbtk.Scene2d
 }
 
 // Wire request for `Scene3d.activeCamera` with its payload fields.
 type Scene3dActiveCameraOptions struct {
 	// The scene to inspect.
-	Scene osbtk.Scene3dInput
+	Scene osbtk.Scene3d
 	// The query time in milliseconds (any time when omitted).
 	Time *float64
 }
@@ -1996,37 +1996,37 @@ type Scene3dActiveCameraOptions struct {
 // Wire request for `Scene3d.addCamera` with its payload fields.
 type Scene3dAddCameraOptions struct {
 	// The camera to add.
-	Camera osbtk.Camera3dInput
+	Camera osbtk.Camera3d
 	// The scene to update.
-	Scene osbtk.Scene3dInput
+	Scene osbtk.Scene3d
 }
 
 // A `Scene3d.addChild` request: append a node to a scene's root list.
 type Scene3dAddChildOptions struct {
 	// The node to append.
-	Child osbtk.Node3dInput
+	Child osbtk.Node3d
 	// The scene to update.
-	Scene osbtk.Scene3dInput
+	Scene osbtk.Scene3d
 }
 
 // Wire request for `Scene3d.addTimeline` with its payload fields.
 type Scene3dAddTimelineOptions struct {
 	// The scene to update.
-	Scene osbtk.Scene3dInput
+	Scene osbtk.Scene3d
 	// The timeline to add.
-	Timeline osbtk.TimelineContextInput
+	Timeline osbtk.TimelineContext
 }
 
 // A `Scene3d.generate` request: a plain 3D scene.
 type Scene3dGenerateOptions struct {
 	// The 3D scene.
-	Input osbtk.Scene3dInput
+	Input osbtk.Scene3d
 }
 
 // A `Scene3d.timeRange` request: read a scene's keyframed span.
 type Scene3dTimeRangeOptions struct {
 	// The scene to inspect.
-	Scene osbtk.Scene3dInput
+	Scene osbtk.Scene3d
 }
 
 // A `Generator.createScene` request: the scene dimension and optional metadata.
@@ -2042,7 +2042,7 @@ type SceneCreateOptions struct {
 // A `Generator.generateScene` request: the scene to bake.
 type SceneGenerateOptions struct {
 	// The 2D or 3D scene.
-	Scene osbtk.SceneInput
+	Scene osbtk.Scene
 }
 
 // A Douglas-Peucker simplification request.
@@ -2100,11 +2100,11 @@ type SpriteGenerateOptions struct {
 	// The source bitmap size.
 	BitmapSize osbtk.Vector2
 	// The projected sprite context.
-	Context osbtk.ProjectionContextInput
+	Context osbtk.ProjectionContext
 	// The output directory.
 	OutDir string
 	// The subdivision strategy.
-	Projection osbtk.SpriteProjectionInput
+	Projection osbtk.SpriteProjection
 	// The source sprite path.
 	SourcePath string
 }
@@ -2154,7 +2154,7 @@ type SpriteTimeOptions struct {
 // Write one sprite to its `.osb` text form with writer settings.
 type SpriteWriteOsbOptions struct {
 	// Optional writer/export settings.
-	ExportSettings *osbtk.ExportSettingsInput
+	ExportSettings *osbtk.ExportSettings
 }
 
 // Start a loop group.
@@ -2224,23 +2224,23 @@ type SubdivisionOptions struct {
 	// The source bitmap size.
 	BitmapSize osbtk.Vector2
 	// The projected sprite context.
-	Context osbtk.ProjectionContextInput
+	Context osbtk.ProjectionContext
 	// The subdivision strategy.
-	Projection osbtk.SpriteProjectionInput
+	Projection osbtk.SpriteProjection
 }
 
 // A text layout/plane request.
 type TextLayoutOptions struct {
 	// The glyph atlas.
-	Atlas osbtk.GlyphAtlasInput
+	Atlas osbtk.GlyphAtlas
 	// The layout options.
-	LayoutOptions *osbtk.TextOptionsInput
+	LayoutOptions *osbtk.TextOptions
 	// The text.
 	Text string
 }
 
 // A request carrying a block of text (an effect script, `.osu` or `.osb`).
-type TextOptions struct {
+type TextRequestOptions struct {
 	// The text payload.
 	Text string
 }
@@ -2284,15 +2284,15 @@ type TimelineContextAddCameraOptions struct {
 	// The camera to add.
 	Camera osbtk.SceneCameraValue
 	// The timeline to update.
-	Timeline osbtk.TimelineContextInput
+	Timeline osbtk.TimelineContext
 }
 
 // Wire request for `TimelineContext.addScene` with its payload fields.
 type TimelineContextAddSceneOptions struct {
 	// The scene to add.
-	Scene osbtk.SceneInput
+	Scene osbtk.Scene
 	// The timeline to update.
-	Timeline osbtk.TimelineContextInput
+	Timeline osbtk.TimelineContext
 }
 
 // Wire request for `TimelineContext.assignDifficulty` with its payload fields.
@@ -2304,17 +2304,17 @@ type TimelineContextAssignDifficultyOptions struct {
 	// Whether to select the newly assigned difficulty (default `true`).
 	Select *bool
 	// The timeline to update.
-	Timeline osbtk.TimelineContextInput
+	Timeline osbtk.TimelineContext
 }
 
 // Wire request for `TimelineContext.assignMapset` with its payload fields.
 type TimelineContextAssignMapsetOptions struct {
 	// The mapset to assign (replaces a same-named mapset).
-	Mapset osbtk.MapsetInput
+	Mapset osbtk.Mapset
 	// Whether to select the newly assigned mapset (default `true`).
 	Select *bool
 	// The timeline to update.
-	Timeline osbtk.TimelineContextInput
+	Timeline osbtk.TimelineContext
 }
 
 // Wire request for `TimelineContext.create` with its payload fields.
@@ -2332,7 +2332,7 @@ type TimelineContextCreateOptions struct {
 // A timeline inspection request.
 type TimelineContextOptions struct {
 	// The timeline to inspect.
-	Timeline osbtk.TimelineContextInput
+	Timeline osbtk.TimelineContext
 }
 
 // Wire request for `TimelineContext.selectDifficulty` with its payload fields.
@@ -2342,7 +2342,7 @@ type TimelineContextSelectDifficultyOptions struct {
 	// The mapset name (defaults to the active mapset).
 	Mapset *string
 	// The timeline to update.
-	Timeline osbtk.TimelineContextInput
+	Timeline osbtk.TimelineContext
 }
 
 // Wire request for `TimelineContext.selectMapset` with its payload fields.
@@ -2350,7 +2350,7 @@ type TimelineContextSelectMapsetOptions struct {
 	// The mapset name to activate.
 	Name string
 	// The timeline to update.
-	Timeline osbtk.TimelineContextInput
+	Timeline osbtk.TimelineContext
 }
 
 // A timeline context info query at a time.
@@ -2358,7 +2358,7 @@ type TimelineContextTimeOptions struct {
 	// The time in milliseconds used for the BPM sample (default `0`).
 	Time *float64
 	// The timeline to inspect.
-	Timeline osbtk.TimelineContextInput
+	Timeline osbtk.TimelineContext
 }
 
 // Return a timeline tree's latest clip end time.
@@ -2500,23 +2500,23 @@ type WorldAddCameraOptions struct {
 	// The camera to add.
 	Camera osbtk.SceneCameraValue
 	// The world to update.
-	World osbtk.WorldInput
+	World osbtk.World
 }
 
 // Wire request for `World.addScene` with its payload fields.
 type WorldAddSceneOptions struct {
 	// The scene to add.
-	Scene osbtk.SceneInput
+	Scene osbtk.Scene
 	// The world to update.
-	World osbtk.WorldInput
+	World osbtk.World
 }
 
 // Wire request for `World.addTimeline` with its payload fields.
 type WorldAddTimelineOptions struct {
 	// The timeline to add.
-	Timeline osbtk.TimelineContextInput
+	Timeline osbtk.TimelineContext
 	// The world to update.
-	World osbtk.WorldInput
+	World osbtk.World
 }
 
 // Wire request for `World.create` / `Generator.createWorld` with its payload fields.
@@ -2526,7 +2526,7 @@ type WorldCreateOptions struct {
 	// An optional label for the world.
 	Name *string
 	// The world space configuration.
-	Space *osbtk.WorldSpaceInput
+	Space *osbtk.WorldSpace
 }
 
 // A world distance query (LOD/DOF).
@@ -2534,21 +2534,21 @@ type WorldDistanceOptions struct {
 	// The distance in world units.
 	Distance float64
 	// The world to inspect.
-	World osbtk.WorldInput
+	World osbtk.World
 }
 
 // Wire request for `World.generate` with its payload fields.
 type WorldGenerateOptions struct {
 	// The bake options.
-	Options *osbtk.BakeOptionsInput
+	Options *osbtk.BakeOptions
 	// The world to bake.
-	World osbtk.WorldInput
+	World osbtk.World
 }
 
 // A world inspection request.
 type WorldOptions struct {
 	// The world to inspect.
-	World osbtk.WorldInput
+	World osbtk.World
 }
 
 // A world active-selection query at a time.
@@ -2556,5 +2556,5 @@ type WorldTimeOptions struct {
 	// The query time in milliseconds (any time when omitted).
 	Time *float64
 	// The world to inspect.
-	World osbtk.WorldInput
+	World osbtk.World
 }

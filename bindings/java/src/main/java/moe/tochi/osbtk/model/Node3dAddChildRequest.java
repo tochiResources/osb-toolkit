@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Node3d;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,17 +55,17 @@ public class Node3dAddChildRequest {
   public static final String SERIALIZED_NAME_CHILD = "child";
   @SerializedName(SERIALIZED_NAME_CHILD)
   @javax.annotation.Nonnull
-  private Node3dInput child;
+  private Node3d child;
 
   public static final String SERIALIZED_NAME_NODE = "node";
   @SerializedName(SERIALIZED_NAME_NODE)
   @javax.annotation.Nonnull
-  private Node3dInput node;
+  private Node3d node;
 
   public Node3dAddChildRequest() {
   }
 
-  public Node3dAddChildRequest child(@javax.annotation.Nonnull Node3dInput child) {
+  public Node3dAddChildRequest child(@javax.annotation.Nonnull Node3d child) {
     this.child = child;
     return this;
   }
@@ -75,16 +75,16 @@ public class Node3dAddChildRequest {
    * @return child
    */
   @javax.annotation.Nonnull
-  public Node3dInput getChild() {
+  public Node3d getChild() {
     return child;
   }
 
-  public void setChild(@javax.annotation.Nonnull Node3dInput child) {
+  public void setChild(@javax.annotation.Nonnull Node3d child) {
     this.child = child;
   }
 
 
-  public Node3dAddChildRequest node(@javax.annotation.Nonnull Node3dInput node) {
+  public Node3dAddChildRequest node(@javax.annotation.Nonnull Node3d node) {
     this.node = node;
     return this;
   }
@@ -94,11 +94,11 @@ public class Node3dAddChildRequest {
    * @return node
    */
   @javax.annotation.Nonnull
-  public Node3dInput getNode() {
+  public Node3d getNode() {
     return node;
   }
 
-  public void setNode(@javax.annotation.Nonnull Node3dInput node) {
+  public void setNode(@javax.annotation.Nonnull Node3d node) {
     this.node = node;
   }
 
@@ -181,9 +181,9 @@ public class Node3dAddChildRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `child`
-      Node3dInput.validateJsonElement(jsonObj.get("child"));
+      Node3d.validateJsonElement(jsonObj.get("child"));
       // validate the required field `node`
-      Node3dInput.validateJsonElement(jsonObj.get("node"));
+      Node3d.validateJsonElement(jsonObj.get("node"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

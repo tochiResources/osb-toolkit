@@ -1,7 +1,7 @@
 import type { Configuration } from '../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { SampleAPI } from '../../../api/SampleAPI';
-import type { ExportSettingsInput } from '../../../models/ExportSettingsInput';
+import type { ExportSettings } from '../../../models/ExportSettings';
 import type { SampleInfo } from '../../../models/SampleInfo';
 import type { Sample as SampleClient } from '../../runtime/Sample';
 import type { CreateSampleOptions, SampleExcludeOptions, SampleWriteOsbOptions } from '../../options';
@@ -137,7 +137,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The sample's `.osb` line
      */
-    async writeOsb(exportSettings: ExportSettingsInput | null): Promise<string>;
+    async writeOsb(exportSettings: ExportSettings | null): Promise<string>;
     /**
      * Write a sample as its .osb line with optional export settings.
      *
@@ -153,7 +153,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The sample's `.osb` line
      */
-    async writeOsb(optionsOrExportSettings?: SampleWriteOsbOptions | ExportSettingsInput | null): Promise<string> {
+    async writeOsb(optionsOrExportSettings?: SampleWriteOsbOptions | ExportSettings | null): Promise<string> {
         const options: SampleWriteOsbOptions = isSampleWriteOsbOptions(optionsOrExportSettings)
             ? optionsOrExportSettings
             : ({ exportSettings: optionsOrExportSettings } as SampleWriteOsbOptions);

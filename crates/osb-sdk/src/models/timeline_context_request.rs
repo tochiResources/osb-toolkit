@@ -16,12 +16,12 @@ use serde::{Deserialize, Serialize};
 pub struct TimelineContextRequest {
     /// The timeline to inspect.
     #[serde(rename = "timeline")]
-    pub timeline: Box<models::TimelineContextInput>,
+    pub timeline: Box<models::TimelineContext>,
 }
 
 impl TimelineContextRequest {
     /// A timeline inspection request.
-    pub fn new(timeline: models::TimelineContextInput) -> TimelineContextRequest {
+    pub fn new(timeline: models::TimelineContext) -> TimelineContextRequest {
         TimelineContextRequest {
             timeline: Box::new(timeline),
         }

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { SpriteProjectionInput } from './SpriteProjectionInput';
+import type { ProjectionContext } from './ProjectionContext';
 import {
-    SpriteProjectionInputFromJSON,
-    SpriteProjectionInputFromJSONTyped,
-    SpriteProjectionInputToJSON,
-    SpriteProjectionInputToJSONTyped,
-} from './SpriteProjectionInput';
+    ProjectionContextFromJSON,
+    ProjectionContextFromJSONTyped,
+    ProjectionContextToJSON,
+    ProjectionContextToJSONTyped,
+} from './ProjectionContext';
 import type { Vector2 } from './Vector2';
 import {
     Vector2FromJSON,
@@ -27,13 +27,13 @@ import {
     Vector2ToJSON,
     Vector2ToJSONTyped,
 } from './Vector2';
-import type { ProjectionContextInput } from './ProjectionContextInput';
+import type { SpriteProjection } from './SpriteProjection';
 import {
-    ProjectionContextInputFromJSON,
-    ProjectionContextInputFromJSONTyped,
-    ProjectionContextInputToJSON,
-    ProjectionContextInputToJSONTyped,
-} from './ProjectionContextInput';
+    SpriteProjectionFromJSON,
+    SpriteProjectionFromJSONTyped,
+    SpriteProjectionToJSON,
+    SpriteProjectionToJSONTyped,
+} from './SpriteProjection';
 
 /**
  * Generate procedural sprite resources and return the manifest of written files.
@@ -52,7 +52,7 @@ export interface SpriteGenerateRequest {
     /**
      * The projected sprite context.
      */
-    context: ProjectionContextInput;
+    context: ProjectionContext;
     /**
      * The output directory.
      */
@@ -60,7 +60,7 @@ export interface SpriteGenerateRequest {
     /**
      * The subdivision strategy.
      */
-    projection: SpriteProjectionInput;
+    projection: SpriteProjection;
     /**
      * The source sprite path.
      */
@@ -98,9 +98,9 @@ export function SpriteGenerateRequestFromJSONTyped(json: any, ignoreDiscriminato
         
         'anchor': json['anchor'],
         'bitmapSize': Vector2FromJSON(json['bitmapSize']),
-        'context': ProjectionContextInputFromJSON(json['context']),
+        'context': ProjectionContextFromJSON(json['context']),
         'outDir': json['outDir'],
-        'projection': SpriteProjectionInputFromJSON(json['projection']),
+        'projection': SpriteProjectionFromJSON(json['projection']),
         'sourcePath': json['sourcePath'],
     };
 }
@@ -124,9 +124,9 @@ export function SpriteGenerateRequestToJSONTyped(value?: SpriteGenerateRequest |
         
         'anchor': value['anchor'],
         'bitmapSize': Vector2ToJSON(value['bitmapSize']),
-        'context': ProjectionContextInputToJSON(value['context']),
+        'context': ProjectionContextToJSON(value['context']),
         'outDir': value['outDir'],
-        'projection': SpriteProjectionInputToJSON(value['projection']),
+        'projection': SpriteProjectionToJSON(value['projection']),
         'sourcePath': value['sourcePath'],
     };
 }

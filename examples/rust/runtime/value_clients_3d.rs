@@ -4,7 +4,7 @@
 //   cargo run --manifest-path examples/rust/Cargo.toml --example value_clients_3d
 
 use osb_sdk::models::{
-    BakeOptionsInput, Camera3dInput, Keyframe3, Node3dInput, Node3dKind, OsbLayer, Scene3dInput,
+    BakeOptions, Camera3d, Keyframe3, Node3d, Node3dKind, OsbLayer, Scene3d,
 };
 use osb_sdk::osb_client::{
     Client, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dGenerateOptions,
@@ -19,7 +19,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         layer: Some(OsbLayer::Foreground),
         name: Some("root3d".to_string()),
     })?;
-    let sprite = Node3dInput {
+    let sprite = Node3d {
         kind: Some(Some(Node3dKind::Sprite)),
         sprite: Some("sb/dot.png".to_string()),
         origin: Some(Some(4)),
@@ -29,21 +29,21 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
     let scene = osb_sdk::osb_client::Scene3d::add_child(Scene3dAddChildOptions {
         child: node,
-        scene: Scene3dInput::default(),
+        scene: Scene3d::default(),
     })?;
     let scene = osb_sdk::osb_client::Scene3d::add_child(Scene3dAddChildOptions {
         child: sprite,
         scene,
     })?;
-    let scene = Scene3dInput {
-        camera: Some(Box::new(Camera3dInput {
+    let scene = Scene3d {
+        camera: Some(Box::new(Camera3d {
             position: Some(vec![Keyframe3 {
                 time: 0.0,
                 value: vec![0.0, 0.0, 5.0],
             }]),
             ..Default::default()
         })),
-        options: Some(Box::new(BakeOptionsInput {
+        options: Some(Box::new(BakeOptions {
             end_time: Some(Some(0.0)),
             ..Default::default()
         })),

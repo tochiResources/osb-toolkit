@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="node">The node to sample. (required).</param>
         /// <param name="time">The sample time in milliseconds. (required).</param>
-        public Object3dStateRequest(Node3dInput node = default, double time = default)
+        public Object3dStateRequest(Node3d node = default, double time = default)
         {
             // to ensure "node" is required (not null)
             if (node == null)
@@ -60,7 +60,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The node to sample.</value>
         [DataMember(Name = "node", IsRequired = true, EmitDefaultValue = true)]
-        public Node3dInput Node { get; set; }
+        public Node3d Node { get; set; }
 
         /// <summary>
         /// The sample time in milliseconds.

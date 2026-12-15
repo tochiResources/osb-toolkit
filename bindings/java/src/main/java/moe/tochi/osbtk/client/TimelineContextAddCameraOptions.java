@@ -1,7 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.SceneCameraValue;
-import moe.tochi.osbtk.model.TimelineContextInput;
+import moe.tochi.osbtk.model.TimelineContext;
 import java.util.List;
 
 /**
@@ -15,7 +15,7 @@ public final class TimelineContextAddCameraOptions {
     /**
      * The timeline to update.
      */
-    public final TimelineContextInput timeline;
+    public final TimelineContext timeline;
 
     private TimelineContextAddCameraOptions(Builder builder) {
         this.camera = builder.camera;
@@ -36,7 +36,7 @@ public final class TimelineContextAddCameraOptions {
      */
     public static final class Builder {
         private SceneCameraValue camera;
-        private TimelineContextInput timeline;
+        private TimelineContext timeline;
 
         /**
          * The camera to add.
@@ -49,7 +49,7 @@ public final class TimelineContextAddCameraOptions {
         /**
          * The timeline to update.
          */
-        public Builder timeline(TimelineContextInput value) {
+        public Builder timeline(TimelineContext value) {
             this.timeline = value;
             return this;
         }

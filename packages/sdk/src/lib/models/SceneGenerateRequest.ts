@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { SceneInput } from './SceneInput';
+import type { Scene } from './Scene';
 import {
-    SceneInputFromJSON,
-    SceneInputFromJSONTyped,
-    SceneInputToJSON,
-    SceneInputToJSONTyped,
-} from './SceneInput';
+    SceneFromJSON,
+    SceneFromJSONTyped,
+    SceneToJSON,
+    SceneToJSONTyped,
+} from './Scene';
 
 /**
  * A `Generator.generateScene` request: the scene to bake.
@@ -30,7 +30,7 @@ export interface SceneGenerateRequest {
     /**
      * The 2D or 3D scene.
      */
-    scene: SceneInput;
+    scene: Scene;
 }
 
 /**
@@ -57,7 +57,7 @@ export function SceneGenerateRequestFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
         
-        'scene': SceneInputFromJSON(json['scene']),
+        'scene': SceneFromJSON(json['scene']),
     };
 }
 
@@ -78,7 +78,7 @@ export function SceneGenerateRequestToJSONTyped(value?: SceneGenerateRequest | n
 
     return {
         
-        'scene': SceneInputToJSON(value['scene']),
+        'scene': SceneToJSON(value['scene']),
     };
 }
 

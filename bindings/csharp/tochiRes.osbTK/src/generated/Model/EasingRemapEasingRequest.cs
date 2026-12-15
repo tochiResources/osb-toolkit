@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="segments">The piecewise remap segments. (required).</param>
         /// <param name="t">The normalized time. (required).</param>
-        public EasingRemapEasingRequest(List<EasingSegmentInput> segments = default, double t = default)
+        public EasingRemapEasingRequest(List<EasingSegment> segments = default, double t = default)
         {
             // to ensure "segments" is required (not null)
             if (segments == null)
@@ -60,7 +60,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The piecewise remap segments.</value>
         [DataMember(Name = "segments", IsRequired = true, EmitDefaultValue = true)]
-        public List<EasingSegmentInput> Segments { get; set; }
+        public List<EasingSegment> Segments { get; set; }
 
         /// <summary>
         /// The normalized time.

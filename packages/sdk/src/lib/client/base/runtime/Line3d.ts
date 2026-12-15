@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../runtime';
 import type { Line3dAPI } from '../../../api/Line3dAPI';
-import type { Node3dInput } from '../../../models/Node3dInput';
+import type { Node3d } from '../../../models/Node3d';
 import type { Line3dCreateOptions, Line3dExCreateOptions } from '../../options';
 import { isLine3dCreateOptions, isLine3dExCreateOptions } from '../../options';
 
@@ -25,7 +25,7 @@ export class Line3d {
      *
      * @returns A new 3D line node
      */
-    static async create(texturePath: string): Promise<Node3dInput>;
+    static async create(texturePath: string): Promise<Node3d>;
     /**
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
@@ -34,7 +34,7 @@ export class Line3d {
      *
      * @returns A new 3D line node
      */
-    static async create(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null): Promise<Node3d>;
     /**
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
@@ -44,7 +44,7 @@ export class Line3d {
      *
      * @returns A new 3D line node
      */
-    static async create(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3d>;
     /**
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
@@ -55,7 +55,7 @@ export class Line3d {
      *
      * @returns A new 3D line node
      */
-    static async create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3d>;
     /**
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
@@ -63,7 +63,7 @@ export class Line3d {
      *
      * @returns A new 3D line node
      */
-    static async create(options: Line3dCreateOptions): Promise<Node3dInput>;
+    static async create(options: Line3dCreateOptions): Promise<Node3d>;
     /**
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      *
@@ -71,7 +71,7 @@ export class Line3d {
      *
      * @returns A new 3D line node
      */
-    static async create(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3dInput> {
+    static async create(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3d> {
         const options: Line3dCreateOptions = isLine3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Line3dCreateOptions);
@@ -85,7 +85,7 @@ export class Line3d {
      *
      * @returns A new extended 3D line node
      */
-    static async createEx(texturePath: string): Promise<Node3dInput>;
+    static async createEx(texturePath: string): Promise<Node3d>;
     /**
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
@@ -94,7 +94,7 @@ export class Line3d {
      *
      * @returns A new extended 3D line node
      */
-    static async createEx(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
+    static async createEx(texturePath: string, bitmapSize: number[] | null): Promise<Node3d>;
     /**
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
@@ -104,7 +104,7 @@ export class Line3d {
      *
      * @returns A new extended 3D line node
      */
-    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null): Promise<Node3dInput>;
+    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null): Promise<Node3d>;
     /**
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
@@ -115,7 +115,7 @@ export class Line3d {
      *
      * @returns A new extended 3D line node
      */
-    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null): Promise<Node3dInput>;
+    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null): Promise<Node3d>;
     /**
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
@@ -127,7 +127,7 @@ export class Line3d {
      *
      * @returns A new extended 3D line node
      */
-    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null): Promise<Node3dInput>;
+    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null): Promise<Node3d>;
     /**
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
@@ -140,7 +140,7 @@ export class Line3d {
      *
      * @returns A new extended 3D line node
      */
-    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null): Promise<Node3dInput>;
+    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null): Promise<Node3d>;
     /**
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
@@ -154,7 +154,7 @@ export class Line3d {
      *
      * @returns A new extended 3D line node
      */
-    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null): Promise<Node3dInput>;
+    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null): Promise<Node3d>;
     /**
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
@@ -169,7 +169,7 @@ export class Line3d {
      *
      * @returns A new extended 3D line node
      */
-    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null): Promise<Node3dInput>;
+    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null): Promise<Node3d>;
     /**
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
@@ -185,7 +185,7 @@ export class Line3d {
      *
      * @returns A new extended 3D line node
      */
-    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null): Promise<Node3dInput>;
+    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null): Promise<Node3d>;
     /**
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
@@ -202,7 +202,7 @@ export class Line3d {
      *
      * @returns A new extended 3D line node
      */
-    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null): Promise<Node3dInput>;
+    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null): Promise<Node3d>;
     /**
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
@@ -220,7 +220,7 @@ export class Line3d {
      *
      * @returns A new extended 3D line node
      */
-    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null, origin: number | null): Promise<Node3dInput>;
+    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null, origin: number | null): Promise<Node3d>;
     /**
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
@@ -239,7 +239,7 @@ export class Line3d {
      *
      * @returns A new extended 3D line node
      */
-    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null, origin: number | null, startThickness: number | null): Promise<Node3dInput>;
+    static async createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null, origin: number | null, startThickness: number | null): Promise<Node3d>;
     /**
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
@@ -247,7 +247,7 @@ export class Line3d {
      *
      * @returns A new extended 3D line node
      */
-    static async createEx(options: Line3dExCreateOptions): Promise<Node3dInput>;
+    static async createEx(options: Line3dExCreateOptions): Promise<Node3d>;
     /**
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      *
@@ -255,7 +255,7 @@ export class Line3d {
      *
      * @returns A new extended 3D line node
      */
-    static async createEx(optionsOrTexturePath?: Line3dExCreateOptions | string, bitmapSize?: number[] | null, capOverlap?: number | null, capSprite?: string | null, edgeOverlap?: number | null, edgeSprite?: string | null, enableEndCap?: boolean | null, enableStartCap?: boolean | null, endThickness?: number | null, orientedCaps?: boolean | null, origin?: number | null, startThickness?: number | null): Promise<Node3dInput> {
+    static async createEx(optionsOrTexturePath?: Line3dExCreateOptions | string, bitmapSize?: number[] | null, capOverlap?: number | null, capSprite?: string | null, edgeOverlap?: number | null, edgeSprite?: string | null, enableEndCap?: boolean | null, enableStartCap?: boolean | null, endThickness?: number | null, orientedCaps?: boolean | null, origin?: number | null, startThickness?: number | null): Promise<Node3d> {
         const options: Line3dExCreateOptions = isLine3dExCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, capOverlap: capOverlap, capSprite: capSprite, edgeOverlap: edgeOverlap, edgeSprite: edgeSprite, enableEndCap: enableEndCap, enableStartCap: enableStartCap, endThickness: endThickness, orientedCaps: orientedCaps, origin: origin, startThickness: startThickness } as Line3dExCreateOptions);

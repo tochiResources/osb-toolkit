@@ -14,7 +14,7 @@ Re-export .osb storyboard text using the requested writer settings.
 
 ```ts
 static exportOsb(text: string): string
-static exportOsb(text: string, exportSettings: ExportSettingsInput | null): string
+static exportOsb(text: string, exportSettings: ExportSettings | null): string
 static exportOsb(options: ExportOsbOptions): string
 ```
 
@@ -25,7 +25,7 @@ A direct `.osb` export request from raw text.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `text` | `string` | yes | The `.osb` storyboard text to re-export. |
-| `exportSettings` | `ExportSettingsInput | null` | no | Optional writer/export settings. |
+| `exportSettings` | `ExportSettings | null` | no | Optional writer/export settings. |
 
 ### `exportStoryboard`
 
@@ -33,7 +33,7 @@ Export a storyboard model to .osb text using the requested writer settings.
 
 ```ts
 static exportStoryboard(storyboard: Storyboard): string
-static exportStoryboard(storyboard: Storyboard, exportSettings: ExportSettingsInput | null): string
+static exportStoryboard(storyboard: Storyboard, exportSettings: ExportSettings | null): string
 static exportStoryboard(options: ExportStoryboardOptions): string
 ```
 
@@ -44,27 +44,27 @@ A direct `.osb` export request from a storyboard model.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `storyboard` | `Storyboard` | yes | The storyboard model to export. |
-| `exportSettings` | `ExportSettingsInput | null` | no | Optional writer/export settings. |
+| `exportSettings` | `ExportSettings | null` | no | Optional writer/export settings. |
 
 ### `optimizeOsb`
 
 Optimize .osb storyboard text and return the rewritten text with statistics.
 
 ```ts
-static optimizeOsb(options: OptimizeOptionsInput, text: string): OptimizeResult
-static optimizeOsb(options: OptimizeOptionsInput, text: string, exportSettings: ExportSettingsInput | null): OptimizeResult
-static optimizeOsb(options: OptimizeOptions): OptimizeResult
+static optimizeOsb(options: OptimizeOptions, text: string): OptimizeResult
+static optimizeOsb(options: OptimizeOptions, text: string, exportSettings: ExportSettings | null): OptimizeResult
+static optimizeOsb(options: OptimizeRequestOptions): OptimizeResult
 ```
 
-**Options — `OptimizeOptions`**
+**Options — `OptimizeRequestOptions`**
 
 An `.osb` optimization request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `options` | `OptimizeOptionsInput` | yes | The optimization options. |
+| `options` | `OptimizeOptions` | yes | The optimization options. |
 | `text` | `string` | yes | The `.osb` storyboard text. |
-| `exportSettings` | `ExportSettingsInput | null` | no | Optional writer/export settings for the optimized `.osb` text. |
+| `exportSettings` | `ExportSettings | null` | no | Optional writer/export settings for the optimized `.osb` text. |
 
 ### `optimizeOsu`
 
@@ -88,8 +88,8 @@ An `.osu` optimization request.
 Optimize a storyboard model and return the rewritten .osb text with statistics.
 
 ```ts
-static optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard): OptimizeResult
-static optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard, exportSettings: ExportSettingsInput | null): OptimizeResult
+static optimizeStoryboard(options: OptimizeOptions, storyboard: Storyboard): OptimizeResult
+static optimizeStoryboard(options: OptimizeOptions, storyboard: Storyboard, exportSettings: ExportSettings | null): OptimizeResult
 static optimizeStoryboard(options: OptimizeStoryboardOptions): OptimizeResult
 ```
 
@@ -99,6 +99,6 @@ A live-model optimization/export request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `options` | `OptimizeOptionsInput` | yes | The optimization options. |
+| `options` | `OptimizeOptions` | yes | The optimization options. |
 | `storyboard` | `Storyboard` | yes | The storyboard model (`Generator.storyboard` shape). |
-| `exportSettings` | `ExportSettingsInput | null` | no | Optional writer/export settings for the optimized `.osb` text. |
+| `exportSettings` | `ExportSettings | null` | no | Optional writer/export settings for the optimized `.osb` text. |

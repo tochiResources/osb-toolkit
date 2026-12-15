@@ -1,11 +1,11 @@
 from __future__ import annotations
 
 from ....api.text_api import TextAPI
-from ....models.glyph_atlas_input import GlyphAtlasInput
-from ....models.node3d_input import Node3dInput
+from ....models.glyph_atlas import GlyphAtlas
+from ....models.node3d import Node3d
 from ....models.text_layout_request import TextLayoutRequest
 from ....models.text_layout_result import TextLayoutResult
-from ....models.text_options_input import TextOptionsInput
+from ....models.text_options import TextOptions
 from ...options import TextLayoutOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
@@ -26,7 +26,7 @@ class Text:
 
     @overload
     @classmethod
-    def layout(cls, atlas: GlyphAtlasInput, text: str) -> TextLayoutResult:
+    def layout(cls, atlas: GlyphAtlas, text: str) -> TextLayoutResult:
         """Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
         Args:
@@ -40,7 +40,7 @@ class Text:
 
     @overload
     @classmethod
-    def layout(cls, atlas: GlyphAtlasInput, text: str, layoutOptions: Optional[TextOptionsInput]) -> TextLayoutResult:
+    def layout(cls, atlas: GlyphAtlas, text: str, layoutOptions: Optional[TextOptions]) -> TextLayoutResult:
         """Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
         Args:
@@ -78,7 +78,7 @@ class Text:
 
     @overload
     @classmethod
-    def plane(cls, atlas: GlyphAtlasInput, text: str) -> Node3dInput:
+    def plane(cls, atlas: GlyphAtlas, text: str) -> Node3d:
         """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         Args:
@@ -92,7 +92,7 @@ class Text:
 
     @overload
     @classmethod
-    def plane(cls, atlas: GlyphAtlasInput, text: str, layoutOptions: Optional[TextOptionsInput]) -> Node3dInput:
+    def plane(cls, atlas: GlyphAtlas, text: str, layoutOptions: Optional[TextOptions]) -> Node3d:
         """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         Args:
@@ -107,7 +107,7 @@ class Text:
 
     @overload
     @classmethod
-    def plane(cls, options: TextLayoutOptions) -> Node3dInput:
+    def plane(cls, options: TextLayoutOptions) -> Node3d:
         """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         Args:
@@ -119,7 +119,7 @@ class Text:
         ...
 
     @classmethod
-    def plane(cls, *args: object, **kwargs: object) -> Node3dInput:
+    def plane(cls, *args: object, **kwargs: object) -> Node3d:
         """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         Returns:

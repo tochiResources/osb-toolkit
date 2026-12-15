@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="child">The node to append. (required).</param>
         /// <param name="scene">The scene to update. (required).</param>
-        public Scene2dAddChildRequest(Node2dInput child = default, Scene2dInput scene = default)
+        public Scene2dAddChildRequest(Node2d child = default, Scene2d scene = default)
         {
             // to ensure "child" is required (not null)
             if (child == null)
@@ -65,14 +65,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The node to append.</value>
         [DataMember(Name = "child", IsRequired = true, EmitDefaultValue = true)]
-        public Node2dInput Child { get; set; }
+        public Node2d Child { get; set; }
 
         /// <summary>
         /// The scene to update.
         /// </summary>
         /// <value>The scene to update.</value>
         [DataMember(Name = "scene", IsRequired = true, EmitDefaultValue = true)]
-        public Scene2dInput Scene { get; set; }
+        public Scene2d Scene { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

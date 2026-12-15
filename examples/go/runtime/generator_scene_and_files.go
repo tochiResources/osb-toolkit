@@ -58,7 +58,7 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		imported, _, err := sb.ImportOsb(ctx, options.TextOptions{
+		imported, _, err := sb.ImportOsb(ctx, options.TextRequestOptions{
 			Text: "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n",
 		})
 		if err != nil {

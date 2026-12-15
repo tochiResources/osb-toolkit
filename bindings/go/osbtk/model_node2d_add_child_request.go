@@ -22,9 +22,9 @@ var _ MappedNullable = &Node2dAddChildRequest{}
 // Node2dAddChildRequest Append a child node to a 2D group node and return the updated node.
 type Node2dAddChildRequest struct {
 	// The child to append.
-	Child Node2dInput `json:"child"`
+	Child Node2d `json:"child"`
 	// The node to update.
-	Node Node2dInput `json:"node"`
+	Node Node2d `json:"node"`
 }
 
 type _Node2dAddChildRequest Node2dAddChildRequest
@@ -33,7 +33,7 @@ type _Node2dAddChildRequest Node2dAddChildRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewNode2dAddChildRequest(child Node2dInput, node Node2dInput) *Node2dAddChildRequest {
+func NewNode2dAddChildRequest(child Node2d, node Node2d) *Node2dAddChildRequest {
 	this := Node2dAddChildRequest{}
 	this.Child = child
 	this.Node = node
@@ -49,9 +49,9 @@ func NewNode2dAddChildRequestWithDefaults() *Node2dAddChildRequest {
 }
 
 // GetChild returns the Child field value
-func (o *Node2dAddChildRequest) GetChild() Node2dInput {
+func (o *Node2dAddChildRequest) GetChild() Node2d {
 	if o == nil {
-		var ret Node2dInput
+		var ret Node2d
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *Node2dAddChildRequest) GetChild() Node2dInput {
 
 // GetChildOk returns a tuple with the Child field value
 // and a boolean to check if the value has been set.
-func (o *Node2dAddChildRequest) GetChildOk() (*Node2dInput, bool) {
+func (o *Node2dAddChildRequest) GetChildOk() (*Node2d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,14 +68,14 @@ func (o *Node2dAddChildRequest) GetChildOk() (*Node2dInput, bool) {
 }
 
 // SetChild sets field value
-func (o *Node2dAddChildRequest) SetChild(v Node2dInput) {
+func (o *Node2dAddChildRequest) SetChild(v Node2d) {
 	o.Child = v
 }
 
 // GetNode returns the Node field value
-func (o *Node2dAddChildRequest) GetNode() Node2dInput {
+func (o *Node2dAddChildRequest) GetNode() Node2d {
 	if o == nil {
-		var ret Node2dInput
+		var ret Node2d
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *Node2dAddChildRequest) GetNode() Node2dInput {
 
 // GetNodeOk returns a tuple with the Node field value
 // and a boolean to check if the value has been set.
-func (o *Node2dAddChildRequest) GetNodeOk() (*Node2dInput, bool) {
+func (o *Node2dAddChildRequest) GetNodeOk() (*Node2d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *Node2dAddChildRequest) GetNodeOk() (*Node2dInput, bool) {
 }
 
 // SetNode sets field value
-func (o *Node2dAddChildRequest) SetNode(v Node2dInput) {
+func (o *Node2dAddChildRequest) SetNode(v Node2d) {
 	o.Node = v
 }
 

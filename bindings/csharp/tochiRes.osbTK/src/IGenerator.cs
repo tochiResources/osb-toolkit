@@ -38,28 +38,28 @@ public interface IGenerator : IDisposable
     Client.Runtime.Sprite GetSprite(string name);
 
     /// <summary>Finds a generated line node by index.</summary>
-    Node3dInput GetLine(int index);
+    Node3d GetLine(int index);
 
     /// <summary>Finds a generated line node by name.</summary>
-    Node3dInput GetLine(string name);
+    Node3d GetLine(string name);
 
     /// <summary>Finds a generated triangle node by index.</summary>
-    Node3dInput GetTriangle(int index);
+    Node3d GetTriangle(int index);
 
     /// <summary>Finds a generated triangle node by name.</summary>
-    Node3dInput GetTriangle(string name);
+    Node3d GetTriangle(string name);
 
     /// <summary>Finds a generated mesh node by index.</summary>
-    Node3dInput GetMesh(int index);
+    Node3d GetMesh(int index);
 
     /// <summary>Finds a generated mesh node by name.</summary>
-    Node3dInput GetMesh(string name);
+    Node3d GetMesh(string name);
 
     /// <summary>Finds a generator scene by index.</summary>
-    SceneInput GetScene(int index);
+    Scene GetScene(int index);
 
     /// <summary>Finds a generator scene by name.</summary>
-    SceneInput GetScene(string name);
+    Scene GetScene(string name);
 
     /// <summary>Finds a generator or scene camera by index.</summary>
     SceneCameraValue GetCamera(int index);

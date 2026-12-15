@@ -10,7 +10,7 @@ import moe.tochi.osbtk.client.GeneratorContextOptions;
 import moe.tochi.osbtk.client.GetFftOptions;
 import moe.tochi.osbtk.client.RandomIntOptions;
 import moe.tochi.osbtk.client.RandomOptions;
-import moe.tochi.osbtk.client.TextOptions;
+import moe.tochi.osbtk.client.TextRequestOptions;
 import moe.tochi.osbtk.model.FftResult;
 import moe.tochi.osbtk.model.GeneratorContextInfo;
 import moe.tochi.osbtk.model.IntResult;
@@ -47,7 +47,7 @@ public final class GeneratorContext {
                                                         .build());
                         GeneratorContextInfo info = sb.contextInfo();
                         sb.log("runtime example");
-                        sb.log(TextOptions.builder().text("second line").build());
+                        sb.log(TextRequestOptions.builder().text("second line").build());
                         String logText = sb.logText();
                         sb.setLog("reset");
                         sb.addDependency("dep.txt");

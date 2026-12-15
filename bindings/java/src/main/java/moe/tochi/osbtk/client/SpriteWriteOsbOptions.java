@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.ExportSettingsInput;
+import moe.tochi.osbtk.model.ExportSettings;
 import java.util.List;
 
 /**
@@ -10,7 +10,7 @@ public final class SpriteWriteOsbOptions {
     /**
      * Optional writer/export settings.
      */
-    public final ExportSettingsInput exportSettings;
+    public final ExportSettings exportSettings;
 
     private SpriteWriteOsbOptions(Builder builder) {
         this.exportSettings = builder.exportSettings;
@@ -29,12 +29,12 @@ public final class SpriteWriteOsbOptions {
      * Builder for {@link SpriteWriteOsbOptions}.
      */
     public static final class Builder {
-        private ExportSettingsInput exportSettings;
+        private ExportSettings exportSettings;
 
         /**
          * Optional writer/export settings.
          */
-        public Builder exportSettings(ExportSettingsInput value) {
+        public Builder exportSettings(ExportSettings value) {
             this.exportSettings = value;
             return this;
         }

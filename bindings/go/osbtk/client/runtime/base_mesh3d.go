@@ -21,7 +21,7 @@ func (c mesh3dBase) api() *osbtk.Mesh3dService {
 // options: Create a 3D mesh node with optional name, texture, origin and bitmap size.
 //
 // returns: A new 3D mesh node
-func (c mesh3dBase) Create(ctx context.Context, options osbClient.Mesh3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c mesh3dBase) Create(ctx context.Context, options osbClient.Mesh3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewMesh3dCreateRequest()
 	if options.Name != nil {
 		body.SetName(*options.Name)

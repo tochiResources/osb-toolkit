@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Node3d;
 import java.util.List;
 
 /**
@@ -10,7 +10,7 @@ public final class Object3dStateOptions {
     /**
      * The node to sample.
      */
-    public final Node3dInput node;
+    public final Node3d node;
     /**
      * The sample time in milliseconds.
      */
@@ -34,13 +34,13 @@ public final class Object3dStateOptions {
      * Builder for {@link Object3dStateOptions}.
      */
     public static final class Builder {
-        private Node3dInput node;
+        private Node3d node;
         private Double time;
 
         /**
          * The node to sample.
          */
-        public Builder node(Node3dInput value) {
+        public Builder node(Node3d value) {
             this.node = value;
             return this;
         }

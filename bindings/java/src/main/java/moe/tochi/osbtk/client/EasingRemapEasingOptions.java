@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.EasingSegmentInput;
+import moe.tochi.osbtk.model.EasingSegment;
 import java.util.List;
 
 /**
@@ -10,7 +10,7 @@ public final class EasingRemapEasingOptions {
     /**
      * The piecewise remap segments.
      */
-    public final List<EasingSegmentInput> segments;
+    public final List<EasingSegment> segments;
     /**
      * The normalized time.
      */
@@ -34,13 +34,13 @@ public final class EasingRemapEasingOptions {
      * Builder for {@link EasingRemapEasingOptions}.
      */
     public static final class Builder {
-        private List<EasingSegmentInput> segments;
+        private List<EasingSegment> segments;
         private Double t;
 
         /**
          * The piecewise remap segments.
          */
-        public Builder segments(List<EasingSegmentInput> value) {
+        public Builder segments(List<EasingSegment> value) {
             this.segments = value;
             return this;
         }

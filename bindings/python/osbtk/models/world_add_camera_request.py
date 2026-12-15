@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from osbtk.models.scene_camera_value import SceneCameraValue
-from osbtk.models.world_input import WorldInput
+from osbtk.models.world import World
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class WorldAddCameraRequest(BaseModel):
     Wire request for `World.addCamera` with its payload fields.
     """ # noqa: E501
     camera: SceneCameraValue = Field(description="The camera to add.")
-    world: WorldInput = Field(description="The world to update.")
+    world: World = Field(description="The world to update.")
     __properties: ClassVar[List[str]] = ["camera", "world"]
 
     model_config = ConfigDict(
@@ -91,7 +91,7 @@ class WorldAddCameraRequest(BaseModel):
 
         _obj = cls.model_validate({
             "camera": SceneCameraValue.from_dict(obj["camera"]) if obj.get("camera") is not None else None,
-            "world": WorldInput.from_dict(obj["world"]) if obj.get("world") is not None else None
+            "world": World.from_dict(obj["world"]) if obj.get("world") is not None else None
         })
         return _obj
 

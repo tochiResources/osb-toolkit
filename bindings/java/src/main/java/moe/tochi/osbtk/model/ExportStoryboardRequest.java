@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.ExportSettingsInput;
+import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.Storyboard;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -57,7 +57,7 @@ public class ExportStoryboardRequest {
   public static final String SERIALIZED_NAME_EXPORT_SETTINGS = "exportSettings";
   @SerializedName(SERIALIZED_NAME_EXPORT_SETTINGS)
   @javax.annotation.Nullable
-  private ExportSettingsInput exportSettings;
+  private ExportSettings exportSettings;
 
   public static final String SERIALIZED_NAME_STORYBOARD = "storyboard";
   @SerializedName(SERIALIZED_NAME_STORYBOARD)
@@ -67,7 +67,7 @@ public class ExportStoryboardRequest {
   public ExportStoryboardRequest() {
   }
 
-  public ExportStoryboardRequest exportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+  public ExportStoryboardRequest exportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
     this.exportSettings = exportSettings;
     return this;
   }
@@ -77,11 +77,11 @@ public class ExportStoryboardRequest {
    * @return exportSettings
    */
   @javax.annotation.Nullable
-  public ExportSettingsInput getExportSettings() {
+  public ExportSettings getExportSettings() {
     return exportSettings;
   }
 
-  public void setExportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+  public void setExportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
     this.exportSettings = exportSettings;
   }
 
@@ -195,7 +195,7 @@ public class ExportStoryboardRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `exportSettings`
       if (jsonObj.get("exportSettings") != null && !jsonObj.get("exportSettings").isJsonNull()) {
-        ExportSettingsInput.validateJsonElement(jsonObj.get("exportSettings"));
+        ExportSettings.validateJsonElement(jsonObj.get("exportSettings"));
       }
       // validate the required field `storyboard`
       Storyboard.validateJsonElement(jsonObj.get("storyboard"));

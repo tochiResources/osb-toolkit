@@ -48,8 +48,8 @@ func main() {
 		panic(err)
 	}
 
-	scene := osbtk.Scene3dInput{
-		Nodes:  []osbtk.Node3dInput{*node},
+	scene := osbtk.Scene3d{
+		Nodes:  []osbtk.Node3d{*node},
 		Camera: camera,
 	}
 	withSprite, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: sprite.GetNode3d(), Scene: scene})

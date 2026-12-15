@@ -56,8 +56,8 @@ fn drives_the_osb_client_core_and_library_clients() {
 #[test]
 fn embeds_a_2d_scene_in_a_3d_scene() {
     let _client = Client::new();
-    let sprite = models::Node2dInput {
-        sprite: Some(Some(Box::new(models::Sprite2dInput {
+    let sprite = models::Node2d {
+        sprite: Some(Some(Box::new(models::Sprite2d {
             texture_path: "sb/2d.png".to_string(),
             origin: models::OsbOrigin::Centre,
             ..Default::default()
@@ -66,23 +66,23 @@ fn embeds_a_2d_scene_in_a_3d_scene() {
     };
     let scene2d = Scene2d::add_child(Scene2dAddChildOptions {
         child: sprite,
-        scene: models::Scene2dInput::default(),
+        scene: models::Scene2d::default(),
     })
     .unwrap();
-    let scene3d = models::Scene3dInput {
-        nodes: vec![models::Node3dInput {
+    let scene3d = models::Scene3d {
+        nodes: vec![models::Node3d {
             sprite: Some("sb/3d.png".to_string()),
             scene2d: Some(Some(Box::new(scene2d))),
             ..Default::default()
         }],
-        camera: Some(Box::new(models::Camera3dInput {
+        camera: Some(Box::new(models::Camera3d {
             position: Some(vec![models::Keyframe3 {
                 time: 0.0,
                 value: vec![0.0, 0.0, 5.0],
             }]),
             ..Default::default()
         })),
-        options: Some(Box::new(models::BakeOptionsInput {
+        options: Some(Box::new(models::BakeOptions {
             end_time: Some(Some(0.0)),
             ..Default::default()
         })),
@@ -107,7 +107,7 @@ fn builds_a_3d_scene_with_value_ops() {
     })
     .unwrap();
     assert!(node.sprite.is_none());
-    let sprite = models::Node3dInput {
+    let sprite = models::Node3d {
         kind: Some(Some(models::Node3dKind::Sprite)),
         sprite: Some("sb/dot.png".to_string()),
         origin: Some(Some(4)),
@@ -115,18 +115,18 @@ fn builds_a_3d_scene_with_value_ops() {
     };
     let scene = Scene3d::add_child(Scene3dAddChildOptions {
         child: sprite,
-        scene: models::Scene3dInput::default(),
+        scene: models::Scene3d::default(),
     })
     .unwrap();
-    let scene = models::Scene3dInput {
-        camera: Some(Box::new(models::Camera3dInput {
+    let scene = models::Scene3d {
+        camera: Some(Box::new(models::Camera3d {
             position: Some(vec![models::Keyframe3 {
                 time: 0.0,
                 value: vec![0.0, 0.0, 5.0],
             }]),
             ..Default::default()
         })),
-        options: Some(Box::new(models::BakeOptionsInput {
+        options: Some(Box::new(models::BakeOptions {
             end_time: Some(Some(0.0)),
             ..Default::default()
         })),
@@ -234,8 +234,8 @@ fn builds_a_2d_scene_with_value_ops() {
         layer: None,
     })
     .unwrap();
-    let sprite = models::Node2dInput {
-        sprite: Some(Some(Box::new(models::Sprite2dInput {
+    let sprite = models::Node2d {
+        sprite: Some(Some(Box::new(models::Sprite2d {
             texture_path: "sb/dot.png".to_string(),
             origin: models::OsbOrigin::Centre,
             ..Default::default()
@@ -266,7 +266,7 @@ fn builds_a_2d_scene_with_value_ops() {
     assert!(mesh.mesh.is_some());
     let scene = Scene2d::add_child(Scene2dAddChildOptions {
         child: sprite,
-        scene: models::Scene2dInput {
+        scene: models::Scene2d {
             root: Some(Box::new(root)),
             ..Default::default()
         },
@@ -295,10 +295,10 @@ fn builds_a_2d_scene_with_value_ops() {
 #[test]
 fn bakes_a_typed_2d_scene() {
     let _client = Client::new();
-    let scene = models::Scene2dInput {
-        root: Some(Box::new(models::Node2dInput {
-            children: Some(vec![models::Node2dInput {
-                sprite: Some(Some(Box::new(models::Sprite2dInput {
+    let scene = models::Scene2d {
+        root: Some(Box::new(models::Node2d {
+            children: Some(vec![models::Node2d {
+                sprite: Some(Some(Box::new(models::Sprite2d {
                     texture_path: "sb/dot.png".to_string(),
                     origin: models::OsbOrigin::Centre,
                     ..Default::default()
@@ -617,17 +617,17 @@ fn drives_curve_fit_stroke_and_boolean() {
 #[test]
 fn bakes_typed_node_timelines() {
     let _client = Client::new();
-    let timeline = models::TransformTimeline2dInput {
-        position: Some(Box::new(models::TimelineInput {
-            clips: Some(vec![models::TimelineClipInput {
+    let timeline = models::TransformTimeline2d {
+        position: Some(Box::new(models::Timeline {
+            clips: Some(vec![models::TimelineClip {
                 start: Some(0.0),
                 keys: Some(vec![
-                    models::TimelineKeyInput {
+                    models::TimelineKey {
                         time: 0.0,
                         value: Some(vec![0.0, 0.0]),
                         easing: None,
                     },
-                    models::TimelineKeyInput {
+                    models::TimelineKey {
                         time: 100.0,
                         value: Some(vec![50.0, 0.0]),
                         easing: None,
@@ -638,11 +638,11 @@ fn bakes_typed_node_timelines() {
         })),
         ..Default::default()
     };
-    let scene = models::Scene2dInput {
-        root: Some(Box::new(models::Node2dInput {
+    let scene = models::Scene2d {
+        root: Some(Box::new(models::Node2d {
             timeline: Some(Some(Box::new(timeline))),
-            children: Some(vec![models::Node2dInput {
-                sprite: Some(Some(Box::new(models::Sprite2dInput {
+            children: Some(vec![models::Node2d {
+                sprite: Some(Some(Box::new(models::Sprite2d {
                     texture_path: "sb/dot.png".to_string(),
                     ..Default::default()
                 }))),

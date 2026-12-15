@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../runtime';
 import type { Object2dAPI } from '../../../api/Object2dAPI';
-import type { Node2dInput } from '../../../models/Node2dInput';
+import type { Node2d } from '../../../models/Node2d';
 import type { Object2dState } from '../../../models/Object2dState';
 import type { Node2dAddChildOptions, Object2dStateOptions } from '../../options';
 import { isNode2dAddChildOptions, isObject2dStateOptions } from '../../options';
@@ -27,7 +27,7 @@ export class Object2d {
      *
      * @returns The updated 2D node
      */
-    static async addChild(child: Node2dInput, node: Node2dInput): Promise<Node2dInput>;
+    static async addChild(child: Node2d, node: Node2d): Promise<Node2d>;
     /**
      * Append a child to a 2D object node and return the updated node.
      *
@@ -35,7 +35,7 @@ export class Object2d {
      *
      * @returns The updated 2D node
      */
-    static async addChild(options: Node2dAddChildOptions): Promise<Node2dInput>;
+    static async addChild(options: Node2dAddChildOptions): Promise<Node2d>;
     /**
      * Append a child to a 2D object node and return the updated node.
      *
@@ -43,7 +43,7 @@ export class Object2d {
      *
      * @returns The updated 2D node
      */
-    static async addChild(optionsOrChild?: Node2dAddChildOptions | Node2dInput, node?: Node2dInput): Promise<Node2dInput> {
+    static async addChild(optionsOrChild?: Node2dAddChildOptions | Node2d, node?: Node2d): Promise<Node2d> {
         const options: Node2dAddChildOptions = isNode2dAddChildOptions(optionsOrChild)
             ? optionsOrChild
             : ({ child: optionsOrChild, node: node } as Node2dAddChildOptions);
@@ -58,7 +58,7 @@ export class Object2d {
      *
      * @returns The sampled 2D object state
      */
-    static async stateAt(node: Node2dInput, time: number): Promise<Object2dState>;
+    static async stateAt(node: Node2d, time: number): Promise<Object2dState>;
     /**
      * Sample a 2D object node's transform, opacity and color state at a time.
      *
@@ -74,7 +74,7 @@ export class Object2d {
      *
      * @returns The sampled 2D object state
      */
-    static async stateAt(optionsOrNode?: Object2dStateOptions | Node2dInput, time?: number): Promise<Object2dState> {
+    static async stateAt(optionsOrNode?: Object2dStateOptions | Node2d, time?: number): Promise<Object2dState> {
         const options: Object2dStateOptions = isObject2dStateOptions(optionsOrNode)
             ? optionsOrNode
             : ({ node: optionsOrNode, time: time } as Object2dStateOptions);

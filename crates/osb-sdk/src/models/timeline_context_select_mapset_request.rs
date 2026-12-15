@@ -19,14 +19,14 @@ pub struct TimelineContextSelectMapsetRequest {
     pub name: String,
     /// The timeline to update.
     #[serde(rename = "timeline")]
-    pub timeline: Box<models::TimelineContextInput>,
+    pub timeline: Box<models::TimelineContext>,
 }
 
 impl TimelineContextSelectMapsetRequest {
     /// Wire request for `TimelineContext.selectMapset` with its payload fields.
     pub fn new(
         name: String,
-        timeline: models::TimelineContextInput,
+        timeline: models::TimelineContext,
     ) -> TimelineContextSelectMapsetRequest {
         TimelineContextSelectMapsetRequest {
             name,

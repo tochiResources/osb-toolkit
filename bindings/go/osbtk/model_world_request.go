@@ -22,7 +22,7 @@ var _ MappedNullable = &WorldRequest{}
 // WorldRequest A world inspection request.
 type WorldRequest struct {
 	// The world to inspect.
-	World WorldInput `json:"world"`
+	World World `json:"world"`
 }
 
 type _WorldRequest WorldRequest
@@ -31,7 +31,7 @@ type _WorldRequest WorldRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorldRequest(world WorldInput) *WorldRequest {
+func NewWorldRequest(world World) *WorldRequest {
 	this := WorldRequest{}
 	this.World = world
 	return &this
@@ -46,9 +46,9 @@ func NewWorldRequestWithDefaults() *WorldRequest {
 }
 
 // GetWorld returns the World field value
-func (o *WorldRequest) GetWorld() WorldInput {
+func (o *WorldRequest) GetWorld() World {
 	if o == nil {
-		var ret WorldInput
+		var ret World
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *WorldRequest) GetWorld() WorldInput {
 
 // GetWorldOk returns a tuple with the World field value
 // and a boolean to check if the value has been set.
-func (o *WorldRequest) GetWorldOk() (*WorldInput, bool) {
+func (o *WorldRequest) GetWorldOk() (*World, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +65,7 @@ func (o *WorldRequest) GetWorldOk() (*WorldInput, bool) {
 }
 
 // SetWorld sets field value
-func (o *WorldRequest) SetWorld(v WorldInput) {
+func (o *WorldRequest) SetWorld(v World) {
 	o.World = v
 }
 

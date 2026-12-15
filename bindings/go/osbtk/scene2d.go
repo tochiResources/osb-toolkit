@@ -143,7 +143,7 @@ func (r Scene2dAPIAddCameraRequest) Scene2dAddCameraRequest(scene2dAddCameraRequ
 	return r
 }
 
-func (r Scene2dAPIAddCameraRequest) Execute() (*Scene2dInput, *http.Response, error) {
+func (r Scene2dAPIAddCameraRequest) Execute() (*Scene2d, *http.Response, error) {
 	return r.ApiService.addCameraExecute(r)
 }
 
@@ -164,13 +164,13 @@ func (a *Scene2dService) AddCamera(ctx context.Context) Scene2dAPIAddCameraReque
 
 // Execute executes the request
 //
-//	@return Scene2dInput
-func (a *Scene2dService) addCameraExecute(r Scene2dAPIAddCameraRequest) (*Scene2dInput, *http.Response, error) {
+//	@return Scene2d
+func (a *Scene2dService) addCameraExecute(r Scene2dAPIAddCameraRequest) (*Scene2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Scene2dInput
+		localVarReturnValue *Scene2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.AddCamera")
@@ -254,7 +254,7 @@ func (r Scene2dAPIAddChildRequest) Scene2dAddChildRequest(scene2dAddChildRequest
 	return r
 }
 
-func (r Scene2dAPIAddChildRequest) Execute() (*Scene2dInput, *http.Response, error) {
+func (r Scene2dAPIAddChildRequest) Execute() (*Scene2d, *http.Response, error) {
 	return r.ApiService.addChildExecute(r)
 }
 
@@ -275,13 +275,13 @@ func (a *Scene2dService) AddChild(ctx context.Context) Scene2dAPIAddChildRequest
 
 // Execute executes the request
 //
-//	@return Scene2dInput
-func (a *Scene2dService) addChildExecute(r Scene2dAPIAddChildRequest) (*Scene2dInput, *http.Response, error) {
+//	@return Scene2d
+func (a *Scene2dService) addChildExecute(r Scene2dAPIAddChildRequest) (*Scene2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Scene2dInput
+		localVarReturnValue *Scene2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.AddChild")
@@ -365,7 +365,7 @@ func (r Scene2dAPIAddTimelineRequest) Scene2dAddTimelineRequest(scene2dAddTimeli
 	return r
 }
 
-func (r Scene2dAPIAddTimelineRequest) Execute() (*Scene2dInput, *http.Response, error) {
+func (r Scene2dAPIAddTimelineRequest) Execute() (*Scene2d, *http.Response, error) {
 	return r.ApiService.addTimelineExecute(r)
 }
 
@@ -386,13 +386,13 @@ func (a *Scene2dService) AddTimeline(ctx context.Context) Scene2dAPIAddTimelineR
 
 // Execute executes the request
 //
-//	@return Scene2dInput
-func (a *Scene2dService) addTimelineExecute(r Scene2dAPIAddTimelineRequest) (*Scene2dInput, *http.Response, error) {
+//	@return Scene2d
+func (a *Scene2dService) addTimelineExecute(r Scene2dAPIAddTimelineRequest) (*Scene2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Scene2dInput
+		localVarReturnValue *Scene2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.AddTimeline")
@@ -470,7 +470,7 @@ type Scene2dAPICreateCameraRequest struct {
 	ApiService *Scene2dService
 }
 
-func (r Scene2dAPICreateCameraRequest) Execute() (*Camera2dInput, *http.Response, error) {
+func (r Scene2dAPICreateCameraRequest) Execute() (*Camera2d, *http.Response, error) {
 	return r.ApiService.createCameraExecute(r)
 }
 
@@ -491,13 +491,13 @@ func (a *Scene2dService) CreateCamera(ctx context.Context) Scene2dAPICreateCamer
 
 // Execute executes the request
 //
-//	@return Camera2dInput
-func (a *Scene2dService) createCameraExecute(r Scene2dAPICreateCameraRequest) (*Camera2dInput, *http.Response, error) {
+//	@return Camera2d
+func (a *Scene2dService) createCameraExecute(r Scene2dAPICreateCameraRequest) (*Camera2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Camera2dInput
+		localVarReturnValue *Camera2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.CreateCamera")
@@ -576,7 +576,7 @@ func (r Scene2dAPICreateNodeRequest) Scene2dCreateNodeRequest(scene2dCreateNodeR
 	return r
 }
 
-func (r Scene2dAPICreateNodeRequest) Execute() (*Node2dInput, *http.Response, error) {
+func (r Scene2dAPICreateNodeRequest) Execute() (*Node2d, *http.Response, error) {
 	return r.ApiService.createNodeExecute(r)
 }
 
@@ -597,13 +597,13 @@ func (a *Scene2dService) CreateNode(ctx context.Context) Scene2dAPICreateNodeReq
 
 // Execute executes the request
 //
-//	@return Node2dInput
-func (a *Scene2dService) createNodeExecute(r Scene2dAPICreateNodeRequest) (*Node2dInput, *http.Response, error) {
+//	@return Node2d
+func (a *Scene2dService) createNodeExecute(r Scene2dAPICreateNodeRequest) (*Node2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node2dInput
+		localVarReturnValue *Node2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene2dService.CreateNode")

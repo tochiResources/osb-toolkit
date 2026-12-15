@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { WorldInput } from './WorldInput';
+import type { World } from './World';
 import {
-    WorldInputFromJSON,
-    WorldInputFromJSONTyped,
-    WorldInputToJSON,
-    WorldInputToJSONTyped,
-} from './WorldInput';
+    WorldFromJSON,
+    WorldFromJSONTyped,
+    WorldToJSON,
+    WorldToJSONTyped,
+} from './World';
 
 /**
  * An optional world result (the generator runtime has zero or one world).
@@ -30,7 +30,7 @@ export interface OptionalWorldResult {
     /**
      * The generator's world, if one was created.
      */
-    world?: WorldInput | null;
+    world?: World | null;
 }
 
 /**
@@ -56,7 +56,7 @@ export function OptionalWorldResultFromJSONTyped(json: any, ignoreDiscriminator:
     }
     return {
         
-        'world': json['world'] === undefined ? undefined : json['world'] === null ? null : WorldInputFromJSON(json['world']),
+        'world': json['world'] === undefined ? undefined : json['world'] === null ? null : WorldFromJSON(json['world']),
     };
 }
 
@@ -77,7 +77,7 @@ export function OptionalWorldResultToJSONTyped(value?: OptionalWorldResult | nul
 
     return {
         
-        'world': WorldInputToJSON(value['world']),
+        'world': WorldToJSON(value['world']),
     };
 }
 

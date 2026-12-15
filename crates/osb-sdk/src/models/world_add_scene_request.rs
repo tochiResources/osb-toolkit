@@ -16,15 +16,15 @@ use serde::{Deserialize, Serialize};
 pub struct WorldAddSceneRequest {
     /// The scene to add.
     #[serde(rename = "scene")]
-    pub scene: Box<models::SceneInput>,
+    pub scene: Box<models::Scene>,
     /// The world to update.
     #[serde(rename = "world")]
-    pub world: Box<models::WorldInput>,
+    pub world: Box<models::World>,
 }
 
 impl WorldAddSceneRequest {
     /// Wire request for `World.addScene` with its payload fields.
-    pub fn new(scene: models::SceneInput, world: models::WorldInput) -> WorldAddSceneRequest {
+    pub fn new(scene: models::Scene, world: models::World) -> WorldAddSceneRequest {
         WorldAddSceneRequest {
             scene: Box::new(scene),
             world: Box::new(world),

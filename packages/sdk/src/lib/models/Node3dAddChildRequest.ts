@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Node3dInput } from './Node3dInput';
+import type { Node3d } from './Node3d';
 import {
-    Node3dInputFromJSON,
-    Node3dInputFromJSONTyped,
-    Node3dInputToJSON,
-    Node3dInputToJSONTyped,
-} from './Node3dInput';
+    Node3dFromJSON,
+    Node3dFromJSONTyped,
+    Node3dToJSON,
+    Node3dToJSONTyped,
+} from './Node3d';
 
 /**
  * Append a child node to a 3D group node and return the updated node.
@@ -30,11 +30,11 @@ export interface Node3dAddChildRequest {
     /**
      * The child to append.
      */
-    child: Node3dInput;
+    child: Node3d;
     /**
      * The node to update.
      */
-    node: Node3dInput;
+    node: Node3d;
 }
 
 /**
@@ -62,8 +62,8 @@ export function Node3dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'child': Node3dInputFromJSON(json['child']),
-        'node': Node3dInputFromJSON(json['node']),
+        'child': Node3dFromJSON(json['child']),
+        'node': Node3dFromJSON(json['node']),
     };
 }
 
@@ -84,8 +84,8 @@ export function Node3dAddChildRequestToJSONTyped(value?: Node3dAddChildRequest |
 
     return {
         
-        'child': Node3dInputToJSON(value['child']),
-        'node': Node3dInputToJSON(value['node']),
+        'child': Node3dToJSON(value['child']),
+        'node': Node3dToJSON(value['node']),
     };
 }
 

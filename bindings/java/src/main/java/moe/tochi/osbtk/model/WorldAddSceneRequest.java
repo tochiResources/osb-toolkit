@@ -21,8 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.SceneInput;
-import moe.tochi.osbtk.model.WorldInput;
+import moe.tochi.osbtk.model.Scene;
+import moe.tochi.osbtk.model.World;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -56,17 +56,17 @@ public class WorldAddSceneRequest {
   public static final String SERIALIZED_NAME_SCENE = "scene";
   @SerializedName(SERIALIZED_NAME_SCENE)
   @javax.annotation.Nonnull
-  private SceneInput scene;
+  private Scene scene;
 
   public static final String SERIALIZED_NAME_WORLD = "world";
   @SerializedName(SERIALIZED_NAME_WORLD)
   @javax.annotation.Nonnull
-  private WorldInput world;
+  private World world;
 
   public WorldAddSceneRequest() {
   }
 
-  public WorldAddSceneRequest scene(@javax.annotation.Nonnull SceneInput scene) {
+  public WorldAddSceneRequest scene(@javax.annotation.Nonnull Scene scene) {
     this.scene = scene;
     return this;
   }
@@ -76,16 +76,16 @@ public class WorldAddSceneRequest {
    * @return scene
    */
   @javax.annotation.Nonnull
-  public SceneInput getScene() {
+  public Scene getScene() {
     return scene;
   }
 
-  public void setScene(@javax.annotation.Nonnull SceneInput scene) {
+  public void setScene(@javax.annotation.Nonnull Scene scene) {
     this.scene = scene;
   }
 
 
-  public WorldAddSceneRequest world(@javax.annotation.Nonnull WorldInput world) {
+  public WorldAddSceneRequest world(@javax.annotation.Nonnull World world) {
     this.world = world;
     return this;
   }
@@ -95,11 +95,11 @@ public class WorldAddSceneRequest {
    * @return world
    */
   @javax.annotation.Nonnull
-  public WorldInput getWorld() {
+  public World getWorld() {
     return world;
   }
 
-  public void setWorld(@javax.annotation.Nonnull WorldInput world) {
+  public void setWorld(@javax.annotation.Nonnull World world) {
     this.world = world;
   }
 
@@ -182,9 +182,9 @@ public class WorldAddSceneRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `scene`
-      SceneInput.validateJsonElement(jsonObj.get("scene"));
+      Scene.validateJsonElement(jsonObj.get("scene"));
       // validate the required field `world`
-      WorldInput.validateJsonElement(jsonObj.get("world"));
+      World.validateJsonElement(jsonObj.get("world"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

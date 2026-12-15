@@ -20,13 +20,13 @@ import {
     SceneKindToJSON,
     SceneKindToJSONTyped,
 } from './SceneKind';
-import type { WorldSpaceInput } from './WorldSpaceInput';
+import type { WorldSpace } from './WorldSpace';
 import {
-    WorldSpaceInputFromJSON,
-    WorldSpaceInputFromJSONTyped,
-    WorldSpaceInputToJSON,
-    WorldSpaceInputToJSONTyped,
-} from './WorldSpaceInput';
+    WorldSpaceFromJSON,
+    WorldSpaceFromJSONTyped,
+    WorldSpaceToJSON,
+    WorldSpaceToJSONTyped,
+} from './WorldSpace';
 
 /**
  * Wire request for `World.create` / `Generator.createWorld` with its payload fields.
@@ -45,7 +45,7 @@ export interface WorldCreateRequest {
     /**
      * The world space configuration.
      */
-    space?: WorldSpaceInput | null;
+    space?: WorldSpace | null;
 }
 
 
@@ -75,7 +75,7 @@ export function WorldCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: 
         
         'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : SceneKindFromJSON(json['kind']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
-        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : WorldSpaceInputFromJSON(json['space']),
+        'space': json['space'] === undefined ? undefined : json['space'] === null ? null : WorldSpaceFromJSON(json['space']),
     };
 }
 
@@ -98,7 +98,7 @@ export function WorldCreateRequestToJSONTyped(value?: WorldCreateRequest | null,
         
         'kind': SceneKindToJSON(value['kind']),
         'name': value['name'],
-        'space': WorldSpaceInputToJSON(value['space']),
+        'space': WorldSpaceToJSON(value['space']),
     };
 }
 

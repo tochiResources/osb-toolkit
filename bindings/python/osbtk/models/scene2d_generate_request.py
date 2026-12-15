@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.scene2d_input import Scene2dInput
+from osbtk.models.scene2d import Scene2d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +28,7 @@ class Scene2dGenerateRequest(BaseModel):
     """
     A `Scene2d.generate` request: a plain 2D scene.
     """ # noqa: E501
-    input: Scene2dInput = Field(description="The 2D scene.")
+    input: Scene2d = Field(description="The 2D scene.")
     __properties: ClassVar[List[str]] = ["input"]
 
     model_config = ConfigDict(
@@ -85,7 +85,7 @@ class Scene2dGenerateRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "input": Scene2dInput.from_dict(obj["input"]) if obj.get("input") is not None else None
+            "input": Scene2d.from_dict(obj["input"]) if obj.get("input") is not None else None
         })
         return _obj
 

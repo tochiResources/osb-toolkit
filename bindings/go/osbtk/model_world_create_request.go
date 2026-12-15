@@ -24,7 +24,7 @@ type WorldCreateRequest struct {
 	// An optional label for the world.
 	Name NullableString `json:"name,omitempty"`
 	// The world space configuration.
-	Space NullableWorldSpaceInput `json:"space,omitempty"`
+	Space NullableWorldSpace `json:"space,omitempty"`
 }
 
 // NewWorldCreateRequest instantiates a new WorldCreateRequest object
@@ -131,9 +131,9 @@ func (o *WorldCreateRequest) UnsetName() {
 }
 
 // GetSpace returns the Space field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *WorldCreateRequest) GetSpace() WorldSpaceInput {
+func (o *WorldCreateRequest) GetSpace() WorldSpace {
 	if o == nil || IsNil(o.Space.Get()) {
-		var ret WorldSpaceInput
+		var ret WorldSpace
 		return ret
 	}
 	return *o.Space.Get()
@@ -142,7 +142,7 @@ func (o *WorldCreateRequest) GetSpace() WorldSpaceInput {
 // GetSpaceOk returns a tuple with the Space field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *WorldCreateRequest) GetSpaceOk() (*WorldSpaceInput, bool) {
+func (o *WorldCreateRequest) GetSpaceOk() (*WorldSpace, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -158,8 +158,8 @@ func (o *WorldCreateRequest) HasSpace() bool {
 	return false
 }
 
-// SetSpace gets a reference to the given NullableWorldSpaceInput and assigns it to the Space field.
-func (o *WorldCreateRequest) SetSpace(v WorldSpaceInput) {
+// SetSpace gets a reference to the given NullableWorldSpace and assigns it to the Space field.
+func (o *WorldCreateRequest) SetSpace(v WorldSpace) {
 	o.Space.Set(&v)
 }
 

@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import moe.tochi.osbtk.model.ColorStopInput;
+import moe.tochi.osbtk.model.ColorStop;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -83,7 +83,7 @@ public class ColorGradientChannelRequest {
   public static final String SERIALIZED_NAME_STOPS = "stops";
   @SerializedName(SERIALIZED_NAME_STOPS)
   @javax.annotation.Nonnull
-  private List<ColorStopInput> stops = new ArrayList<>();
+  private List<ColorStop> stops = new ArrayList<>();
 
   public ColorGradientChannelRequest() {
   }
@@ -184,12 +184,12 @@ public class ColorGradientChannelRequest {
   }
 
 
-  public ColorGradientChannelRequest stops(@javax.annotation.Nonnull List<ColorStopInput> stops) {
+  public ColorGradientChannelRequest stops(@javax.annotation.Nonnull List<ColorStop> stops) {
     this.stops = stops;
     return this;
   }
 
-  public ColorGradientChannelRequest addStopsItem(ColorStopInput stopsItem) {
+  public ColorGradientChannelRequest addStopsItem(ColorStop stopsItem) {
     if (this.stops == null) {
       this.stops = new ArrayList<>();
     }
@@ -202,11 +202,11 @@ public class ColorGradientChannelRequest {
    * @return stops
    */
   @javax.annotation.Nonnull
-  public List<ColorStopInput> getStops() {
+  public List<ColorStop> getStops() {
     return stops;
   }
 
-  public void setStops(@javax.annotation.Nonnull List<ColorStopInput> stops) {
+  public void setStops(@javax.annotation.Nonnull List<ColorStop> stops) {
     this.stops = stops;
   }
 
@@ -317,7 +317,7 @@ public class ColorGradientChannelRequest {
         JsonArray jsonArraystops = jsonObj.getAsJsonArray("stops");
         // validate the required field `stops` (array)
         for (int i = 0; i < jsonArraystops.size(); i++) {
-          ColorStopInput.validateJsonElement(jsonArraystops.get(i));
+          ColorStop.validateJsonElement(jsonArraystops.get(i));
         }
       }
   }

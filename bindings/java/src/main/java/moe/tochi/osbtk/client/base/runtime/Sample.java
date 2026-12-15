@@ -6,7 +6,7 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.SampleAPI;
 import moe.tochi.osbtk.model.CreateSampleRequest;
-import moe.tochi.osbtk.model.ExportSettingsInput;
+import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.SampleExcludeRequest;
 import moe.tochi.osbtk.model.SampleHandle;
 import moe.tochi.osbtk.model.SampleHandleRequest;
@@ -209,7 +209,7 @@ public abstract class Sample implements AutoCloseable {
      *
      * @return The sample's `.osb` line
      */
-    public String writeOsb(ExportSettingsInput exportSettings) throws ApiException {
+    public String writeOsb(ExportSettings exportSettings) throws ApiException {
         return writeOsb(SampleWriteOsbOptions.builder().exportSettings(exportSettings).build());
     }
 

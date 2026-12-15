@@ -45,7 +45,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="atlas">The glyph atlas. (required).</param>
         /// <param name="layoutOptions">The layout options..</param>
         /// <param name="text">The text. (required).</param>
-        public TextLayoutRequest(GlyphAtlasInput atlas = default, TextOptionsInput layoutOptions = default, string text = default)
+        public TextLayoutRequest(GlyphAtlas atlas = default, TextOptions layoutOptions = default, string text = default)
         {
             // to ensure "atlas" is required (not null)
             if (atlas == null)
@@ -67,14 +67,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The glyph atlas.</value>
         [DataMember(Name = "atlas", IsRequired = true, EmitDefaultValue = true)]
-        public GlyphAtlasInput Atlas { get; set; }
+        public GlyphAtlas Atlas { get; set; }
 
         /// <summary>
         /// The layout options.
         /// </summary>
         /// <value>The layout options.</value>
         [DataMember(Name = "layoutOptions", EmitDefaultValue = false)]
-        public TextOptionsInput LayoutOptions { get; set; }
+        public TextOptions LayoutOptions { get; set; }
 
         /// <summary>
         /// The text.

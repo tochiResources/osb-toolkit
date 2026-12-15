@@ -13,8 +13,8 @@ unwrapped into ordinary values.
 Append a child to a 3D object node and return the updated node.
 
 ```ts
-static addChild(child: Node3dInput, node: Node3dInput): Node3dInput
-static addChild(options: Node3dAddChildOptions): Node3dInput
+static addChild(child: Node3d, node: Node3d): Node3d
+static addChild(options: Node3dAddChildOptions): Node3d
 ```
 
 **Options — `Node3dAddChildOptions`**
@@ -23,17 +23,17 @@ Append a child node to a 3D group node and return the updated node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `child` | `Node3dInput` | yes | The child to append. |
-| `node` | `Node3dInput` | yes | The node to update. |
+| `child` | `Node3d` | yes | The child to append. |
+| `node` | `Node3d` | yes | The node to update. |
 
 ### `parseGltf`
 
 Parse a glTF binary or text mesh into a 3D mesh node.
 
 ```ts
-static parseGltf(bytes: number[]): Node3dInput
-static parseGltf(bytes: number[], parseOptions: ObjParseOptionsInput): Node3dInput
-static parseGltf(options: ParseBytesOptions): Node3dInput
+static parseGltf(bytes: number[]): Node3d
+static parseGltf(bytes: number[], parseOptions: ObjParseOptions): Node3d
+static parseGltf(options: ParseBytesOptions): Node3d
 ```
 
 **Options — `ParseBytesOptions`**
@@ -43,16 +43,16 @@ A binary STL/GLB parsing request.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `bytes` | `number[]` | yes | The file bytes. |
-| `parseOptions` | `ObjParseOptionsInput` | no | Parsing/material options. |
+| `parseOptions` | `ObjParseOptions` | no | Parsing/material options. |
 
 ### `parseObj`
 
 Parse Wavefront OBJ text into a 3D mesh node.
 
 ```ts
-static parseObj(text: string): Node3dInput
-static parseObj(text: string, parseOptions: ObjParseOptionsInput): Node3dInput
-static parseObj(options: ParseObjOptions): Node3dInput
+static parseObj(text: string): Node3d
+static parseObj(text: string, parseOptions: ObjParseOptions): Node3d
+static parseObj(options: ParseObjOptions): Node3d
 ```
 
 **Options — `ParseObjOptions`**
@@ -62,16 +62,16 @@ A text-based OBJ parsing request.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `text` | `string` | yes | The OBJ text. |
-| `parseOptions` | `ObjParseOptionsInput` | no | Parsing/material options. |
+| `parseOptions` | `ObjParseOptions` | no | Parsing/material options. |
 
 ### `parseStl`
 
 Parse binary or text STL mesh data into a 3D mesh node.
 
 ```ts
-static parseStl(bytes: number[]): Node3dInput
-static parseStl(bytes: number[], parseOptions: ObjParseOptionsInput): Node3dInput
-static parseStl(options: ParseBytesOptions): Node3dInput
+static parseStl(bytes: number[]): Node3d
+static parseStl(bytes: number[], parseOptions: ObjParseOptions): Node3d
+static parseStl(options: ParseBytesOptions): Node3d
 ```
 
 **Options — `ParseBytesOptions`**
@@ -81,7 +81,7 @@ A binary STL/GLB parsing request.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `bytes` | `number[]` | yes | The file bytes. |
-| `parseOptions` | `ObjParseOptionsInput` | no | Parsing/material options. |
+| `parseOptions` | `ObjParseOptions` | no | Parsing/material options. |
 
 ### `rotationFlip`
 
@@ -107,7 +107,7 @@ An `Object3d.rotationFlip` request: optionally negates a state's rotation.
 Sample a 3D object node's world transform, opacity and depth state at a time.
 
 ```ts
-static stateAt(node: Node3dInput, time: number): Object3dState
+static stateAt(node: Node3d, time: number): Object3dState
 static stateAt(options: Object3dStateOptions): Object3dState
 ```
 
@@ -117,5 +117,5 @@ A request to sample a 3D node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `node` | `Node3dInput` | yes | The node to sample. |
+| `node` | `Node3d` | yes | The node to sample. |
 | `time` | `number` | yes | The sample time in milliseconds. |

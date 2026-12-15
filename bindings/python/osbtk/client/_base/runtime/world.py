@@ -2,14 +2,15 @@ from __future__ import annotations
 
 from ....api.world_api import WorldAPI
 from ....models.active_item_result import ActiveItemResult
-from ....models.bake_options_input import BakeOptionsInput
+from ....models.bake_options import BakeOptions
 from ....models.lod_sample_result import LodSampleResult
+from ....models.scene import Scene
 from ....models.scene_camera_value import SceneCameraValue
-from ....models.scene_input import SceneInput
 from ....models.scene_kind import SceneKind
 from ....models.storyboard import Storyboard
 from ....models.time_range_result import TimeRangeResult
-from ....models.timeline_context_input import TimelineContextInput
+from ....models.timeline_context import TimelineContext
+from ....models.world import World
 from ....models.world_add_camera_request import WorldAddCameraRequest
 from ....models.world_add_scene_request import WorldAddSceneRequest
 from ....models.world_add_timeline_request import WorldAddTimelineRequest
@@ -17,9 +18,8 @@ from ....models.world_create_request import WorldCreateRequest
 from ....models.world_distance_request import WorldDistanceRequest
 from ....models.world_dof_result import WorldDofResult
 from ....models.world_generate_request import WorldGenerateRequest
-from ....models.world_input import WorldInput
 from ....models.world_request import WorldRequest
-from ....models.world_space_input import WorldSpaceInput
+from ....models.world_space import WorldSpace
 from ....models.world_space_result import WorldSpaceResult
 from ....models.world_time_request import WorldTimeRequest
 from ...options import WorldAddCameraOptions, WorldAddSceneOptions, WorldAddTimelineOptions, WorldCreateOptions, WorldDistanceOptions, WorldGenerateOptions, WorldOptions, WorldTimeOptions, to_kwargs
@@ -42,7 +42,7 @@ class World:
 
     @overload
     @classmethod
-    def active_camera(cls, world: WorldInput) -> ActiveItemResult:
+    def active_camera(cls, world: World) -> ActiveItemResult:
         """Select the active world camera: the active-command camera with the largest index.
 
         Args:
@@ -55,7 +55,7 @@ class World:
 
     @overload
     @classmethod
-    def active_camera(cls, world: WorldInput, time: Optional[float]) -> ActiveItemResult:
+    def active_camera(cls, world: World, time: Optional[float]) -> ActiveItemResult:
         """Select the active world camera: the active-command camera with the largest index.
 
         Args:
@@ -92,7 +92,7 @@ class World:
 
     @overload
     @classmethod
-    def active_scene(cls, world: WorldInput) -> ActiveItemResult:
+    def active_scene(cls, world: World) -> ActiveItemResult:
         """Select the active world scene: the active-command scene with the largest index.
 
         Args:
@@ -105,7 +105,7 @@ class World:
 
     @overload
     @classmethod
-    def active_scene(cls, world: WorldInput, time: Optional[float]) -> ActiveItemResult:
+    def active_scene(cls, world: World, time: Optional[float]) -> ActiveItemResult:
         """Select the active world scene: the active-command scene with the largest index.
 
         Args:
@@ -142,7 +142,7 @@ class World:
 
     @overload
     @classmethod
-    def active_timeline(cls, world: WorldInput) -> ActiveItemResult:
+    def active_timeline(cls, world: World) -> ActiveItemResult:
         """Select the active world timeline: the active-command timeline with the largest index.
 
         Args:
@@ -155,7 +155,7 @@ class World:
 
     @overload
     @classmethod
-    def active_timeline(cls, world: WorldInput, time: Optional[float]) -> ActiveItemResult:
+    def active_timeline(cls, world: World, time: Optional[float]) -> ActiveItemResult:
         """Select the active world timeline: the active-command timeline with the largest index.
 
         Args:
@@ -192,7 +192,7 @@ class World:
 
     @overload
     @classmethod
-    def add_camera(cls, camera: SceneCameraValue, world: WorldInput) -> WorldInput:
+    def add_camera(cls, camera: SceneCameraValue, world: World) -> World:
         """Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
 
         Args:
@@ -206,7 +206,7 @@ class World:
 
     @overload
     @classmethod
-    def add_camera(cls, options: WorldAddCameraOptions) -> WorldInput:
+    def add_camera(cls, options: WorldAddCameraOptions) -> World:
         """Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
 
         Args:
@@ -218,7 +218,7 @@ class World:
         ...
 
     @classmethod
-    def add_camera(cls, *args: object, **kwargs: object) -> WorldInput:
+    def add_camera(cls, *args: object, **kwargs: object) -> World:
         """Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
 
         Returns:
@@ -229,7 +229,7 @@ class World:
 
     @overload
     @classmethod
-    def add_scene(cls, scene: SceneInput, world: WorldInput) -> WorldInput:
+    def add_scene(cls, scene: Scene, world: World) -> World:
         """Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
 
         Args:
@@ -243,7 +243,7 @@ class World:
 
     @overload
     @classmethod
-    def add_scene(cls, options: WorldAddSceneOptions) -> WorldInput:
+    def add_scene(cls, options: WorldAddSceneOptions) -> World:
         """Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
 
         Args:
@@ -255,7 +255,7 @@ class World:
         ...
 
     @classmethod
-    def add_scene(cls, *args: object, **kwargs: object) -> WorldInput:
+    def add_scene(cls, *args: object, **kwargs: object) -> World:
         """Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
 
         Returns:
@@ -266,7 +266,7 @@ class World:
 
     @overload
     @classmethod
-    def add_timeline(cls, timeline: TimelineContextInput, world: WorldInput) -> WorldInput:
+    def add_timeline(cls, timeline: TimelineContext, world: World) -> World:
         """Add a timeline context to a world; timelines may only belong to worlds and scenes.
 
         Args:
@@ -280,7 +280,7 @@ class World:
 
     @overload
     @classmethod
-    def add_timeline(cls, options: WorldAddTimelineOptions) -> WorldInput:
+    def add_timeline(cls, options: WorldAddTimelineOptions) -> World:
         """Add a timeline context to a world; timelines may only belong to worlds and scenes.
 
         Args:
@@ -292,7 +292,7 @@ class World:
         ...
 
     @classmethod
-    def add_timeline(cls, *args: object, **kwargs: object) -> WorldInput:
+    def add_timeline(cls, *args: object, **kwargs: object) -> World:
         """Add a timeline context to a world; timelines may only belong to worlds and scenes.
 
         Returns:
@@ -303,7 +303,7 @@ class World:
 
     @overload
     @classmethod
-    def create(cls) -> WorldInput:
+    def create(cls) -> World:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Returns:
@@ -313,7 +313,7 @@ class World:
 
     @overload
     @classmethod
-    def create(cls, kind: Optional[SceneKind]) -> WorldInput:
+    def create(cls, kind: Optional[SceneKind]) -> World:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Args:
@@ -326,7 +326,7 @@ class World:
 
     @overload
     @classmethod
-    def create(cls, kind: Optional[SceneKind], name: Optional[str]) -> WorldInput:
+    def create(cls, kind: Optional[SceneKind], name: Optional[str]) -> World:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Args:
@@ -340,7 +340,7 @@ class World:
 
     @overload
     @classmethod
-    def create(cls, kind: Optional[SceneKind], name: Optional[str], space: Optional[WorldSpaceInput]) -> WorldInput:
+    def create(cls, kind: Optional[SceneKind], name: Optional[str], space: Optional[WorldSpace]) -> World:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Args:
@@ -355,7 +355,7 @@ class World:
 
     @overload
     @classmethod
-    def create(cls, options: WorldCreateOptions) -> WorldInput:
+    def create(cls, options: WorldCreateOptions) -> World:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Args:
@@ -367,7 +367,7 @@ class World:
         ...
 
     @classmethod
-    def create(cls, *args: object, **kwargs: object) -> WorldInput:
+    def create(cls, *args: object, **kwargs: object) -> World:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Returns:
@@ -378,7 +378,7 @@ class World:
 
     @overload
     @classmethod
-    def dof_at(cls, distance: float, world: WorldInput) -> WorldDofResult:
+    def dof_at(cls, distance: float, world: World) -> WorldDofResult:
         """Sample world-space depth-of-field opacity and blur for a camera distance.
 
         Args:
@@ -415,7 +415,7 @@ class World:
 
     @overload
     @classmethod
-    def generate(cls, world: WorldInput) -> Storyboard:
+    def generate(cls, world: World) -> Storyboard:
         """Bake a world's active scenes and cameras through its world space into a storyboard model.
 
         Args:
@@ -428,7 +428,7 @@ class World:
 
     @overload
     @classmethod
-    def generate(cls, world: WorldInput, options: Optional[BakeOptionsInput]) -> Storyboard:
+    def generate(cls, world: World, options: Optional[BakeOptions]) -> Storyboard:
         """Bake a world's active scenes and cameras through its world space into a storyboard model.
 
         Args:
@@ -465,7 +465,7 @@ class World:
 
     @overload
     @classmethod
-    def lod_at(cls, distance: float, world: WorldInput) -> LodSampleResult:
+    def lod_at(cls, distance: float, world: World) -> LodSampleResult:
         """Select the world-space LOD level for a distance in world units.
 
         Args:
@@ -502,7 +502,7 @@ class World:
 
     @overload
     @classmethod
-    def space(cls, world: WorldInput) -> WorldSpaceResult:
+    def space(cls, world: World) -> WorldSpaceResult:
         """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
 
         Args:
@@ -538,7 +538,7 @@ class World:
 
     @overload
     @classmethod
-    def time_range(cls, world: WorldInput) -> TimeRangeResult:
+    def time_range(cls, world: World) -> TimeRangeResult:
         """Return the keyframed time span across a world's scenes, cameras and timelines.
 
         Args:

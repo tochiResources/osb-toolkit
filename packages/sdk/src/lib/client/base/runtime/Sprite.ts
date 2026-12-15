@@ -5,7 +5,7 @@ import type { Box2 } from '../../../models/Box2';
 import type { Color4 } from '../../../models/Color4';
 import type { CommandValue } from '../../../models/CommandValue';
 import type { Easing } from '../../../models/Easing';
-import type { ExportSettingsInput } from '../../../models/ExportSettingsInput';
+import type { ExportSettings } from '../../../models/ExportSettings';
 import type { OsbOrigin } from '../../../models/OsbOrigin';
 import type { ParameterType } from '../../../models/ParameterType';
 import type { SpriteCommandStats } from '../../../models/SpriteCommandStats';
@@ -781,7 +781,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite's `.osb` text
      */
-    async writeOsb(exportSettings: ExportSettingsInput | null): Promise<string>;
+    async writeOsb(exportSettings: ExportSettings | null): Promise<string>;
     /**
      * Write the sprite as .osb text using optional writer settings.
      *
@@ -797,7 +797,7 @@ export abstract class Sprite implements Disposable {
      *
      * @returns The sprite's `.osb` text
      */
-    async writeOsb(optionsOrExportSettings?: SpriteWriteOsbOptions | ExportSettingsInput | null): Promise<string> {
+    async writeOsb(optionsOrExportSettings?: SpriteWriteOsbOptions | ExportSettings | null): Promise<string> {
         const options: SpriteWriteOsbOptions = isSpriteWriteOsbOptions(optionsOrExportSettings)
             ? optionsOrExportSettings
             : ({ exportSettings: optionsOrExportSettings } as SpriteWriteOsbOptions);

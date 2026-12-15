@@ -3,59 +3,59 @@ from __future__ import annotations
 from dataclasses import asdict, dataclass
 from typing import Any, Dict, List, Optional, Union
 
-from ..models.bake_options_input import BakeOptionsInput
+from ..models.bake_options import BakeOptions
 from ..models.beatmap import Beatmap
 from ..models.boolean_operation import BooleanOperation
 from ..models.box2 import Box2
-from ..models.camera2d_input import Camera2dInput
-from ..models.camera3d_input import Camera3dInput
+from ..models.camera2d import Camera2d
+from ..models.camera3d import Camera3d
 from ..models.camera3d_kind import Camera3dKind
 from ..models.camera3d_state import Camera3dState
 from ..models.channel2d import Channel2d
 from ..models.color4 import Color4
-from ..models.color_stop_input import ColorStopInput
+from ..models.color_stop import ColorStop
 from ..models.command_value import CommandValue
 from ..models.control_point import ControlPoint
 from ..models.cubic_bezier_easing import CubicBezierEasing
 from ..models.curve_spec import CurveSpec
 from ..models.easing import Easing
-from ..models.easing_segment_input import EasingSegmentInput
-from ..models.export_settings_input import ExportSettingsInput
-from ..models.glyph_atlas_input import GlyphAtlasInput
+from ..models.easing_segment import EasingSegment
+from ..models.export_settings import ExportSettings
+from ..models.glyph_atlas import GlyphAtlas
 from ..models.image_options import ImageOptions
 from ..models.layer_handle import LayerHandle
-from ..models.loop_sample_input import LoopSampleInput
-from ..models.mapset_input import MapsetInput
+from ..models.loop_sample import LoopSample
+from ..models.mapset import Mapset
 from ..models.matrix4 import Matrix4
-from ..models.node2d_input import Node2dInput
-from ..models.node3d_input import Node3dInput
-from ..models.obj_parse_options_input import ObjParseOptionsInput
+from ..models.node2d import Node2d
+from ..models.node3d import Node3d
+from ..models.obj_parse_options import ObjParseOptions
 from ..models.object3d_state import Object3dState
-from ..models.optimize_options_input import OptimizeOptionsInput
+from ..models.optimize_options import OptimizeOptions
 from ..models.osb_layer import OsbLayer
 from ..models.osb_loop_type import OsbLoopType
 from ..models.osb_origin import OsbOrigin
 from ..models.parameter_type import ParameterType
-from ..models.projection_context_input import ProjectionContextInput
+from ..models.projection_context import ProjectionContext
 from ..models.rgba_color import RgbaColor
-from ..models.scene2d_input import Scene2dInput
-from ..models.scene3d_input import Scene3dInput
+from ..models.scene import Scene
+from ..models.scene2d import Scene2d
+from ..models.scene3d import Scene3d
 from ..models.scene_camera_value import SceneCameraValue
-from ..models.scene_input import SceneInput
 from ..models.scene_kind import SceneKind
 from ..models.shape import Shape
-from ..models.sprite_orientation_input import SpriteOrientationInput
-from ..models.sprite_projection_input import SpriteProjectionInput
+from ..models.sprite_orientation import SpriteOrientation
+from ..models.sprite_projection import SpriteProjection
 from ..models.storyboard import Storyboard
 from ..models.storyboard_command import StoryboardCommand
 from ..models.storyboard_command_kind import StoryboardCommandKind
-from ..models.text_options_input import TextOptionsInput
-from ..models.timeline_context_input import TimelineContextInput
+from ..models.text_options import TextOptions
+from ..models.timeline_context import TimelineContext
 from ..models.timeline_tree import TimelineTree
 from ..models.vector2 import Vector2
 from ..models.vector3 import Vector3
-from ..models.world_input import WorldInput
-from ..models.world_space_input import WorldSpaceInput
+from ..models.world import World
+from ..models.world_space import WorldSpace
 
 @dataclass
 class ApplyEasingOptions:
@@ -125,7 +125,7 @@ class BooleanOptions:
 class Camera2dStateOptions:
     """A request to sample a 2D camera."""
     # The camera to sample.
-    camera: Camera2dInput
+    camera: Camera2d
     # The sample time in milliseconds.
     time: float
 
@@ -155,7 +155,7 @@ class Camera3dOpacityAtOptions:
 class Camera3dStateOptions:
     """A request to sample a 3D camera."""
     # The camera to sample.
-    camera: Camera3dInput
+    camera: Camera3d
     # The sample time in milliseconds.
     time: float
 
@@ -283,7 +283,7 @@ class ColorFromSpaceOptions:
 class ColorGradientChannelOptions:
     """Build a color keyframe channel by sampling a gradient across a time range."""
     # The gradient stops.
-    stops: List[ColorStopInput]
+    stops: List[ColorStop]
     # The sample count (default `16`).
     count: Optional[int] = None
     # The range end.
@@ -299,7 +299,7 @@ class ColorGradientChannelOptions:
 class ColorGradientOptions:
     """Sample a multi-stop gradient at a normalized time in the chosen color space."""
     # The gradient stops.
-    stops: List[ColorStopInput]
+    stops: List[ColorStop]
     # The sample time.
     t: float
     # Whether the gradient repeats.
@@ -896,7 +896,7 @@ class EasingPingPongEasingOptions:
 class EasingRemapEasingOptions:
     """Evaluate a piecewise easing remap defined by segments."""
     # The piecewise remap segments.
-    segments: List[EasingSegmentInput]
+    segments: List[EasingSegment]
     # The normalized time.
     t: float
 
@@ -1004,7 +1004,7 @@ class ExportOsbOptions:
     # The `.osb` storyboard text to re-export.
     text: str
     # Optional writer/export settings.
-    exportSettings: Optional[ExportSettingsInput] = None
+    exportSettings: Optional[ExportSettings] = None
 
 @dataclass
 class ExportOsuOptions:
@@ -1018,7 +1018,7 @@ class ExportStoryboardOptions:
     # The storyboard model to export.
     storyboard: Storyboard
     # Optional writer/export settings.
-    exportSettings: Optional[ExportSettingsInput] = None
+    exportSettings: Optional[ExportSettings] = None
 
 @dataclass
 class ExtractAudioOptions:
@@ -1106,7 +1106,7 @@ class GeneratorAssignDifficultyOptions:
 class GeneratorAssignMapsetOptions:
     """A generator runtime mapset assignment request."""
     # The mapset to assign.
-    mapset: MapsetInput
+    mapset: Mapset
     # Whether to activate the mapset (default `true`).
     select: Optional[bool] = None
     # The target timeline index (defaults to the active timeline).
@@ -1720,7 +1720,7 @@ class LoopDetectOptions:
     # Minimum candidate period.
     minPeriod: float
     # The sampled signal.
-    samples: List[LoopSampleInput]
+    samples: List[LoopSample]
     # Maximum allowed mismatch.
     tolerance: float
 
@@ -1754,9 +1754,9 @@ class Mesh3dCreateOptions:
 class Node2dAddChildOptions:
     """Append a child node to a 2D group node and return the updated node."""
     # The child to append.
-    child: Node2dInput
+    child: Node2d
     # The node to update.
-    node: Node2dInput
+    node: Node2d
 
 @dataclass
 class Node2dCreateOptions:
@@ -1770,15 +1770,15 @@ class Node2dCreateOptions:
 class Node2dTimeRangeOptions:
     """Return the 2D node subtree's keyframed time span."""
     # The node to inspect.
-    node: Node2dInput
+    node: Node2d
 
 @dataclass
 class Node3dAddChildOptions:
     """Append a child node to a 3D group node and return the updated node."""
     # The child to append.
-    child: Node3dInput
+    child: Node3d
     # The node to update.
-    node: Node3dInput
+    node: Node3d
 
 @dataclass
 class Node3dCreateOptions:
@@ -1792,13 +1792,13 @@ class Node3dCreateOptions:
 class Node3dTimeRangeOptions:
     """Return the 3D node subtree's keyframed time span."""
     # The node to inspect.
-    node: Node3dInput
+    node: Node3d
 
 @dataclass
 class Object2dStateOptions:
     """A request to sample a 2D node."""
     # The node to sample.
-    node: Node2dInput
+    node: Node2d
     # The sample time in milliseconds.
     time: float
 
@@ -1814,7 +1814,7 @@ class Object3dRotationFlipOptions:
 class Object3dStateOptions:
     """A request to sample a 3D node."""
     # The node to sample.
-    node: Node3dInput
+    node: Node3d
     # The sample time in milliseconds.
     time: float
 
@@ -1825,32 +1825,32 @@ class OptimizeOsuOptions:
     text: str
 
 @dataclass
-class OptimizeOptions:
+class OptimizeRequestOptions:
     """An `.osb` optimization request."""
     # The optimization options.
-    options: OptimizeOptionsInput
+    options: OptimizeOptions
     # The `.osb` storyboard text.
     text: str
     # Optional writer/export settings for the optimized `.osb` text.
-    exportSettings: Optional[ExportSettingsInput] = None
+    exportSettings: Optional[ExportSettings] = None
 
 @dataclass
 class OptimizeStoryboardOptions:
     """A live-model optimization/export request."""
     # The optimization options.
-    options: OptimizeOptionsInput
+    options: OptimizeOptions
     # The storyboard model (`Generator.storyboard` shape).
     storyboard: Storyboard
     # Optional writer/export settings for the optimized `.osb` text.
-    exportSettings: Optional[ExportSettingsInput] = None
+    exportSettings: Optional[ExportSettings] = None
 
 @dataclass
 class OrientationResolveOptions:
     """Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context."""
     # The projected sprite context.
-    context: ProjectionContextInput
+    context: ProjectionContext
     # The orientation algorithm.
-    orientation: SpriteOrientationInput
+    orientation: SpriteOrientation
 
 @dataclass
 class OriginGetOriginVectorOptions:
@@ -1920,7 +1920,7 @@ class ParseBytesOptions:
     # The file bytes.
     bytes: List[int]
     # Parsing/material options.
-    parseOptions: Optional[ObjParseOptionsInput] = None
+    parseOptions: Optional[ObjParseOptions] = None
 
 @dataclass
 class ParseObjOptions:
@@ -1928,7 +1928,7 @@ class ParseObjOptions:
     # The OBJ text.
     text: str
     # Parsing/material options.
-    parseOptions: Optional[ObjParseOptionsInput] = None
+    parseOptions: Optional[ObjParseOptions] = None
 
 @dataclass
 class PathOptions:
@@ -1984,13 +1984,13 @@ class SampleExcludeOptions:
 class SampleWriteOsbOptions:
     """Write one sample to its `.osb` text line with writer settings."""
     # Optional writer/export settings.
-    exportSettings: Optional[ExportSettingsInput] = None
+    exportSettings: Optional[ExportSettings] = None
 
 @dataclass
 class Scene2dActiveCameraOptions:
     """Wire request for `Scene2d.activeCamera` with its payload fields."""
     # The scene to inspect.
-    scene: Scene2dInput
+    scene: Scene2d
     # The query time in milliseconds (any time when omitted).
     time: Optional[float] = None
 
@@ -1998,25 +1998,25 @@ class Scene2dActiveCameraOptions:
 class Scene2dAddCameraOptions:
     """Wire request for `Scene2d.addCamera` with its payload fields."""
     # The camera to add.
-    camera: Camera2dInput
+    camera: Camera2d
     # The scene to update.
-    scene: Scene2dInput
+    scene: Scene2d
 
 @dataclass
 class Scene2dAddChildOptions:
     """A `Scene2d.addChild` request: append a node to a scene's root."""
     # The node to append.
-    child: Node2dInput
+    child: Node2d
     # The scene to update.
-    scene: Scene2dInput
+    scene: Scene2d
 
 @dataclass
 class Scene2dAddTimelineOptions:
     """Wire request for `Scene2d.addTimeline` with its payload fields."""
     # The scene to update.
-    scene: Scene2dInput
+    scene: Scene2d
     # The timeline to add.
-    timeline: TimelineContextInput
+    timeline: TimelineContext
 
 @dataclass
 class Scene2dCreateNodeOptions:
@@ -2030,19 +2030,19 @@ class Scene2dCreateNodeOptions:
 class Scene2dGenerateOptions:
     """A `Scene2d.generate` request: a plain 2D scene."""
     # The 2D scene.
-    input: Scene2dInput
+    input: Scene2d
 
 @dataclass
 class Scene2dTimeRangeOptions:
     """A `Scene2d.timeRange` request: read a scene's keyframed span."""
     # The scene to inspect.
-    scene: Scene2dInput
+    scene: Scene2d
 
 @dataclass
 class Scene3dActiveCameraOptions:
     """Wire request for `Scene3d.activeCamera` with its payload fields."""
     # The scene to inspect.
-    scene: Scene3dInput
+    scene: Scene3d
     # The query time in milliseconds (any time when omitted).
     time: Optional[float] = None
 
@@ -2050,37 +2050,37 @@ class Scene3dActiveCameraOptions:
 class Scene3dAddCameraOptions:
     """Wire request for `Scene3d.addCamera` with its payload fields."""
     # The camera to add.
-    camera: Camera3dInput
+    camera: Camera3d
     # The scene to update.
-    scene: Scene3dInput
+    scene: Scene3d
 
 @dataclass
 class Scene3dAddChildOptions:
     """A `Scene3d.addChild` request: append a node to a scene's root list."""
     # The node to append.
-    child: Node3dInput
+    child: Node3d
     # The scene to update.
-    scene: Scene3dInput
+    scene: Scene3d
 
 @dataclass
 class Scene3dAddTimelineOptions:
     """Wire request for `Scene3d.addTimeline` with its payload fields."""
     # The scene to update.
-    scene: Scene3dInput
+    scene: Scene3d
     # The timeline to add.
-    timeline: TimelineContextInput
+    timeline: TimelineContext
 
 @dataclass
 class Scene3dGenerateOptions:
     """A `Scene3d.generate` request: a plain 3D scene."""
     # The 3D scene.
-    input: Scene3dInput
+    input: Scene3d
 
 @dataclass
 class Scene3dTimeRangeOptions:
     """A `Scene3d.timeRange` request: read a scene's keyframed span."""
     # The scene to inspect.
-    scene: Scene3dInput
+    scene: Scene3d
 
 @dataclass
 class SceneCreateOptions:
@@ -2096,7 +2096,7 @@ class SceneCreateOptions:
 class SceneGenerateOptions:
     """A `Generator.generateScene` request: the scene to bake."""
     # The 2D or 3D scene.
-    scene: SceneInput
+    scene: Scene
 
 @dataclass
 class SimplifyOptions:
@@ -2154,11 +2154,11 @@ class SpriteGenerateOptions:
     # The source bitmap size.
     bitmapSize: Vector2
     # The projected sprite context.
-    context: ProjectionContextInput
+    context: ProjectionContext
     # The output directory.
     outDir: str
     # The subdivision strategy.
-    projection: SpriteProjectionInput
+    projection: SpriteProjection
     # The source sprite path.
     sourcePath: str
 
@@ -2208,7 +2208,7 @@ class SpriteTimeOptions:
 class SpriteWriteOsbOptions:
     """Write one sprite to its `.osb` text form with writer settings."""
     # Optional writer/export settings.
-    exportSettings: Optional[ExportSettingsInput] = None
+    exportSettings: Optional[ExportSettings] = None
 
 @dataclass
 class StartLoopGroupOptions:
@@ -2278,22 +2278,22 @@ class SubdivisionOptions:
     # The source bitmap size.
     bitmapSize: Vector2
     # The projected sprite context.
-    context: ProjectionContextInput
+    context: ProjectionContext
     # The subdivision strategy.
-    projection: SpriteProjectionInput
+    projection: SpriteProjection
 
 @dataclass
 class TextLayoutOptions:
     """A text layout/plane request."""
     # The glyph atlas.
-    atlas: GlyphAtlasInput
+    atlas: GlyphAtlas
     # The text.
     text: str
     # The layout options.
-    layoutOptions: Optional[TextOptionsInput] = None
+    layoutOptions: Optional[TextOptions] = None
 
 @dataclass
-class TextOptions:
+class TextRequestOptions:
     """A request carrying a block of text (an effect script, `.osu` or `.osb`)."""
     # The text payload.
     text: str
@@ -2338,15 +2338,15 @@ class TimelineContextAddCameraOptions:
     # The camera to add.
     camera: SceneCameraValue
     # The timeline to update.
-    timeline: TimelineContextInput
+    timeline: TimelineContext
 
 @dataclass
 class TimelineContextAddSceneOptions:
     """Wire request for `TimelineContext.addScene` with its payload fields."""
     # The scene to add.
-    scene: SceneInput
+    scene: Scene
     # The timeline to update.
-    timeline: TimelineContextInput
+    timeline: TimelineContext
 
 @dataclass
 class TimelineContextAssignDifficultyOptions:
@@ -2354,7 +2354,7 @@ class TimelineContextAssignDifficultyOptions:
     # The `.osu` beatmap to assign as a difficulty.
     beatmap: Beatmap
     # The timeline to update.
-    timeline: TimelineContextInput
+    timeline: TimelineContext
     # The target mapset name (defaults to the active mapset).
     mapset: Optional[str] = None
     # Whether to select the newly assigned difficulty (default `true`).
@@ -2364,9 +2364,9 @@ class TimelineContextAssignDifficultyOptions:
 class TimelineContextAssignMapsetOptions:
     """Wire request for `TimelineContext.assignMapset` with its payload fields."""
     # The mapset to assign (replaces a same-named mapset).
-    mapset: MapsetInput
+    mapset: Mapset
     # The timeline to update.
-    timeline: TimelineContextInput
+    timeline: TimelineContext
     # Whether to select the newly assigned mapset (default `true`).
     select: Optional[bool] = None
 
@@ -2386,7 +2386,7 @@ class TimelineContextCreateOptions:
 class TimelineContextOptions:
     """A timeline inspection request."""
     # The timeline to inspect.
-    timeline: TimelineContextInput
+    timeline: TimelineContext
 
 @dataclass
 class TimelineContextSelectDifficultyOptions:
@@ -2394,7 +2394,7 @@ class TimelineContextSelectDifficultyOptions:
     # The difficulty name (`.osu` `version`) to activate.
     difficulty: str
     # The timeline to update.
-    timeline: TimelineContextInput
+    timeline: TimelineContext
     # The mapset name (defaults to the active mapset).
     mapset: Optional[str] = None
 
@@ -2404,13 +2404,13 @@ class TimelineContextSelectMapsetOptions:
     # The mapset name to activate.
     name: str
     # The timeline to update.
-    timeline: TimelineContextInput
+    timeline: TimelineContext
 
 @dataclass
 class TimelineContextTimeOptions:
     """A timeline context info query at a time."""
     # The timeline to inspect.
-    timeline: TimelineContextInput
+    timeline: TimelineContext
     # The time in milliseconds used for the BPM sample (default `0`).
     time: Optional[float] = None
 
@@ -2554,23 +2554,23 @@ class WorldAddCameraOptions:
     # The camera to add.
     camera: SceneCameraValue
     # The world to update.
-    world: WorldInput
+    world: World
 
 @dataclass
 class WorldAddSceneOptions:
     """Wire request for `World.addScene` with its payload fields."""
     # The scene to add.
-    scene: SceneInput
+    scene: Scene
     # The world to update.
-    world: WorldInput
+    world: World
 
 @dataclass
 class WorldAddTimelineOptions:
     """Wire request for `World.addTimeline` with its payload fields."""
     # The timeline to add.
-    timeline: TimelineContextInput
+    timeline: TimelineContext
     # The world to update.
-    world: WorldInput
+    world: World
 
 @dataclass
 class WorldCreateOptions:
@@ -2580,7 +2580,7 @@ class WorldCreateOptions:
     # An optional label for the world.
     name: Optional[str] = None
     # The world space configuration.
-    space: Optional[WorldSpaceInput] = None
+    space: Optional[WorldSpace] = None
 
 @dataclass
 class WorldDistanceOptions:
@@ -2588,27 +2588,27 @@ class WorldDistanceOptions:
     # The distance in world units.
     distance: float
     # The world to inspect.
-    world: WorldInput
+    world: World
 
 @dataclass
 class WorldGenerateOptions:
     """Wire request for `World.generate` with its payload fields."""
     # The world to bake.
-    world: WorldInput
+    world: World
     # The bake options.
-    options: Optional[BakeOptionsInput] = None
+    options: Optional[BakeOptions] = None
 
 @dataclass
 class WorldOptions:
     """A world inspection request."""
     # The world to inspect.
-    world: WorldInput
+    world: World
 
 @dataclass
 class WorldTimeOptions:
     """A world active-selection query at a time."""
     # The world to inspect.
-    world: WorldInput
+    world: World
     # The query time in milliseconds (any time when omitted).
     time: Optional[float] = None
 

@@ -273,7 +273,7 @@
         ],
         "type": "object"
       },
-      "AutoFlipSettingsInput": {
+      "AutoFlipSettings": {
         "description": "Auto-flip controls for the auto-flip orientation mode.",
         "properties": {
           "enabled": {
@@ -288,7 +288,7 @@
         },
         "type": "object"
       },
-      "AxisAnchorInput": {
+      "AxisAnchor": {
         "description": "The axis used by the free decomposition orientation mode.",
         "enum": [
           "auto",
@@ -297,7 +297,7 @@
         ],
         "type": "string"
       },
-      "BakeOptionsInput": {
+      "BakeOptions": {
         "description": "Bake options.",
         "properties": {
           "adaptiveSampling": {
@@ -789,8 +789,8 @@
         ],
         "type": "object"
       },
-      "BillboardKindInput": {
-        "description": "The billboard orientation taxonomy for [`SpriteOrientationInput`].",
+      "BillboardKind": {
+        "description": "The billboard orientation taxonomy for [`SpriteOrientation`].",
         "enum": [
           "screenAligned",
           "viewAligned",
@@ -894,7 +894,7 @@
         ],
         "type": "object"
       },
-      "Camera2dInput": {
+      "Camera2d": {
         "description": "A 2D camera node: pan, zoom, roll and anchor channels plus node-level\nanimation, opacity, tint, timeline and children. Cameras extend nodes so\nthey can be animated and composed like any other scene node.",
         "properties": {
           "anchor": {
@@ -912,7 +912,7 @@
           "children": {
             "description": "Child nodes attached to the camera node.",
             "items": {
-              "$ref": "#/components/schemas/Node2dInput"
+              "$ref": "#/components/schemas/Node2d"
             },
             "type": "array"
           },
@@ -982,7 +982,7 @@
           "timeline": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/TransformTimeline2dInput",
+                "$ref": "#/components/schemas/TransformTimeline2d",
                 "description": "The camera node's per-field transform timeline."
               },
               {
@@ -1039,7 +1039,7 @@
         "description": "A request to sample a 2D camera.",
         "properties": {
           "camera": {
-            "$ref": "#/components/schemas/Camera2dInput",
+            "$ref": "#/components/schemas/Camera2d",
             "description": "The camera to sample."
           },
           "time": {
@@ -1054,31 +1054,13 @@
         ],
         "type": "object"
       },
-      "Camera3dCreateRequest": {
-        "description": "Create an empty 3D camera value of the requested kind.",
-        "properties": {
-          "kind": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Camera3dKind",
-                "description": "The camera projection (default perspective)."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The camera projection (default perspective)."
-          }
-        },
-        "type": "object"
-      },
-      "Camera3dInput": {
+      "Camera3d": {
         "description": "A keyframed 3D camera node (perspective or orthographic). Cameras extend\nnodes so they can carry a transform timeline, opacities and child nodes.",
         "properties": {
           "children": {
             "description": "Child nodes attached to the camera node.",
             "items": {
-              "$ref": "#/components/schemas/Node3dInput"
+              "$ref": "#/components/schemas/Node3d"
             },
             "type": "array"
           },
@@ -1221,7 +1203,7 @@
           "timeline": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/TransformTimeline3dInput",
+                "$ref": "#/components/schemas/TransformTimeline3d",
                 "description": "The camera node's per-field transform timeline."
               },
               {
@@ -1257,6 +1239,24 @@
               "$ref": "#/components/schemas/Keyframe1"
             },
             "type": "array"
+          }
+        },
+        "type": "object"
+      },
+      "Camera3dCreateRequest": {
+        "description": "Create an empty 3D camera value of the requested kind.",
+        "properties": {
+          "kind": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Camera3dKind",
+                "description": "The camera projection (default perspective)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The camera projection (default perspective)."
           }
         },
         "type": "object"
@@ -1384,7 +1384,7 @@
         "description": "A request to sample a 3D camera.",
         "properties": {
           "camera": {
-            "$ref": "#/components/schemas/Camera3dInput",
+            "$ref": "#/components/schemas/Camera3d",
             "description": "The camera to sample."
           },
           "time": {
@@ -1848,7 +1848,7 @@
           "stops": {
             "description": "The gradient stops.",
             "items": {
-              "$ref": "#/components/schemas/ColorStopInput"
+              "$ref": "#/components/schemas/ColorStop"
             },
             "type": "array"
           }
@@ -1878,7 +1878,7 @@
           "stops": {
             "description": "The gradient stops.",
             "items": {
-              "$ref": "#/components/schemas/ColorStopInput"
+              "$ref": "#/components/schemas/ColorStop"
             },
             "type": "array"
           },
@@ -2320,7 +2320,7 @@
         ],
         "type": "object"
       },
-      "ColorStopInput": {
+      "ColorStop": {
         "description": "A gradient stop input for color helpers.",
         "properties": {
           "color": {
@@ -4159,7 +4159,7 @@
           "segments": {
             "description": "The piecewise remap segments.",
             "items": {
-              "$ref": "#/components/schemas/EasingSegmentInput"
+              "$ref": "#/components/schemas/EasingSegment"
             },
             "type": "array"
           },
@@ -4296,7 +4296,7 @@
         ],
         "type": "object"
       },
-      "EasingSegmentInput": {
+      "EasingSegment": {
         "description": "A piecewise easing remap segment.",
         "properties": {
           "easing": {
@@ -4529,7 +4529,7 @@
           "exportSettings": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/ExportSettingsInput",
+                "$ref": "#/components/schemas/ExportSettings",
                 "description": "Optional writer/export settings."
               },
               {
@@ -4574,7 +4574,7 @@
         ],
         "type": "object"
       },
-      "ExportSettingsInput": {
+      "ExportSettings": {
         "description": "Writer/export controls for `.osb` text output.",
         "properties": {
           "numberFormat": {
@@ -4623,7 +4623,7 @@
           "exportSettings": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/ExportSettingsInput",
+                "$ref": "#/components/schemas/ExportSettings",
                 "description": "Optional writer/export settings."
               },
               {
@@ -5037,7 +5037,7 @@
         "description": "A generator runtime mapset assignment request.",
         "properties": {
           "mapset": {
-            "$ref": "#/components/schemas/MapsetInput",
+            "$ref": "#/components/schemas/Mapset",
             "description": "The mapset to assign."
           },
           "select": {
@@ -5574,28 +5574,7 @@
         ],
         "type": "object"
       },
-      "GlyphAtlasInput": {
-        "description": "A bitmap glyph atlas keyed by character.",
-        "properties": {
-          "glyphs": {
-            "additionalProperties": {
-              "$ref": "#/components/schemas/GlyphInput"
-            },
-            "description": "The glyphs keyed by character.",
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "lineHeight": {
-            "description": "The line height.",
-            "format": "double",
-            "type": "number"
-          }
-        },
-        "type": "object"
-      },
-      "GlyphInput": {
+      "Glyph": {
         "description": "One glyph in a bitmap atlas.",
         "properties": {
           "advance": {
@@ -5631,6 +5610,27 @@
         "required": [
           "sprite"
         ],
+        "type": "object"
+      },
+      "GlyphAtlas": {
+        "description": "A bitmap glyph atlas keyed by character.",
+        "properties": {
+          "glyphs": {
+            "additionalProperties": {
+              "$ref": "#/components/schemas/Glyph"
+            },
+            "description": "The glyphs keyed by character.",
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "lineHeight": {
+            "description": "The line height.",
+            "format": "double",
+            "type": "number"
+          }
+        },
         "type": "object"
       },
       "GroupAddIndexRequest": {
@@ -8099,8 +8099,8 @@
         },
         "type": "object"
       },
-      "LegacyAxisInput": {
-        "description": "The legacy screen-orientation axis for [`SpriteOrientationInput`].",
+      "LegacyAxis": {
+        "description": "The legacy screen-orientation axis for [`SpriteOrientation`].",
         "enum": [
           "fixed",
           "unitX",
@@ -8108,43 +8108,7 @@
         ],
         "type": "string"
       },
-      "Line2dCreateRequest": {
-        "description": "Create a 2D line node referencing a line texture with optional origin and bitmap size.",
-        "properties": {
-          "bitmapSize": {
-            "description": "The texture size used for scale conversion.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": [
-              "array",
-              "null"
-            ]
-          },
-          "origin": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OsbOrigin",
-                "description": "The line anchor origin."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The line anchor origin."
-          },
-          "texturePath": {
-            "description": "The line texture path.",
-            "type": "string"
-          }
-        },
-        "required": [
-          "texturePath"
-        ],
-        "type": "object"
-      },
-      "Line2dInput": {
+      "Line2d": {
         "description": "A line/capsule leaf inside a 2D scene.",
         "properties": {
           "bitmapSize": {
@@ -8206,6 +8170,42 @@
         "required": [
           "texturePath",
           "origin"
+        ],
+        "type": "object"
+      },
+      "Line2dCreateRequest": {
+        "description": "Create a 2D line node referencing a line texture with optional origin and bitmap size.",
+        "properties": {
+          "bitmapSize": {
+            "description": "The texture size used for scale conversion.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "origin": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbOrigin",
+                "description": "The line anchor origin."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The line anchor origin."
+          },
+          "texturePath": {
+            "description": "The line texture path.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "texturePath"
         ],
         "type": "object"
       },
@@ -8495,7 +8495,7 @@
           "samples": {
             "description": "The sampled signal.",
             "items": {
-              "$ref": "#/components/schemas/LoopSampleInput"
+              "$ref": "#/components/schemas/LoopSample"
             },
             "type": "array"
           },
@@ -8557,7 +8557,7 @@
         ],
         "type": "object"
       },
-      "LoopSampleInput": {
+      "LoopSample": {
         "description": "One sampled signal point used by loop detection.",
         "properties": {
           "time": {
@@ -8577,7 +8577,7 @@
         ],
         "type": "object"
       },
-      "MapsetInput": {
+      "Mapset": {
         "description": "A mapset assigned to a timeline: a named group of `.osu` difficulties.",
         "properties": {
           "beatmaps": {
@@ -8691,6 +8691,58 @@
         ],
         "type": "object"
       },
+      "Mesh2d": {
+        "description": "An indexed mesh leaf inside a 2D scene.",
+        "properties": {
+          "bitmapSize": {
+            "description": "The texture size used for scale conversion.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "faces": {
+            "description": "The mesh faces.",
+            "items": {
+              "$ref": "#/components/schemas/MeshFace"
+            },
+            "type": "array"
+          },
+          "materials": {
+            "additionalProperties": {
+              "type": "string"
+            },
+            "description": "Material name -> sprite path.",
+            "propertyNames": {
+              "type": "string"
+            },
+            "type": "object"
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OsbOrigin",
+            "description": "The texture anchor origin."
+          },
+          "texturePath": {
+            "description": "The default texture path (used when a face has no material).",
+            "type": "string"
+          },
+          "vertices": {
+            "description": "The mesh vertices.",
+            "items": {
+              "$ref": "#/components/schemas/Vector2"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "origin"
+        ],
+        "type": "object"
+      },
       "Mesh2dCreateRequest": {
         "description": "Create a 2D mesh node with optional texture, origin and bitmap size.",
         "properties": {
@@ -8734,58 +8786,6 @@
         },
         "type": "object"
       },
-      "Mesh2dInput": {
-        "description": "An indexed mesh leaf inside a 2D scene.",
-        "properties": {
-          "bitmapSize": {
-            "description": "The texture size used for scale conversion.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": [
-              "array",
-              "null"
-            ]
-          },
-          "faces": {
-            "description": "The mesh faces.",
-            "items": {
-              "$ref": "#/components/schemas/MeshFaceInput"
-            },
-            "type": "array"
-          },
-          "materials": {
-            "additionalProperties": {
-              "type": "string"
-            },
-            "description": "Material name -> sprite path.",
-            "propertyNames": {
-              "type": "string"
-            },
-            "type": "object"
-          },
-          "origin": {
-            "$ref": "#/components/schemas/OsbOrigin",
-            "description": "The texture anchor origin."
-          },
-          "texturePath": {
-            "description": "The default texture path (used when a face has no material).",
-            "type": "string"
-          },
-          "vertices": {
-            "description": "The mesh vertices.",
-            "items": {
-              "$ref": "#/components/schemas/Vector2"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "origin"
-        ],
-        "type": "object"
-      },
       "Mesh3dCreateRequest": {
         "description": "Create a 3D mesh node with optional name, texture, origin and bitmap size.",
         "properties": {
@@ -8799,7 +8799,7 @@
         },
         "type": "object"
       },
-      "MeshFaceInput": {
+      "MeshFace": {
         "description": "One face in a plain mesh input.",
         "properties": {
           "indices": {
@@ -8821,56 +8821,13 @@
         },
         "type": "object"
       },
-      "Node2dAddChildRequest": {
-        "description": "Append a child node to a 2D group node and return the updated node.",
-        "properties": {
-          "child": {
-            "$ref": "#/components/schemas/Node2dInput",
-            "description": "The child to append."
-          },
-          "node": {
-            "$ref": "#/components/schemas/Node2dInput",
-            "description": "The node to update."
-          }
-        },
-        "required": [
-          "node",
-          "child"
-        ],
-        "type": "object"
-      },
-      "Node2dCreateRequest": {
-        "description": "Create an empty 2D group node with an optional name and layer.",
-        "properties": {
-          "layer": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/OsbLayer",
-                "description": "The osu! layer this node writes to."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The osu! layer this node writes to."
-          },
-          "name": {
-            "description": "A label for debugging.",
-            "type": [
-              "string",
-              "null"
-            ]
-          }
-        },
-        "type": "object"
-      },
-      "Node2dInput": {
+      "Node2d": {
         "description": "A node in a plain 2D scene tree.",
         "properties": {
           "children": {
             "description": "Child nodes.",
             "items": {
-              "$ref": "#/components/schemas/Node2dInput"
+              "$ref": "#/components/schemas/Node2d"
             },
             "type": "array"
           },
@@ -8910,7 +8867,7 @@
           "line": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/Line2dInput",
+                "$ref": "#/components/schemas/Line2d",
                 "description": "A line leaf; absent for other node kinds."
               },
               {
@@ -8922,7 +8879,7 @@
           "mesh": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/Mesh2dInput",
+                "$ref": "#/components/schemas/Mesh2d",
                 "description": "A mesh leaf; absent for other node kinds."
               },
               {
@@ -8941,7 +8898,7 @@
           "sprite": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/Sprite2dInput",
+                "$ref": "#/components/schemas/Sprite2d",
                 "description": "A sprite leaf; absent for a group node."
               },
               {
@@ -8953,7 +8910,7 @@
           "timeline": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/TransformTimeline2dInput",
+                "$ref": "#/components/schemas/TransformTimeline2d",
                 "description": "The node's per-field transform timeline."
               },
               {
@@ -8965,7 +8922,7 @@
           "transform": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/Transform2dInput",
+                "$ref": "#/components/schemas/Transform2d",
                 "description": "The node's static transform channels."
               },
               {
@@ -8977,7 +8934,7 @@
           "triangle": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/Triangle2dInput",
+                "$ref": "#/components/schemas/Triangle2d",
                 "description": "A triangle leaf; absent for other node kinds."
               },
               {
@@ -8989,28 +8946,15 @@
         },
         "type": "object"
       },
-      "Node2dTimeRangeRequest": {
-        "description": "Return the 2D node subtree's keyframed time span.",
-        "properties": {
-          "node": {
-            "$ref": "#/components/schemas/Node2dInput",
-            "description": "The node to inspect."
-          }
-        },
-        "required": [
-          "node"
-        ],
-        "type": "object"
-      },
-      "Node3dAddChildRequest": {
-        "description": "Append a child node to a 3D group node and return the updated node.",
+      "Node2dAddChildRequest": {
+        "description": "Append a child node to a 2D group node and return the updated node.",
         "properties": {
           "child": {
-            "$ref": "#/components/schemas/Node3dInput",
+            "$ref": "#/components/schemas/Node2d",
             "description": "The child to append."
           },
           "node": {
-            "$ref": "#/components/schemas/Node3dInput",
+            "$ref": "#/components/schemas/Node2d",
             "description": "The node to update."
           }
         },
@@ -9020,8 +8964,8 @@
         ],
         "type": "object"
       },
-      "Node3dCreateRequest": {
-        "description": "A `Node3d.create` request: an empty group node.",
+      "Node2dCreateRequest": {
+        "description": "Create an empty 2D group node with an optional name and layer.",
         "properties": {
           "layer": {
             "oneOf": [
@@ -9045,7 +8989,20 @@
         },
         "type": "object"
       },
-      "Node3dInput": {
+      "Node2dTimeRangeRequest": {
+        "description": "Return the 2D node subtree's keyframed time span.",
+        "properties": {
+          "node": {
+            "$ref": "#/components/schemas/Node2d",
+            "description": "The node to inspect."
+          }
+        },
+        "required": [
+          "node"
+        ],
+        "type": "object"
+      },
+      "Node3d": {
         "description": "An object node in a plain 3D scene tree.\n\nA sprite-only node (`sprite` plus optional sprite fields) remains the\ncompatibility shape. Set `kind` or the corresponding primitive fields to\nbuild a group, line, triangle or mesh.",
         "properties": {
           "additive": {
@@ -9084,7 +9041,7 @@
           "children": {
             "description": "Child nodes.",
             "items": {
-              "$ref": "#/components/schemas/Node3dInput"
+              "$ref": "#/components/schemas/Node3d"
             },
             "type": "array"
           },
@@ -9155,7 +9112,7 @@
           "faces": {
             "description": "Mesh faces.",
             "items": {
-              "$ref": "#/components/schemas/MeshFaceInput"
+              "$ref": "#/components/schemas/MeshFace"
             },
             "type": "array"
           },
@@ -9371,7 +9328,7 @@
           "scene2d": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/Scene2dInput",
+                "$ref": "#/components/schemas/Scene2d",
                 "description": "A 2D scene drawn in this node's local space."
               },
               {
@@ -9434,7 +9391,7 @@
           "timeline": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/TransformTimeline3dInput",
+                "$ref": "#/components/schemas/TransformTimeline3d",
                 "description": "The node's per-field transform timeline."
               },
               {
@@ -9481,6 +9438,49 @@
         },
         "type": "object"
       },
+      "Node3dAddChildRequest": {
+        "description": "Append a child node to a 3D group node and return the updated node.",
+        "properties": {
+          "child": {
+            "$ref": "#/components/schemas/Node3d",
+            "description": "The child to append."
+          },
+          "node": {
+            "$ref": "#/components/schemas/Node3d",
+            "description": "The node to update."
+          }
+        },
+        "required": [
+          "node",
+          "child"
+        ],
+        "type": "object"
+      },
+      "Node3dCreateRequest": {
+        "description": "A `Node3d.create` request: an empty group node.",
+        "properties": {
+          "layer": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/OsbLayer",
+                "description": "The osu! layer this node writes to."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The osu! layer this node writes to."
+          },
+          "name": {
+            "description": "A label for debugging.",
+            "type": [
+              "string",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "Node3dKind": {
         "description": "The kind of object in a plain 3D scene tree.",
         "enum": [
@@ -9497,7 +9497,7 @@
         "description": "Return the 3D node subtree's keyframed time span.",
         "properties": {
           "node": {
-            "$ref": "#/components/schemas/Node3dInput",
+            "$ref": "#/components/schemas/Node3d",
             "description": "The node to inspect."
           }
         },
@@ -9523,7 +9523,7 @@
         ],
         "type": "object"
       },
-      "ObjParseOptionsInput": {
+      "ObjParseOptions": {
         "description": "Fine-grained mesh parsing/material options.",
         "properties": {
           "bitmapSize": {
@@ -9621,7 +9621,7 @@
         "description": "A request to sample a 2D node.",
         "properties": {
           "node": {
-            "$ref": "#/components/schemas/Node2dInput",
+            "$ref": "#/components/schemas/Node2d",
             "description": "The node to sample."
           },
           "time": {
@@ -9712,7 +9712,7 @@
         "description": "A request to sample a 3D node.",
         "properties": {
           "node": {
-            "$ref": "#/components/schemas/Node3dInput",
+            "$ref": "#/components/schemas/Node3d",
             "description": "The node to sample."
           },
           "time": {
@@ -9740,7 +9740,7 @@
         ],
         "type": "object"
       },
-      "OptimizeOptionsInput": {
+      "OptimizeOptions": {
         "description": "The knobs controlling an optimization pass (all default to `false`/none).",
         "properties": {
           "deduplicate": {
@@ -9866,7 +9866,7 @@
           "exportSettings": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/ExportSettingsInput",
+                "$ref": "#/components/schemas/ExportSettings",
                 "description": "Optional writer/export settings for the optimized `.osb` text."
               },
               {
@@ -9876,7 +9876,7 @@
             "description": "Optional writer/export settings for the optimized `.osb` text."
           },
           "options": {
-            "$ref": "#/components/schemas/OptimizeOptionsInput",
+            "$ref": "#/components/schemas/OptimizeOptions",
             "description": "The optimization options."
           },
           "text": {
@@ -9982,7 +9982,7 @@
           "exportSettings": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/ExportSettingsInput",
+                "$ref": "#/components/schemas/ExportSettings",
                 "description": "Optional writer/export settings for the optimized `.osb` text."
               },
               {
@@ -9992,7 +9992,7 @@
             "description": "Optional writer/export settings for the optimized `.osb` text."
           },
           "options": {
-            "$ref": "#/components/schemas/OptimizeOptionsInput",
+            "$ref": "#/components/schemas/OptimizeOptions",
             "description": "The optimization options."
           },
           "storyboard": {
@@ -10084,7 +10084,7 @@
           "world": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/WorldInput",
+                "$ref": "#/components/schemas/World",
                 "description": "The generator's world, if one was created."
               },
               {
@@ -10100,11 +10100,11 @@
         "description": "Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.",
         "properties": {
           "context": {
-            "$ref": "#/components/schemas/ProjectionContextInput",
+            "$ref": "#/components/schemas/ProjectionContext",
             "description": "The projected sprite context."
           },
           "orientation": {
-            "$ref": "#/components/schemas/SpriteOrientationInput",
+            "$ref": "#/components/schemas/SpriteOrientation",
             "description": "The orientation algorithm."
           }
         },
@@ -10400,7 +10400,7 @@
             "type": "array"
           },
           "parseOptions": {
-            "$ref": "#/components/schemas/ObjParseOptionsInput",
+            "$ref": "#/components/schemas/ObjParseOptions",
             "description": "Parsing/material options."
           }
         },
@@ -10413,7 +10413,7 @@
         "description": "A text-based OBJ parsing request.",
         "properties": {
           "parseOptions": {
-            "$ref": "#/components/schemas/ObjParseOptionsInput",
+            "$ref": "#/components/schemas/ObjParseOptions",
             "description": "Parsing/material options."
           },
           "text": {
@@ -10541,7 +10541,7 @@
         ],
         "type": "object"
       },
-      "ProjectionContextInput": {
+      "ProjectionContext": {
         "description": "The projected sprite context used by subdivision and orientation.",
         "properties": {
           "camera": {
@@ -10882,7 +10882,7 @@
           "exportSettings": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/ExportSettingsInput",
+                "$ref": "#/components/schemas/ExportSettings",
                 "description": "Optional writer/export settings."
               },
               {
@@ -10938,11 +10938,108 @@
         ],
         "type": "object"
       },
+      "Scene": {
+        "description": "A 2D-or-3D scene value. Exactly one field is expected.",
+        "properties": {
+          "scene2d": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Scene2d",
+                "description": "A 2D scene."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A 2D scene."
+          },
+          "scene3d": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Scene3d",
+                "description": "A 3D scene."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "A 3D scene."
+          }
+        },
+        "type": "object"
+      },
+      "Scene2d": {
+        "description": "A plain 2D scene: a node tree, ordered cameras, timelines and a time range.",
+        "properties": {
+          "camera": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Camera2d",
+                "description": "The legacy/single camera (used when `cameras` is empty)."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The legacy/single camera (used when `cameras` is empty)."
+          },
+          "cameras": {
+            "description": "The scene's cameras, ordered by insertion. The active camera is the one\nwith active commands and the largest index.",
+            "items": {
+              "$ref": "#/components/schemas/Camera2d"
+            },
+            "type": "array"
+          },
+          "endTime": {
+            "description": "The bake end time in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "index": {
+            "description": "The scene's selection index. The active scene is the active scene with\nthe largest index (the list position is used when omitted).",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "A label for debugging.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "root": {
+            "$ref": "#/components/schemas/Node2d",
+            "description": "The root node."
+          },
+          "startTime": {
+            "description": "The bake start time in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timelines": {
+            "description": "Timelines hosted by this scene (the only valid hosts are worlds, scenes\nand timelines).",
+            "items": {
+              "$ref": "#/components/schemas/TimelineContext"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "Scene2dActiveCameraRequest": {
         "description": "Wire request for `Scene2d.activeCamera` with its payload fields.",
         "properties": {
           "scene": {
-            "$ref": "#/components/schemas/Scene2dInput",
+            "$ref": "#/components/schemas/Scene2d",
             "description": "The scene to inspect."
           },
           "time": {
@@ -10963,11 +11060,11 @@
         "description": "Wire request for `Scene2d.addCamera` with its payload fields.",
         "properties": {
           "camera": {
-            "$ref": "#/components/schemas/Camera2dInput",
+            "$ref": "#/components/schemas/Camera2d",
             "description": "The camera to add."
           },
           "scene": {
-            "$ref": "#/components/schemas/Scene2dInput",
+            "$ref": "#/components/schemas/Scene2d",
             "description": "The scene to update."
           }
         },
@@ -10981,11 +11078,11 @@
         "description": "A `Scene2d.addChild` request: append a node to a scene's root.",
         "properties": {
           "child": {
-            "$ref": "#/components/schemas/Node2dInput",
+            "$ref": "#/components/schemas/Node2d",
             "description": "The node to append."
           },
           "scene": {
-            "$ref": "#/components/schemas/Scene2dInput",
+            "$ref": "#/components/schemas/Scene2d",
             "description": "The scene to update."
           }
         },
@@ -10999,11 +11096,11 @@
         "description": "Wire request for `Scene2d.addTimeline` with its payload fields.",
         "properties": {
           "scene": {
-            "$ref": "#/components/schemas/Scene2dInput",
+            "$ref": "#/components/schemas/Scene2d",
             "description": "The scene to update."
           },
           "timeline": {
-            "$ref": "#/components/schemas/TimelineContextInput",
+            "$ref": "#/components/schemas/TimelineContext",
             "description": "The timeline to add."
           }
         },
@@ -11042,7 +11139,7 @@
         "description": "A `Scene2d.generate` request: a plain 2D scene.",
         "properties": {
           "input": {
-            "$ref": "#/components/schemas/Scene2dInput",
+            "$ref": "#/components/schemas/Scene2d",
             "description": "The 2D scene."
           }
         },
@@ -11051,78 +11148,11 @@
         ],
         "type": "object"
       },
-      "Scene2dInput": {
-        "description": "A plain 2D scene: a node tree, ordered cameras, timelines and a time range.",
-        "properties": {
-          "camera": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Camera2dInput",
-                "description": "The legacy/single camera (used when `cameras` is empty)."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The legacy/single camera (used when `cameras` is empty)."
-          },
-          "cameras": {
-            "description": "The scene's cameras, ordered by insertion. The active camera is the one\nwith active commands and the largest index.",
-            "items": {
-              "$ref": "#/components/schemas/Camera2dInput"
-            },
-            "type": "array"
-          },
-          "endTime": {
-            "description": "The bake end time in milliseconds.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "index": {
-            "description": "The scene's selection index. The active scene is the active scene with\nthe largest index (the list position is used when omitted).",
-            "format": "int64",
-            "type": [
-              "integer",
-              "null"
-            ]
-          },
-          "name": {
-            "description": "A label for debugging.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "root": {
-            "$ref": "#/components/schemas/Node2dInput",
-            "description": "The root node."
-          },
-          "startTime": {
-            "description": "The bake start time in milliseconds.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "timelines": {
-            "description": "Timelines hosted by this scene (the only valid hosts are worlds, scenes\nand timelines).",
-            "items": {
-              "$ref": "#/components/schemas/TimelineContextInput"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
       "Scene2dTimeRangeRequest": {
         "description": "A `Scene2d.timeRange` request: read a scene's keyframed span.",
         "properties": {
           "scene": {
-            "$ref": "#/components/schemas/Scene2dInput",
+            "$ref": "#/components/schemas/Scene2d",
             "description": "The scene to inspect."
           }
         },
@@ -11153,105 +11183,17 @@
         },
         "type": "object"
       },
-      "Scene3dActiveCameraRequest": {
-        "description": "Wire request for `Scene3d.activeCamera` with its payload fields.",
-        "properties": {
-          "scene": {
-            "$ref": "#/components/schemas/Scene3dInput",
-            "description": "The scene to inspect."
-          },
-          "time": {
-            "description": "The query time in milliseconds (any time when omitted).",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "scene"
-        ],
-        "type": "object"
-      },
-      "Scene3dAddCameraRequest": {
-        "description": "Wire request for `Scene3d.addCamera` with its payload fields.",
-        "properties": {
-          "camera": {
-            "$ref": "#/components/schemas/Camera3dInput",
-            "description": "The camera to add."
-          },
-          "scene": {
-            "$ref": "#/components/schemas/Scene3dInput",
-            "description": "The scene to update."
-          }
-        },
-        "required": [
-          "scene",
-          "camera"
-        ],
-        "type": "object"
-      },
-      "Scene3dAddChildRequest": {
-        "description": "A `Scene3d.addChild` request: append a node to a scene's root list.",
-        "properties": {
-          "child": {
-            "$ref": "#/components/schemas/Node3dInput",
-            "description": "The node to append."
-          },
-          "scene": {
-            "$ref": "#/components/schemas/Scene3dInput",
-            "description": "The scene to update."
-          }
-        },
-        "required": [
-          "scene",
-          "child"
-        ],
-        "type": "object"
-      },
-      "Scene3dAddTimelineRequest": {
-        "description": "Wire request for `Scene3d.addTimeline` with its payload fields.",
-        "properties": {
-          "scene": {
-            "$ref": "#/components/schemas/Scene3dInput",
-            "description": "The scene to update."
-          },
-          "timeline": {
-            "$ref": "#/components/schemas/TimelineContextInput",
-            "description": "The timeline to add."
-          }
-        },
-        "required": [
-          "scene",
-          "timeline"
-        ],
-        "type": "object"
-      },
-      "Scene3dGenerateRequest": {
-        "description": "A `Scene3d.generate` request: a plain 3D scene.",
-        "properties": {
-          "input": {
-            "$ref": "#/components/schemas/Scene3dInput",
-            "description": "The 3D scene."
-          }
-        },
-        "required": [
-          "input"
-        ],
-        "type": "object"
-      },
-      "Scene3dInput": {
+      "Scene3d": {
         "description": "A plain 3D scene: nodes, ordered cameras, timelines and bake options.",
         "properties": {
           "camera": {
-            "$ref": "#/components/schemas/Camera3dInput",
+            "$ref": "#/components/schemas/Camera3d",
             "description": "The legacy/single camera (used when `cameras` is empty)."
           },
           "cameras": {
             "description": "The scene's cameras, ordered by insertion. The active camera is the one\nwith active commands and the largest index.",
             "items": {
-              "$ref": "#/components/schemas/Camera3dInput"
+              "$ref": "#/components/schemas/Camera3d"
             },
             "type": "array"
           },
@@ -11273,18 +11215,18 @@
           "nodes": {
             "description": "The root nodes.",
             "items": {
-              "$ref": "#/components/schemas/Node3dInput"
+              "$ref": "#/components/schemas/Node3d"
             },
             "type": "array"
           },
           "options": {
-            "$ref": "#/components/schemas/BakeOptionsInput",
+            "$ref": "#/components/schemas/BakeOptions",
             "description": "The bake options."
           },
           "timelines": {
             "description": "Timelines hosted by this scene.",
             "items": {
-              "$ref": "#/components/schemas/TimelineContextInput"
+              "$ref": "#/components/schemas/TimelineContext"
             },
             "type": "array"
           }
@@ -11294,11 +11236,99 @@
         ],
         "type": "object"
       },
+      "Scene3dActiveCameraRequest": {
+        "description": "Wire request for `Scene3d.activeCamera` with its payload fields.",
+        "properties": {
+          "scene": {
+            "$ref": "#/components/schemas/Scene3d",
+            "description": "The scene to inspect."
+          },
+          "time": {
+            "description": "The query time in milliseconds (any time when omitted).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "required": [
+          "scene"
+        ],
+        "type": "object"
+      },
+      "Scene3dAddCameraRequest": {
+        "description": "Wire request for `Scene3d.addCamera` with its payload fields.",
+        "properties": {
+          "camera": {
+            "$ref": "#/components/schemas/Camera3d",
+            "description": "The camera to add."
+          },
+          "scene": {
+            "$ref": "#/components/schemas/Scene3d",
+            "description": "The scene to update."
+          }
+        },
+        "required": [
+          "scene",
+          "camera"
+        ],
+        "type": "object"
+      },
+      "Scene3dAddChildRequest": {
+        "description": "A `Scene3d.addChild` request: append a node to a scene's root list.",
+        "properties": {
+          "child": {
+            "$ref": "#/components/schemas/Node3d",
+            "description": "The node to append."
+          },
+          "scene": {
+            "$ref": "#/components/schemas/Scene3d",
+            "description": "The scene to update."
+          }
+        },
+        "required": [
+          "scene",
+          "child"
+        ],
+        "type": "object"
+      },
+      "Scene3dAddTimelineRequest": {
+        "description": "Wire request for `Scene3d.addTimeline` with its payload fields.",
+        "properties": {
+          "scene": {
+            "$ref": "#/components/schemas/Scene3d",
+            "description": "The scene to update."
+          },
+          "timeline": {
+            "$ref": "#/components/schemas/TimelineContext",
+            "description": "The timeline to add."
+          }
+        },
+        "required": [
+          "scene",
+          "timeline"
+        ],
+        "type": "object"
+      },
+      "Scene3dGenerateRequest": {
+        "description": "A `Scene3d.generate` request: a plain 3D scene.",
+        "properties": {
+          "input": {
+            "$ref": "#/components/schemas/Scene3d",
+            "description": "The 3D scene."
+          }
+        },
+        "required": [
+          "input"
+        ],
+        "type": "object"
+      },
       "Scene3dTimeRangeRequest": {
         "description": "A `Scene3d.timeRange` request: read a scene's keyframed span.",
         "properties": {
           "scene": {
-            "$ref": "#/components/schemas/Scene3dInput",
+            "$ref": "#/components/schemas/Scene3d",
             "description": "The scene to inspect."
           }
         },
@@ -11335,7 +11365,7 @@
           "camera2d": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/Camera2dInput",
+                "$ref": "#/components/schemas/Camera2d",
                 "description": "A 2D camera."
               },
               {
@@ -11347,7 +11377,7 @@
           "camera3d": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/Camera3dInput",
+                "$ref": "#/components/schemas/Camera3d",
                 "description": "A 3D camera."
               },
               {
@@ -11391,43 +11421,13 @@
         "description": "A `Generator.generateScene` request: the scene to bake.",
         "properties": {
           "scene": {
-            "$ref": "#/components/schemas/SceneInput",
+            "$ref": "#/components/schemas/Scene",
             "description": "The 2D or 3D scene."
           }
         },
         "required": [
           "scene"
         ],
-        "type": "object"
-      },
-      "SceneInput": {
-        "description": "A 2D-or-3D scene value. Exactly one field is expected.",
-        "properties": {
-          "scene2d": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Scene2dInput",
-                "description": "A 2D scene."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "A 2D scene."
-          },
-          "scene3d": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Scene3dInput",
-                "description": "A 3D scene."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "A 3D scene."
-          }
-        },
         "type": "object"
       },
       "SceneKind": {
@@ -11449,7 +11449,7 @@
           "scenes": {
             "description": "The scenes.",
             "items": {
-              "$ref": "#/components/schemas/SceneInput"
+              "$ref": "#/components/schemas/Scene"
             },
             "type": "array"
           }
@@ -11466,7 +11466,7 @@
           "node2d": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/Node2dInput",
+                "$ref": "#/components/schemas/Node2d",
                 "description": "A 2D node."
               },
               {
@@ -11478,7 +11478,7 @@
           "node3d": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/Node3dInput",
+                "$ref": "#/components/schemas/Node3d",
                 "description": "A 3D node."
               },
               {
@@ -11793,7 +11793,7 @@
         ],
         "type": "string"
       },
-      "Sprite2dInput": {
+      "Sprite2d": {
         "description": "A sprite leaf inside a 2D scene.",
         "properties": {
           "additive": {
@@ -12170,7 +12170,7 @@
             "description": "The source bitmap size."
           },
           "context": {
-            "$ref": "#/components/schemas/ProjectionContextInput",
+            "$ref": "#/components/schemas/ProjectionContext",
             "description": "The projected sprite context."
           },
           "outDir": {
@@ -12178,7 +12178,7 @@
             "type": "string"
           },
           "projection": {
-            "$ref": "#/components/schemas/SpriteProjectionInput",
+            "$ref": "#/components/schemas/SpriteProjection",
             "description": "The subdivision strategy."
           },
           "sourcePath": {
@@ -12510,14 +12510,14 @@
         ],
         "type": "object"
       },
-      "SpriteOrientationInput": {
+      "SpriteOrientation": {
         "description": "A sprite screen-orientation algorithm.",
         "oneOf": [
           {
             "description": "Legacy single-axis orientation with unsigned scale.",
             "properties": {
               "axis": {
-                "$ref": "#/components/schemas/LegacyAxisInput",
+                "$ref": "#/components/schemas/LegacyAxis",
                 "description": "The anchor axis."
               },
               "mode": {
@@ -12536,11 +12536,11 @@
             "description": "Signed scale with foreshortening and automatic sign flip.",
             "properties": {
               "auto_flip": {
-                "$ref": "#/components/schemas/AutoFlipSettingsInput",
+                "$ref": "#/components/schemas/AutoFlipSettings",
                 "description": "Auto-flip settings."
               },
               "axis": {
-                "$ref": "#/components/schemas/LegacyAxisInput",
+                "$ref": "#/components/schemas/LegacyAxis",
                 "description": "The anchor axis."
               },
               "mode": {
@@ -12559,7 +12559,7 @@
             "description": "Signed QR/Gram-Schmidt decomposition.",
             "properties": {
               "anchor": {
-                "$ref": "#/components/schemas/AxisAnchorInput",
+                "$ref": "#/components/schemas/AxisAnchor",
                 "description": "The anchor axis."
               },
               "mode": {
@@ -12597,7 +12597,7 @@
             "description": "Billboard orientation taxonomy.",
             "properties": {
               "kind": {
-                "$ref": "#/components/schemas/BillboardKindInput",
+                "$ref": "#/components/schemas/BillboardKind",
                 "description": "The billboard mode."
               },
               "mode": {
@@ -12642,7 +12642,7 @@
           }
         ]
       },
-      "SpriteProjectionInput": {
+      "SpriteProjection": {
         "description": "A sprite subdivision strategy.",
         "oneOf": [
           {
@@ -12823,7 +12823,7 @@
           "exportSettings": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/ExportSettingsInput",
+                "$ref": "#/components/schemas/ExportSettings",
                 "description": "Optional writer/export settings."
               },
               {
@@ -13506,11 +13506,11 @@
             "description": "The source bitmap size."
           },
           "context": {
-            "$ref": "#/components/schemas/ProjectionContextInput",
+            "$ref": "#/components/schemas/ProjectionContext",
             "description": "The projected sprite context."
           },
           "projection": {
-            "$ref": "#/components/schemas/SpriteProjectionInput",
+            "$ref": "#/components/schemas/SpriteProjection",
             "description": "The subdivision strategy."
           }
         },
@@ -13552,11 +13552,11 @@
         "description": "A text layout/plane request.",
         "properties": {
           "atlas": {
-            "$ref": "#/components/schemas/GlyphAtlasInput",
+            "$ref": "#/components/schemas/GlyphAtlas",
             "description": "The glyph atlas."
           },
           "layoutOptions": {
-            "$ref": "#/components/schemas/TextOptionsInput",
+            "$ref": "#/components/schemas/TextOptions",
             "description": "The layout options."
           },
           "text": {
@@ -13586,7 +13586,7 @@
         ],
         "type": "object"
       },
-      "TextOptionsInput": {
+      "TextOptions": {
         "description": "Text layout options.",
         "properties": {
           "color": {
@@ -13694,6 +13694,26 @@
         ],
         "type": "object"
       },
+      "Timeline": {
+        "description": "A timeline: clips plus nested groups sharing the same time coordinate.",
+        "properties": {
+          "children": {
+            "description": "Nested timelines.",
+            "items": {
+              "$ref": "#/components/schemas/Timeline"
+            },
+            "type": "array"
+          },
+          "clips": {
+            "description": "The timeline clips.",
+            "items": {
+              "$ref": "#/components/schemas/TimelineClip"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "TimelineAddRequest": {
         "description": "Add a keyframe channel clip to a timeline at a start time.",
         "properties": {
@@ -13746,6 +13766,24 @@
         ],
         "type": "object"
       },
+      "TimelineClip": {
+        "description": "A timeline clip: a channel placed at `start` (key times are clip-relative).",
+        "properties": {
+          "keys": {
+            "description": "The clip's keys.",
+            "items": {
+              "$ref": "#/components/schemas/TimelineKey"
+            },
+            "type": "array"
+          },
+          "start": {
+            "description": "The clip start time in milliseconds.",
+            "format": "double",
+            "type": "number"
+          }
+        },
+        "type": "object"
+      },
       "TimelineClipCountRequest": {
         "description": "Return the total number of clips across a timeline tree.",
         "properties": {
@@ -13757,24 +13795,6 @@
         "required": [
           "timeline"
         ],
-        "type": "object"
-      },
-      "TimelineClipInput": {
-        "description": "A timeline clip: a channel placed at `start` (key times are clip-relative).",
-        "properties": {
-          "keys": {
-            "description": "The clip's keys.",
-            "items": {
-              "$ref": "#/components/schemas/TimelineKeyInput"
-            },
-            "type": "array"
-          },
-          "start": {
-            "description": "The clip start time in milliseconds.",
-            "format": "double",
-            "type": "number"
-          }
-        },
         "type": "object"
       },
       "TimelineClipItem": {
@@ -13812,6 +13832,78 @@
         ],
         "type": "object"
       },
+      "TimelineContext": {
+        "description": "A timeline context: a timeline hosted by a world or scene that can contain\ncameras and scenes and owns switchable mapsets/difficulties for generator\ncontext queries.",
+        "properties": {
+          "activeDifficulty": {
+            "description": "The selected difficulty name (`.osu` `version`) in the active mapset.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "activeMapset": {
+            "description": "The selected mapset name.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "cameras": {
+            "description": "Cameras hosted by the timeline.",
+            "items": {
+              "$ref": "#/components/schemas/SceneCameraValue"
+            },
+            "type": "array"
+          },
+          "endTime": {
+            "description": "The timeline's end time in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "index": {
+            "description": "The timeline's selection index (largest active index wins).",
+            "format": "int64",
+            "type": [
+              "integer",
+              "null"
+            ]
+          },
+          "mapsets": {
+            "description": "Mapsets assigned to the timeline.",
+            "items": {
+              "$ref": "#/components/schemas/Mapset"
+            },
+            "type": "array"
+          },
+          "name": {
+            "description": "A label for debugging.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scenes": {
+            "description": "Scenes hosted by the timeline.",
+            "items": {
+              "$ref": "#/components/schemas/Scene"
+            },
+            "type": "array"
+          },
+          "startTime": {
+            "description": "The timeline's start time in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          }
+        },
+        "type": "object"
+      },
       "TimelineContextAddCameraRequest": {
         "description": "Wire request for `TimelineContext.addCamera` with its payload fields.",
         "properties": {
@@ -13820,7 +13912,7 @@
             "description": "The camera to add."
           },
           "timeline": {
-            "$ref": "#/components/schemas/TimelineContextInput",
+            "$ref": "#/components/schemas/TimelineContext",
             "description": "The timeline to update."
           }
         },
@@ -13834,11 +13926,11 @@
         "description": "Wire request for `TimelineContext.addScene` with its payload fields.",
         "properties": {
           "scene": {
-            "$ref": "#/components/schemas/SceneInput",
+            "$ref": "#/components/schemas/Scene",
             "description": "The scene to add."
           },
           "timeline": {
-            "$ref": "#/components/schemas/TimelineContextInput",
+            "$ref": "#/components/schemas/TimelineContext",
             "description": "The timeline to update."
           }
         },
@@ -13870,7 +13962,7 @@
             ]
           },
           "timeline": {
-            "$ref": "#/components/schemas/TimelineContextInput",
+            "$ref": "#/components/schemas/TimelineContext",
             "description": "The timeline to update."
           }
         },
@@ -13884,7 +13976,7 @@
         "description": "Wire request for `TimelineContext.assignMapset` with its payload fields.",
         "properties": {
           "mapset": {
-            "$ref": "#/components/schemas/MapsetInput",
+            "$ref": "#/components/schemas/Mapset",
             "description": "The mapset to assign (replaces a same-named mapset)."
           },
           "select": {
@@ -13895,7 +13987,7 @@
             ]
           },
           "timeline": {
-            "$ref": "#/components/schemas/TimelineContextInput",
+            "$ref": "#/components/schemas/TimelineContext",
             "description": "The timeline to update."
           }
         },
@@ -14011,83 +14103,11 @@
         ],
         "type": "object"
       },
-      "TimelineContextInput": {
-        "description": "A timeline context: a timeline hosted by a world or scene that can contain\ncameras and scenes and owns switchable mapsets/difficulties for generator\ncontext queries.",
-        "properties": {
-          "activeDifficulty": {
-            "description": "The selected difficulty name (`.osu` `version`) in the active mapset.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "activeMapset": {
-            "description": "The selected mapset name.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "cameras": {
-            "description": "Cameras hosted by the timeline.",
-            "items": {
-              "$ref": "#/components/schemas/SceneCameraValue"
-            },
-            "type": "array"
-          },
-          "endTime": {
-            "description": "The timeline's end time in milliseconds.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "index": {
-            "description": "The timeline's selection index (largest active index wins).",
-            "format": "int64",
-            "type": [
-              "integer",
-              "null"
-            ]
-          },
-          "mapsets": {
-            "description": "Mapsets assigned to the timeline.",
-            "items": {
-              "$ref": "#/components/schemas/MapsetInput"
-            },
-            "type": "array"
-          },
-          "name": {
-            "description": "A label for debugging.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "scenes": {
-            "description": "Scenes hosted by the timeline.",
-            "items": {
-              "$ref": "#/components/schemas/SceneInput"
-            },
-            "type": "array"
-          },
-          "startTime": {
-            "description": "The timeline's start time in milliseconds.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
-          }
-        },
-        "type": "object"
-      },
       "TimelineContextRequest": {
         "description": "A timeline inspection request.",
         "properties": {
           "timeline": {
-            "$ref": "#/components/schemas/TimelineContextInput",
+            "$ref": "#/components/schemas/TimelineContext",
             "description": "The timeline to inspect."
           }
         },
@@ -14111,7 +14131,7 @@
             ]
           },
           "timeline": {
-            "$ref": "#/components/schemas/TimelineContextInput",
+            "$ref": "#/components/schemas/TimelineContext",
             "description": "The timeline to update."
           }
         },
@@ -14129,7 +14149,7 @@
             "type": "string"
           },
           "timeline": {
-            "$ref": "#/components/schemas/TimelineContextInput",
+            "$ref": "#/components/schemas/TimelineContext",
             "description": "The timeline to update."
           }
         },
@@ -14151,7 +14171,7 @@
             ]
           },
           "timeline": {
-            "$ref": "#/components/schemas/TimelineContextInput",
+            "$ref": "#/components/schemas/TimelineContext",
             "description": "The timeline to inspect."
           }
         },
@@ -14211,27 +14231,7 @@
         ],
         "type": "object"
       },
-      "TimelineInput": {
-        "description": "A timeline: clips plus nested groups sharing the same time coordinate.",
-        "properties": {
-          "children": {
-            "description": "Nested timelines.",
-            "items": {
-              "$ref": "#/components/schemas/TimelineInput"
-            },
-            "type": "array"
-          },
-          "clips": {
-            "description": "The timeline clips.",
-            "items": {
-              "$ref": "#/components/schemas/TimelineClipInput"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
-      "TimelineKeyInput": {
+      "TimelineKey": {
         "description": "A timeline keyframe: a time, a value vector and an optional easing id.",
         "properties": {
           "easing": {
@@ -14599,7 +14599,7 @@
         ],
         "type": "object"
       },
-      "Transform2dInput": {
+      "Transform2d": {
         "description": "A node's static transform channels.",
         "properties": {
           "anchor": {
@@ -14677,84 +14677,120 @@
         },
         "type": "object"
       },
-      "TransformTimeline2dInput": {
+      "TransformTimeline2d": {
         "description": "A 2D node's per-field transform timeline.",
         "properties": {
           "anchor": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Anchor offset over time."
           },
           "color": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Colour multiplier over time."
           },
           "opacity": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Opacity multiplier over time."
           },
           "position": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Position offset over time."
           },
           "rotation": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Additional rotation over time."
           },
           "scale": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Additional scale over time."
           }
         },
         "type": "object"
       },
-      "TransformTimeline3dInput": {
+      "TransformTimeline3d": {
         "description": "A 3D node's per-field transform timeline.",
         "properties": {
           "color": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Colour multiplier over time."
           },
           "opacity": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Opacity multiplier over time."
           },
           "pivot": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Pivot offset over time."
           },
           "position": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Position offset over time."
           },
           "rotation": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Additional rotation over time."
           },
           "rotationQuaternion": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Additional quaternion rotation over time (4 components `[x, y, z, w]`)."
           },
           "rotationX": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Additional per-axis X rotation over time (overrides `rotation.x`)."
           },
           "rotationY": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Additional per-axis Y rotation over time (overrides `rotation.y`)."
           },
           "rotationZ": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Additional per-axis Z rotation over time (overrides `rotation.z`)."
           },
           "scale": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Additional scale over time."
           },
           "zDepth": {
-            "$ref": "#/components/schemas/TimelineInput",
+            "$ref": "#/components/schemas/Timeline",
             "description": "Depth offset over time."
           }
         },
+        "type": "object"
+      },
+      "Triangle2d": {
+        "description": "A filled triangle leaf inside a 2D scene.",
+        "properties": {
+          "bitmapSize": {
+            "description": "The texture size used for scale conversion.",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": [
+              "array",
+              "null"
+            ]
+          },
+          "origin": {
+            "$ref": "#/components/schemas/OsbOrigin",
+            "description": "The texture anchor origin."
+          },
+          "points": {
+            "description": "The three triangle points in local coordinates.",
+            "items": {
+              "$ref": "#/components/schemas/Channel2d"
+            },
+            "type": "array"
+          },
+          "texturePath": {
+            "description": "The triangle texture path (relative to the mapset).",
+            "type": "string"
+          }
+        },
+        "required": [
+          "texturePath",
+          "origin"
+        ],
         "type": "object"
       },
       "Triangle2dCreateRequest": {
@@ -14790,42 +14826,6 @@
         },
         "required": [
           "texturePath"
-        ],
-        "type": "object"
-      },
-      "Triangle2dInput": {
-        "description": "A filled triangle leaf inside a 2D scene.",
-        "properties": {
-          "bitmapSize": {
-            "description": "The texture size used for scale conversion.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": [
-              "array",
-              "null"
-            ]
-          },
-          "origin": {
-            "$ref": "#/components/schemas/OsbOrigin",
-            "description": "The texture anchor origin."
-          },
-          "points": {
-            "description": "The three triangle points in local coordinates.",
-            "items": {
-              "$ref": "#/components/schemas/Channel2d"
-            },
-            "type": "array"
-          },
-          "texturePath": {
-            "description": "The triangle texture path (relative to the mapset).",
-            "type": "string"
-          }
-        },
-        "required": [
-          "texturePath",
-          "origin"
         ],
         "type": "object"
       },
@@ -15010,6 +15010,68 @@
         ],
         "type": "object"
       },
+      "World": {
+        "description": "A world container: the single root space hosting scenes, cameras and\ntimelines.",
+        "properties": {
+          "cameras": {
+            "description": "Cameras hosted by the world.",
+            "items": {
+              "$ref": "#/components/schemas/SceneCameraValue"
+            },
+            "type": "array"
+          },
+          "endTime": {
+            "description": "The world's end time in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "name": {
+            "description": "A label for debugging.",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
+          "scenes": {
+            "description": "Scenes hosted by the world.",
+            "items": {
+              "$ref": "#/components/schemas/Scene"
+            },
+            "type": "array"
+          },
+          "space": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/WorldSpace",
+                "description": "The world space configuration."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The world space configuration."
+          },
+          "startTime": {
+            "description": "The world's start time in milliseconds.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
+          "timelines": {
+            "description": "Timelines hosted by the world.",
+            "items": {
+              "$ref": "#/components/schemas/TimelineContext"
+            },
+            "type": "array"
+          }
+        },
+        "type": "object"
+      },
       "WorldAddCameraRequest": {
         "description": "Wire request for `World.addCamera` with its payload fields.",
         "properties": {
@@ -15018,7 +15080,7 @@
             "description": "The camera to add."
           },
           "world": {
-            "$ref": "#/components/schemas/WorldInput",
+            "$ref": "#/components/schemas/World",
             "description": "The world to update."
           }
         },
@@ -15032,11 +15094,11 @@
         "description": "Wire request for `World.addScene` with its payload fields.",
         "properties": {
           "scene": {
-            "$ref": "#/components/schemas/SceneInput",
+            "$ref": "#/components/schemas/Scene",
             "description": "The scene to add."
           },
           "world": {
-            "$ref": "#/components/schemas/WorldInput",
+            "$ref": "#/components/schemas/World",
             "description": "The world to update."
           }
         },
@@ -15050,11 +15112,11 @@
         "description": "Wire request for `World.addTimeline` with its payload fields.",
         "properties": {
           "timeline": {
-            "$ref": "#/components/schemas/TimelineContextInput",
+            "$ref": "#/components/schemas/TimelineContext",
             "description": "The timeline to add."
           },
           "world": {
-            "$ref": "#/components/schemas/WorldInput",
+            "$ref": "#/components/schemas/World",
             "description": "The world to update."
           }
         },
@@ -15089,7 +15151,7 @@
           "space": {
             "oneOf": [
               {
-                "$ref": "#/components/schemas/WorldSpaceInput",
+                "$ref": "#/components/schemas/WorldSpace",
                 "description": "The world space configuration."
               },
               {
@@ -15110,7 +15172,7 @@
             "type": "number"
           },
           "world": {
-            "$ref": "#/components/schemas/WorldInput",
+            "$ref": "#/components/schemas/World",
             "description": "The world to inspect."
           }
         },
@@ -15144,11 +15206,11 @@
         "description": "Wire request for `World.generate` with its payload fields.",
         "properties": {
           "options": {
-            "$ref": "#/components/schemas/BakeOptionsInput",
+            "$ref": "#/components/schemas/BakeOptions",
             "description": "The bake options."
           },
           "world": {
-            "$ref": "#/components/schemas/WorldInput",
+            "$ref": "#/components/schemas/World",
             "description": "The world to bake."
           }
         },
@@ -15157,73 +15219,11 @@
         ],
         "type": "object"
       },
-      "WorldInput": {
-        "description": "A world container: the single root space hosting scenes, cameras and\ntimelines.",
-        "properties": {
-          "cameras": {
-            "description": "Cameras hosted by the world.",
-            "items": {
-              "$ref": "#/components/schemas/SceneCameraValue"
-            },
-            "type": "array"
-          },
-          "endTime": {
-            "description": "The world's end time in milliseconds.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "name": {
-            "description": "A label for debugging.",
-            "type": [
-              "string",
-              "null"
-            ]
-          },
-          "scenes": {
-            "description": "Scenes hosted by the world.",
-            "items": {
-              "$ref": "#/components/schemas/SceneInput"
-            },
-            "type": "array"
-          },
-          "space": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/WorldSpaceInput",
-                "description": "The world space configuration."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The world space configuration."
-          },
-          "startTime": {
-            "description": "The world's start time in milliseconds.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
-          },
-          "timelines": {
-            "description": "Timelines hosted by the world.",
-            "items": {
-              "$ref": "#/components/schemas/TimelineContextInput"
-            },
-            "type": "array"
-          }
-        },
-        "type": "object"
-      },
       "WorldRequest": {
         "description": "A world inspection request.",
         "properties": {
           "world": {
-            "$ref": "#/components/schemas/WorldInput",
+            "$ref": "#/components/schemas/World",
             "description": "The world to inspect."
           }
         },
@@ -15232,7 +15232,7 @@
         ],
         "type": "object"
       },
-      "WorldSpaceInput": {
+      "WorldSpace": {
         "description": "Configuration for the world's initial space.",
         "properties": {
           "dofFocus": {
@@ -15390,7 +15390,7 @@
             ]
           },
           "world": {
-            "$ref": "#/components/schemas/WorldInput",
+            "$ref": "#/components/schemas/World",
             "description": "The world to inspect."
           }
         },
@@ -15864,7 +15864,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Camera2dInput"
+                  "$ref": "#/components/schemas/Camera2d"
                 }
               }
             },
@@ -15928,7 +15928,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Camera3dInput"
+                  "$ref": "#/components/schemas/Camera3d"
                 }
               }
             },
@@ -19854,7 +19854,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node2dInput"
+                  "$ref": "#/components/schemas/Node2d"
                 }
               }
             },
@@ -19886,7 +19886,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -19918,7 +19918,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -20142,7 +20142,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node2dInput"
+                  "$ref": "#/components/schemas/Node2d"
                 }
               }
             },
@@ -20174,7 +20174,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -20206,7 +20206,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node2dInput"
+                  "$ref": "#/components/schemas/Node2d"
                 }
               }
             },
@@ -20238,7 +20238,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node2dInput"
+                  "$ref": "#/components/schemas/Node2d"
                 }
               }
             },
@@ -20302,7 +20302,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -20334,7 +20334,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -20398,7 +20398,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node2dInput"
+                  "$ref": "#/components/schemas/Node2d"
                 }
               }
             },
@@ -20462,7 +20462,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -20494,7 +20494,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -20526,7 +20526,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -20558,7 +20558,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -21294,7 +21294,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Scene2dInput"
+                  "$ref": "#/components/schemas/Scene2d"
                 }
               }
             },
@@ -21326,7 +21326,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Scene2dInput"
+                  "$ref": "#/components/schemas/Scene2d"
                 }
               }
             },
@@ -21358,7 +21358,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Scene2dInput"
+                  "$ref": "#/components/schemas/Scene2d"
                 }
               }
             },
@@ -21380,7 +21380,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Camera2dInput"
+                  "$ref": "#/components/schemas/Camera2d"
                 }
               }
             },
@@ -21412,7 +21412,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node2dInput"
+                  "$ref": "#/components/schemas/Node2d"
                 }
               }
             },
@@ -21540,7 +21540,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Scene3dInput"
+                  "$ref": "#/components/schemas/Scene3d"
                 }
               }
             },
@@ -21572,7 +21572,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Scene3dInput"
+                  "$ref": "#/components/schemas/Scene3d"
                 }
               }
             },
@@ -21604,7 +21604,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Scene3dInput"
+                  "$ref": "#/components/schemas/Scene3d"
                 }
               }
             },
@@ -21636,7 +21636,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Camera3dInput"
+                  "$ref": "#/components/schemas/Camera3d"
                 }
               }
             },
@@ -21668,7 +21668,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -21700,7 +21700,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -21732,7 +21732,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -21764,7 +21764,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -21924,7 +21924,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -22532,7 +22532,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TimelineContextInput"
+                  "$ref": "#/components/schemas/TimelineContext"
                 }
               }
             },
@@ -22564,7 +22564,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TimelineContextInput"
+                  "$ref": "#/components/schemas/TimelineContext"
                 }
               }
             },
@@ -22596,7 +22596,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TimelineContextInput"
+                  "$ref": "#/components/schemas/TimelineContext"
                 }
               }
             },
@@ -22628,7 +22628,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TimelineContextInput"
+                  "$ref": "#/components/schemas/TimelineContext"
                 }
               }
             },
@@ -22692,7 +22692,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TimelineContextInput"
+                  "$ref": "#/components/schemas/TimelineContext"
                 }
               }
             },
@@ -22724,7 +22724,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TimelineContextInput"
+                  "$ref": "#/components/schemas/TimelineContext"
                 }
               }
             },
@@ -22756,7 +22756,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TimelineContextInput"
+                  "$ref": "#/components/schemas/TimelineContext"
                 }
               }
             },
@@ -22788,7 +22788,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node2dInput"
+                  "$ref": "#/components/schemas/Node2d"
                 }
               }
             },
@@ -22820,7 +22820,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -22948,7 +22948,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WorldInput"
+                  "$ref": "#/components/schemas/World"
                 }
               }
             },
@@ -22980,7 +22980,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WorldInput"
+                  "$ref": "#/components/schemas/World"
                 }
               }
             },
@@ -23012,7 +23012,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WorldInput"
+                  "$ref": "#/components/schemas/World"
                 }
               }
             },
@@ -23044,7 +23044,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WorldInput"
+                  "$ref": "#/components/schemas/World"
                 }
               }
             },
@@ -23981,7 +23981,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -24014,7 +24014,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -24080,7 +24080,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SceneInput"
+                  "$ref": "#/components/schemas/Scene"
                 }
               }
             },
@@ -24146,7 +24146,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/TimelineContextInput"
+                  "$ref": "#/components/schemas/TimelineContext"
                 }
               }
             },
@@ -24179,7 +24179,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -24212,7 +24212,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/WorldInput"
+                  "$ref": "#/components/schemas/World"
                 }
               }
             },
@@ -24499,7 +24499,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -24565,7 +24565,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },
@@ -24631,7 +24631,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/SceneInput"
+                  "$ref": "#/components/schemas/Scene"
                 }
               }
             },
@@ -24697,7 +24697,7 @@
             "content": {
               "application/json": {
                 "schema": {
-                  "$ref": "#/components/schemas/Node3dInput"
+                  "$ref": "#/components/schemas/Node3d"
                 }
               }
             },

@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.TimelineContextInput;
+import moe.tochi.osbtk.model.TimelineContext;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -66,7 +66,7 @@ public class TimelineContextSelectDifficultyRequest {
   public static final String SERIALIZED_NAME_TIMELINE = "timeline";
   @SerializedName(SERIALIZED_NAME_TIMELINE)
   @javax.annotation.Nonnull
-  private TimelineContextInput timeline;
+  private TimelineContext timeline;
 
   public TimelineContextSelectDifficultyRequest() {
   }
@@ -109,7 +109,7 @@ public class TimelineContextSelectDifficultyRequest {
   }
 
 
-  public TimelineContextSelectDifficultyRequest timeline(@javax.annotation.Nonnull TimelineContextInput timeline) {
+  public TimelineContextSelectDifficultyRequest timeline(@javax.annotation.Nonnull TimelineContext timeline) {
     this.timeline = timeline;
     return this;
   }
@@ -119,11 +119,11 @@ public class TimelineContextSelectDifficultyRequest {
    * @return timeline
    */
   @javax.annotation.Nonnull
-  public TimelineContextInput getTimeline() {
+  public TimelineContext getTimeline() {
     return timeline;
   }
 
-  public void setTimeline(@javax.annotation.Nonnull TimelineContextInput timeline) {
+  public void setTimeline(@javax.annotation.Nonnull TimelineContext timeline) {
     this.timeline = timeline;
   }
 
@@ -225,7 +225,7 @@ public class TimelineContextSelectDifficultyRequest {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mapset` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mapset").toString()));
       }
       // validate the required field `timeline`
-      TimelineContextInput.validateJsonElement(jsonObj.get("timeline"));
+      TimelineContext.validateJsonElement(jsonObj.get("timeline"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

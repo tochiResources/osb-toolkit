@@ -32,7 +32,7 @@ func (r Triangle3dAPICreateRequest) Triangle3dCreateRequest(triangle3dCreateRequ
 	return r
 }
 
-func (r Triangle3dAPICreateRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r Triangle3dAPICreateRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.createExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *Triangle3dService) Create(ctx context.Context) Triangle3dAPICreateReque
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *Triangle3dService) createExecute(r Triangle3dAPICreateRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *Triangle3dService) createExecute(r Triangle3dAPICreateRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Triangle3dService.Create")

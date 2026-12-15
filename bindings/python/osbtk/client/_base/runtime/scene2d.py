@@ -2,20 +2,20 @@ from __future__ import annotations
 
 from ....api.scene2d_api import Scene2dAPI
 from ....models.active_item_result import ActiveItemResult
-from ....models.camera2d_input import Camera2dInput
-from ....models.node2d_input import Node2dInput
+from ....models.camera2d import Camera2d
+from ....models.node2d import Node2d
 from ....models.osb_layer import OsbLayer
+from ....models.scene2d import Scene2d
 from ....models.scene2d_active_camera_request import Scene2dActiveCameraRequest
 from ....models.scene2d_add_camera_request import Scene2dAddCameraRequest
 from ....models.scene2d_add_child_request import Scene2dAddChildRequest
 from ....models.scene2d_add_timeline_request import Scene2dAddTimelineRequest
 from ....models.scene2d_create_node_request import Scene2dCreateNodeRequest
 from ....models.scene2d_generate_request import Scene2dGenerateRequest
-from ....models.scene2d_input import Scene2dInput
 from ....models.scene2d_time_range_request import Scene2dTimeRangeRequest
 from ....models.scene2d_time_range_result import Scene2dTimeRangeResult
 from ....models.storyboard import Storyboard
-from ....models.timeline_context_input import TimelineContextInput
+from ....models.timeline_context import TimelineContext
 from ...options import Scene2dActiveCameraOptions, Scene2dAddCameraOptions, Scene2dAddChildOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
@@ -36,7 +36,7 @@ class Scene2d:
 
     @overload
     @classmethod
-    def active_camera(cls, scene: Scene2dInput) -> ActiveItemResult:
+    def active_camera(cls, scene: Scene2d) -> ActiveItemResult:
         """Select a 2D scene's active camera: the active-command camera with the largest index.
 
         Args:
@@ -49,7 +49,7 @@ class Scene2d:
 
     @overload
     @classmethod
-    def active_camera(cls, scene: Scene2dInput, time: Optional[float]) -> ActiveItemResult:
+    def active_camera(cls, scene: Scene2d, time: Optional[float]) -> ActiveItemResult:
         """Select a 2D scene's active camera: the active-command camera with the largest index.
 
         Args:
@@ -86,7 +86,7 @@ class Scene2d:
 
     @overload
     @classmethod
-    def add_camera(cls, camera: Camera2dInput, scene: Scene2dInput) -> Scene2dInput:
+    def add_camera(cls, camera: Camera2d, scene: Scene2d) -> Scene2d:
         """Add a 2D camera node to a scene and return the updated scene.
 
         Args:
@@ -100,7 +100,7 @@ class Scene2d:
 
     @overload
     @classmethod
-    def add_camera(cls, options: Scene2dAddCameraOptions) -> Scene2dInput:
+    def add_camera(cls, options: Scene2dAddCameraOptions) -> Scene2d:
         """Add a 2D camera node to a scene and return the updated scene.
 
         Args:
@@ -112,7 +112,7 @@ class Scene2d:
         ...
 
     @classmethod
-    def add_camera(cls, *args: object, **kwargs: object) -> Scene2dInput:
+    def add_camera(cls, *args: object, **kwargs: object) -> Scene2d:
         """Add a 2D camera node to a scene and return the updated scene.
 
         Returns:
@@ -123,7 +123,7 @@ class Scene2d:
 
     @overload
     @classmethod
-    def add_child(cls, child: Node2dInput, scene: Scene2dInput) -> Scene2dInput:
+    def add_child(cls, child: Node2d, scene: Scene2d) -> Scene2d:
         """Append a child node to a 2D scene and return the updated scene.
 
         Args:
@@ -137,7 +137,7 @@ class Scene2d:
 
     @overload
     @classmethod
-    def add_child(cls, options: Scene2dAddChildOptions) -> Scene2dInput:
+    def add_child(cls, options: Scene2dAddChildOptions) -> Scene2d:
         """Append a child node to a 2D scene and return the updated scene.
 
         Args:
@@ -149,7 +149,7 @@ class Scene2d:
         ...
 
     @classmethod
-    def add_child(cls, *args: object, **kwargs: object) -> Scene2dInput:
+    def add_child(cls, *args: object, **kwargs: object) -> Scene2d:
         """Append a child node to a 2D scene and return the updated scene.
 
         Returns:
@@ -160,7 +160,7 @@ class Scene2d:
 
     @overload
     @classmethod
-    def add_timeline(cls, scene: Scene2dInput, timeline: TimelineContextInput) -> Scene2dInput:
+    def add_timeline(cls, scene: Scene2d, timeline: TimelineContext) -> Scene2d:
         """Add a timeline context to a 2D scene and return the updated scene.
 
         Args:
@@ -174,7 +174,7 @@ class Scene2d:
 
     @overload
     @classmethod
-    def add_timeline(cls, options: Scene2dAddTimelineOptions) -> Scene2dInput:
+    def add_timeline(cls, options: Scene2dAddTimelineOptions) -> Scene2d:
         """Add a timeline context to a 2D scene and return the updated scene.
 
         Args:
@@ -186,7 +186,7 @@ class Scene2d:
         ...
 
     @classmethod
-    def add_timeline(cls, *args: object, **kwargs: object) -> Scene2dInput:
+    def add_timeline(cls, *args: object, **kwargs: object) -> Scene2d:
         """Add a timeline context to a 2D scene and return the updated scene.
 
         Returns:
@@ -196,7 +196,7 @@ class Scene2d:
         return cls._api().add_timeline(Scene2dAddTimelineRequest(**to_kwargs(options)))
 
     @classmethod
-    def create_camera(cls) -> Camera2dInput:
+    def create_camera(cls) -> Camera2d:
         """Create an empty 2D camera value for a 2D scene.
 
         Returns:
@@ -206,7 +206,7 @@ class Scene2d:
 
     @overload
     @classmethod
-    def create_node(cls) -> Node2dInput:
+    def create_node(cls) -> Node2d:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Returns:
@@ -216,7 +216,7 @@ class Scene2d:
 
     @overload
     @classmethod
-    def create_node(cls, layer: Optional[OsbLayer]) -> Node2dInput:
+    def create_node(cls, layer: Optional[OsbLayer]) -> Node2d:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Args:
@@ -229,7 +229,7 @@ class Scene2d:
 
     @overload
     @classmethod
-    def create_node(cls, layer: Optional[OsbLayer], name: Optional[str]) -> Node2dInput:
+    def create_node(cls, layer: Optional[OsbLayer], name: Optional[str]) -> Node2d:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Args:
@@ -243,7 +243,7 @@ class Scene2d:
 
     @overload
     @classmethod
-    def create_node(cls, options: Scene2dCreateNodeOptions) -> Node2dInput:
+    def create_node(cls, options: Scene2dCreateNodeOptions) -> Node2d:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Args:
@@ -255,7 +255,7 @@ class Scene2d:
         ...
 
     @classmethod
-    def create_node(cls, *args: object, **kwargs: object) -> Node2dInput:
+    def create_node(cls, *args: object, **kwargs: object) -> Node2d:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Returns:
@@ -266,7 +266,7 @@ class Scene2d:
 
     @overload
     @classmethod
-    def generate(cls, input: Scene2dInput) -> Storyboard:
+    def generate(cls, input: Scene2d) -> Storyboard:
         """Bake a 2D scene of animated nodes into a storyboard model.
 
         Args:
@@ -302,7 +302,7 @@ class Scene2d:
 
     @overload
     @classmethod
-    def time_range(cls, scene: Scene2dInput) -> Scene2dTimeRangeResult:
+    def time_range(cls, scene: Scene2d) -> Scene2dTimeRangeResult:
         """Return the 2D scene's keyframed time span.
 
         Args:

@@ -30,7 +30,7 @@ public class Procedural
     /// <param name="Projection">The subdivision strategy.</param>
     /// <param name="SourcePath">The source sprite path.</param>
     /// <returns>The generated sprite manifest</returns>
-    public static Model.SpriteManifestResult Generate(List<double> Anchor, Model.Vector2 BitmapSize, Model.ProjectionContextInput Context, string OutDir, Model.SpriteProjectionInput Projection, string SourcePath) =>
+    public static Model.SpriteManifestResult Generate(List<double> Anchor, Model.Vector2 BitmapSize, Model.ProjectionContext Context, string OutDir, Model.SpriteProjection Projection, string SourcePath) =>
         Generate(new SpriteGenerateOptions { Anchor = Anchor, BitmapSize = BitmapSize, Context = Context, OutDir = OutDir, Projection = Projection, SourcePath = SourcePath });
 
     /// <summary>

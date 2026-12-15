@@ -31,6 +31,7 @@ import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.LodSampleResult;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TimeRangeResult;
+import moe.tochi.osbtk.model.World;
 import moe.tochi.osbtk.model.WorldAddCameraRequest;
 import moe.tochi.osbtk.model.WorldAddSceneRequest;
 import moe.tochi.osbtk.model.WorldAddTimelineRequest;
@@ -38,7 +39,6 @@ import moe.tochi.osbtk.model.WorldCreateRequest;
 import moe.tochi.osbtk.model.WorldDistanceRequest;
 import moe.tochi.osbtk.model.WorldDofResult;
 import moe.tochi.osbtk.model.WorldGenerateRequest;
-import moe.tochi.osbtk.model.WorldInput;
 import moe.tochi.osbtk.model.WorldRequest;
 import moe.tochi.osbtk.model.WorldSpaceResult;
 import moe.tochi.osbtk.model.WorldTimeRequest;
@@ -540,7 +540,7 @@ public class WorldAPI {
      * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
      * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
      * @param worldAddCameraRequest  (required)
-     * @return WorldInput
+     * @return World
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -549,8 +549,8 @@ public class WorldAPI {
         <tr><td> 200 </td><td> The world with the camera added </td><td>  -  </td></tr>
      </table>
      */
-    public WorldInput addCamera(@javax.annotation.Nonnull WorldAddCameraRequest worldAddCameraRequest) throws ApiException {
-        ApiResponse<WorldInput> localVarResp = _addCameraWithHttpInfo(worldAddCameraRequest);
+    public World addCamera(@javax.annotation.Nonnull WorldAddCameraRequest worldAddCameraRequest) throws ApiException {
+        ApiResponse<World> localVarResp = _addCameraWithHttpInfo(worldAddCameraRequest);
         return localVarResp.getData();
     }
 
@@ -558,7 +558,7 @@ public class WorldAPI {
      * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
      * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
      * @param worldAddCameraRequest  (required)
-     * @return ApiResponse&lt;WorldInput&gt;
+     * @return ApiResponse&lt;World&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -567,9 +567,9 @@ public class WorldAPI {
         <tr><td> 200 </td><td> The world with the camera added </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<WorldInput> _addCameraWithHttpInfo(@javax.annotation.Nonnull WorldAddCameraRequest worldAddCameraRequest) throws ApiException {
+    protected ApiResponse<World> _addCameraWithHttpInfo(@javax.annotation.Nonnull WorldAddCameraRequest worldAddCameraRequest) throws ApiException {
         okhttp3.Call localVarCall = addCameraValidateBeforeCall(worldAddCameraRequest, null);
-        Type localVarReturnType = new TypeToken<WorldInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<World>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -587,10 +587,10 @@ public class WorldAPI {
         <tr><td> 200 </td><td> The world with the camera added </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addCameraAsync(@javax.annotation.Nonnull WorldAddCameraRequest worldAddCameraRequest, final ApiCallback<WorldInput> _callback) throws ApiException {
+    public okhttp3.Call addCameraAsync(@javax.annotation.Nonnull WorldAddCameraRequest worldAddCameraRequest, final ApiCallback<World> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addCameraValidateBeforeCall(worldAddCameraRequest, _callback);
-        Type localVarReturnType = new TypeToken<WorldInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<World>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -667,7 +667,7 @@ public class WorldAPI {
      * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
      * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
      * @param worldAddSceneRequest  (required)
-     * @return WorldInput
+     * @return World
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -676,8 +676,8 @@ public class WorldAPI {
         <tr><td> 200 </td><td> The world with the scene added </td><td>  -  </td></tr>
      </table>
      */
-    public WorldInput addScene(@javax.annotation.Nonnull WorldAddSceneRequest worldAddSceneRequest) throws ApiException {
-        ApiResponse<WorldInput> localVarResp = _addSceneWithHttpInfo(worldAddSceneRequest);
+    public World addScene(@javax.annotation.Nonnull WorldAddSceneRequest worldAddSceneRequest) throws ApiException {
+        ApiResponse<World> localVarResp = _addSceneWithHttpInfo(worldAddSceneRequest);
         return localVarResp.getData();
     }
 
@@ -685,7 +685,7 @@ public class WorldAPI {
      * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
      * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
      * @param worldAddSceneRequest  (required)
-     * @return ApiResponse&lt;WorldInput&gt;
+     * @return ApiResponse&lt;World&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -694,9 +694,9 @@ public class WorldAPI {
         <tr><td> 200 </td><td> The world with the scene added </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<WorldInput> _addSceneWithHttpInfo(@javax.annotation.Nonnull WorldAddSceneRequest worldAddSceneRequest) throws ApiException {
+    protected ApiResponse<World> _addSceneWithHttpInfo(@javax.annotation.Nonnull WorldAddSceneRequest worldAddSceneRequest) throws ApiException {
         okhttp3.Call localVarCall = addSceneValidateBeforeCall(worldAddSceneRequest, null);
-        Type localVarReturnType = new TypeToken<WorldInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<World>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -714,10 +714,10 @@ public class WorldAPI {
         <tr><td> 200 </td><td> The world with the scene added </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addSceneAsync(@javax.annotation.Nonnull WorldAddSceneRequest worldAddSceneRequest, final ApiCallback<WorldInput> _callback) throws ApiException {
+    public okhttp3.Call addSceneAsync(@javax.annotation.Nonnull WorldAddSceneRequest worldAddSceneRequest, final ApiCallback<World> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addSceneValidateBeforeCall(worldAddSceneRequest, _callback);
-        Type localVarReturnType = new TypeToken<WorldInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<World>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -794,7 +794,7 @@ public class WorldAPI {
      * Add a timeline context to a world; timelines may only belong to worlds and scenes.
      * Add a timeline context to a world; timelines may only belong to worlds and scenes.
      * @param worldAddTimelineRequest  (required)
-     * @return WorldInput
+     * @return World
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -803,8 +803,8 @@ public class WorldAPI {
         <tr><td> 200 </td><td> The world with the timeline added </td><td>  -  </td></tr>
      </table>
      */
-    public WorldInput addTimeline(@javax.annotation.Nonnull WorldAddTimelineRequest worldAddTimelineRequest) throws ApiException {
-        ApiResponse<WorldInput> localVarResp = _addTimelineWithHttpInfo(worldAddTimelineRequest);
+    public World addTimeline(@javax.annotation.Nonnull WorldAddTimelineRequest worldAddTimelineRequest) throws ApiException {
+        ApiResponse<World> localVarResp = _addTimelineWithHttpInfo(worldAddTimelineRequest);
         return localVarResp.getData();
     }
 
@@ -812,7 +812,7 @@ public class WorldAPI {
      * Add a timeline context to a world; timelines may only belong to worlds and scenes.
      * Add a timeline context to a world; timelines may only belong to worlds and scenes.
      * @param worldAddTimelineRequest  (required)
-     * @return ApiResponse&lt;WorldInput&gt;
+     * @return ApiResponse&lt;World&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -821,9 +821,9 @@ public class WorldAPI {
         <tr><td> 200 </td><td> The world with the timeline added </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<WorldInput> _addTimelineWithHttpInfo(@javax.annotation.Nonnull WorldAddTimelineRequest worldAddTimelineRequest) throws ApiException {
+    protected ApiResponse<World> _addTimelineWithHttpInfo(@javax.annotation.Nonnull WorldAddTimelineRequest worldAddTimelineRequest) throws ApiException {
         okhttp3.Call localVarCall = addTimelineValidateBeforeCall(worldAddTimelineRequest, null);
-        Type localVarReturnType = new TypeToken<WorldInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<World>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -841,10 +841,10 @@ public class WorldAPI {
         <tr><td> 200 </td><td> The world with the timeline added </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addTimelineAsync(@javax.annotation.Nonnull WorldAddTimelineRequest worldAddTimelineRequest, final ApiCallback<WorldInput> _callback) throws ApiException {
+    public okhttp3.Call addTimelineAsync(@javax.annotation.Nonnull WorldAddTimelineRequest worldAddTimelineRequest, final ApiCallback<World> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addTimelineValidateBeforeCall(worldAddTimelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<WorldInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<World>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -921,7 +921,7 @@ public class WorldAPI {
      * Create an empty world value with its default 10x-50x scene-space configuration.
      * Create an empty world value with its default 10x-50x scene-space configuration.
      * @param worldCreateRequest  (required)
-     * @return WorldInput
+     * @return World
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -930,8 +930,8 @@ public class WorldAPI {
         <tr><td> 200 </td><td> The new world value </td><td>  -  </td></tr>
      </table>
      */
-    public WorldInput create(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest) throws ApiException {
-        ApiResponse<WorldInput> localVarResp = _createWithHttpInfo(worldCreateRequest);
+    public World create(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest) throws ApiException {
+        ApiResponse<World> localVarResp = _createWithHttpInfo(worldCreateRequest);
         return localVarResp.getData();
     }
 
@@ -939,7 +939,7 @@ public class WorldAPI {
      * Create an empty world value with its default 10x-50x scene-space configuration.
      * Create an empty world value with its default 10x-50x scene-space configuration.
      * @param worldCreateRequest  (required)
-     * @return ApiResponse&lt;WorldInput&gt;
+     * @return ApiResponse&lt;World&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -948,9 +948,9 @@ public class WorldAPI {
         <tr><td> 200 </td><td> The new world value </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<WorldInput> _createWithHttpInfo(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest) throws ApiException {
+    protected ApiResponse<World> _createWithHttpInfo(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createValidateBeforeCall(worldCreateRequest, null);
-        Type localVarReturnType = new TypeToken<WorldInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<World>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -968,10 +968,10 @@ public class WorldAPI {
         <tr><td> 200 </td><td> The new world value </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAsync(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest, final ApiCallback<WorldInput> _callback) throws ApiException {
+    public okhttp3.Call createAsync(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest, final ApiCallback<World> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createValidateBeforeCall(worldCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<WorldInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<World>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

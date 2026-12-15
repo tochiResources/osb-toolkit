@@ -42,8 +42,8 @@ public static class SimpleStoryboard
                     new OptimizeStoryboardOptions
                     {
                         Storyboard = storyboard,
-                        Options = new OptimizeOptionsInput(),
-                        ExportSettings = new ExportSettingsInput(
+                        Options = new OptimizeOptions(),
+                        ExportSettings = new ExportSettings(
                             useFloatForTime: false,
                             numberPrecision: 3
                         ),

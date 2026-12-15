@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="parseOptions">Parsing/material options..</param>
         /// <param name="text">The OBJ text. (required).</param>
-        public ParseObjRequest(ObjParseOptionsInput parseOptions = default, string text = default)
+        public ParseObjRequest(ObjParseOptions parseOptions = default, string text = default)
         {
             // to ensure "text" is required (not null)
             if (text == null)
@@ -60,7 +60,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>Parsing/material options.</value>
         [DataMember(Name = "parseOptions", EmitDefaultValue = false)]
-        public ObjParseOptionsInput ParseOptions { get; set; }
+        public ObjParseOptions ParseOptions { get; set; }
 
         /// <summary>
         /// The OBJ text.

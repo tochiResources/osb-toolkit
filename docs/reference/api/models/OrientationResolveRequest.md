@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **context** | [**ProjectionContextInput**](ProjectionContextInput.md) | The projected sprite context. | [default to null] |
-| **orientation** | [**SpriteOrientationInput**](SpriteOrientationInput.md) | The orientation algorithm. | [default to null] |
+| **context** | [**ProjectionContext**](ProjectionContext.md) | The projected sprite context. | [default to null] |
+| **orientation** | [**SpriteOrientation**](SpriteOrientation.md) | The orientation algorithm. | [default to null] |
 
 
 

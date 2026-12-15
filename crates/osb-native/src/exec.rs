@@ -12,7 +12,7 @@ use osb_api::{
     ExportOsuRequest, ExportOsuResult, ExportStoryboardRequest, ExtractAudioRequest,
     ExtractFramesRequest, FftResult, FitRequest, FitResult, GetOriginVectorRequest,
     HitObjectsResult, ImageProcessRequest, InScreenBoundsRequest, LineIntersectRequest,
-    OptimizeOptionsInput, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest,
+    OptimizeOptions, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest,
     OptimizeResult, OptimizeStoryboardRequest, OptionalControlPointResult, OptionalPointResult,
     OszExportRequest, OszImportRequest, ParseOsbResult, PathRequest, PointListResult,
     RenderShapesRequest, ScalarResult, SimplifyRequest, StoryboardVideoRequest, StringResult,
@@ -887,7 +887,7 @@ fn export_storyboard_model_op(value: &Value) -> String {
     })
 }
 
-fn optimize_options(options: &OptimizeOptionsInput) -> osb_runtime::optimize::OptimizeOptions {
+fn optimize_options(options: &OptimizeOptions) -> osb_runtime::optimize::OptimizeOptions {
     osb_runtime::optimize::OptimizeOptions {
         remove_redundant: options.remove_redundant.unwrap_or(false),
         deduplicate: options.deduplicate.unwrap_or(false),

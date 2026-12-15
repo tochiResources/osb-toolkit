@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { MapsetInput } from './MapsetInput';
+import type { TimelineContext } from './TimelineContext';
 import {
-    MapsetInputFromJSON,
-    MapsetInputFromJSONTyped,
-    MapsetInputToJSON,
-    MapsetInputToJSONTyped,
-} from './MapsetInput';
-import type { TimelineContextInput } from './TimelineContextInput';
+    TimelineContextFromJSON,
+    TimelineContextFromJSONTyped,
+    TimelineContextToJSON,
+    TimelineContextToJSONTyped,
+} from './TimelineContext';
+import type { Mapset } from './Mapset';
 import {
-    TimelineContextInputFromJSON,
-    TimelineContextInputFromJSONTyped,
-    TimelineContextInputToJSON,
-    TimelineContextInputToJSONTyped,
-} from './TimelineContextInput';
+    MapsetFromJSON,
+    MapsetFromJSONTyped,
+    MapsetToJSON,
+    MapsetToJSONTyped,
+} from './Mapset';
 
 /**
  * Wire request for `TimelineContext.assignMapset` with its payload fields.
@@ -37,7 +37,7 @@ export interface TimelineContextAssignMapsetRequest {
     /**
      * The mapset to assign (replaces a same-named mapset).
      */
-    mapset: MapsetInput;
+    mapset: Mapset;
     /**
      * Whether to select the newly assigned mapset (default `true`).
      */
@@ -45,7 +45,7 @@ export interface TimelineContextAssignMapsetRequest {
     /**
      * The timeline to update.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /**
@@ -73,9 +73,9 @@ export function TimelineContextAssignMapsetRequestFromJSONTyped(json: any, ignor
     }
     return {
         
-        'mapset': MapsetInputFromJSON(json['mapset']),
+        'mapset': MapsetFromJSON(json['mapset']),
         'select': json['select'] === undefined ? undefined : json['select'] === null ? null : json['select'],
-        'timeline': TimelineContextInputFromJSON(json['timeline']),
+        'timeline': TimelineContextFromJSON(json['timeline']),
     };
 }
 
@@ -96,9 +96,9 @@ export function TimelineContextAssignMapsetRequestToJSONTyped(value?: TimelineCo
 
     return {
         
-        'mapset': MapsetInputToJSON(value['mapset']),
+        'mapset': MapsetToJSON(value['mapset']),
         'select': value['select'],
-        'timeline': TimelineContextInputToJSON(value['timeline']),
+        'timeline': TimelineContextToJSON(value['timeline']),
     };
 }
 

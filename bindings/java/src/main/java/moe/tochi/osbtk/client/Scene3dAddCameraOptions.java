@@ -1,7 +1,7 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Camera3dInput;
-import moe.tochi.osbtk.model.Scene3dInput;
+import moe.tochi.osbtk.model.Camera3d;
+import moe.tochi.osbtk.model.Scene3d;
 import java.util.List;
 
 /**
@@ -11,11 +11,11 @@ public final class Scene3dAddCameraOptions {
     /**
      * The camera to add.
      */
-    public final Camera3dInput camera;
+    public final Camera3d camera;
     /**
      * The scene to update.
      */
-    public final Scene3dInput scene;
+    public final Scene3d scene;
 
     private Scene3dAddCameraOptions(Builder builder) {
         this.camera = builder.camera;
@@ -35,13 +35,13 @@ public final class Scene3dAddCameraOptions {
      * Builder for {@link Scene3dAddCameraOptions}.
      */
     public static final class Builder {
-        private Camera3dInput camera;
-        private Scene3dInput scene;
+        private Camera3d camera;
+        private Scene3d scene;
 
         /**
          * The camera to add.
          */
-        public Builder camera(Camera3dInput value) {
+        public Builder camera(Camera3d value) {
             this.camera = value;
             return this;
         }
@@ -49,7 +49,7 @@ public final class Scene3dAddCameraOptions {
         /**
          * The scene to update.
          */
-        public Builder scene(Scene3dInput value) {
+        public Builder scene(Scene3d value) {
             this.scene = value;
             return this;
         }

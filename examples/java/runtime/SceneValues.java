@@ -7,17 +7,17 @@ import moe.tochi.osbtk.client.GeneratorCameraCreateOptions;
 import moe.tochi.osbtk.client.GeneratorNodeCreateOptions;
 import moe.tochi.osbtk.client.GeneratorSpriteCreateOptions;
 import moe.tochi.osbtk.client.WorldCreateOptions;
-import moe.tochi.osbtk.model.Node2dInput;
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Node2d;
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.OsbOrigin;
-import moe.tochi.osbtk.model.Scene2dInput;
+import moe.tochi.osbtk.model.Scene2d;
 import moe.tochi.osbtk.model.SceneCameraValue;
-import moe.tochi.osbtk.model.SceneInput;
+import moe.tochi.osbtk.model.Scene;
 import moe.tochi.osbtk.model.SceneKind;
 import moe.tochi.osbtk.model.SceneNodeValue;
-import moe.tochi.osbtk.model.Sprite2dInput;
+import moe.tochi.osbtk.model.Sprite2d;
 import moe.tochi.osbtk.model.Storyboard;
-import moe.tochi.osbtk.model.WorldInput;
+import moe.tochi.osbtk.model.World;
 import shared.Examples;
 
 /** Generator scene-value factories and stateless scene baking. */
@@ -36,9 +36,9 @@ public final class SceneValues {
                                 .texturePath("sb/dot.png")
                                 .origin(OsbOrigin.CENTRE)
                                 .build());
-        Node3dInput line = generator.createLine("sb/line.png");
-        Node3dInput triangle = generator.createTriangle("sb/tri.png");
-        Node3dInput mesh = generator.createMesh("mesh");
+        Node3d line = generator.createLine("sb/line.png");
+        Node3d triangle = generator.createTriangle("sb/tri.png");
+        Node3d mesh = generator.createMesh("mesh");
         SceneNodeValue node =
                 generator.createNode(
                         GeneratorNodeCreateOptions.builder()
@@ -50,23 +50,23 @@ public final class SceneValues {
                         GeneratorCameraCreateOptions.builder()
                                 .dimension(SceneKind.SCENE3D)
                                 .build());
-        SceneInput scene2d = generator.createScene(SceneKind.SCENE2D);
-        WorldInput world =
+        Scene scene2d = generator.createScene(SceneKind.SCENE2D);
+        World world =
                 generator.createWorld(
                         WorldCreateOptions.builder().kind(SceneKind.SCENE3D).build());
         Storyboard generatedScene =
                 generator.generateScene(
-                        new SceneInput()
+                        new Scene()
                                 .scene2d(
-                                        new Scene2dInput()
+                                        new Scene2d()
                                                 .root(
-                                                        new Node2dInput()
+                                                        new Node2d()
                                                                 .name("root")
                                                                 .children(
                                                                         List.of(
-                                                                                new Node2dInput()
+                                                                                new Node2d()
                                                                                         .sprite(
-                                                                                                new Sprite2dInput()
+                                                                                                new Sprite2d()
                                                                                                         .texturePath(
                                                                                                                 "sb/dot.png")
                                                                                                         .origin(

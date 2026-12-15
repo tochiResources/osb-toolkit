@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ColorStopInput } from './ColorStopInput';
+import type { ColorStop } from './ColorStop';
 import {
-    ColorStopInputFromJSON,
-    ColorStopInputFromJSONTyped,
-    ColorStopInputToJSON,
-    ColorStopInputToJSONTyped,
-} from './ColorStopInput';
+    ColorStopFromJSON,
+    ColorStopFromJSONTyped,
+    ColorStopToJSON,
+    ColorStopToJSONTyped,
+} from './ColorStop';
 
 /**
  * Sample a multi-stop gradient at a normalized time in the chosen color space.
@@ -38,7 +38,7 @@ export interface ColorGradientRequest {
     /**
      * The gradient stops.
      */
-    stops: Array<ColorStopInput>;
+    stops: Array<ColorStop>;
     /**
      * The sample time.
      */
@@ -72,7 +72,7 @@ export function ColorGradientRequestFromJSONTyped(json: any, ignoreDiscriminator
         
         'repeat': json['repeat'] === undefined ? undefined : json['repeat'] === null ? null : json['repeat'],
         'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
-        'stops': ((json['stops'] as Array<any>).map(ColorStopInputFromJSON)),
+        'stops': ((json['stops'] as Array<any>).map(ColorStopFromJSON)),
         't': json['t'],
     };
 }
@@ -96,7 +96,7 @@ export function ColorGradientRequestToJSONTyped(value?: ColorGradientRequest | n
         
         'repeat': value['repeat'],
         'space': value['space'],
-        'stops': ((value['stops'] as Array<any>).map(ColorStopInputToJSON)),
+        'stops': ((value['stops'] as Array<any>).map(ColorStopToJSON)),
         't': value['t'],
     };
 }

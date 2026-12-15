@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.ObjParseOptionsInput;
+import moe.tochi.osbtk.model.ObjParseOptions;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,7 +55,7 @@ public class ParseObjRequest {
   public static final String SERIALIZED_NAME_PARSE_OPTIONS = "parseOptions";
   @SerializedName(SERIALIZED_NAME_PARSE_OPTIONS)
   @javax.annotation.Nullable
-  private ObjParseOptionsInput parseOptions;
+  private ObjParseOptions parseOptions;
 
   public static final String SERIALIZED_NAME_TEXT = "text";
   @SerializedName(SERIALIZED_NAME_TEXT)
@@ -65,7 +65,7 @@ public class ParseObjRequest {
   public ParseObjRequest() {
   }
 
-  public ParseObjRequest parseOptions(@javax.annotation.Nullable ObjParseOptionsInput parseOptions) {
+  public ParseObjRequest parseOptions(@javax.annotation.Nullable ObjParseOptions parseOptions) {
     this.parseOptions = parseOptions;
     return this;
   }
@@ -75,11 +75,11 @@ public class ParseObjRequest {
    * @return parseOptions
    */
   @javax.annotation.Nullable
-  public ObjParseOptionsInput getParseOptions() {
+  public ObjParseOptions getParseOptions() {
     return parseOptions;
   }
 
-  public void setParseOptions(@javax.annotation.Nullable ObjParseOptionsInput parseOptions) {
+  public void setParseOptions(@javax.annotation.Nullable ObjParseOptions parseOptions) {
     this.parseOptions = parseOptions;
   }
 
@@ -182,7 +182,7 @@ public class ParseObjRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `parseOptions`
       if (jsonObj.get("parseOptions") != null && !jsonObj.get("parseOptions").isJsonNull()) {
-        ObjParseOptionsInput.validateJsonElement(jsonObj.get("parseOptions"));
+        ObjParseOptions.validateJsonElement(jsonObj.get("parseOptions"));
       }
       if (!jsonObj.get("text").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("text").toString()));

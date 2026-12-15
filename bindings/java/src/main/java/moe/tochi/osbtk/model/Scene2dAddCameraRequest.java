@@ -21,8 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Camera2dInput;
-import moe.tochi.osbtk.model.Scene2dInput;
+import moe.tochi.osbtk.model.Camera2d;
+import moe.tochi.osbtk.model.Scene2d;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -56,17 +56,17 @@ public class Scene2dAddCameraRequest {
   public static final String SERIALIZED_NAME_CAMERA = "camera";
   @SerializedName(SERIALIZED_NAME_CAMERA)
   @javax.annotation.Nonnull
-  private Camera2dInput camera;
+  private Camera2d camera;
 
   public static final String SERIALIZED_NAME_SCENE = "scene";
   @SerializedName(SERIALIZED_NAME_SCENE)
   @javax.annotation.Nonnull
-  private Scene2dInput scene;
+  private Scene2d scene;
 
   public Scene2dAddCameraRequest() {
   }
 
-  public Scene2dAddCameraRequest camera(@javax.annotation.Nonnull Camera2dInput camera) {
+  public Scene2dAddCameraRequest camera(@javax.annotation.Nonnull Camera2d camera) {
     this.camera = camera;
     return this;
   }
@@ -76,16 +76,16 @@ public class Scene2dAddCameraRequest {
    * @return camera
    */
   @javax.annotation.Nonnull
-  public Camera2dInput getCamera() {
+  public Camera2d getCamera() {
     return camera;
   }
 
-  public void setCamera(@javax.annotation.Nonnull Camera2dInput camera) {
+  public void setCamera(@javax.annotation.Nonnull Camera2d camera) {
     this.camera = camera;
   }
 
 
-  public Scene2dAddCameraRequest scene(@javax.annotation.Nonnull Scene2dInput scene) {
+  public Scene2dAddCameraRequest scene(@javax.annotation.Nonnull Scene2d scene) {
     this.scene = scene;
     return this;
   }
@@ -95,11 +95,11 @@ public class Scene2dAddCameraRequest {
    * @return scene
    */
   @javax.annotation.Nonnull
-  public Scene2dInput getScene() {
+  public Scene2d getScene() {
     return scene;
   }
 
-  public void setScene(@javax.annotation.Nonnull Scene2dInput scene) {
+  public void setScene(@javax.annotation.Nonnull Scene2d scene) {
     this.scene = scene;
   }
 
@@ -182,9 +182,9 @@ public class Scene2dAddCameraRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `camera`
-      Camera2dInput.validateJsonElement(jsonObj.get("camera"));
+      Camera2d.validateJsonElement(jsonObj.get("camera"));
       // validate the required field `scene`
-      Scene2dInput.validateJsonElement(jsonObj.get("scene"));
+      Scene2d.validateJsonElement(jsonObj.get("scene"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

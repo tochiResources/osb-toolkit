@@ -21,8 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.GlyphAtlasInput;
-import moe.tochi.osbtk.model.TextOptionsInput;
+import moe.tochi.osbtk.model.GlyphAtlas;
+import moe.tochi.osbtk.model.TextOptions;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -56,12 +56,12 @@ public class TextLayoutRequest {
   public static final String SERIALIZED_NAME_ATLAS = "atlas";
   @SerializedName(SERIALIZED_NAME_ATLAS)
   @javax.annotation.Nonnull
-  private GlyphAtlasInput atlas;
+  private GlyphAtlas atlas;
 
   public static final String SERIALIZED_NAME_LAYOUT_OPTIONS = "layoutOptions";
   @SerializedName(SERIALIZED_NAME_LAYOUT_OPTIONS)
   @javax.annotation.Nullable
-  private TextOptionsInput layoutOptions;
+  private TextOptions layoutOptions;
 
   public static final String SERIALIZED_NAME_TEXT = "text";
   @SerializedName(SERIALIZED_NAME_TEXT)
@@ -71,7 +71,7 @@ public class TextLayoutRequest {
   public TextLayoutRequest() {
   }
 
-  public TextLayoutRequest atlas(@javax.annotation.Nonnull GlyphAtlasInput atlas) {
+  public TextLayoutRequest atlas(@javax.annotation.Nonnull GlyphAtlas atlas) {
     this.atlas = atlas;
     return this;
   }
@@ -81,16 +81,16 @@ public class TextLayoutRequest {
    * @return atlas
    */
   @javax.annotation.Nonnull
-  public GlyphAtlasInput getAtlas() {
+  public GlyphAtlas getAtlas() {
     return atlas;
   }
 
-  public void setAtlas(@javax.annotation.Nonnull GlyphAtlasInput atlas) {
+  public void setAtlas(@javax.annotation.Nonnull GlyphAtlas atlas) {
     this.atlas = atlas;
   }
 
 
-  public TextLayoutRequest layoutOptions(@javax.annotation.Nullable TextOptionsInput layoutOptions) {
+  public TextLayoutRequest layoutOptions(@javax.annotation.Nullable TextOptions layoutOptions) {
     this.layoutOptions = layoutOptions;
     return this;
   }
@@ -100,11 +100,11 @@ public class TextLayoutRequest {
    * @return layoutOptions
    */
   @javax.annotation.Nullable
-  public TextOptionsInput getLayoutOptions() {
+  public TextOptions getLayoutOptions() {
     return layoutOptions;
   }
 
-  public void setLayoutOptions(@javax.annotation.Nullable TextOptionsInput layoutOptions) {
+  public void setLayoutOptions(@javax.annotation.Nullable TextOptions layoutOptions) {
     this.layoutOptions = layoutOptions;
   }
 
@@ -208,10 +208,10 @@ public class TextLayoutRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `atlas`
-      GlyphAtlasInput.validateJsonElement(jsonObj.get("atlas"));
+      GlyphAtlas.validateJsonElement(jsonObj.get("atlas"));
       // validate the optional field `layoutOptions`
       if (jsonObj.get("layoutOptions") != null && !jsonObj.get("layoutOptions").isJsonNull()) {
-        TextOptionsInput.validateJsonElement(jsonObj.get("layoutOptions"));
+        TextOptions.validateJsonElement(jsonObj.get("layoutOptions"));
       }
       if (!jsonObj.get("text").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("text").toString()));

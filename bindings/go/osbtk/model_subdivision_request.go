@@ -26,9 +26,9 @@ type SubdivisionRequest struct {
 	// The source bitmap size.
 	BitmapSize Vector2 `json:"bitmapSize"`
 	// The projected sprite context.
-	Context ProjectionContextInput `json:"context"`
+	Context ProjectionContext `json:"context"`
 	// The subdivision strategy.
-	Projection SpriteProjectionInput `json:"projection"`
+	Projection SpriteProjection `json:"projection"`
 }
 
 type _SubdivisionRequest SubdivisionRequest
@@ -37,7 +37,7 @@ type _SubdivisionRequest SubdivisionRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSubdivisionRequest(anchor []float64, bitmapSize Vector2, context ProjectionContextInput, projection SpriteProjectionInput) *SubdivisionRequest {
+func NewSubdivisionRequest(anchor []float64, bitmapSize Vector2, context ProjectionContext, projection SpriteProjection) *SubdivisionRequest {
 	this := SubdivisionRequest{}
 	this.Anchor = anchor
 	this.BitmapSize = bitmapSize
@@ -103,9 +103,9 @@ func (o *SubdivisionRequest) SetBitmapSize(v Vector2) {
 }
 
 // GetContext returns the Context field value
-func (o *SubdivisionRequest) GetContext() ProjectionContextInput {
+func (o *SubdivisionRequest) GetContext() ProjectionContext {
 	if o == nil {
-		var ret ProjectionContextInput
+		var ret ProjectionContext
 		return ret
 	}
 
@@ -114,7 +114,7 @@ func (o *SubdivisionRequest) GetContext() ProjectionContextInput {
 
 // GetContextOk returns a tuple with the Context field value
 // and a boolean to check if the value has been set.
-func (o *SubdivisionRequest) GetContextOk() (*ProjectionContextInput, bool) {
+func (o *SubdivisionRequest) GetContextOk() (*ProjectionContext, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -122,14 +122,14 @@ func (o *SubdivisionRequest) GetContextOk() (*ProjectionContextInput, bool) {
 }
 
 // SetContext sets field value
-func (o *SubdivisionRequest) SetContext(v ProjectionContextInput) {
+func (o *SubdivisionRequest) SetContext(v ProjectionContext) {
 	o.Context = v
 }
 
 // GetProjection returns the Projection field value
-func (o *SubdivisionRequest) GetProjection() SpriteProjectionInput {
+func (o *SubdivisionRequest) GetProjection() SpriteProjection {
 	if o == nil {
-		var ret SpriteProjectionInput
+		var ret SpriteProjection
 		return ret
 	}
 
@@ -138,7 +138,7 @@ func (o *SubdivisionRequest) GetProjection() SpriteProjectionInput {
 
 // GetProjectionOk returns a tuple with the Projection field value
 // and a boolean to check if the value has been set.
-func (o *SubdivisionRequest) GetProjectionOk() (*SpriteProjectionInput, bool) {
+func (o *SubdivisionRequest) GetProjectionOk() (*SpriteProjection, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -146,7 +146,7 @@ func (o *SubdivisionRequest) GetProjectionOk() (*SpriteProjectionInput, bool) {
 }
 
 // SetProjection sets field value
-func (o *SubdivisionRequest) SetProjection(v SpriteProjectionInput) {
+func (o *SubdivisionRequest) SetProjection(v SpriteProjection) {
 	o.Projection = v
 }
 

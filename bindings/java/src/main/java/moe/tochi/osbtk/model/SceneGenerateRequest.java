@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.SceneInput;
+import moe.tochi.osbtk.model.Scene;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,12 +55,12 @@ public class SceneGenerateRequest {
   public static final String SERIALIZED_NAME_SCENE = "scene";
   @SerializedName(SERIALIZED_NAME_SCENE)
   @javax.annotation.Nonnull
-  private SceneInput scene;
+  private Scene scene;
 
   public SceneGenerateRequest() {
   }
 
-  public SceneGenerateRequest scene(@javax.annotation.Nonnull SceneInput scene) {
+  public SceneGenerateRequest scene(@javax.annotation.Nonnull Scene scene) {
     this.scene = scene;
     return this;
   }
@@ -70,11 +70,11 @@ public class SceneGenerateRequest {
    * @return scene
    */
   @javax.annotation.Nonnull
-  public SceneInput getScene() {
+  public Scene getScene() {
     return scene;
   }
 
-  public void setScene(@javax.annotation.Nonnull SceneInput scene) {
+  public void setScene(@javax.annotation.Nonnull Scene scene) {
     this.scene = scene;
   }
 
@@ -155,7 +155,7 @@ public class SceneGenerateRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `scene`
-      SceneInput.validateJsonElement(jsonObj.get("scene"));
+      Scene.validateJsonElement(jsonObj.get("scene"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

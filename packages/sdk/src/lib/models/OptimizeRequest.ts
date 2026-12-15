@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ExportSettingsInput } from './ExportSettingsInput';
+import type { OptimizeOptions } from './OptimizeOptions';
 import {
-    ExportSettingsInputFromJSON,
-    ExportSettingsInputFromJSONTyped,
-    ExportSettingsInputToJSON,
-    ExportSettingsInputToJSONTyped,
-} from './ExportSettingsInput';
-import type { OptimizeOptionsInput } from './OptimizeOptionsInput';
+    OptimizeOptionsFromJSON,
+    OptimizeOptionsFromJSONTyped,
+    OptimizeOptionsToJSON,
+    OptimizeOptionsToJSONTyped,
+} from './OptimizeOptions';
+import type { ExportSettings } from './ExportSettings';
 import {
-    OptimizeOptionsInputFromJSON,
-    OptimizeOptionsInputFromJSONTyped,
-    OptimizeOptionsInputToJSON,
-    OptimizeOptionsInputToJSONTyped,
-} from './OptimizeOptionsInput';
+    ExportSettingsFromJSON,
+    ExportSettingsFromJSONTyped,
+    ExportSettingsToJSON,
+    ExportSettingsToJSONTyped,
+} from './ExportSettings';
 
 /**
  * An `.osb` optimization request.
@@ -37,11 +37,11 @@ export interface OptimizeRequest {
     /**
      * Optional writer/export settings for the optimized `.osb` text.
      */
-    exportSettings?: ExportSettingsInput | null;
+    exportSettings?: ExportSettings | null;
     /**
      * The optimization options.
      */
-    options: OptimizeOptionsInput;
+    options: OptimizeOptions;
     /**
      * The `.osb` storyboard text.
      */
@@ -73,8 +73,8 @@ export function OptimizeRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
         
-        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsInputFromJSON(json['exportSettings']),
-        'options': OptimizeOptionsInputFromJSON(json['options']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromJSON(json['exportSettings']),
+        'options': OptimizeOptionsFromJSON(json['options']),
         'text': json['text'],
     };
 }
@@ -96,8 +96,8 @@ export function OptimizeRequestToJSONTyped(value?: OptimizeRequest | null, ignor
 
     return {
         
-        'exportSettings': ExportSettingsInputToJSON(value['exportSettings']),
-        'options': OptimizeOptionsInputToJSON(value['options']),
+        'exportSettings': ExportSettingsToJSON(value['exportSettings']),
+        'options': OptimizeOptionsToJSON(value['options']),
         'text': value['text'],
     };
 }

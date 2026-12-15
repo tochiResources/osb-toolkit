@@ -43,7 +43,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="SceneGenerateRequest" /> class.
         /// </summary>
         /// <param name="scene">The 2D or 3D scene. (required).</param>
-        public SceneGenerateRequest(SceneInput scene = default)
+        public SceneGenerateRequest(Scene scene = default)
         {
             // to ensure "scene" is required (not null)
             if (scene == null)
@@ -58,7 +58,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The 2D or 3D scene.</value>
         [DataMember(Name = "scene", IsRequired = true, EmitDefaultValue = true)]
-        public SceneInput Scene { get; set; }
+        public Scene Scene { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

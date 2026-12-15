@@ -27,9 +27,9 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Node3dAddChildRequest;
 import moe.tochi.osbtk.model.Node3dCreateRequest;
-import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.Node3dTimeRangeRequest;
 import moe.tochi.osbtk.model.TimeRangeResult;
 
@@ -149,7 +149,7 @@ public class Node3dAPI {
      * Append a child node to a 3D group node and return the updated node.
      * Append a child node to a 3D group node and return the updated node.
      * @param node3dAddChildRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -158,8 +158,8 @@ public class Node3dAPI {
         <tr><td> 200 </td><td> The updated 3D node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput addChild(@javax.annotation.Nonnull Node3dAddChildRequest node3dAddChildRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _addChildWithHttpInfo(node3dAddChildRequest);
+    public Node3d addChild(@javax.annotation.Nonnull Node3dAddChildRequest node3dAddChildRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _addChildWithHttpInfo(node3dAddChildRequest);
         return localVarResp.getData();
     }
 
@@ -167,7 +167,7 @@ public class Node3dAPI {
      * Append a child node to a 3D group node and return the updated node.
      * Append a child node to a 3D group node and return the updated node.
      * @param node3dAddChildRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -176,9 +176,9 @@ public class Node3dAPI {
         <tr><td> 200 </td><td> The updated 3D node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _addChildWithHttpInfo(@javax.annotation.Nonnull Node3dAddChildRequest node3dAddChildRequest) throws ApiException {
+    protected ApiResponse<Node3d> _addChildWithHttpInfo(@javax.annotation.Nonnull Node3dAddChildRequest node3dAddChildRequest) throws ApiException {
         okhttp3.Call localVarCall = addChildValidateBeforeCall(node3dAddChildRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -196,10 +196,10 @@ public class Node3dAPI {
         <tr><td> 200 </td><td> The updated 3D node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Node3dAddChildRequest node3dAddChildRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Node3dAddChildRequest node3dAddChildRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addChildValidateBeforeCall(node3dAddChildRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -276,7 +276,7 @@ public class Node3dAPI {
      * Create an empty 3D group node with an optional name and layer.
      * Create an empty 3D group node with an optional name and layer.
      * @param node3dCreateRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -285,8 +285,8 @@ public class Node3dAPI {
         <tr><td> 200 </td><td> An empty 3D group node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput create(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _createWithHttpInfo(node3dCreateRequest);
+    public Node3d create(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _createWithHttpInfo(node3dCreateRequest);
         return localVarResp.getData();
     }
 
@@ -294,7 +294,7 @@ public class Node3dAPI {
      * Create an empty 3D group node with an optional name and layer.
      * Create an empty 3D group node with an optional name and layer.
      * @param node3dCreateRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -303,9 +303,9 @@ public class Node3dAPI {
         <tr><td> 200 </td><td> An empty 3D group node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _createWithHttpInfo(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest) throws ApiException {
+    protected ApiResponse<Node3d> _createWithHttpInfo(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createValidateBeforeCall(node3dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -323,10 +323,10 @@ public class Node3dAPI {
         <tr><td> 200 </td><td> An empty 3D group node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAsync(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call createAsync(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createValidateBeforeCall(node3dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

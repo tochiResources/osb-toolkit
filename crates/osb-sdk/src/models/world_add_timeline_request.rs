@@ -16,18 +16,15 @@ use serde::{Deserialize, Serialize};
 pub struct WorldAddTimelineRequest {
     /// The timeline to add.
     #[serde(rename = "timeline")]
-    pub timeline: Box<models::TimelineContextInput>,
+    pub timeline: Box<models::TimelineContext>,
     /// The world to update.
     #[serde(rename = "world")]
-    pub world: Box<models::WorldInput>,
+    pub world: Box<models::World>,
 }
 
 impl WorldAddTimelineRequest {
     /// Wire request for `World.addTimeline` with its payload fields.
-    pub fn new(
-        timeline: models::TimelineContextInput,
-        world: models::WorldInput,
-    ) -> WorldAddTimelineRequest {
+    pub fn new(timeline: models::TimelineContext, world: models::World) -> WorldAddTimelineRequest {
         WorldAddTimelineRequest {
             timeline: Box::new(timeline),
             world: Box::new(world),

@@ -2053,7 +2053,7 @@ func (r GeneratorAPICreateLineRequest) Line3dCreateRequest(line3dCreateRequest L
 	return r
 }
 
-func (r GeneratorAPICreateLineRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r GeneratorAPICreateLineRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.createLineExecute(r)
 }
 
@@ -2074,13 +2074,13 @@ func (a *GeneratorService) CreateLine(ctx context.Context) GeneratorAPICreateLin
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *GeneratorService) createLineExecute(r GeneratorAPICreateLineRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *GeneratorService) createLineExecute(r GeneratorAPICreateLineRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateLine")
@@ -2164,7 +2164,7 @@ func (r GeneratorAPICreateMeshRequest) Mesh3dCreateRequest(mesh3dCreateRequest M
 	return r
 }
 
-func (r GeneratorAPICreateMeshRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r GeneratorAPICreateMeshRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.createMeshExecute(r)
 }
 
@@ -2185,13 +2185,13 @@ func (a *GeneratorService) CreateMesh(ctx context.Context) GeneratorAPICreateMes
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *GeneratorService) createMeshExecute(r GeneratorAPICreateMeshRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *GeneratorService) createMeshExecute(r GeneratorAPICreateMeshRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateMesh")
@@ -2386,7 +2386,7 @@ func (r GeneratorAPICreateSceneRequest) SceneCreateRequest(sceneCreateRequest Sc
 	return r
 }
 
-func (r GeneratorAPICreateSceneRequest) Execute() (*SceneInput, *http.Response, error) {
+func (r GeneratorAPICreateSceneRequest) Execute() (*Scene, *http.Response, error) {
 	return r.ApiService.createSceneExecute(r)
 }
 
@@ -2407,13 +2407,13 @@ func (a *GeneratorService) CreateScene(ctx context.Context) GeneratorAPICreateSc
 
 // Execute executes the request
 //
-//	@return SceneInput
-func (a *GeneratorService) createSceneExecute(r GeneratorAPICreateSceneRequest) (*SceneInput, *http.Response, error) {
+//	@return Scene
+func (a *GeneratorService) createSceneExecute(r GeneratorAPICreateSceneRequest) (*Scene, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *SceneInput
+		localVarReturnValue *Scene
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateScene")
@@ -2608,7 +2608,7 @@ func (r GeneratorAPICreateTimelineRequest) GeneratorTimelineCreateRequest(genera
 	return r
 }
 
-func (r GeneratorAPICreateTimelineRequest) Execute() (*TimelineContextInput, *http.Response, error) {
+func (r GeneratorAPICreateTimelineRequest) Execute() (*TimelineContext, *http.Response, error) {
 	return r.ApiService.createTimelineExecute(r)
 }
 
@@ -2629,13 +2629,13 @@ func (a *GeneratorService) CreateTimeline(ctx context.Context) GeneratorAPICreat
 
 // Execute executes the request
 //
-//	@return TimelineContextInput
-func (a *GeneratorService) createTimelineExecute(r GeneratorAPICreateTimelineRequest) (*TimelineContextInput, *http.Response, error) {
+//	@return TimelineContext
+func (a *GeneratorService) createTimelineExecute(r GeneratorAPICreateTimelineRequest) (*TimelineContext, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *TimelineContextInput
+		localVarReturnValue *TimelineContext
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateTimeline")
@@ -2719,7 +2719,7 @@ func (r GeneratorAPICreateTriangleRequest) Triangle3dCreateRequest(triangle3dCre
 	return r
 }
 
-func (r GeneratorAPICreateTriangleRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r GeneratorAPICreateTriangleRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.createTriangleExecute(r)
 }
 
@@ -2740,13 +2740,13 @@ func (a *GeneratorService) CreateTriangle(ctx context.Context) GeneratorAPICreat
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *GeneratorService) createTriangleExecute(r GeneratorAPICreateTriangleRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *GeneratorService) createTriangleExecute(r GeneratorAPICreateTriangleRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateTriangle")
@@ -2830,7 +2830,7 @@ func (r GeneratorAPICreateWorldRequest) WorldCreateRequest(worldCreateRequest Wo
 	return r
 }
 
-func (r GeneratorAPICreateWorldRequest) Execute() (*WorldInput, *http.Response, error) {
+func (r GeneratorAPICreateWorldRequest) Execute() (*World, *http.Response, error) {
 	return r.ApiService.createWorldExecute(r)
 }
 
@@ -2851,13 +2851,13 @@ func (a *GeneratorService) CreateWorld(ctx context.Context) GeneratorAPICreateWo
 
 // Execute executes the request
 //
-//	@return WorldInput
-func (a *GeneratorService) createWorldExecute(r GeneratorAPICreateWorldRequest) (*WorldInput, *http.Response, error) {
+//	@return World
+func (a *GeneratorService) createWorldExecute(r GeneratorAPICreateWorldRequest) (*World, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *WorldInput
+		localVarReturnValue *World
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.CreateWorld")
@@ -3818,7 +3818,7 @@ func (r GeneratorAPIGetLineRequest) GeneratorObjectRequest(generatorObjectReques
 	return r
 }
 
-func (r GeneratorAPIGetLineRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r GeneratorAPIGetLineRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.getLineExecute(r)
 }
 
@@ -3839,13 +3839,13 @@ func (a *GeneratorService) GetLine(ctx context.Context) GeneratorAPIGetLineReque
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *GeneratorService) getLineExecute(r GeneratorAPIGetLineRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *GeneratorService) getLineExecute(r GeneratorAPIGetLineRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetLine")
@@ -4040,7 +4040,7 @@ func (r GeneratorAPIGetMeshRequest) GeneratorObjectRequest(generatorObjectReques
 	return r
 }
 
-func (r GeneratorAPIGetMeshRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r GeneratorAPIGetMeshRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.getMeshExecute(r)
 }
 
@@ -4061,13 +4061,13 @@ func (a *GeneratorService) GetMesh(ctx context.Context) GeneratorAPIGetMeshReque
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *GeneratorService) getMeshExecute(r GeneratorAPIGetMeshRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *GeneratorService) getMeshExecute(r GeneratorAPIGetMeshRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetMesh")
@@ -4262,7 +4262,7 @@ func (r GeneratorAPIGetSceneRequest) GeneratorObjectRequest(generatorObjectReque
 	return r
 }
 
-func (r GeneratorAPIGetSceneRequest) Execute() (*SceneInput, *http.Response, error) {
+func (r GeneratorAPIGetSceneRequest) Execute() (*Scene, *http.Response, error) {
 	return r.ApiService.getSceneExecute(r)
 }
 
@@ -4283,13 +4283,13 @@ func (a *GeneratorService) GetScene(ctx context.Context) GeneratorAPIGetSceneReq
 
 // Execute executes the request
 //
-//	@return SceneInput
-func (a *GeneratorService) getSceneExecute(r GeneratorAPIGetSceneRequest) (*SceneInput, *http.Response, error) {
+//	@return Scene
+func (a *GeneratorService) getSceneExecute(r GeneratorAPIGetSceneRequest) (*Scene, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *SceneInput
+		localVarReturnValue *Scene
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetScene")
@@ -4484,7 +4484,7 @@ func (r GeneratorAPIGetTriangleRequest) GeneratorObjectRequest(generatorObjectRe
 	return r
 }
 
-func (r GeneratorAPIGetTriangleRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r GeneratorAPIGetTriangleRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.getTriangleExecute(r)
 }
 
@@ -4505,13 +4505,13 @@ func (a *GeneratorService) GetTriangle(ctx context.Context) GeneratorAPIGetTrian
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *GeneratorService) getTriangleExecute(r GeneratorAPIGetTriangleRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *GeneratorService) getTriangleExecute(r GeneratorAPIGetTriangleRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "GeneratorService.GetTriangle")

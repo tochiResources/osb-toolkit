@@ -27,8 +27,8 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.Node2dAddChildRequest;
-import moe.tochi.osbtk.model.Node2dInput;
 import moe.tochi.osbtk.model.Object2dState;
 import moe.tochi.osbtk.model.Object2dStateRequest;
 
@@ -148,7 +148,7 @@ public class Object2dAPI {
      * Append a child to a 2D object node and return the updated node.
      * Append a child to a 2D object node and return the updated node.
      * @param node2dAddChildRequest  (required)
-     * @return Node2dInput
+     * @return Node2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -157,8 +157,8 @@ public class Object2dAPI {
         <tr><td> 200 </td><td> The updated 2D node </td><td>  -  </td></tr>
      </table>
      */
-    public Node2dInput addChild(@javax.annotation.Nonnull Node2dAddChildRequest node2dAddChildRequest) throws ApiException {
-        ApiResponse<Node2dInput> localVarResp = _addChildWithHttpInfo(node2dAddChildRequest);
+    public Node2d addChild(@javax.annotation.Nonnull Node2dAddChildRequest node2dAddChildRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _addChildWithHttpInfo(node2dAddChildRequest);
         return localVarResp.getData();
     }
 
@@ -166,7 +166,7 @@ public class Object2dAPI {
      * Append a child to a 2D object node and return the updated node.
      * Append a child to a 2D object node and return the updated node.
      * @param node2dAddChildRequest  (required)
-     * @return ApiResponse&lt;Node2dInput&gt;
+     * @return ApiResponse&lt;Node2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -175,9 +175,9 @@ public class Object2dAPI {
         <tr><td> 200 </td><td> The updated 2D node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node2dInput> _addChildWithHttpInfo(@javax.annotation.Nonnull Node2dAddChildRequest node2dAddChildRequest) throws ApiException {
+    protected ApiResponse<Node2d> _addChildWithHttpInfo(@javax.annotation.Nonnull Node2dAddChildRequest node2dAddChildRequest) throws ApiException {
         okhttp3.Call localVarCall = addChildValidateBeforeCall(node2dAddChildRequest, null);
-        Type localVarReturnType = new TypeToken<Node2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -195,10 +195,10 @@ public class Object2dAPI {
         <tr><td> 200 </td><td> The updated 2D node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Node2dAddChildRequest node2dAddChildRequest, final ApiCallback<Node2dInput> _callback) throws ApiException {
+    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Node2dAddChildRequest node2dAddChildRequest, final ApiCallback<Node2d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addChildValidateBeforeCall(node2dAddChildRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

@@ -22,7 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.SceneCameraValue;
-import moe.tochi.osbtk.model.TimelineContextInput;
+import moe.tochi.osbtk.model.TimelineContext;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -61,7 +61,7 @@ public class TimelineContextAddCameraRequest {
   public static final String SERIALIZED_NAME_TIMELINE = "timeline";
   @SerializedName(SERIALIZED_NAME_TIMELINE)
   @javax.annotation.Nonnull
-  private TimelineContextInput timeline;
+  private TimelineContext timeline;
 
   public TimelineContextAddCameraRequest() {
   }
@@ -85,7 +85,7 @@ public class TimelineContextAddCameraRequest {
   }
 
 
-  public TimelineContextAddCameraRequest timeline(@javax.annotation.Nonnull TimelineContextInput timeline) {
+  public TimelineContextAddCameraRequest timeline(@javax.annotation.Nonnull TimelineContext timeline) {
     this.timeline = timeline;
     return this;
   }
@@ -95,11 +95,11 @@ public class TimelineContextAddCameraRequest {
    * @return timeline
    */
   @javax.annotation.Nonnull
-  public TimelineContextInput getTimeline() {
+  public TimelineContext getTimeline() {
     return timeline;
   }
 
-  public void setTimeline(@javax.annotation.Nonnull TimelineContextInput timeline) {
+  public void setTimeline(@javax.annotation.Nonnull TimelineContext timeline) {
     this.timeline = timeline;
   }
 
@@ -184,7 +184,7 @@ public class TimelineContextAddCameraRequest {
       // validate the required field `camera`
       SceneCameraValue.validateJsonElement(jsonObj.get("camera"));
       // validate the required field `timeline`
-      TimelineContextInput.validateJsonElement(jsonObj.get("timeline"));
+      TimelineContext.validateJsonElement(jsonObj.get("timeline"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

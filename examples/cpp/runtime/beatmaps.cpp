@@ -15,7 +15,7 @@ int main() {
                 auto& generator = sb;
                 osbtk::osb_client::Client client(lib);
 
-                osbtk::osb_client::TextOptions osu_text;
+                osbtk::osb_client::TextRequestOptions osu_text;
                 osu_text.text = examples::OSU;
                 const osbtk::sdk::Json loaded = generator.load_beatmap(osu_text);
                 const auto loaded_file = examples::attempt("Generator.loadBeatmapFile", [&] {

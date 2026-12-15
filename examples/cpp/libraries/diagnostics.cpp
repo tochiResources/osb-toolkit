@@ -6,13 +6,13 @@ int main() {
         examples::Library lib(examples::find_library());
         osbtk::osb_client::Client client(lib);
 
-        osbtk::osb_client::TextOptions osu_text;
+        osbtk::osb_client::TextRequestOptions osu_text;
         osu_text.text = examples::OSU;
         const osbtk::sdk::Beatmap beatmap = osbtk::osb_client::Parsing::parse_osu(osu_text);
 
         examples::print_field("osu", osbtk::osb_client::Diagnostics::diagnose_osu(osu_text));
 
-        osbtk::osb_client::TextOptions osb_text;
+        osbtk::osb_client::TextRequestOptions osb_text;
         osb_text.text = examples::OSB;
         examples::print_field("osb", osbtk::osb_client::Diagnostics::diagnose_osb(osb_text));
 

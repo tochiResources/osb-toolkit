@@ -20,11 +20,11 @@ import moe.tochi.osbtk.client.runtime.Sprite;
 import moe.tochi.osbtk.model.DiagnosticReport;
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
-import moe.tochi.osbtk.model.ExportSettingsInput;
+import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.LoadBeatmapResult;
 import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
-import moe.tochi.osbtk.model.OptimizeOptionsInput;
+import moe.tochi.osbtk.model.OptimizeOptions;
 import moe.tochi.osbtk.model.OptimizeResult;
 import moe.tochi.osbtk.model.ParseOsbResult;
 import moe.tochi.osbtk.model.SpriteInfo;
@@ -142,9 +142,9 @@ final class SimpleStoryboard {
                                         .optimizeStoryboard(
                                                 OptimizeStoryboardOptions.builder()
                                                         .storyboard(storyboard)
-                                                        .options(new OptimizeOptionsInput())
+                                                        .options(new OptimizeOptions())
                                                         .exportSettings(
-                                                                new ExportSettingsInput()
+                                                                new ExportSettings()
                                                                         .useFloatForTime(false)
                                                                         .numberPrecision(3))
                                                         .build());

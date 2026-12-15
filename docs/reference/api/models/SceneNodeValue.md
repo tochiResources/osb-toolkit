@@ -3,8 +3,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **node2d** | [**Node2dInput**](Node2dInput.md) | A 2D node. | [optional] [default to null] |
-| **node3d** | [**Node3dInput**](Node3dInput.md) | A 3D node. | [optional] [default to null] |
+| **node2d** | [**Node2d**](Node2d.md) | A 2D node. | [optional] [default to null] |
+| **node3d** | [**Node3d**](Node3d.md) | A 3D node. | [optional] [default to null] |
 
 
 

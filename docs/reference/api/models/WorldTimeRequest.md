@@ -6,7 +6,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **time** | **Double** | The query time in milliseconds (any time when omitted). | [optional] [default to null] |
-| **world** | [**WorldInput**](WorldInput.md) | The world to inspect. | [default to null] |
+| **world** | [**World**](World.md) | The world to inspect. | [default to null] |
 
 
 

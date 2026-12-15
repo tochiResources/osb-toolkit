@@ -7,6 +7,8 @@ using tochiRes.osbTK.Model;
 
 using static tochiRes.osbTK.osb;
 
+using Node2dModel = tochiRes.osbTK.Model.Node2d;
+
 using OsbExamples.Shared;
 
 namespace OsbExamples.Runtime;
@@ -15,7 +17,7 @@ public static class ValueClients2d
 {
     public static void Main()
     {
-        Node2dInput sprite2d = GeneratorClient
+        Node2dModel sprite2d = GeneratorClient
             .CreateSprite(
                 new GeneratorSpriteCreateOptions
                 {
@@ -25,7 +27,7 @@ public static class ValueClients2d
                 }
             )
             .Node2d!;
-        Node2dInput triangle2d = Triangle2d.Create(
+        Node2dModel triangle2d = tochiRes.osbTK.Client.Runtime.Triangle2d.Create(
             new Triangle2dCreateOptions
             {
                 TexturePath = "sb/tri.png",
@@ -33,7 +35,7 @@ public static class ValueClients2d
                 BitmapSize = [100, 100],
             }
         );
-        Node2dInput line2d = Line2d.Create(
+        Node2dModel line2d = tochiRes.osbTK.Client.Runtime.Line2d.Create(
             new Line2dCreateOptions
             {
                 TexturePath = "sb/line.png",
@@ -41,7 +43,7 @@ public static class ValueClients2d
                 BitmapSize = [100, 100],
             }
         );
-        Node2dInput mesh2d = Mesh2d.Create(
+        Node2dModel mesh2d = tochiRes.osbTK.Client.Runtime.Mesh2d.Create(
             new Mesh2dCreateOptions
             {
                 TexturePath = "sb/mesh.png",
@@ -50,14 +52,14 @@ public static class ValueClients2d
             }
         );
 
-        Node2dInput node2d = Node2d.Create(
+        Node2dModel node2d = tochiRes.osbTK.Client.Runtime.Node2d.Create(
             new Node2dCreateOptions { Layer = OsbLayer.Foreground, Name = "root" }
         );
-        Node2dInput node2dWithChild = Node2d.AddChild(
+        Node2dModel node2dWithChild = tochiRes.osbTK.Client.Runtime.Node2d.AddChild(
             new Node2dAddChildOptions { Child = sprite2d, Node = node2d }
         );
-        TimeRangeResult node2dRange = Node2d.TimeRange(node2dWithChild);
-        Node2dInput object2dWithChild = tochiRes.osbTK.Client.Runtime.Object2d.AddChild(
+        TimeRangeResult node2dRange = tochiRes.osbTK.Client.Runtime.Node2d.TimeRange(node2dWithChild);
+        Node2dModel object2dWithChild = tochiRes.osbTK.Client.Runtime.Object2d.AddChild(
             new Node2dAddChildOptions { Child = sprite2d, Node = node2d }
         );
         Object2dState object2dState = tochiRes.osbTK.Client.Runtime.Object2d.StateAt(

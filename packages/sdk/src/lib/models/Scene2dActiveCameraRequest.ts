@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Scene2dInput } from './Scene2dInput';
+import type { Scene2d } from './Scene2d';
 import {
-    Scene2dInputFromJSON,
-    Scene2dInputFromJSONTyped,
-    Scene2dInputToJSON,
-    Scene2dInputToJSONTyped,
-} from './Scene2dInput';
+    Scene2dFromJSON,
+    Scene2dFromJSONTyped,
+    Scene2dToJSON,
+    Scene2dToJSONTyped,
+} from './Scene2d';
 
 /**
  * Wire request for `Scene2d.activeCamera` with its payload fields.
@@ -30,7 +30,7 @@ export interface Scene2dActiveCameraRequest {
     /**
      * The scene to inspect.
      */
-    scene: Scene2dInput;
+    scene: Scene2d;
     /**
      * The query time in milliseconds (any time when omitted).
      */
@@ -61,7 +61,7 @@ export function Scene2dActiveCameraRequestFromJSONTyped(json: any, ignoreDiscrim
     }
     return {
         
-        'scene': Scene2dInputFromJSON(json['scene']),
+        'scene': Scene2dFromJSON(json['scene']),
         'time': json['time'] === undefined ? undefined : json['time'] === null ? null : json['time'],
     };
 }
@@ -83,7 +83,7 @@ export function Scene2dActiveCameraRequestToJSONTyped(value?: Scene2dActiveCamer
 
     return {
         
-        'scene': Scene2dInputToJSON(value['scene']),
+        'scene': Scene2dToJSON(value['scene']),
         'time': value['time'],
     };
 }

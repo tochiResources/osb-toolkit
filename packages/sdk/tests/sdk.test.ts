@@ -11,7 +11,7 @@ import {
   Animation,
   BeatmapClient,
   BooleanOperation,
-  Camera3d,
+  Camera3dClient,
   Core,
   CoreColor,
   CoreCommand,
@@ -39,8 +39,8 @@ import {
   SceneKind,
   Sprite as OsbClientSprite,
   type StoryboardCommand,
-  type Timeline,
-  type TimelineClip,
+  type TimelineClipItem,
+  type TimelineTree,
 } from '../src/index';
 
 const OSU =
@@ -1231,7 +1231,7 @@ describe('@tochii/osb-sdk-js', () => {
     const timeline = corpus.timeline.input as never;
     expect(await osb.helpers.timeline.duration(timeline)).toBeCloseTo(corpus.timeline.duration, 6);
     const flushed = await osb.helpers.timeline.flush(timeline);
-    expect(flushed.clips.map(clip => clip.channel.keys.map(key => key.time))).toEqual(
+    expect((flushed.clips ?? []).map(clip => clip.channel.keys.map(key => key.time))).toEqual(
       corpus.timeline.flush.clips.map(clip => clip.channel.keys.map(key => key.time))
     );
   });
@@ -1420,7 +1420,7 @@ describe('@tochii/osb-sdk-js', () => {
     expect(await osb.helpers.easing.amplify(Easing.InQuad, 0.5, 2)).toBeCloseTo(0, 6);
     expect((await osb.helpers.easing.sample(Easing.OutQuad, 5)).length).toBe(5);
 
-    const clip = (start: number): TimelineClip => ({
+    const clip = (start: number): TimelineClipItem => ({
       start,
       channel: {
         keys: [
@@ -1429,10 +1429,10 @@ describe('@tochii/osb-sdk-js', () => {
         ],
       },
     });
-    const timeline: Timeline = { clips: [clip(0), clip(200)] };
+    const timeline: TimelineTree = { clips: [clip(0), clip(200)] };
     expect(await osb.helpers.timeline.duration(timeline)).toBeCloseTo(300, 6);
     const flushed = await osb.helpers.timeline.flush(timeline);
-    expect(flushed.clips[1]?.channel.keys[0]?.time).toBe(200);
+    expect(flushed.clips?.[1]?.channel.keys[0]?.time).toBe(200);
     expect((await osb.helpers.timeline.merge(timeline, timeline)).clips).toHaveLength(4);
 
     const anchor = await osb.helpers.origin.resolveAnchor3d(
@@ -1640,7 +1640,7 @@ describe('@tochii/osb-sdk-js', () => {
     expect(start?.y).toBeCloseTo(20, 6);
 
     // A hierarchical timeline flushes its children too.
-    const clip = (start: number): TimelineClip => ({
+    const clip = (start: number): TimelineClipItem => ({
       start,
       channel: {
         keys: [
@@ -1649,7 +1649,7 @@ describe('@tochii/osb-sdk-js', () => {
         ],
       },
     });
-    const tree: Timeline = { clips: [clip(0)], children: [{ clips: [clip(100)] }] };
+    const tree: TimelineTree = { clips: [clip(0)], children: [{ clips: [clip(100)] }] };
     expect(await osb.helpers.timeline.clipCount(tree)).toBe(2);
     const flushed = await osb.helpers.timeline.flush(tree);
     expect(flushed.clips).toHaveLength(2);
@@ -1789,7 +1789,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('supports 3D rotation, Line3dEx and camera/state helpers', async () => {
-    const camera = Camera3d;
+    const camera = Camera3dClient;
     const state = await camera.stateAt({
       camera: {
         position: [{ time: 0, value: [0, 0, 5] }],

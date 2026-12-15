@@ -19,14 +19,14 @@ pub struct TimelineContextAddCameraRequest {
     pub camera: Box<models::SceneCameraValue>,
     /// The timeline to update.
     #[serde(rename = "timeline")]
-    pub timeline: Box<models::TimelineContextInput>,
+    pub timeline: Box<models::TimelineContext>,
 }
 
 impl TimelineContextAddCameraRequest {
     /// Wire request for `TimelineContext.addCamera` with its payload fields.
     pub fn new(
         camera: models::SceneCameraValue,
-        timeline: models::TimelineContextInput,
+        timeline: models::TimelineContext,
     ) -> TimelineContextAddCameraRequest {
         TimelineContextAddCameraRequest {
             camera: Box::new(camera),

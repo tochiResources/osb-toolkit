@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from osbtk.models.scene_camera_value import SceneCameraValue
-from osbtk.models.timeline_context_input import TimelineContextInput
+from osbtk.models.timeline_context import TimelineContext
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class TimelineContextAddCameraRequest(BaseModel):
     Wire request for `TimelineContext.addCamera` with its payload fields.
     """ # noqa: E501
     camera: SceneCameraValue = Field(description="The camera to add.")
-    timeline: TimelineContextInput = Field(description="The timeline to update.")
+    timeline: TimelineContext = Field(description="The timeline to update.")
     __properties: ClassVar[List[str]] = ["camera", "timeline"]
 
     model_config = ConfigDict(
@@ -91,7 +91,7 @@ class TimelineContextAddCameraRequest(BaseModel):
 
         _obj = cls.model_validate({
             "camera": SceneCameraValue.from_dict(obj["camera"]) if obj.get("camera") is not None else None,
-            "timeline": TimelineContextInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
+            "timeline": TimelineContext.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
         })
         return _obj
 

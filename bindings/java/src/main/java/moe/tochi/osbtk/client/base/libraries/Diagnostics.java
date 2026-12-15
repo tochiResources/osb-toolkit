@@ -13,7 +13,7 @@ import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.client.DiagnoseBeatmapOptions;
 import moe.tochi.osbtk.client.DiagnoseStoryboardOptions;
-import moe.tochi.osbtk.client.TextOptions;
+import moe.tochi.osbtk.client.TextRequestOptions;
 import java.util.List;
 
 /**
@@ -69,7 +69,7 @@ public class Diagnostics {
      * @return Diagnostics for an `.osb` storyboard
      */
     public static moe.tochi.osbtk.model.DiagnosticReport diagnoseOsb(String text) throws ApiException {
-        return diagnoseOsb(TextOptions.builder().text(text).build());
+        return diagnoseOsb(TextRequestOptions.builder().text(text).build());
     }
 
     /**
@@ -79,7 +79,7 @@ public class Diagnostics {
      *
      * @return Diagnostics for an `.osb` storyboard
      */
-    public static moe.tochi.osbtk.model.DiagnosticReport diagnoseOsb(TextOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.DiagnosticReport diagnoseOsb(TextRequestOptions options) throws ApiException {
         return api().diagnoseOsb(new TextRequest()
             .text(options.text));
     }
@@ -92,7 +92,7 @@ public class Diagnostics {
      * @return Diagnostics for an `.osu` beatmap
      */
     public static moe.tochi.osbtk.model.DiagnosticReport diagnoseOsu(String text) throws ApiException {
-        return diagnoseOsu(TextOptions.builder().text(text).build());
+        return diagnoseOsu(TextRequestOptions.builder().text(text).build());
     }
 
     /**
@@ -102,7 +102,7 @@ public class Diagnostics {
      *
      * @return Diagnostics for an `.osu` beatmap
      */
-    public static moe.tochi.osbtk.model.DiagnosticReport diagnoseOsu(TextOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.DiagnosticReport diagnoseOsu(TextRequestOptions options) throws ApiException {
         return api().diagnoseOsu(new TextRequest()
             .text(options.text));
     }

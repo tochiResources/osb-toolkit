@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from osbtk.models.timeline_context_input import TimelineContextInput
+from osbtk.models.timeline_context import TimelineContext
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class TimelineContextSelectDifficultyRequest(BaseModel):
     """ # noqa: E501
     difficulty: StrictStr = Field(description="The difficulty name (`.osu` `version`) to activate.")
     mapset: Optional[StrictStr] = Field(default=None, description="The mapset name (defaults to the active mapset).")
-    timeline: TimelineContextInput = Field(description="The timeline to update.")
+    timeline: TimelineContext = Field(description="The timeline to update.")
     __properties: ClassVar[List[str]] = ["difficulty", "mapset", "timeline"]
 
     model_config = ConfigDict(
@@ -94,7 +94,7 @@ class TimelineContextSelectDifficultyRequest(BaseModel):
         _obj = cls.model_validate({
             "difficulty": obj.get("difficulty"),
             "mapset": obj.get("mapset"),
-            "timeline": TimelineContextInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
+            "timeline": TimelineContext.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
         })
         return _obj
 

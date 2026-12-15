@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
-from osbtk.models.export_settings_input import ExportSettingsInput
+from osbtk.models.export_settings import ExportSettings
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +29,7 @@ class SampleWriteOsbRequest(BaseModel):
     """
     Write one sample to its `.osb` text line with writer settings.
     """ # noqa: E501
-    export_settings: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings.", alias="exportSettings")
+    export_settings: Optional[ExportSettings] = Field(default=None, description="Optional writer/export settings.", alias="exportSettings")
     layer: Annotated[int, Field(strict=True, ge=0)] = Field(description="The layer handle.")
     sample: Annotated[int, Field(strict=True, ge=0)] = Field(description="The sample handle.")
     __properties: ClassVar[List[str]] = ["exportSettings", "layer", "sample"]
@@ -93,7 +93,7 @@ class SampleWriteOsbRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "exportSettings": ExportSettingsInput.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
+            "exportSettings": ExportSettings.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
             "layer": obj.get("layer"),
             "sample": obj.get("sample")
         })

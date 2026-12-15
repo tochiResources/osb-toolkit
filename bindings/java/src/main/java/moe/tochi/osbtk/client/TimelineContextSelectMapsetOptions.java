@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.TimelineContextInput;
+import moe.tochi.osbtk.model.TimelineContext;
 import java.util.List;
 
 /**
@@ -14,7 +14,7 @@ public final class TimelineContextSelectMapsetOptions {
     /**
      * The timeline to update.
      */
-    public final TimelineContextInput timeline;
+    public final TimelineContext timeline;
 
     private TimelineContextSelectMapsetOptions(Builder builder) {
         this.name = builder.name;
@@ -35,7 +35,7 @@ public final class TimelineContextSelectMapsetOptions {
      */
     public static final class Builder {
         private String name;
-        private TimelineContextInput timeline;
+        private TimelineContext timeline;
 
         /**
          * The mapset name to activate.
@@ -48,7 +48,7 @@ public final class TimelineContextSelectMapsetOptions {
         /**
          * The timeline to update.
          */
-        public Builder timeline(TimelineContextInput value) {
+        public Builder timeline(TimelineContext value) {
             this.timeline = value;
             return this;
         }

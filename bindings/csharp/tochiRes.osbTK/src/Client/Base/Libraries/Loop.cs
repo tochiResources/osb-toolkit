@@ -28,7 +28,7 @@ public class Loop
     /// <param name="Samples">The sampled signal.</param>
     /// <param name="Tolerance">Maximum allowed mismatch.</param>
     /// <returns>The detected loop period, if any</returns>
-    public static Model.LoopDetectResult Detect(double MaxPeriod, double MinPeriod, List<Model.LoopSampleInput> Samples, double Tolerance) =>
+    public static Model.LoopDetectResult Detect(double MaxPeriod, double MinPeriod, List<Model.LoopSample> Samples, double Tolerance) =>
         Detect(new LoopDetectOptions { MaxPeriod = MaxPeriod, MinPeriod = MinPeriod, Samples = Samples, Tolerance = Tolerance });
 
     /// <summary>

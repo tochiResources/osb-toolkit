@@ -20,7 +20,7 @@ func (c camera2dBase) api() *osbtk.Camera2dService {
 // ctx: The request context.
 //
 // returns: A new 2D camera value
-func (c camera2dBase) Create(ctx context.Context) (*osbtk.Camera2dInput, *http.Response, error) {
+func (c camera2dBase) Create(ctx context.Context) (*osbtk.Camera2d, *http.Response, error) {
 	return c.api().Create(ctx).Execute()
 }
 

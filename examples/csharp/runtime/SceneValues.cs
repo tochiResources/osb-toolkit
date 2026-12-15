@@ -24,36 +24,36 @@ public static class SceneValues
                 Origin = OsbOrigin.Centre,
             }
         );
-        Node3dInput line = GeneratorClient.CreateLine(
+        Node3d line = GeneratorClient.CreateLine(
             new Line3dCreateOptions { TexturePath = "sb/line.png" }
         );
-        Node3dInput triangle = GeneratorClient.CreateTriangle(
+        Node3d triangle = GeneratorClient.CreateTriangle(
             new Triangle3dCreateOptions { TexturePath = "sb/tri.png" }
         );
-        Node3dInput mesh = GeneratorClient.CreateMesh(new Mesh3dCreateOptions { Name = "mesh" });
+        Node3d mesh = GeneratorClient.CreateMesh(new Mesh3dCreateOptions { Name = "mesh" });
         SceneNodeValue node = GeneratorClient.CreateNode(
             new GeneratorNodeCreateOptions { Dimension = SceneKind.Scene3d, Name = "root" }
         );
         SceneCameraValue camera = GeneratorClient.CreateCamera(
             new GeneratorCameraCreateOptions { Dimension = SceneKind.Scene3d }
         );
-        SceneInput scene2d = GeneratorClient.CreateScene(
+        Scene scene2d = GeneratorClient.CreateScene(
             new SceneCreateOptions { Kind = SceneKind.Scene2d }
         );
-        WorldInput world = GeneratorClient.CreateWorld(
+        World world = GeneratorClient.CreateWorld(
             new WorldCreateOptions { Kind = SceneKind.Scene3d }
         );
         StoryboardModel generatedScene = GeneratorClient.GenerateScene(
             new SceneGenerateOptions
             {
-                Scene = new SceneInput(
-                    scene2d: new Scene2dInput(
-                        root: new Node2dInput(
+                Scene = new Scene(
+                    scene2d: new Scene2d(
+                        root: new Node2d(
                             name: "root",
                             children:
                             [
-                                new Node2dInput(
-                                    sprite: new Sprite2dInput(
+                                new Node2d(
+                                    sprite: new Sprite2d(
                                         texturePath: "sb/dot.png",
                                         origin: OsbOrigin.Centre
                                     )

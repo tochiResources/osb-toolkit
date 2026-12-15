@@ -1,7 +1,7 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.TimelineContextInput;
-import moe.tochi.osbtk.model.WorldInput;
+import moe.tochi.osbtk.model.TimelineContext;
+import moe.tochi.osbtk.model.World;
 import java.util.List;
 
 /**
@@ -11,11 +11,11 @@ public final class WorldAddTimelineOptions {
     /**
      * The timeline to add.
      */
-    public final TimelineContextInput timeline;
+    public final TimelineContext timeline;
     /**
      * The world to update.
      */
-    public final WorldInput world;
+    public final World world;
 
     private WorldAddTimelineOptions(Builder builder) {
         this.timeline = builder.timeline;
@@ -35,13 +35,13 @@ public final class WorldAddTimelineOptions {
      * Builder for {@link WorldAddTimelineOptions}.
      */
     public static final class Builder {
-        private TimelineContextInput timeline;
-        private WorldInput world;
+        private TimelineContext timeline;
+        private World world;
 
         /**
          * The timeline to add.
          */
-        public Builder timeline(TimelineContextInput value) {
+        public Builder timeline(TimelineContext value) {
             this.timeline = value;
             return this;
         }
@@ -49,7 +49,7 @@ public final class WorldAddTimelineOptions {
         /**
          * The world to update.
          */
-        public Builder world(WorldInput value) {
+        public Builder world(World value) {
             this.world = value;
             return this;
         }

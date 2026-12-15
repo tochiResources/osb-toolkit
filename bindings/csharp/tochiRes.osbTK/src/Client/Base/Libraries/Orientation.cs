@@ -26,7 +26,7 @@ public class Orientation
     /// <param name="Context">The projected sprite context.</param>
     /// <param name="Orientation">The orientation algorithm.</param>
     /// <returns>The resolved screen rotation and scale</returns>
-    public static Model.ResolvedSpriteOutput Resolve(Model.ProjectionContextInput Context, Model.SpriteOrientationInput Orientation) =>
+    public static Model.ResolvedSpriteOutput Resolve(Model.ProjectionContext Context, Model.SpriteOrientation Orientation) =>
         Resolve(new OrientationResolveOptions { Context = Context, Orientation = Orientation });
 
     /// <summary>

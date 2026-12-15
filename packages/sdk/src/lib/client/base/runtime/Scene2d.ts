@@ -1,13 +1,13 @@
 import type { Configuration } from '../../../runtime';
 import type { Scene2dAPI } from '../../../api/Scene2dAPI';
 import type { ActiveItemResult } from '../../../models/ActiveItemResult';
-import type { Camera2dInput } from '../../../models/Camera2dInput';
-import type { Node2dInput } from '../../../models/Node2dInput';
+import type { Camera2d } from '../../../models/Camera2d';
+import type { Node2d } from '../../../models/Node2d';
 import type { OsbLayer } from '../../../models/OsbLayer';
-import type { Scene2dInput } from '../../../models/Scene2dInput';
+import type { Scene2d as Scene2dModel } from '../../../models/Scene2d';
 import type { Scene2dTimeRangeResult } from '../../../models/Scene2dTimeRangeResult';
 import type { Storyboard } from '../../../models/Storyboard';
-import type { TimelineContextInput } from '../../../models/TimelineContextInput';
+import type { TimelineContext } from '../../../models/TimelineContext';
 import type { Scene2dActiveCameraOptions, Scene2dAddCameraOptions, Scene2dAddChildOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions } from '../../options';
 import { isScene2dActiveCameraOptions, isScene2dAddCameraOptions, isScene2dAddChildOptions, isScene2dAddTimelineOptions, isScene2dCreateNodeOptions, isScene2dGenerateOptions, isScene2dTimeRangeOptions } from '../../options';
 
@@ -32,7 +32,7 @@ export class Scene2d {
      *
      * @returns The active 2D scene camera selection
      */
-    static async activeCamera(scene: Scene2dInput): Promise<ActiveItemResult>;
+    static async activeCamera(scene: Scene2dModel): Promise<ActiveItemResult>;
     /**
      * Select a 2D scene's active camera: the active-command camera with the largest index.
      *
@@ -41,7 +41,7 @@ export class Scene2d {
      *
      * @returns The active 2D scene camera selection
      */
-    static async activeCamera(scene: Scene2dInput, time: number | null): Promise<ActiveItemResult>;
+    static async activeCamera(scene: Scene2dModel, time: number | null): Promise<ActiveItemResult>;
     /**
      * Select a 2D scene's active camera: the active-command camera with the largest index.
      *
@@ -57,7 +57,7 @@ export class Scene2d {
      *
      * @returns The active 2D scene camera selection
      */
-    static async activeCamera(optionsOrScene?: Scene2dActiveCameraOptions | Scene2dInput, time?: number | null): Promise<ActiveItemResult> {
+    static async activeCamera(optionsOrScene?: Scene2dActiveCameraOptions | Scene2dModel, time?: number | null): Promise<ActiveItemResult> {
         const options: Scene2dActiveCameraOptions = isScene2dActiveCameraOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene, time: time } as Scene2dActiveCameraOptions);
@@ -72,7 +72,7 @@ export class Scene2d {
      *
      * @returns The scene with the camera added
      */
-    static async addCamera(camera: Camera2dInput, scene: Scene2dInput): Promise<Scene2dInput>;
+    static async addCamera(camera: Camera2d, scene: Scene2dModel): Promise<Scene2dModel>;
     /**
      * Add a 2D camera node to a scene and return the updated scene.
      *
@@ -80,7 +80,7 @@ export class Scene2d {
      *
      * @returns The scene with the camera added
      */
-    static async addCamera(options: Scene2dAddCameraOptions): Promise<Scene2dInput>;
+    static async addCamera(options: Scene2dAddCameraOptions): Promise<Scene2dModel>;
     /**
      * Add a 2D camera node to a scene and return the updated scene.
      *
@@ -88,7 +88,7 @@ export class Scene2d {
      *
      * @returns The scene with the camera added
      */
-    static async addCamera(optionsOrCamera?: Scene2dAddCameraOptions | Camera2dInput, scene?: Scene2dInput): Promise<Scene2dInput> {
+    static async addCamera(optionsOrCamera?: Scene2dAddCameraOptions | Camera2d, scene?: Scene2dModel): Promise<Scene2dModel> {
         const options: Scene2dAddCameraOptions = isScene2dAddCameraOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, scene: scene } as Scene2dAddCameraOptions);
@@ -103,7 +103,7 @@ export class Scene2d {
      *
      * @returns The updated scene
      */
-    static async addChild(child: Node2dInput, scene: Scene2dInput): Promise<Scene2dInput>;
+    static async addChild(child: Node2d, scene: Scene2dModel): Promise<Scene2dModel>;
     /**
      * Append a child node to a 2D scene and return the updated scene.
      *
@@ -111,7 +111,7 @@ export class Scene2d {
      *
      * @returns The updated scene
      */
-    static async addChild(options: Scene2dAddChildOptions): Promise<Scene2dInput>;
+    static async addChild(options: Scene2dAddChildOptions): Promise<Scene2dModel>;
     /**
      * Append a child node to a 2D scene and return the updated scene.
      *
@@ -119,7 +119,7 @@ export class Scene2d {
      *
      * @returns The updated scene
      */
-    static async addChild(optionsOrChild?: Scene2dAddChildOptions | Node2dInput, scene?: Scene2dInput): Promise<Scene2dInput> {
+    static async addChild(optionsOrChild?: Scene2dAddChildOptions | Node2d, scene?: Scene2dModel): Promise<Scene2dModel> {
         const options: Scene2dAddChildOptions = isScene2dAddChildOptions(optionsOrChild)
             ? optionsOrChild
             : ({ child: optionsOrChild, scene: scene } as Scene2dAddChildOptions);
@@ -134,7 +134,7 @@ export class Scene2d {
      *
      * @returns The scene with the timeline added
      */
-    static async addTimeline(scene: Scene2dInput, timeline: TimelineContextInput): Promise<Scene2dInput>;
+    static async addTimeline(scene: Scene2dModel, timeline: TimelineContext): Promise<Scene2dModel>;
     /**
      * Add a timeline context to a 2D scene and return the updated scene.
      *
@@ -142,7 +142,7 @@ export class Scene2d {
      *
      * @returns The scene with the timeline added
      */
-    static async addTimeline(options: Scene2dAddTimelineOptions): Promise<Scene2dInput>;
+    static async addTimeline(options: Scene2dAddTimelineOptions): Promise<Scene2dModel>;
     /**
      * Add a timeline context to a 2D scene and return the updated scene.
      *
@@ -150,7 +150,7 @@ export class Scene2d {
      *
      * @returns The scene with the timeline added
      */
-    static async addTimeline(optionsOrScene?: Scene2dAddTimelineOptions | Scene2dInput, timeline?: TimelineContextInput): Promise<Scene2dInput> {
+    static async addTimeline(optionsOrScene?: Scene2dAddTimelineOptions | Scene2dModel, timeline?: TimelineContext): Promise<Scene2dModel> {
         const options: Scene2dAddTimelineOptions = isScene2dAddTimelineOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene, timeline: timeline } as Scene2dAddTimelineOptions);
@@ -162,7 +162,7 @@ export class Scene2d {
      *
      * @returns A new 2D camera value
      */
-    static async createCamera(): Promise<Camera2dInput> {
+    static async createCamera(): Promise<Camera2d> {
         return this.api.createCamera();
     }
 
@@ -171,7 +171,7 @@ export class Scene2d {
      *
      * @returns A new group node
      */
-    static async createNode(): Promise<Node2dInput>;
+    static async createNode(): Promise<Node2d>;
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
@@ -179,7 +179,7 @@ export class Scene2d {
      *
      * @returns A new group node
      */
-    static async createNode(layer: OsbLayer | null): Promise<Node2dInput>;
+    static async createNode(layer: OsbLayer | null): Promise<Node2d>;
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
@@ -188,7 +188,7 @@ export class Scene2d {
      *
      * @returns A new group node
      */
-    static async createNode(layer: OsbLayer | null, name: string | null): Promise<Node2dInput>;
+    static async createNode(layer: OsbLayer | null, name: string | null): Promise<Node2d>;
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
@@ -196,7 +196,7 @@ export class Scene2d {
      *
      * @returns A new group node
      */
-    static async createNode(options: Scene2dCreateNodeOptions): Promise<Node2dInput>;
+    static async createNode(options: Scene2dCreateNodeOptions): Promise<Node2d>;
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
@@ -204,7 +204,7 @@ export class Scene2d {
      *
      * @returns A new group node
      */
-    static async createNode(optionsOrLayer?: Scene2dCreateNodeOptions | OsbLayer | null, name?: string | null): Promise<Node2dInput> {
+    static async createNode(optionsOrLayer?: Scene2dCreateNodeOptions | OsbLayer | null, name?: string | null): Promise<Node2d> {
         const options: Scene2dCreateNodeOptions = isScene2dCreateNodeOptions(optionsOrLayer)
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Scene2dCreateNodeOptions);
@@ -218,7 +218,7 @@ export class Scene2d {
      *
      * @returns The baked 2D storyboard
      */
-    static async generate(input: Scene2dInput): Promise<Storyboard>;
+    static async generate(input: Scene2dModel): Promise<Storyboard>;
     /**
      * Bake a 2D scene of animated nodes into a storyboard model.
      *
@@ -234,7 +234,7 @@ export class Scene2d {
      *
      * @returns The baked 2D storyboard
      */
-    static async generate(optionsOrInput?: Scene2dGenerateOptions | Scene2dInput): Promise<Storyboard> {
+    static async generate(optionsOrInput?: Scene2dGenerateOptions | Scene2dModel): Promise<Storyboard> {
         const options: Scene2dGenerateOptions = isScene2dGenerateOptions(optionsOrInput)
             ? optionsOrInput
             : ({ input: optionsOrInput } as Scene2dGenerateOptions);
@@ -248,7 +248,7 @@ export class Scene2d {
      *
      * @returns The scene's keyframed span
      */
-    static async timeRange(scene: Scene2dInput): Promise<Scene2dTimeRangeResult>;
+    static async timeRange(scene: Scene2dModel): Promise<Scene2dTimeRangeResult>;
     /**
      * Return the 2D scene's keyframed time span.
      *
@@ -264,7 +264,7 @@ export class Scene2d {
      *
      * @returns The scene's keyframed span
      */
-    static async timeRange(optionsOrScene?: Scene2dTimeRangeOptions | Scene2dInput): Promise<Scene2dTimeRangeResult> {
+    static async timeRange(optionsOrScene?: Scene2dTimeRangeOptions | Scene2dModel): Promise<Scene2dTimeRangeResult> {
         const options: Scene2dTimeRangeOptions = isScene2dTimeRangeOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene } as Scene2dTimeRangeOptions);

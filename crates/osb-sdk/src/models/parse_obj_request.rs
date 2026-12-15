@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct ParseObjRequest {
     /// Parsing/material options.
     #[serde(rename = "parseOptions", skip_serializing_if = "Option::is_none")]
-    pub parse_options: Option<Box<models::ObjParseOptionsInput>>,
+    pub parse_options: Option<Box<models::ObjParseOptions>>,
     /// The OBJ text.
     #[serde(rename = "text")]
     pub text: String,

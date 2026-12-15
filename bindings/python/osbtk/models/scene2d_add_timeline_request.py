@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.scene2d_input import Scene2dInput
-from osbtk.models.timeline_context_input import TimelineContextInput
+from osbtk.models.scene2d import Scene2d
+from osbtk.models.timeline_context import TimelineContext
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +29,8 @@ class Scene2dAddTimelineRequest(BaseModel):
     """
     Wire request for `Scene2d.addTimeline` with its payload fields.
     """ # noqa: E501
-    scene: Scene2dInput = Field(description="The scene to update.")
-    timeline: TimelineContextInput = Field(description="The timeline to add.")
+    scene: Scene2d = Field(description="The scene to update.")
+    timeline: TimelineContext = Field(description="The timeline to add.")
     __properties: ClassVar[List[str]] = ["scene", "timeline"]
 
     model_config = ConfigDict(
@@ -90,8 +90,8 @@ class Scene2dAddTimelineRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "scene": Scene2dInput.from_dict(obj["scene"]) if obj.get("scene") is not None else None,
-            "timeline": TimelineContextInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
+            "scene": Scene2d.from_dict(obj["scene"]) if obj.get("scene") is not None else None,
+            "timeline": TimelineContext.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
         })
         return _obj
 

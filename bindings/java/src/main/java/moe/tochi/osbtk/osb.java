@@ -46,7 +46,7 @@ import moe.tochi.osbtk.model.InScreenBoundsRequest;
 import moe.tochi.osbtk.model.LineIntersectRequest;
 import moe.tochi.osbtk.model.MediaInfo;
 import moe.tochi.osbtk.model.OkResult;
-import moe.tochi.osbtk.model.OptimizeOptionsInput;
+import moe.tochi.osbtk.model.OptimizeOptions;
 import moe.tochi.osbtk.model.OptimizeRequest;
 import moe.tochi.osbtk.model.OptimizeResult;
 import moe.tochi.osbtk.model.OptionalPointResult;
@@ -55,16 +55,16 @@ import moe.tochi.osbtk.model.ParseOsbResult;
 import moe.tochi.osbtk.model.PathRequest;
 import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.RenderShapesRequest;
-import moe.tochi.osbtk.model.Scene2dInput;
-import moe.tochi.osbtk.model.Scene3dInput;
+import moe.tochi.osbtk.model.Scene2d;
+import moe.tochi.osbtk.model.Scene3d;
 import moe.tochi.osbtk.model.SimplifyRequest;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.model.TimeRequest;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.model.CommandRequest;
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.SceneCameraValue;
-import moe.tochi.osbtk.model.SceneInput;
+import moe.tochi.osbtk.model.Scene;
 import moe.tochi.osbtk.client.LayerHandleOptions;
 import moe.tochi.osbtk.model.CreateAnimationRequest;
 import moe.tochi.osbtk.model.Color4;
@@ -871,25 +871,27 @@ public final class osb {
         private Scene2d() {}
 
         /** Bakes a 2D scene into a storyboard. */
-        public static Storyboard generate(Scene2dInput scene) throws ApiException {
+        public static Storyboard generate(moe.tochi.osbtk.model.Scene2d scene)
+                throws ApiException {
             return moe.tochi.osbtk.client.runtime.Scene2d.generate(scene);
         }
 
         /** Creates an empty group node. */
-        public static moe.tochi.osbtk.model.Node2dInput createNode(
+        public static moe.tochi.osbtk.model.Node2d createNode(
                 moe.tochi.osbtk.model.OsbLayer layer, String name) throws ApiException {
             return moe.tochi.osbtk.client.runtime.Scene2d.createNode(layer, name);
         }
 
         /** Appends a child node to a scene's root. */
-        public static Scene2dInput addChild(
-                moe.tochi.osbtk.model.Node2dInput child, Scene2dInput scene) throws ApiException {
+        public static moe.tochi.osbtk.model.Scene2d addChild(
+                moe.tochi.osbtk.model.Node2d child, moe.tochi.osbtk.model.Scene2d scene)
+                throws ApiException {
             return moe.tochi.osbtk.client.runtime.Scene2d.addChild(child, scene);
         }
 
         /** Reads a scene's keyframed span. */
         public static moe.tochi.osbtk.model.Scene2dTimeRangeResult timeRange(
-                Scene2dInput scene) throws ApiException {
+                moe.tochi.osbtk.model.Scene2d scene) throws ApiException {
             return moe.tochi.osbtk.client.runtime.Scene2d.timeRange(scene);
         }
     }
@@ -900,18 +902,18 @@ public final class osb {
         private Line2d() {}
 
         /** Creates a 2D line node. */
-        public static moe.tochi.osbtk.model.Node2dInput create(String texturePath) throws ApiException {
+        public static moe.tochi.osbtk.model.Node2d create(String texturePath) throws ApiException {
             return moe.tochi.osbtk.client.runtime.Line2d.create(texturePath);
         }
 
         /** Creates a 2D line node. */
-        public static moe.tochi.osbtk.model.Node2dInput create(
+        public static moe.tochi.osbtk.model.Node2d create(
                 String texturePath, java.util.List<Double> bitmapSize) throws ApiException {
             return moe.tochi.osbtk.client.runtime.Line2d.create(texturePath, bitmapSize);
         }
 
         /** Creates a 2D line node. */
-        public static moe.tochi.osbtk.model.Node2dInput create(
+        public static moe.tochi.osbtk.model.Node2d create(
                 String texturePath,
                 java.util.List<Double> bitmapSize,
                 moe.tochi.osbtk.model.OsbOrigin origin)
@@ -920,7 +922,7 @@ public final class osb {
         }
 
         /** Creates a 2D line node. */
-        public static moe.tochi.osbtk.model.Node2dInput create(
+        public static moe.tochi.osbtk.model.Node2d create(
                 moe.tochi.osbtk.client.Line2dCreateOptions options) throws ApiException {
             return moe.tochi.osbtk.client.runtime.Line2d.create(options);
         }
@@ -932,18 +934,18 @@ public final class osb {
         private Triangle2d() {}
 
         /** Creates a 2D triangle node. */
-        public static moe.tochi.osbtk.model.Node2dInput create(String texturePath) throws ApiException {
+        public static moe.tochi.osbtk.model.Node2d create(String texturePath) throws ApiException {
             return moe.tochi.osbtk.client.runtime.Triangle2d.create(texturePath);
         }
 
         /** Creates a 2D triangle node. */
-        public static moe.tochi.osbtk.model.Node2dInput create(
+        public static moe.tochi.osbtk.model.Node2d create(
                 String texturePath, java.util.List<Double> bitmapSize) throws ApiException {
             return moe.tochi.osbtk.client.runtime.Triangle2d.create(texturePath, bitmapSize);
         }
 
         /** Creates a 2D triangle node. */
-        public static moe.tochi.osbtk.model.Node2dInput create(
+        public static moe.tochi.osbtk.model.Node2d create(
                 String texturePath,
                 java.util.List<Double> bitmapSize,
                 moe.tochi.osbtk.model.OsbOrigin origin)
@@ -952,7 +954,7 @@ public final class osb {
         }
 
         /** Creates a 2D triangle node. */
-        public static moe.tochi.osbtk.model.Node2dInput create(
+        public static moe.tochi.osbtk.model.Node2d create(
                 moe.tochi.osbtk.client.Triangle2dCreateOptions options) throws ApiException {
             return moe.tochi.osbtk.client.runtime.Triangle2d.create(options);
         }
@@ -964,7 +966,7 @@ public final class osb {
         private Mesh2d() {}
 
         /** Creates a 2D mesh node. */
-        public static moe.tochi.osbtk.model.Node2dInput create(String texturePath) throws ApiException {
+        public static moe.tochi.osbtk.model.Node2d create(String texturePath) throws ApiException {
             return moe.tochi.osbtk.client.runtime.Mesh2d.create(
                     moe.tochi.osbtk.client.Mesh2dCreateOptions.builder()
                             .texturePath(texturePath)
@@ -972,7 +974,7 @@ public final class osb {
         }
 
         /** Creates a 2D mesh node. */
-        public static moe.tochi.osbtk.model.Node2dInput create(
+        public static moe.tochi.osbtk.model.Node2d create(
                 moe.tochi.osbtk.client.Mesh2dCreateOptions options) throws ApiException {
             return moe.tochi.osbtk.client.runtime.Mesh2d.create(options);
         }
@@ -984,24 +986,26 @@ public final class osb {
         private Scene3d() {}
 
         /** Generates a 3D scene into a 2D storyboard. */
-        public static BakedStoryboard generate(Scene3dInput scene) throws ApiException {
+        public static BakedStoryboard generate(moe.tochi.osbtk.model.Scene3d scene)
+                throws ApiException {
             return moe.tochi.osbtk.client.runtime.Scene3d.generate(scene);
         }
 
         /** Creates an empty 3D node. */
-        public static moe.tochi.osbtk.model.Node3dInput createNode() throws ApiException {
+        public static moe.tochi.osbtk.model.Node3d createNode() throws ApiException {
             return moe.tochi.osbtk.client.runtime.Scene3d.createNode();
         }
 
         /** Appends a child node to a scene's root list. */
-        public static Scene3dInput addChild(
-                moe.tochi.osbtk.model.Node3dInput child, Scene3dInput scene) throws ApiException {
+        public static moe.tochi.osbtk.model.Scene3d addChild(
+                moe.tochi.osbtk.model.Node3d child, moe.tochi.osbtk.model.Scene3d scene)
+                throws ApiException {
             return moe.tochi.osbtk.client.runtime.Scene3d.addChild(child, scene);
         }
 
         /** Reads a scene's keyframed span. */
         public static moe.tochi.osbtk.model.Scene3dTimeRangeResult timeRange(
-                Scene3dInput scene) throws ApiException {
+                moe.tochi.osbtk.model.Scene3d scene) throws ApiException {
             return moe.tochi.osbtk.client.runtime.Scene3d.timeRange(scene);
         }
     }
@@ -1328,7 +1332,7 @@ public final class osb {
         private Optimize() {}
 
         /** Optimizes an `.osb` storyboard, returning the text and stats. */
-        public static OptimizeResult optimizeOsb(String text, OptimizeOptionsInput options)
+        public static OptimizeResult optimizeOsb(String text, OptimizeOptions options)
                 throws ApiException {
             return moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(options, text);
         }
@@ -1561,42 +1565,42 @@ public final class osb {
         }
 
         /** Finds a generated line node by index. */
-        public Node3dInput getLine(int index) throws ApiException {
+        public Node3d getLine(int index) throws ApiException {
             return client.getLine(index);
         }
 
         /** Finds a generated line node by name. */
-        public Node3dInput getLine(String name) throws ApiException {
+        public Node3d getLine(String name) throws ApiException {
             return client.getLine(name);
         }
 
         /** Finds a generated triangle node by index. */
-        public Node3dInput getTriangle(int index) throws ApiException {
+        public Node3d getTriangle(int index) throws ApiException {
             return client.getTriangle(index);
         }
 
         /** Finds a generated triangle node by name. */
-        public Node3dInput getTriangle(String name) throws ApiException {
+        public Node3d getTriangle(String name) throws ApiException {
             return client.getTriangle(name);
         }
 
         /** Finds a generated mesh node by index. */
-        public Node3dInput getMesh(int index) throws ApiException {
+        public Node3d getMesh(int index) throws ApiException {
             return client.getMesh(index);
         }
 
         /** Finds a generated mesh node by name. */
-        public Node3dInput getMesh(String name) throws ApiException {
+        public Node3d getMesh(String name) throws ApiException {
             return client.getMesh(name);
         }
 
         /** Finds a generator scene by index. */
-        public SceneInput getScene(int index) throws ApiException {
+        public Scene getScene(int index) throws ApiException {
             return client.getScene(index);
         }
 
         /** Finds a generator scene by name. */
-        public SceneInput getScene(String name) throws ApiException {
+        public Scene getScene(String name) throws ApiException {
             return client.getScene(name);
         }
 

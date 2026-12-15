@@ -25,7 +25,7 @@ public class Line2d
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <returns>A new 2D line node</returns>
-    public static Model.Node2dInput Create(string TexturePath) =>
+    public static Model.Node2d Create(string TexturePath) =>
         Create(new Line2dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
@@ -34,7 +34,7 @@ public class Line2d
     /// <param name="TexturePath">The line texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <returns>A new 2D line node</returns>
-    public static Model.Node2dInput Create(string TexturePath, List<double> BitmapSize) =>
+    public static Model.Node2d Create(string TexturePath, List<double> BitmapSize) =>
         Create(new Line2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
@@ -44,7 +44,7 @@ public class Line2d
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <param name="Origin">The line anchor origin.</param>
     /// <returns>A new 2D line node</returns>
-    public static Model.Node2dInput Create(string TexturePath, List<double> BitmapSize, Model.OsbOrigin? Origin) =>
+    public static Model.Node2d Create(string TexturePath, List<double> BitmapSize, Model.OsbOrigin? Origin) =>
         Create(new Line2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
 
     /// <summary>
@@ -52,5 +52,5 @@ public class Line2d
     /// </summary>
     /// <param name="options">Create a 2D line node referencing a line texture with optional origin and bitmap size.</param>
     /// <returns>A new 2D line node</returns>
-    public static Model.Node2dInput Create(Line2dCreateOptions options) => Api.Create(new Model.Line2dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
+    public static Model.Node2d Create(Line2dCreateOptions options) => Api.Create(new Model.Line2dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
 }

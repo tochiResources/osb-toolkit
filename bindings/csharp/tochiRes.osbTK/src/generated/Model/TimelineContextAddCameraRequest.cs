@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="camera">The camera to add. (required).</param>
         /// <param name="timeline">The timeline to update. (required).</param>
-        public TimelineContextAddCameraRequest(SceneCameraValue camera = default, TimelineContextInput timeline = default)
+        public TimelineContextAddCameraRequest(SceneCameraValue camera = default, TimelineContext timeline = default)
         {
             // to ensure "camera" is required (not null)
             if (camera == null)
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The timeline to update.</value>
         [DataMember(Name = "timeline", IsRequired = true, EmitDefaultValue = true)]
-        public TimelineContextInput Timeline { get; set; }
+        public TimelineContext Timeline { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

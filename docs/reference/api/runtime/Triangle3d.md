@@ -13,11 +13,11 @@ unwrapped into ordinary values.
 Create a 3D triangle node with optional texture, origin and bitmap size.
 
 ```ts
-static create(texturePath: string): Node3dInput
-static create(texturePath: string, bitmapSize: number[] | null): Node3dInput
-static create(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3dInput
-static create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3dInput
-static create(options: Triangle3dCreateOptions): Node3dInput
+static create(texturePath: string): Node3d
+static create(texturePath: string, bitmapSize: number[] | null): Node3d
+static create(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3d
+static create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3d
+static create(options: Triangle3dCreateOptions): Node3d
 ```
 
 **Options — `Triangle3dCreateOptions`**

@@ -39,9 +39,9 @@ public static class GeneratorContext
                     );
                     GeneratorContextInfo info = sb.ContextInfo();
                     sb.Log("runtime example");
-                    sb.Log(new TextOptions { Text = "second line" });
+                    sb.Log(new TextRequestOptions { Text = "second line" });
                     string logText = sb.LogText();
-                    sb.SetLog(new TextOptions { Text = "reset" });
+                    sb.SetLog(new TextRequestOptions { Text = "reset" });
                     sb.AddDependency("dep.txt");
                     bool watched = sb.IsWatched("dep.txt");
                     SeedResult seeded = sb.Seed(123);

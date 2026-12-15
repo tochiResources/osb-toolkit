@@ -37,8 +37,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
-        /// <returns>Camera3dInput</returns>
-        Camera3dInput Create(Camera3dCreateRequest camera3dCreateRequest);
+        /// <returns>Camera3d</returns>
+        Camera3d Create(Camera3dCreateRequest camera3dCreateRequest);
 
         /// <summary>
         /// Create an empty 3D camera value of the requested kind.
@@ -48,7 +48,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
-        /// <returns>ApiResponse of Camera3dInput</returns>
+        /// <returns>ApiResponse of Camera3d</returns>
         /// <summary>
         /// Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </summary>
@@ -147,8 +147,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Camera3dInput</returns>
-        System.Threading.Tasks.Task<Camera3dInput> CreateAsync(Camera3dCreateRequest camera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Camera3d</returns>
+        System.Threading.Tasks.Task<Camera3d> CreateAsync(Camera3dCreateRequest camera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create an empty 3D camera value of the requested kind.
@@ -159,7 +159,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Camera3dInput)</returns>
+        /// <returns>Task of ApiResponse (Camera3d)</returns>
         /// <summary>
         /// Linearize a normalized device depth value through the camera&#39;s clip planes.
         /// </summary>
@@ -466,10 +466,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
-        /// <returns>Camera3dInput</returns>
-        public Camera3dInput Create(Camera3dCreateRequest camera3dCreateRequest)
+        /// <returns>Camera3d</returns>
+        public Camera3d Create(Camera3dCreateRequest camera3dCreateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Camera3dInput> localVarResponse = _CreateWithHttpInfo(camera3dCreateRequest);
+            tochiRes.osbTK.Client.ApiResponse<Camera3d> localVarResponse = _CreateWithHttpInfo(camera3dCreateRequest);
             return localVarResponse.Data;
         }
 
@@ -478,8 +478,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
-        /// <returns>ApiResponse of Camera3dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Camera3dInput> _CreateWithHttpInfo(Camera3dCreateRequest camera3dCreateRequest)
+        /// <returns>ApiResponse of Camera3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Camera3d> _CreateWithHttpInfo(Camera3dCreateRequest camera3dCreateRequest)
         {
             // verify the required parameter 'camera3dCreateRequest' is set
             if (camera3dCreateRequest == null)
@@ -506,7 +506,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Camera3dInput>("/bridge/Camera3d.create", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Camera3d>("/bridge/Camera3d.create", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -523,10 +523,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Camera3dInput</returns>
-        public async System.Threading.Tasks.Task<Camera3dInput> CreateAsync(Camera3dCreateRequest camera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Camera3d</returns>
+        public async System.Threading.Tasks.Task<Camera3d> CreateAsync(Camera3dCreateRequest camera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Camera3dInput> localVarResponse = await _CreateWithHttpInfoAsync(camera3dCreateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Camera3d> localVarResponse = await _CreateWithHttpInfoAsync(camera3dCreateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -536,8 +536,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="camera3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Camera3dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera3dInput>> _CreateWithHttpInfoAsync(Camera3dCreateRequest camera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Camera3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera3d>> _CreateWithHttpInfoAsync(Camera3dCreateRequest camera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'camera3dCreateRequest' is set
             if (camera3dCreateRequest == null)
@@ -567,7 +567,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera3dInput>("/bridge/Camera3d.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera3d>("/bridge/Camera3d.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

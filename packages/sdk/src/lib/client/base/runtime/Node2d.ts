@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../runtime';
 import type { Node2dAPI } from '../../../api/Node2dAPI';
-import type { Node2dInput } from '../../../models/Node2dInput';
+import type { Node2d as Node2dModel } from '../../../models/Node2d';
 import type { OsbLayer } from '../../../models/OsbLayer';
 import type { TimeRangeResult } from '../../../models/TimeRangeResult';
 import type { Node2dAddChildOptions, Node2dCreateOptions, Node2dTimeRangeOptions } from '../../options';
@@ -28,7 +28,7 @@ export class Node2d {
      *
      * @returns The updated 2D node
      */
-    static async addChild(child: Node2dInput, node: Node2dInput): Promise<Node2dInput>;
+    static async addChild(child: Node2dModel, node: Node2dModel): Promise<Node2dModel>;
     /**
      * Append a child node to a 2D group node and return the updated node.
      *
@@ -36,7 +36,7 @@ export class Node2d {
      *
      * @returns The updated 2D node
      */
-    static async addChild(options: Node2dAddChildOptions): Promise<Node2dInput>;
+    static async addChild(options: Node2dAddChildOptions): Promise<Node2dModel>;
     /**
      * Append a child node to a 2D group node and return the updated node.
      *
@@ -44,7 +44,7 @@ export class Node2d {
      *
      * @returns The updated 2D node
      */
-    static async addChild(optionsOrChild?: Node2dAddChildOptions | Node2dInput, node?: Node2dInput): Promise<Node2dInput> {
+    static async addChild(optionsOrChild?: Node2dAddChildOptions | Node2dModel, node?: Node2dModel): Promise<Node2dModel> {
         const options: Node2dAddChildOptions = isNode2dAddChildOptions(optionsOrChild)
             ? optionsOrChild
             : ({ child: optionsOrChild, node: node } as Node2dAddChildOptions);
@@ -56,7 +56,7 @@ export class Node2d {
      *
      * @returns An empty 2D group node
      */
-    static async create(): Promise<Node2dInput>;
+    static async create(): Promise<Node2dModel>;
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
@@ -64,7 +64,7 @@ export class Node2d {
      *
      * @returns An empty 2D group node
      */
-    static async create(layer: OsbLayer | null): Promise<Node2dInput>;
+    static async create(layer: OsbLayer | null): Promise<Node2dModel>;
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
@@ -73,7 +73,7 @@ export class Node2d {
      *
      * @returns An empty 2D group node
      */
-    static async create(layer: OsbLayer | null, name: string | null): Promise<Node2dInput>;
+    static async create(layer: OsbLayer | null, name: string | null): Promise<Node2dModel>;
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
@@ -81,7 +81,7 @@ export class Node2d {
      *
      * @returns An empty 2D group node
      */
-    static async create(options: Node2dCreateOptions): Promise<Node2dInput>;
+    static async create(options: Node2dCreateOptions): Promise<Node2dModel>;
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
@@ -89,7 +89,7 @@ export class Node2d {
      *
      * @returns An empty 2D group node
      */
-    static async create(optionsOrLayer?: Node2dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node2dInput> {
+    static async create(optionsOrLayer?: Node2dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node2dModel> {
         const options: Node2dCreateOptions = isNode2dCreateOptions(optionsOrLayer)
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Node2dCreateOptions);
@@ -103,7 +103,7 @@ export class Node2d {
      *
      * @returns The node's keyframed span
      */
-    static async timeRange(node: Node2dInput): Promise<TimeRangeResult>;
+    static async timeRange(node: Node2dModel): Promise<TimeRangeResult>;
     /**
      * Return the 2D node subtree's keyframed time span.
      *
@@ -119,7 +119,7 @@ export class Node2d {
      *
      * @returns The node's keyframed span
      */
-    static async timeRange(optionsOrNode?: Node2dTimeRangeOptions | Node2dInput): Promise<TimeRangeResult> {
+    static async timeRange(optionsOrNode?: Node2dTimeRangeOptions | Node2dModel): Promise<TimeRangeResult> {
         const options: Node2dTimeRangeOptions = isNode2dTimeRangeOptions(optionsOrNode)
             ? optionsOrNode
             : ({ node: optionsOrNode } as Node2dTimeRangeOptions);

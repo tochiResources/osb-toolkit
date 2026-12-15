@@ -22,9 +22,9 @@ var _ MappedNullable = &OptimizeRequest{}
 // OptimizeRequest An `.osb` optimization request.
 type OptimizeRequest struct {
 	// Optional writer/export settings for the optimized `.osb` text.
-	ExportSettings NullableExportSettingsInput `json:"exportSettings,omitempty"`
+	ExportSettings NullableExportSettings `json:"exportSettings,omitempty"`
 	// The optimization options.
-	Options OptimizeOptionsInput `json:"options"`
+	Options OptimizeOptions `json:"options"`
 	// The `.osb` storyboard text.
 	Text string `json:"text"`
 }
@@ -35,7 +35,7 @@ type _OptimizeRequest OptimizeRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOptimizeRequest(options OptimizeOptionsInput, text string) *OptimizeRequest {
+func NewOptimizeRequest(options OptimizeOptions, text string) *OptimizeRequest {
 	this := OptimizeRequest{}
 	this.Options = options
 	this.Text = text
@@ -51,9 +51,9 @@ func NewOptimizeRequestWithDefaults() *OptimizeRequest {
 }
 
 // GetExportSettings returns the ExportSettings field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OptimizeRequest) GetExportSettings() ExportSettingsInput {
+func (o *OptimizeRequest) GetExportSettings() ExportSettings {
 	if o == nil || IsNil(o.ExportSettings.Get()) {
-		var ret ExportSettingsInput
+		var ret ExportSettings
 		return ret
 	}
 	return *o.ExportSettings.Get()
@@ -62,7 +62,7 @@ func (o *OptimizeRequest) GetExportSettings() ExportSettingsInput {
 // GetExportSettingsOk returns a tuple with the ExportSettings field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OptimizeRequest) GetExportSettingsOk() (*ExportSettingsInput, bool) {
+func (o *OptimizeRequest) GetExportSettingsOk() (*ExportSettings, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -78,8 +78,8 @@ func (o *OptimizeRequest) HasExportSettings() bool {
 	return false
 }
 
-// SetExportSettings gets a reference to the given NullableExportSettingsInput and assigns it to the ExportSettings field.
-func (o *OptimizeRequest) SetExportSettings(v ExportSettingsInput) {
+// SetExportSettings gets a reference to the given NullableExportSettings and assigns it to the ExportSettings field.
+func (o *OptimizeRequest) SetExportSettings(v ExportSettings) {
 	o.ExportSettings.Set(&v)
 }
 
@@ -94,9 +94,9 @@ func (o *OptimizeRequest) UnsetExportSettings() {
 }
 
 // GetOptions returns the Options field value
-func (o *OptimizeRequest) GetOptions() OptimizeOptionsInput {
+func (o *OptimizeRequest) GetOptions() OptimizeOptions {
 	if o == nil {
-		var ret OptimizeOptionsInput
+		var ret OptimizeOptions
 		return ret
 	}
 
@@ -105,7 +105,7 @@ func (o *OptimizeRequest) GetOptions() OptimizeOptionsInput {
 
 // GetOptionsOk returns a tuple with the Options field value
 // and a boolean to check if the value has been set.
-func (o *OptimizeRequest) GetOptionsOk() (*OptimizeOptionsInput, bool) {
+func (o *OptimizeRequest) GetOptionsOk() (*OptimizeOptions, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -113,7 +113,7 @@ func (o *OptimizeRequest) GetOptionsOk() (*OptimizeOptionsInput, bool) {
 }
 
 // SetOptions sets field value
-func (o *OptimizeRequest) SetOptions(v OptimizeOptionsInput) {
+func (o *OptimizeRequest) SetOptions(v OptimizeOptions) {
 	o.Options = v
 }
 

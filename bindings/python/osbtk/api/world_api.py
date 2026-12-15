@@ -19,6 +19,7 @@ from osbtk.models.active_item_result import ActiveItemResult
 from osbtk.models.lod_sample_result import LodSampleResult
 from osbtk.models.storyboard import Storyboard
 from osbtk.models.time_range_result import TimeRangeResult
+from osbtk.models.world import World
 from osbtk.models.world_add_camera_request import WorldAddCameraRequest
 from osbtk.models.world_add_scene_request import WorldAddSceneRequest
 from osbtk.models.world_add_timeline_request import WorldAddTimelineRequest
@@ -26,7 +27,6 @@ from osbtk.models.world_create_request import WorldCreateRequest
 from osbtk.models.world_distance_request import WorldDistanceRequest
 from osbtk.models.world_dof_result import WorldDofResult
 from osbtk.models.world_generate_request import WorldGenerateRequest
-from osbtk.models.world_input import WorldInput
 from osbtk.models.world_request import WorldRequest
 from osbtk.models.world_space_result import WorldSpaceResult
 from osbtk.models.world_time_request import WorldTimeRequest
@@ -884,7 +884,7 @@ class WorldAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> WorldInput:
+    ) -> World:
         """Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
 
         Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
@@ -922,7 +922,7 @@ class WorldAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -951,7 +951,7 @@ class WorldAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[WorldInput]:
+    ) -> ApiResponse[World]:
         """Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
 
         Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
@@ -989,7 +989,7 @@ class WorldAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1056,7 +1056,7 @@ class WorldAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1157,7 +1157,7 @@ class WorldAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> WorldInput:
+    ) -> World:
         """Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
 
         Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
@@ -1195,7 +1195,7 @@ class WorldAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1224,7 +1224,7 @@ class WorldAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[WorldInput]:
+    ) -> ApiResponse[World]:
         """Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
 
         Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
@@ -1262,7 +1262,7 @@ class WorldAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1329,7 +1329,7 @@ class WorldAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1430,7 +1430,7 @@ class WorldAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> WorldInput:
+    ) -> World:
         """Add a timeline context to a world; timelines may only belong to worlds and scenes.
 
         Add a timeline context to a world; timelines may only belong to worlds and scenes.
@@ -1468,7 +1468,7 @@ class WorldAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1497,7 +1497,7 @@ class WorldAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[WorldInput]:
+    ) -> ApiResponse[World]:
         """Add a timeline context to a world; timelines may only belong to worlds and scenes.
 
         Add a timeline context to a world; timelines may only belong to worlds and scenes.
@@ -1535,7 +1535,7 @@ class WorldAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1602,7 +1602,7 @@ class WorldAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1703,7 +1703,7 @@ class WorldAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> WorldInput:
+    ) -> World:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Create an empty world value with its default 10x-50x scene-space configuration.
@@ -1741,7 +1741,7 @@ class WorldAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1770,7 +1770,7 @@ class WorldAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[WorldInput]:
+    ) -> ApiResponse[World]:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Create an empty world value with its default 10x-50x scene-space configuration.
@@ -1808,7 +1808,7 @@ class WorldAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1875,7 +1875,7 @@ class WorldAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,

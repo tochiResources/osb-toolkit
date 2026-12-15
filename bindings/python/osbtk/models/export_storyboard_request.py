@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from osbtk.models.export_settings_input import ExportSettingsInput
+from osbtk.models.export_settings import ExportSettings
 from osbtk.models.storyboard import Storyboard
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,7 +29,7 @@ class ExportStoryboardRequest(BaseModel):
     """
     A direct `.osb` export request from a storyboard model.
     """ # noqa: E501
-    export_settings: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings.", alias="exportSettings")
+    export_settings: Optional[ExportSettings] = Field(default=None, description="Optional writer/export settings.", alias="exportSettings")
     storyboard: Storyboard = Field(description="The storyboard model to export.")
     __properties: ClassVar[List[str]] = ["exportSettings", "storyboard"]
 
@@ -95,7 +95,7 @@ class ExportStoryboardRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "exportSettings": ExportSettingsInput.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
+            "exportSettings": ExportSettings.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
             "storyboard": Storyboard.from_dict(obj["storyboard"]) if obj.get("storyboard") is not None else None
         })
         return _obj

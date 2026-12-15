@@ -39,7 +39,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="node2d">A 2D node..</param>
         /// <param name="node3d">A 3D node..</param>
-        public SceneNodeValue(Node2dInput node2d = default, Node3dInput node3d = default)
+        public SceneNodeValue(Node2d node2d = default, Node3d node3d = default)
         {
             this.Node2d = node2d;
             this.Node3d = node3d;
@@ -50,14 +50,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>A 2D node.</value>
         [DataMember(Name = "node2d", EmitDefaultValue = true)]
-        public Node2dInput Node2d { get; set; }
+        public Node2d Node2d { get; set; }
 
         /// <summary>
         /// A 3D node.
         /// </summary>
         /// <value>A 3D node.</value>
         [DataMember(Name = "node3d", EmitDefaultValue = true)]
-        public Node3dInput Node3d { get; set; }
+        public Node3d Node3d { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

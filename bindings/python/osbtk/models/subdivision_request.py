@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
-from osbtk.models.projection_context_input import ProjectionContextInput
-from osbtk.models.sprite_projection_input import SpriteProjectionInput
+from osbtk.models.projection_context import ProjectionContext
+from osbtk.models.sprite_projection import SpriteProjection
 from osbtk.models.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,8 +32,8 @@ class SubdivisionRequest(BaseModel):
     """ # noqa: E501
     anchor: List[Union[StrictFloat, StrictInt]] = Field(description="The sprite anchor in local `0..1` space.")
     bitmap_size: Vector2 = Field(description="The source bitmap size.", alias="bitmapSize")
-    context: ProjectionContextInput = Field(description="The projected sprite context.")
-    projection: SpriteProjectionInput = Field(description="The subdivision strategy.")
+    context: ProjectionContext = Field(description="The projected sprite context.")
+    projection: SpriteProjection = Field(description="The subdivision strategy.")
     __properties: ClassVar[List[str]] = ["anchor", "bitmapSize", "context", "projection"]
 
     model_config = ConfigDict(
@@ -98,8 +98,8 @@ class SubdivisionRequest(BaseModel):
         _obj = cls.model_validate({
             "anchor": obj.get("anchor"),
             "bitmapSize": Vector2.from_dict(obj["bitmapSize"]) if obj.get("bitmapSize") is not None else None,
-            "context": ProjectionContextInput.from_dict(obj["context"]) if obj.get("context") is not None else None,
-            "projection": SpriteProjectionInput.from_dict(obj["projection"]) if obj.get("projection") is not None else None
+            "context": ProjectionContext.from_dict(obj["context"]) if obj.get("context") is not None else None,
+            "projection": SpriteProjection.from_dict(obj["projection"]) if obj.get("projection") is not None else None
         })
         return _obj
 

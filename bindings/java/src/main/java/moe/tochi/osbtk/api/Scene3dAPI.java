@@ -29,18 +29,18 @@ import java.io.IOException;
 
 import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.BakedStoryboard;
+import moe.tochi.osbtk.model.Camera3d;
 import moe.tochi.osbtk.model.Camera3dCreateRequest;
-import moe.tochi.osbtk.model.Camera3dInput;
 import moe.tochi.osbtk.model.Line3dCreateRequest;
 import moe.tochi.osbtk.model.Mesh3dCreateRequest;
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Node3dCreateRequest;
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Scene3d;
 import moe.tochi.osbtk.model.Scene3dActiveCameraRequest;
 import moe.tochi.osbtk.model.Scene3dAddCameraRequest;
 import moe.tochi.osbtk.model.Scene3dAddChildRequest;
 import moe.tochi.osbtk.model.Scene3dAddTimelineRequest;
 import moe.tochi.osbtk.model.Scene3dGenerateRequest;
-import moe.tochi.osbtk.model.Scene3dInput;
 import moe.tochi.osbtk.model.Scene3dTimeRangeRequest;
 import moe.tochi.osbtk.model.Scene3dTimeRangeResult;
 import moe.tochi.osbtk.model.Triangle3dCreateRequest;
@@ -288,7 +288,7 @@ public class Scene3dAPI {
      * Add a 3D camera node to a scene and return the updated scene.
      * Add a 3D camera node to a scene and return the updated scene.
      * @param scene3dAddCameraRequest  (required)
-     * @return Scene3dInput
+     * @return Scene3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -297,8 +297,8 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> The scene with the camera added </td><td>  -  </td></tr>
      </table>
      */
-    public Scene3dInput addCamera(@javax.annotation.Nonnull Scene3dAddCameraRequest scene3dAddCameraRequest) throws ApiException {
-        ApiResponse<Scene3dInput> localVarResp = _addCameraWithHttpInfo(scene3dAddCameraRequest);
+    public Scene3d addCamera(@javax.annotation.Nonnull Scene3dAddCameraRequest scene3dAddCameraRequest) throws ApiException {
+        ApiResponse<Scene3d> localVarResp = _addCameraWithHttpInfo(scene3dAddCameraRequest);
         return localVarResp.getData();
     }
 
@@ -306,7 +306,7 @@ public class Scene3dAPI {
      * Add a 3D camera node to a scene and return the updated scene.
      * Add a 3D camera node to a scene and return the updated scene.
      * @param scene3dAddCameraRequest  (required)
-     * @return ApiResponse&lt;Scene3dInput&gt;
+     * @return ApiResponse&lt;Scene3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -315,9 +315,9 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> The scene with the camera added </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Scene3dInput> _addCameraWithHttpInfo(@javax.annotation.Nonnull Scene3dAddCameraRequest scene3dAddCameraRequest) throws ApiException {
+    protected ApiResponse<Scene3d> _addCameraWithHttpInfo(@javax.annotation.Nonnull Scene3dAddCameraRequest scene3dAddCameraRequest) throws ApiException {
         okhttp3.Call localVarCall = addCameraValidateBeforeCall(scene3dAddCameraRequest, null);
-        Type localVarReturnType = new TypeToken<Scene3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -335,10 +335,10 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> The scene with the camera added </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addCameraAsync(@javax.annotation.Nonnull Scene3dAddCameraRequest scene3dAddCameraRequest, final ApiCallback<Scene3dInput> _callback) throws ApiException {
+    public okhttp3.Call addCameraAsync(@javax.annotation.Nonnull Scene3dAddCameraRequest scene3dAddCameraRequest, final ApiCallback<Scene3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addCameraValidateBeforeCall(scene3dAddCameraRequest, _callback);
-        Type localVarReturnType = new TypeToken<Scene3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -415,7 +415,7 @@ public class Scene3dAPI {
      * Append a child node to a 3D scene and return the updated scene.
      * Append a child node to a 3D scene and return the updated scene.
      * @param scene3dAddChildRequest  (required)
-     * @return Scene3dInput
+     * @return Scene3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -424,8 +424,8 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
      </table>
      */
-    public Scene3dInput addChild(@javax.annotation.Nonnull Scene3dAddChildRequest scene3dAddChildRequest) throws ApiException {
-        ApiResponse<Scene3dInput> localVarResp = _addChildWithHttpInfo(scene3dAddChildRequest);
+    public Scene3d addChild(@javax.annotation.Nonnull Scene3dAddChildRequest scene3dAddChildRequest) throws ApiException {
+        ApiResponse<Scene3d> localVarResp = _addChildWithHttpInfo(scene3dAddChildRequest);
         return localVarResp.getData();
     }
 
@@ -433,7 +433,7 @@ public class Scene3dAPI {
      * Append a child node to a 3D scene and return the updated scene.
      * Append a child node to a 3D scene and return the updated scene.
      * @param scene3dAddChildRequest  (required)
-     * @return ApiResponse&lt;Scene3dInput&gt;
+     * @return ApiResponse&lt;Scene3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -442,9 +442,9 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Scene3dInput> _addChildWithHttpInfo(@javax.annotation.Nonnull Scene3dAddChildRequest scene3dAddChildRequest) throws ApiException {
+    protected ApiResponse<Scene3d> _addChildWithHttpInfo(@javax.annotation.Nonnull Scene3dAddChildRequest scene3dAddChildRequest) throws ApiException {
         okhttp3.Call localVarCall = addChildValidateBeforeCall(scene3dAddChildRequest, null);
-        Type localVarReturnType = new TypeToken<Scene3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -462,10 +462,10 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Scene3dAddChildRequest scene3dAddChildRequest, final ApiCallback<Scene3dInput> _callback) throws ApiException {
+    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Scene3dAddChildRequest scene3dAddChildRequest, final ApiCallback<Scene3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addChildValidateBeforeCall(scene3dAddChildRequest, _callback);
-        Type localVarReturnType = new TypeToken<Scene3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -542,7 +542,7 @@ public class Scene3dAPI {
      * Add a timeline context to a 3D scene and return the updated scene.
      * Add a timeline context to a 3D scene and return the updated scene.
      * @param scene3dAddTimelineRequest  (required)
-     * @return Scene3dInput
+     * @return Scene3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -551,8 +551,8 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> The scene with the timeline added </td><td>  -  </td></tr>
      </table>
      */
-    public Scene3dInput addTimeline(@javax.annotation.Nonnull Scene3dAddTimelineRequest scene3dAddTimelineRequest) throws ApiException {
-        ApiResponse<Scene3dInput> localVarResp = _addTimelineWithHttpInfo(scene3dAddTimelineRequest);
+    public Scene3d addTimeline(@javax.annotation.Nonnull Scene3dAddTimelineRequest scene3dAddTimelineRequest) throws ApiException {
+        ApiResponse<Scene3d> localVarResp = _addTimelineWithHttpInfo(scene3dAddTimelineRequest);
         return localVarResp.getData();
     }
 
@@ -560,7 +560,7 @@ public class Scene3dAPI {
      * Add a timeline context to a 3D scene and return the updated scene.
      * Add a timeline context to a 3D scene and return the updated scene.
      * @param scene3dAddTimelineRequest  (required)
-     * @return ApiResponse&lt;Scene3dInput&gt;
+     * @return ApiResponse&lt;Scene3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -569,9 +569,9 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> The scene with the timeline added </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Scene3dInput> _addTimelineWithHttpInfo(@javax.annotation.Nonnull Scene3dAddTimelineRequest scene3dAddTimelineRequest) throws ApiException {
+    protected ApiResponse<Scene3d> _addTimelineWithHttpInfo(@javax.annotation.Nonnull Scene3dAddTimelineRequest scene3dAddTimelineRequest) throws ApiException {
         okhttp3.Call localVarCall = addTimelineValidateBeforeCall(scene3dAddTimelineRequest, null);
-        Type localVarReturnType = new TypeToken<Scene3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -589,10 +589,10 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> The scene with the timeline added </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addTimelineAsync(@javax.annotation.Nonnull Scene3dAddTimelineRequest scene3dAddTimelineRequest, final ApiCallback<Scene3dInput> _callback) throws ApiException {
+    public okhttp3.Call addTimelineAsync(@javax.annotation.Nonnull Scene3dAddTimelineRequest scene3dAddTimelineRequest, final ApiCallback<Scene3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addTimelineValidateBeforeCall(scene3dAddTimelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<Scene3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -669,7 +669,7 @@ public class Scene3dAPI {
      * Create an empty 3D camera value of the requested kind.
      * Create an empty 3D camera value of the requested kind.
      * @param camera3dCreateRequest  (required)
-     * @return Camera3dInput
+     * @return Camera3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -678,8 +678,8 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D camera value </td><td>  -  </td></tr>
      </table>
      */
-    public Camera3dInput createCamera(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest) throws ApiException {
-        ApiResponse<Camera3dInput> localVarResp = _createCameraWithHttpInfo(camera3dCreateRequest);
+    public Camera3d createCamera(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest) throws ApiException {
+        ApiResponse<Camera3d> localVarResp = _createCameraWithHttpInfo(camera3dCreateRequest);
         return localVarResp.getData();
     }
 
@@ -687,7 +687,7 @@ public class Scene3dAPI {
      * Create an empty 3D camera value of the requested kind.
      * Create an empty 3D camera value of the requested kind.
      * @param camera3dCreateRequest  (required)
-     * @return ApiResponse&lt;Camera3dInput&gt;
+     * @return ApiResponse&lt;Camera3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -696,9 +696,9 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D camera value </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Camera3dInput> _createCameraWithHttpInfo(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest) throws ApiException {
+    protected ApiResponse<Camera3d> _createCameraWithHttpInfo(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createCameraValidateBeforeCall(camera3dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Camera3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Camera3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -716,10 +716,10 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D camera value </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCameraAsync(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest, final ApiCallback<Camera3dInput> _callback) throws ApiException {
+    public okhttp3.Call createCameraAsync(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest, final ApiCallback<Camera3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCameraValidateBeforeCall(camera3dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Camera3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Camera3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -796,7 +796,7 @@ public class Scene3dAPI {
      * Create a 3D line node for a scene with optional thickness and bitmap size.
      * Create a 3D line node for a scene with optional thickness and bitmap size.
      * @param line3dCreateRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -805,8 +805,8 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput createLine(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _createLineWithHttpInfo(line3dCreateRequest);
+    public Node3d createLine(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _createLineWithHttpInfo(line3dCreateRequest);
         return localVarResp.getData();
     }
 
@@ -814,7 +814,7 @@ public class Scene3dAPI {
      * Create a 3D line node for a scene with optional thickness and bitmap size.
      * Create a 3D line node for a scene with optional thickness and bitmap size.
      * @param line3dCreateRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -823,9 +823,9 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _createLineWithHttpInfo(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
+    protected ApiResponse<Node3d> _createLineWithHttpInfo(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createLineValidateBeforeCall(line3dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -843,10 +843,10 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createLineAsync(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call createLineAsync(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createLineValidateBeforeCall(line3dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -923,7 +923,7 @@ public class Scene3dAPI {
      * Create a 3D mesh node for a scene with optional texture and bitmap size.
      * Create a 3D mesh node for a scene with optional texture and bitmap size.
      * @param mesh3dCreateRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -932,8 +932,8 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput createMesh(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _createMeshWithHttpInfo(mesh3dCreateRequest);
+    public Node3d createMesh(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _createMeshWithHttpInfo(mesh3dCreateRequest);
         return localVarResp.getData();
     }
 
@@ -941,7 +941,7 @@ public class Scene3dAPI {
      * Create a 3D mesh node for a scene with optional texture and bitmap size.
      * Create a 3D mesh node for a scene with optional texture and bitmap size.
      * @param mesh3dCreateRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -950,9 +950,9 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D mesh node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _createMeshWithHttpInfo(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
+    protected ApiResponse<Node3d> _createMeshWithHttpInfo(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createMeshValidateBeforeCall(mesh3dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -970,10 +970,10 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createMeshAsync(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call createMeshAsync(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createMeshValidateBeforeCall(mesh3dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1050,7 +1050,7 @@ public class Scene3dAPI {
      * Create an empty 3D group node for a scene with optional layer and name.
      * Create an empty 3D group node for a scene with optional layer and name.
      * @param node3dCreateRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1059,8 +1059,8 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput createNode(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _createNodeWithHttpInfo(node3dCreateRequest);
+    public Node3d createNode(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _createNodeWithHttpInfo(node3dCreateRequest);
         return localVarResp.getData();
     }
 
@@ -1068,7 +1068,7 @@ public class Scene3dAPI {
      * Create an empty 3D group node for a scene with optional layer and name.
      * Create an empty 3D group node for a scene with optional layer and name.
      * @param node3dCreateRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1077,9 +1077,9 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _createNodeWithHttpInfo(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest) throws ApiException {
+    protected ApiResponse<Node3d> _createNodeWithHttpInfo(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createNodeValidateBeforeCall(node3dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -1097,10 +1097,10 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createNodeAsync(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call createNodeAsync(@javax.annotation.Nonnull Node3dCreateRequest node3dCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createNodeValidateBeforeCall(node3dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1177,7 +1177,7 @@ public class Scene3dAPI {
      * Create a 3D triangle node for a scene with a texture path and optional origin.
      * Create a 3D triangle node for a scene with a texture path and optional origin.
      * @param triangle3dCreateRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1186,8 +1186,8 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D triangle node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput createTriangle(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _createTriangleWithHttpInfo(triangle3dCreateRequest);
+    public Node3d createTriangle(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _createTriangleWithHttpInfo(triangle3dCreateRequest);
         return localVarResp.getData();
     }
 
@@ -1195,7 +1195,7 @@ public class Scene3dAPI {
      * Create a 3D triangle node for a scene with a texture path and optional origin.
      * Create a 3D triangle node for a scene with a texture path and optional origin.
      * @param triangle3dCreateRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1204,9 +1204,9 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D triangle node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _createTriangleWithHttpInfo(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest) throws ApiException {
+    protected ApiResponse<Node3d> _createTriangleWithHttpInfo(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createTriangleValidateBeforeCall(triangle3dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -1224,10 +1224,10 @@ public class Scene3dAPI {
         <tr><td> 200 </td><td> A new 3D triangle node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTriangleAsync(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call createTriangleAsync(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createTriangleValidateBeforeCall(triangle3dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

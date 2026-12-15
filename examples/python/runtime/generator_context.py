@@ -22,7 +22,7 @@ from osbtk.client.options import (
     RandomIntOptions,
     RandomOptions,
     RandomSeedOptions,
-    TextOptions,
+    TextRequestOptions,
 )
 
 
@@ -48,9 +48,9 @@ def main() -> None:
         )
         info = generator.context_info()
         generator.log("runtime example")
-        generator.log(TextOptions(text="second line"))
+        generator.log(TextRequestOptions(text="second line"))
         log_text = generator.log_text()
-        generator.set_log(TextOptions(text="reset"))
+        generator.set_log(TextRequestOptions(text="reset"))
         generator.add_dependency("dep.txt")
         watched = generator.is_watched("dep.txt")
         seeded = generator.seed(RandomSeedOptions(seed=123))

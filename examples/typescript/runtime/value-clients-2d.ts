@@ -5,14 +5,14 @@
 
 import {
   GeneratorClient,
-  Line2d,
-  Mesh2d,
-  Node2d,
+  Line2dClient,
+  Mesh2dClient,
+  Node2dClient,
   Object2d,
   OsbLayer,
   OsbOrigin,
   SceneKind,
-  Triangle2d,
+  Triangle2dClient,
 } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
@@ -23,23 +23,23 @@ async function main(): Promise<void> {
       origin: OsbOrigin.Centre,
     })
   ).node2d!;
-  const triangle2d = await Triangle2d.create({
+  const triangle2d = await Triangle2dClient.create({
     texturePath: 'sb/tri.png',
     origin: OsbOrigin.TopLeft,
     bitmapSize: [100, 100],
   });
-  const line2d = await Line2d.create({
+  const line2d = await Line2dClient.create({
     texturePath: 'sb/line.png',
     origin: OsbOrigin.CentreLeft,
     bitmapSize: [100, 100],
   });
-  const mesh2d = await Mesh2d.create({
+  const mesh2d = await Mesh2dClient.create({
     texturePath: 'sb/mesh.png',
     origin: OsbOrigin.TopLeft,
     bitmapSize: [100, 100],
   });
 
-  const node2dClient = Node2d;
+  const node2dClient = Node2dClient;
   const node2d = await node2dClient.create({ layer: OsbLayer.Foreground, name: 'root' });
   const node2dWithChild = await node2dClient.addChild({ child: sprite2d, node: node2d });
   const node2dRange = await node2dClient.timeRange({ node: node2dWithChild });

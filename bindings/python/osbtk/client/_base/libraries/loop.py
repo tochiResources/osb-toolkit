@@ -3,7 +3,7 @@ from __future__ import annotations
 from ....api.loop_api import LoopAPI
 from ....models.loop_detect_request import LoopDetectRequest
 from ....models.loop_detect_result import LoopDetectResult
-from ....models.loop_sample_input import LoopSampleInput
+from ....models.loop_sample import LoopSample
 from ...options import LoopDetectOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
@@ -24,7 +24,7 @@ class Loop:
 
     @overload
     @classmethod
-    def detect(cls, maxPeriod: float, minPeriod: float, samples: List[LoopSampleInput], tolerance: float) -> LoopDetectResult:
+    def detect(cls, maxPeriod: float, minPeriod: float, samples: List[LoopSample], tolerance: float) -> LoopDetectResult:
         """Detect a repeating loop period in a channel or sample sequence.
 
         Args:

@@ -37,7 +37,7 @@ pub struct WorldCreateRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub space: Option<Option<Box<models::WorldSpaceInput>>>,
+    pub space: Option<Option<Box<models::WorldSpace>>>,
 }
 
 impl WorldCreateRequest {

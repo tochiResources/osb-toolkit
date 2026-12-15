@@ -17,7 +17,7 @@ import moe.tochi.osbtk.model.EasingRepeatEasingRequest;
 import moe.tochi.osbtk.model.EasingReverseEasingRequest;
 import moe.tochi.osbtk.model.EasingSampleBezierRequest;
 import moe.tochi.osbtk.model.EasingSampleEasingRequest;
-import moe.tochi.osbtk.model.EasingSegmentInput;
+import moe.tochi.osbtk.model.EasingSegment;
 import moe.tochi.osbtk.model.EasingStaggerEasingRequest;
 import moe.tochi.osbtk.model.EasingStretchEasingRequest;
 import moe.tochi.osbtk.model.HelperRequest;
@@ -111,6 +111,19 @@ public class Easing {
     /**
      * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      *
+     * @param amount The amplification amount.
+     * @param easing The easing function.
+     * @param t The normalized time.
+     *
+     * @return The amplified easing value
+     */
+    public static double amplifyEasing(Double amount, moe.tochi.osbtk.model.Easing easing, Double t) throws ApiException {
+        return amplifyEasing(EasingAmplifyEasingOptions.builder().amount(amount).easing(easing).t(t).build());
+    }
+
+    /**
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
+     *
      * @param options Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      *
      * @return The amplified easing value
@@ -151,6 +164,33 @@ public class Easing {
             .x2(options.x2)
             .y1(options.y1)
             .y2(options.y2)).getValue();
+    }
+
+    /**
+     * Blend the outputs of two easing functions by an amount in 0..1.
+     *
+     * @param a The first easing.
+     * @param b The second easing.
+     * @param t The normalized time.
+     *
+     * @return The blended easing value
+     */
+    public static double blendEasing(moe.tochi.osbtk.model.Easing a, moe.tochi.osbtk.model.Easing b, Double t) throws ApiException {
+        return blendEasing(EasingBlendEasingOptions.builder().a(a).b(b).t(t).build());
+    }
+
+    /**
+     * Blend the outputs of two easing functions by an amount in 0..1.
+     *
+     * @param a The first easing.
+     * @param b The second easing.
+     * @param t The normalized time.
+     * @param amount The blend amount (default `0.5`).
+     *
+     * @return The blended easing value
+     */
+    public static double blendEasing(moe.tochi.osbtk.model.Easing a, moe.tochi.osbtk.model.Easing b, Double t, Double amount) throws ApiException {
+        return blendEasing(EasingBlendEasingOptions.builder().a(a).b(b).t(t).amount(amount).build());
     }
 
     /**
@@ -207,6 +247,19 @@ public class Easing {
     /**
      * Compose two easing functions as outer(inner(t)).
      *
+     * @param inner The inner easing.
+     * @param outer The outer easing.
+     * @param t The normalized time.
+     *
+     * @return The composed easing value
+     */
+    public static double composeEasing(moe.tochi.osbtk.model.Easing inner, moe.tochi.osbtk.model.Easing outer, Double t) throws ApiException {
+        return composeEasing(EasingComposeEasingOptions.builder().inner(inner).outer(outer).t(t).build());
+    }
+
+    /**
+     * Compose two easing functions as outer(inner(t)).
+     *
      * @param options Compose two easing functions as outer(inner(t)).
      *
      * @return The composed easing value
@@ -221,6 +274,18 @@ public class Easing {
     /**
      * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
      *
+     * @param easing The easing function.
+     * @param t The normalized time.
+     *
+     * @return The mirrored easing value
+     */
+    public static double mirrorEasing(moe.tochi.osbtk.model.Easing easing, Double t) throws ApiException {
+        return mirrorEasing(EasingMirrorEasingOptions.builder().easing(easing).t(t).build());
+    }
+
+    /**
+     * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
+     *
      * @param options Mirror an easing about t = 0.5 while keeping the endpoints fixed.
      *
      * @return The mirrored easing value
@@ -229,6 +294,18 @@ public class Easing {
         return api().mirrorEasing(new EasingMirrorEasingRequest()
             .easing(options.easing)
             .t(options.t)).getValue();
+    }
+
+    /**
+     * Run an easing forward over the first half and backward over the second.
+     *
+     * @param easing The easing function.
+     * @param t The normalized time.
+     *
+     * @return The ping-ponged easing value
+     */
+    public static double pingPongEasing(moe.tochi.osbtk.model.Easing easing, Double t) throws ApiException {
+        return pingPongEasing(EasingPingPongEasingOptions.builder().easing(easing).t(t).build());
     }
 
     /**
@@ -252,7 +329,7 @@ public class Easing {
      *
      * @return The remapped easing value
      */
-    public static double remapEasing(List<EasingSegmentInput> segments, Double t) throws ApiException {
+    public static double remapEasing(List<EasingSegment> segments, Double t) throws ApiException {
         return remapEasing(EasingRemapEasingOptions.builder().segments(segments).t(t).build());
     }
 
@@ -272,6 +349,31 @@ public class Easing {
     /**
      * Tile an easing function a number of times across normalized time.
      *
+     * @param easing The easing function.
+     * @param t The normalized time.
+     *
+     * @return The repeated easing value
+     */
+    public static double repeatEasing(moe.tochi.osbtk.model.Easing easing, Double t) throws ApiException {
+        return repeatEasing(EasingRepeatEasingOptions.builder().easing(easing).t(t).build());
+    }
+
+    /**
+     * Tile an easing function a number of times across normalized time.
+     *
+     * @param easing The easing function.
+     * @param t The normalized time.
+     * @param count The repeat count (default `2`).
+     *
+     * @return The repeated easing value
+     */
+    public static double repeatEasing(moe.tochi.osbtk.model.Easing easing, Double t, Integer count) throws ApiException {
+        return repeatEasing(EasingRepeatEasingOptions.builder().easing(easing).t(t).count(count).build());
+    }
+
+    /**
+     * Tile an easing function a number of times across normalized time.
+     *
      * @param options Tile an easing function a number of times across normalized time.
      *
      * @return The repeated easing value
@@ -281,6 +383,18 @@ public class Easing {
             .count(options.count)
             .easing(options.easing)
             .t(options.t)).getValue();
+    }
+
+    /**
+     * Time-reverse an easing function while keeping the endpoints fixed.
+     *
+     * @param easing The easing function.
+     * @param t The normalized time.
+     *
+     * @return The time-reversed easing value
+     */
+    public static double reverseEasing(moe.tochi.osbtk.model.Easing easing, Double t) throws ApiException {
+        return reverseEasing(EasingReverseEasingOptions.builder().easing(easing).t(t).build());
     }
 
     /**
@@ -344,6 +458,29 @@ public class Easing {
     /**
      * Sample a named easing function into a list of evenly spaced values.
      *
+     * @param easing The easing function.
+     *
+     * @return The evenly spaced easing samples
+     */
+    public static List<Double> sampleEasing(moe.tochi.osbtk.model.Easing easing) throws ApiException {
+        return sampleEasing(EasingSampleEasingOptions.builder().easing(easing).build());
+    }
+
+    /**
+     * Sample a named easing function into a list of evenly spaced values.
+     *
+     * @param easing The easing function.
+     * @param count The sample count (default `8`).
+     *
+     * @return The evenly spaced easing samples
+     */
+    public static List<Double> sampleEasing(moe.tochi.osbtk.model.Easing easing, Integer count) throws ApiException {
+        return sampleEasing(EasingSampleEasingOptions.builder().easing(easing).count(count).build());
+    }
+
+    /**
+     * Sample a named easing function into a list of evenly spaced values.
+     *
      * @param options Sample a named easing function into a list of evenly spaced values.
      *
      * @return The evenly spaced easing samples
@@ -377,6 +514,20 @@ public class Easing {
         return api().staggerEasing(new EasingStaggerEasingRequest()
             .index(options.index)
             .step(options.step)).getValue();
+    }
+
+    /**
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
+     *
+     * @param easing The easing function.
+     * @param from The remap range start.
+     * @param t The normalized time.
+     * @param to The remap range end.
+     *
+     * @return The eased value over the remapped subrange
+     */
+    public static double stretchEasing(moe.tochi.osbtk.model.Easing easing, Double from, Double t, Double to) throws ApiException {
+        return stretchEasing(EasingStretchEasingOptions.builder().easing(easing).from(from).t(t).to(to).build());
     }
 
     /**

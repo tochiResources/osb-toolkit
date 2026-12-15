@@ -32,7 +32,7 @@ func (r Node2dAPIAddChildRequest) Node2dAddChildRequest(node2dAddChildRequest No
 	return r
 }
 
-func (r Node2dAPIAddChildRequest) Execute() (*Node2dInput, *http.Response, error) {
+func (r Node2dAPIAddChildRequest) Execute() (*Node2d, *http.Response, error) {
 	return r.ApiService.addChildExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *Node2dService) AddChild(ctx context.Context) Node2dAPIAddChildRequest {
 
 // Execute executes the request
 //
-//	@return Node2dInput
-func (a *Node2dService) addChildExecute(r Node2dAPIAddChildRequest) (*Node2dInput, *http.Response, error) {
+//	@return Node2d
+func (a *Node2dService) addChildExecute(r Node2dAPIAddChildRequest) (*Node2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node2dInput
+		localVarReturnValue *Node2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Node2dService.AddChild")
@@ -143,7 +143,7 @@ func (r Node2dAPICreateRequest) Node2dCreateRequest(node2dCreateRequest Node2dCr
 	return r
 }
 
-func (r Node2dAPICreateRequest) Execute() (*Node2dInput, *http.Response, error) {
+func (r Node2dAPICreateRequest) Execute() (*Node2d, *http.Response, error) {
 	return r.ApiService.createExecute(r)
 }
 
@@ -164,13 +164,13 @@ func (a *Node2dService) Create(ctx context.Context) Node2dAPICreateRequest {
 
 // Execute executes the request
 //
-//	@return Node2dInput
-func (a *Node2dService) createExecute(r Node2dAPICreateRequest) (*Node2dInput, *http.Response, error) {
+//	@return Node2d
+func (a *Node2dService) createExecute(r Node2dAPICreateRequest) (*Node2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node2dInput
+		localVarReturnValue *Node2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Node2dService.Create")

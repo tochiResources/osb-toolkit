@@ -80,7 +80,7 @@ public static class Sprites
                 string osbText = sprite.WriteOsb(
                     new SpriteWriteOsbOptions
                     {
-                        ExportSettings = new ExportSettingsInput(numberPrecision: 3),
+                        ExportSettings = new ExportSettings(numberPrecision: 3),
                     }
                 );
                 sprite.ClearCommands(

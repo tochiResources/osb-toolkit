@@ -16,18 +16,15 @@ use serde::{Deserialize, Serialize};
 pub struct Scene2dAddCameraRequest {
     /// The camera to add.
     #[serde(rename = "camera")]
-    pub camera: Box<models::Camera2dInput>,
+    pub camera: Box<models::Camera2d>,
     /// The scene to update.
     #[serde(rename = "scene")]
-    pub scene: Box<models::Scene2dInput>,
+    pub scene: Box<models::Scene2d>,
 }
 
 impl Scene2dAddCameraRequest {
     /// Wire request for `Scene2d.addCamera` with its payload fields.
-    pub fn new(
-        camera: models::Camera2dInput,
-        scene: models::Scene2dInput,
-    ) -> Scene2dAddCameraRequest {
+    pub fn new(camera: models::Camera2d, scene: models::Scene2d) -> Scene2dAddCameraRequest {
         Scene2dAddCameraRequest {
             camera: Box::new(camera),
             scene: Box::new(scene),

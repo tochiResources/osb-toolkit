@@ -24,7 +24,7 @@ type TimelineContextAddCameraRequest struct {
 	// The camera to add.
 	Camera SceneCameraValue `json:"camera"`
 	// The timeline to update.
-	Timeline TimelineContextInput `json:"timeline"`
+	Timeline TimelineContext `json:"timeline"`
 }
 
 type _TimelineContextAddCameraRequest TimelineContextAddCameraRequest
@@ -33,7 +33,7 @@ type _TimelineContextAddCameraRequest TimelineContextAddCameraRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTimelineContextAddCameraRequest(camera SceneCameraValue, timeline TimelineContextInput) *TimelineContextAddCameraRequest {
+func NewTimelineContextAddCameraRequest(camera SceneCameraValue, timeline TimelineContext) *TimelineContextAddCameraRequest {
 	this := TimelineContextAddCameraRequest{}
 	this.Camera = camera
 	this.Timeline = timeline
@@ -73,9 +73,9 @@ func (o *TimelineContextAddCameraRequest) SetCamera(v SceneCameraValue) {
 }
 
 // GetTimeline returns the Timeline field value
-func (o *TimelineContextAddCameraRequest) GetTimeline() TimelineContextInput {
+func (o *TimelineContextAddCameraRequest) GetTimeline() TimelineContext {
 	if o == nil {
-		var ret TimelineContextInput
+		var ret TimelineContext
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *TimelineContextAddCameraRequest) GetTimeline() TimelineContextInput {
 
 // GetTimelineOk returns a tuple with the Timeline field value
 // and a boolean to check if the value has been set.
-func (o *TimelineContextAddCameraRequest) GetTimelineOk() (*TimelineContextInput, bool) {
+func (o *TimelineContextAddCameraRequest) GetTimelineOk() (*TimelineContext, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *TimelineContextAddCameraRequest) GetTimelineOk() (*TimelineContextInput
 }
 
 // SetTimeline sets field value
-func (o *TimelineContextAddCameraRequest) SetTimeline(v TimelineContextInput) {
+func (o *TimelineContextAddCameraRequest) SetTimeline(v TimelineContext) {
 	o.Timeline = v
 }
 

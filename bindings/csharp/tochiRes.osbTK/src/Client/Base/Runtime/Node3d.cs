@@ -26,7 +26,7 @@ public class Node3d
     /// <param name="Child">The child to append.</param>
     /// <param name="Node">The node to update.</param>
     /// <returns>The updated 3D node</returns>
-    public static Model.Node3dInput AddChild(Model.Node3dInput Child, Model.Node3dInput Node) =>
+    public static Model.Node3d AddChild(Model.Node3d Child, Model.Node3d Node) =>
         AddChild(new Node3dAddChildOptions { Child = Child, Node = Node });
 
     /// <summary>
@@ -34,13 +34,13 @@ public class Node3d
     /// </summary>
     /// <param name="options">Append a child node to a 3D group node and return the updated node.</param>
     /// <returns>The updated 3D node</returns>
-    public static Model.Node3dInput AddChild(Node3dAddChildOptions options) => Api.AddChild(new Model.Node3dAddChildRequest(options.Child, options.Node));
+    public static Model.Node3d AddChild(Node3dAddChildOptions options) => Api.AddChild(new Model.Node3dAddChildRequest(options.Child, options.Node));
 
     /// <summary>
     /// Create an empty 3D group node with an optional name and layer.
     /// </summary>
     /// <returns>An empty 3D group node</returns>
-    public static Model.Node3dInput Create() =>
+    public static Model.Node3d Create() =>
         Create(new Node3dCreateOptions {  });
 
     /// <summary>
@@ -48,7 +48,7 @@ public class Node3d
     /// </summary>
     /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <returns>An empty 3D group node</returns>
-    public static Model.Node3dInput Create(Model.OsbLayer? Layer) =>
+    public static Model.Node3d Create(Model.OsbLayer? Layer) =>
         Create(new Node3dCreateOptions { Layer = Layer });
 
     /// <summary>
@@ -57,7 +57,7 @@ public class Node3d
     /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>An empty 3D group node</returns>
-    public static Model.Node3dInput Create(Model.OsbLayer? Layer, string Name) =>
+    public static Model.Node3d Create(Model.OsbLayer? Layer, string Name) =>
         Create(new Node3dCreateOptions { Layer = Layer, Name = Name });
 
     /// <summary>
@@ -65,14 +65,14 @@ public class Node3d
     /// </summary>
     /// <param name="options">A `Node3d.create` request: an empty group node.</param>
     /// <returns>An empty 3D group node</returns>
-    public static Model.Node3dInput Create(Node3dCreateOptions options) => Api.Create(new Model.Node3dCreateRequest(options.Layer, options.Name));
+    public static Model.Node3d Create(Node3dCreateOptions options) => Api.Create(new Model.Node3dCreateRequest(options.Layer, options.Name));
 
     /// <summary>
     /// Return the 3D node subtree's keyframed time span.
     /// </summary>
     /// <param name="Node">The node to inspect.</param>
     /// <returns>The node's keyframed span</returns>
-    public static Model.TimeRangeResult TimeRange(Model.Node3dInput Node) =>
+    public static Model.TimeRangeResult TimeRange(Model.Node3d Node) =>
         TimeRange(new Node3dTimeRangeOptions { Node = Node });
 
     /// <summary>

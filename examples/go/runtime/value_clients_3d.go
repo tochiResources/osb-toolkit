@@ -109,7 +109,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	parsedStl := shared.Attempt("Object3d.parseStl", func() (*osbtk.Node3dInput, error) {
+	parsedStl := shared.Attempt("Object3d.parseStl", func() (*osbtk.Node3d, error) {
 		value, _, err := client.Object3d.ParseStl(ctx, options.ParseBytesOptions{Bytes: []int32{0}})
 		return value, err
 	})
@@ -118,7 +118,7 @@ func main() {
 	for i := 0; i < len(gltfJSON); i++ {
 		bytes[i] = int32(gltfJSON[i])
 	}
-	parsedGltf := shared.Attempt("Object3d.parseGltf", func() (*osbtk.Node3dInput, error) {
+	parsedGltf := shared.Attempt("Object3d.parseGltf", func() (*osbtk.Node3d, error) {
 		value, _, err := client.Object3d.ParseGltf(ctx, options.ParseBytesOptions{Bytes: bytes})
 		return value, err
 	})

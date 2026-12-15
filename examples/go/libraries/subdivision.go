@@ -23,7 +23,7 @@ func main() {
 		panic(err)
 	}
 
-	projection := osbtk.SpriteProjectionInputOneOf2AsSpriteProjectionInput(&osbtk.SpriteProjectionInputOneOf2{
+	projection := osbtk.SpriteProjectionOneOf2AsSpriteProjection(&osbtk.SpriteProjectionOneOf2{
 		Mode:    "grid",
 		SlicesX: shared.Ptr(int32(2)),
 		SlicesY: shared.Ptr(int32(2)),

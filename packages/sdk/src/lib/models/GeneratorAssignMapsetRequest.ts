@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { MapsetInput } from './MapsetInput';
+import type { Mapset } from './Mapset';
 import {
-    MapsetInputFromJSON,
-    MapsetInputFromJSONTyped,
-    MapsetInputToJSON,
-    MapsetInputToJSONTyped,
-} from './MapsetInput';
+    MapsetFromJSON,
+    MapsetFromJSONTyped,
+    MapsetToJSON,
+    MapsetToJSONTyped,
+} from './Mapset';
 
 /**
  * A generator runtime mapset assignment request.
@@ -30,7 +30,7 @@ export interface GeneratorAssignMapsetRequest {
     /**
      * The mapset to assign.
      */
-    mapset: MapsetInput;
+    mapset: Mapset;
     /**
      * Whether to activate the mapset (default `true`).
      */
@@ -65,7 +65,7 @@ export function GeneratorAssignMapsetRequestFromJSONTyped(json: any, ignoreDiscr
     }
     return {
         
-        'mapset': MapsetInputFromJSON(json['mapset']),
+        'mapset': MapsetFromJSON(json['mapset']),
         'select': json['select'] === undefined ? undefined : json['select'] === null ? null : json['select'],
         'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : json['timeline'],
     };
@@ -88,7 +88,7 @@ export function GeneratorAssignMapsetRequestToJSONTyped(value?: GeneratorAssignM
 
     return {
         
-        'mapset': MapsetInputToJSON(value['mapset']),
+        'mapset': MapsetToJSON(value['mapset']),
         'select': value['select'],
         'timeline': value['timeline'],
     };

@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Scene2dInput } from './Scene2dInput';
+import type { Node2d } from './Node2d';
 import {
-    Scene2dInputFromJSON,
-    Scene2dInputFromJSONTyped,
-    Scene2dInputToJSON,
-    Scene2dInputToJSONTyped,
-} from './Scene2dInput';
-import type { Node2dInput } from './Node2dInput';
+    Node2dFromJSON,
+    Node2dFromJSONTyped,
+    Node2dToJSON,
+    Node2dToJSONTyped,
+} from './Node2d';
+import type { Scene2d } from './Scene2d';
 import {
-    Node2dInputFromJSON,
-    Node2dInputFromJSONTyped,
-    Node2dInputToJSON,
-    Node2dInputToJSONTyped,
-} from './Node2dInput';
+    Scene2dFromJSON,
+    Scene2dFromJSONTyped,
+    Scene2dToJSON,
+    Scene2dToJSONTyped,
+} from './Scene2d';
 
 /**
  * A `Scene2d.addChild` request: append a node to a scene's root.
@@ -37,11 +37,11 @@ export interface Scene2dAddChildRequest {
     /**
      * The node to append.
      */
-    child: Node2dInput;
+    child: Node2d;
     /**
      * The scene to update.
      */
-    scene: Scene2dInput;
+    scene: Scene2d;
 }
 
 /**
@@ -69,8 +69,8 @@ export function Scene2dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'child': Node2dInputFromJSON(json['child']),
-        'scene': Scene2dInputFromJSON(json['scene']),
+        'child': Node2dFromJSON(json['child']),
+        'scene': Scene2dFromJSON(json['scene']),
     };
 }
 
@@ -91,8 +91,8 @@ export function Scene2dAddChildRequestToJSONTyped(value?: Scene2dAddChildRequest
 
     return {
         
-        'child': Node2dInputToJSON(value['child']),
-        'scene': Scene2dInputToJSON(value['scene']),
+        'child': Node2dToJSON(value['child']),
+        'scene': Scene2dToJSON(value['scene']),
     };
 }
 

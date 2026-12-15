@@ -109,17 +109,17 @@ use crate::scene_ops::{
     Mesh2dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest, Node2dCreateRequest,
     Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest, Node3dTimeRangeRequest,
     Object2dState, Object2dStateRequest, Object3dRotationFlipRequest, Object3dState,
-    Object3dStateRequest, SceneCameraValue, SceneCreateRequest, SceneGenerateRequest, SceneInput,
+    Object3dStateRequest, Scene, SceneCameraValue, SceneCreateRequest, SceneGenerateRequest,
     SceneNodeValue, TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
 };
 use crate::storyboard::{SpriteCommandStats, SpriteCommandsResult, Storyboard};
 use crate::storyboarding2d::{
-    Camera2dInput, Node2dInput, Scene2dAddChildRequest, Scene2dCreateNodeRequest,
-    Scene2dGenerateRequest, Scene2dInput, Scene2dTimeRangeRequest, Scene2dTimeRangeResult,
+    Camera2d, Node2d, Scene2d, Scene2dAddChildRequest, Scene2dCreateNodeRequest,
+    Scene2dGenerateRequest, Scene2dTimeRangeRequest, Scene2dTimeRangeResult,
 };
 use crate::storyboarding3d::{
-    BakedStoryboard, Camera3dInput, Node3dInput, Scene3dAddChildRequest, Scene3dInput,
-    Scene3dTimeRangeRequest, Scene3dTimeRangeResult,
+    BakedStoryboard, Camera3d, Node3d, Scene3d, Scene3dAddChildRequest, Scene3dTimeRangeRequest,
+    Scene3dTimeRangeResult,
 };
 use crate::world::{
     ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,
@@ -127,15 +127,14 @@ use crate::world::{
     GeneratorTimelineInfoRequest, GeneratorTimelineSelectRequest, LodSampleResult,
     OptionalBeatmapResult, OptionalWorldResult, Scene2dActiveCameraRequest,
     Scene2dAddCameraRequest, Scene2dAddTimelineRequest, Scene3dActiveCameraRequest,
-    Scene3dAddCameraRequest, Scene3dAddTimelineRequest, SceneListResult,
+    Scene3dAddCameraRequest, Scene3dAddTimelineRequest, SceneListResult, TimelineContext,
     TimelineContextAddCameraRequest, TimelineContextAddSceneRequest,
     TimelineContextAssignDifficultyRequest, TimelineContextAssignMapsetRequest,
-    TimelineContextCreateRequest, TimelineContextInfo, TimelineContextInput,
-    TimelineContextRequest, TimelineContextSelectDifficultyRequest,
-    TimelineContextSelectMapsetRequest, TimelineContextTimeRequest, WorldAddCameraRequest,
-    WorldAddSceneRequest, WorldAddTimelineRequest, WorldCreateRequest, WorldDistanceRequest,
-    WorldDofResult, WorldGenerateRequest, WorldInput, WorldRequest, WorldSpaceResult,
-    WorldTimeRequest,
+    TimelineContextCreateRequest, TimelineContextInfo, TimelineContextRequest,
+    TimelineContextSelectDifficultyRequest, TimelineContextSelectMapsetRequest,
+    TimelineContextTimeRequest, World, WorldAddCameraRequest, WorldAddSceneRequest,
+    WorldAddTimelineRequest, WorldCreateRequest, WorldDistanceRequest, WorldDofResult,
+    WorldGenerateRequest, WorldRequest, WorldSpaceResult, WorldTimeRequest,
 };
 use crate::OszManifest;
 
@@ -169,7 +168,7 @@ pub(crate) fn generate_scene2d() {}
     operation_id = "Scene2d.createNode",
     description = "Create a 2D group node for a scene with an optional layer and name.",
     request_body = Scene2dCreateNodeRequest,
-    responses((status = 200, description = "A new group node", body = Node2dInput))
+    responses((status = 200, description = "A new group node", body = Node2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn create_scene2d_node() {}
@@ -181,7 +180,7 @@ pub(crate) fn create_scene2d_node() {}
     operation_id = "Scene2d.addChild",
     description = "Append a child node to a 2D scene and return the updated scene.",
     request_body = Scene2dAddChildRequest,
-    responses((status = 200, description = "The updated scene", body = Scene2dInput))
+    responses((status = 200, description = "The updated scene", body = Scene2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn add_scene2d_child() {}
@@ -217,7 +216,7 @@ pub(crate) fn generate_scene3d() {}
     operation_id = "Scene3d.createNode",
     description = "Create an empty 3D group node for a scene with optional layer and name.",
     request_body = Node3dCreateRequest,
-    responses((status = 200, description = "A new 3D node", body = Node3dInput))
+    responses((status = 200, description = "A new 3D node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn create_scene3d_node() {}
@@ -229,7 +228,7 @@ pub(crate) fn create_scene3d_node() {}
     operation_id = "Scene3d.addChild",
     description = "Append a child node to a 3D scene and return the updated scene.",
     request_body = Scene3dAddChildRequest,
-    responses((status = 200, description = "The updated scene", body = Scene3dInput))
+    responses((status = 200, description = "The updated scene", body = Scene3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn add_scene3d_child() {}
@@ -1867,7 +1866,7 @@ pub(crate) fn generator_get_sprite() {}
     operation_id = "Generator.getLine",
     description = "Find a created or scene-contained line node by index or name.",
     request_body = GeneratorObjectRequest,
-    responses((status = 200, description = "The matching line node", body = Node3dInput))
+    responses((status = 200, description = "The matching line node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn generator_get_line() {}
@@ -1879,7 +1878,7 @@ pub(crate) fn generator_get_line() {}
     operation_id = "Generator.getTriangle",
     description = "Find a created or scene-contained triangle node by index or name.",
     request_body = GeneratorObjectRequest,
-    responses((status = 200, description = "The matching triangle node", body = Node3dInput))
+    responses((status = 200, description = "The matching triangle node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn generator_get_triangle() {}
@@ -1891,7 +1890,7 @@ pub(crate) fn generator_get_triangle() {}
     operation_id = "Generator.getMesh",
     description = "Find a created or scene-contained mesh node by index or name.",
     request_body = GeneratorObjectRequest,
-    responses((status = 200, description = "The matching mesh node", body = Node3dInput))
+    responses((status = 200, description = "The matching mesh node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn generator_get_mesh() {}
@@ -1903,7 +1902,7 @@ pub(crate) fn generator_get_mesh() {}
     operation_id = "Generator.getScene",
     description = "Find a generator scene by index or name.",
     request_body = GeneratorObjectRequest,
-    responses((status = 200, description = "The matching scene value", body = SceneInput))
+    responses((status = 200, description = "The matching scene value", body = Scene))
 )]
 #[allow(dead_code)]
 pub(crate) fn generator_get_scene() {}
@@ -1939,7 +1938,7 @@ pub(crate) fn generator_create_group() {}
     operation_id = "Generator.createScene",
     description = "Create an empty 2D or 3D scene value for building a baked storyboard.",
     request_body = SceneCreateRequest,
-    responses((status = 200, description = "An empty scene value", body = SceneInput))
+    responses((status = 200, description = "An empty scene value", body = Scene))
 )]
 #[allow(dead_code)]
 pub(crate) fn generator_create_scene() {}
@@ -1951,7 +1950,7 @@ pub(crate) fn generator_create_scene() {}
     operation_id = "Generator.createWorld",
     description = "Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.",
     request_body = WorldCreateRequest,
-    responses((status = 200, description = "The created world value", body = WorldInput))
+    responses((status = 200, description = "The created world value", body = World))
 )]
 #[allow(dead_code)]
 pub(crate) fn generator_create_world() {}
@@ -2011,7 +2010,7 @@ pub(crate) fn generator_create_camera() {}
     operation_id = "Generator.createLine",
     description = "Create a 3D line node referencing a line texture and optional thickness metadata.",
     request_body = Line3dCreateRequest,
-    responses((status = 200, description = "A new 3D line node", body = Node3dInput))
+    responses((status = 200, description = "A new 3D line node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn generator_create_line() {}
@@ -2023,7 +2022,7 @@ pub(crate) fn generator_create_line() {}
     operation_id = "Generator.createTriangle",
     description = "Create a 3D triangle node referencing a triangle texture.",
     request_body = Triangle3dCreateRequest,
-    responses((status = 200, description = "A new 3D triangle node", body = Node3dInput))
+    responses((status = 200, description = "A new 3D triangle node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn generator_create_triangle() {}
@@ -2035,7 +2034,7 @@ pub(crate) fn generator_create_triangle() {}
     operation_id = "Generator.createMesh",
     description = "Create a 3D mesh node referencing a mesh texture and optional bitmap size.",
     request_body = Mesh3dCreateRequest,
-    responses((status = 200, description = "A new 3D mesh node", body = Node3dInput))
+    responses((status = 200, description = "A new 3D mesh node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn generator_create_mesh() {}
@@ -2206,7 +2205,7 @@ pub(crate) fn generator_timing_ticks() {}
     operation_id = "Object3d.addChild",
     description = "Append a child to a 3D object node and return the updated node.",
     request_body = Node3dAddChildRequest,
-    responses((status = 200, description = "The updated 3D node", body = Node3dInput))
+    responses((status = 200, description = "The updated 3D node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn object3d_add_child() {}
@@ -2218,7 +2217,7 @@ pub(crate) fn object3d_add_child() {}
     operation_id = "Node3d.create",
     description = "Create an empty 3D group node with an optional name and layer.",
     request_body = Node3dCreateRequest,
-    responses((status = 200, description = "An empty 3D group node", body = Node3dInput))
+    responses((status = 200, description = "An empty 3D group node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn node3d_create() {}
@@ -2230,7 +2229,7 @@ pub(crate) fn node3d_create() {}
     operation_id = "Node3d.addChild",
     description = "Append a child node to a 3D group node and return the updated node.",
     request_body = Node3dAddChildRequest,
-    responses((status = 200, description = "The updated 3D node", body = Node3dInput))
+    responses((status = 200, description = "The updated 3D node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn node3d_add_child() {}
@@ -2302,7 +2301,7 @@ pub(crate) fn camera2d_state_at() {}
     operation_id = "Line2d.create",
     description = "Create a 2D line node referencing a line texture with optional origin and bitmap size.",
     request_body = Line2dCreateRequest,
-    responses((status = 200, description = "A new 2D line node", body = Node2dInput))
+    responses((status = 200, description = "A new 2D line node", body = Node2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn line2d_create() {}
@@ -2314,7 +2313,7 @@ pub(crate) fn line2d_create() {}
     operation_id = "Triangle2d.create",
     description = "Create a 2D triangle node with optional texture, origin and bitmap size.",
     request_body = Triangle2dCreateRequest,
-    responses((status = 200, description = "A new 2D triangle node", body = Node2dInput))
+    responses((status = 200, description = "A new 2D triangle node", body = Node2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn triangle2d_create() {}
@@ -2326,7 +2325,7 @@ pub(crate) fn triangle2d_create() {}
     operation_id = "Mesh2d.create",
     description = "Create a 2D mesh node with optional texture, origin and bitmap size.",
     request_body = Mesh2dCreateRequest,
-    responses((status = 200, description = "A new 2D mesh node", body = Node2dInput))
+    responses((status = 200, description = "A new 2D mesh node", body = Node2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn mesh2d_create() {}
@@ -2338,7 +2337,7 @@ pub(crate) fn mesh2d_create() {}
     operation_id = "Line3d.create",
     description = "Create a 3D line node referencing a line texture with optional origin and bitmap size.",
     request_body = Line3dCreateRequest,
-    responses((status = 200, description = "A new 3D line node", body = Node3dInput))
+    responses((status = 200, description = "A new 3D line node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn line3d_create() {}
@@ -2350,7 +2349,7 @@ pub(crate) fn line3d_create() {}
     operation_id = "Triangle3d.create",
     description = "Create a 3D triangle node with optional texture, origin and bitmap size.",
     request_body = Triangle3dCreateRequest,
-    responses((status = 200, description = "A new 3D triangle node", body = Node3dInput))
+    responses((status = 200, description = "A new 3D triangle node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn triangle3d_create() {}
@@ -2362,7 +2361,7 @@ pub(crate) fn triangle3d_create() {}
     operation_id = "Mesh3d.create",
     description = "Create a 3D mesh node with optional name, texture, origin and bitmap size.",
     request_body = Mesh3dCreateRequest,
-    responses((status = 200, description = "A new 3D mesh node", body = Node3dInput))
+    responses((status = 200, description = "A new 3D mesh node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn mesh3d_create() {}
@@ -2374,7 +2373,7 @@ pub(crate) fn mesh3d_create() {}
     operation_id = "Camera3d.create",
     description = "Create an empty 3D camera value of the requested kind.",
     request_body = Camera3dCreateRequest,
-    responses((status = 200, description = "A new 3D camera value", body = Camera3dInput))
+    responses((status = 200, description = "A new 3D camera value", body = Camera3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn camera3d_create() {}
@@ -2386,7 +2385,7 @@ pub(crate) fn camera3d_create() {}
     operation_id = "Scene3d.createLine",
     description = "Create a 3D line node for a scene with optional thickness and bitmap size.",
     request_body = Line3dCreateRequest,
-    responses((status = 200, description = "A new 3D line node", body = Node3dInput))
+    responses((status = 200, description = "A new 3D line node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn scene3d_create_line() {}
@@ -2398,7 +2397,7 @@ pub(crate) fn scene3d_create_line() {}
     operation_id = "Scene3d.createTriangle",
     description = "Create a 3D triangle node for a scene with a texture path and optional origin.",
     request_body = Triangle3dCreateRequest,
-    responses((status = 200, description = "A new 3D triangle node", body = Node3dInput))
+    responses((status = 200, description = "A new 3D triangle node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn scene3d_create_triangle() {}
@@ -2410,7 +2409,7 @@ pub(crate) fn scene3d_create_triangle() {}
     operation_id = "Scene3d.createMesh",
     description = "Create a 3D mesh node for a scene with optional texture and bitmap size.",
     request_body = Mesh3dCreateRequest,
-    responses((status = 200, description = "A new 3D mesh node", body = Node3dInput))
+    responses((status = 200, description = "A new 3D mesh node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn scene3d_create_mesh() {}
@@ -2422,7 +2421,7 @@ pub(crate) fn scene3d_create_mesh() {}
     operation_id = "Scene3d.createCamera",
     description = "Create an empty 3D camera value of the requested kind.",
     request_body = Camera3dCreateRequest,
-    responses((status = 200, description = "A new 3D camera value", body = Camera3dInput))
+    responses((status = 200, description = "A new 3D camera value", body = Camera3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn scene3d_create_camera() {}
@@ -2434,7 +2433,7 @@ pub(crate) fn scene3d_create_camera() {}
     operation_id = "Object2d.addChild",
     description = "Append a child to a 2D object node and return the updated node.",
     request_body = Node2dAddChildRequest,
-    responses((status = 200, description = "The updated 2D node", body = Node2dInput))
+    responses((status = 200, description = "The updated 2D node", body = Node2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn object2d_add_child() {}
@@ -2446,7 +2445,7 @@ pub(crate) fn object2d_add_child() {}
     operation_id = "Node2d.create",
     description = "Create an empty 2D group node with an optional name and layer.",
     request_body = Node2dCreateRequest,
-    responses((status = 200, description = "An empty 2D group node", body = Node2dInput))
+    responses((status = 200, description = "An empty 2D group node", body = Node2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn node2d_create() {}
@@ -2458,7 +2457,7 @@ pub(crate) fn node2d_create() {}
     operation_id = "Node2d.addChild",
     description = "Append a child node to a 2D group node and return the updated node.",
     request_body = Node2dAddChildRequest,
-    responses((status = 200, description = "The updated 2D node", body = Node2dInput))
+    responses((status = 200, description = "The updated 2D node", body = Node2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn node2d_add_child() {}
@@ -2481,7 +2480,7 @@ pub(crate) fn node2d_time_range() {}
     tag = "Camera2d",
     operation_id = "Camera2d.create",
     description = "Create an empty 2D camera value to keyframe in a scene.",
-    responses((status = 200, description = "A new 2D camera value", body = Camera2dInput))
+    responses((status = 200, description = "A new 2D camera value", body = Camera2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn camera2d_create() {}
@@ -2492,7 +2491,7 @@ pub(crate) fn camera2d_create() {}
     tag = "Scene2d",
     operation_id = "Scene2d.createCamera",
     description = "Create an empty 2D camera value for a 2D scene.",
-    responses((status = 200, description = "A new 2D camera value", body = Camera2dInput))
+    responses((status = 200, description = "A new 2D camera value", body = Camera2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn scene2d_create_camera() {}
@@ -2624,7 +2623,7 @@ pub(crate) fn easing_call() {}
     operation_id = "Object3d.parseObj",
     description = "Parse Wavefront OBJ text into a 3D mesh node.",
     request_body = ParseObjRequest,
-    responses((status = 200, description = "The parsed mesh node", body = Node3dInput))
+    responses((status = 200, description = "The parsed mesh node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn object3d_parse_obj() {}
@@ -2636,7 +2635,7 @@ pub(crate) fn object3d_parse_obj() {}
     operation_id = "Object3d.parseStl",
     description = "Parse binary or text STL mesh data into a 3D mesh node.",
     request_body = ParseBytesRequest,
-    responses((status = 200, description = "The parsed mesh node", body = Node3dInput))
+    responses((status = 200, description = "The parsed mesh node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn object3d_parse_stl() {}
@@ -2648,7 +2647,7 @@ pub(crate) fn object3d_parse_stl() {}
     operation_id = "Object3d.parseGltf",
     description = "Parse a glTF binary or text mesh into a 3D mesh node.",
     request_body = ParseBytesRequest,
-    responses((status = 200, description = "The parsed mesh node", body = Node3dInput))
+    responses((status = 200, description = "The parsed mesh node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn object3d_parse_gltf() {}
@@ -2720,7 +2719,7 @@ pub(crate) fn text_layout() {}
     operation_id = "Text.plane",
     description = "Create a 3D text node ready to add to a scene from laid-out glyphs.",
     request_body = TextLayoutRequest,
-    responses((status = 200, description = "A text node ready for a scene", body = Node3dInput))
+    responses((status = 200, description = "A text node ready for a scene", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn text_plane() {}
@@ -4186,7 +4185,7 @@ pub(crate) fn easing_remap_easing() {}
     operation_id = "Line3d.createEx",
     description = "Create an extended 3D line node with separate cap, edge and thickness settings.",
     request_body = Line3dExCreateRequest,
-    responses((status = 200, description = "A new extended 3D line node", body = Node3dInput))
+    responses((status = 200, description = "A new extended 3D line node", body = Node3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn line3d_create_ex() {}
@@ -4248,7 +4247,7 @@ pub(crate) fn camera3d_opacity_at() {}
     operation_id = "World.create",
     description = "Create an empty world value with its default 10x-50x scene-space configuration.",
     request_body = WorldCreateRequest,
-    responses((status = 200, description = "The new world value", body = WorldInput))
+    responses((status = 200, description = "The new world value", body = World))
 )]
 #[allow(dead_code)]
 pub(crate) fn world_create() {}
@@ -4260,7 +4259,7 @@ pub(crate) fn world_create() {}
     operation_id = "World.addScene",
     description = "Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.",
     request_body = WorldAddSceneRequest,
-    responses((status = 200, description = "The world with the scene added", body = WorldInput))
+    responses((status = 200, description = "The world with the scene added", body = World))
 )]
 #[allow(dead_code)]
 pub(crate) fn world_add_scene() {}
@@ -4272,7 +4271,7 @@ pub(crate) fn world_add_scene() {}
     operation_id = "World.addCamera",
     description = "Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.",
     request_body = WorldAddCameraRequest,
-    responses((status = 200, description = "The world with the camera added", body = WorldInput))
+    responses((status = 200, description = "The world with the camera added", body = World))
 )]
 #[allow(dead_code)]
 pub(crate) fn world_add_camera() {}
@@ -4284,7 +4283,7 @@ pub(crate) fn world_add_camera() {}
     operation_id = "World.addTimeline",
     description = "Add a timeline context to a world; timelines may only belong to worlds and scenes.",
     request_body = WorldAddTimelineRequest,
-    responses((status = 200, description = "The world with the timeline added", body = WorldInput))
+    responses((status = 200, description = "The world with the timeline added", body = World))
 )]
 #[allow(dead_code)]
 pub(crate) fn world_add_timeline() {}
@@ -4392,7 +4391,7 @@ pub(crate) fn world_generate() {}
     operation_id = "Scene2d.addCamera",
     description = "Add a 2D camera node to a scene and return the updated scene.",
     request_body = Scene2dAddCameraRequest,
-    responses((status = 200, description = "The scene with the camera added", body = Scene2dInput))
+    responses((status = 200, description = "The scene with the camera added", body = Scene2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn scene2d_add_camera() {}
@@ -4404,7 +4403,7 @@ pub(crate) fn scene2d_add_camera() {}
     operation_id = "Scene2d.addTimeline",
     description = "Add a timeline context to a 2D scene and return the updated scene.",
     request_body = Scene2dAddTimelineRequest,
-    responses((status = 200, description = "The scene with the timeline added", body = Scene2dInput))
+    responses((status = 200, description = "The scene with the timeline added", body = Scene2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn scene2d_add_timeline() {}
@@ -4428,7 +4427,7 @@ pub(crate) fn scene2d_active_camera() {}
     operation_id = "Scene3d.addCamera",
     description = "Add a 3D camera node to a scene and return the updated scene.",
     request_body = Scene3dAddCameraRequest,
-    responses((status = 200, description = "The scene with the camera added", body = Scene3dInput))
+    responses((status = 200, description = "The scene with the camera added", body = Scene3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn scene3d_add_camera() {}
@@ -4440,7 +4439,7 @@ pub(crate) fn scene3d_add_camera() {}
     operation_id = "Scene3d.addTimeline",
     description = "Add a timeline context to a 3D scene and return the updated scene.",
     request_body = Scene3dAddTimelineRequest,
-    responses((status = 200, description = "The scene with the timeline added", body = Scene3dInput))
+    responses((status = 200, description = "The scene with the timeline added", body = Scene3d))
 )]
 #[allow(dead_code)]
 pub(crate) fn scene3d_add_timeline() {}
@@ -4464,7 +4463,7 @@ pub(crate) fn scene3d_active_camera() {}
     operation_id = "TimelineContext.create",
     description = "Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.",
     request_body = TimelineContextCreateRequest,
-    responses((status = 200, description = "The new timeline context", body = TimelineContextInput))
+    responses((status = 200, description = "The new timeline context", body = TimelineContext))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_context_create() {}
@@ -4476,7 +4475,7 @@ pub(crate) fn timeline_context_create() {}
     operation_id = "TimelineContext.addCamera",
     description = "Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.",
     request_body = TimelineContextAddCameraRequest,
-    responses((status = 200, description = "The timeline with the camera added", body = TimelineContextInput))
+    responses((status = 200, description = "The timeline with the camera added", body = TimelineContext))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_context_add_camera() {}
@@ -4488,7 +4487,7 @@ pub(crate) fn timeline_context_add_camera() {}
     operation_id = "TimelineContext.addScene",
     description = "Add a scene to a timeline context; scenes may belong to worlds and timelines.",
     request_body = TimelineContextAddSceneRequest,
-    responses((status = 200, description = "The timeline with the scene added", body = TimelineContextInput))
+    responses((status = 200, description = "The timeline with the scene added", body = TimelineContext))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_context_add_scene() {}
@@ -4500,7 +4499,7 @@ pub(crate) fn timeline_context_add_scene() {}
     operation_id = "TimelineContext.assignMapset",
     description = "Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.",
     request_body = TimelineContextAssignMapsetRequest,
-    responses((status = 200, description = "The timeline with the mapset assigned", body = TimelineContextInput))
+    responses((status = 200, description = "The timeline with the mapset assigned", body = TimelineContext))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_context_assign_mapset() {}
@@ -4512,7 +4511,7 @@ pub(crate) fn timeline_context_assign_mapset() {}
     operation_id = "TimelineContext.assignDifficulty",
     description = "Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.",
     request_body = TimelineContextAssignDifficultyRequest,
-    responses((status = 200, description = "The timeline with the difficulty assigned", body = TimelineContextInput))
+    responses((status = 200, description = "The timeline with the difficulty assigned", body = TimelineContext))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_context_assign_difficulty() {}
@@ -4524,7 +4523,7 @@ pub(crate) fn timeline_context_assign_difficulty() {}
     operation_id = "TimelineContext.selectMapset",
     description = "Switch a timeline's active mapset by name.",
     request_body = TimelineContextSelectMapsetRequest,
-    responses((status = 200, description = "The timeline with the mapset selected", body = TimelineContextInput))
+    responses((status = 200, description = "The timeline with the mapset selected", body = TimelineContext))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_context_select_mapset() {}
@@ -4536,7 +4535,7 @@ pub(crate) fn timeline_context_select_mapset() {}
     operation_id = "TimelineContext.selectDifficulty",
     description = "Switch a timeline's active .osu difficulty by name.",
     request_body = TimelineContextSelectDifficultyRequest,
-    responses((status = 200, description = "The timeline with the difficulty selected", body = TimelineContextInput))
+    responses((status = 200, description = "The timeline with the difficulty selected", body = TimelineContext))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_context_select_difficulty() {}
@@ -4594,7 +4593,7 @@ pub(crate) fn generator_scenes() {}
     operation_id = "Generator.createTimeline",
     description = "Create a timeline context and append it to the runtime's world when one exists.",
     request_body = GeneratorTimelineCreateRequest,
-    responses((status = 200, description = "The new timeline context", body = TimelineContextInput))
+    responses((status = 200, description = "The new timeline context", body = TimelineContext))
 )]
 #[allow(dead_code)]
 pub(crate) fn generator_create_timeline() {}

@@ -14,10 +14,10 @@
 
 import * as runtime from '../runtime';
 import {
-    type Camera2dInput,
-    Camera2dInputFromJSON,
-    Camera2dInputToJSON,
-} from '../models/Camera2dInput';
+    type Camera2d,
+    Camera2dFromJSON,
+    Camera2dToJSON,
+} from '../models/Camera2d';
 import {
     type Camera2dState,
     Camera2dStateFromJSON,
@@ -64,18 +64,18 @@ export class Camera2dAPI extends runtime.BaseAPI {
      * Create an empty 2D camera value to keyframe in a scene.
      * Create an empty 2D camera value to keyframe in a scene.
      */
-    protected async _createRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2dInput>> {
+    protected async _createRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2d>> {
         const requestOptions = await this._createRequestOpts();
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Camera2dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Camera2dFromJSON(jsonValue));
     }
 
     /**
      * Create an empty 2D camera value to keyframe in a scene.
      * Create an empty 2D camera value to keyframe in a scene.
      */
-    async create(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2dInput> {
+    async create(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2d> {
         const response = await this._createRaw(initOverrides);
         return await response.value();
     }

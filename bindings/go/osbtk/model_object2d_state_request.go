@@ -22,7 +22,7 @@ var _ MappedNullable = &Object2dStateRequest{}
 // Object2dStateRequest A request to sample a 2D node.
 type Object2dStateRequest struct {
 	// The node to sample.
-	Node Node2dInput `json:"node"`
+	Node Node2d `json:"node"`
 	// The sample time in milliseconds.
 	Time float64 `json:"time"`
 }
@@ -33,7 +33,7 @@ type _Object2dStateRequest Object2dStateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewObject2dStateRequest(node Node2dInput, time float64) *Object2dStateRequest {
+func NewObject2dStateRequest(node Node2d, time float64) *Object2dStateRequest {
 	this := Object2dStateRequest{}
 	this.Node = node
 	this.Time = time
@@ -49,9 +49,9 @@ func NewObject2dStateRequestWithDefaults() *Object2dStateRequest {
 }
 
 // GetNode returns the Node field value
-func (o *Object2dStateRequest) GetNode() Node2dInput {
+func (o *Object2dStateRequest) GetNode() Node2d {
 	if o == nil {
-		var ret Node2dInput
+		var ret Node2d
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *Object2dStateRequest) GetNode() Node2dInput {
 
 // GetNodeOk returns a tuple with the Node field value
 // and a boolean to check if the value has been set.
-func (o *Object2dStateRequest) GetNodeOk() (*Node2dInput, bool) {
+func (o *Object2dStateRequest) GetNodeOk() (*Node2d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *Object2dStateRequest) GetNodeOk() (*Node2dInput, bool) {
 }
 
 // SetNode sets field value
-func (o *Object2dStateRequest) SetNode(v Node2dInput) {
+func (o *Object2dStateRequest) SetNode(v Node2d) {
 	o.Node = v
 }
 

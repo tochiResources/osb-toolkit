@@ -32,7 +32,7 @@ func (r Mesh3dAPICreateRequest) Mesh3dCreateRequest(mesh3dCreateRequest Mesh3dCr
 	return r
 }
 
-func (r Mesh3dAPICreateRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r Mesh3dAPICreateRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.createExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *Mesh3dService) Create(ctx context.Context) Mesh3dAPICreateRequest {
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *Mesh3dService) createExecute(r Mesh3dAPICreateRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *Mesh3dService) createExecute(r Mesh3dAPICreateRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh3dService.Create")

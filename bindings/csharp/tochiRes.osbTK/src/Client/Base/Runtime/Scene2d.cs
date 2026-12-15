@@ -25,7 +25,7 @@ public class Scene2d
     /// </summary>
     /// <param name="Scene">The scene to inspect.</param>
     /// <returns>The active 2D scene camera selection</returns>
-    public static Model.ActiveItemResult ActiveCamera(Model.Scene2dInput Scene) =>
+    public static Model.ActiveItemResult ActiveCamera(Model.Scene2d Scene) =>
         ActiveCamera(new Scene2dActiveCameraOptions { Scene = Scene });
 
     /// <summary>
@@ -34,7 +34,7 @@ public class Scene2d
     /// <param name="Scene">The scene to inspect.</param>
     /// <param name="Time">The query time in milliseconds (any time when omitted).</param>
     /// <returns>The active 2D scene camera selection</returns>
-    public static Model.ActiveItemResult ActiveCamera(Model.Scene2dInput Scene, double? Time) =>
+    public static Model.ActiveItemResult ActiveCamera(Model.Scene2d Scene, double? Time) =>
         ActiveCamera(new Scene2dActiveCameraOptions { Scene = Scene, Time = Time });
 
     /// <summary>
@@ -50,7 +50,7 @@ public class Scene2d
     /// <param name="Camera">The camera to add.</param>
     /// <param name="Scene">The scene to update.</param>
     /// <returns>The scene with the camera added</returns>
-    public static Model.Scene2dInput AddCamera(Model.Camera2dInput Camera, Model.Scene2dInput Scene) =>
+    public static Model.Scene2d AddCamera(Model.Camera2d Camera, Model.Scene2d Scene) =>
         AddCamera(new Scene2dAddCameraOptions { Camera = Camera, Scene = Scene });
 
     /// <summary>
@@ -58,7 +58,7 @@ public class Scene2d
     /// </summary>
     /// <param name="options">Wire request for `Scene2d.addCamera` with its payload fields.</param>
     /// <returns>The scene with the camera added</returns>
-    public static Model.Scene2dInput AddCamera(Scene2dAddCameraOptions options) => Api.AddCamera(new Model.Scene2dAddCameraRequest(options.Camera, options.Scene));
+    public static Model.Scene2d AddCamera(Scene2dAddCameraOptions options) => Api.AddCamera(new Model.Scene2dAddCameraRequest(options.Camera, options.Scene));
 
     /// <summary>
     /// Append a child node to a 2D scene and return the updated scene.
@@ -66,7 +66,7 @@ public class Scene2d
     /// <param name="Child">The node to append.</param>
     /// <param name="Scene">The scene to update.</param>
     /// <returns>The updated scene</returns>
-    public static Model.Scene2dInput AddChild(Model.Node2dInput Child, Model.Scene2dInput Scene) =>
+    public static Model.Scene2d AddChild(Model.Node2d Child, Model.Scene2d Scene) =>
         AddChild(new Scene2dAddChildOptions { Child = Child, Scene = Scene });
 
     /// <summary>
@@ -74,7 +74,7 @@ public class Scene2d
     /// </summary>
     /// <param name="options">A `Scene2d.addChild` request: append a node to a scene's root.</param>
     /// <returns>The updated scene</returns>
-    public static Model.Scene2dInput AddChild(Scene2dAddChildOptions options) => Api.AddChild(new Model.Scene2dAddChildRequest(options.Child, options.Scene));
+    public static Model.Scene2d AddChild(Scene2dAddChildOptions options) => Api.AddChild(new Model.Scene2dAddChildRequest(options.Child, options.Scene));
 
     /// <summary>
     /// Add a timeline context to a 2D scene and return the updated scene.
@@ -82,7 +82,7 @@ public class Scene2d
     /// <param name="Scene">The scene to update.</param>
     /// <param name="Timeline">The timeline to add.</param>
     /// <returns>The scene with the timeline added</returns>
-    public static Model.Scene2dInput AddTimeline(Model.Scene2dInput Scene, Model.TimelineContextInput Timeline) =>
+    public static Model.Scene2d AddTimeline(Model.Scene2d Scene, Model.TimelineContext Timeline) =>
         AddTimeline(new Scene2dAddTimelineOptions { Scene = Scene, Timeline = Timeline });
 
     /// <summary>
@@ -90,19 +90,19 @@ public class Scene2d
     /// </summary>
     /// <param name="options">Wire request for `Scene2d.addTimeline` with its payload fields.</param>
     /// <returns>The scene with the timeline added</returns>
-    public static Model.Scene2dInput AddTimeline(Scene2dAddTimelineOptions options) => Api.AddTimeline(new Model.Scene2dAddTimelineRequest(options.Scene, options.Timeline));
+    public static Model.Scene2d AddTimeline(Scene2dAddTimelineOptions options) => Api.AddTimeline(new Model.Scene2dAddTimelineRequest(options.Scene, options.Timeline));
 
     /// <summary>
     /// Create an empty 2D camera value for a 2D scene.
     /// </summary>
     /// <returns>A new 2D camera value</returns>
-    public static Model.Camera2dInput CreateCamera() => Api.CreateCamera();
+    public static Model.Camera2d CreateCamera() => Api.CreateCamera();
 
     /// <summary>
     /// Create a 2D group node for a scene with an optional layer and name.
     /// </summary>
     /// <returns>A new group node</returns>
-    public static Model.Node2dInput CreateNode() =>
+    public static Model.Node2d CreateNode() =>
         CreateNode(new Scene2dCreateNodeOptions {  });
 
     /// <summary>
@@ -110,7 +110,7 @@ public class Scene2d
     /// </summary>
     /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <returns>A new group node</returns>
-    public static Model.Node2dInput CreateNode(Model.OsbLayer? Layer) =>
+    public static Model.Node2d CreateNode(Model.OsbLayer? Layer) =>
         CreateNode(new Scene2dCreateNodeOptions { Layer = Layer });
 
     /// <summary>
@@ -119,7 +119,7 @@ public class Scene2d
     /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new group node</returns>
-    public static Model.Node2dInput CreateNode(Model.OsbLayer? Layer, string Name) =>
+    public static Model.Node2d CreateNode(Model.OsbLayer? Layer, string Name) =>
         CreateNode(new Scene2dCreateNodeOptions { Layer = Layer, Name = Name });
 
     /// <summary>
@@ -127,14 +127,14 @@ public class Scene2d
     /// </summary>
     /// <param name="options">A `Scene2d.createNode` request: an empty group node.</param>
     /// <returns>A new group node</returns>
-    public static Model.Node2dInput CreateNode(Scene2dCreateNodeOptions options) => Api.CreateNode(new Model.Scene2dCreateNodeRequest(options.Layer, options.Name));
+    public static Model.Node2d CreateNode(Scene2dCreateNodeOptions options) => Api.CreateNode(new Model.Scene2dCreateNodeRequest(options.Layer, options.Name));
 
     /// <summary>
     /// Bake a 2D scene of animated nodes into a storyboard model.
     /// </summary>
     /// <param name="Input">The 2D scene.</param>
     /// <returns>The baked 2D storyboard</returns>
-    public static Model.Storyboard Generate(Model.Scene2dInput Input) =>
+    public static Model.Storyboard Generate(Model.Scene2d Input) =>
         Generate(new Scene2dGenerateOptions { Input = Input });
 
     /// <summary>
@@ -149,7 +149,7 @@ public class Scene2d
     /// </summary>
     /// <param name="Scene">The scene to inspect.</param>
     /// <returns>The scene's keyframed span</returns>
-    public static Model.Scene2dTimeRangeResult TimeRange(Model.Scene2dInput Scene) =>
+    public static Model.Scene2dTimeRangeResult TimeRange(Model.Scene2d Scene) =>
         TimeRange(new Scene2dTimeRangeOptions { Scene = Scene });
 
     /// <summary>

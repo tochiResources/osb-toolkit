@@ -6,7 +6,7 @@ int main() {
         examples::Library lib(examples::find_library());
         osbtk::osb_client::Client client(lib);
 
-        osbtk::osb_client::OptimizeOptions optimize_options;
+        osbtk::osb_client::OptimizeRequestOptions optimize_options;
         optimize_options.text = examples::OSB;
         optimize_options.deduplicate = true;
         optimize_options.remove_redundant = false;
@@ -27,14 +27,14 @@ int main() {
 
         osbtk::osb_client::ExportOsbOptions export_osb;
         export_osb.text = examples::OSB;
-        osbtk::osb_client::ExportSettingsInput export_settings;
+        osbtk::osb_client::ExportSettings export_settings;
         export_settings.number_precision = 3;
         export_osb.export_settings = export_settings;
         const std::string exported_osb = osbtk::osb_client::Optimize::export_osb(export_osb);
         examples::print_field("exportedOsb", static_cast<int>(exported_osb.size()));
 
         osbtk::osb_client::ExportStoryboardOptions export_storyboard;
-        osbtk::osb_client::ExportSettingsInput move_settings;
+        osbtk::osb_client::ExportSettings move_settings;
         move_settings.use_float_for_move = true;
         export_storyboard.export_settings = move_settings;
         const std::string exported_storyboard = osbtk::osb_client::Optimize::export_storyboard(export_storyboard);

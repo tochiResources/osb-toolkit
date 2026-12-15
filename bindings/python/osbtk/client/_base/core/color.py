@@ -30,7 +30,7 @@ from ....models.color_scale_channel_request import ColorScaleChannelRequest
 from ....models.color_scale_request import ColorScaleRequest
 from ....models.color_set_component_request import ColorSetComponentRequest
 from ....models.color_shade_request import ColorShadeRequest
-from ....models.color_stop_input import ColorStopInput
+from ....models.color_stop import ColorStop
 from ....models.color_tint_request import ColorTintRequest
 from ....models.color_to_space_request import ColorToSpaceRequest
 from ....models.color_transparentize_request import ColorTransparentizeRequest
@@ -784,7 +784,7 @@ class Color:
 
     @overload
     @classmethod
-    def gradient(cls, stops: List[ColorStopInput], t: float) -> Color4:
+    def gradient(cls, stops: List[ColorStop], t: float) -> Color4:
         """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
@@ -798,7 +798,7 @@ class Color:
 
     @overload
     @classmethod
-    def gradient(cls, stops: List[ColorStopInput], t: float, repeat: Optional[bool]) -> Color4:
+    def gradient(cls, stops: List[ColorStop], t: float, repeat: Optional[bool]) -> Color4:
         """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
@@ -813,7 +813,7 @@ class Color:
 
     @overload
     @classmethod
-    def gradient(cls, stops: List[ColorStopInput], t: float, repeat: Optional[bool], space: Optional[str]) -> Color4:
+    def gradient(cls, stops: List[ColorStop], t: float, repeat: Optional[bool], space: Optional[str]) -> Color4:
         """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
@@ -852,7 +852,7 @@ class Color:
 
     @overload
     @classmethod
-    def gradient_channel(cls, stops: List[ColorStopInput]) -> Channel2d:
+    def gradient_channel(cls, stops: List[ColorStop]) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
@@ -865,7 +865,7 @@ class Color:
 
     @overload
     @classmethod
-    def gradient_channel(cls, stops: List[ColorStopInput], count: Optional[int]) -> Channel2d:
+    def gradient_channel(cls, stops: List[ColorStop], count: Optional[int]) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
@@ -879,7 +879,7 @@ class Color:
 
     @overload
     @classmethod
-    def gradient_channel(cls, stops: List[ColorStopInput], count: Optional[int], end: Optional[float]) -> Channel2d:
+    def gradient_channel(cls, stops: List[ColorStop], count: Optional[int], end: Optional[float]) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
@@ -894,7 +894,7 @@ class Color:
 
     @overload
     @classmethod
-    def gradient_channel(cls, stops: List[ColorStopInput], count: Optional[int], end: Optional[float], repeat: Optional[bool]) -> Channel2d:
+    def gradient_channel(cls, stops: List[ColorStop], count: Optional[int], end: Optional[float], repeat: Optional[bool]) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
@@ -910,7 +910,7 @@ class Color:
 
     @overload
     @classmethod
-    def gradient_channel(cls, stops: List[ColorStopInput], count: Optional[int], end: Optional[float], repeat: Optional[bool], space: Optional[str]) -> Channel2d:
+    def gradient_channel(cls, stops: List[ColorStop], count: Optional[int], end: Optional[float], repeat: Optional[bool], space: Optional[str]) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
@@ -927,7 +927,7 @@ class Color:
 
     @overload
     @classmethod
-    def gradient_channel(cls, stops: List[ColorStopInput], count: Optional[int], end: Optional[float], repeat: Optional[bool], space: Optional[str], start: Optional[float]) -> Channel2d:
+    def gradient_channel(cls, stops: List[ColorStop], count: Optional[int], end: Optional[float], repeat: Optional[bool], space: Optional[str], start: Optional[float]) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:

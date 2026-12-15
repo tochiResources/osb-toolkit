@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **scene** | [**SceneInput**](SceneInput.md) | The scene to add. | [default to null] |
-| **timeline** | [**TimelineContextInput**](TimelineContextInput.md) | The timeline to update. | [default to null] |
+| **scene** | [**Scene**](Scene.md) | The scene to add. | [default to null] |
+| **timeline** | [**TimelineContext**](TimelineContext.md) | The timeline to update. | [default to null] |
 
 
 

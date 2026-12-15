@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct Object2dStateRequest {
     /// The node to sample.
     #[serde(rename = "node")]
-    pub node: Box<models::Node2dInput>,
+    pub node: Box<models::Node2d>,
     /// The sample time in milliseconds.
     #[serde(rename = "time")]
     pub time: f64,
@@ -24,7 +24,7 @@ pub struct Object2dStateRequest {
 
 impl Object2dStateRequest {
     /// A request to sample a 2D node.
-    pub fn new(node: models::Node2dInput, time: f64) -> Object2dStateRequest {
+    pub fn new(node: models::Node2d, time: f64) -> Object2dStateRequest {
         Object2dStateRequest {
             node: Box::new(node),
             time,

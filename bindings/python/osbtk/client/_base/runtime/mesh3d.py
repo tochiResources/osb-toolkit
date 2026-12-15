@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from ....api.mesh3d_api import Mesh3dAPI
 from ....models.mesh3d_create_request import Mesh3dCreateRequest
-from ....models.node3d_input import Node3dInput
+from ....models.node3d import Node3d
 from ...options import Mesh3dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
@@ -23,7 +23,7 @@ class Mesh3d:
 
     @overload
     @classmethod
-    def create(cls) -> Node3dInput:
+    def create(cls) -> Node3d:
         """Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
         Returns:
@@ -33,7 +33,7 @@ class Mesh3d:
 
     @overload
     @classmethod
-    def create(cls, name: Optional[str]) -> Node3dInput:
+    def create(cls, name: Optional[str]) -> Node3d:
         """Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
         Args:
@@ -46,7 +46,7 @@ class Mesh3d:
 
     @overload
     @classmethod
-    def create(cls, options: Mesh3dCreateOptions) -> Node3dInput:
+    def create(cls, options: Mesh3dCreateOptions) -> Node3d:
         """Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
         Args:
@@ -58,7 +58,7 @@ class Mesh3d:
         ...
 
     @classmethod
-    def create(cls, *args: object, **kwargs: object) -> Node3dInput:
+    def create(cls, *args: object, **kwargs: object) -> Node3d:
         """Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
         Returns:

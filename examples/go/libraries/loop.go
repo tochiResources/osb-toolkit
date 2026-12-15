@@ -23,7 +23,7 @@ func main() {
 		panic(err)
 	}
 
-	loop, _, err := client.Loop.Detect(ctx, options.LoopDetectOptions{Samples: []osbtk.LoopSampleInput{
+	loop, _, err := client.Loop.Detect(ctx, options.LoopDetectOptions{Samples: []osbtk.LoopSample{
 		{Time: 0, Value: 0},
 		{Time: 10, Value: 0.5},
 		{Time: 20, Value: 0},

@@ -21,10 +21,10 @@ pub struct OptimizeStoryboardRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub export_settings: Option<Option<Box<models::ExportSettingsInput>>>,
+    pub export_settings: Option<Option<Box<models::ExportSettings>>>,
     /// The optimization options.
     #[serde(rename = "options")]
-    pub options: Box<models::OptimizeOptionsInput>,
+    pub options: Box<models::OptimizeOptions>,
     /// The storyboard model (`Generator.storyboard` shape).
     #[serde(rename = "storyboard")]
     pub storyboard: Box<models::Storyboard>,
@@ -33,7 +33,7 @@ pub struct OptimizeStoryboardRequest {
 impl OptimizeStoryboardRequest {
     /// A live-model optimization/export request.
     pub fn new(
-        options: models::OptimizeOptionsInput,
+        options: models::OptimizeOptions,
         storyboard: models::Storyboard,
     ) -> OptimizeStoryboardRequest {
         OptimizeStoryboardRequest {

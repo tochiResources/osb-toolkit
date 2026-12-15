@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Camera2dInput } from './Camera2dInput';
+import type { Camera2d } from './Camera2d';
 import {
-    Camera2dInputFromJSON,
-    Camera2dInputFromJSONTyped,
-    Camera2dInputToJSON,
-    Camera2dInputToJSONTyped,
-} from './Camera2dInput';
-import type { Scene2dInput } from './Scene2dInput';
+    Camera2dFromJSON,
+    Camera2dFromJSONTyped,
+    Camera2dToJSON,
+    Camera2dToJSONTyped,
+} from './Camera2d';
+import type { Scene2d } from './Scene2d';
 import {
-    Scene2dInputFromJSON,
-    Scene2dInputFromJSONTyped,
-    Scene2dInputToJSON,
-    Scene2dInputToJSONTyped,
-} from './Scene2dInput';
+    Scene2dFromJSON,
+    Scene2dFromJSONTyped,
+    Scene2dToJSON,
+    Scene2dToJSONTyped,
+} from './Scene2d';
 
 /**
  * Wire request for `Scene2d.addCamera` with its payload fields.
@@ -37,11 +37,11 @@ export interface Scene2dAddCameraRequest {
     /**
      * The camera to add.
      */
-    camera: Camera2dInput;
+    camera: Camera2d;
     /**
      * The scene to update.
      */
-    scene: Scene2dInput;
+    scene: Scene2d;
 }
 
 /**
@@ -69,8 +69,8 @@ export function Scene2dAddCameraRequestFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
-        'camera': Camera2dInputFromJSON(json['camera']),
-        'scene': Scene2dInputFromJSON(json['scene']),
+        'camera': Camera2dFromJSON(json['camera']),
+        'scene': Scene2dFromJSON(json['scene']),
     };
 }
 
@@ -91,8 +91,8 @@ export function Scene2dAddCameraRequestToJSONTyped(value?: Scene2dAddCameraReque
 
     return {
         
-        'camera': Camera2dInputToJSON(value['camera']),
-        'scene': Scene2dInputToJSON(value['scene']),
+        'camera': Camera2dToJSON(value['camera']),
+        'scene': Scene2dToJSON(value['scene']),
     };
 }
 

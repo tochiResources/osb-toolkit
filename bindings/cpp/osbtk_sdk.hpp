@@ -1498,7 +1498,7 @@ public:
         return optimize_osb_with_options(osb_text, options);
     }
 
-    /// Optimizes an `.osb` storyboard with a raw `OptimizeOptionsInput` JSON object.
+    /// Optimizes an `.osb` storyboard with a raw `OptimizeOptions` JSON object.
     Json optimize_osb_with_options(const std::string& osb_text,
                                    const std::string& options_json = "{}") const {
         return call("Optimize.optimizeOsb",

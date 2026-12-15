@@ -17,11 +17,11 @@ from shared.helpers import CAMERA_CONTEXT, STATELESS, attempt
 from osbtk.api.subdivision_api import SubdivisionAPI
 from osbtk.client import Subdivision
 from osbtk.client.options import SubdivisionOptions
-from osbtk.models import SpriteProjectionInput, Vector2
+from osbtk.models import SpriteProjection, Vector2
 
 
 def main() -> None:
-    projection = SpriteProjectionInput.from_json(
+    projection = SpriteProjection.from_json(
         json.dumps({"mode": "grid", "slicesX": 2, "slicesY": 2})
     )
     subdivision = Subdivision

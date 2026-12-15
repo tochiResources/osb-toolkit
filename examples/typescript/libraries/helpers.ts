@@ -8,7 +8,7 @@ import {
   HelpersClient,
   OsbOrigin,
   type StoryboardCommand,
-  type Timeline,
+  type TimelineTree,
   osb,
 } from '@tochii/osb-sdk-js';
 
@@ -32,7 +32,7 @@ async function main(): Promise<void> {
       end: { kind: 'scalar', value: 1 },
     },
   ];
-  const timeline: Timeline = { clips: [] };
+  const timeline: TimelineTree = { clips: [] };
 
   const helperResults = {
     call: await osb.helpers.call('easing.stretchEasing', {

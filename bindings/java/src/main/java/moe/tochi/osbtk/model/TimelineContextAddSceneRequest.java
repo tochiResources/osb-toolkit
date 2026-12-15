@@ -21,8 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.SceneInput;
-import moe.tochi.osbtk.model.TimelineContextInput;
+import moe.tochi.osbtk.model.Scene;
+import moe.tochi.osbtk.model.TimelineContext;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -56,17 +56,17 @@ public class TimelineContextAddSceneRequest {
   public static final String SERIALIZED_NAME_SCENE = "scene";
   @SerializedName(SERIALIZED_NAME_SCENE)
   @javax.annotation.Nonnull
-  private SceneInput scene;
+  private Scene scene;
 
   public static final String SERIALIZED_NAME_TIMELINE = "timeline";
   @SerializedName(SERIALIZED_NAME_TIMELINE)
   @javax.annotation.Nonnull
-  private TimelineContextInput timeline;
+  private TimelineContext timeline;
 
   public TimelineContextAddSceneRequest() {
   }
 
-  public TimelineContextAddSceneRequest scene(@javax.annotation.Nonnull SceneInput scene) {
+  public TimelineContextAddSceneRequest scene(@javax.annotation.Nonnull Scene scene) {
     this.scene = scene;
     return this;
   }
@@ -76,16 +76,16 @@ public class TimelineContextAddSceneRequest {
    * @return scene
    */
   @javax.annotation.Nonnull
-  public SceneInput getScene() {
+  public Scene getScene() {
     return scene;
   }
 
-  public void setScene(@javax.annotation.Nonnull SceneInput scene) {
+  public void setScene(@javax.annotation.Nonnull Scene scene) {
     this.scene = scene;
   }
 
 
-  public TimelineContextAddSceneRequest timeline(@javax.annotation.Nonnull TimelineContextInput timeline) {
+  public TimelineContextAddSceneRequest timeline(@javax.annotation.Nonnull TimelineContext timeline) {
     this.timeline = timeline;
     return this;
   }
@@ -95,11 +95,11 @@ public class TimelineContextAddSceneRequest {
    * @return timeline
    */
   @javax.annotation.Nonnull
-  public TimelineContextInput getTimeline() {
+  public TimelineContext getTimeline() {
     return timeline;
   }
 
-  public void setTimeline(@javax.annotation.Nonnull TimelineContextInput timeline) {
+  public void setTimeline(@javax.annotation.Nonnull TimelineContext timeline) {
     this.timeline = timeline;
   }
 
@@ -182,9 +182,9 @@ public class TimelineContextAddSceneRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `scene`
-      SceneInput.validateJsonElement(jsonObj.get("scene"));
+      Scene.validateJsonElement(jsonObj.get("scene"));
       // validate the required field `timeline`
-      TimelineContextInput.validateJsonElement(jsonObj.get("timeline"));
+      TimelineContext.validateJsonElement(jsonObj.get("timeline"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

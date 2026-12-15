@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ProjectionContextInput } from './ProjectionContextInput';
+import type { ProjectionContext } from './ProjectionContext';
 import {
-    ProjectionContextInputFromJSON,
-    ProjectionContextInputFromJSONTyped,
-    ProjectionContextInputToJSON,
-    ProjectionContextInputToJSONTyped,
-} from './ProjectionContextInput';
-import type { SpriteOrientationInput } from './SpriteOrientationInput';
+    ProjectionContextFromJSON,
+    ProjectionContextFromJSONTyped,
+    ProjectionContextToJSON,
+    ProjectionContextToJSONTyped,
+} from './ProjectionContext';
+import type { SpriteOrientation } from './SpriteOrientation';
 import {
-    SpriteOrientationInputFromJSON,
-    SpriteOrientationInputFromJSONTyped,
-    SpriteOrientationInputToJSON,
-    SpriteOrientationInputToJSONTyped,
-} from './SpriteOrientationInput';
+    SpriteOrientationFromJSON,
+    SpriteOrientationFromJSONTyped,
+    SpriteOrientationToJSON,
+    SpriteOrientationToJSONTyped,
+} from './SpriteOrientation';
 
 /**
  * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
@@ -37,11 +37,11 @@ export interface OrientationResolveRequest {
     /**
      * The projected sprite context.
      */
-    context: ProjectionContextInput;
+    context: ProjectionContext;
     /**
      * The orientation algorithm.
      */
-    orientation: SpriteOrientationInput;
+    orientation: SpriteOrientation;
 }
 
 /**
@@ -69,8 +69,8 @@ export function OrientationResolveRequestFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
         
-        'context': ProjectionContextInputFromJSON(json['context']),
-        'orientation': SpriteOrientationInputFromJSON(json['orientation']),
+        'context': ProjectionContextFromJSON(json['context']),
+        'orientation': SpriteOrientationFromJSON(json['orientation']),
     };
 }
 
@@ -91,8 +91,8 @@ export function OrientationResolveRequestToJSONTyped(value?: OrientationResolveR
 
     return {
         
-        'context': ProjectionContextInputToJSON(value['context']),
-        'orientation': SpriteOrientationInputToJSON(value['orientation']),
+        'context': ProjectionContextToJSON(value['context']),
+        'orientation': SpriteOrientationToJSON(value['orientation']),
     };
 }
 

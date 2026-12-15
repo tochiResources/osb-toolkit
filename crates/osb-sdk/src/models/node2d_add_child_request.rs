@@ -16,15 +16,15 @@ use serde::{Deserialize, Serialize};
 pub struct Node2dAddChildRequest {
     /// The child to append.
     #[serde(rename = "child")]
-    pub child: Box<models::Node2dInput>,
+    pub child: Box<models::Node2d>,
     /// The node to update.
     #[serde(rename = "node")]
-    pub node: Box<models::Node2dInput>,
+    pub node: Box<models::Node2d>,
 }
 
 impl Node2dAddChildRequest {
     /// Append a child node to a 2D group node and return the updated node.
-    pub fn new(child: models::Node2dInput, node: models::Node2dInput) -> Node2dAddChildRequest {
+    pub fn new(child: models::Node2d, node: models::Node2d) -> Node2dAddChildRequest {
         Node2dAddChildRequest {
             child: Box::new(child),
             node: Box::new(node),

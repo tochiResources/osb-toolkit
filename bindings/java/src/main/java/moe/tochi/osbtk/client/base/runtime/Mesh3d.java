@@ -6,7 +6,7 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Mesh3dAPI;
 import moe.tochi.osbtk.model.Mesh3dCreateRequest;
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.client.Mesh3dCreateOptions;
 import java.util.List;
 
@@ -37,7 +37,7 @@ public class Mesh3d {
      *
      * @return A new 3D mesh node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create() throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create() throws ApiException {
         return create(Mesh3dCreateOptions.builder().build());
     }
 
@@ -48,7 +48,7 @@ public class Mesh3d {
      *
      * @return A new 3D mesh node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(String name) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(String name) throws ApiException {
         return create(Mesh3dCreateOptions.builder().name(name).build());
     }
 
@@ -59,7 +59,7 @@ public class Mesh3d {
      *
      * @return A new 3D mesh node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(Mesh3dCreateOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(Mesh3dCreateOptions options) throws ApiException {
         return api().create(new Mesh3dCreateRequest()
             .name(options.name));
     }

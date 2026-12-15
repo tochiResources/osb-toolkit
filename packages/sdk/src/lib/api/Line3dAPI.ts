@@ -24,10 +24,10 @@ import {
     Line3dExCreateRequestToJSON,
 } from '../models/Line3dExCreateRequest';
 import {
-    type Node3dInput,
-    Node3dInputFromJSON,
-    Node3dInputToJSON,
-} from '../models/Node3dInput';
+    type Node3d,
+    Node3dFromJSON,
+    Node3dToJSON,
+} from '../models/Node3d';
 
 export interface ApiLine3dAPICreateRequest {
     /**
@@ -81,18 +81,18 @@ export class Line3dAPI extends runtime.BaseAPI {
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      */
-    protected async _createRaw(requestParameters: ApiLine3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _createRaw(requestParameters: ApiLine3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      */
-    async create(line3dCreateRequest: Line3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async create(line3dCreateRequest: Line3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._createRaw({ line3dCreateRequest: line3dCreateRequest }, initOverrides);
         return await response.value();
     }
@@ -130,18 +130,18 @@ export class Line3dAPI extends runtime.BaseAPI {
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      */
-    protected async _createExRaw(requestParameters: ApiLine3dAPICreateExRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _createExRaw(requestParameters: ApiLine3dAPICreateExRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._createExRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      */
-    async createEx(line3dExCreateRequest: Line3dExCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async createEx(line3dExCreateRequest: Line3dExCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._createExRaw({ line3dExCreateRequest: line3dExCreateRequest }, initOverrides);
         return await response.value();
     }

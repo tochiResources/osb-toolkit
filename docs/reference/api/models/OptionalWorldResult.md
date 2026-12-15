@@ -3,7 +3,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **world** | [**WorldInput**](WorldInput.md) | The generator&#39;s world, if one was created. | [optional] [default to null] |
+| **world** | [**World**](World.md) | The generator&#39;s world, if one was created. | [optional] [default to null] |
 
 
 

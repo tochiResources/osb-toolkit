@@ -6,7 +6,6 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Camera3dAPI;
 import moe.tochi.osbtk.model.Camera3dCreateRequest;
-import moe.tochi.osbtk.model.Camera3dInput;
 import moe.tochi.osbtk.model.Camera3dKind;
 import moe.tochi.osbtk.model.Camera3dLinearizeZRequest;
 import moe.tochi.osbtk.model.Camera3dOpacityAtRequest;
@@ -50,7 +49,7 @@ public class Camera3d {
      *
      * @return A new 3D camera value
      */
-    public static moe.tochi.osbtk.model.Camera3dInput create() throws ApiException {
+    public static moe.tochi.osbtk.model.Camera3d create() throws ApiException {
         return create(Camera3dCreateOptions.builder().build());
     }
 
@@ -61,7 +60,7 @@ public class Camera3d {
      *
      * @return A new 3D camera value
      */
-    public static moe.tochi.osbtk.model.Camera3dInput create(Camera3dKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.Camera3d create(Camera3dKind kind) throws ApiException {
         return create(Camera3dCreateOptions.builder().kind(kind).build());
     }
 
@@ -72,7 +71,7 @@ public class Camera3d {
      *
      * @return A new 3D camera value
      */
-    public static moe.tochi.osbtk.model.Camera3dInput create(Camera3dCreateOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Camera3d create(Camera3dCreateOptions options) throws ApiException {
         return api().create(new Camera3dCreateRequest()
             .kind(options.kind));
     }
@@ -135,7 +134,7 @@ public class Camera3d {
      *
      * @return The sampled 3D camera
      */
-    public static moe.tochi.osbtk.model.Camera3dState stateAt(Camera3dInput camera, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.Camera3dState stateAt(moe.tochi.osbtk.model.Camera3d camera, Double time) throws ApiException {
         return stateAt(Camera3dStateOptions.builder().camera(camera).time(time).build());
     }
 

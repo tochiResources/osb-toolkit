@@ -13,7 +13,7 @@ from ....models.point_list_result import PointListResult
 from ....models.simplify_request import SimplifyRequest
 from ....models.text_request import TextRequest
 from ....models.vector2 import Vector2
-from ...options import ExportOsuOptions, OszExportOptions, OszImportOptions, PathOptions, SimplifyOptions, TextOptions, to_kwargs
+from ...options import ExportOsuOptions, OszExportOptions, OszImportOptions, PathOptions, SimplifyOptions, TextRequestOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -156,7 +156,7 @@ class Parsing:
 
     @overload
     @classmethod
-    def parse_osb(cls, options: TextOptions) -> ParseOsbResult:
+    def parse_osb(cls, options: TextRequestOptions) -> ParseOsbResult:
         """Parse .osb storyboard text into a sprite-count summary.
 
         Args:
@@ -174,7 +174,7 @@ class Parsing:
         Returns:
             The storyboard summary
         """
-        options = args[0] if args and isinstance(args[0], TextOptions) else TextOptions(*args, **kwargs)
+        options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
         return cls._api().parse_osb(TextRequest(**to_kwargs(options)))
 
     @overload
@@ -192,7 +192,7 @@ class Parsing:
 
     @overload
     @classmethod
-    def parse_osu(cls, options: TextOptions) -> Beatmap:
+    def parse_osu(cls, options: TextRequestOptions) -> Beatmap:
         """Parse .osu beatmap text into the typed beatmap model.
 
         Args:
@@ -210,7 +210,7 @@ class Parsing:
         Returns:
             The parsed beatmap
         """
-        options = args[0] if args and isinstance(args[0], TextOptions) else TextOptions(*args, **kwargs)
+        options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
         return cls._api().parse_osu(TextRequest(**to_kwargs(options)))
 
     @overload

@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.ObjParseOptionsInput;
+import moe.tochi.osbtk.model.ObjParseOptions;
 import java.util.List;
 
 /**
@@ -14,7 +14,7 @@ public final class ParseBytesOptions {
     /**
      * Parsing/material options.
      */
-    public final ObjParseOptionsInput parseOptions;
+    public final ObjParseOptions parseOptions;
 
     private ParseBytesOptions(Builder builder) {
         this.bytes = builder.bytes;
@@ -35,7 +35,7 @@ public final class ParseBytesOptions {
      */
     public static final class Builder {
         private List<Integer> bytes;
-        private ObjParseOptionsInput parseOptions;
+        private ObjParseOptions parseOptions;
 
         /**
          * The file bytes.
@@ -48,7 +48,7 @@ public final class ParseBytesOptions {
         /**
          * Parsing/material options.
          */
-        public Builder parseOptions(ObjParseOptionsInput value) {
+        public Builder parseOptions(ObjParseOptions value) {
             this.parseOptions = value;
             return this;
         }

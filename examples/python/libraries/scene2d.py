@@ -24,7 +24,7 @@ from osbtk.client.options import (
     Scene2dTimeRangeOptions,
     Triangle2dCreateOptions,
 )
-from osbtk.models import Scene2dInput, OsbLayer, OsbOrigin, SceneKind
+from osbtk.models import Scene2d, OsbLayer, OsbOrigin, SceneKind
 
 
 def main() -> None:
@@ -66,7 +66,7 @@ def main() -> None:
     with_sprite = osb.scene2d.add_child(
         Scene2dAddChildOptions(
             child=sprite,
-            scene=Scene2dInput(root=root),
+            scene=Scene2d(root=root),
         )
     )
     with_line = osb.scene2d.add_child(

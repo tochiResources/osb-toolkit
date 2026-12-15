@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from osbtk.models.bake_options_input import BakeOptionsInput
-from osbtk.models.world_input import WorldInput
+from osbtk.models.bake_options import BakeOptions
+from osbtk.models.world import World
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +29,8 @@ class WorldGenerateRequest(BaseModel):
     """
     Wire request for `World.generate` with its payload fields.
     """ # noqa: E501
-    options: Optional[BakeOptionsInput] = Field(default=None, description="The bake options.")
-    world: WorldInput = Field(description="The world to bake.")
+    options: Optional[BakeOptions] = Field(default=None, description="The bake options.")
+    world: World = Field(description="The world to bake.")
     __properties: ClassVar[List[str]] = ["options", "world"]
 
     model_config = ConfigDict(
@@ -90,8 +90,8 @@ class WorldGenerateRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "options": BakeOptionsInput.from_dict(obj["options"]) if obj.get("options") is not None else None,
-            "world": WorldInput.from_dict(obj["world"]) if obj.get("world") is not None else None
+            "options": BakeOptions.from_dict(obj["options"]) if obj.get("options") is not None else None,
+            "world": World.from_dict(obj["world"]) if obj.get("world") is not None else None
         })
         return _obj
 

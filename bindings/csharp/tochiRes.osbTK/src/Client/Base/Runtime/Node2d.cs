@@ -26,7 +26,7 @@ public class Node2d
     /// <param name="Child">The child to append.</param>
     /// <param name="Node">The node to update.</param>
     /// <returns>The updated 2D node</returns>
-    public static Model.Node2dInput AddChild(Model.Node2dInput Child, Model.Node2dInput Node) =>
+    public static Model.Node2d AddChild(Model.Node2d Child, Model.Node2d Node) =>
         AddChild(new Node2dAddChildOptions { Child = Child, Node = Node });
 
     /// <summary>
@@ -34,13 +34,13 @@ public class Node2d
     /// </summary>
     /// <param name="options">Append a child node to a 2D group node and return the updated node.</param>
     /// <returns>The updated 2D node</returns>
-    public static Model.Node2dInput AddChild(Node2dAddChildOptions options) => Api.AddChild(new Model.Node2dAddChildRequest(options.Child, options.Node));
+    public static Model.Node2d AddChild(Node2dAddChildOptions options) => Api.AddChild(new Model.Node2dAddChildRequest(options.Child, options.Node));
 
     /// <summary>
     /// Create an empty 2D group node with an optional name and layer.
     /// </summary>
     /// <returns>An empty 2D group node</returns>
-    public static Model.Node2dInput Create() =>
+    public static Model.Node2d Create() =>
         Create(new Node2dCreateOptions {  });
 
     /// <summary>
@@ -48,7 +48,7 @@ public class Node2d
     /// </summary>
     /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <returns>An empty 2D group node</returns>
-    public static Model.Node2dInput Create(Model.OsbLayer? Layer) =>
+    public static Model.Node2d Create(Model.OsbLayer? Layer) =>
         Create(new Node2dCreateOptions { Layer = Layer });
 
     /// <summary>
@@ -57,7 +57,7 @@ public class Node2d
     /// <param name="Layer">The osu! layer this node writes to.</param>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>An empty 2D group node</returns>
-    public static Model.Node2dInput Create(Model.OsbLayer? Layer, string Name) =>
+    public static Model.Node2d Create(Model.OsbLayer? Layer, string Name) =>
         Create(new Node2dCreateOptions { Layer = Layer, Name = Name });
 
     /// <summary>
@@ -65,14 +65,14 @@ public class Node2d
     /// </summary>
     /// <param name="options">Create an empty 2D group node with an optional name and layer.</param>
     /// <returns>An empty 2D group node</returns>
-    public static Model.Node2dInput Create(Node2dCreateOptions options) => Api.Create(new Model.Node2dCreateRequest(options.Layer, options.Name));
+    public static Model.Node2d Create(Node2dCreateOptions options) => Api.Create(new Model.Node2dCreateRequest(options.Layer, options.Name));
 
     /// <summary>
     /// Return the 2D node subtree's keyframed time span.
     /// </summary>
     /// <param name="Node">The node to inspect.</param>
     /// <returns>The node's keyframed span</returns>
-    public static Model.TimeRangeResult TimeRange(Model.Node2dInput Node) =>
+    public static Model.TimeRangeResult TimeRange(Model.Node2d Node) =>
         TimeRange(new Node2dTimeRangeOptions { Node = Node });
 
     /// <summary>

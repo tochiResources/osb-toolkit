@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.node3d_input import Node3dInput
+from osbtk.models.node3d import Node3d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,8 +28,8 @@ class Node3dAddChildRequest(BaseModel):
     """
     Append a child node to a 3D group node and return the updated node.
     """ # noqa: E501
-    child: Node3dInput = Field(description="The child to append.")
-    node: Node3dInput = Field(description="The node to update.")
+    child: Node3d = Field(description="The child to append.")
+    node: Node3d = Field(description="The node to update.")
     __properties: ClassVar[List[str]] = ["child", "node"]
 
     model_config = ConfigDict(
@@ -89,8 +89,8 @@ class Node3dAddChildRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "child": Node3dInput.from_dict(obj["child"]) if obj.get("child") is not None else None,
-            "node": Node3dInput.from_dict(obj["node"]) if obj.get("node") is not None else None
+            "child": Node3d.from_dict(obj["child"]) if obj.get("child") is not None else None,
+            "node": Node3d.from_dict(obj["node"]) if obj.get("node") is not None else None
         })
         return _obj
 

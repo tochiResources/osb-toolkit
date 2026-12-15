@@ -46,7 +46,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="minPeriod">Minimum candidate period. (required).</param>
         /// <param name="samples">The sampled signal. (required).</param>
         /// <param name="tolerance">Maximum allowed mismatch. (required).</param>
-        public LoopDetectRequest(double maxPeriod = default, double minPeriod = default, List<LoopSampleInput> samples = default, double tolerance = default)
+        public LoopDetectRequest(double maxPeriod = default, double minPeriod = default, List<LoopSample> samples = default, double tolerance = default)
         {
             this.MaxPeriod = maxPeriod;
             this.MinPeriod = minPeriod;
@@ -78,7 +78,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The sampled signal.</value>
         [DataMember(Name = "samples", IsRequired = true, EmitDefaultValue = true)]
-        public List<LoopSampleInput> Samples { get; set; }
+        public List<LoopSample> Samples { get; set; }
 
         /// <summary>
         /// Maximum allowed mismatch.

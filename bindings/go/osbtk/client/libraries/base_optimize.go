@@ -57,7 +57,7 @@ func (c optimizeBase) ExportStoryboard(ctx context.Context, options osbClient.Ex
 // options: An `.osb` optimization request.
 //
 // returns: The optimized `.osb` text and stats
-func (c optimizeBase) OptimizeOsb(ctx context.Context, options osbClient.OptimizeOptions) (*osbtk.OptimizeResult, *http.Response, error) {
+func (c optimizeBase) OptimizeOsb(ctx context.Context, options osbClient.OptimizeRequestOptions) (*osbtk.OptimizeResult, *http.Response, error) {
 	body := osbtk.NewOptimizeRequest(options.Options, options.Text)
 	if options.ExportSettings != nil {
 		body.SetExportSettings(*options.ExportSettings)

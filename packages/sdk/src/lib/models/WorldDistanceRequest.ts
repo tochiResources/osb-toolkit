@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { WorldInput } from './WorldInput';
+import type { World } from './World';
 import {
-    WorldInputFromJSON,
-    WorldInputFromJSONTyped,
-    WorldInputToJSON,
-    WorldInputToJSONTyped,
-} from './WorldInput';
+    WorldFromJSON,
+    WorldFromJSONTyped,
+    WorldToJSON,
+    WorldToJSONTyped,
+} from './World';
 
 /**
  * A world distance query (LOD/DOF).
@@ -34,7 +34,7 @@ export interface WorldDistanceRequest {
     /**
      * The world to inspect.
      */
-    world: WorldInput;
+    world: World;
 }
 
 /**
@@ -63,7 +63,7 @@ export function WorldDistanceRequestFromJSONTyped(json: any, ignoreDiscriminator
     return {
         
         'distance': json['distance'],
-        'world': WorldInputFromJSON(json['world']),
+        'world': WorldFromJSON(json['world']),
     };
 }
 
@@ -85,7 +85,7 @@ export function WorldDistanceRequestToJSONTyped(value?: WorldDistanceRequest | n
     return {
         
         'distance': value['distance'],
-        'world': WorldInputToJSON(value['world']),
+        'world': WorldToJSON(value['world']),
     };
 }
 

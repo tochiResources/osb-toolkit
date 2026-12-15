@@ -31,7 +31,7 @@ export interface Scene2dNode {
 }
 
 /** A 2D scene graph. */
-export interface Scene2d {
+export interface Scene2dGraph {
   root: Scene2dNode;
 }
 
@@ -64,34 +64,34 @@ export interface Scene2dHelpers {
   /** Calls any scene2d helper by name with a raw input object. */
   call<T = unknown>(name: string, input?: unknown): Promise<T>;
   /** Resolves the scene into per-sprite command sets. */
-  resolve(scene: Scene2d, options?: Scene2dOptions): Promise<ResolvedSprite2d[]>;
+  resolve(scene: Scene2dGraph, options?: Scene2dOptions): Promise<ResolvedSprite2d[]>;
   /** Bakes the scene into a full storyboard model (per-node layers). */
-  bake(scene: Scene2d, options?: Scene2dOptions): Promise<Storyboard>;
+  bake(scene: Scene2dGraph, options?: Scene2dOptions): Promise<Storyboard>;
   /** The scene's occupied `[start, end]` range, or `null`. */
-  timeRange(scene: Scene2d): Promise<{ start: number; end: number } | null>;
+  timeRange(scene: Scene2dGraph): Promise<{ start: number; end: number } | null>;
   /** Translates the whole scene (children inherit). */
-  translate(scene: Scene2d, delta: [number, number]): Promise<Scene2d>;
+  translate(scene: Scene2dGraph, delta: [number, number]): Promise<Scene2dGraph>;
   /** Scales the whole scene about its origin. */
-  scale(scene: Scene2d, factor: number): Promise<Scene2d>;
+  scale(scene: Scene2dGraph, factor: number): Promise<Scene2dGraph>;
   /** Rotates the whole scene (radians). */
-  rotate(scene: Scene2d, radians: number): Promise<Scene2d>;
+  rotate(scene: Scene2dGraph, radians: number): Promise<Scene2dGraph>;
   /** Sets a constant opacity on the root (children inherit). */
-  setOpacity(scene: Scene2d, value: number): Promise<Scene2d>;
+  setOpacity(scene: Scene2dGraph, value: number): Promise<Scene2dGraph>;
   /** Sets a constant tint on the root (children inherit). */
-  setColor(scene: Scene2d, color: Color4): Promise<Scene2d>;
+  setColor(scene: Scene2dGraph, color: Color4): Promise<Scene2dGraph>;
   /** Flattens the whole scene. */
   flatten(
-    scene: Scene2d,
+    scene: Scene2dGraph,
     options?: { axis?: Axis; mode?: 'mean' | 'first' | 'last' | 'value'; value?: number }
-  ): Promise<Scene2d>;
+  ): Promise<Scene2dGraph>;
   /** Re-eases the whole scene. */
-  ease(scene: Scene2d, options?: { easing?: string; samples?: number }): Promise<Scene2d>;
+  ease(scene: Scene2dGraph, options?: { easing?: string; samples?: number }): Promise<Scene2dGraph>;
   /** Shifts the whole scene in time. */
-  shift(scene: Scene2d, delta: number): Promise<Scene2d>;
+  shift(scene: Scene2dGraph, delta: number): Promise<Scene2dGraph>;
   /** Scales the whole scene in time. */
-  scaleTime(scene: Scene2d, factor: number, anchor?: number): Promise<Scene2d>;
+  scaleTime(scene: Scene2dGraph, factor: number, anchor?: number): Promise<Scene2dGraph>;
   /** Reverses the whole scene in time. */
-  reverse(scene: Scene2d, start?: number, end?: number): Promise<Scene2d>;
+  reverse(scene: Scene2dGraph, start?: number, end?: number): Promise<Scene2dGraph>;
 }
 
 /** Builds the 2D scene graph client. */

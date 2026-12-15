@@ -162,7 +162,7 @@ func main() {
 		if _, err := sprite.SetExclude(ctx, options.SpriteExcludeOptions{Exclude: false}); err != nil {
 			panic(err)
 		}
-		var exportSettings osbtk.ExportSettingsInput
+		var exportSettings osbtk.ExportSettings
 		exportSettings.SetNumberPrecision(3)
 		osbText, _, err := sprite.WriteOsb(ctx, options.SpriteWriteOsbOptions{ExportSettings: &exportSettings})
 		if err != nil {

@@ -1,8 +1,8 @@
 import type { Configuration } from '../../../runtime';
 import type { ProceduralAPI } from '../../../api/ProceduralAPI';
-import type { ProjectionContextInput } from '../../../models/ProjectionContextInput';
+import type { ProjectionContext } from '../../../models/ProjectionContext';
 import type { SpriteManifestResult } from '../../../models/SpriteManifestResult';
-import type { SpriteProjectionInput } from '../../../models/SpriteProjectionInput';
+import type { SpriteProjection } from '../../../models/SpriteProjection';
 import type { Vector2 } from '../../../models/Vector2';
 import type { SpriteGenerateOptions } from '../../options';
 import { isSpriteGenerateOptions } from '../../options';
@@ -33,7 +33,7 @@ export class Procedural {
      *
      * @returns The generated sprite manifest
      */
-    static async generate(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, outDir: string, projection: SpriteProjectionInput, sourcePath: string): Promise<SpriteManifestResult>;
+    static async generate(anchor: number[], bitmapSize: Vector2, context: ProjectionContext, outDir: string, projection: SpriteProjection, sourcePath: string): Promise<SpriteManifestResult>;
     /**
      * Generate procedural sprite resources and return the manifest of written files.
      *
@@ -49,7 +49,7 @@ export class Procedural {
      *
      * @returns The generated sprite manifest
      */
-    static async generate(optionsOrAnchor?: SpriteGenerateOptions | number[], bitmapSize?: Vector2, context?: ProjectionContextInput, outDir?: string, projection?: SpriteProjectionInput, sourcePath?: string): Promise<SpriteManifestResult> {
+    static async generate(optionsOrAnchor?: SpriteGenerateOptions | number[], bitmapSize?: Vector2, context?: ProjectionContext, outDir?: string, projection?: SpriteProjection, sourcePath?: string): Promise<SpriteManifestResult> {
         const options: SpriteGenerateOptions = isSpriteGenerateOptions(optionsOrAnchor)
             ? optionsOrAnchor
             : ({ anchor: optionsOrAnchor, bitmapSize: bitmapSize, context: context, outDir: outDir, projection: projection, sourcePath: sourcePath } as SpriteGenerateOptions);

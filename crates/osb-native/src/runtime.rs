@@ -4,12 +4,12 @@
 //! from the typed `osb-api` models; requests accept the string enums from the
 //! OpenAPI contract and, for compatibility, their legacy numeric ids.
 
-use osb_api::scene_ops::{SceneCameraValue, SceneInput};
+use osb_api::scene_ops::{Scene, SceneCameraValue};
 use osb_api::world::{
     ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,
     GeneratorSelectDifficultyRequest, GeneratorSelectMapsetRequest, GeneratorTimelineCreateRequest,
-    GeneratorTimelineInfoRequest, GeneratorTimelineSelectRequest, MapsetInput, OptionalWorldResult,
-    SceneListResult, TimelineContextInfo, TimelineContextInput, WorldCreateRequest, WorldInput,
+    GeneratorTimelineInfoRequest, GeneratorTimelineSelectRequest, Mapset, OptionalWorldResult,
+    SceneListResult, TimelineContext, TimelineContextInfo, World, WorldCreateRequest,
 };
 use osb_api::{
     AnimationMeta, AudioDurationResult, Beatmap, BeatmapsResult, BitmapInfo, BoolResult,
@@ -45,15 +45,15 @@ pub struct OsbTKRuntime {
     storyboard: Storyboard,
     transaction_stack: Vec<Storyboard>,
     /// The runtime has at most one world (scenes are plural).
-    world: Option<WorldInput>,
+    world: Option<World>,
     /// Scenes created before a world exists are attached when the world is created.
-    pending_scenes: Vec<SceneInput>,
+    pending_scenes: Vec<Scene>,
     /// The active timeline index used by generator context queries.
     active_timeline: Option<usize>,
     /// Values created through the generator's scene factories for lookup.
-    generator_lines: Vec<osb_api::Node3dInput>,
-    generator_triangles: Vec<osb_api::Node3dInput>,
-    generator_meshes: Vec<osb_api::Node3dInput>,
+    generator_lines: Vec<osb_api::Node3d>,
+    generator_triangles: Vec<osb_api::Node3d>,
+    generator_meshes: Vec<osb_api::Node3d>,
     generator_cameras: Vec<SceneCameraValue>,
 }
 
@@ -73,7 +73,7 @@ impl OsbTKRuntime {
         }
     }
 
-    fn scenes(&self) -> &[SceneInput] {
+    fn scenes(&self) -> &[Scene] {
         match &self.world {
             Some(world) => &world.scenes,
             None => &self.pending_scenes,
@@ -424,10 +424,10 @@ fn generator_create_timeline(runtime: &mut OsbTKRuntime, value: &Value) -> Strin
         Ok(request) => request,
         Err(error) => return error_response(error),
     };
-    let timeline = TimelineContextInput {
+    let timeline = TimelineContext {
         name: request.name,
         index: request.index,
-        ..TimelineContextInput::default()
+        ..TimelineContext::default()
     };
     let Some(world) = &mut runtime.world else {
         return error_response("create a world before creating timelines");
@@ -791,7 +791,7 @@ fn sync_loaded_beatmaps_to_timeline(runtime: &mut OsbTKRuntime, mapset_name: &st
     };
     crate::world_ops::assign_mapset_value(
         &mut world.timelines[index],
-        MapsetInput {
+        Mapset {
             name: mapset_name.to_string(),
             beatmaps,
         },
@@ -1053,7 +1053,7 @@ fn generator_get_sprite(runtime: &OsbTKRuntime, value: &Value) -> String {
     }
 }
 
-fn node_matches(node: &osb_api::Node3dInput, index: Option<usize>, name: Option<&str>) -> bool {
+fn node_matches(node: &osb_api::Node3d, index: Option<usize>, name: Option<&str>) -> bool {
     if let Some(name) = name {
         return node.name.as_deref() == Some(name);
     }
@@ -1065,9 +1065,9 @@ fn node_matches(node: &osb_api::Node3dInput, index: Option<usize>, name: Option<
 }
 
 fn find_registered_node<'a>(
-    items: &'a [osb_api::Node3dInput],
+    items: &'a [osb_api::Node3d],
     request: &osb_api::GeneratorObjectRequest,
-) -> Option<&'a osb_api::Node3dInput> {
+) -> Option<&'a osb_api::Node3d> {
     if let Some(index) = request.index {
         if let Some(node) = items.get(index) {
             return Some(node);
@@ -1084,9 +1084,9 @@ fn find_registered_node<'a>(
 }
 
 fn collect_node3d<'a>(
-    node: &'a osb_api::Node3dInput,
+    node: &'a osb_api::Node3d,
     kind: osb_api::Node3dKind,
-    out: &mut Vec<&'a osb_api::Node3dInput>,
+    out: &mut Vec<&'a osb_api::Node3d>,
 ) {
     if node.kind == Some(kind) {
         out.push(node);
@@ -1097,9 +1097,9 @@ fn collect_node3d<'a>(
 }
 
 fn scene_nodes<'a>(
-    scene: &'a SceneInput,
+    scene: &'a Scene,
     kind: osb_api::Node3dKind,
-    out: &mut Vec<&'a osb_api::Node3dInput>,
+    out: &mut Vec<&'a osb_api::Node3d>,
 ) {
     if let Some(scene3d) = &scene.scene3d {
         for node in &scene3d.nodes {
@@ -1112,7 +1112,7 @@ fn generator_get_node(
     runtime: &OsbTKRuntime,
     value: &Value,
     kind: osb_api::Node3dKind,
-    registered: &[osb_api::Node3dInput],
+    registered: &[osb_api::Node3d],
     label: &str,
 ) -> String {
     let request = match object_request(value) {
@@ -1179,7 +1179,7 @@ fn generator_get_mesh(runtime: &OsbTKRuntime, value: &Value) -> String {
     )
 }
 
-fn scene_meta(scene: &SceneInput) -> (Option<i64>, Option<&str>) {
+fn scene_meta(scene: &Scene) -> (Option<i64>, Option<&str>) {
     if let Some(scene2d) = &scene.scene2d {
         (scene2d.index, scene2d.name.as_deref())
     } else if let Some(scene3d) = &scene.scene3d {
@@ -1214,7 +1214,7 @@ fn generator_get_scene(runtime: &OsbTKRuntime, value: &Value) -> String {
     }
 }
 
-fn collect_cameras(scene: &SceneInput, out: &mut Vec<SceneCameraValue>) {
+fn collect_cameras(scene: &Scene, out: &mut Vec<SceneCameraValue>) {
     if let Some(scene2d) = &scene.scene2d {
         if let Some(camera) = &scene2d.camera {
             out.push(SceneCameraValue {
@@ -1230,7 +1230,7 @@ fn collect_cameras(scene: &SceneInput, out: &mut Vec<SceneCameraValue>) {
         }
     }
     if let Some(scene3d) = &scene.scene3d {
-        if scene3d.camera != osb_api::Camera3dInput::default() {
+        if scene3d.camera != osb_api::Camera3d::default() {
             out.push(SceneCameraValue {
                 camera2d: None,
                 camera3d: Some(scene3d.camera.clone()),

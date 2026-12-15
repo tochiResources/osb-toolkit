@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.ExportSettingsInput;
+import moe.tochi.osbtk.model.ExportSettings;
 import java.util.List;
 
 /**
@@ -10,7 +10,7 @@ public final class ExportOsbOptions {
     /**
      * Optional writer/export settings.
      */
-    public final ExportSettingsInput exportSettings;
+    public final ExportSettings exportSettings;
     /**
      * The `.osb` storyboard text to re-export.
      */
@@ -34,13 +34,13 @@ public final class ExportOsbOptions {
      * Builder for {@link ExportOsbOptions}.
      */
     public static final class Builder {
-        private ExportSettingsInput exportSettings;
+        private ExportSettings exportSettings;
         private String text;
 
         /**
          * Optional writer/export settings.
          */
-        public Builder exportSettings(ExportSettingsInput value) {
+        public Builder exportSettings(ExportSettings value) {
             this.exportSettings = value;
             return this;
         }

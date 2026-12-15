@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **child** | [**Node3dInput**](Node3dInput.md) | The child to append. | [default to null] |
-| **node** | [**Node3dInput**](Node3dInput.md) | The node to update. | [default to null] |
+| **child** | [**Node3d**](Node3d.md) | The child to append. | [default to null] |
+| **node** | [**Node3d**](Node3d.md) | The node to update. | [default to null] |
 
 
 

@@ -27,7 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.TextLayoutRequest;
 import moe.tochi.osbtk.model.TextLayoutResult;
 
@@ -274,7 +274,7 @@ public class TextAPI {
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      * @param textLayoutRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -283,8 +283,8 @@ public class TextAPI {
         <tr><td> 200 </td><td> A text node ready for a scene </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput plane(@javax.annotation.Nonnull TextLayoutRequest textLayoutRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _planeWithHttpInfo(textLayoutRequest);
+    public Node3d plane(@javax.annotation.Nonnull TextLayoutRequest textLayoutRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _planeWithHttpInfo(textLayoutRequest);
         return localVarResp.getData();
     }
 
@@ -292,7 +292,7 @@ public class TextAPI {
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      * @param textLayoutRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -301,9 +301,9 @@ public class TextAPI {
         <tr><td> 200 </td><td> A text node ready for a scene </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _planeWithHttpInfo(@javax.annotation.Nonnull TextLayoutRequest textLayoutRequest) throws ApiException {
+    protected ApiResponse<Node3d> _planeWithHttpInfo(@javax.annotation.Nonnull TextLayoutRequest textLayoutRequest) throws ApiException {
         okhttp3.Call localVarCall = planeValidateBeforeCall(textLayoutRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -321,10 +321,10 @@ public class TextAPI {
         <tr><td> 200 </td><td> A text node ready for a scene </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call planeAsync(@javax.annotation.Nonnull TextLayoutRequest textLayoutRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call planeAsync(@javax.annotation.Nonnull TextLayoutRequest textLayoutRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = planeValidateBeforeCall(textLayoutRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

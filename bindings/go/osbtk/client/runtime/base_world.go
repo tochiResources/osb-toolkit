@@ -63,7 +63,7 @@ func (c worldBase) ActiveTimeline(ctx context.Context, options osbClient.WorldTi
 // options: Wire request for `World.addCamera` with its payload fields.
 //
 // returns: The world with the camera added
-func (c worldBase) AddCamera(ctx context.Context, options osbClient.WorldAddCameraOptions) (*osbtk.WorldInput, *http.Response, error) {
+func (c worldBase) AddCamera(ctx context.Context, options osbClient.WorldAddCameraOptions) (*osbtk.World, *http.Response, error) {
 	body := osbtk.NewWorldAddCameraRequest(options.Camera, options.World)
 	return c.api().AddCamera(ctx).WorldAddCameraRequest(*body).Execute()
 }
@@ -74,7 +74,7 @@ func (c worldBase) AddCamera(ctx context.Context, options osbClient.WorldAddCame
 // options: Wire request for `World.addScene` with its payload fields.
 //
 // returns: The world with the scene added
-func (c worldBase) AddScene(ctx context.Context, options osbClient.WorldAddSceneOptions) (*osbtk.WorldInput, *http.Response, error) {
+func (c worldBase) AddScene(ctx context.Context, options osbClient.WorldAddSceneOptions) (*osbtk.World, *http.Response, error) {
 	body := osbtk.NewWorldAddSceneRequest(options.Scene, options.World)
 	return c.api().AddScene(ctx).WorldAddSceneRequest(*body).Execute()
 }
@@ -85,7 +85,7 @@ func (c worldBase) AddScene(ctx context.Context, options osbClient.WorldAddScene
 // options: Wire request for `World.addTimeline` with its payload fields.
 //
 // returns: The world with the timeline added
-func (c worldBase) AddTimeline(ctx context.Context, options osbClient.WorldAddTimelineOptions) (*osbtk.WorldInput, *http.Response, error) {
+func (c worldBase) AddTimeline(ctx context.Context, options osbClient.WorldAddTimelineOptions) (*osbtk.World, *http.Response, error) {
 	body := osbtk.NewWorldAddTimelineRequest(options.Timeline, options.World)
 	return c.api().AddTimeline(ctx).WorldAddTimelineRequest(*body).Execute()
 }
@@ -96,7 +96,7 @@ func (c worldBase) AddTimeline(ctx context.Context, options osbClient.WorldAddTi
 // options: Wire request for `World.create` / `Generator.createWorld` with its payload fields.
 //
 // returns: The new world value
-func (c worldBase) Create(ctx context.Context, options osbClient.WorldCreateOptions) (*osbtk.WorldInput, *http.Response, error) {
+func (c worldBase) Create(ctx context.Context, options osbClient.WorldCreateOptions) (*osbtk.World, *http.Response, error) {
 	body := osbtk.NewWorldCreateRequest()
 	if options.Kind != nil {
 		body.SetKind(*options.Kind)

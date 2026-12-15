@@ -21,8 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.MapsetInput;
-import moe.tochi.osbtk.model.TimelineContextInput;
+import moe.tochi.osbtk.model.Mapset;
+import moe.tochi.osbtk.model.TimelineContext;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -57,7 +57,7 @@ public class TimelineContextAssignMapsetRequest {
   public static final String SERIALIZED_NAME_MAPSET = "mapset";
   @SerializedName(SERIALIZED_NAME_MAPSET)
   @javax.annotation.Nonnull
-  private MapsetInput mapset;
+  private Mapset mapset;
 
   public static final String SERIALIZED_NAME_SELECT = "select";
   @SerializedName(SERIALIZED_NAME_SELECT)
@@ -67,12 +67,12 @@ public class TimelineContextAssignMapsetRequest {
   public static final String SERIALIZED_NAME_TIMELINE = "timeline";
   @SerializedName(SERIALIZED_NAME_TIMELINE)
   @javax.annotation.Nonnull
-  private TimelineContextInput timeline;
+  private TimelineContext timeline;
 
   public TimelineContextAssignMapsetRequest() {
   }
 
-  public TimelineContextAssignMapsetRequest mapset(@javax.annotation.Nonnull MapsetInput mapset) {
+  public TimelineContextAssignMapsetRequest mapset(@javax.annotation.Nonnull Mapset mapset) {
     this.mapset = mapset;
     return this;
   }
@@ -82,11 +82,11 @@ public class TimelineContextAssignMapsetRequest {
    * @return mapset
    */
   @javax.annotation.Nonnull
-  public MapsetInput getMapset() {
+  public Mapset getMapset() {
     return mapset;
   }
 
-  public void setMapset(@javax.annotation.Nonnull MapsetInput mapset) {
+  public void setMapset(@javax.annotation.Nonnull Mapset mapset) {
     this.mapset = mapset;
   }
 
@@ -110,7 +110,7 @@ public class TimelineContextAssignMapsetRequest {
   }
 
 
-  public TimelineContextAssignMapsetRequest timeline(@javax.annotation.Nonnull TimelineContextInput timeline) {
+  public TimelineContextAssignMapsetRequest timeline(@javax.annotation.Nonnull TimelineContext timeline) {
     this.timeline = timeline;
     return this;
   }
@@ -120,11 +120,11 @@ public class TimelineContextAssignMapsetRequest {
    * @return timeline
    */
   @javax.annotation.Nonnull
-  public TimelineContextInput getTimeline() {
+  public TimelineContext getTimeline() {
     return timeline;
   }
 
-  public void setTimeline(@javax.annotation.Nonnull TimelineContextInput timeline) {
+  public void setTimeline(@javax.annotation.Nonnull TimelineContext timeline) {
     this.timeline = timeline;
   }
 
@@ -220,9 +220,9 @@ public class TimelineContextAssignMapsetRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `mapset`
-      MapsetInput.validateJsonElement(jsonObj.get("mapset"));
+      Mapset.validateJsonElement(jsonObj.get("mapset"));
       // validate the required field `timeline`
-      TimelineContextInput.validateJsonElement(jsonObj.get("timeline"));
+      TimelineContext.validateJsonElement(jsonObj.get("timeline"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

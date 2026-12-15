@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Node3dInput } from './Node3dInput';
+import type { Node3d } from './Node3d';
 import {
-    Node3dInputFromJSON,
-    Node3dInputFromJSONTyped,
-    Node3dInputToJSON,
-    Node3dInputToJSONTyped,
-} from './Node3dInput';
+    Node3dFromJSON,
+    Node3dFromJSONTyped,
+    Node3dToJSON,
+    Node3dToJSONTyped,
+} from './Node3d';
 
 /**
  * Return the 3D node subtree's keyframed time span.
@@ -30,7 +30,7 @@ export interface Node3dTimeRangeRequest {
     /**
      * The node to inspect.
      */
-    node: Node3dInput;
+    node: Node3d;
 }
 
 /**
@@ -57,7 +57,7 @@ export function Node3dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'node': Node3dInputFromJSON(json['node']),
+        'node': Node3dFromJSON(json['node']),
     };
 }
 
@@ -78,7 +78,7 @@ export function Node3dTimeRangeRequestToJSONTyped(value?: Node3dTimeRangeRequest
 
     return {
         
-        'node': Node3dInputToJSON(value['node']),
+        'node': Node3dToJSON(value['node']),
     };
 }
 

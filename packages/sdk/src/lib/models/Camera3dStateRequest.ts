@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Camera3dInput } from './Camera3dInput';
+import type { Camera3d } from './Camera3d';
 import {
-    Camera3dInputFromJSON,
-    Camera3dInputFromJSONTyped,
-    Camera3dInputToJSON,
-    Camera3dInputToJSONTyped,
-} from './Camera3dInput';
+    Camera3dFromJSON,
+    Camera3dFromJSONTyped,
+    Camera3dToJSON,
+    Camera3dToJSONTyped,
+} from './Camera3d';
 
 /**
  * A request to sample a 3D camera.
@@ -30,7 +30,7 @@ export interface Camera3dStateRequest {
     /**
      * The camera to sample.
      */
-    camera: Camera3dInput;
+    camera: Camera3d;
     /**
      * The sample time in milliseconds.
      */
@@ -62,7 +62,7 @@ export function Camera3dStateRequestFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
         
-        'camera': Camera3dInputFromJSON(json['camera']),
+        'camera': Camera3dFromJSON(json['camera']),
         'time': json['time'],
     };
 }
@@ -84,7 +84,7 @@ export function Camera3dStateRequestToJSONTyped(value?: Camera3dStateRequest | n
 
     return {
         
-        'camera': Camera3dInputToJSON(value['camera']),
+        'camera': Camera3dToJSON(value['camera']),
         'time': value['time'],
     };
 }

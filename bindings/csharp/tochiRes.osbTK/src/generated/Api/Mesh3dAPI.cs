@@ -37,8 +37,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
-        /// <returns>Node3dInput</returns>
-        Node3dInput Create(Mesh3dCreateRequest mesh3dCreateRequest);
+        /// <returns>Node3d</returns>
+        Node3d Create(Mesh3dCreateRequest mesh3dCreateRequest);
 
         /// <summary>
         /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
@@ -48,7 +48,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
+        /// <returns>ApiResponse of Node3d</returns>
         #endregion Synchronous Operations
     }
 
@@ -67,8 +67,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        System.Threading.Tasks.Task<Node3dInput> CreateAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> CreateAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
@@ -79,7 +79,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -298,10 +298,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
-        /// <returns>Node3dInput</returns>
-        public Node3dInput Create(Mesh3dCreateRequest mesh3dCreateRequest)
+        /// <returns>Node3d</returns>
+        public Node3d Create(Mesh3dCreateRequest mesh3dCreateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _CreateWithHttpInfo(mesh3dCreateRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _CreateWithHttpInfo(mesh3dCreateRequest);
             return localVarResponse.Data;
         }
 
@@ -310,8 +310,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _CreateWithHttpInfo(Mesh3dCreateRequest mesh3dCreateRequest)
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _CreateWithHttpInfo(Mesh3dCreateRequest mesh3dCreateRequest)
         {
             // verify the required parameter 'mesh3dCreateRequest' is set
             if (mesh3dCreateRequest == null)
@@ -338,7 +338,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node3dInput>("/bridge/Mesh3d.create", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node3d>("/bridge/Mesh3d.create", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -355,10 +355,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        public async System.Threading.Tasks.Task<Node3dInput> CreateAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> CreateAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _CreateWithHttpInfoAsync(mesh3dCreateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _CreateWithHttpInfoAsync(mesh3dCreateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -368,8 +368,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _CreateWithHttpInfoAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _CreateWithHttpInfoAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'mesh3dCreateRequest' is set
             if (mesh3dCreateRequest == null)
@@ -399,7 +399,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/bridge/Mesh3d.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/bridge/Mesh3d.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from ....api.camera2d_api import Camera2dAPI
-from ....models.camera2d_input import Camera2dInput
+from ....models.camera2d import Camera2d
 from ....models.camera2d_state import Camera2dState
 from ....models.camera2d_state_request import Camera2dStateRequest
 from ...options import Camera2dStateOptions, to_kwargs
@@ -23,7 +23,7 @@ class Camera2d:
         return Camera2dAPI(cls._configuration())
 
     @classmethod
-    def create(cls) -> Camera2dInput:
+    def create(cls) -> Camera2d:
         """Create an empty 2D camera value to keyframe in a scene.
 
         Returns:
@@ -33,7 +33,7 @@ class Camera2d:
 
     @overload
     @classmethod
-    def state_at(cls, camera: Camera2dInput, time: float) -> Camera2dState:
+    def state_at(cls, camera: Camera2d, time: float) -> Camera2dState:
         """Sample a 2D camera's position, zoom and rotation at a time.
 
         Args:

@@ -1,10 +1,10 @@
 from __future__ import annotations
 
 from ....api.procedural_api import ProceduralAPI
-from ....models.projection_context_input import ProjectionContextInput
+from ....models.projection_context import ProjectionContext
 from ....models.sprite_generate_request import SpriteGenerateRequest
 from ....models.sprite_manifest_result import SpriteManifestResult
-from ....models.sprite_projection_input import SpriteProjectionInput
+from ....models.sprite_projection import SpriteProjection
 from ....models.vector2 import Vector2
 from ...options import SpriteGenerateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
@@ -26,7 +26,7 @@ class Procedural:
 
     @overload
     @classmethod
-    def generate(cls, anchor: List[float], bitmapSize: Vector2, context: ProjectionContextInput, outDir: str, projection: SpriteProjectionInput, sourcePath: str) -> SpriteManifestResult:
+    def generate(cls, anchor: List[float], bitmapSize: Vector2, context: ProjectionContext, outDir: str, projection: SpriteProjection, sourcePath: str) -> SpriteManifestResult:
         """Generate procedural sprite resources and return the manifest of written files.
 
         Args:

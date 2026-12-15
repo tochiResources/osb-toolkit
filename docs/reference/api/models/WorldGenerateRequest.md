@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **options** | [**BakeOptionsInput**](BakeOptionsInput.md) | The bake options. | [optional] [default to null] |
-| **world** | [**WorldInput**](WorldInput.md) | The world to bake. | [default to null] |
+| **options** | [**BakeOptions**](BakeOptions.md) | The bake options. | [optional] [default to null] |
+| **world** | [**World**](World.md) | The world to bake. | [default to null] |
 
 
 

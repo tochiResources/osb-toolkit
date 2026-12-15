@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 
 from ....api.sample_api import SampleAPI
 from ....models.create_sample_request import CreateSampleRequest
-from ....models.export_settings_input import ExportSettingsInput
+from ....models.export_settings import ExportSettings
 from ....models.sample_exclude_request import SampleExcludeRequest
 from ....models.sample_handle_request import SampleHandleRequest
 from ....models.sample_info import SampleInfo
@@ -188,7 +188,7 @@ class Sample(Disposable, ABC):
         ...
 
     @overload
-    def write_osb(self, exportSettings: Optional[ExportSettingsInput]) -> str:
+    def write_osb(self, exportSettings: Optional[ExportSettings]) -> str:
         """Write a sample as its .osb line with optional export settings.
 
         Args:

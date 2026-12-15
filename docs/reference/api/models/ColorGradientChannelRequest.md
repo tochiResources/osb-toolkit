@@ -10,7 +10,7 @@
 | **repeat** | **Boolean** | Whether the gradient repeats. | [optional] [default to null] |
 | **space** | **String** | The color space (default &#x60;rgb&#x60;). | [optional] [default to null] |
 | **start** | **Double** | The range start. | [optional] [default to null] |
-| **stops** | [**List**](ColorStopInput.md) | The gradient stops. | [default to null] |
+| **stops** | [**List**](ColorStop.md) | The gradient stops. | [default to null] |
 
 
 

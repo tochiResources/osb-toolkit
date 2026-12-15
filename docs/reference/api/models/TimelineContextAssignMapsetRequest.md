@@ -5,9 +5,9 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **mapset** | [**MapsetInput**](MapsetInput.md) | The mapset to assign (replaces a same-named mapset). | [default to null] |
+| **mapset** | [**Mapset**](Mapset.md) | The mapset to assign (replaces a same-named mapset). | [default to null] |
 | **select** | **Boolean** | Whether to select the newly assigned mapset (default &#x60;true&#x60;). | [optional] [default to null] |
-| **timeline** | [**TimelineContextInput**](TimelineContextInput.md) | The timeline to update. | [default to null] |
+| **timeline** | [**TimelineContext**](TimelineContext.md) | The timeline to update. | [default to null] |
 
 
 

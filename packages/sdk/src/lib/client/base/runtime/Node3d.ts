@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../runtime';
 import type { Node3dAPI } from '../../../api/Node3dAPI';
-import type { Node3dInput } from '../../../models/Node3dInput';
+import type { Node3d as Node3dModel } from '../../../models/Node3d';
 import type { OsbLayer } from '../../../models/OsbLayer';
 import type { TimeRangeResult } from '../../../models/TimeRangeResult';
 import type { Node3dAddChildOptions, Node3dCreateOptions, Node3dTimeRangeOptions } from '../../options';
@@ -28,7 +28,7 @@ export class Node3d {
      *
      * @returns The updated 3D node
      */
-    static async addChild(child: Node3dInput, node: Node3dInput): Promise<Node3dInput>;
+    static async addChild(child: Node3dModel, node: Node3dModel): Promise<Node3dModel>;
     /**
      * Append a child node to a 3D group node and return the updated node.
      *
@@ -36,7 +36,7 @@ export class Node3d {
      *
      * @returns The updated 3D node
      */
-    static async addChild(options: Node3dAddChildOptions): Promise<Node3dInput>;
+    static async addChild(options: Node3dAddChildOptions): Promise<Node3dModel>;
     /**
      * Append a child node to a 3D group node and return the updated node.
      *
@@ -44,7 +44,7 @@ export class Node3d {
      *
      * @returns The updated 3D node
      */
-    static async addChild(optionsOrChild?: Node3dAddChildOptions | Node3dInput, node?: Node3dInput): Promise<Node3dInput> {
+    static async addChild(optionsOrChild?: Node3dAddChildOptions | Node3dModel, node?: Node3dModel): Promise<Node3dModel> {
         const options: Node3dAddChildOptions = isNode3dAddChildOptions(optionsOrChild)
             ? optionsOrChild
             : ({ child: optionsOrChild, node: node } as Node3dAddChildOptions);
@@ -56,7 +56,7 @@ export class Node3d {
      *
      * @returns An empty 3D group node
      */
-    static async create(): Promise<Node3dInput>;
+    static async create(): Promise<Node3dModel>;
     /**
      * Create an empty 3D group node with an optional name and layer.
      *
@@ -64,7 +64,7 @@ export class Node3d {
      *
      * @returns An empty 3D group node
      */
-    static async create(layer: OsbLayer | null): Promise<Node3dInput>;
+    static async create(layer: OsbLayer | null): Promise<Node3dModel>;
     /**
      * Create an empty 3D group node with an optional name and layer.
      *
@@ -73,7 +73,7 @@ export class Node3d {
      *
      * @returns An empty 3D group node
      */
-    static async create(layer: OsbLayer | null, name: string | null): Promise<Node3dInput>;
+    static async create(layer: OsbLayer | null, name: string | null): Promise<Node3dModel>;
     /**
      * Create an empty 3D group node with an optional name and layer.
      *
@@ -81,7 +81,7 @@ export class Node3d {
      *
      * @returns An empty 3D group node
      */
-    static async create(options: Node3dCreateOptions): Promise<Node3dInput>;
+    static async create(options: Node3dCreateOptions): Promise<Node3dModel>;
     /**
      * Create an empty 3D group node with an optional name and layer.
      *
@@ -89,7 +89,7 @@ export class Node3d {
      *
      * @returns An empty 3D group node
      */
-    static async create(optionsOrLayer?: Node3dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node3dInput> {
+    static async create(optionsOrLayer?: Node3dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node3dModel> {
         const options: Node3dCreateOptions = isNode3dCreateOptions(optionsOrLayer)
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Node3dCreateOptions);
@@ -103,7 +103,7 @@ export class Node3d {
      *
      * @returns The node's keyframed span
      */
-    static async timeRange(node: Node3dInput): Promise<TimeRangeResult>;
+    static async timeRange(node: Node3dModel): Promise<TimeRangeResult>;
     /**
      * Return the 3D node subtree's keyframed time span.
      *
@@ -119,7 +119,7 @@ export class Node3d {
      *
      * @returns The node's keyframed span
      */
-    static async timeRange(optionsOrNode?: Node3dTimeRangeOptions | Node3dInput): Promise<TimeRangeResult> {
+    static async timeRange(optionsOrNode?: Node3dTimeRangeOptions | Node3dModel): Promise<TimeRangeResult> {
         const options: Node3dTimeRangeOptions = isNode3dTimeRangeOptions(optionsOrNode)
             ? optionsOrNode
             : ({ node: optionsOrNode } as Node3dTimeRangeOptions);

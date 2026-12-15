@@ -34,7 +34,7 @@ public class Optimize
     /// <param name="Text">The `.osb` storyboard text to re-export.</param>
     /// <param name="ExportSettings">Optional writer/export settings.</param>
     /// <returns>The exported `.osb` text</returns>
-    public static string ExportOsb(string Text, Model.ExportSettingsInput ExportSettings) =>
+    public static string ExportOsb(string Text, Model.ExportSettings ExportSettings) =>
         ExportOsb(new ExportOsbOptions { Text = Text, ExportSettings = ExportSettings });
 
     /// <summary>
@@ -58,7 +58,7 @@ public class Optimize
     /// <param name="Storyboard">The storyboard model to export.</param>
     /// <param name="ExportSettings">Optional writer/export settings.</param>
     /// <returns>The exported `.osb` text</returns>
-    public static string ExportStoryboard(Model.Storyboard Storyboard, Model.ExportSettingsInput ExportSettings) =>
+    public static string ExportStoryboard(Model.Storyboard Storyboard, Model.ExportSettings ExportSettings) =>
         ExportStoryboard(new ExportStoryboardOptions { Storyboard = Storyboard, ExportSettings = ExportSettings });
 
     /// <summary>
@@ -74,8 +74,8 @@ public class Optimize
     /// <param name="Options">The optimization options.</param>
     /// <param name="Text">The `.osb` storyboard text.</param>
     /// <returns>The optimized `.osb` text and stats</returns>
-    public static Model.OptimizeResult OptimizeOsb(Model.OptimizeOptionsInput Options, string Text) =>
-        OptimizeOsb(new OptimizeOptions { Options = Options, Text = Text });
+    public static Model.OptimizeResult OptimizeOsb(Model.OptimizeOptions Options, string Text) =>
+        OptimizeOsb(new OptimizeRequestOptions { Options = Options, Text = Text });
 
     /// <summary>
     /// Optimize .osb storyboard text and return the rewritten text with statistics.
@@ -84,15 +84,15 @@ public class Optimize
     /// <param name="Text">The `.osb` storyboard text.</param>
     /// <param name="ExportSettings">Optional writer/export settings for the optimized `.osb` text.</param>
     /// <returns>The optimized `.osb` text and stats</returns>
-    public static Model.OptimizeResult OptimizeOsb(Model.OptimizeOptionsInput Options, string Text, Model.ExportSettingsInput ExportSettings) =>
-        OptimizeOsb(new OptimizeOptions { Options = Options, Text = Text, ExportSettings = ExportSettings });
+    public static Model.OptimizeResult OptimizeOsb(Model.OptimizeOptions Options, string Text, Model.ExportSettings ExportSettings) =>
+        OptimizeOsb(new OptimizeRequestOptions { Options = Options, Text = Text, ExportSettings = ExportSettings });
 
     /// <summary>
     /// Optimize .osb storyboard text and return the rewritten text with statistics.
     /// </summary>
     /// <param name="options">An `.osb` optimization request.</param>
     /// <returns>The optimized `.osb` text and stats</returns>
-    public static Model.OptimizeResult OptimizeOsb(OptimizeOptions options) => Api.OptimizeOsb(new Model.OptimizeRequest(options.ExportSettings, options.Options, options.Text));
+    public static Model.OptimizeResult OptimizeOsb(OptimizeRequestOptions options) => Api.OptimizeOsb(new Model.OptimizeRequest(options.ExportSettings, options.Options, options.Text));
 
     /// <summary>
     /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
@@ -115,7 +115,7 @@ public class Optimize
     /// <param name="Options">The optimization options.</param>
     /// <param name="Storyboard">The storyboard model (`Generator.storyboard` shape).</param>
     /// <returns>The optimized `.osb` text and stats</returns>
-    public static Model.OptimizeResult OptimizeStoryboard(Model.OptimizeOptionsInput Options, Model.Storyboard Storyboard) =>
+    public static Model.OptimizeResult OptimizeStoryboard(Model.OptimizeOptions Options, Model.Storyboard Storyboard) =>
         OptimizeStoryboard(new OptimizeStoryboardOptions { Options = Options, Storyboard = Storyboard });
 
     /// <summary>
@@ -125,7 +125,7 @@ public class Optimize
     /// <param name="Storyboard">The storyboard model (`Generator.storyboard` shape).</param>
     /// <param name="ExportSettings">Optional writer/export settings for the optimized `.osb` text.</param>
     /// <returns>The optimized `.osb` text and stats</returns>
-    public static Model.OptimizeResult OptimizeStoryboard(Model.OptimizeOptionsInput Options, Model.Storyboard Storyboard, Model.ExportSettingsInput ExportSettings) =>
+    public static Model.OptimizeResult OptimizeStoryboard(Model.OptimizeOptions Options, Model.Storyboard Storyboard, Model.ExportSettings ExportSettings) =>
         OptimizeStoryboard(new OptimizeStoryboardOptions { Options = Options, Storyboard = Storyboard, ExportSettings = ExportSettings });
 
     /// <summary>

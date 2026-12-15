@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.projection_context_input import ProjectionContextInput
-from osbtk.models.sprite_orientation_input import SpriteOrientationInput
+from osbtk.models.projection_context import ProjectionContext
+from osbtk.models.sprite_orientation import SpriteOrientation
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +29,8 @@ class OrientationResolveRequest(BaseModel):
     """
     Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
     """ # noqa: E501
-    context: ProjectionContextInput = Field(description="The projected sprite context.")
-    orientation: SpriteOrientationInput = Field(description="The orientation algorithm.")
+    context: ProjectionContext = Field(description="The projected sprite context.")
+    orientation: SpriteOrientation = Field(description="The orientation algorithm.")
     __properties: ClassVar[List[str]] = ["context", "orientation"]
 
     model_config = ConfigDict(
@@ -90,8 +90,8 @@ class OrientationResolveRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "context": ProjectionContextInput.from_dict(obj["context"]) if obj.get("context") is not None else None,
-            "orientation": SpriteOrientationInput.from_dict(obj["orientation"]) if obj.get("orientation") is not None else None
+            "context": ProjectionContext.from_dict(obj["context"]) if obj.get("context") is not None else None,
+            "orientation": SpriteOrientation.from_dict(obj["orientation"]) if obj.get("orientation") is not None else None
         })
         return _obj
 

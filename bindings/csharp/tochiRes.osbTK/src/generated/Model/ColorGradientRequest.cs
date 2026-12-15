@@ -46,7 +46,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="space">The color space (default &#x60;rgb&#x60;)..</param>
         /// <param name="stops">The gradient stops. (required).</param>
         /// <param name="t">The sample time. (required).</param>
-        public ColorGradientRequest(bool? repeat = default, string space = default, List<ColorStopInput> stops = default, double t = default)
+        public ColorGradientRequest(bool? repeat = default, string space = default, List<ColorStop> stops = default, double t = default)
         {
             // to ensure "stops" is required (not null)
             if (stops == null)
@@ -78,7 +78,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The gradient stops.</value>
         [DataMember(Name = "stops", IsRequired = true, EmitDefaultValue = true)]
-        public List<ColorStopInput> Stops { get; set; }
+        public List<ColorStop> Stops { get; set; }
 
         /// <summary>
         /// The sample time.

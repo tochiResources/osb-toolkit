@@ -22,7 +22,7 @@ var _ MappedNullable = &SampleWriteOsbRequest{}
 // SampleWriteOsbRequest Write one sample to its `.osb` text line with writer settings.
 type SampleWriteOsbRequest struct {
 	// Optional writer/export settings.
-	ExportSettings NullableExportSettingsInput `json:"exportSettings,omitempty"`
+	ExportSettings NullableExportSettings `json:"exportSettings,omitempty"`
 	// The layer handle.
 	Layer int32 `json:"layer"`
 	// The sample handle.
@@ -51,9 +51,9 @@ func NewSampleWriteOsbRequestWithDefaults() *SampleWriteOsbRequest {
 }
 
 // GetExportSettings returns the ExportSettings field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SampleWriteOsbRequest) GetExportSettings() ExportSettingsInput {
+func (o *SampleWriteOsbRequest) GetExportSettings() ExportSettings {
 	if o == nil || IsNil(o.ExportSettings.Get()) {
-		var ret ExportSettingsInput
+		var ret ExportSettings
 		return ret
 	}
 	return *o.ExportSettings.Get()
@@ -62,7 +62,7 @@ func (o *SampleWriteOsbRequest) GetExportSettings() ExportSettingsInput {
 // GetExportSettingsOk returns a tuple with the ExportSettings field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SampleWriteOsbRequest) GetExportSettingsOk() (*ExportSettingsInput, bool) {
+func (o *SampleWriteOsbRequest) GetExportSettingsOk() (*ExportSettings, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -78,8 +78,8 @@ func (o *SampleWriteOsbRequest) HasExportSettings() bool {
 	return false
 }
 
-// SetExportSettings gets a reference to the given NullableExportSettingsInput and assigns it to the ExportSettings field.
-func (o *SampleWriteOsbRequest) SetExportSettings(v ExportSettingsInput) {
+// SetExportSettings gets a reference to the given NullableExportSettings and assigns it to the ExportSettings field.
+func (o *SampleWriteOsbRequest) SetExportSettings(v ExportSettings) {
 	o.ExportSettings.Set(&v)
 }
 

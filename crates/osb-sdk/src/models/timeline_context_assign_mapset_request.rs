@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct TimelineContextAssignMapsetRequest {
     /// The mapset to assign (replaces a same-named mapset).
     #[serde(rename = "mapset")]
-    pub mapset: Box<models::MapsetInput>,
+    pub mapset: Box<models::Mapset>,
     /// Whether to select the newly assigned mapset (default `true`).
     #[serde(
         rename = "select",
@@ -27,14 +27,14 @@ pub struct TimelineContextAssignMapsetRequest {
     pub select: Option<Option<bool>>,
     /// The timeline to update.
     #[serde(rename = "timeline")]
-    pub timeline: Box<models::TimelineContextInput>,
+    pub timeline: Box<models::TimelineContext>,
 }
 
 impl TimelineContextAssignMapsetRequest {
     /// Wire request for `TimelineContext.assignMapset` with its payload fields.
     pub fn new(
-        mapset: models::MapsetInput,
-        timeline: models::TimelineContextInput,
+        mapset: models::Mapset,
+        timeline: models::TimelineContext,
     ) -> TimelineContextAssignMapsetRequest {
         TimelineContextAssignMapsetRequest {
             mapset: Box::new(mapset),

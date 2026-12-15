@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="bytes">The file bytes. (required).</param>
         /// <param name="parseOptions">Parsing/material options..</param>
-        public ParseBytesRequest(List<int> bytes = default, ObjParseOptionsInput parseOptions = default)
+        public ParseBytesRequest(List<int> bytes = default, ObjParseOptions parseOptions = default)
         {
             // to ensure "bytes" is required (not null)
             if (bytes == null)
@@ -67,7 +67,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>Parsing/material options.</value>
         [DataMember(Name = "parseOptions", EmitDefaultValue = false)]
-        public ObjParseOptionsInput ParseOptions { get; set; }
+        public ObjParseOptions ParseOptions { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

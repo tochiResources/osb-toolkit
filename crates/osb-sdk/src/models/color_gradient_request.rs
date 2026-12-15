@@ -32,7 +32,7 @@ pub struct ColorGradientRequest {
     pub space: Option<Option<String>>,
     /// The gradient stops.
     #[serde(rename = "stops")]
-    pub stops: Vec<models::ColorStopInput>,
+    pub stops: Vec<models::ColorStop>,
     /// The sample time.
     #[serde(rename = "t")]
     pub t: f64,
@@ -40,7 +40,7 @@ pub struct ColorGradientRequest {
 
 impl ColorGradientRequest {
     /// Sample a multi-stop gradient at a normalized time in the chosen color space.
-    pub fn new(stops: Vec<models::ColorStopInput>, t: f64) -> ColorGradientRequest {
+    pub fn new(stops: Vec<models::ColorStop>, t: f64) -> ColorGradientRequest {
         ColorGradientRequest {
             repeat: None,
             space: None,

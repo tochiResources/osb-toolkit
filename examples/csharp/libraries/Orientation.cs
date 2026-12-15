@@ -15,10 +15,10 @@ public static class Orientation
         ResolvedSpriteOutput orientation = tochiRes.osbTK.Client.Libraries.Orientation.Resolve(
             new OrientationResolveOptions
             {
-                Orientation = new SpriteOrientationInput(
-                    new SpriteOrientationInputOneOf(
-                        axis: LegacyAxisInput.UnitX,
-                        mode: SpriteOrientationInputOneOf.ModeEnum.Legacy
+                Orientation = new SpriteOrientation(
+                    new SpriteOrientationOneOf(
+                        axis: LegacyAxis.UnitX,
+                        mode: SpriteOrientationOneOf.ModeEnum.Legacy
                     )
                 ),
                 Context = ExampleHelpers.CameraContext(),

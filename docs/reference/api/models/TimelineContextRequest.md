@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **timeline** | [**TimelineContextInput**](TimelineContextInput.md) | The timeline to inspect. | [default to null] |
+| **timeline** | [**TimelineContext**](TimelineContext.md) | The timeline to inspect. | [default to null] |
 
 
 

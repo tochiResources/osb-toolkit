@@ -9,7 +9,7 @@ from ....models.command_request import CommandRequest
 from ....models.command_value import CommandValue
 from ....models.cubic_bezier_easing import CubicBezierEasing
 from ....models.easing import Easing
-from ....models.export_settings_input import ExportSettingsInput
+from ....models.export_settings import ExportSettings
 from ....models.handle_request import HandleRequest
 from ....models.osb_origin import OsbOrigin
 from ....models.parameter_type import ParameterType
@@ -957,7 +957,7 @@ class Sprite(Disposable, ABC):
         ...
 
     @overload
-    def write_osb(self, exportSettings: Optional[ExportSettingsInput]) -> str:
+    def write_osb(self, exportSettings: Optional[ExportSettings]) -> str:
         """Write the sprite as .osb text using optional writer settings.
 
         Args:

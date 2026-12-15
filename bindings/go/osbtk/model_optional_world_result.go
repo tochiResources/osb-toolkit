@@ -20,7 +20,7 @@ var _ MappedNullable = &OptionalWorldResult{}
 // OptionalWorldResult An optional world result (the generator runtime has zero or one world).
 type OptionalWorldResult struct {
 	// The generator's world, if one was created.
-	World NullableWorldInput `json:"world,omitempty"`
+	World NullableWorld `json:"world,omitempty"`
 }
 
 // NewOptionalWorldResult instantiates a new OptionalWorldResult object
@@ -41,9 +41,9 @@ func NewOptionalWorldResultWithDefaults() *OptionalWorldResult {
 }
 
 // GetWorld returns the World field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OptionalWorldResult) GetWorld() WorldInput {
+func (o *OptionalWorldResult) GetWorld() World {
 	if o == nil || IsNil(o.World.Get()) {
-		var ret WorldInput
+		var ret World
 		return ret
 	}
 	return *o.World.Get()
@@ -52,7 +52,7 @@ func (o *OptionalWorldResult) GetWorld() WorldInput {
 // GetWorldOk returns a tuple with the World field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OptionalWorldResult) GetWorldOk() (*WorldInput, bool) {
+func (o *OptionalWorldResult) GetWorldOk() (*World, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,8 +68,8 @@ func (o *OptionalWorldResult) HasWorld() bool {
 	return false
 }
 
-// SetWorld gets a reference to the given NullableWorldInput and assigns it to the World field.
-func (o *OptionalWorldResult) SetWorld(v WorldInput) {
+// SetWorld gets a reference to the given NullableWorld and assigns it to the World field.
+func (o *OptionalWorldResult) SetWorld(v World) {
 	o.World.Set(&v)
 }
 

@@ -21,7 +21,7 @@ pub struct OptionalWorldResult {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub world: Option<Option<Box<models::WorldInput>>>,
+    pub world: Option<Option<Box<models::World>>>,
 }
 
 impl OptionalWorldResult {

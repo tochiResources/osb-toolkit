@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ExportSettingsInput } from './ExportSettingsInput';
+import type { ExportSettings } from './ExportSettings';
 import {
-    ExportSettingsInputFromJSON,
-    ExportSettingsInputFromJSONTyped,
-    ExportSettingsInputToJSON,
-    ExportSettingsInputToJSONTyped,
-} from './ExportSettingsInput';
+    ExportSettingsFromJSON,
+    ExportSettingsFromJSONTyped,
+    ExportSettingsToJSON,
+    ExportSettingsToJSONTyped,
+} from './ExportSettings';
 
 /**
  * Write one sprite to its `.osb` text form with writer settings.
@@ -30,7 +30,7 @@ export interface SpriteWriteOsbRequest {
     /**
      * Optional writer/export settings.
      */
-    exportSettings?: ExportSettingsInput | null;
+    exportSettings?: ExportSettings | null;
     /**
      * The layer handle.
      */
@@ -66,7 +66,7 @@ export function SpriteWriteOsbRequestFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsInputFromJSON(json['exportSettings']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromJSON(json['exportSettings']),
         'layer': json['layer'],
         'sprite': json['sprite'],
     };
@@ -89,7 +89,7 @@ export function SpriteWriteOsbRequestToJSONTyped(value?: SpriteWriteOsbRequest |
 
     return {
         
-        'exportSettings': ExportSettingsInputToJSON(value['exportSettings']),
+        'exportSettings': ExportSettingsToJSON(value['exportSettings']),
         'layer': value['layer'],
         'sprite': value['sprite'],
     };

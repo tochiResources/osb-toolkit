@@ -50,8 +50,8 @@ var IdentityMatrix = osbtk.Matrix4{M: []float64{
 }}
 
 // CameraContext returns the shared projected sprite context used by 3D helpers.
-func CameraContext() osbtk.ProjectionContextInput {
-	return osbtk.ProjectionContextInput{
+func CameraContext() osbtk.ProjectionContext {
+	return osbtk.ProjectionContext{
 		Wvp: IdentityMatrix,
 		Camera: osbtk.Camera3dState{
 			ViewProjection:  IdentityMatrix,

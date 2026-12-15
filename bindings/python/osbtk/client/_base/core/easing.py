@@ -14,7 +14,7 @@ from ....models.easing_repeat_easing_request import EasingRepeatEasingRequest
 from ....models.easing_reverse_easing_request import EasingReverseEasingRequest
 from ....models.easing_sample_bezier_request import EasingSampleBezierRequest
 from ....models.easing_sample_easing_request import EasingSampleEasingRequest
-from ....models.easing_segment_input import EasingSegmentInput
+from ....models.easing_segment import EasingSegment
 from ....models.easing_stagger_easing_request import EasingStaggerEasingRequest
 from ....models.easing_stretch_easing_request import EasingStretchEasingRequest
 from ....models.helper_request import HelperRequest
@@ -390,7 +390,7 @@ class Easing:
 
     @overload
     @classmethod
-    def remap_easing(cls, segments: List[EasingSegmentInput], t: float) -> float:
+    def remap_easing(cls, segments: List[EasingSegment], t: float) -> float:
         """Evaluate a piecewise easing remap defined by segments.
 
         Args:

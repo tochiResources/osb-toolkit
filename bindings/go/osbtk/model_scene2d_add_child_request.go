@@ -22,9 +22,9 @@ var _ MappedNullable = &Scene2dAddChildRequest{}
 // Scene2dAddChildRequest A `Scene2d.addChild` request: append a node to a scene's root.
 type Scene2dAddChildRequest struct {
 	// The node to append.
-	Child Node2dInput `json:"child"`
+	Child Node2d `json:"child"`
 	// The scene to update.
-	Scene Scene2dInput `json:"scene"`
+	Scene Scene2d `json:"scene"`
 }
 
 type _Scene2dAddChildRequest Scene2dAddChildRequest
@@ -33,7 +33,7 @@ type _Scene2dAddChildRequest Scene2dAddChildRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewScene2dAddChildRequest(child Node2dInput, scene Scene2dInput) *Scene2dAddChildRequest {
+func NewScene2dAddChildRequest(child Node2d, scene Scene2d) *Scene2dAddChildRequest {
 	this := Scene2dAddChildRequest{}
 	this.Child = child
 	this.Scene = scene
@@ -49,9 +49,9 @@ func NewScene2dAddChildRequestWithDefaults() *Scene2dAddChildRequest {
 }
 
 // GetChild returns the Child field value
-func (o *Scene2dAddChildRequest) GetChild() Node2dInput {
+func (o *Scene2dAddChildRequest) GetChild() Node2d {
 	if o == nil {
-		var ret Node2dInput
+		var ret Node2d
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *Scene2dAddChildRequest) GetChild() Node2dInput {
 
 // GetChildOk returns a tuple with the Child field value
 // and a boolean to check if the value has been set.
-func (o *Scene2dAddChildRequest) GetChildOk() (*Node2dInput, bool) {
+func (o *Scene2dAddChildRequest) GetChildOk() (*Node2d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,14 +68,14 @@ func (o *Scene2dAddChildRequest) GetChildOk() (*Node2dInput, bool) {
 }
 
 // SetChild sets field value
-func (o *Scene2dAddChildRequest) SetChild(v Node2dInput) {
+func (o *Scene2dAddChildRequest) SetChild(v Node2d) {
 	o.Child = v
 }
 
 // GetScene returns the Scene field value
-func (o *Scene2dAddChildRequest) GetScene() Scene2dInput {
+func (o *Scene2dAddChildRequest) GetScene() Scene2d {
 	if o == nil {
-		var ret Scene2dInput
+		var ret Scene2d
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *Scene2dAddChildRequest) GetScene() Scene2dInput {
 
 // GetSceneOk returns a tuple with the Scene field value
 // and a boolean to check if the value has been set.
-func (o *Scene2dAddChildRequest) GetSceneOk() (*Scene2dInput, bool) {
+func (o *Scene2dAddChildRequest) GetSceneOk() (*Scene2d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *Scene2dAddChildRequest) GetSceneOk() (*Scene2dInput, bool) {
 }
 
 // SetScene sets field value
-func (o *Scene2dAddChildRequest) SetScene(v Scene2dInput) {
+func (o *Scene2dAddChildRequest) SetScene(v Scene2d) {
 	o.Scene = v
 }
 

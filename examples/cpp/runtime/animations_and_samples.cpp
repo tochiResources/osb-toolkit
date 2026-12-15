@@ -37,7 +37,7 @@ int main() {
                 exclude.exclude = false;
                 sample.set_exclude(exclude);
                 osbtk::osb_client::SampleWriteOsbOptions write_options;
-                osbtk::osb_client::ExportSettingsInput settings;
+                osbtk::osb_client::ExportSettings settings;
                 settings.number_precision = 2;
                 write_options.export_settings = settings;
                 const std::string sample_line = sample.write_osb(write_options);

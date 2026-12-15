@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **camera** | [**Camera3dInput**](Camera3dInput.md) | The camera to sample. | [default to null] |
+| **camera** | [**Camera3d**](Camera3d.md) | The camera to sample. | [default to null] |
 | **time** | **Double** | The sample time in milliseconds. | [default to null] |
 
 

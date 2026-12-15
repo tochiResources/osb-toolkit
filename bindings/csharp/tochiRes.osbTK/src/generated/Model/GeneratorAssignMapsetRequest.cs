@@ -45,7 +45,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="mapset">The mapset to assign. (required).</param>
         /// <param name="select">Whether to activate the mapset (default &#x60;true&#x60;)..</param>
         /// <param name="timeline">The target timeline index (defaults to the active timeline)..</param>
-        public GeneratorAssignMapsetRequest(MapsetInput mapset = default, bool? select = default, int? timeline = default)
+        public GeneratorAssignMapsetRequest(Mapset mapset = default, bool? select = default, int? timeline = default)
         {
             // to ensure "mapset" is required (not null)
             if (mapset == null)
@@ -62,7 +62,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The mapset to assign.</value>
         [DataMember(Name = "mapset", IsRequired = true, EmitDefaultValue = true)]
-        public MapsetInput Mapset { get; set; }
+        public Mapset Mapset { get; set; }
 
         /// <summary>
         /// Whether to activate the mapset (default &#x60;true&#x60;).

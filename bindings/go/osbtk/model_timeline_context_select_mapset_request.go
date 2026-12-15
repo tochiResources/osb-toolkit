@@ -24,7 +24,7 @@ type TimelineContextSelectMapsetRequest struct {
 	// The mapset name to activate.
 	Name string `json:"name"`
 	// The timeline to update.
-	Timeline TimelineContextInput `json:"timeline"`
+	Timeline TimelineContext `json:"timeline"`
 }
 
 type _TimelineContextSelectMapsetRequest TimelineContextSelectMapsetRequest
@@ -33,7 +33,7 @@ type _TimelineContextSelectMapsetRequest TimelineContextSelectMapsetRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTimelineContextSelectMapsetRequest(name string, timeline TimelineContextInput) *TimelineContextSelectMapsetRequest {
+func NewTimelineContextSelectMapsetRequest(name string, timeline TimelineContext) *TimelineContextSelectMapsetRequest {
 	this := TimelineContextSelectMapsetRequest{}
 	this.Name = name
 	this.Timeline = timeline
@@ -73,9 +73,9 @@ func (o *TimelineContextSelectMapsetRequest) SetName(v string) {
 }
 
 // GetTimeline returns the Timeline field value
-func (o *TimelineContextSelectMapsetRequest) GetTimeline() TimelineContextInput {
+func (o *TimelineContextSelectMapsetRequest) GetTimeline() TimelineContext {
 	if o == nil {
-		var ret TimelineContextInput
+		var ret TimelineContext
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *TimelineContextSelectMapsetRequest) GetTimeline() TimelineContextInput 
 
 // GetTimelineOk returns a tuple with the Timeline field value
 // and a boolean to check if the value has been set.
-func (o *TimelineContextSelectMapsetRequest) GetTimelineOk() (*TimelineContextInput, bool) {
+func (o *TimelineContextSelectMapsetRequest) GetTimelineOk() (*TimelineContext, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *TimelineContextSelectMapsetRequest) GetTimelineOk() (*TimelineContextIn
 }
 
 // SetTimeline sets field value
-func (o *TimelineContextSelectMapsetRequest) SetTimeline(v TimelineContextInput) {
+func (o *TimelineContextSelectMapsetRequest) SetTimeline(v TimelineContext) {
 	o.Timeline = v
 }
 

@@ -1,11 +1,5 @@
-import type { Color4 } from '../../lib';
+import type { Color4, ColorStop } from '../../lib';
 import type { Call, Channel } from './types';
-
-/** A gradient stop: an offset in `0..=1` and its color. */
-export interface ColorStop {
-  offset: number;
-  color: Color4;
-}
 
 /** A color space a color helper operates in. HSV is the same as HSB. */
 export type ColorSpace = 'rgb' | 'hsl' | 'hsb' | 'hsv' | 'hwb';

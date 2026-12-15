@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ObjParseOptionsInput } from './ObjParseOptionsInput';
+import type { ObjParseOptions } from './ObjParseOptions';
 import {
-    ObjParseOptionsInputFromJSON,
-    ObjParseOptionsInputFromJSONTyped,
-    ObjParseOptionsInputToJSON,
-    ObjParseOptionsInputToJSONTyped,
-} from './ObjParseOptionsInput';
+    ObjParseOptionsFromJSON,
+    ObjParseOptionsFromJSONTyped,
+    ObjParseOptionsToJSON,
+    ObjParseOptionsToJSONTyped,
+} from './ObjParseOptions';
 
 /**
  * A text-based OBJ parsing request.
@@ -30,7 +30,7 @@ export interface ParseObjRequest {
     /**
      * Parsing/material options.
      */
-    parseOptions?: ObjParseOptionsInput;
+    parseOptions?: ObjParseOptions;
     /**
      * The OBJ text.
      */
@@ -61,7 +61,7 @@ export function ParseObjRequestFromJSONTyped(json: any, ignoreDiscriminator: boo
     }
     return {
         
-        'parseOptions': json['parseOptions'] == null ? undefined : ObjParseOptionsInputFromJSON(json['parseOptions']),
+        'parseOptions': json['parseOptions'] == null ? undefined : ObjParseOptionsFromJSON(json['parseOptions']),
         'text': json['text'],
     };
 }
@@ -83,7 +83,7 @@ export function ParseObjRequestToJSONTyped(value?: ParseObjRequest | null, ignor
 
     return {
         
-        'parseOptions': ObjParseOptionsInputToJSON(value['parseOptions']),
+        'parseOptions': ObjParseOptionsToJSON(value['parseOptions']),
         'text': value['text'],
     };
 }

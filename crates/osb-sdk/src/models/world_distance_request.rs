@@ -19,12 +19,12 @@ pub struct WorldDistanceRequest {
     pub distance: f64,
     /// The world to inspect.
     #[serde(rename = "world")]
-    pub world: Box<models::WorldInput>,
+    pub world: Box<models::World>,
 }
 
 impl WorldDistanceRequest {
     /// A world distance query (LOD/DOF).
-    pub fn new(distance: f64, world: models::WorldInput) -> WorldDistanceRequest {
+    pub fn new(distance: f64, world: models::World) -> WorldDistanceRequest {
         WorldDistanceRequest {
             distance,
             world: Box::new(world),

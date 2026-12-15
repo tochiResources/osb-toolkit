@@ -189,10 +189,10 @@ import {
     Mesh3dCreateRequestToJSON,
 } from '../models/Mesh3dCreateRequest';
 import {
-    type Node3dInput,
-    Node3dInputFromJSON,
-    Node3dInputToJSON,
-} from '../models/Node3dInput';
+    type Node3d,
+    Node3dFromJSON,
+    Node3dToJSON,
+} from '../models/Node3d';
 import {
     type OkResult,
     OkResultFromJSON,
@@ -234,6 +234,11 @@ import {
     ScalarResultToJSON,
 } from '../models/ScalarResult';
 import {
+    type Scene,
+    SceneFromJSON,
+    SceneToJSON,
+} from '../models/Scene';
+import {
     type SceneCameraValue,
     SceneCameraValueFromJSON,
     SceneCameraValueToJSON,
@@ -248,11 +253,6 @@ import {
     SceneGenerateRequestFromJSON,
     SceneGenerateRequestToJSON,
 } from '../models/SceneGenerateRequest';
-import {
-    type SceneInput,
-    SceneInputFromJSON,
-    SceneInputToJSON,
-} from '../models/SceneInput';
 import {
     type SceneListResult,
     SceneListResultFromJSON,
@@ -294,15 +294,15 @@ import {
     TimeRequestToJSON,
 } from '../models/TimeRequest';
 import {
+    type TimelineContext,
+    TimelineContextFromJSON,
+    TimelineContextToJSON,
+} from '../models/TimelineContext';
+import {
     type TimelineContextInfo,
     TimelineContextInfoFromJSON,
     TimelineContextInfoToJSON,
 } from '../models/TimelineContextInfo';
-import {
-    type TimelineContextInput,
-    TimelineContextInputFromJSON,
-    TimelineContextInputToJSON,
-} from '../models/TimelineContextInput';
 import {
     type TimingPointsResult,
     TimingPointsResultFromJSON,
@@ -324,15 +324,15 @@ import {
     Triangle3dCreateRequestToJSON,
 } from '../models/Triangle3dCreateRequest';
 import {
+    type World,
+    WorldFromJSON,
+    WorldToJSON,
+} from '../models/World';
+import {
     type WorldCreateRequest,
     WorldCreateRequestFromJSON,
     WorldCreateRequestToJSON,
 } from '../models/WorldCreateRequest';
-import {
-    type WorldInput,
-    WorldInputFromJSON,
-    WorldInputToJSON,
-} from '../models/WorldInput';
 
 export interface ApiGeneratorAPIActiveContextRequest {
     /**
@@ -1587,18 +1587,18 @@ export class GeneratorAPI extends runtime.BaseAPI {
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      */
-    protected async _createLineRaw(requestParameters: ApiGeneratorAPICreateLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _createLineRaw(requestParameters: ApiGeneratorAPICreateLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._createLineRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      */
-    async createLine(line3dCreateRequest: Line3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async createLine(line3dCreateRequest: Line3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._createLineRaw({ line3dCreateRequest: line3dCreateRequest }, initOverrides);
         return await response.value();
     }
@@ -1636,18 +1636,18 @@ export class GeneratorAPI extends runtime.BaseAPI {
      * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      */
-    protected async _createMeshRaw(requestParameters: ApiGeneratorAPICreateMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _createMeshRaw(requestParameters: ApiGeneratorAPICreateMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._createMeshRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      */
-    async createMesh(mesh3dCreateRequest: Mesh3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async createMesh(mesh3dCreateRequest: Mesh3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._createMeshRaw({ mesh3dCreateRequest: mesh3dCreateRequest }, initOverrides);
         return await response.value();
     }
@@ -1734,18 +1734,18 @@ export class GeneratorAPI extends runtime.BaseAPI {
      * Create an empty 2D or 3D scene value for building a baked storyboard.
      * Create an empty 2D or 3D scene value for building a baked storyboard.
      */
-    protected async _createSceneRaw(requestParameters: ApiGeneratorAPICreateSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneInput>> {
+    protected async _createSceneRaw(requestParameters: ApiGeneratorAPICreateSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene>> {
         const requestOptions = await this._createSceneRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => SceneInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => SceneFromJSON(jsonValue));
     }
 
     /**
      * Create an empty 2D or 3D scene value for building a baked storyboard.
      * Create an empty 2D or 3D scene value for building a baked storyboard.
      */
-    async createScene(sceneCreateRequest: SceneCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneInput> {
+    async createScene(sceneCreateRequest: SceneCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene> {
         const response = await this._createSceneRaw({ sceneCreateRequest: sceneCreateRequest }, initOverrides);
         return await response.value();
     }
@@ -1832,18 +1832,18 @@ export class GeneratorAPI extends runtime.BaseAPI {
      * Create a timeline context and append it to the runtime\'s world when one exists.
      * Create a timeline context and append it to the runtime\'s world when one exists.
      */
-    protected async _createTimelineRaw(requestParameters: ApiGeneratorAPICreateTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInput>> {
+    protected async _createTimelineRaw(requestParameters: ApiGeneratorAPICreateTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
         const requestOptions = await this._createTimelineRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
     }
 
     /**
      * Create a timeline context and append it to the runtime\'s world when one exists.
      * Create a timeline context and append it to the runtime\'s world when one exists.
      */
-    async createTimeline(generatorTimelineCreateRequest: GeneratorTimelineCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInput> {
+    async createTimeline(generatorTimelineCreateRequest: GeneratorTimelineCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
         const response = await this._createTimelineRaw({ generatorTimelineCreateRequest: generatorTimelineCreateRequest }, initOverrides);
         return await response.value();
     }
@@ -1881,18 +1881,18 @@ export class GeneratorAPI extends runtime.BaseAPI {
      * Create a 3D triangle node referencing a triangle texture.
      * Create a 3D triangle node referencing a triangle texture.
      */
-    protected async _createTriangleRaw(requestParameters: ApiGeneratorAPICreateTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _createTriangleRaw(requestParameters: ApiGeneratorAPICreateTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._createTriangleRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Create a 3D triangle node referencing a triangle texture.
      * Create a 3D triangle node referencing a triangle texture.
      */
-    async createTriangle(triangle3dCreateRequest: Triangle3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async createTriangle(triangle3dCreateRequest: Triangle3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._createTriangleRaw({ triangle3dCreateRequest: triangle3dCreateRequest }, initOverrides);
         return await response.value();
     }
@@ -1930,18 +1930,18 @@ export class GeneratorAPI extends runtime.BaseAPI {
      * Create the runtime\'s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      * Create the runtime\'s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      */
-    protected async _createWorldRaw(requestParameters: ApiGeneratorAPICreateWorldRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WorldInput>> {
+    protected async _createWorldRaw(requestParameters: ApiGeneratorAPICreateWorldRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
         const requestOptions = await this._createWorldRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => WorldFromJSON(jsonValue));
     }
 
     /**
      * Create the runtime\'s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      * Create the runtime\'s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      */
-    async createWorld(worldCreateRequest: WorldCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WorldInput> {
+    async createWorld(worldCreateRequest: WorldCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
         const response = await this._createWorldRaw({ worldCreateRequest: worldCreateRequest }, initOverrides);
         return await response.value();
     }
@@ -2361,18 +2361,18 @@ export class GeneratorAPI extends runtime.BaseAPI {
      * Find a created or scene-contained line node by index or name.
      * Find a created or scene-contained line node by index or name.
      */
-    protected async _getLineRaw(requestParameters: ApiGeneratorAPIGetLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _getLineRaw(requestParameters: ApiGeneratorAPIGetLineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._getLineRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Find a created or scene-contained line node by index or name.
      * Find a created or scene-contained line node by index or name.
      */
-    async getLine(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async getLine(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._getLineRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
         return await response.value();
     }
@@ -2459,18 +2459,18 @@ export class GeneratorAPI extends runtime.BaseAPI {
      * Find a created or scene-contained mesh node by index or name.
      * Find a created or scene-contained mesh node by index or name.
      */
-    protected async _getMeshRaw(requestParameters: ApiGeneratorAPIGetMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _getMeshRaw(requestParameters: ApiGeneratorAPIGetMeshRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._getMeshRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Find a created or scene-contained mesh node by index or name.
      * Find a created or scene-contained mesh node by index or name.
      */
-    async getMesh(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async getMesh(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._getMeshRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
         return await response.value();
     }
@@ -2557,18 +2557,18 @@ export class GeneratorAPI extends runtime.BaseAPI {
      * Find a generator scene by index or name.
      * Find a generator scene by index or name.
      */
-    protected async _getSceneRaw(requestParameters: ApiGeneratorAPIGetSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneInput>> {
+    protected async _getSceneRaw(requestParameters: ApiGeneratorAPIGetSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene>> {
         const requestOptions = await this._getSceneRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => SceneInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => SceneFromJSON(jsonValue));
     }
 
     /**
      * Find a generator scene by index or name.
      * Find a generator scene by index or name.
      */
-    async getScene(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneInput> {
+    async getScene(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene> {
         const response = await this._getSceneRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
         return await response.value();
     }
@@ -2655,18 +2655,18 @@ export class GeneratorAPI extends runtime.BaseAPI {
      * Find a created or scene-contained triangle node by index or name.
      * Find a created or scene-contained triangle node by index or name.
      */
-    protected async _getTriangleRaw(requestParameters: ApiGeneratorAPIGetTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _getTriangleRaw(requestParameters: ApiGeneratorAPIGetTriangleRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._getTriangleRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Find a created or scene-contained triangle node by index or name.
      * Find a created or scene-contained triangle node by index or name.
      */
-    async getTriangle(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async getTriangle(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._getTriangleRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
         return await response.value();
     }

@@ -22,7 +22,7 @@ var _ MappedNullable = &Object3dStateRequest{}
 // Object3dStateRequest A request to sample a 3D node.
 type Object3dStateRequest struct {
 	// The node to sample.
-	Node Node3dInput `json:"node"`
+	Node Node3d `json:"node"`
 	// The sample time in milliseconds.
 	Time float64 `json:"time"`
 }
@@ -33,7 +33,7 @@ type _Object3dStateRequest Object3dStateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewObject3dStateRequest(node Node3dInput, time float64) *Object3dStateRequest {
+func NewObject3dStateRequest(node Node3d, time float64) *Object3dStateRequest {
 	this := Object3dStateRequest{}
 	this.Node = node
 	this.Time = time
@@ -49,9 +49,9 @@ func NewObject3dStateRequestWithDefaults() *Object3dStateRequest {
 }
 
 // GetNode returns the Node field value
-func (o *Object3dStateRequest) GetNode() Node3dInput {
+func (o *Object3dStateRequest) GetNode() Node3d {
 	if o == nil {
-		var ret Node3dInput
+		var ret Node3d
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *Object3dStateRequest) GetNode() Node3dInput {
 
 // GetNodeOk returns a tuple with the Node field value
 // and a boolean to check if the value has been set.
-func (o *Object3dStateRequest) GetNodeOk() (*Node3dInput, bool) {
+func (o *Object3dStateRequest) GetNodeOk() (*Node3d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *Object3dStateRequest) GetNodeOk() (*Node3dInput, bool) {
 }
 
 // SetNode sets field value
-func (o *Object3dStateRequest) SetNode(v Node3dInput) {
+func (o *Object3dStateRequest) SetNode(v Node3d) {
 	o.Node = v
 }
 

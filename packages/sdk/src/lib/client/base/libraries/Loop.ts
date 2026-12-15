@@ -1,7 +1,7 @@
 import type { Configuration } from '../../../runtime';
 import type { LoopAPI } from '../../../api/LoopAPI';
 import type { LoopDetectResult } from '../../../models/LoopDetectResult';
-import type { LoopSampleInput } from '../../../models/LoopSampleInput';
+import type { LoopSample } from '../../../models/LoopSample';
 import type { LoopDetectOptions } from '../../options';
 import { isLoopDetectOptions } from '../../options';
 
@@ -29,7 +29,7 @@ export class Loop {
      *
      * @returns The detected loop period, if any
      */
-    static async detect(maxPeriod: number, minPeriod: number, samples: LoopSampleInput[], tolerance: number): Promise<LoopDetectResult>;
+    static async detect(maxPeriod: number, minPeriod: number, samples: LoopSample[], tolerance: number): Promise<LoopDetectResult>;
     /**
      * Detect a repeating loop period in a channel or sample sequence.
      *
@@ -45,7 +45,7 @@ export class Loop {
      *
      * @returns The detected loop period, if any
      */
-    static async detect(optionsOrMaxPeriod?: LoopDetectOptions | number, minPeriod?: number, samples?: LoopSampleInput[], tolerance?: number): Promise<LoopDetectResult> {
+    static async detect(optionsOrMaxPeriod?: LoopDetectOptions | number, minPeriod?: number, samples?: LoopSample[], tolerance?: number): Promise<LoopDetectResult> {
         const options: LoopDetectOptions = isLoopDetectOptions(optionsOrMaxPeriod)
             ? optionsOrMaxPeriod
             : ({ maxPeriod: optionsOrMaxPeriod, minPeriod: minPeriod, samples: samples, tolerance: tolerance } as LoopDetectOptions);

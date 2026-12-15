@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 from ....api.camera3d_api import Camera3dAPI
+from ....models.camera3d import Camera3d
 from ....models.camera3d_create_request import Camera3dCreateRequest
-from ....models.camera3d_input import Camera3dInput
 from ....models.camera3d_kind import Camera3dKind
 from ....models.camera3d_linearize_z_request import Camera3dLinearizeZRequest
 from ....models.camera3d_opacity_at_request import Camera3dOpacityAtRequest
@@ -32,7 +32,7 @@ class Camera3d:
 
     @overload
     @classmethod
-    def create(cls) -> Camera3dInput:
+    def create(cls) -> Camera3d:
         """Create an empty 3D camera value of the requested kind.
 
         Returns:
@@ -42,7 +42,7 @@ class Camera3d:
 
     @overload
     @classmethod
-    def create(cls, kind: Optional[Camera3dKind]) -> Camera3dInput:
+    def create(cls, kind: Optional[Camera3dKind]) -> Camera3d:
         """Create an empty 3D camera value of the requested kind.
 
         Args:
@@ -55,7 +55,7 @@ class Camera3d:
 
     @overload
     @classmethod
-    def create(cls, options: Camera3dCreateOptions) -> Camera3dInput:
+    def create(cls, options: Camera3dCreateOptions) -> Camera3d:
         """Create an empty 3D camera value of the requested kind.
 
         Args:
@@ -67,7 +67,7 @@ class Camera3d:
         ...
 
     @classmethod
-    def create(cls, *args: object, **kwargs: object) -> Camera3dInput:
+    def create(cls, *args: object, **kwargs: object) -> Camera3d:
         """Create an empty 3D camera value of the requested kind.
 
         Returns:
@@ -152,7 +152,7 @@ class Camera3d:
 
     @overload
     @classmethod
-    def state_at(cls, camera: Camera3dInput, time: float) -> Camera3dState:
+    def state_at(cls, camera: Camera3d, time: float) -> Camera3dState:
         """Sample a 3D camera's projection and view state at a time.
 
         Args:

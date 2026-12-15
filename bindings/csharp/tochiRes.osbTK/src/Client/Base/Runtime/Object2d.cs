@@ -26,7 +26,7 @@ public class Object2d
     /// <param name="Child">The child to append.</param>
     /// <param name="Node">The node to update.</param>
     /// <returns>The updated 2D node</returns>
-    public static Model.Node2dInput AddChild(Model.Node2dInput Child, Model.Node2dInput Node) =>
+    public static Model.Node2d AddChild(Model.Node2d Child, Model.Node2d Node) =>
         AddChild(new Node2dAddChildOptions { Child = Child, Node = Node });
 
     /// <summary>
@@ -34,7 +34,7 @@ public class Object2d
     /// </summary>
     /// <param name="options">Append a child node to a 2D group node and return the updated node.</param>
     /// <returns>The updated 2D node</returns>
-    public static Model.Node2dInput AddChild(Node2dAddChildOptions options) => Api.AddChild(new Model.Node2dAddChildRequest(options.Child, options.Node));
+    public static Model.Node2d AddChild(Node2dAddChildOptions options) => Api.AddChild(new Model.Node2dAddChildRequest(options.Child, options.Node));
 
     /// <summary>
     /// Sample a 2D object node's transform, opacity and color state at a time.
@@ -42,7 +42,7 @@ public class Object2d
     /// <param name="Node">The node to sample.</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>The sampled 2D object state</returns>
-    public static Model.Object2dState StateAt(Model.Node2dInput Node, double Time) =>
+    public static Model.Object2dState StateAt(Model.Node2d Node, double Time) =>
         StateAt(new Object2dStateOptions { Node = Node, Time = Time });
 
     /// <summary>

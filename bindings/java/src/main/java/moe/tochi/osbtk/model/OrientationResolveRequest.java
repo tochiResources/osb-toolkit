@@ -21,8 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.ProjectionContextInput;
-import moe.tochi.osbtk.model.SpriteOrientationInput;
+import moe.tochi.osbtk.model.ProjectionContext;
+import moe.tochi.osbtk.model.SpriteOrientation;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -56,17 +56,17 @@ public class OrientationResolveRequest {
   public static final String SERIALIZED_NAME_CONTEXT = "context";
   @SerializedName(SERIALIZED_NAME_CONTEXT)
   @javax.annotation.Nonnull
-  private ProjectionContextInput context;
+  private ProjectionContext context;
 
   public static final String SERIALIZED_NAME_ORIENTATION = "orientation";
   @SerializedName(SERIALIZED_NAME_ORIENTATION)
   @javax.annotation.Nonnull
-  private SpriteOrientationInput orientation;
+  private SpriteOrientation orientation;
 
   public OrientationResolveRequest() {
   }
 
-  public OrientationResolveRequest context(@javax.annotation.Nonnull ProjectionContextInput context) {
+  public OrientationResolveRequest context(@javax.annotation.Nonnull ProjectionContext context) {
     this.context = context;
     return this;
   }
@@ -76,16 +76,16 @@ public class OrientationResolveRequest {
    * @return context
    */
   @javax.annotation.Nonnull
-  public ProjectionContextInput getContext() {
+  public ProjectionContext getContext() {
     return context;
   }
 
-  public void setContext(@javax.annotation.Nonnull ProjectionContextInput context) {
+  public void setContext(@javax.annotation.Nonnull ProjectionContext context) {
     this.context = context;
   }
 
 
-  public OrientationResolveRequest orientation(@javax.annotation.Nonnull SpriteOrientationInput orientation) {
+  public OrientationResolveRequest orientation(@javax.annotation.Nonnull SpriteOrientation orientation) {
     this.orientation = orientation;
     return this;
   }
@@ -95,11 +95,11 @@ public class OrientationResolveRequest {
    * @return orientation
    */
   @javax.annotation.Nonnull
-  public SpriteOrientationInput getOrientation() {
+  public SpriteOrientation getOrientation() {
     return orientation;
   }
 
-  public void setOrientation(@javax.annotation.Nonnull SpriteOrientationInput orientation) {
+  public void setOrientation(@javax.annotation.Nonnull SpriteOrientation orientation) {
     this.orientation = orientation;
   }
 
@@ -182,9 +182,9 @@ public class OrientationResolveRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `context`
-      ProjectionContextInput.validateJsonElement(jsonObj.get("context"));
+      ProjectionContext.validateJsonElement(jsonObj.get("context"));
       // validate the required field `orientation`
-      SpriteOrientationInput.validateJsonElement(jsonObj.get("orientation"));
+      SpriteOrientation.validateJsonElement(jsonObj.get("orientation"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

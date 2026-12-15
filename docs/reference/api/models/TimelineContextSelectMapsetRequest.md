@@ -6,7 +6,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **name** | **String** | The mapset name to activate. | [default to null] |
-| **timeline** | [**TimelineContextInput**](TimelineContextInput.md) | The timeline to update. | [default to null] |
+| **timeline** | [**TimelineContext**](TimelineContext.md) | The timeline to update. | [default to null] |
 
 
 

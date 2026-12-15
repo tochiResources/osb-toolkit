@@ -6,9 +6,9 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.OrientationAPI;
 import moe.tochi.osbtk.model.OrientationResolveRequest;
-import moe.tochi.osbtk.model.ProjectionContextInput;
+import moe.tochi.osbtk.model.ProjectionContext;
 import moe.tochi.osbtk.model.ResolvedSpriteOutput;
-import moe.tochi.osbtk.model.SpriteOrientationInput;
+import moe.tochi.osbtk.model.SpriteOrientation;
 import moe.tochi.osbtk.client.OrientationResolveOptions;
 import java.util.List;
 
@@ -42,7 +42,7 @@ public class Orientation {
      *
      * @return The resolved screen rotation and scale
      */
-    public static moe.tochi.osbtk.model.ResolvedSpriteOutput resolve(ProjectionContextInput context, SpriteOrientationInput orientation) throws ApiException {
+    public static moe.tochi.osbtk.model.ResolvedSpriteOutput resolve(ProjectionContext context, SpriteOrientation orientation) throws ApiException {
         return resolve(OrientationResolveOptions.builder().context(context).orientation(orientation).build());
     }
 

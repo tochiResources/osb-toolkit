@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.TimelineContextInput;
+import moe.tochi.osbtk.model.TimelineContext;
 import java.util.List;
 
 /**
@@ -10,7 +10,7 @@ public final class TimelineContextOptions {
     /**
      * The timeline to inspect.
      */
-    public final TimelineContextInput timeline;
+    public final TimelineContext timeline;
 
     private TimelineContextOptions(Builder builder) {
         this.timeline = builder.timeline;
@@ -29,12 +29,12 @@ public final class TimelineContextOptions {
      * Builder for {@link TimelineContextOptions}.
      */
     public static final class Builder {
-        private TimelineContextInput timeline;
+        private TimelineContext timeline;
 
         /**
          * The timeline to inspect.
          */
-        public Builder timeline(TimelineContextInput value) {
+        public Builder timeline(TimelineContext value) {
             this.timeline = value;
             return this;
         }

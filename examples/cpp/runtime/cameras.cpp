@@ -25,7 +25,7 @@ int main() {
         rotation.keys.push_back(keyframe(0.0, {0.0}));
         osbtk::osb_client::Channel2d anchor;
         anchor.keys.push_back(keyframe(0.0, {0.0, 0.0}));
-        osbtk::osb_client::Camera2dInput camera2d;
+        osbtk::osb_client::Camera2dModel camera2d;
         camera2d.position = position;
         camera2d.zoom = zoom;
         camera2d.rotation = rotation;
@@ -39,7 +39,7 @@ int main() {
         // request and sample with the equivalent default camera input.
         const osbtk::sdk::Json camera3d_value =
             examples::raw_call(lib, "Camera3d.create", "{}");
-        osbtk::osb_client::Camera3dInput camera3d;
+        osbtk::osb_client::Camera3dModel camera3d;
         osbtk::osb_client::Camera3dStateOptions camera3d_options;
         camera3d_options.camera = camera3d;
         camera3d_options.time = 0.0;

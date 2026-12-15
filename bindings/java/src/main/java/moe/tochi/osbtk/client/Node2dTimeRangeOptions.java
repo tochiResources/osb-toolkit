@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Node2dInput;
+import moe.tochi.osbtk.model.Node2d;
 import java.util.List;
 
 /**
@@ -10,7 +10,7 @@ public final class Node2dTimeRangeOptions {
     /**
      * The node to inspect.
      */
-    public final Node2dInput node;
+    public final Node2d node;
 
     private Node2dTimeRangeOptions(Builder builder) {
         this.node = builder.node;
@@ -29,12 +29,12 @@ public final class Node2dTimeRangeOptions {
      * Builder for {@link Node2dTimeRangeOptions}.
      */
     public static final class Builder {
-        private Node2dInput node;
+        private Node2d node;
 
         /**
          * The node to inspect.
          */
-        public Builder node(Node2dInput value) {
+        public Builder node(Node2d value) {
             this.node = value;
             return this;
         }

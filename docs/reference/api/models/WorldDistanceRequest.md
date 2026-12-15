@@ -6,7 +6,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **distance** | **Double** | The distance in world units. | [default to null] |
-| **world** | [**WorldInput**](WorldInput.md) | The world to inspect. | [default to null] |
+| **world** | [**World**](World.md) | The world to inspect. | [default to null] |
 
 
 

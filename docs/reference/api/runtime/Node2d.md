@@ -13,8 +13,8 @@ unwrapped into ordinary values.
 Append a child node to a 2D group node and return the updated node.
 
 ```ts
-static addChild(child: Node2dInput, node: Node2dInput): Node2dInput
-static addChild(options: Node2dAddChildOptions): Node2dInput
+static addChild(child: Node2d, node: Node2d): Node2dModel
+static addChild(options: Node2dAddChildOptions): Node2dModel
 ```
 
 **Options — `Node2dAddChildOptions`**
@@ -23,18 +23,18 @@ Append a child node to a 2D group node and return the updated node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `child` | `Node2dInput` | yes | The child to append. |
-| `node` | `Node2dInput` | yes | The node to update. |
+| `child` | `Node2d` | yes | The child to append. |
+| `node` | `Node2d` | yes | The node to update. |
 
 ### `create`
 
 Create an empty 2D group node with an optional name and layer.
 
 ```ts
-static create(): Node2dInput
-static create(layer: OsbLayer | null): Node2dInput
-static create(layer: OsbLayer | null, name: string | null): Node2dInput
-static create(options: Node2dCreateOptions): Node2dInput
+static create(): Node2dModel
+static create(layer: OsbLayer | null): Node2dModel
+static create(layer: OsbLayer | null, name: string | null): Node2dModel
+static create(options: Node2dCreateOptions): Node2dModel
 ```
 
 **Options — `Node2dCreateOptions`**
@@ -51,7 +51,7 @@ Create an empty 2D group node with an optional name and layer.
 Return the 2D node subtree's keyframed time span.
 
 ```ts
-static timeRange(node: Node2dInput): TimeRangeResult
+static timeRange(node: Node2d): TimeRangeResult
 static timeRange(options: Node2dTimeRangeOptions): TimeRangeResult
 ```
 
@@ -61,4 +61,4 @@ Return the 2D node subtree's keyframed time span.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `node` | `Node2dInput` | yes | The node to inspect. |
+| `node` | `Node2d` | yes | The node to inspect. |

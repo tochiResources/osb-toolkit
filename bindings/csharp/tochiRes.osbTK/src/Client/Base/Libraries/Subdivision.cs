@@ -28,7 +28,7 @@ public class Subdivision
     /// <param name="Context">The projected sprite context.</param>
     /// <param name="Projection">The subdivision strategy.</param>
     /// <returns>The subdivision cells</returns>
-    public static Model.SubdivisionResult Sprite(List<double> Anchor, Model.Vector2 BitmapSize, Model.ProjectionContextInput Context, Model.SpriteProjectionInput Projection) =>
+    public static Model.SubdivisionResult Sprite(List<double> Anchor, Model.Vector2 BitmapSize, Model.ProjectionContext Context, Model.SpriteProjection Projection) =>
         Sprite(new SubdivisionOptions { Anchor = Anchor, BitmapSize = BitmapSize, Context = Context, Projection = Projection });
 
     /// <summary>

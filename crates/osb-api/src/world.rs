@@ -12,13 +12,13 @@ use utoipa::ToSchema;
 
 use crate::mapset::Beatmap;
 use crate::math::Vector3;
-use crate::scene_ops::{SceneCameraValue, SceneInput, SceneKind};
-use crate::storyboarding3d::BakeOptionsInput;
+use crate::scene_ops::{Scene, SceneCameraValue, SceneKind};
+use crate::storyboarding3d::BakeOptions;
 
 /// Configuration for the world's initial space.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct WorldSpaceInput {
+pub struct WorldSpace {
     /// The uniform world/scene scale factor (default `20`, expected `10..=50`).
     #[serde(default)]
     pub scale: Option<f64>,
@@ -101,7 +101,7 @@ pub struct WorldDofResult {
 /// A mapset assigned to a timeline: a named group of `.osu` difficulties.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct MapsetInput {
+pub struct Mapset {
     /// The mapset name used for assignment and selection.
     pub name: String,
     /// The `.osu` difficulties in this mapset.
@@ -114,7 +114,7 @@ pub struct MapsetInput {
 /// context queries.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct TimelineContextInput {
+pub struct TimelineContext {
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
@@ -133,10 +133,10 @@ pub struct TimelineContextInput {
     /// Scenes hosted by the timeline.
     #[serde(default)]
     #[schema(no_recursion)]
-    pub scenes: Vec<SceneInput>,
+    pub scenes: Vec<Scene>,
     /// Mapsets assigned to the timeline.
     #[serde(default)]
-    pub mapsets: Vec<MapsetInput>,
+    pub mapsets: Vec<Mapset>,
     /// The selected mapset name.
     #[serde(default)]
     pub active_mapset: Option<String>,
@@ -149,22 +149,22 @@ pub struct TimelineContextInput {
 /// timelines.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct WorldInput {
+pub struct World {
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
     /// The world space configuration.
     #[serde(default)]
-    pub space: Option<WorldSpaceInput>,
+    pub space: Option<WorldSpace>,
     /// Scenes hosted by the world.
     #[serde(default)]
-    pub scenes: Vec<SceneInput>,
+    pub scenes: Vec<Scene>,
     /// Cameras hosted by the world.
     #[serde(default)]
     pub cameras: Vec<SceneCameraValue>,
     /// Timelines hosted by the world.
     #[serde(default)]
-    pub timelines: Vec<TimelineContextInput>,
+    pub timelines: Vec<TimelineContext>,
     /// The world's start time in milliseconds.
     #[serde(default)]
     pub start_time: Option<f64>,
@@ -229,7 +229,7 @@ pub struct TimelineContextInfo {
 pub struct OptionalWorldResult {
     /// The generator's world, if one was created.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub world: Option<WorldInput>,
+    pub world: Option<World>,
 }
 
 /// A list of scenes stored in the generator runtime or a world.
@@ -237,7 +237,7 @@ pub struct OptionalWorldResult {
 #[serde(rename_all = "camelCase")]
 pub struct SceneListResult {
     /// The scenes.
-    pub scenes: Vec<SceneInput>,
+    pub scenes: Vec<Scene>,
     /// The scene count.
     pub count: usize,
 }
@@ -260,7 +260,7 @@ pub struct WorldCreateRequest {
     pub name: Option<String>,
     /// The world space configuration.
     #[serde(default)]
-    pub space: Option<WorldSpaceInput>,
+    pub space: Option<WorldSpace>,
     /// Optionally create an initial empty scene of this dimension in the world.
     #[serde(default)]
     pub kind: Option<SceneKind>,
@@ -270,16 +270,16 @@ pub struct WorldCreateRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct WorldAddSceneRequest {
     /// The world to update.
-    pub world: WorldInput,
+    pub world: World,
     /// The scene to add.
-    pub scene: SceneInput,
+    pub scene: Scene,
 }
 
 /// Wire request for `World.addCamera` with its payload fields.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct WorldAddCameraRequest {
     /// The world to update.
-    pub world: WorldInput,
+    pub world: World,
     /// The camera to add.
     pub camera: SceneCameraValue,
 }
@@ -288,16 +288,16 @@ pub struct WorldAddCameraRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct WorldAddTimelineRequest {
     /// The world to update.
-    pub world: WorldInput,
+    pub world: World,
     /// The timeline to add.
-    pub timeline: TimelineContextInput,
+    pub timeline: TimelineContext,
 }
 
 /// A world inspection request.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct WorldRequest {
     /// The world to inspect.
-    pub world: WorldInput,
+    pub world: World,
 }
 
 /// A world active-selection query at a time.
@@ -305,7 +305,7 @@ pub struct WorldRequest {
 #[serde(rename_all = "camelCase")]
 pub struct WorldTimeRequest {
     /// The world to inspect.
-    pub world: WorldInput,
+    pub world: World,
     /// The query time in milliseconds (any time when omitted).
     #[serde(default)]
     pub time: Option<f64>,
@@ -315,7 +315,7 @@ pub struct WorldTimeRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct WorldDistanceRequest {
     /// The world to inspect.
-    pub world: WorldInput,
+    pub world: World,
     /// The distance in world units.
     pub distance: f64,
 }
@@ -325,28 +325,28 @@ pub struct WorldDistanceRequest {
 #[serde(rename_all = "camelCase")]
 pub struct WorldGenerateRequest {
     /// The world to bake.
-    pub world: WorldInput,
+    pub world: World,
     /// The bake options.
     #[serde(default)]
-    pub options: BakeOptionsInput,
+    pub options: BakeOptions,
 }
 
 /// Wire request for `Scene2d.addCamera` with its payload fields.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Scene2dAddCameraRequest {
     /// The scene to update.
-    pub scene: crate::storyboarding2d::Scene2dInput,
+    pub scene: crate::storyboarding2d::Scene2d,
     /// The camera to add.
-    pub camera: crate::storyboarding2d::Camera2dInput,
+    pub camera: crate::storyboarding2d::Camera2d,
 }
 
 /// Wire request for `Scene2d.addTimeline` with its payload fields.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Scene2dAddTimelineRequest {
     /// The scene to update.
-    pub scene: crate::storyboarding2d::Scene2dInput,
+    pub scene: crate::storyboarding2d::Scene2d,
     /// The timeline to add.
-    pub timeline: TimelineContextInput,
+    pub timeline: TimelineContext,
 }
 
 /// Wire request for `Scene2d.activeCamera` with its payload fields.
@@ -354,7 +354,7 @@ pub struct Scene2dAddTimelineRequest {
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dActiveCameraRequest {
     /// The scene to inspect.
-    pub scene: crate::storyboarding2d::Scene2dInput,
+    pub scene: crate::storyboarding2d::Scene2d,
     /// The query time in milliseconds (any time when omitted).
     #[serde(default)]
     pub time: Option<f64>,
@@ -364,18 +364,18 @@ pub struct Scene2dActiveCameraRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Scene3dAddCameraRequest {
     /// The scene to update.
-    pub scene: crate::storyboarding3d::Scene3dInput,
+    pub scene: crate::storyboarding3d::Scene3d,
     /// The camera to add.
-    pub camera: crate::storyboarding3d::Camera3dInput,
+    pub camera: crate::storyboarding3d::Camera3d,
 }
 
 /// Wire request for `Scene3d.addTimeline` with its payload fields.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Scene3dAddTimelineRequest {
     /// The scene to update.
-    pub scene: crate::storyboarding3d::Scene3dInput,
+    pub scene: crate::storyboarding3d::Scene3d,
     /// The timeline to add.
-    pub timeline: TimelineContextInput,
+    pub timeline: TimelineContext,
 }
 
 /// Wire request for `Scene3d.activeCamera` with its payload fields.
@@ -383,7 +383,7 @@ pub struct Scene3dAddTimelineRequest {
 #[serde(rename_all = "camelCase")]
 pub struct Scene3dActiveCameraRequest {
     /// The scene to inspect.
-    pub scene: crate::storyboarding3d::Scene3dInput,
+    pub scene: crate::storyboarding3d::Scene3d,
     /// The query time in milliseconds (any time when omitted).
     #[serde(default)]
     pub time: Option<f64>,
@@ -411,14 +411,14 @@ pub struct TimelineContextCreateRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct TimelineContextRequest {
     /// The timeline to inspect.
-    pub timeline: TimelineContextInput,
+    pub timeline: TimelineContext,
 }
 
 /// Wire request for `TimelineContext.addCamera` with its payload fields.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct TimelineContextAddCameraRequest {
     /// The timeline to update.
-    pub timeline: TimelineContextInput,
+    pub timeline: TimelineContext,
     /// The camera to add.
     pub camera: SceneCameraValue,
 }
@@ -427,9 +427,9 @@ pub struct TimelineContextAddCameraRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct TimelineContextAddSceneRequest {
     /// The timeline to update.
-    pub timeline: TimelineContextInput,
+    pub timeline: TimelineContext,
     /// The scene to add.
-    pub scene: SceneInput,
+    pub scene: Scene,
 }
 
 /// Wire request for `TimelineContext.assignMapset` with its payload fields.
@@ -437,9 +437,9 @@ pub struct TimelineContextAddSceneRequest {
 #[serde(rename_all = "camelCase")]
 pub struct TimelineContextAssignMapsetRequest {
     /// The timeline to update.
-    pub timeline: TimelineContextInput,
+    pub timeline: TimelineContext,
     /// The mapset to assign (replaces a same-named mapset).
-    pub mapset: MapsetInput,
+    pub mapset: Mapset,
     /// Whether to select the newly assigned mapset (default `true`).
     #[serde(default)]
     pub select: Option<bool>,
@@ -450,7 +450,7 @@ pub struct TimelineContextAssignMapsetRequest {
 #[serde(rename_all = "camelCase")]
 pub struct TimelineContextAssignDifficultyRequest {
     /// The timeline to update.
-    pub timeline: TimelineContextInput,
+    pub timeline: TimelineContext,
     /// The target mapset name (defaults to the active mapset).
     #[serde(default)]
     pub mapset: Option<String>,
@@ -465,7 +465,7 @@ pub struct TimelineContextAssignDifficultyRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct TimelineContextSelectMapsetRequest {
     /// The timeline to update.
-    pub timeline: TimelineContextInput,
+    pub timeline: TimelineContext,
     /// The mapset name to activate.
     pub name: String,
 }
@@ -475,7 +475,7 @@ pub struct TimelineContextSelectMapsetRequest {
 #[serde(rename_all = "camelCase")]
 pub struct TimelineContextSelectDifficultyRequest {
     /// The timeline to update.
-    pub timeline: TimelineContextInput,
+    pub timeline: TimelineContext,
     /// The mapset name (defaults to the active mapset).
     #[serde(default)]
     pub mapset: Option<String>,
@@ -488,7 +488,7 @@ pub struct TimelineContextSelectDifficultyRequest {
 #[serde(rename_all = "camelCase")]
 pub struct TimelineContextTimeRequest {
     /// The timeline to inspect.
-    pub timeline: TimelineContextInput,
+    pub timeline: TimelineContext,
     /// The time in milliseconds used for the BPM sample (default `0`).
     #[serde(default)]
     pub time: Option<f64>,
@@ -526,7 +526,7 @@ pub struct GeneratorAssignMapsetRequest {
     #[serde(default)]
     pub timeline: Option<usize>,
     /// The mapset to assign.
-    pub mapset: MapsetInput,
+    pub mapset: Mapset,
     /// Whether to activate the mapset (default `true`).
     #[serde(default)]
     pub select: Option<bool>,

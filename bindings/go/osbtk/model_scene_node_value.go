@@ -20,9 +20,9 @@ var _ MappedNullable = &SceneNodeValue{}
 // SceneNodeValue A 2D-or-3D node value returned by the common generator factories.
 type SceneNodeValue struct {
 	// A 2D node.
-	Node2d NullableNode2dInput `json:"node2d,omitempty"`
+	Node2d NullableNode2d `json:"node2d,omitempty"`
 	// A 3D node.
-	Node3d NullableNode3dInput `json:"node3d,omitempty"`
+	Node3d NullableNode3d `json:"node3d,omitempty"`
 }
 
 // NewSceneNodeValue instantiates a new SceneNodeValue object
@@ -43,9 +43,9 @@ func NewSceneNodeValueWithDefaults() *SceneNodeValue {
 }
 
 // GetNode2d returns the Node2d field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SceneNodeValue) GetNode2d() Node2dInput {
+func (o *SceneNodeValue) GetNode2d() Node2d {
 	if o == nil || IsNil(o.Node2d.Get()) {
-		var ret Node2dInput
+		var ret Node2d
 		return ret
 	}
 	return *o.Node2d.Get()
@@ -54,7 +54,7 @@ func (o *SceneNodeValue) GetNode2d() Node2dInput {
 // GetNode2dOk returns a tuple with the Node2d field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SceneNodeValue) GetNode2dOk() (*Node2dInput, bool) {
+func (o *SceneNodeValue) GetNode2dOk() (*Node2d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -70,8 +70,8 @@ func (o *SceneNodeValue) HasNode2d() bool {
 	return false
 }
 
-// SetNode2d gets a reference to the given NullableNode2dInput and assigns it to the Node2d field.
-func (o *SceneNodeValue) SetNode2d(v Node2dInput) {
+// SetNode2d gets a reference to the given NullableNode2d and assigns it to the Node2d field.
+func (o *SceneNodeValue) SetNode2d(v Node2d) {
 	o.Node2d.Set(&v)
 }
 
@@ -86,9 +86,9 @@ func (o *SceneNodeValue) UnsetNode2d() {
 }
 
 // GetNode3d returns the Node3d field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SceneNodeValue) GetNode3d() Node3dInput {
+func (o *SceneNodeValue) GetNode3d() Node3d {
 	if o == nil || IsNil(o.Node3d.Get()) {
-		var ret Node3dInput
+		var ret Node3d
 		return ret
 	}
 	return *o.Node3d.Get()
@@ -97,7 +97,7 @@ func (o *SceneNodeValue) GetNode3d() Node3dInput {
 // GetNode3dOk returns a tuple with the Node3d field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SceneNodeValue) GetNode3dOk() (*Node3dInput, bool) {
+func (o *SceneNodeValue) GetNode3dOk() (*Node3d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -113,8 +113,8 @@ func (o *SceneNodeValue) HasNode3d() bool {
 	return false
 }
 
-// SetNode3d gets a reference to the given NullableNode3dInput and assigns it to the Node3d field.
-func (o *SceneNodeValue) SetNode3d(v Node3dInput) {
+// SetNode3d gets a reference to the given NullableNode3d and assigns it to the Node3d field.
+func (o *SceneNodeValue) SetNode3d(v Node3d) {
 	o.Node3d.Set(&v)
 }
 

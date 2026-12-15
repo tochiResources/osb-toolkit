@@ -1,7 +1,7 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.GlyphAtlasInput;
-import moe.tochi.osbtk.model.TextOptionsInput;
+import moe.tochi.osbtk.model.GlyphAtlas;
+import moe.tochi.osbtk.model.TextOptions;
 import java.util.List;
 
 /**
@@ -11,11 +11,11 @@ public final class TextLayoutOptions {
     /**
      * The glyph atlas.
      */
-    public final GlyphAtlasInput atlas;
+    public final GlyphAtlas atlas;
     /**
      * The layout options.
      */
-    public final TextOptionsInput layoutOptions;
+    public final TextOptions layoutOptions;
     /**
      * The text.
      */
@@ -40,14 +40,14 @@ public final class TextLayoutOptions {
      * Builder for {@link TextLayoutOptions}.
      */
     public static final class Builder {
-        private GlyphAtlasInput atlas;
-        private TextOptionsInput layoutOptions;
+        private GlyphAtlas atlas;
+        private TextOptions layoutOptions;
         private String text;
 
         /**
          * The glyph atlas.
          */
-        public Builder atlas(GlyphAtlasInput value) {
+        public Builder atlas(GlyphAtlas value) {
             this.atlas = value;
             return this;
         }
@@ -55,7 +55,7 @@ public final class TextLayoutOptions {
         /**
          * The layout options.
          */
-        public Builder layoutOptions(TextOptionsInput value) {
+        public Builder layoutOptions(TextOptions value) {
             this.layoutOptions = value;
             return this;
         }

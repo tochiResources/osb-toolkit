@@ -1,17 +1,17 @@
 import type { Configuration } from '../../../runtime';
 import type { WorldAPI } from '../../../api/WorldAPI';
 import type { ActiveItemResult } from '../../../models/ActiveItemResult';
-import type { BakeOptionsInput } from '../../../models/BakeOptionsInput';
+import type { BakeOptions } from '../../../models/BakeOptions';
 import type { LodSampleResult } from '../../../models/LodSampleResult';
+import type { Scene } from '../../../models/Scene';
 import type { SceneCameraValue } from '../../../models/SceneCameraValue';
-import type { SceneInput } from '../../../models/SceneInput';
 import type { SceneKind } from '../../../models/SceneKind';
 import type { Storyboard } from '../../../models/Storyboard';
 import type { TimeRangeResult } from '../../../models/TimeRangeResult';
-import type { TimelineContextInput } from '../../../models/TimelineContextInput';
+import type { TimelineContext } from '../../../models/TimelineContext';
+import type { World as WorldModel } from '../../../models/World';
 import type { WorldDofResult } from '../../../models/WorldDofResult';
-import type { WorldInput } from '../../../models/WorldInput';
-import type { WorldSpaceInput } from '../../../models/WorldSpaceInput';
+import type { WorldSpace } from '../../../models/WorldSpace';
 import type { WorldSpaceResult } from '../../../models/WorldSpaceResult';
 import type { WorldAddCameraOptions, WorldAddSceneOptions, WorldAddTimelineOptions, WorldCreateOptions, WorldDistanceOptions, WorldGenerateOptions, WorldOptions, WorldTimeOptions } from '../../options';
 import { isWorldAddCameraOptions, isWorldAddSceneOptions, isWorldAddTimelineOptions, isWorldCreateOptions, isWorldDistanceOptions, isWorldGenerateOptions, isWorldOptions, isWorldTimeOptions } from '../../options';
@@ -37,7 +37,7 @@ export class World {
      *
      * @returns The active world camera selection
      */
-    static async activeCamera(world: WorldInput): Promise<ActiveItemResult>;
+    static async activeCamera(world: WorldModel): Promise<ActiveItemResult>;
     /**
      * Select the active world camera: the active-command camera with the largest index.
      *
@@ -46,7 +46,7 @@ export class World {
      *
      * @returns The active world camera selection
      */
-    static async activeCamera(world: WorldInput, time: number | null): Promise<ActiveItemResult>;
+    static async activeCamera(world: WorldModel, time: number | null): Promise<ActiveItemResult>;
     /**
      * Select the active world camera: the active-command camera with the largest index.
      *
@@ -62,7 +62,7 @@ export class World {
      *
      * @returns The active world camera selection
      */
-    static async activeCamera(optionsOrWorld?: WorldTimeOptions | WorldInput, time?: number | null): Promise<ActiveItemResult> {
+    static async activeCamera(optionsOrWorld?: WorldTimeOptions | WorldModel, time?: number | null): Promise<ActiveItemResult> {
         const options: WorldTimeOptions = isWorldTimeOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld, time: time } as WorldTimeOptions);
@@ -76,7 +76,7 @@ export class World {
      *
      * @returns The active world scene selection
      */
-    static async activeScene(world: WorldInput): Promise<ActiveItemResult>;
+    static async activeScene(world: WorldModel): Promise<ActiveItemResult>;
     /**
      * Select the active world scene: the active-command scene with the largest index.
      *
@@ -85,7 +85,7 @@ export class World {
      *
      * @returns The active world scene selection
      */
-    static async activeScene(world: WorldInput, time: number | null): Promise<ActiveItemResult>;
+    static async activeScene(world: WorldModel, time: number | null): Promise<ActiveItemResult>;
     /**
      * Select the active world scene: the active-command scene with the largest index.
      *
@@ -101,7 +101,7 @@ export class World {
      *
      * @returns The active world scene selection
      */
-    static async activeScene(optionsOrWorld?: WorldTimeOptions | WorldInput, time?: number | null): Promise<ActiveItemResult> {
+    static async activeScene(optionsOrWorld?: WorldTimeOptions | WorldModel, time?: number | null): Promise<ActiveItemResult> {
         const options: WorldTimeOptions = isWorldTimeOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld, time: time } as WorldTimeOptions);
@@ -115,7 +115,7 @@ export class World {
      *
      * @returns The active world timeline selection
      */
-    static async activeTimeline(world: WorldInput): Promise<ActiveItemResult>;
+    static async activeTimeline(world: WorldModel): Promise<ActiveItemResult>;
     /**
      * Select the active world timeline: the active-command timeline with the largest index.
      *
@@ -124,7 +124,7 @@ export class World {
      *
      * @returns The active world timeline selection
      */
-    static async activeTimeline(world: WorldInput, time: number | null): Promise<ActiveItemResult>;
+    static async activeTimeline(world: WorldModel, time: number | null): Promise<ActiveItemResult>;
     /**
      * Select the active world timeline: the active-command timeline with the largest index.
      *
@@ -140,7 +140,7 @@ export class World {
      *
      * @returns The active world timeline selection
      */
-    static async activeTimeline(optionsOrWorld?: WorldTimeOptions | WorldInput, time?: number | null): Promise<ActiveItemResult> {
+    static async activeTimeline(optionsOrWorld?: WorldTimeOptions | WorldModel, time?: number | null): Promise<ActiveItemResult> {
         const options: WorldTimeOptions = isWorldTimeOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld, time: time } as WorldTimeOptions);
@@ -155,7 +155,7 @@ export class World {
      *
      * @returns The world with the camera added
      */
-    static async addCamera(camera: SceneCameraValue, world: WorldInput): Promise<WorldInput>;
+    static async addCamera(camera: SceneCameraValue, world: WorldModel): Promise<WorldModel>;
     /**
      * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
      *
@@ -163,7 +163,7 @@ export class World {
      *
      * @returns The world with the camera added
      */
-    static async addCamera(options: WorldAddCameraOptions): Promise<WorldInput>;
+    static async addCamera(options: WorldAddCameraOptions): Promise<WorldModel>;
     /**
      * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
      *
@@ -171,7 +171,7 @@ export class World {
      *
      * @returns The world with the camera added
      */
-    static async addCamera(optionsOrCamera?: WorldAddCameraOptions | SceneCameraValue, world?: WorldInput): Promise<WorldInput> {
+    static async addCamera(optionsOrCamera?: WorldAddCameraOptions | SceneCameraValue, world?: WorldModel): Promise<WorldModel> {
         const options: WorldAddCameraOptions = isWorldAddCameraOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, world: world } as WorldAddCameraOptions);
@@ -186,7 +186,7 @@ export class World {
      *
      * @returns The world with the scene added
      */
-    static async addScene(scene: SceneInput, world: WorldInput): Promise<WorldInput>;
+    static async addScene(scene: Scene, world: WorldModel): Promise<WorldModel>;
     /**
      * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
      *
@@ -194,7 +194,7 @@ export class World {
      *
      * @returns The world with the scene added
      */
-    static async addScene(options: WorldAddSceneOptions): Promise<WorldInput>;
+    static async addScene(options: WorldAddSceneOptions): Promise<WorldModel>;
     /**
      * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
      *
@@ -202,7 +202,7 @@ export class World {
      *
      * @returns The world with the scene added
      */
-    static async addScene(optionsOrScene?: WorldAddSceneOptions | SceneInput, world?: WorldInput): Promise<WorldInput> {
+    static async addScene(optionsOrScene?: WorldAddSceneOptions | Scene, world?: WorldModel): Promise<WorldModel> {
         const options: WorldAddSceneOptions = isWorldAddSceneOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene, world: world } as WorldAddSceneOptions);
@@ -217,7 +217,7 @@ export class World {
      *
      * @returns The world with the timeline added
      */
-    static async addTimeline(timeline: TimelineContextInput, world: WorldInput): Promise<WorldInput>;
+    static async addTimeline(timeline: TimelineContext, world: WorldModel): Promise<WorldModel>;
     /**
      * Add a timeline context to a world; timelines may only belong to worlds and scenes.
      *
@@ -225,7 +225,7 @@ export class World {
      *
      * @returns The world with the timeline added
      */
-    static async addTimeline(options: WorldAddTimelineOptions): Promise<WorldInput>;
+    static async addTimeline(options: WorldAddTimelineOptions): Promise<WorldModel>;
     /**
      * Add a timeline context to a world; timelines may only belong to worlds and scenes.
      *
@@ -233,7 +233,7 @@ export class World {
      *
      * @returns The world with the timeline added
      */
-    static async addTimeline(optionsOrTimeline?: WorldAddTimelineOptions | TimelineContextInput, world?: WorldInput): Promise<WorldInput> {
+    static async addTimeline(optionsOrTimeline?: WorldAddTimelineOptions | TimelineContext, world?: WorldModel): Promise<WorldModel> {
         const options: WorldAddTimelineOptions = isWorldAddTimelineOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline, world: world } as WorldAddTimelineOptions);
@@ -245,7 +245,7 @@ export class World {
      *
      * @returns The new world value
      */
-    static async create(): Promise<WorldInput>;
+    static async create(): Promise<WorldModel>;
     /**
      * Create an empty world value with its default 10x-50x scene-space configuration.
      *
@@ -253,7 +253,7 @@ export class World {
      *
      * @returns The new world value
      */
-    static async create(kind: SceneKind | null): Promise<WorldInput>;
+    static async create(kind: SceneKind | null): Promise<WorldModel>;
     /**
      * Create an empty world value with its default 10x-50x scene-space configuration.
      *
@@ -262,7 +262,7 @@ export class World {
      *
      * @returns The new world value
      */
-    static async create(kind: SceneKind | null, name: string | null): Promise<WorldInput>;
+    static async create(kind: SceneKind | null, name: string | null): Promise<WorldModel>;
     /**
      * Create an empty world value with its default 10x-50x scene-space configuration.
      *
@@ -272,7 +272,7 @@ export class World {
      *
      * @returns The new world value
      */
-    static async create(kind: SceneKind | null, name: string | null, space: WorldSpaceInput | null): Promise<WorldInput>;
+    static async create(kind: SceneKind | null, name: string | null, space: WorldSpace | null): Promise<WorldModel>;
     /**
      * Create an empty world value with its default 10x-50x scene-space configuration.
      *
@@ -280,7 +280,7 @@ export class World {
      *
      * @returns The new world value
      */
-    static async create(options: WorldCreateOptions): Promise<WorldInput>;
+    static async create(options: WorldCreateOptions): Promise<WorldModel>;
     /**
      * Create an empty world value with its default 10x-50x scene-space configuration.
      *
@@ -288,7 +288,7 @@ export class World {
      *
      * @returns The new world value
      */
-    static async create(optionsOrKind?: WorldCreateOptions | SceneKind | null, name?: string | null, space?: WorldSpaceInput | null): Promise<WorldInput> {
+    static async create(optionsOrKind?: WorldCreateOptions | SceneKind | null, name?: string | null, space?: WorldSpace | null): Promise<WorldModel> {
         const options: WorldCreateOptions = isWorldCreateOptions(optionsOrKind)
             ? optionsOrKind
             : ({ kind: optionsOrKind, name: name, space: space } as WorldCreateOptions);
@@ -303,7 +303,7 @@ export class World {
      *
      * @returns The world-space DOF sample
      */
-    static async dofAt(distance: number, world: WorldInput): Promise<WorldDofResult>;
+    static async dofAt(distance: number, world: WorldModel): Promise<WorldDofResult>;
     /**
      * Sample world-space depth-of-field opacity and blur for a camera distance.
      *
@@ -319,7 +319,7 @@ export class World {
      *
      * @returns The world-space DOF sample
      */
-    static async dofAt(optionsOrDistance?: WorldDistanceOptions | number, world?: WorldInput): Promise<WorldDofResult> {
+    static async dofAt(optionsOrDistance?: WorldDistanceOptions | number, world?: WorldModel): Promise<WorldDofResult> {
         const options: WorldDistanceOptions = isWorldDistanceOptions(optionsOrDistance)
             ? optionsOrDistance
             : ({ distance: optionsOrDistance, world: world } as WorldDistanceOptions);
@@ -333,7 +333,7 @@ export class World {
      *
      * @returns The baked storyboard model
      */
-    static async generate(world: WorldInput): Promise<Storyboard>;
+    static async generate(world: WorldModel): Promise<Storyboard>;
     /**
      * Bake a world's active scenes and cameras through its world space into a storyboard model.
      *
@@ -342,7 +342,7 @@ export class World {
      *
      * @returns The baked storyboard model
      */
-    static async generate(world: WorldInput, options: BakeOptionsInput): Promise<Storyboard>;
+    static async generate(world: WorldModel, options: BakeOptions): Promise<Storyboard>;
     /**
      * Bake a world's active scenes and cameras through its world space into a storyboard model.
      *
@@ -358,7 +358,7 @@ export class World {
      *
      * @returns The baked storyboard model
      */
-    static async generate(optionsOrWorld?: WorldGenerateOptions | WorldInput, optionsValue?: BakeOptionsInput): Promise<Storyboard> {
+    static async generate(optionsOrWorld?: WorldGenerateOptions | WorldModel, optionsValue?: BakeOptions): Promise<Storyboard> {
         const options: WorldGenerateOptions = isWorldGenerateOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld, options: optionsValue } as WorldGenerateOptions);
@@ -373,7 +373,7 @@ export class World {
      *
      * @returns The selected LOD level and detail scale
      */
-    static async lodAt(distance: number, world: WorldInput): Promise<LodSampleResult>;
+    static async lodAt(distance: number, world: WorldModel): Promise<LodSampleResult>;
     /**
      * Select the world-space LOD level for a distance in world units.
      *
@@ -389,7 +389,7 @@ export class World {
      *
      * @returns The selected LOD level and detail scale
      */
-    static async lodAt(optionsOrDistance?: WorldDistanceOptions | number, world?: WorldInput): Promise<LodSampleResult> {
+    static async lodAt(optionsOrDistance?: WorldDistanceOptions | number, world?: WorldModel): Promise<LodSampleResult> {
         const options: WorldDistanceOptions = isWorldDistanceOptions(optionsOrDistance)
             ? optionsOrDistance
             : ({ distance: optionsOrDistance, world: world } as WorldDistanceOptions);
@@ -403,7 +403,7 @@ export class World {
      *
      * @returns The resolved world space
      */
-    static async space(world: WorldInput): Promise<WorldSpaceResult>;
+    static async space(world: WorldModel): Promise<WorldSpaceResult>;
     /**
      * Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
      *
@@ -419,7 +419,7 @@ export class World {
      *
      * @returns The resolved world space
      */
-    static async space(optionsOrWorld?: WorldOptions | WorldInput): Promise<WorldSpaceResult> {
+    static async space(optionsOrWorld?: WorldOptions | WorldModel): Promise<WorldSpaceResult> {
         const options: WorldOptions = isWorldOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld } as WorldOptions);
@@ -433,7 +433,7 @@ export class World {
      *
      * @returns The world's keyframed span
      */
-    static async timeRange(world: WorldInput): Promise<TimeRangeResult>;
+    static async timeRange(world: WorldModel): Promise<TimeRangeResult>;
     /**
      * Return the keyframed time span across a world's scenes, cameras and timelines.
      *
@@ -449,7 +449,7 @@ export class World {
      *
      * @returns The world's keyframed span
      */
-    static async timeRange(optionsOrWorld?: WorldOptions | WorldInput): Promise<TimeRangeResult> {
+    static async timeRange(optionsOrWorld?: WorldOptions | WorldModel): Promise<TimeRangeResult> {
         const options: WorldOptions = isWorldOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld } as WorldOptions);

@@ -13,7 +13,7 @@ unwrapped into ordinary values.
 Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 
 ```ts
-static sprite(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, projection: SpriteProjectionInput): SubdivisionResult
+static sprite(anchor: number[], bitmapSize: Vector2, context: ProjectionContext, projection: SpriteProjection): SubdivisionResult
 static sprite(options: SubdivisionOptions): SubdivisionResult
 ```
 
@@ -25,5 +25,5 @@ Subdivide a sprite into cells across a grid for rendering or spatial indexing.
 | --- | --- | --- | --- |
 | `anchor` | `number[]` | yes | The sprite anchor in local `0..1` space. |
 | `bitmapSize` | `Vector2` | yes | The source bitmap size. |
-| `context` | `ProjectionContextInput` | yes | The projected sprite context. |
-| `projection` | `SpriteProjectionInput` | yes | The subdivision strategy. |
+| `context` | `ProjectionContext` | yes | The projected sprite context. |
+| `projection` | `SpriteProjection` | yes | The subdivision strategy. |

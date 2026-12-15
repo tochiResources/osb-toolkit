@@ -26,7 +26,7 @@ public class Text
     /// <param name="Atlas">The glyph atlas.</param>
     /// <param name="Text">The text.</param>
     /// <returns>The laid-out glyphs</returns>
-    public static Model.TextLayoutResult Layout(Model.GlyphAtlasInput Atlas, string Text) =>
+    public static Model.TextLayoutResult Layout(Model.GlyphAtlas Atlas, string Text) =>
         Layout(new TextLayoutOptions { Atlas = Atlas, Text = Text });
 
     /// <summary>
@@ -36,7 +36,7 @@ public class Text
     /// <param name="Text">The text.</param>
     /// <param name="LayoutOptions">The layout options.</param>
     /// <returns>The laid-out glyphs</returns>
-    public static Model.TextLayoutResult Layout(Model.GlyphAtlasInput Atlas, string Text, Model.TextOptionsInput LayoutOptions) =>
+    public static Model.TextLayoutResult Layout(Model.GlyphAtlas Atlas, string Text, Model.TextOptions LayoutOptions) =>
         Layout(new TextLayoutOptions { Atlas = Atlas, Text = Text, LayoutOptions = LayoutOptions });
 
     /// <summary>
@@ -52,7 +52,7 @@ public class Text
     /// <param name="Atlas">The glyph atlas.</param>
     /// <param name="Text">The text.</param>
     /// <returns>A text node ready for a scene</returns>
-    public static Model.Node3dInput Plane(Model.GlyphAtlasInput Atlas, string Text) =>
+    public static Model.Node3d Plane(Model.GlyphAtlas Atlas, string Text) =>
         Plane(new TextLayoutOptions { Atlas = Atlas, Text = Text });
 
     /// <summary>
@@ -62,7 +62,7 @@ public class Text
     /// <param name="Text">The text.</param>
     /// <param name="LayoutOptions">The layout options.</param>
     /// <returns>A text node ready for a scene</returns>
-    public static Model.Node3dInput Plane(Model.GlyphAtlasInput Atlas, string Text, Model.TextOptionsInput LayoutOptions) =>
+    public static Model.Node3d Plane(Model.GlyphAtlas Atlas, string Text, Model.TextOptions LayoutOptions) =>
         Plane(new TextLayoutOptions { Atlas = Atlas, Text = Text, LayoutOptions = LayoutOptions });
 
     /// <summary>
@@ -70,5 +70,5 @@ public class Text
     /// </summary>
     /// <param name="options">A text layout/plane request.</param>
     /// <returns>A text node ready for a scene</returns>
-    public static Model.Node3dInput Plane(TextLayoutOptions options) => Api.Plane(new Model.TextLayoutRequest(options.Atlas, options.LayoutOptions, options.Text));
+    public static Model.Node3d Plane(TextLayoutOptions options) => Api.Plane(new Model.TextLayoutRequest(options.Atlas, options.LayoutOptions, options.Text));
 }

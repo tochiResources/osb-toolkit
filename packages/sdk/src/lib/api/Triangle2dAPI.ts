@@ -14,10 +14,10 @@
 
 import * as runtime from '../runtime';
 import {
-    type Node2dInput,
-    Node2dInputFromJSON,
-    Node2dInputToJSON,
-} from '../models/Node2dInput';
+    type Node2d,
+    Node2dFromJSON,
+    Node2dToJSON,
+} from '../models/Node2d';
 import {
     type Triangle2dCreateRequest,
     Triangle2dCreateRequestFromJSON,
@@ -69,18 +69,18 @@ export class Triangle2dAPI extends runtime.BaseAPI {
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      */
-    protected async _createRaw(requestParameters: ApiTriangle2dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
+    protected async _createRaw(requestParameters: ApiTriangle2dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
     }
 
     /**
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      */
-    async create(triangle2dCreateRequest: Triangle2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
+    async create(triangle2dCreateRequest: Triangle2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
         const response = await this._createRaw({ triangle2dCreateRequest: triangle2dCreateRequest }, initOverrides);
         return await response.value();
     }

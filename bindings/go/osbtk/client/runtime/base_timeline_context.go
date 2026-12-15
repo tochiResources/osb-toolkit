@@ -32,7 +32,7 @@ func (c timelineContextBase) ActiveBeatmap(ctx context.Context, options osbClien
 // options: Wire request for `TimelineContext.addCamera` with its payload fields.
 //
 // returns: The timeline with the camera added
-func (c timelineContextBase) AddCamera(ctx context.Context, options osbClient.TimelineContextAddCameraOptions) (*osbtk.TimelineContextInput, *http.Response, error) {
+func (c timelineContextBase) AddCamera(ctx context.Context, options osbClient.TimelineContextAddCameraOptions) (*osbtk.TimelineContext, *http.Response, error) {
 	body := osbtk.NewTimelineContextAddCameraRequest(options.Camera, options.Timeline)
 	return c.api().AddCamera(ctx).TimelineContextAddCameraRequest(*body).Execute()
 }
@@ -43,7 +43,7 @@ func (c timelineContextBase) AddCamera(ctx context.Context, options osbClient.Ti
 // options: Wire request for `TimelineContext.addScene` with its payload fields.
 //
 // returns: The timeline with the scene added
-func (c timelineContextBase) AddScene(ctx context.Context, options osbClient.TimelineContextAddSceneOptions) (*osbtk.TimelineContextInput, *http.Response, error) {
+func (c timelineContextBase) AddScene(ctx context.Context, options osbClient.TimelineContextAddSceneOptions) (*osbtk.TimelineContext, *http.Response, error) {
 	body := osbtk.NewTimelineContextAddSceneRequest(options.Scene, options.Timeline)
 	return c.api().AddScene(ctx).TimelineContextAddSceneRequest(*body).Execute()
 }
@@ -54,7 +54,7 @@ func (c timelineContextBase) AddScene(ctx context.Context, options osbClient.Tim
 // options: Wire request for `TimelineContext.assignDifficulty` with its payload fields.
 //
 // returns: The timeline with the difficulty assigned
-func (c timelineContextBase) AssignDifficulty(ctx context.Context, options osbClient.TimelineContextAssignDifficultyOptions) (*osbtk.TimelineContextInput, *http.Response, error) {
+func (c timelineContextBase) AssignDifficulty(ctx context.Context, options osbClient.TimelineContextAssignDifficultyOptions) (*osbtk.TimelineContext, *http.Response, error) {
 	body := osbtk.NewTimelineContextAssignDifficultyRequest(options.Beatmap, options.Timeline)
 	if options.Mapset != nil {
 		body.SetMapset(*options.Mapset)
@@ -71,7 +71,7 @@ func (c timelineContextBase) AssignDifficulty(ctx context.Context, options osbCl
 // options: Wire request for `TimelineContext.assignMapset` with its payload fields.
 //
 // returns: The timeline with the mapset assigned
-func (c timelineContextBase) AssignMapset(ctx context.Context, options osbClient.TimelineContextAssignMapsetOptions) (*osbtk.TimelineContextInput, *http.Response, error) {
+func (c timelineContextBase) AssignMapset(ctx context.Context, options osbClient.TimelineContextAssignMapsetOptions) (*osbtk.TimelineContext, *http.Response, error) {
 	body := osbtk.NewTimelineContextAssignMapsetRequest(options.Mapset, options.Timeline)
 	if options.Select != nil {
 		body.SetSelect(*options.Select)
@@ -99,7 +99,7 @@ func (c timelineContextBase) ContextInfo(ctx context.Context, options osbClient.
 // options: Wire request for `TimelineContext.create` with its payload fields.
 //
 // returns: The new timeline context
-func (c timelineContextBase) Create(ctx context.Context, options osbClient.TimelineContextCreateOptions) (*osbtk.TimelineContextInput, *http.Response, error) {
+func (c timelineContextBase) Create(ctx context.Context, options osbClient.TimelineContextCreateOptions) (*osbtk.TimelineContext, *http.Response, error) {
 	body := osbtk.NewTimelineContextCreateRequest()
 	if options.EndTime != nil {
 		body.SetEndTime(*options.EndTime)
@@ -122,7 +122,7 @@ func (c timelineContextBase) Create(ctx context.Context, options osbClient.Timel
 // options: Wire request for `TimelineContext.selectDifficulty` with its payload fields.
 //
 // returns: The timeline with the difficulty selected
-func (c timelineContextBase) SelectDifficulty(ctx context.Context, options osbClient.TimelineContextSelectDifficultyOptions) (*osbtk.TimelineContextInput, *http.Response, error) {
+func (c timelineContextBase) SelectDifficulty(ctx context.Context, options osbClient.TimelineContextSelectDifficultyOptions) (*osbtk.TimelineContext, *http.Response, error) {
 	body := osbtk.NewTimelineContextSelectDifficultyRequest(options.Difficulty, options.Timeline)
 	if options.Mapset != nil {
 		body.SetMapset(*options.Mapset)
@@ -136,7 +136,7 @@ func (c timelineContextBase) SelectDifficulty(ctx context.Context, options osbCl
 // options: Wire request for `TimelineContext.selectMapset` with its payload fields.
 //
 // returns: The timeline with the mapset selected
-func (c timelineContextBase) SelectMapset(ctx context.Context, options osbClient.TimelineContextSelectMapsetOptions) (*osbtk.TimelineContextInput, *http.Response, error) {
+func (c timelineContextBase) SelectMapset(ctx context.Context, options osbClient.TimelineContextSelectMapsetOptions) (*osbtk.TimelineContext, *http.Response, error) {
 	body := osbtk.NewTimelineContextSelectMapsetRequest(options.Name, options.Timeline)
 	return c.api().SelectMapset(ctx).TimelineContextSelectMapsetRequest(*body).Execute()
 }

@@ -586,7 +586,20 @@ function cppIdentifier(name: string): string {
 /** Generated model names that collide with osb_client class names. */
 const cppModelAliases = new Map([
   ['Beatmap', 'BeatmapModel'],
+  ['Camera2d', 'Camera2dModel'],
+  ['Camera3d', 'Camera3dModel'],
   ['ControlPoint', 'ControlPointModel'],
+  ['Easing', 'EasingModel'],
+  ['Line2d', 'Line2dModel'],
+  ['Mesh2d', 'Mesh2dModel'],
+  ['Node2d', 'Node2dModel'],
+  ['Node3d', 'Node3dModel'],
+  ['Scene2d', 'Scene2dModel'],
+  ['Scene3d', 'Scene3dModel'],
+  ['Timeline', 'TimelineModel'],
+  ['TimelineContext', 'TimelineContextModel'],
+  ['Triangle2d', 'Triangle2dModel'],
+  ['World', 'WorldModel'],
 ]);
 
 function cppModelName(name: string): string {
@@ -678,8 +691,7 @@ function schemaFields(name: string, contract: Contract): TypedField[] {
     // Scene/timeline containment is mutually recursive (scenes host timelines
     // and timelines host scenes); C++ value types cannot close that cycle
     // through std::optional, so these fields carry raw JSON arrays/objects.
-    const recursiveTimelines =
-      (name === 'Scene2dInput' || name === 'Scene3dInput') && key === 'timelines';
+    const recursiveTimelines = (name === 'Scene2d' || name === 'Scene3d') && key === 'timelines';
     const value = recursiveTimelines
       ? ({ base: 'std::string', kind: 'raw' } as TypedType)
       : typedType(property, contract);
@@ -868,7 +880,7 @@ function collectModels(contract: Contract, options: OptionModel[]): string[] {
         // The scene/timeline recursive containment fields are emitted as raw
         // JSON strings in the C++ models (see schemaFields), so they do not
         // create a model dependency edge.
-        if ((name === 'Scene2dInput' || name === 'Scene3dInput') && key === 'timelines') {
+        if ((name === 'Scene2d' || name === 'Scene3d') && key === 'timelines') {
           continue;
         }
         visit(property);

@@ -35,7 +35,7 @@ func (c textBase) Layout(ctx context.Context, options osbClient.TextLayoutOption
 // options: A text layout/plane request.
 //
 // returns: A text node ready for a scene
-func (c textBase) Plane(ctx context.Context, options osbClient.TextLayoutOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c textBase) Plane(ctx context.Context, options osbClient.TextLayoutOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewTextLayoutRequest(options.Atlas, options.Text)
 	if options.LayoutOptions != nil {
 		body.SetLayoutOptions(*options.LayoutOptions)

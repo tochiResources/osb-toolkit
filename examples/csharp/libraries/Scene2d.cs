@@ -6,6 +6,7 @@ using tochiRes.osbTK.Model;
 
 using OsbExamples.Shared;
 
+using Scene2dModel = tochiRes.osbTK.Model.Scene2d;
 using StoryboardModel = tochiRes.osbTK.Model.Storyboard;
 
 namespace OsbExamples.Libraries;
@@ -14,10 +15,10 @@ public static class Scene2d
 {
     public static void Main()
     {
-        Node2dInput root = tochiRes.osbTK.Client.Runtime.Scene2d.CreateNode(
+        Node2d root = tochiRes.osbTK.Client.Runtime.Scene2d.CreateNode(
             new Scene2dCreateNodeOptions { Layer = OsbLayer.Foreground, Name = "root" }
         );
-        Node2dInput sprite = osb.GeneratorClient
+        Node2d sprite = osb.GeneratorClient
             .CreateSprite(
                 new GeneratorSpriteCreateOptions
                 {
@@ -27,8 +28,8 @@ public static class Scene2d
                 }
             )
             .Node2d!;
-        Camera2dInput camera = tochiRes.osbTK.Client.Runtime.Scene2d.CreateCamera();
-        Node2dInput line = tochiRes.osbTK.Client.Runtime.Line2d.Create(
+        Camera2d camera = tochiRes.osbTK.Client.Runtime.Scene2d.CreateCamera();
+        Node2d line = tochiRes.osbTK.Client.Runtime.Line2d.Create(
             new Line2dCreateOptions
             {
                 TexturePath = "sb/line.png",
@@ -36,7 +37,7 @@ public static class Scene2d
                 BitmapSize = [100, 100],
             }
         );
-        Node2dInput triangle = tochiRes.osbTK.Client.Runtime.Triangle2d.Create(
+        Node2d triangle = tochiRes.osbTK.Client.Runtime.Triangle2d.Create(
             new Triangle2dCreateOptions
             {
                 TexturePath = "sb/tri.png",
@@ -44,7 +45,7 @@ public static class Scene2d
                 BitmapSize = [100, 100],
             }
         );
-        Node2dInput mesh = tochiRes.osbTK.Client.Runtime.Mesh2d.Create(
+        Node2d mesh = tochiRes.osbTK.Client.Runtime.Mesh2d.Create(
             new Mesh2dCreateOptions
             {
                 TexturePath = "sb/mesh.png",
@@ -52,10 +53,10 @@ public static class Scene2d
                 BitmapSize = [100, 100],
             }
         );
-        Scene2dInput withSprite = tochiRes.osbTK.Client.Runtime.Scene2d.AddChild(
-            new Scene2dAddChildOptions { Child = sprite, Scene = new Scene2dInput(root: root) }
+        Scene2dModel withSprite = tochiRes.osbTK.Client.Runtime.Scene2d.AddChild(
+            new Scene2dAddChildOptions { Child = sprite, Scene = new Scene2dModel(root: root) }
         );
-        Scene2dInput withLine = tochiRes.osbTK.Client.Runtime.Scene2d.AddChild(
+        Scene2dModel withLine = tochiRes.osbTK.Client.Runtime.Scene2d.AddChild(
             new Scene2dAddChildOptions { Child = line, Scene = withSprite }
         );
         StoryboardModel baked = tochiRes.osbTK.Client.Runtime.Scene2d.Generate(withLine);

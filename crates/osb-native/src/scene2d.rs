@@ -7,7 +7,7 @@ use serde_json::{json, Value};
 use crate::helpers::{parse_scene2d, scene2d_options_from};
 use crate::{error_json, to_json};
 
-/// Bakes a `Scene2dInput` JSON value into a `Storyboard` JSON response.
+/// Bakes a `Scene2d` JSON value into a `Storyboard` JSON response.
 pub fn generate_scene2d(value: &Value) -> String {
     let Some(input) = value.get("input") else {
         return error_json("Scene2d.generate requires `input`");

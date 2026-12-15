@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { TimelineContextInput } from './TimelineContextInput';
+import type { TimelineContext } from './TimelineContext';
 import {
-    TimelineContextInputFromJSON,
-    TimelineContextInputFromJSONTyped,
-    TimelineContextInputToJSON,
-    TimelineContextInputToJSONTyped,
-} from './TimelineContextInput';
+    TimelineContextFromJSON,
+    TimelineContextFromJSONTyped,
+    TimelineContextToJSON,
+    TimelineContextToJSONTyped,
+} from './TimelineContext';
 import type { SceneCameraValue } from './SceneCameraValue';
 import {
     SceneCameraValueFromJSON,
@@ -41,7 +41,7 @@ export interface TimelineContextAddCameraRequest {
     /**
      * The timeline to update.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /**
@@ -70,7 +70,7 @@ export function TimelineContextAddCameraRequestFromJSONTyped(json: any, ignoreDi
     return {
         
         'camera': SceneCameraValueFromJSON(json['camera']),
-        'timeline': TimelineContextInputFromJSON(json['timeline']),
+        'timeline': TimelineContextFromJSON(json['timeline']),
     };
 }
 
@@ -92,7 +92,7 @@ export function TimelineContextAddCameraRequestToJSONTyped(value?: TimelineConte
     return {
         
         'camera': SceneCameraValueToJSON(value['camera']),
-        'timeline': TimelineContextInputToJSON(value['timeline']),
+        'timeline': TimelineContextToJSON(value['timeline']),
     };
 }
 

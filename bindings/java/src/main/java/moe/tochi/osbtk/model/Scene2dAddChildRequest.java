@@ -21,8 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Node2dInput;
-import moe.tochi.osbtk.model.Scene2dInput;
+import moe.tochi.osbtk.model.Node2d;
+import moe.tochi.osbtk.model.Scene2d;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -56,17 +56,17 @@ public class Scene2dAddChildRequest {
   public static final String SERIALIZED_NAME_CHILD = "child";
   @SerializedName(SERIALIZED_NAME_CHILD)
   @javax.annotation.Nonnull
-  private Node2dInput child;
+  private Node2d child;
 
   public static final String SERIALIZED_NAME_SCENE = "scene";
   @SerializedName(SERIALIZED_NAME_SCENE)
   @javax.annotation.Nonnull
-  private Scene2dInput scene;
+  private Scene2d scene;
 
   public Scene2dAddChildRequest() {
   }
 
-  public Scene2dAddChildRequest child(@javax.annotation.Nonnull Node2dInput child) {
+  public Scene2dAddChildRequest child(@javax.annotation.Nonnull Node2d child) {
     this.child = child;
     return this;
   }
@@ -76,16 +76,16 @@ public class Scene2dAddChildRequest {
    * @return child
    */
   @javax.annotation.Nonnull
-  public Node2dInput getChild() {
+  public Node2d getChild() {
     return child;
   }
 
-  public void setChild(@javax.annotation.Nonnull Node2dInput child) {
+  public void setChild(@javax.annotation.Nonnull Node2d child) {
     this.child = child;
   }
 
 
-  public Scene2dAddChildRequest scene(@javax.annotation.Nonnull Scene2dInput scene) {
+  public Scene2dAddChildRequest scene(@javax.annotation.Nonnull Scene2d scene) {
     this.scene = scene;
     return this;
   }
@@ -95,11 +95,11 @@ public class Scene2dAddChildRequest {
    * @return scene
    */
   @javax.annotation.Nonnull
-  public Scene2dInput getScene() {
+  public Scene2d getScene() {
     return scene;
   }
 
-  public void setScene(@javax.annotation.Nonnull Scene2dInput scene) {
+  public void setScene(@javax.annotation.Nonnull Scene2d scene) {
     this.scene = scene;
   }
 
@@ -182,9 +182,9 @@ public class Scene2dAddChildRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `child`
-      Node2dInput.validateJsonElement(jsonObj.get("child"));
+      Node2d.validateJsonElement(jsonObj.get("child"));
       // validate the required field `scene`
-      Scene2dInput.validateJsonElement(jsonObj.get("scene"));
+      Scene2d.validateJsonElement(jsonObj.get("scene"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

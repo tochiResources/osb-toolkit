@@ -24,7 +24,7 @@ from osbtk.client.options import (
     Scene3dTimeRangeOptions,
     Triangle3dCreateOptions,
 )
-from osbtk.models import Keyframe3, OsbLayer, Scene3dInput, SceneKind
+from osbtk.models import Keyframe3, OsbLayer, Scene3d, SceneKind
 
 
 def main() -> None:
@@ -52,7 +52,7 @@ def main() -> None:
     # Give the camera a position so the bake produces a concrete projected depth.
     camera.position = [Keyframe3(time=0.0, value=[0.0, 0.0, 5.0])]
 
-    scene = Scene3dInput(nodes=[node], camera=camera)
+    scene = Scene3d(nodes=[node], camera=camera)
     for child in (sprite, line, triangle, mesh):
         scene = osb.scene3d.add_child(
             Scene3dAddChildOptions(child=child, scene=scene)

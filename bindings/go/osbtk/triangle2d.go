@@ -32,7 +32,7 @@ func (r Triangle2dAPICreateRequest) Triangle2dCreateRequest(triangle2dCreateRequ
 	return r
 }
 
-func (r Triangle2dAPICreateRequest) Execute() (*Node2dInput, *http.Response, error) {
+func (r Triangle2dAPICreateRequest) Execute() (*Node2d, *http.Response, error) {
 	return r.ApiService.createExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *Triangle2dService) Create(ctx context.Context) Triangle2dAPICreateReque
 
 // Execute executes the request
 //
-//	@return Node2dInput
-func (a *Triangle2dService) createExecute(r Triangle2dAPICreateRequest) (*Node2dInput, *http.Response, error) {
+//	@return Node2d
+func (a *Triangle2dService) createExecute(r Triangle2dAPICreateRequest) (*Node2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node2dInput
+		localVarReturnValue *Node2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Triangle2dService.Create")

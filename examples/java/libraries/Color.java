@@ -37,7 +37,7 @@ import moe.tochi.osbtk.client.ColorRandomizeChannelOptions;
 import moe.tochi.osbtk.client.ColorScaleChannelOptions;
 import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.Color4;
-import moe.tochi.osbtk.model.ColorStopInput;
+import moe.tochi.osbtk.model.ColorStop;
 import shared.Examples;
 
 /** Color helper client: adjustments, mixing, gradients, spaces and channels. */
@@ -48,12 +48,12 @@ public final class Color {
 
         Color4 rgb = Examples.rgb();
         Channel2d channel = Examples.colorChannel();
-        List<ColorStopInput> stops =
+        List<ColorStop> stops =
                 List.of(
-                        new ColorStopInput()
+                        new ColorStop()
                                 .offset(0.0)
                                 .color(new Color4().r(0.0).g(0.0).b(0.0).a(1.0)),
-                        new ColorStopInput()
+                        new ColorStop()
                                 .offset(1.0)
                                 .color(new Color4().r(1.0).g(1.0).b(1.0).a(1.0)));
 

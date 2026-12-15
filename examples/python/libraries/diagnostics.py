@@ -17,7 +17,7 @@ from osbtk import osb
 from osbtk.client.options import (
     DiagnoseBeatmapOptions,
     DiagnoseStoryboardOptions,
-    TextOptions,
+    TextRequestOptions,
 )
 from osbtk.models import Storyboard
 
@@ -31,13 +31,13 @@ def summarize(report: object) -> dict[str, object]:
 
 
 def main() -> None:
-    beatmap = osb.parsing.parse_osu(TextOptions(text=OSU))
+    beatmap = osb.parsing.parse_osu(TextRequestOptions(text=OSU))
     results = {
         "osu": summarize(
-            osb.diagnostics.diagnose_osu(TextOptions(text=OSU))
+            osb.diagnostics.diagnose_osu(TextRequestOptions(text=OSU))
         ),
         "osb": summarize(
-            osb.diagnostics.diagnose_osb(TextOptions(text=OSB))
+            osb.diagnostics.diagnose_osb(TextRequestOptions(text=OSB))
         ),
         "beatmap": summarize(
             osb.diagnostics.diagnose_beatmap(

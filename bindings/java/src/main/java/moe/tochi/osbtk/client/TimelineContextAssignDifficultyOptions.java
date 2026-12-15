@@ -1,7 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.Beatmap;
-import moe.tochi.osbtk.model.TimelineContextInput;
+import moe.tochi.osbtk.model.TimelineContext;
 import java.util.List;
 
 /**
@@ -23,7 +23,7 @@ public final class TimelineContextAssignDifficultyOptions {
     /**
      * The timeline to update.
      */
-    public final TimelineContextInput timeline;
+    public final TimelineContext timeline;
 
     private TimelineContextAssignDifficultyOptions(Builder builder) {
         this.beatmap = builder.beatmap;
@@ -48,7 +48,7 @@ public final class TimelineContextAssignDifficultyOptions {
         private Beatmap beatmap;
         private String mapset;
         private Boolean select;
-        private TimelineContextInput timeline;
+        private TimelineContext timeline;
 
         /**
          * The `.osu` beatmap to assign as a difficulty.
@@ -77,7 +77,7 @@ public final class TimelineContextAssignDifficultyOptions {
         /**
          * The timeline to update.
          */
-        public Builder timeline(TimelineContextInput value) {
+        public Builder timeline(TimelineContext value) {
             this.timeline = value;
             return this;
         }

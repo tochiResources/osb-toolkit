@@ -62,7 +62,7 @@ import moe.tochi.osbtk.model.LayerHandleRequest;
 import moe.tochi.osbtk.model.Line3dCreateRequest;
 import moe.tochi.osbtk.model.LoadBeatmapResult;
 import moe.tochi.osbtk.model.Mesh3dCreateRequest;
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.OkResult;
 import moe.tochi.osbtk.model.OptionalWorldResult;
 import moe.tochi.osbtk.model.PathRequest;
@@ -71,10 +71,10 @@ import moe.tochi.osbtk.model.RandomRequest;
 import moe.tochi.osbtk.model.RandomResult;
 import moe.tochi.osbtk.model.RandomSeedRequest;
 import moe.tochi.osbtk.model.ScalarResult;
+import moe.tochi.osbtk.model.Scene;
 import moe.tochi.osbtk.model.SceneCameraValue;
 import moe.tochi.osbtk.model.SceneCreateRequest;
 import moe.tochi.osbtk.model.SceneGenerateRequest;
-import moe.tochi.osbtk.model.SceneInput;
 import moe.tochi.osbtk.model.SceneListResult;
 import moe.tochi.osbtk.model.SceneNodeValue;
 import moe.tochi.osbtk.model.SeedResult;
@@ -83,14 +83,14 @@ import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.StringResult;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.model.TimeRequest;
+import moe.tochi.osbtk.model.TimelineContext;
 import moe.tochi.osbtk.model.TimelineContextInfo;
-import moe.tochi.osbtk.model.TimelineContextInput;
 import moe.tochi.osbtk.model.TimingPointsResult;
 import moe.tochi.osbtk.model.TimingTickSpanRequest;
 import moe.tochi.osbtk.model.TimingTicksResult;
 import moe.tochi.osbtk.model.Triangle3dCreateRequest;
+import moe.tochi.osbtk.model.World;
 import moe.tochi.osbtk.model.WorldCreateRequest;
-import moe.tochi.osbtk.model.WorldInput;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -2541,7 +2541,7 @@ public class GeneratorAPI {
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      * @param line3dCreateRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2550,8 +2550,8 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput createLine(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _createLineWithHttpInfo(line3dCreateRequest);
+    public Node3d createLine(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _createLineWithHttpInfo(line3dCreateRequest);
         return localVarResp.getData();
     }
 
@@ -2559,7 +2559,7 @@ public class GeneratorAPI {
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      * @param line3dCreateRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2568,9 +2568,9 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _createLineWithHttpInfo(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
+    protected ApiResponse<Node3d> _createLineWithHttpInfo(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createLineValidateBeforeCall(line3dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -2588,10 +2588,10 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createLineAsync(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call createLineAsync(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createLineValidateBeforeCall(line3dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2668,7 +2668,7 @@ public class GeneratorAPI {
      * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      * @param mesh3dCreateRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2677,8 +2677,8 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> A new 3D mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput createMesh(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _createMeshWithHttpInfo(mesh3dCreateRequest);
+    public Node3d createMesh(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _createMeshWithHttpInfo(mesh3dCreateRequest);
         return localVarResp.getData();
     }
 
@@ -2686,7 +2686,7 @@ public class GeneratorAPI {
      * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      * @param mesh3dCreateRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2695,9 +2695,9 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> A new 3D mesh node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _createMeshWithHttpInfo(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
+    protected ApiResponse<Node3d> _createMeshWithHttpInfo(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createMeshValidateBeforeCall(mesh3dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -2715,10 +2715,10 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> A new 3D mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createMeshAsync(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call createMeshAsync(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createMeshValidateBeforeCall(mesh3dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -2922,7 +2922,7 @@ public class GeneratorAPI {
      * Create an empty 2D or 3D scene value for building a baked storyboard.
      * Create an empty 2D or 3D scene value for building a baked storyboard.
      * @param sceneCreateRequest  (required)
-     * @return SceneInput
+     * @return Scene
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2931,8 +2931,8 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> An empty scene value </td><td>  -  </td></tr>
      </table>
      */
-    public SceneInput createScene(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest) throws ApiException {
-        ApiResponse<SceneInput> localVarResp = _createSceneWithHttpInfo(sceneCreateRequest);
+    public Scene createScene(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest) throws ApiException {
+        ApiResponse<Scene> localVarResp = _createSceneWithHttpInfo(sceneCreateRequest);
         return localVarResp.getData();
     }
 
@@ -2940,7 +2940,7 @@ public class GeneratorAPI {
      * Create an empty 2D or 3D scene value for building a baked storyboard.
      * Create an empty 2D or 3D scene value for building a baked storyboard.
      * @param sceneCreateRequest  (required)
-     * @return ApiResponse&lt;SceneInput&gt;
+     * @return ApiResponse&lt;Scene&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -2949,9 +2949,9 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> An empty scene value </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<SceneInput> _createSceneWithHttpInfo(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest) throws ApiException {
+    protected ApiResponse<Scene> _createSceneWithHttpInfo(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createSceneValidateBeforeCall(sceneCreateRequest, null);
-        Type localVarReturnType = new TypeToken<SceneInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -2969,10 +2969,10 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> An empty scene value </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createSceneAsync(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest, final ApiCallback<SceneInput> _callback) throws ApiException {
+    public okhttp3.Call createSceneAsync(@javax.annotation.Nonnull SceneCreateRequest sceneCreateRequest, final ApiCallback<Scene> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createSceneValidateBeforeCall(sceneCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<SceneInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -3176,7 +3176,7 @@ public class GeneratorAPI {
      * Create a timeline context and append it to the runtime&#39;s world when one exists.
      * Create a timeline context and append it to the runtime&#39;s world when one exists.
      * @param generatorTimelineCreateRequest  (required)
-     * @return TimelineContextInput
+     * @return TimelineContext
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3185,8 +3185,8 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The new timeline context </td><td>  -  </td></tr>
      </table>
      */
-    public TimelineContextInput createTimeline(@javax.annotation.Nonnull GeneratorTimelineCreateRequest generatorTimelineCreateRequest) throws ApiException {
-        ApiResponse<TimelineContextInput> localVarResp = _createTimelineWithHttpInfo(generatorTimelineCreateRequest);
+    public TimelineContext createTimeline(@javax.annotation.Nonnull GeneratorTimelineCreateRequest generatorTimelineCreateRequest) throws ApiException {
+        ApiResponse<TimelineContext> localVarResp = _createTimelineWithHttpInfo(generatorTimelineCreateRequest);
         return localVarResp.getData();
     }
 
@@ -3194,7 +3194,7 @@ public class GeneratorAPI {
      * Create a timeline context and append it to the runtime&#39;s world when one exists.
      * Create a timeline context and append it to the runtime&#39;s world when one exists.
      * @param generatorTimelineCreateRequest  (required)
-     * @return ApiResponse&lt;TimelineContextInput&gt;
+     * @return ApiResponse&lt;TimelineContext&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3203,9 +3203,9 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The new timeline context </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<TimelineContextInput> _createTimelineWithHttpInfo(@javax.annotation.Nonnull GeneratorTimelineCreateRequest generatorTimelineCreateRequest) throws ApiException {
+    protected ApiResponse<TimelineContext> _createTimelineWithHttpInfo(@javax.annotation.Nonnull GeneratorTimelineCreateRequest generatorTimelineCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createTimelineValidateBeforeCall(generatorTimelineCreateRequest, null);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -3223,10 +3223,10 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The new timeline context </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTimelineAsync(@javax.annotation.Nonnull GeneratorTimelineCreateRequest generatorTimelineCreateRequest, final ApiCallback<TimelineContextInput> _callback) throws ApiException {
+    public okhttp3.Call createTimelineAsync(@javax.annotation.Nonnull GeneratorTimelineCreateRequest generatorTimelineCreateRequest, final ApiCallback<TimelineContext> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createTimelineValidateBeforeCall(generatorTimelineCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -3303,7 +3303,7 @@ public class GeneratorAPI {
      * Create a 3D triangle node referencing a triangle texture.
      * Create a 3D triangle node referencing a triangle texture.
      * @param triangle3dCreateRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3312,8 +3312,8 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> A new 3D triangle node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput createTriangle(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _createTriangleWithHttpInfo(triangle3dCreateRequest);
+    public Node3d createTriangle(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _createTriangleWithHttpInfo(triangle3dCreateRequest);
         return localVarResp.getData();
     }
 
@@ -3321,7 +3321,7 @@ public class GeneratorAPI {
      * Create a 3D triangle node referencing a triangle texture.
      * Create a 3D triangle node referencing a triangle texture.
      * @param triangle3dCreateRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3330,9 +3330,9 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> A new 3D triangle node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _createTriangleWithHttpInfo(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest) throws ApiException {
+    protected ApiResponse<Node3d> _createTriangleWithHttpInfo(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createTriangleValidateBeforeCall(triangle3dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -3350,10 +3350,10 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> A new 3D triangle node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createTriangleAsync(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call createTriangleAsync(@javax.annotation.Nonnull Triangle3dCreateRequest triangle3dCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createTriangleValidateBeforeCall(triangle3dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -3430,7 +3430,7 @@ public class GeneratorAPI {
      * Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      * Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      * @param worldCreateRequest  (required)
-     * @return WorldInput
+     * @return World
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3439,8 +3439,8 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The created world value </td><td>  -  </td></tr>
      </table>
      */
-    public WorldInput createWorld(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest) throws ApiException {
-        ApiResponse<WorldInput> localVarResp = _createWorldWithHttpInfo(worldCreateRequest);
+    public World createWorld(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest) throws ApiException {
+        ApiResponse<World> localVarResp = _createWorldWithHttpInfo(worldCreateRequest);
         return localVarResp.getData();
     }
 
@@ -3448,7 +3448,7 @@ public class GeneratorAPI {
      * Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      * Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      * @param worldCreateRequest  (required)
-     * @return ApiResponse&lt;WorldInput&gt;
+     * @return ApiResponse&lt;World&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -3457,9 +3457,9 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The created world value </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<WorldInput> _createWorldWithHttpInfo(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest) throws ApiException {
+    protected ApiResponse<World> _createWorldWithHttpInfo(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createWorldValidateBeforeCall(worldCreateRequest, null);
-        Type localVarReturnType = new TypeToken<WorldInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<World>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -3477,10 +3477,10 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The created world value </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createWorldAsync(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest, final ApiCallback<WorldInput> _callback) throws ApiException {
+    public okhttp3.Call createWorldAsync(@javax.annotation.Nonnull WorldCreateRequest worldCreateRequest, final ApiCallback<World> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createWorldValidateBeforeCall(worldCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<WorldInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<World>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -4563,7 +4563,7 @@ public class GeneratorAPI {
      * Find a created or scene-contained line node by index or name.
      * Find a created or scene-contained line node by index or name.
      * @param generatorObjectRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -4572,8 +4572,8 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The matching line node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput getLine(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _getLineWithHttpInfo(generatorObjectRequest);
+    public Node3d getLine(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _getLineWithHttpInfo(generatorObjectRequest);
         return localVarResp.getData();
     }
 
@@ -4581,7 +4581,7 @@ public class GeneratorAPI {
      * Find a created or scene-contained line node by index or name.
      * Find a created or scene-contained line node by index or name.
      * @param generatorObjectRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -4590,9 +4590,9 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The matching line node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _getLineWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+    protected ApiResponse<Node3d> _getLineWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
         okhttp3.Call localVarCall = getLineValidateBeforeCall(generatorObjectRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -4610,10 +4610,10 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The matching line node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getLineAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call getLineAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getLineValidateBeforeCall(generatorObjectRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -4817,7 +4817,7 @@ public class GeneratorAPI {
      * Find a created or scene-contained mesh node by index or name.
      * Find a created or scene-contained mesh node by index or name.
      * @param generatorObjectRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -4826,8 +4826,8 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The matching mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput getMesh(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _getMeshWithHttpInfo(generatorObjectRequest);
+    public Node3d getMesh(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _getMeshWithHttpInfo(generatorObjectRequest);
         return localVarResp.getData();
     }
 
@@ -4835,7 +4835,7 @@ public class GeneratorAPI {
      * Find a created or scene-contained mesh node by index or name.
      * Find a created or scene-contained mesh node by index or name.
      * @param generatorObjectRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -4844,9 +4844,9 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The matching mesh node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _getMeshWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+    protected ApiResponse<Node3d> _getMeshWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
         okhttp3.Call localVarCall = getMeshValidateBeforeCall(generatorObjectRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -4864,10 +4864,10 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The matching mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getMeshAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call getMeshAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getMeshValidateBeforeCall(generatorObjectRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -5071,7 +5071,7 @@ public class GeneratorAPI {
      * Find a generator scene by index or name.
      * Find a generator scene by index or name.
      * @param generatorObjectRequest  (required)
-     * @return SceneInput
+     * @return Scene
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -5080,8 +5080,8 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The matching scene value </td><td>  -  </td></tr>
      </table>
      */
-    public SceneInput getScene(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
-        ApiResponse<SceneInput> localVarResp = _getSceneWithHttpInfo(generatorObjectRequest);
+    public Scene getScene(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Scene> localVarResp = _getSceneWithHttpInfo(generatorObjectRequest);
         return localVarResp.getData();
     }
 
@@ -5089,7 +5089,7 @@ public class GeneratorAPI {
      * Find a generator scene by index or name.
      * Find a generator scene by index or name.
      * @param generatorObjectRequest  (required)
-     * @return ApiResponse&lt;SceneInput&gt;
+     * @return ApiResponse&lt;Scene&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -5098,9 +5098,9 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The matching scene value </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<SceneInput> _getSceneWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+    protected ApiResponse<Scene> _getSceneWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
         okhttp3.Call localVarCall = getSceneValidateBeforeCall(generatorObjectRequest, null);
-        Type localVarReturnType = new TypeToken<SceneInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -5118,10 +5118,10 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The matching scene value </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getSceneAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<SceneInput> _callback) throws ApiException {
+    public okhttp3.Call getSceneAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Scene> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getSceneValidateBeforeCall(generatorObjectRequest, _callback);
-        Type localVarReturnType = new TypeToken<SceneInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -5325,7 +5325,7 @@ public class GeneratorAPI {
      * Find a created or scene-contained triangle node by index or name.
      * Find a created or scene-contained triangle node by index or name.
      * @param generatorObjectRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -5334,8 +5334,8 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The matching triangle node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput getTriangle(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _getTriangleWithHttpInfo(generatorObjectRequest);
+    public Node3d getTriangle(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _getTriangleWithHttpInfo(generatorObjectRequest);
         return localVarResp.getData();
     }
 
@@ -5343,7 +5343,7 @@ public class GeneratorAPI {
      * Find a created or scene-contained triangle node by index or name.
      * Find a created or scene-contained triangle node by index or name.
      * @param generatorObjectRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -5352,9 +5352,9 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The matching triangle node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _getTriangleWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
+    protected ApiResponse<Node3d> _getTriangleWithHttpInfo(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest) throws ApiException {
         okhttp3.Call localVarCall = getTriangleValidateBeforeCall(generatorObjectRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -5372,10 +5372,10 @@ public class GeneratorAPI {
         <tr><td> 200 </td><td> The matching triangle node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call getTriangleAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call getTriangleAsync(@javax.annotation.Nonnull GeneratorObjectRequest generatorObjectRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = getTriangleValidateBeforeCall(generatorObjectRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

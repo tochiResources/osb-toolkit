@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
-from osbtk.models.easing_segment_input import EasingSegmentInput
+from osbtk.models.easing_segment import EasingSegment
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +28,7 @@ class EasingRemapEasingRequest(BaseModel):
     """
     Evaluate a piecewise easing remap defined by segments.
     """ # noqa: E501
-    segments: List[EasingSegmentInput] = Field(description="The piecewise remap segments.")
+    segments: List[EasingSegment] = Field(description="The piecewise remap segments.")
     t: Union[StrictFloat, StrictInt] = Field(description="The normalized time.")
     __properties: ClassVar[List[str]] = ["segments", "t"]
 
@@ -89,7 +89,7 @@ class EasingRemapEasingRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "segments": [EasingSegmentInput.from_dict(_item) for _item in obj["segments"]] if obj.get("segments") is not None else None,
+            "segments": [EasingSegment.from_dict(_item) for _item in obj["segments"]] if obj.get("segments") is not None else None,
             "t": obj.get("t")
         })
         return _obj

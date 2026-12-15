@@ -20,13 +20,13 @@ import {
     SceneCameraValueToJSON,
     SceneCameraValueToJSONTyped,
 } from './SceneCameraValue';
-import type { WorldInput } from './WorldInput';
+import type { World } from './World';
 import {
-    WorldInputFromJSON,
-    WorldInputFromJSONTyped,
-    WorldInputToJSON,
-    WorldInputToJSONTyped,
-} from './WorldInput';
+    WorldFromJSON,
+    WorldFromJSONTyped,
+    WorldToJSON,
+    WorldToJSONTyped,
+} from './World';
 
 /**
  * Wire request for `World.addCamera` with its payload fields.
@@ -41,7 +41,7 @@ export interface WorldAddCameraRequest {
     /**
      * The world to update.
      */
-    world: WorldInput;
+    world: World;
 }
 
 /**
@@ -70,7 +70,7 @@ export function WorldAddCameraRequestFromJSONTyped(json: any, ignoreDiscriminato
     return {
         
         'camera': SceneCameraValueFromJSON(json['camera']),
-        'world': WorldInputFromJSON(json['world']),
+        'world': WorldFromJSON(json['world']),
     };
 }
 
@@ -92,7 +92,7 @@ export function WorldAddCameraRequestToJSONTyped(value?: WorldAddCameraRequest |
     return {
         
         'camera': SceneCameraValueToJSON(value['camera']),
-        'world': WorldInputToJSON(value['world']),
+        'world': WorldToJSON(value['world']),
     };
 }
 

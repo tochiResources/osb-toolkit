@@ -21,7 +21,7 @@ func (c triangle3dBase) api() *osbtk.Triangle3dService {
 // options: Create a 3D triangle node with optional texture, origin and bitmap size.
 //
 // returns: A new 3D triangle node
-func (c triangle3dBase) Create(ctx context.Context, options osbClient.Triangle3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c triangle3dBase) Create(ctx context.Context, options osbClient.Triangle3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewTriangle3dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)

@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **child** | [**Node2dInput**](Node2dInput.md) | The node to append. | [default to null] |
-| **scene** | [**Scene2dInput**](Scene2dInput.md) | The scene to update. | [default to null] |
+| **child** | [**Node2d**](Node2d.md) | The node to append. | [default to null] |
+| **scene** | [**Scene2d**](Scene2d.md) | The scene to update. | [default to null] |
 
 
 

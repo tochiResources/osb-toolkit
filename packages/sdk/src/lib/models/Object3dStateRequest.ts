@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Node3dInput } from './Node3dInput';
+import type { Node3d } from './Node3d';
 import {
-    Node3dInputFromJSON,
-    Node3dInputFromJSONTyped,
-    Node3dInputToJSON,
-    Node3dInputToJSONTyped,
-} from './Node3dInput';
+    Node3dFromJSON,
+    Node3dFromJSONTyped,
+    Node3dToJSON,
+    Node3dToJSONTyped,
+} from './Node3d';
 
 /**
  * A request to sample a 3D node.
@@ -30,7 +30,7 @@ export interface Object3dStateRequest {
     /**
      * The node to sample.
      */
-    node: Node3dInput;
+    node: Node3d;
     /**
      * The sample time in milliseconds.
      */
@@ -62,7 +62,7 @@ export function Object3dStateRequestFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
         
-        'node': Node3dInputFromJSON(json['node']),
+        'node': Node3dFromJSON(json['node']),
         'time': json['time'],
     };
 }
@@ -84,7 +84,7 @@ export function Object3dStateRequestToJSONTyped(value?: Object3dStateRequest | n
 
     return {
         
-        'node': Node3dInputToJSON(value['node']),
+        'node': Node3dToJSON(value['node']),
         'time': value['time'],
     };
 }

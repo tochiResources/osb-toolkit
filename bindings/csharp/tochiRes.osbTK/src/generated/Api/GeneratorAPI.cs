@@ -401,8 +401,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
-        /// <returns>Node3dInput</returns>
-        Node3dInput CreateLine(Line3dCreateRequest line3dCreateRequest);
+        /// <returns>Node3d</returns>
+        Node3d CreateLine(Line3dCreateRequest line3dCreateRequest);
 
         /// <summary>
         /// Create a 3D line node referencing a line texture and optional thickness metadata.
@@ -412,7 +412,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
+        /// <returns>ApiResponse of Node3d</returns>
         /// <summary>
         /// Create a 3D mesh node referencing a mesh texture and optional bitmap size.
         /// </summary>
@@ -421,8 +421,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
-        /// <returns>Node3dInput</returns>
-        Node3dInput CreateMesh(Mesh3dCreateRequest mesh3dCreateRequest);
+        /// <returns>Node3d</returns>
+        Node3d CreateMesh(Mesh3dCreateRequest mesh3dCreateRequest);
 
         /// <summary>
         /// Create a 3D mesh node referencing a mesh texture and optional bitmap size.
@@ -432,7 +432,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
+        /// <returns>ApiResponse of Node3d</returns>
         /// <summary>
         /// Create a 2D or 3D scene node value of the requested dimension.
         /// </summary>
@@ -461,8 +461,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
-        /// <returns>SceneInput</returns>
-        SceneInput CreateScene(SceneCreateRequest sceneCreateRequest);
+        /// <returns>Scene</returns>
+        Scene CreateScene(SceneCreateRequest sceneCreateRequest);
 
         /// <summary>
         /// Create an empty 2D or 3D scene value for building a baked storyboard.
@@ -472,7 +472,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
-        /// <returns>ApiResponse of SceneInput</returns>
+        /// <returns>ApiResponse of Scene</returns>
         /// <summary>
         /// Create a 2D or 3D sprite node value of the requested dimension.
         /// </summary>
@@ -501,8 +501,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorTimelineCreateRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        TimelineContextInput CreateTimeline(GeneratorTimelineCreateRequest generatorTimelineCreateRequest);
+        /// <returns>TimelineContext</returns>
+        TimelineContext CreateTimeline(GeneratorTimelineCreateRequest generatorTimelineCreateRequest);
 
         /// <summary>
         /// Create a timeline context and append it to the runtime&#39;s world when one exists.
@@ -512,7 +512,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorTimelineCreateRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
+        /// <returns>ApiResponse of TimelineContext</returns>
         /// <summary>
         /// Create a 3D triangle node referencing a triangle texture.
         /// </summary>
@@ -521,8 +521,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
-        /// <returns>Node3dInput</returns>
-        Node3dInput CreateTriangle(Triangle3dCreateRequest triangle3dCreateRequest);
+        /// <returns>Node3d</returns>
+        Node3d CreateTriangle(Triangle3dCreateRequest triangle3dCreateRequest);
 
         /// <summary>
         /// Create a 3D triangle node referencing a triangle texture.
@@ -532,7 +532,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
+        /// <returns>ApiResponse of Node3d</returns>
         /// <summary>
         /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
         /// </summary>
@@ -541,8 +541,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
-        /// <returns>WorldInput</returns>
-        WorldInput CreateWorld(WorldCreateRequest worldCreateRequest);
+        /// <returns>World</returns>
+        World CreateWorld(WorldCreateRequest worldCreateRequest);
 
         /// <summary>
         /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -552,7 +552,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
-        /// <returns>ApiResponse of WorldInput</returns>
+        /// <returns>ApiResponse of World</returns>
         /// <summary>
         /// Build and return the storyboard model authored through the generator runtime.
         /// </summary>
@@ -719,8 +719,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>Node3dInput</returns>
-        Node3dInput GetLine(GeneratorObjectRequest generatorObjectRequest);
+        /// <returns>Node3d</returns>
+        Node3d GetLine(GeneratorObjectRequest generatorObjectRequest);
 
         /// <summary>
         /// Find a created or scene-contained line node by index or name.
@@ -730,7 +730,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
+        /// <returns>ApiResponse of Node3d</returns>
         /// <summary>
         /// Read image dimensions from a path relative to the mapset root.
         /// </summary>
@@ -759,8 +759,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>Node3dInput</returns>
-        Node3dInput GetMesh(GeneratorObjectRequest generatorObjectRequest);
+        /// <returns>Node3d</returns>
+        Node3d GetMesh(GeneratorObjectRequest generatorObjectRequest);
 
         /// <summary>
         /// Find a created or scene-contained mesh node by index or name.
@@ -770,7 +770,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
+        /// <returns>ApiResponse of Node3d</returns>
         /// <summary>
         /// Read image dimensions from a path relative to the project root.
         /// </summary>
@@ -799,8 +799,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>SceneInput</returns>
-        SceneInput GetScene(GeneratorObjectRequest generatorObjectRequest);
+        /// <returns>Scene</returns>
+        Scene GetScene(GeneratorObjectRequest generatorObjectRequest);
 
         /// <summary>
         /// Find a generator scene by index or name.
@@ -810,7 +810,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>ApiResponse of SceneInput</returns>
+        /// <returns>ApiResponse of Scene</returns>
         /// <summary>
         /// Find a storyboard sprite by global index or name across all layers.
         /// </summary>
@@ -839,8 +839,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>Node3dInput</returns>
-        Node3dInput GetTriangle(GeneratorObjectRequest generatorObjectRequest);
+        /// <returns>Node3d</returns>
+        Node3d GetTriangle(GeneratorObjectRequest generatorObjectRequest);
 
         /// <summary>
         /// Find a created or scene-contained triangle node by index or name.
@@ -850,7 +850,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
+        /// <returns>ApiResponse of Node3d</returns>
         /// <summary>
         /// Return the hit objects from the loaded beatmap.
         /// </summary>
@@ -1813,8 +1813,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        System.Threading.Tasks.Task<Node3dInput> CreateLineAsync(Line3dCreateRequest line3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> CreateLineAsync(Line3dCreateRequest line3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a 3D line node referencing a line texture and optional thickness metadata.
@@ -1825,7 +1825,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
         /// <summary>
         /// Create a 3D mesh node referencing a mesh texture and optional bitmap size.
         /// </summary>
@@ -1835,8 +1835,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        System.Threading.Tasks.Task<Node3dInput> CreateMeshAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> CreateMeshAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a 3D mesh node referencing a mesh texture and optional bitmap size.
@@ -1847,7 +1847,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
         /// <summary>
         /// Create a 2D or 3D scene node value of the requested dimension.
         /// </summary>
@@ -1879,8 +1879,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of SceneInput</returns>
-        System.Threading.Tasks.Task<SceneInput> CreateSceneAsync(SceneCreateRequest sceneCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Scene</returns>
+        System.Threading.Tasks.Task<Scene> CreateSceneAsync(SceneCreateRequest sceneCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create an empty 2D or 3D scene value for building a baked storyboard.
@@ -1891,7 +1891,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (SceneInput)</returns>
+        /// <returns>Task of ApiResponse (Scene)</returns>
         /// <summary>
         /// Create a 2D or 3D sprite node value of the requested dimension.
         /// </summary>
@@ -1923,8 +1923,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorTimelineCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        System.Threading.Tasks.Task<TimelineContextInput> CreateTimelineAsync(GeneratorTimelineCreateRequest generatorTimelineCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineContext</returns>
+        System.Threading.Tasks.Task<TimelineContext> CreateTimelineAsync(GeneratorTimelineCreateRequest generatorTimelineCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a timeline context and append it to the runtime&#39;s world when one exists.
@@ -1935,7 +1935,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorTimelineCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
         /// <summary>
         /// Create a 3D triangle node referencing a triangle texture.
         /// </summary>
@@ -1945,8 +1945,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        System.Threading.Tasks.Task<Node3dInput> CreateTriangleAsync(Triangle3dCreateRequest triangle3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> CreateTriangleAsync(Triangle3dCreateRequest triangle3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a 3D triangle node referencing a triangle texture.
@@ -1957,7 +1957,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
         /// <summary>
         /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
         /// </summary>
@@ -1967,8 +1967,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of WorldInput</returns>
-        System.Threading.Tasks.Task<WorldInput> CreateWorldAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of World</returns>
+        System.Threading.Tasks.Task<World> CreateWorldAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create the runtime&#39;s single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -1979,7 +1979,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (WorldInput)</returns>
+        /// <returns>Task of ApiResponse (World)</returns>
         /// <summary>
         /// Build and return the storyboard model authored through the generator runtime.
         /// </summary>
@@ -2163,8 +2163,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        System.Threading.Tasks.Task<Node3dInput> GetLineAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> GetLineAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Find a created or scene-contained line node by index or name.
@@ -2175,7 +2175,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
         /// <summary>
         /// Read image dimensions from a path relative to the mapset root.
         /// </summary>
@@ -2207,8 +2207,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        System.Threading.Tasks.Task<Node3dInput> GetMeshAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> GetMeshAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Find a created or scene-contained mesh node by index or name.
@@ -2219,7 +2219,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
         /// <summary>
         /// Read image dimensions from a path relative to the project root.
         /// </summary>
@@ -2251,8 +2251,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of SceneInput</returns>
-        System.Threading.Tasks.Task<SceneInput> GetSceneAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Scene</returns>
+        System.Threading.Tasks.Task<Scene> GetSceneAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Find a generator scene by index or name.
@@ -2263,7 +2263,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (SceneInput)</returns>
+        /// <returns>Task of ApiResponse (Scene)</returns>
         /// <summary>
         /// Find a storyboard sprite by global index or name across all layers.
         /// </summary>
@@ -2295,8 +2295,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        System.Threading.Tasks.Task<Node3dInput> GetTriangleAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> GetTriangleAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Find a created or scene-contained triangle node by index or name.
@@ -2307,7 +2307,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
         /// <summary>
         /// Return the hit objects from the loaded beatmap.
         /// </summary>
@@ -5219,10 +5219,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
-        /// <returns>Node3dInput</returns>
-        public Node3dInput CreateLine(Line3dCreateRequest line3dCreateRequest)
+        /// <returns>Node3d</returns>
+        public Node3d CreateLine(Line3dCreateRequest line3dCreateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _CreateLineWithHttpInfo(line3dCreateRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _CreateLineWithHttpInfo(line3dCreateRequest);
             return localVarResponse.Data;
         }
 
@@ -5231,8 +5231,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _CreateLineWithHttpInfo(Line3dCreateRequest line3dCreateRequest)
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _CreateLineWithHttpInfo(Line3dCreateRequest line3dCreateRequest)
         {
             // verify the required parameter 'line3dCreateRequest' is set
             if (line3dCreateRequest == null)
@@ -5259,7 +5259,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node3dInput>("/runtime/Generator.createLine", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node3d>("/runtime/Generator.createLine", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -5276,10 +5276,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        public async System.Threading.Tasks.Task<Node3dInput> CreateLineAsync(Line3dCreateRequest line3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> CreateLineAsync(Line3dCreateRequest line3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _CreateLineWithHttpInfoAsync(line3dCreateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _CreateLineWithHttpInfoAsync(line3dCreateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -5289,8 +5289,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="line3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _CreateLineWithHttpInfoAsync(Line3dCreateRequest line3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _CreateLineWithHttpInfoAsync(Line3dCreateRequest line3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'line3dCreateRequest' is set
             if (line3dCreateRequest == null)
@@ -5320,7 +5320,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/runtime/Generator.createLine", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/runtime/Generator.createLine", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -5336,10 +5336,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
-        /// <returns>Node3dInput</returns>
-        public Node3dInput CreateMesh(Mesh3dCreateRequest mesh3dCreateRequest)
+        /// <returns>Node3d</returns>
+        public Node3d CreateMesh(Mesh3dCreateRequest mesh3dCreateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _CreateMeshWithHttpInfo(mesh3dCreateRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _CreateMeshWithHttpInfo(mesh3dCreateRequest);
             return localVarResponse.Data;
         }
 
@@ -5348,8 +5348,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _CreateMeshWithHttpInfo(Mesh3dCreateRequest mesh3dCreateRequest)
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _CreateMeshWithHttpInfo(Mesh3dCreateRequest mesh3dCreateRequest)
         {
             // verify the required parameter 'mesh3dCreateRequest' is set
             if (mesh3dCreateRequest == null)
@@ -5376,7 +5376,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node3dInput>("/runtime/Generator.createMesh", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node3d>("/runtime/Generator.createMesh", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -5393,10 +5393,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        public async System.Threading.Tasks.Task<Node3dInput> CreateMeshAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> CreateMeshAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _CreateMeshWithHttpInfoAsync(mesh3dCreateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _CreateMeshWithHttpInfoAsync(mesh3dCreateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -5406,8 +5406,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="mesh3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _CreateMeshWithHttpInfoAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _CreateMeshWithHttpInfoAsync(Mesh3dCreateRequest mesh3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'mesh3dCreateRequest' is set
             if (mesh3dCreateRequest == null)
@@ -5437,7 +5437,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/runtime/Generator.createMesh", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/runtime/Generator.createMesh", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -5570,10 +5570,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
-        /// <returns>SceneInput</returns>
-        public SceneInput CreateScene(SceneCreateRequest sceneCreateRequest)
+        /// <returns>Scene</returns>
+        public Scene CreateScene(SceneCreateRequest sceneCreateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<SceneInput> localVarResponse = _CreateSceneWithHttpInfo(sceneCreateRequest);
+            tochiRes.osbTK.Client.ApiResponse<Scene> localVarResponse = _CreateSceneWithHttpInfo(sceneCreateRequest);
             return localVarResponse.Data;
         }
 
@@ -5582,8 +5582,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
-        /// <returns>ApiResponse of SceneInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<SceneInput> _CreateSceneWithHttpInfo(SceneCreateRequest sceneCreateRequest)
+        /// <returns>ApiResponse of Scene</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Scene> _CreateSceneWithHttpInfo(SceneCreateRequest sceneCreateRequest)
         {
             // verify the required parameter 'sceneCreateRequest' is set
             if (sceneCreateRequest == null)
@@ -5610,7 +5610,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<SceneInput>("/runtime/Generator.createScene", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Scene>("/runtime/Generator.createScene", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -5627,10 +5627,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of SceneInput</returns>
-        public async System.Threading.Tasks.Task<SceneInput> CreateSceneAsync(SceneCreateRequest sceneCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Scene</returns>
+        public async System.Threading.Tasks.Task<Scene> CreateSceneAsync(SceneCreateRequest sceneCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<SceneInput> localVarResponse = await _CreateSceneWithHttpInfoAsync(sceneCreateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Scene> localVarResponse = await _CreateSceneWithHttpInfoAsync(sceneCreateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -5640,8 +5640,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="sceneCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (SceneInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SceneInput>> _CreateSceneWithHttpInfoAsync(SceneCreateRequest sceneCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Scene)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene>> _CreateSceneWithHttpInfoAsync(SceneCreateRequest sceneCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'sceneCreateRequest' is set
             if (sceneCreateRequest == null)
@@ -5671,7 +5671,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<SceneInput>("/runtime/Generator.createScene", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene>("/runtime/Generator.createScene", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -5804,10 +5804,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorTimelineCreateRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        public TimelineContextInput CreateTimeline(GeneratorTimelineCreateRequest generatorTimelineCreateRequest)
+        /// <returns>TimelineContext</returns>
+        public TimelineContext CreateTimeline(GeneratorTimelineCreateRequest generatorTimelineCreateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = _CreateTimelineWithHttpInfo(generatorTimelineCreateRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = _CreateTimelineWithHttpInfo(generatorTimelineCreateRequest);
             return localVarResponse.Data;
         }
 
@@ -5816,8 +5816,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorTimelineCreateRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> _CreateTimelineWithHttpInfo(GeneratorTimelineCreateRequest generatorTimelineCreateRequest)
+        /// <returns>ApiResponse of TimelineContext</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineContext> _CreateTimelineWithHttpInfo(GeneratorTimelineCreateRequest generatorTimelineCreateRequest)
         {
             // verify the required parameter 'generatorTimelineCreateRequest' is set
             if (generatorTimelineCreateRequest == null)
@@ -5844,7 +5844,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<TimelineContextInput>("/runtime/Generator.createTimeline", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineContext>("/runtime/Generator.createTimeline", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -5861,10 +5861,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorTimelineCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        public async System.Threading.Tasks.Task<TimelineContextInput> CreateTimelineAsync(GeneratorTimelineCreateRequest generatorTimelineCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineContext</returns>
+        public async System.Threading.Tasks.Task<TimelineContext> CreateTimelineAsync(GeneratorTimelineCreateRequest generatorTimelineCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = await _CreateTimelineWithHttpInfoAsync(generatorTimelineCreateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = await _CreateTimelineWithHttpInfoAsync(generatorTimelineCreateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -5874,8 +5874,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorTimelineCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContextInput>> _CreateTimelineWithHttpInfoAsync(GeneratorTimelineCreateRequest generatorTimelineCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContext>> _CreateTimelineWithHttpInfoAsync(GeneratorTimelineCreateRequest generatorTimelineCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'generatorTimelineCreateRequest' is set
             if (generatorTimelineCreateRequest == null)
@@ -5905,7 +5905,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContextInput>("/runtime/Generator.createTimeline", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContext>("/runtime/Generator.createTimeline", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -5921,10 +5921,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
-        /// <returns>Node3dInput</returns>
-        public Node3dInput CreateTriangle(Triangle3dCreateRequest triangle3dCreateRequest)
+        /// <returns>Node3d</returns>
+        public Node3d CreateTriangle(Triangle3dCreateRequest triangle3dCreateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _CreateTriangleWithHttpInfo(triangle3dCreateRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _CreateTriangleWithHttpInfo(triangle3dCreateRequest);
             return localVarResponse.Data;
         }
 
@@ -5933,8 +5933,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _CreateTriangleWithHttpInfo(Triangle3dCreateRequest triangle3dCreateRequest)
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _CreateTriangleWithHttpInfo(Triangle3dCreateRequest triangle3dCreateRequest)
         {
             // verify the required parameter 'triangle3dCreateRequest' is set
             if (triangle3dCreateRequest == null)
@@ -5961,7 +5961,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node3dInput>("/runtime/Generator.createTriangle", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node3d>("/runtime/Generator.createTriangle", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -5978,10 +5978,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        public async System.Threading.Tasks.Task<Node3dInput> CreateTriangleAsync(Triangle3dCreateRequest triangle3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> CreateTriangleAsync(Triangle3dCreateRequest triangle3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _CreateTriangleWithHttpInfoAsync(triangle3dCreateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _CreateTriangleWithHttpInfoAsync(triangle3dCreateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -5991,8 +5991,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle3dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _CreateTriangleWithHttpInfoAsync(Triangle3dCreateRequest triangle3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _CreateTriangleWithHttpInfoAsync(Triangle3dCreateRequest triangle3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'triangle3dCreateRequest' is set
             if (triangle3dCreateRequest == null)
@@ -6022,7 +6022,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/runtime/Generator.createTriangle", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/runtime/Generator.createTriangle", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -6038,10 +6038,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
-        /// <returns>WorldInput</returns>
-        public WorldInput CreateWorld(WorldCreateRequest worldCreateRequest)
+        /// <returns>World</returns>
+        public World CreateWorld(WorldCreateRequest worldCreateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<WorldInput> localVarResponse = _CreateWorldWithHttpInfo(worldCreateRequest);
+            tochiRes.osbTK.Client.ApiResponse<World> localVarResponse = _CreateWorldWithHttpInfo(worldCreateRequest);
             return localVarResponse.Data;
         }
 
@@ -6050,8 +6050,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
-        /// <returns>ApiResponse of WorldInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<WorldInput> _CreateWorldWithHttpInfo(WorldCreateRequest worldCreateRequest)
+        /// <returns>ApiResponse of World</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<World> _CreateWorldWithHttpInfo(WorldCreateRequest worldCreateRequest)
         {
             // verify the required parameter 'worldCreateRequest' is set
             if (worldCreateRequest == null)
@@ -6078,7 +6078,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<WorldInput>("/runtime/Generator.createWorld", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<World>("/runtime/Generator.createWorld", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -6095,10 +6095,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of WorldInput</returns>
-        public async System.Threading.Tasks.Task<WorldInput> CreateWorldAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of World</returns>
+        public async System.Threading.Tasks.Task<World> CreateWorldAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<WorldInput> localVarResponse = await _CreateWorldWithHttpInfoAsync(worldCreateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<World> localVarResponse = await _CreateWorldWithHttpInfoAsync(worldCreateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -6108,8 +6108,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (WorldInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<WorldInput>> _CreateWorldWithHttpInfoAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (World)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<World>> _CreateWorldWithHttpInfoAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'worldCreateRequest' is set
             if (worldCreateRequest == null)
@@ -6139,7 +6139,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<WorldInput>("/runtime/Generator.createWorld", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<World>("/runtime/Generator.createWorld", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -7075,10 +7075,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>Node3dInput</returns>
-        public Node3dInput GetLine(GeneratorObjectRequest generatorObjectRequest)
+        /// <returns>Node3d</returns>
+        public Node3d GetLine(GeneratorObjectRequest generatorObjectRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _GetLineWithHttpInfo(generatorObjectRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _GetLineWithHttpInfo(generatorObjectRequest);
             return localVarResponse.Data;
         }
 
@@ -7087,8 +7087,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _GetLineWithHttpInfo(GeneratorObjectRequest generatorObjectRequest)
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _GetLineWithHttpInfo(GeneratorObjectRequest generatorObjectRequest)
         {
             // verify the required parameter 'generatorObjectRequest' is set
             if (generatorObjectRequest == null)
@@ -7115,7 +7115,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node3dInput>("/runtime/Generator.getLine", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node3d>("/runtime/Generator.getLine", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -7132,10 +7132,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        public async System.Threading.Tasks.Task<Node3dInput> GetLineAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> GetLineAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _GetLineWithHttpInfoAsync(generatorObjectRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _GetLineWithHttpInfoAsync(generatorObjectRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -7145,8 +7145,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _GetLineWithHttpInfoAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _GetLineWithHttpInfoAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'generatorObjectRequest' is set
             if (generatorObjectRequest == null)
@@ -7176,7 +7176,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/runtime/Generator.getLine", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/runtime/Generator.getLine", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -7309,10 +7309,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>Node3dInput</returns>
-        public Node3dInput GetMesh(GeneratorObjectRequest generatorObjectRequest)
+        /// <returns>Node3d</returns>
+        public Node3d GetMesh(GeneratorObjectRequest generatorObjectRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _GetMeshWithHttpInfo(generatorObjectRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _GetMeshWithHttpInfo(generatorObjectRequest);
             return localVarResponse.Data;
         }
 
@@ -7321,8 +7321,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _GetMeshWithHttpInfo(GeneratorObjectRequest generatorObjectRequest)
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _GetMeshWithHttpInfo(GeneratorObjectRequest generatorObjectRequest)
         {
             // verify the required parameter 'generatorObjectRequest' is set
             if (generatorObjectRequest == null)
@@ -7349,7 +7349,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node3dInput>("/runtime/Generator.getMesh", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node3d>("/runtime/Generator.getMesh", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -7366,10 +7366,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        public async System.Threading.Tasks.Task<Node3dInput> GetMeshAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> GetMeshAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _GetMeshWithHttpInfoAsync(generatorObjectRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _GetMeshWithHttpInfoAsync(generatorObjectRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -7379,8 +7379,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _GetMeshWithHttpInfoAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _GetMeshWithHttpInfoAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'generatorObjectRequest' is set
             if (generatorObjectRequest == null)
@@ -7410,7 +7410,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/runtime/Generator.getMesh", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/runtime/Generator.getMesh", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -7543,10 +7543,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>SceneInput</returns>
-        public SceneInput GetScene(GeneratorObjectRequest generatorObjectRequest)
+        /// <returns>Scene</returns>
+        public Scene GetScene(GeneratorObjectRequest generatorObjectRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<SceneInput> localVarResponse = _GetSceneWithHttpInfo(generatorObjectRequest);
+            tochiRes.osbTK.Client.ApiResponse<Scene> localVarResponse = _GetSceneWithHttpInfo(generatorObjectRequest);
             return localVarResponse.Data;
         }
 
@@ -7555,8 +7555,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>ApiResponse of SceneInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<SceneInput> _GetSceneWithHttpInfo(GeneratorObjectRequest generatorObjectRequest)
+        /// <returns>ApiResponse of Scene</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Scene> _GetSceneWithHttpInfo(GeneratorObjectRequest generatorObjectRequest)
         {
             // verify the required parameter 'generatorObjectRequest' is set
             if (generatorObjectRequest == null)
@@ -7583,7 +7583,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<SceneInput>("/runtime/Generator.getScene", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Scene>("/runtime/Generator.getScene", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -7600,10 +7600,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of SceneInput</returns>
-        public async System.Threading.Tasks.Task<SceneInput> GetSceneAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Scene</returns>
+        public async System.Threading.Tasks.Task<Scene> GetSceneAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<SceneInput> localVarResponse = await _GetSceneWithHttpInfoAsync(generatorObjectRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Scene> localVarResponse = await _GetSceneWithHttpInfoAsync(generatorObjectRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -7613,8 +7613,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (SceneInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<SceneInput>> _GetSceneWithHttpInfoAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Scene)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene>> _GetSceneWithHttpInfoAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'generatorObjectRequest' is set
             if (generatorObjectRequest == null)
@@ -7644,7 +7644,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<SceneInput>("/runtime/Generator.getScene", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene>("/runtime/Generator.getScene", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -7777,10 +7777,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>Node3dInput</returns>
-        public Node3dInput GetTriangle(GeneratorObjectRequest generatorObjectRequest)
+        /// <returns>Node3d</returns>
+        public Node3d GetTriangle(GeneratorObjectRequest generatorObjectRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _GetTriangleWithHttpInfo(generatorObjectRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _GetTriangleWithHttpInfo(generatorObjectRequest);
             return localVarResponse.Data;
         }
 
@@ -7789,8 +7789,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _GetTriangleWithHttpInfo(GeneratorObjectRequest generatorObjectRequest)
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _GetTriangleWithHttpInfo(GeneratorObjectRequest generatorObjectRequest)
         {
             // verify the required parameter 'generatorObjectRequest' is set
             if (generatorObjectRequest == null)
@@ -7817,7 +7817,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node3dInput>("/runtime/Generator.getTriangle", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node3d>("/runtime/Generator.getTriangle", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -7834,10 +7834,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        public async System.Threading.Tasks.Task<Node3dInput> GetTriangleAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> GetTriangleAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _GetTriangleWithHttpInfoAsync(generatorObjectRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _GetTriangleWithHttpInfoAsync(generatorObjectRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -7847,8 +7847,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _GetTriangleWithHttpInfoAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _GetTriangleWithHttpInfoAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'generatorObjectRequest' is set
             if (generatorObjectRequest == null)
@@ -7878,7 +7878,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/runtime/Generator.getTriangle", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/runtime/Generator.getTriangle", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

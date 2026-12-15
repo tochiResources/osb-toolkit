@@ -47,7 +47,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	withSprite, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: sprite.GetNode2d(), Scene: osbtk.Scene2dInput{Root: root}})
+	withSprite, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: sprite.GetNode2d(), Scene: osbtk.Scene2d{Root: root}})
 	if err != nil {
 		panic(err)
 	}

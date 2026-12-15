@@ -21,7 +21,7 @@ pub struct ExportStoryboardRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub export_settings: Option<Option<Box<models::ExportSettingsInput>>>,
+    pub export_settings: Option<Option<Box<models::ExportSettings>>>,
     /// The storyboard model to export.
     #[serde(rename = "storyboard")]
     pub storyboard: Box<models::Storyboard>,

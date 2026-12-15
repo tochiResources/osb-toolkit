@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="time">The time in milliseconds used for the BPM sample (default &#x60;0&#x60;)..</param>
         /// <param name="timeline">The timeline to inspect. (required).</param>
-        public TimelineContextTimeRequest(double? time = default, TimelineContextInput timeline = default)
+        public TimelineContextTimeRequest(double? time = default, TimelineContext timeline = default)
         {
             // to ensure "timeline" is required (not null)
             if (timeline == null)
@@ -67,7 +67,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The timeline to inspect.</value>
         [DataMember(Name = "timeline", IsRequired = true, EmitDefaultValue = true)]
-        public TimelineContextInput Timeline { get; set; }
+        public TimelineContext Timeline { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

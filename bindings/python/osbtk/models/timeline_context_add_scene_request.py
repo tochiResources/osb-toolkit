@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.scene_input import SceneInput
-from osbtk.models.timeline_context_input import TimelineContextInput
+from osbtk.models.scene import Scene
+from osbtk.models.timeline_context import TimelineContext
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +29,8 @@ class TimelineContextAddSceneRequest(BaseModel):
     """
     Wire request for `TimelineContext.addScene` with its payload fields.
     """ # noqa: E501
-    scene: SceneInput = Field(description="The scene to add.")
-    timeline: TimelineContextInput = Field(description="The timeline to update.")
+    scene: Scene = Field(description="The scene to add.")
+    timeline: TimelineContext = Field(description="The timeline to update.")
     __properties: ClassVar[List[str]] = ["scene", "timeline"]
 
     model_config = ConfigDict(
@@ -90,8 +90,8 @@ class TimelineContextAddSceneRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "scene": SceneInput.from_dict(obj["scene"]) if obj.get("scene") is not None else None,
-            "timeline": TimelineContextInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
+            "scene": Scene.from_dict(obj["scene"]) if obj.get("scene") is not None else None,
+            "timeline": TimelineContext.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
         })
         return _obj
 

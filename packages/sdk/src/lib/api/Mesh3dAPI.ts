@@ -19,10 +19,10 @@ import {
     Mesh3dCreateRequestToJSON,
 } from '../models/Mesh3dCreateRequest';
 import {
-    type Node3dInput,
-    Node3dInputFromJSON,
-    Node3dInputToJSON,
-} from '../models/Node3dInput';
+    type Node3d,
+    Node3dFromJSON,
+    Node3dToJSON,
+} from '../models/Node3d';
 
 export interface ApiMesh3dAPICreateRequest {
     /**
@@ -69,18 +69,18 @@ export class Mesh3dAPI extends runtime.BaseAPI {
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      */
-    protected async _createRaw(requestParameters: ApiMesh3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _createRaw(requestParameters: ApiMesh3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      */
-    async create(mesh3dCreateRequest: Mesh3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async create(mesh3dCreateRequest: Mesh3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._createRaw({ mesh3dCreateRequest: mesh3dCreateRequest }, initOverrides);
         return await response.value();
     }

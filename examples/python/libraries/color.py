@@ -16,7 +16,7 @@ from shared.helpers import RGB, STATELESS, attempt
 from osbtk.api.color_api import ColorAPI
 from osbtk.client import Color as ColorClient
 from osbtk.client.options import ColorAdjustHueOptions, ColorApplyChannelOptions, ColorApplyOptions, ColorComplementOptions, ColorDarkenOptions, ColorDesaturateOptions, ColorFadeInOptions, ColorFadeOptions, ColorFadeOutOptions, ColorFromSpaceOptions, ColorGradientChannelOptions, ColorGradientOptions, ColorGrayscaleOptions, ColorInvertOptions, ColorLightenOptions, ColorMixOptions, ColorOffsetChannelOptions, ColorOffsetOptions, ColorOpacifyOptions, ColorRandomizeChannelOptions, ColorRandomizeOptions, ColorRotateHueOptions, ColorSaturateOptions, ColorScaleChannelOptions, ColorScaleOptions, ColorSetComponentOptions, ColorShadeOptions, ColorTintOptions, ColorToSpaceOptions, ColorTransparentizeOptions, ColorWithAlphaOptions, HelperOptions
-from osbtk.models import Color4, ColorStopInput
+from osbtk.models import Color4, ColorStop
 
 
 def main() -> None:
@@ -29,8 +29,8 @@ def main() -> None:
         ]
     }
     stops = [
-        ColorStopInput(offset=0, color=Color4(r=0, g=0, b=0, a=1)),
-        ColorStopInput(offset=1, color=Color4(r=1, g=1, b=1, a=1)),
+        ColorStop(offset=0, color=Color4(r=0, g=0, b=0, a=1)),
+        ColorStop(offset=1, color=Color4(r=1, g=1, b=1, a=1)),
     ]
     results = {
         "adjustHue": color_client.adjust_hue(

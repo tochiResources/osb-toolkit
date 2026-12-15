@@ -24,7 +24,7 @@ type WorldAddCameraRequest struct {
 	// The camera to add.
 	Camera SceneCameraValue `json:"camera"`
 	// The world to update.
-	World WorldInput `json:"world"`
+	World World `json:"world"`
 }
 
 type _WorldAddCameraRequest WorldAddCameraRequest
@@ -33,7 +33,7 @@ type _WorldAddCameraRequest WorldAddCameraRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorldAddCameraRequest(camera SceneCameraValue, world WorldInput) *WorldAddCameraRequest {
+func NewWorldAddCameraRequest(camera SceneCameraValue, world World) *WorldAddCameraRequest {
 	this := WorldAddCameraRequest{}
 	this.Camera = camera
 	this.World = world
@@ -73,9 +73,9 @@ func (o *WorldAddCameraRequest) SetCamera(v SceneCameraValue) {
 }
 
 // GetWorld returns the World field value
-func (o *WorldAddCameraRequest) GetWorld() WorldInput {
+func (o *WorldAddCameraRequest) GetWorld() World {
 	if o == nil {
-		var ret WorldInput
+		var ret World
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *WorldAddCameraRequest) GetWorld() WorldInput {
 
 // GetWorldOk returns a tuple with the World field value
 // and a boolean to check if the value has been set.
-func (o *WorldAddCameraRequest) GetWorldOk() (*WorldInput, bool) {
+func (o *WorldAddCameraRequest) GetWorldOk() (*World, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *WorldAddCameraRequest) GetWorldOk() (*WorldInput, bool) {
 }
 
 // SetWorld sets field value
-func (o *WorldAddCameraRequest) SetWorld(v WorldInput) {
+func (o *WorldAddCameraRequest) SetWorld(v World) {
 	o.World = v
 }
 

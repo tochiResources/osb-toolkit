@@ -13,8 +13,8 @@ unwrapped into ordinary values.
 Select a 2D scene's active camera: the active-command camera with the largest index.
 
 ```ts
-static activeCamera(scene: Scene2dInput): ActiveItemResult
-static activeCamera(scene: Scene2dInput, time: number | null): ActiveItemResult
+static activeCamera(scene: Scene2d): ActiveItemResult
+static activeCamera(scene: Scene2d, time: number | null): ActiveItemResult
 static activeCamera(options: Scene2dActiveCameraOptions): ActiveItemResult
 ```
 
@@ -24,7 +24,7 @@ Wire request for `Scene2d.activeCamera` with its payload fields.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `scene` | `Scene2dInput` | yes | The scene to inspect. |
+| `scene` | `Scene2d` | yes | The scene to inspect. |
 | `time` | `number | null` | no | The query time in milliseconds (any time when omitted). |
 
 ### `addCamera`
@@ -32,8 +32,8 @@ Wire request for `Scene2d.activeCamera` with its payload fields.
 Add a 2D camera node to a scene and return the updated scene.
 
 ```ts
-static addCamera(camera: Camera2dInput, scene: Scene2dInput): Scene2dInput
-static addCamera(options: Scene2dAddCameraOptions): Scene2dInput
+static addCamera(camera: Camera2d, scene: Scene2d): Scene2dModel
+static addCamera(options: Scene2dAddCameraOptions): Scene2dModel
 ```
 
 **Options — `Scene2dAddCameraOptions`**
@@ -42,16 +42,16 @@ Wire request for `Scene2d.addCamera` with its payload fields.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `camera` | `Camera2dInput` | yes | The camera to add. |
-| `scene` | `Scene2dInput` | yes | The scene to update. |
+| `camera` | `Camera2d` | yes | The camera to add. |
+| `scene` | `Scene2d` | yes | The scene to update. |
 
 ### `addChild`
 
 Append a child node to a 2D scene and return the updated scene.
 
 ```ts
-static addChild(child: Node2dInput, scene: Scene2dInput): Scene2dInput
-static addChild(options: Scene2dAddChildOptions): Scene2dInput
+static addChild(child: Node2d, scene: Scene2d): Scene2dModel
+static addChild(options: Scene2dAddChildOptions): Scene2dModel
 ```
 
 **Options — `Scene2dAddChildOptions`**
@@ -60,16 +60,16 @@ A `Scene2d.addChild` request: append a node to a scene's root.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `child` | `Node2dInput` | yes | The node to append. |
-| `scene` | `Scene2dInput` | yes | The scene to update. |
+| `child` | `Node2d` | yes | The node to append. |
+| `scene` | `Scene2d` | yes | The scene to update. |
 
 ### `addTimeline`
 
 Add a timeline context to a 2D scene and return the updated scene.
 
 ```ts
-static addTimeline(scene: Scene2dInput, timeline: TimelineContextInput): Scene2dInput
-static addTimeline(options: Scene2dAddTimelineOptions): Scene2dInput
+static addTimeline(scene: Scene2d, timeline: TimelineContext): Scene2dModel
+static addTimeline(options: Scene2dAddTimelineOptions): Scene2dModel
 ```
 
 **Options — `Scene2dAddTimelineOptions`**
@@ -78,15 +78,15 @@ Wire request for `Scene2d.addTimeline` with its payload fields.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `scene` | `Scene2dInput` | yes | The scene to update. |
-| `timeline` | `TimelineContextInput` | yes | The timeline to add. |
+| `scene` | `Scene2d` | yes | The scene to update. |
+| `timeline` | `TimelineContext` | yes | The timeline to add. |
 
 ### `createCamera`
 
 Create an empty 2D camera value for a 2D scene.
 
 ```ts
-static createCamera(): Camera2dInput
+static createCamera(): Camera2d
 ```
 
 ### `createNode`
@@ -94,10 +94,10 @@ static createCamera(): Camera2dInput
 Create a 2D group node for a scene with an optional layer and name.
 
 ```ts
-static createNode(): Node2dInput
-static createNode(layer: OsbLayer | null): Node2dInput
-static createNode(layer: OsbLayer | null, name: string | null): Node2dInput
-static createNode(options: Scene2dCreateNodeOptions): Node2dInput
+static createNode(): Node2d
+static createNode(layer: OsbLayer | null): Node2d
+static createNode(layer: OsbLayer | null, name: string | null): Node2d
+static createNode(options: Scene2dCreateNodeOptions): Node2d
 ```
 
 **Options — `Scene2dCreateNodeOptions`**
@@ -114,7 +114,7 @@ A `Scene2d.createNode` request: an empty group node.
 Bake a 2D scene of animated nodes into a storyboard model.
 
 ```ts
-static generate(input: Scene2dInput): Storyboard
+static generate(input: Scene2d): Storyboard
 static generate(options: Scene2dGenerateOptions): Storyboard
 ```
 
@@ -124,14 +124,14 @@ A `Scene2d.generate` request: a plain 2D scene.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `input` | `Scene2dInput` | yes | The 2D scene. |
+| `input` | `Scene2d` | yes | The 2D scene. |
 
 ### `timeRange`
 
 Return the 2D scene's keyframed time span.
 
 ```ts
-static timeRange(scene: Scene2dInput): Scene2dTimeRangeResult
+static timeRange(scene: Scene2d): Scene2dTimeRangeResult
 static timeRange(options: Scene2dTimeRangeOptions): Scene2dTimeRangeResult
 ```
 
@@ -141,4 +141,4 @@ A `Scene2d.timeRange` request: read a scene's keyframed span.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `scene` | `Scene2dInput` | yes | The scene to inspect. |
+| `scene` | `Scene2d` | yes | The scene to inspect. |

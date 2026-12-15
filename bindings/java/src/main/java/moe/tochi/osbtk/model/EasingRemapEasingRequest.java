@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import moe.tochi.osbtk.model.EasingSegmentInput;
+import moe.tochi.osbtk.model.EasingSegment;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -57,7 +57,7 @@ public class EasingRemapEasingRequest {
   public static final String SERIALIZED_NAME_SEGMENTS = "segments";
   @SerializedName(SERIALIZED_NAME_SEGMENTS)
   @javax.annotation.Nonnull
-  private List<EasingSegmentInput> segments = new ArrayList<>();
+  private List<EasingSegment> segments = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_T = "t";
   @SerializedName(SERIALIZED_NAME_T)
@@ -67,12 +67,12 @@ public class EasingRemapEasingRequest {
   public EasingRemapEasingRequest() {
   }
 
-  public EasingRemapEasingRequest segments(@javax.annotation.Nonnull List<EasingSegmentInput> segments) {
+  public EasingRemapEasingRequest segments(@javax.annotation.Nonnull List<EasingSegment> segments) {
     this.segments = segments;
     return this;
   }
 
-  public EasingRemapEasingRequest addSegmentsItem(EasingSegmentInput segmentsItem) {
+  public EasingRemapEasingRequest addSegmentsItem(EasingSegment segmentsItem) {
     if (this.segments == null) {
       this.segments = new ArrayList<>();
     }
@@ -85,11 +85,11 @@ public class EasingRemapEasingRequest {
    * @return segments
    */
   @javax.annotation.Nonnull
-  public List<EasingSegmentInput> getSegments() {
+  public List<EasingSegment> getSegments() {
     return segments;
   }
 
-  public void setSegments(@javax.annotation.Nonnull List<EasingSegmentInput> segments) {
+  public void setSegments(@javax.annotation.Nonnull List<EasingSegment> segments) {
     this.segments = segments;
   }
 
@@ -197,7 +197,7 @@ public class EasingRemapEasingRequest {
         JsonArray jsonArraysegments = jsonObj.getAsJsonArray("segments");
         // validate the required field `segments` (array)
         for (int i = 0; i < jsonArraysegments.size(); i++) {
-          EasingSegmentInput.validateJsonElement(jsonArraysegments.get(i));
+          EasingSegment.validateJsonElement(jsonArraysegments.get(i));
         }
       }
   }

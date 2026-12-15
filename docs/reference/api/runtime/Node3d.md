@@ -13,8 +13,8 @@ unwrapped into ordinary values.
 Append a child node to a 3D group node and return the updated node.
 
 ```ts
-static addChild(child: Node3dInput, node: Node3dInput): Node3dInput
-static addChild(options: Node3dAddChildOptions): Node3dInput
+static addChild(child: Node3d, node: Node3d): Node3dModel
+static addChild(options: Node3dAddChildOptions): Node3dModel
 ```
 
 **Options — `Node3dAddChildOptions`**
@@ -23,18 +23,18 @@ Append a child node to a 3D group node and return the updated node.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `child` | `Node3dInput` | yes | The child to append. |
-| `node` | `Node3dInput` | yes | The node to update. |
+| `child` | `Node3d` | yes | The child to append. |
+| `node` | `Node3d` | yes | The node to update. |
 
 ### `create`
 
 Create an empty 3D group node with an optional name and layer.
 
 ```ts
-static create(): Node3dInput
-static create(layer: OsbLayer | null): Node3dInput
-static create(layer: OsbLayer | null, name: string | null): Node3dInput
-static create(options: Node3dCreateOptions): Node3dInput
+static create(): Node3dModel
+static create(layer: OsbLayer | null): Node3dModel
+static create(layer: OsbLayer | null, name: string | null): Node3dModel
+static create(options: Node3dCreateOptions): Node3dModel
 ```
 
 **Options — `Node3dCreateOptions`**
@@ -51,7 +51,7 @@ A `Node3d.create` request: an empty group node.
 Return the 3D node subtree's keyframed time span.
 
 ```ts
-static timeRange(node: Node3dInput): TimeRangeResult
+static timeRange(node: Node3d): TimeRangeResult
 static timeRange(options: Node3dTimeRangeOptions): TimeRangeResult
 ```
 
@@ -61,4 +61,4 @@ Return the 3D node subtree's keyframed time span.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `node` | `Node3dInput` | yes | The node to inspect. |
+| `node` | `Node3d` | yes | The node to inspect. |

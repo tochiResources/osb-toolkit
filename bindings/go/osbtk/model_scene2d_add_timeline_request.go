@@ -22,9 +22,9 @@ var _ MappedNullable = &Scene2dAddTimelineRequest{}
 // Scene2dAddTimelineRequest Wire request for `Scene2d.addTimeline` with its payload fields.
 type Scene2dAddTimelineRequest struct {
 	// The scene to update.
-	Scene Scene2dInput `json:"scene"`
+	Scene Scene2d `json:"scene"`
 	// The timeline to add.
-	Timeline TimelineContextInput `json:"timeline"`
+	Timeline TimelineContext `json:"timeline"`
 }
 
 type _Scene2dAddTimelineRequest Scene2dAddTimelineRequest
@@ -33,7 +33,7 @@ type _Scene2dAddTimelineRequest Scene2dAddTimelineRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewScene2dAddTimelineRequest(scene Scene2dInput, timeline TimelineContextInput) *Scene2dAddTimelineRequest {
+func NewScene2dAddTimelineRequest(scene Scene2d, timeline TimelineContext) *Scene2dAddTimelineRequest {
 	this := Scene2dAddTimelineRequest{}
 	this.Scene = scene
 	this.Timeline = timeline
@@ -49,9 +49,9 @@ func NewScene2dAddTimelineRequestWithDefaults() *Scene2dAddTimelineRequest {
 }
 
 // GetScene returns the Scene field value
-func (o *Scene2dAddTimelineRequest) GetScene() Scene2dInput {
+func (o *Scene2dAddTimelineRequest) GetScene() Scene2d {
 	if o == nil {
-		var ret Scene2dInput
+		var ret Scene2d
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *Scene2dAddTimelineRequest) GetScene() Scene2dInput {
 
 // GetSceneOk returns a tuple with the Scene field value
 // and a boolean to check if the value has been set.
-func (o *Scene2dAddTimelineRequest) GetSceneOk() (*Scene2dInput, bool) {
+func (o *Scene2dAddTimelineRequest) GetSceneOk() (*Scene2d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,14 +68,14 @@ func (o *Scene2dAddTimelineRequest) GetSceneOk() (*Scene2dInput, bool) {
 }
 
 // SetScene sets field value
-func (o *Scene2dAddTimelineRequest) SetScene(v Scene2dInput) {
+func (o *Scene2dAddTimelineRequest) SetScene(v Scene2d) {
 	o.Scene = v
 }
 
 // GetTimeline returns the Timeline field value
-func (o *Scene2dAddTimelineRequest) GetTimeline() TimelineContextInput {
+func (o *Scene2dAddTimelineRequest) GetTimeline() TimelineContext {
 	if o == nil {
-		var ret TimelineContextInput
+		var ret TimelineContext
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *Scene2dAddTimelineRequest) GetTimeline() TimelineContextInput {
 
 // GetTimelineOk returns a tuple with the Timeline field value
 // and a boolean to check if the value has been set.
-func (o *Scene2dAddTimelineRequest) GetTimelineOk() (*TimelineContextInput, bool) {
+func (o *Scene2dAddTimelineRequest) GetTimelineOk() (*TimelineContext, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *Scene2dAddTimelineRequest) GetTimelineOk() (*TimelineContextInput, bool
 }
 
 // SetTimeline sets field value
-func (o *Scene2dAddTimelineRequest) SetTimeline(v TimelineContextInput) {
+func (o *Scene2dAddTimelineRequest) SetTimeline(v TimelineContext) {
 	o.Timeline = v
 }
 

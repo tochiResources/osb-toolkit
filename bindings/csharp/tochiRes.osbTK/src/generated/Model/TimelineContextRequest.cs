@@ -43,7 +43,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="TimelineContextRequest" /> class.
         /// </summary>
         /// <param name="timeline">The timeline to inspect. (required).</param>
-        public TimelineContextRequest(TimelineContextInput timeline = default)
+        public TimelineContextRequest(TimelineContext timeline = default)
         {
             // to ensure "timeline" is required (not null)
             if (timeline == null)
@@ -58,7 +58,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The timeline to inspect.</value>
         [DataMember(Name = "timeline", IsRequired = true, EmitDefaultValue = true)]
-        public TimelineContextInput Timeline { get; set; }
+        public TimelineContext Timeline { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **node** | [**Node3dInput**](Node3dInput.md) | The node to inspect. | [default to null] |
+| **node** | [**Node3d**](Node3d.md) | The node to inspect. | [default to null] |
 
 
 

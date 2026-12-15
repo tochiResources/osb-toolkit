@@ -24,7 +24,7 @@ public class Mesh3d
     /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
     /// </summary>
     /// <returns>A new 3D mesh node</returns>
-    public static Model.Node3dInput Create() =>
+    public static Model.Node3d Create() =>
         Create(new Mesh3dCreateOptions {  });
 
     /// <summary>
@@ -32,7 +32,7 @@ public class Mesh3d
     /// </summary>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new 3D mesh node</returns>
-    public static Model.Node3dInput Create(string Name) =>
+    public static Model.Node3d Create(string Name) =>
         Create(new Mesh3dCreateOptions { Name = Name });
 
     /// <summary>
@@ -40,5 +40,5 @@ public class Mesh3d
     /// </summary>
     /// <param name="options">Create a 3D mesh node with optional name, texture, origin and bitmap size.</param>
     /// <returns>A new 3D mesh node</returns>
-    public static Model.Node3dInput Create(Mesh3dCreateOptions options) => Api.Create(new Model.Mesh3dCreateRequest(options.Name));
+    public static Model.Node3d Create(Mesh3dCreateOptions options) => Api.Create(new Model.Mesh3dCreateRequest(options.Name));
 }

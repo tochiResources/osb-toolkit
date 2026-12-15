@@ -1,4 +1,4 @@
-import { readdirSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { extname, join, relative } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
@@ -829,6 +829,121 @@ describe('stateless and runtime contract classification', () => {
       /pub fn commit_transaction\(&mut self\)/,
       /pub fn rollback_transaction\(&mut self\)/,
     ]);
+  });
+
+  it('renames model schemas without an Input suffix and resolves name collisions', () => {
+    const spec = JSON.parse(
+      readFileSync(join(root, 'bindings/openapi/osbtk.openapi.json'), 'utf8')
+    ) as { components: { schemas: Record<string, unknown> } };
+    const schemas = Object.keys(spec.components.schemas);
+    expect(schemas.filter(name => name.endsWith('Input'))).toEqual([]);
+    for (const name of [
+      'Node2d',
+      'Node3d',
+      'Scene2d',
+      'Scene3d',
+      'Scene',
+      'Camera2d',
+      'Camera3d',
+      'World',
+      'WorldSpace',
+      'Timeline',
+      'TimelineClip',
+      'TimelineContext',
+      'ColorStop',
+      'OptimizeOptions',
+      'TextOptions',
+    ]) {
+      expect(schemas, name).toContain(name);
+    }
+    for (const oldName of ['Node2dInput', 'Scene2dInput', 'WorldInput', 'TimelineInput']) {
+      expect(schemas, oldName).not.toContain(oldName);
+    }
+
+    // The renamed models are generated in every SDK under their new names.
+    for (const name of [
+      'Node2d',
+      'Scene2d',
+      'Timeline',
+      'ColorStop',
+      'OptimizeOptions',
+      'TextOptions',
+    ]) {
+      expect(existsSync(join(root, `packages/sdk/src/lib/models/${name}.ts`)), name).toBe(true);
+      expect(
+        existsSync(join(root, `bindings/csharp/tochiRes.osbTK/src/generated/Model/${name}.cs`)),
+        name
+      ).toBe(true);
+      expect(
+        existsSync(join(root, `bindings/java/src/main/java/moe/tochi/osbtk/model/${name}.java`)),
+        name
+      ).toBe(true);
+    }
+    const snakeName = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
+    for (const name of [
+      'Node2d',
+      'Scene2d',
+      'Timeline',
+      'ColorStop',
+      'OptimizeOptions',
+      'TextOptions',
+    ]) {
+      const snake = snakeName(name);
+      expect(existsSync(join(root, `bindings/python/osbtk/models/${snake}.py`)), name).toBe(true);
+      expect(existsSync(join(root, `bindings/go/osbtk/model_${snake}.go`)), name).toBe(true);
+      expect(existsSync(join(root, `crates/osb-sdk/src/models/${snake}.rs`)), name).toBe(true);
+    }
+
+    // Collisions between a model and its client class are resolved per language.
+    const tsScene2d = readFileSync(
+      join(root, 'packages/sdk/src/lib/client/base/runtime/Scene2d.ts'),
+      'utf8'
+    );
+    expect(tsScene2d).toContain(
+      "import type { Scene2d as Scene2dModel } from '../../../models/Scene2d';"
+    );
+    expect(tsScene2d).toContain('static async addChild(child: Node2d, scene: Scene2dModel)');
+    expect(tsScene2d).toContain('static async generate(input: Scene2dModel)');
+    const cpp = readFileSync(join(root, 'bindings/cpp/osbtk_osb_client.hpp'), 'utf8');
+    for (const name of [
+      'Camera2d',
+      'Camera3d',
+      'Node2d',
+      'Node3d',
+      'Scene2d',
+      'Scene3d',
+      'Timeline',
+      'TimelineContext',
+      'World',
+    ]) {
+      expect(cpp, name).toContain(`struct ${name}Model {`);
+      expect(cpp, name).toContain(`class ${name} : public`);
+    }
+    const javaScene2d = readFileSync(
+      join(root, 'bindings/java/src/main/java/moe/tochi/osbtk/client/base/runtime/Scene2d.java'),
+      'utf8'
+    );
+    expect(javaScene2d).toContain(
+      'public static moe.tochi.osbtk.model.Scene2d addChild(Node2d child, moe.tochi.osbtk.model.Scene2d scene)'
+    );
+    const csharpScene2d = readFileSync(
+      join(root, 'bindings/csharp/tochiRes.osbTK/src/Client/Base/Runtime/Scene2d.cs'),
+      'utf8'
+    );
+    expect(csharpScene2d).toContain(
+      'public static Model.Scene2d AddChild(Model.Node2d Child, Model.Scene2d Scene)'
+    );
+
+    // Request-options names that collided with renamed models are disambiguated.
+    const tsOptions = readFileSync(join(root, 'packages/sdk/src/lib/client/options.ts'), 'utf8');
+    expect(tsOptions).toContain('export interface OptimizeRequestOptions');
+    expect(tsOptions).toContain('export interface TextRequestOptions');
+    expect(tsOptions).toContain(
+      "import type { OptimizeOptions } from '../models/OptimizeOptions';"
+    );
+    expect(tsOptions).toContain("import type { TextOptions } from '../models/TextOptions';");
+    expect(tsOptions).toContain('options: OptimizeOptions;');
+    expect(tsOptions).toContain('layoutOptions?: TextOptions;');
   });
 
   it('generates static stateless superset classes and abstract runtime children', () => {

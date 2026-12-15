@@ -21,7 +21,7 @@ func (c line3dBase) api() *osbtk.Line3dService {
 // options: Create a 3D line node referencing a line texture with optional origin and bitmap size.
 //
 // returns: A new 3D line node
-func (c line3dBase) Create(ctx context.Context, options osbClient.Line3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c line3dBase) Create(ctx context.Context, options osbClient.Line3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewLine3dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
@@ -41,7 +41,7 @@ func (c line3dBase) Create(ctx context.Context, options osbClient.Line3dCreateOp
 // options: A `Line3d.createEx` request (extended line with separate start/end thickness).
 //
 // returns: A new extended 3D line node
-func (c line3dBase) CreateEx(ctx context.Context, options osbClient.Line3dExCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c line3dBase) CreateEx(ctx context.Context, options osbClient.Line3dExCreateOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewLine3dExCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)

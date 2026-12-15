@@ -22,7 +22,7 @@ var _ MappedNullable = &TimelineContextRequest{}
 // TimelineContextRequest A timeline inspection request.
 type TimelineContextRequest struct {
 	// The timeline to inspect.
-	Timeline TimelineContextInput `json:"timeline"`
+	Timeline TimelineContext `json:"timeline"`
 }
 
 type _TimelineContextRequest TimelineContextRequest
@@ -31,7 +31,7 @@ type _TimelineContextRequest TimelineContextRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTimelineContextRequest(timeline TimelineContextInput) *TimelineContextRequest {
+func NewTimelineContextRequest(timeline TimelineContext) *TimelineContextRequest {
 	this := TimelineContextRequest{}
 	this.Timeline = timeline
 	return &this
@@ -46,9 +46,9 @@ func NewTimelineContextRequestWithDefaults() *TimelineContextRequest {
 }
 
 // GetTimeline returns the Timeline field value
-func (o *TimelineContextRequest) GetTimeline() TimelineContextInput {
+func (o *TimelineContextRequest) GetTimeline() TimelineContext {
 	if o == nil {
-		var ret TimelineContextInput
+		var ret TimelineContext
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *TimelineContextRequest) GetTimeline() TimelineContextInput {
 
 // GetTimelineOk returns a tuple with the Timeline field value
 // and a boolean to check if the value has been set.
-func (o *TimelineContextRequest) GetTimelineOk() (*TimelineContextInput, bool) {
+func (o *TimelineContextRequest) GetTimelineOk() (*TimelineContext, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +65,7 @@ func (o *TimelineContextRequest) GetTimelineOk() (*TimelineContextInput, bool) {
 }
 
 // SetTimeline sets field value
-func (o *TimelineContextRequest) SetTimeline(v TimelineContextInput) {
+func (o *TimelineContextRequest) SetTimeline(v TimelineContext) {
 	o.Timeline = v
 }
 

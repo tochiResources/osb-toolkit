@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **atlas** | [**GlyphAtlasInput**](GlyphAtlasInput.md) | The glyph atlas. | [default to null] |
-| **layoutOptions** | [**TextOptionsInput**](TextOptionsInput.md) | The layout options. | [optional] [default to null] |
+| **atlas** | [**GlyphAtlas**](GlyphAtlas.md) | The glyph atlas. | [default to null] |
+| **layoutOptions** | [**TextOptions**](TextOptions.md) | The layout options. | [optional] [default to null] |
 | **text** | **String** | The text. | [default to null] |
 
 

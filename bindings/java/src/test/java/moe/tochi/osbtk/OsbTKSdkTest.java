@@ -33,9 +33,9 @@ import moe.tochi.osbtk.client.runtime.Sample;
 import moe.tochi.osbtk.client.runtime.Sprite;
 import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.BooleanOperation;
-import moe.tochi.osbtk.model.BakeOptionsInput;
+import moe.tochi.osbtk.model.BakeOptions;
 import moe.tochi.osbtk.model.BakedStoryboard;
-import moe.tochi.osbtk.model.Camera3dInput;
+import moe.tochi.osbtk.model.Camera3d;
 import moe.tochi.osbtk.model.CommandRequest;
 import moe.tochi.osbtk.model.CreateSpriteRequest;
 import moe.tochi.osbtk.model.CurveKind;
@@ -49,23 +49,23 @@ import moe.tochi.osbtk.model.HitObjectKind;
 import moe.tochi.osbtk.model.ImageInfo;
 import moe.tochi.osbtk.model.IntResult;
 import moe.tochi.osbtk.model.Keyframe3;
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
-import moe.tochi.osbtk.model.OptimizeOptionsInput;
+import moe.tochi.osbtk.model.OptimizeOptions;
 import moe.tochi.osbtk.model.OptimizeResult;
 import moe.tochi.osbtk.model.PointListResult;
 import moe.tochi.osbtk.model.RenderShapesRequest;
 import moe.tochi.osbtk.model.RgbaColor;
-import moe.tochi.osbtk.model.Scene2dInput;
+import moe.tochi.osbtk.model.Scene2d;
 import moe.tochi.osbtk.model.Scene2dTimeRangeResult;
-import moe.tochi.osbtk.model.Scene3dInput;
+import moe.tochi.osbtk.model.Scene3d;
 import moe.tochi.osbtk.model.SceneKind;
-import moe.tochi.osbtk.model.Node2dInput;
+import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.Shape;
 import moe.tochi.osbtk.model.ShapeKind;
-import moe.tochi.osbtk.model.Sprite2dInput;
+import moe.tochi.osbtk.model.Sprite2d;
 import moe.tochi.osbtk.model.SpriteInfo;
 import moe.tochi.osbtk.model.SpriteState;
 import moe.tochi.osbtk.model.SpriteTimeRequest;
@@ -414,8 +414,8 @@ class OsbTKSdkTest {
 
     @Test
     void bakesATyped2dScene() throws Exception {
-        Node2dInput root = osb.Scene2d.createNode(null, "root");
-        Node2dInput sprite =
+        Node2d root = osb.Scene2d.createNode(null, "root");
+        Node2d sprite =
                 new Generator(statelessClient())
                         .createSprite(
                                 GeneratorSpriteCreateOptions.builder()
@@ -424,18 +424,18 @@ class OsbTKSdkTest {
                                         .origin(OsbOrigin.CENTRE)
                                         .build())
                         .getNode2d();
-        Node2dInput line =
+        Node2d line =
                 osb.Line2d.create(
                         "sb/line.png", java.util.List.of(100.0, 100.0), OsbOrigin.CENTRE_LEFT);
         assertNotNull(line.getLine());
-        Node2dInput triangle =
+        Node2d triangle =
                 osb.Triangle2d.create(
                         "sb/tri.png", java.util.List.of(100.0, 100.0), OsbOrigin.TOP_LEFT);
         assertNotNull(triangle.getTriangle());
-        Node2dInput mesh = osb.Mesh2d.create("sb/mesh.png");
+        Node2d mesh = osb.Mesh2d.create("sb/mesh.png");
         assertNotNull(mesh.getMesh());
-        Scene2dInput scene =
-                osb.Scene2d.addChild(sprite, new Scene2dInput().root(root));
+        Scene2d scene =
+                osb.Scene2d.addChild(sprite, new Scene2d().root(root));
         scene = osb.Scene2d.addChild(line, scene);
         scene = osb.Scene2d.addChild(triangle, scene);
         Scene2dTimeRangeResult range = osb.Scene2d.timeRange(scene);
@@ -450,8 +450,8 @@ class OsbTKSdkTest {
 
     @Test
     void bakesA3dSceneThroughValueOps() throws Exception {
-        Node3dInput node = osb.Scene3d.createNode();
-        Node3dInput sprite =
+        Node3d node = osb.Scene3d.createNode();
+        Node3d sprite =
                 new Generator(statelessClient())
                         .createSprite(
                                 GeneratorSpriteCreateOptions.builder()
@@ -460,20 +460,20 @@ class OsbTKSdkTest {
                                         .origin3d(4)
                                         .build())
                         .getNode3d();
-        Scene3dInput scene =
-                osb.Scene3d.addChild(sprite, new Scene3dInput().nodes(List.of()));
+        Scene3d scene =
+                osb.Scene3d.addChild(sprite, new Scene3d().nodes(List.of()));
         assertNotNull(osb.Scene3d.timeRange(scene));
-        Scene3dInput bakedScene =
-                new Scene3dInput()
+        Scene3d bakedScene =
+                new Scene3d()
                         .nodes(List.of(sprite))
                         .camera(
-                                new Camera3dInput()
+                                new Camera3d()
                                         .position(
                                                 List.of(
                                                         new Keyframe3()
                                                                 .time(0.0)
                                                                 .value(List.of(0.0, 0.0, 5.0)))))
-                        .options(new BakeOptionsInput().endTime(0.0));
+                        .options(new BakeOptions().endTime(0.0));
         BakedStoryboard baked = osb.Scene3d.generate(bakedScene);
         assertEquals(1, baked.getSprites().size());
         assertNotNull(node);
@@ -531,7 +531,7 @@ class OsbTKSdkTest {
                 osb.Optimize.optimizeOsb(
                         "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n"
                                 + " F,0,0,100,0,1\n F,0,0,100,0,1\n",
-                        new OptimizeOptionsInput().deduplicate(true));
+                        new OptimizeOptions().deduplicate(true));
         assertEquals(1, result.getStats().getDeduplicated());
     }
 

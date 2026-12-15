@@ -24,7 +24,7 @@ public class Camera2d
     /// Create an empty 2D camera value to keyframe in a scene.
     /// </summary>
     /// <returns>A new 2D camera value</returns>
-    public static Model.Camera2dInput Create() => Api.Create();
+    public static Model.Camera2d Create() => Api.Create();
 
     /// <summary>
     /// Sample a 2D camera's position, zoom and rotation at a time.
@@ -32,7 +32,7 @@ public class Camera2d
     /// <param name="Camera">The camera to sample.</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>The sampled 2D camera</returns>
-    public static Model.Camera2dState StateAt(Model.Camera2dInput Camera, double Time) =>
+    public static Model.Camera2dState StateAt(Model.Camera2d Camera, double Time) =>
         StateAt(new Camera2dStateOptions { Camera = Camera, Time = Time });
 
     /// <summary>

@@ -16,21 +16,21 @@ from shared.helpers import STATELESS
 from osbtk.api.text_api import TextAPI
 from osbtk.client import Text
 from osbtk.client.options import TextLayoutOptions
-from osbtk.models import GlyphAtlasInput, GlyphInput
+from osbtk.models import GlyphAtlas, Glyph
 
 
 def main() -> None:
     text_client = Text
-    atlas = GlyphAtlasInput(
+    atlas = GlyphAtlas(
         line_height=16,
         glyphs={
-            "A": GlyphInput(
+            "A": Glyph(
                 sprite="sb/a.png",
                 advance=12,
                 width=10,
                 height=12,
             ),
-            "B": GlyphInput(
+            "B": Glyph(
                 sprite="sb/b.png",
                 advance=11,
                 width=10,

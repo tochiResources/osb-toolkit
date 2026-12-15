@@ -43,7 +43,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="WorldRequest" /> class.
         /// </summary>
         /// <param name="world">The world to inspect. (required).</param>
-        public WorldRequest(WorldInput world = default)
+        public WorldRequest(World world = default)
         {
             // to ensure "world" is required (not null)
             if (world == null)
@@ -58,7 +58,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The world to inspect.</value>
         [DataMember(Name = "world", IsRequired = true, EmitDefaultValue = true)]
-        public WorldInput World { get; set; }
+        public World World { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

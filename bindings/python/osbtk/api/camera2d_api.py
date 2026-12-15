@@ -15,7 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.camera2d_input import Camera2dInput
+from osbtk.models.camera2d import Camera2d
 from osbtk.models.camera2d_state import Camera2dState
 from osbtk.models.camera2d_state_request import Camera2dStateRequest
 
@@ -52,7 +52,7 @@ class Camera2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Camera2dInput:
+    ) -> Camera2d:
         """Create an empty 2D camera value to keyframe in a scene.
 
         Create an empty 2D camera value to keyframe in a scene.
@@ -87,7 +87,7 @@ class Camera2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Camera2dInput",
+            '200': "Camera2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -115,7 +115,7 @@ class Camera2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Camera2dInput]:
+    ) -> ApiResponse[Camera2d]:
         """Create an empty 2D camera value to keyframe in a scene.
 
         Create an empty 2D camera value to keyframe in a scene.
@@ -150,7 +150,7 @@ class Camera2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Camera2dInput",
+            '200': "Camera2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -213,7 +213,7 @@ class Camera2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Camera2dInput",
+            '200': "Camera2d",
         }
         response_data = self.api_client.call_api(
             *_param,

@@ -43,7 +43,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="Scene2dTimeRangeRequest" /> class.
         /// </summary>
         /// <param name="scene">The scene to inspect. (required).</param>
-        public Scene2dTimeRangeRequest(Scene2dInput scene = default)
+        public Scene2dTimeRangeRequest(Scene2d scene = default)
         {
             // to ensure "scene" is required (not null)
             if (scene == null)
@@ -58,7 +58,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The scene to inspect.</value>
         [DataMember(Name = "scene", IsRequired = true, EmitDefaultValue = true)]
-        public Scene2dInput Scene { get; set; }
+        public Scene2d Scene { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

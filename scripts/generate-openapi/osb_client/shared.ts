@@ -191,6 +191,7 @@ function propertyDescription(property: any): string | undefined {
 
 export function readContract(): Contract {
   const spec = JSON.parse(readFileSync(specPath, 'utf8'));
+  const schemaNames = new Set(Object.keys(spec.components.schemas));
   const options = new Map<string, OptionModel>();
   for (const [source, schema] of Object.entries<any>(spec.components.schemas)) {
     if (!source.endsWith('Request')) continue;
@@ -213,8 +214,10 @@ export function readContract(): Contract {
         };
       })
       .sort((a, b) => a.name.localeCompare(b.name));
+    const preferredName = source.replace(/Request$/, 'Options');
+    const optionName = schemaNames.has(preferredName) ? `${source}Options` : preferredName;
     options.set(source, {
-      name: source.replace(/Request$/, 'Options'),
+      name: optionName,
       source,
       description: schema.description,
       properties,

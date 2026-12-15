@@ -1,7 +1,7 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.ProjectionContextInput;
-import moe.tochi.osbtk.model.SpriteOrientationInput;
+import moe.tochi.osbtk.model.ProjectionContext;
+import moe.tochi.osbtk.model.SpriteOrientation;
 import java.util.List;
 
 /**
@@ -11,11 +11,11 @@ public final class OrientationResolveOptions {
     /**
      * The projected sprite context.
      */
-    public final ProjectionContextInput context;
+    public final ProjectionContext context;
     /**
      * The orientation algorithm.
      */
-    public final SpriteOrientationInput orientation;
+    public final SpriteOrientation orientation;
 
     private OrientationResolveOptions(Builder builder) {
         this.context = builder.context;
@@ -35,13 +35,13 @@ public final class OrientationResolveOptions {
      * Builder for {@link OrientationResolveOptions}.
      */
     public static final class Builder {
-        private ProjectionContextInput context;
-        private SpriteOrientationInput orientation;
+        private ProjectionContext context;
+        private SpriteOrientation orientation;
 
         /**
          * The projected sprite context.
          */
-        public Builder context(ProjectionContextInput value) {
+        public Builder context(ProjectionContext value) {
             this.context = value;
             return this;
         }
@@ -49,7 +49,7 @@ public final class OrientationResolveOptions {
         /**
          * The orientation algorithm.
          */
-        public Builder orientation(SpriteOrientationInput value) {
+        public Builder orientation(SpriteOrientation value) {
             this.orientation = value;
             return this;
         }

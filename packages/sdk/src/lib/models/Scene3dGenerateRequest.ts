@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Scene3dInput } from './Scene3dInput';
+import type { Scene3d } from './Scene3d';
 import {
-    Scene3dInputFromJSON,
-    Scene3dInputFromJSONTyped,
-    Scene3dInputToJSON,
-    Scene3dInputToJSONTyped,
-} from './Scene3dInput';
+    Scene3dFromJSON,
+    Scene3dFromJSONTyped,
+    Scene3dToJSON,
+    Scene3dToJSONTyped,
+} from './Scene3d';
 
 /**
  * A `Scene3d.generate` request: a plain 3D scene.
@@ -30,7 +30,7 @@ export interface Scene3dGenerateRequest {
     /**
      * The 3D scene.
      */
-    input: Scene3dInput;
+    input: Scene3d;
 }
 
 /**
@@ -57,7 +57,7 @@ export function Scene3dGenerateRequestFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'input': Scene3dInputFromJSON(json['input']),
+        'input': Scene3dFromJSON(json['input']),
     };
 }
 
@@ -78,7 +78,7 @@ export function Scene3dGenerateRequestToJSONTyped(value?: Scene3dGenerateRequest
 
     return {
         
-        'input': Scene3dInputToJSON(value['input']),
+        'input': Scene3dToJSON(value['input']),
     };
 }
 

@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.ExportSettingsInput;
+import moe.tochi.osbtk.model.ExportSettings;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -56,7 +56,7 @@ public class ExportOsbRequest {
   public static final String SERIALIZED_NAME_EXPORT_SETTINGS = "exportSettings";
   @SerializedName(SERIALIZED_NAME_EXPORT_SETTINGS)
   @javax.annotation.Nullable
-  private ExportSettingsInput exportSettings;
+  private ExportSettings exportSettings;
 
   public static final String SERIALIZED_NAME_TEXT = "text";
   @SerializedName(SERIALIZED_NAME_TEXT)
@@ -66,7 +66,7 @@ public class ExportOsbRequest {
   public ExportOsbRequest() {
   }
 
-  public ExportOsbRequest exportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+  public ExportOsbRequest exportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
     this.exportSettings = exportSettings;
     return this;
   }
@@ -76,11 +76,11 @@ public class ExportOsbRequest {
    * @return exportSettings
    */
   @javax.annotation.Nullable
-  public ExportSettingsInput getExportSettings() {
+  public ExportSettings getExportSettings() {
     return exportSettings;
   }
 
-  public void setExportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+  public void setExportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
     this.exportSettings = exportSettings;
   }
 
@@ -194,7 +194,7 @@ public class ExportOsbRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `exportSettings`
       if (jsonObj.get("exportSettings") != null && !jsonObj.get("exportSettings").isJsonNull()) {
-        ExportSettingsInput.validateJsonElement(jsonObj.get("exportSettings"));
+        ExportSettings.validateJsonElement(jsonObj.get("exportSettings"));
       }
       if (!jsonObj.get("text").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("text").toString()));

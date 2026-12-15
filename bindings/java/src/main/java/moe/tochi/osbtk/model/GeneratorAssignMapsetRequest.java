@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.MapsetInput;
+import moe.tochi.osbtk.model.Mapset;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -56,7 +56,7 @@ public class GeneratorAssignMapsetRequest {
   public static final String SERIALIZED_NAME_MAPSET = "mapset";
   @SerializedName(SERIALIZED_NAME_MAPSET)
   @javax.annotation.Nonnull
-  private MapsetInput mapset;
+  private Mapset mapset;
 
   public static final String SERIALIZED_NAME_SELECT = "select";
   @SerializedName(SERIALIZED_NAME_SELECT)
@@ -71,7 +71,7 @@ public class GeneratorAssignMapsetRequest {
   public GeneratorAssignMapsetRequest() {
   }
 
-  public GeneratorAssignMapsetRequest mapset(@javax.annotation.Nonnull MapsetInput mapset) {
+  public GeneratorAssignMapsetRequest mapset(@javax.annotation.Nonnull Mapset mapset) {
     this.mapset = mapset;
     return this;
   }
@@ -81,11 +81,11 @@ public class GeneratorAssignMapsetRequest {
    * @return mapset
    */
   @javax.annotation.Nonnull
-  public MapsetInput getMapset() {
+  public Mapset getMapset() {
     return mapset;
   }
 
-  public void setMapset(@javax.annotation.Nonnull MapsetInput mapset) {
+  public void setMapset(@javax.annotation.Nonnull Mapset mapset) {
     this.mapset = mapset;
   }
 
@@ -220,7 +220,7 @@ public class GeneratorAssignMapsetRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `mapset`
-      MapsetInput.validateJsonElement(jsonObj.get("mapset"));
+      Mapset.validateJsonElement(jsonObj.get("mapset"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

@@ -36,7 +36,7 @@ func main() {
 		panic(err)
 	}
 
-	beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextOptions{Text: shared.OSU})
+	beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: shared.OSU})
 	if err != nil {
 		panic(err)
 	}
@@ -44,7 +44,7 @@ func main() {
 		value, _, err := client.Parsing.ParseOsuFile(ctx, options.PathOptions{Path: osuPath})
 		return value, err
 	})
-	parsedOsb, _, err := client.Parsing.ParseOsb(ctx, options.TextOptions{Text: shared.OSB})
+	parsedOsb, _, err := client.Parsing.ParseOsb(ctx, options.TextRequestOptions{Text: shared.OSB})
 	if err != nil {
 		panic(err)
 	}

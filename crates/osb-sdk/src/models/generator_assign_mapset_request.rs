@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct GeneratorAssignMapsetRequest {
     /// The mapset to assign.
     #[serde(rename = "mapset")]
-    pub mapset: Box<models::MapsetInput>,
+    pub mapset: Box<models::Mapset>,
     /// Whether to activate the mapset (default `true`).
     #[serde(
         rename = "select",
@@ -37,7 +37,7 @@ pub struct GeneratorAssignMapsetRequest {
 
 impl GeneratorAssignMapsetRequest {
     /// A generator runtime mapset assignment request.
-    pub fn new(mapset: models::MapsetInput) -> GeneratorAssignMapsetRequest {
+    pub fn new(mapset: models::Mapset) -> GeneratorAssignMapsetRequest {
         GeneratorAssignMapsetRequest {
             mapset: Box::new(mapset),
             select: None,

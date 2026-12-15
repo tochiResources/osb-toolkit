@@ -1,12 +1,12 @@
 import type { Configuration } from '../../../runtime';
 import type { OptimizeAPI } from '../../../api/OptimizeAPI';
-import type { ExportSettingsInput } from '../../../models/ExportSettingsInput';
-import type { OptimizeOptionsInput } from '../../../models/OptimizeOptionsInput';
+import type { ExportSettings } from '../../../models/ExportSettings';
+import type { OptimizeOptions } from '../../../models/OptimizeOptions';
 import type { OptimizeOsuResult } from '../../../models/OptimizeOsuResult';
 import type { OptimizeResult } from '../../../models/OptimizeResult';
 import type { Storyboard } from '../../../models/Storyboard';
-import type { ExportOsbOptions, ExportStoryboardOptions, OptimizeOptions, OptimizeOsuOptions, OptimizeStoryboardOptions } from '../../options';
-import { isExportOsbOptions, isExportStoryboardOptions, isOptimizeOptions, isOptimizeOsuOptions, isOptimizeStoryboardOptions } from '../../options';
+import type { ExportOsbOptions, ExportStoryboardOptions, OptimizeOsuOptions, OptimizeRequestOptions, OptimizeStoryboardOptions } from '../../options';
+import { isExportOsbOptions, isExportStoryboardOptions, isOptimizeOsuOptions, isOptimizeRequestOptions, isOptimizeStoryboardOptions } from '../../options';
 
 /**
  * The stateless osbClient `Optimize` base client.
@@ -38,7 +38,7 @@ export class Optimize {
      *
      * @returns The exported `.osb` text
      */
-    static async exportOsb(text: string, exportSettings: ExportSettingsInput | null): Promise<string>;
+    static async exportOsb(text: string, exportSettings: ExportSettings | null): Promise<string>;
     /**
      * Re-export .osb storyboard text using the requested writer settings.
      *
@@ -54,7 +54,7 @@ export class Optimize {
      *
      * @returns The exported `.osb` text
      */
-    static async exportOsb(optionsOrText?: ExportOsbOptions | string, exportSettings?: ExportSettingsInput | null): Promise<string> {
+    static async exportOsb(optionsOrText?: ExportOsbOptions | string, exportSettings?: ExportSettings | null): Promise<string> {
         const options: ExportOsbOptions = isExportOsbOptions(optionsOrText)
             ? optionsOrText
             : ({ text: optionsOrText, exportSettings: exportSettings } as ExportOsbOptions);
@@ -77,7 +77,7 @@ export class Optimize {
      *
      * @returns The exported `.osb` text
      */
-    static async exportStoryboard(storyboard: Storyboard, exportSettings: ExportSettingsInput | null): Promise<string>;
+    static async exportStoryboard(storyboard: Storyboard, exportSettings: ExportSettings | null): Promise<string>;
     /**
      * Export a storyboard model to .osb text using the requested writer settings.
      *
@@ -93,7 +93,7 @@ export class Optimize {
      *
      * @returns The exported `.osb` text
      */
-    static async exportStoryboard(optionsOrStoryboard?: ExportStoryboardOptions | Storyboard, exportSettings?: ExportSettingsInput | null): Promise<string> {
+    static async exportStoryboard(optionsOrStoryboard?: ExportStoryboardOptions | Storyboard, exportSettings?: ExportSettings | null): Promise<string> {
         const options: ExportStoryboardOptions = isExportStoryboardOptions(optionsOrStoryboard)
             ? optionsOrStoryboard
             : ({ storyboard: optionsOrStoryboard, exportSettings: exportSettings } as ExportStoryboardOptions);
@@ -108,7 +108,7 @@ export class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeOsb(options: OptimizeOptionsInput, text: string): Promise<OptimizeResult>;
+    static async optimizeOsb(options: OptimizeOptions, text: string): Promise<OptimizeResult>;
     /**
      * Optimize .osb storyboard text and return the rewritten text with statistics.
      *
@@ -118,7 +118,7 @@ export class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeOsb(options: OptimizeOptionsInput, text: string, exportSettings: ExportSettingsInput | null): Promise<OptimizeResult>;
+    static async optimizeOsb(options: OptimizeOptions, text: string, exportSettings: ExportSettings | null): Promise<OptimizeResult>;
     /**
      * Optimize .osb storyboard text and return the rewritten text with statistics.
      *
@@ -126,7 +126,7 @@ export class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeOsb(options: OptimizeOptions): Promise<OptimizeResult>;
+    static async optimizeOsb(options: OptimizeRequestOptions): Promise<OptimizeResult>;
     /**
      * Optimize .osb storyboard text and return the rewritten text with statistics.
      *
@@ -134,10 +134,10 @@ export class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeOsb(optionsOrOptions?: OptimizeOptions | OptimizeOptionsInput, text?: string, exportSettings?: ExportSettingsInput | null): Promise<OptimizeResult> {
-        const options: OptimizeOptions = isOptimizeOptions(optionsOrOptions)
+    static async optimizeOsb(optionsOrOptions?: OptimizeRequestOptions | OptimizeOptions, text?: string, exportSettings?: ExportSettings | null): Promise<OptimizeResult> {
+        const options: OptimizeRequestOptions = isOptimizeRequestOptions(optionsOrOptions)
             ? optionsOrOptions
-            : ({ options: optionsOrOptions, text: text, exportSettings: exportSettings } as OptimizeOptions);
+            : ({ options: optionsOrOptions, text: text, exportSettings: exportSettings } as OptimizeRequestOptions);
         return this.api.optimizeOsb(options);
     }
 
@@ -179,7 +179,7 @@ export class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard): Promise<OptimizeResult>;
+    static async optimizeStoryboard(options: OptimizeOptions, storyboard: Storyboard): Promise<OptimizeResult>;
     /**
      * Optimize a storyboard model and return the rewritten .osb text with statistics.
      *
@@ -189,7 +189,7 @@ export class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard, exportSettings: ExportSettingsInput | null): Promise<OptimizeResult>;
+    static async optimizeStoryboard(options: OptimizeOptions, storyboard: Storyboard, exportSettings: ExportSettings | null): Promise<OptimizeResult>;
     /**
      * Optimize a storyboard model and return the rewritten .osb text with statistics.
      *
@@ -205,7 +205,7 @@ export class Optimize {
      *
      * @returns The optimized `.osb` text and stats
      */
-    static async optimizeStoryboard(optionsOrOptions?: OptimizeStoryboardOptions | OptimizeOptionsInput, storyboard?: Storyboard, exportSettings?: ExportSettingsInput | null): Promise<OptimizeResult> {
+    static async optimizeStoryboard(optionsOrOptions?: OptimizeStoryboardOptions | OptimizeOptions, storyboard?: Storyboard, exportSettings?: ExportSettings | null): Promise<OptimizeResult> {
         const options: OptimizeStoryboardOptions = isOptimizeStoryboardOptions(optionsOrOptions)
             ? optionsOrOptions
             : ({ options: optionsOrOptions, storyboard: storyboard, exportSettings: exportSettings } as OptimizeStoryboardOptions);

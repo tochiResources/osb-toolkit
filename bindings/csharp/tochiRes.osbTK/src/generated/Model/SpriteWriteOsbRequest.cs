@@ -45,7 +45,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="exportSettings">Optional writer/export settings..</param>
         /// <param name="layer">The layer handle. (required).</param>
         /// <param name="sprite">The sprite handle. (required).</param>
-        public SpriteWriteOsbRequest(ExportSettingsInput exportSettings = default, int layer = default, int sprite = default)
+        public SpriteWriteOsbRequest(ExportSettings exportSettings = default, int layer = default, int sprite = default)
         {
             this.Layer = layer;
             this.Sprite = sprite;
@@ -57,7 +57,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>Optional writer/export settings.</value>
         [DataMember(Name = "exportSettings", EmitDefaultValue = true)]
-        public ExportSettingsInput ExportSettings { get; set; }
+        public ExportSettings ExportSettings { get; set; }
 
         /// <summary>
         /// The layer handle.

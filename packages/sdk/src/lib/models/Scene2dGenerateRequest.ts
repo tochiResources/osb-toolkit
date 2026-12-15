@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Scene2dInput } from './Scene2dInput';
+import type { Scene2d } from './Scene2d';
 import {
-    Scene2dInputFromJSON,
-    Scene2dInputFromJSONTyped,
-    Scene2dInputToJSON,
-    Scene2dInputToJSONTyped,
-} from './Scene2dInput';
+    Scene2dFromJSON,
+    Scene2dFromJSONTyped,
+    Scene2dToJSON,
+    Scene2dToJSONTyped,
+} from './Scene2d';
 
 /**
  * A `Scene2d.generate` request: a plain 2D scene.
@@ -30,7 +30,7 @@ export interface Scene2dGenerateRequest {
     /**
      * The 2D scene.
      */
-    input: Scene2dInput;
+    input: Scene2d;
 }
 
 /**
@@ -57,7 +57,7 @@ export function Scene2dGenerateRequestFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'input': Scene2dInputFromJSON(json['input']),
+        'input': Scene2dFromJSON(json['input']),
     };
 }
 
@@ -78,7 +78,7 @@ export function Scene2dGenerateRequestToJSONTyped(value?: Scene2dGenerateRequest
 
     return {
         
-        'input': Scene2dInputToJSON(value['input']),
+        'input': Scene2dToJSON(value['input']),
     };
 }
 

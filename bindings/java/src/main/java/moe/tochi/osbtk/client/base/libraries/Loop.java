@@ -7,7 +7,7 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.LoopAPI;
 import moe.tochi.osbtk.model.LoopDetectRequest;
 import moe.tochi.osbtk.model.LoopDetectResult;
-import moe.tochi.osbtk.model.LoopSampleInput;
+import moe.tochi.osbtk.model.LoopSample;
 import moe.tochi.osbtk.client.LoopDetectOptions;
 import java.util.List;
 
@@ -43,7 +43,7 @@ public class Loop {
      *
      * @return The detected loop period, if any
      */
-    public static moe.tochi.osbtk.model.LoopDetectResult detect(Double maxPeriod, Double minPeriod, List<LoopSampleInput> samples, Double tolerance) throws ApiException {
+    public static moe.tochi.osbtk.model.LoopDetectResult detect(Double maxPeriod, Double minPeriod, List<LoopSample> samples, Double tolerance) throws ApiException {
         return detect(LoopDetectOptions.builder().maxPeriod(maxPeriod).minPeriod(minPeriod).samples(samples).tolerance(tolerance).build());
     }
 

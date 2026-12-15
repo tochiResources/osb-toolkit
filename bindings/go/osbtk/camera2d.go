@@ -26,7 +26,7 @@ type Camera2dAPICreateRequest struct {
 	ApiService *Camera2dService
 }
 
-func (r Camera2dAPICreateRequest) Execute() (*Camera2dInput, *http.Response, error) {
+func (r Camera2dAPICreateRequest) Execute() (*Camera2d, *http.Response, error) {
 	return r.ApiService.createExecute(r)
 }
 
@@ -47,13 +47,13 @@ func (a *Camera2dService) Create(ctx context.Context) Camera2dAPICreateRequest {
 
 // Execute executes the request
 //
-//	@return Camera2dInput
-func (a *Camera2dService) createExecute(r Camera2dAPICreateRequest) (*Camera2dInput, *http.Response, error) {
+//	@return Camera2d
+func (a *Camera2dService) createExecute(r Camera2dAPICreateRequest) (*Camera2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Camera2dInput
+		localVarReturnValue *Camera2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera2dService.Create")

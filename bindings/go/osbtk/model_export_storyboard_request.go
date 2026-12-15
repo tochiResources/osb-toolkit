@@ -22,7 +22,7 @@ var _ MappedNullable = &ExportStoryboardRequest{}
 // ExportStoryboardRequest A direct `.osb` export request from a storyboard model.
 type ExportStoryboardRequest struct {
 	// Optional writer/export settings.
-	ExportSettings NullableExportSettingsInput `json:"exportSettings,omitempty"`
+	ExportSettings NullableExportSettings `json:"exportSettings,omitempty"`
 	// The storyboard model to export.
 	Storyboard Storyboard `json:"storyboard"`
 }
@@ -48,9 +48,9 @@ func NewExportStoryboardRequestWithDefaults() *ExportStoryboardRequest {
 }
 
 // GetExportSettings returns the ExportSettings field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *ExportStoryboardRequest) GetExportSettings() ExportSettingsInput {
+func (o *ExportStoryboardRequest) GetExportSettings() ExportSettings {
 	if o == nil || IsNil(o.ExportSettings.Get()) {
-		var ret ExportSettingsInput
+		var ret ExportSettings
 		return ret
 	}
 	return *o.ExportSettings.Get()
@@ -59,7 +59,7 @@ func (o *ExportStoryboardRequest) GetExportSettings() ExportSettingsInput {
 // GetExportSettingsOk returns a tuple with the ExportSettings field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *ExportStoryboardRequest) GetExportSettingsOk() (*ExportSettingsInput, bool) {
+func (o *ExportStoryboardRequest) GetExportSettingsOk() (*ExportSettings, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -75,8 +75,8 @@ func (o *ExportStoryboardRequest) HasExportSettings() bool {
 	return false
 }
 
-// SetExportSettings gets a reference to the given NullableExportSettingsInput and assigns it to the ExportSettings field.
-func (o *ExportStoryboardRequest) SetExportSettings(v ExportSettingsInput) {
+// SetExportSettings gets a reference to the given NullableExportSettings and assigns it to the ExportSettings field.
+func (o *ExportStoryboardRequest) SetExportSettings(v ExportSettings) {
 	o.ExportSettings.Set(&v)
 }
 

@@ -25,7 +25,7 @@ public class Triangle2d
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <returns>A new 2D triangle node</returns>
-    public static Model.Node2dInput Create(string TexturePath) =>
+    public static Model.Node2d Create(string TexturePath) =>
         Create(new Triangle2dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
@@ -34,7 +34,7 @@ public class Triangle2d
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <returns>A new 2D triangle node</returns>
-    public static Model.Node2dInput Create(string TexturePath, List<double> BitmapSize) =>
+    public static Model.Node2d Create(string TexturePath, List<double> BitmapSize) =>
         Create(new Triangle2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
@@ -44,7 +44,7 @@ public class Triangle2d
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <param name="Origin">The triangle anchor origin.</param>
     /// <returns>A new 2D triangle node</returns>
-    public static Model.Node2dInput Create(string TexturePath, List<double> BitmapSize, Model.OsbOrigin? Origin) =>
+    public static Model.Node2d Create(string TexturePath, List<double> BitmapSize, Model.OsbOrigin? Origin) =>
         Create(new Triangle2dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Origin = Origin });
 
     /// <summary>
@@ -52,5 +52,5 @@ public class Triangle2d
     /// </summary>
     /// <param name="options">Create a 2D triangle node with optional texture, origin and bitmap size.</param>
     /// <returns>A new 2D triangle node</returns>
-    public static Model.Node2dInput Create(Triangle2dCreateOptions options) => Api.Create(new Model.Triangle2dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
+    public static Model.Node2d Create(Triangle2dCreateOptions options) => Api.Create(new Model.Triangle2dCreateRequest(options.BitmapSize, options.Origin, options.TexturePath));
 }

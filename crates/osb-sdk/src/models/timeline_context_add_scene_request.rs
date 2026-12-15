@@ -16,17 +16,17 @@ use serde::{Deserialize, Serialize};
 pub struct TimelineContextAddSceneRequest {
     /// The scene to add.
     #[serde(rename = "scene")]
-    pub scene: Box<models::SceneInput>,
+    pub scene: Box<models::Scene>,
     /// The timeline to update.
     #[serde(rename = "timeline")]
-    pub timeline: Box<models::TimelineContextInput>,
+    pub timeline: Box<models::TimelineContext>,
 }
 
 impl TimelineContextAddSceneRequest {
     /// Wire request for `TimelineContext.addScene` with its payload fields.
     pub fn new(
-        scene: models::SceneInput,
-        timeline: models::TimelineContextInput,
+        scene: models::Scene,
+        timeline: models::TimelineContext,
     ) -> TimelineContextAddSceneRequest {
         TimelineContextAddSceneRequest {
             scene: Box::new(scene),

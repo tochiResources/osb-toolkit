@@ -25,7 +25,7 @@ public class Line3d
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <returns>A new 3D line node</returns>
-    public static Model.Node3dInput Create(string TexturePath) =>
+    public static Model.Node3d Create(string TexturePath) =>
         Create(new Line3dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
@@ -34,7 +34,7 @@ public class Line3d
     /// <param name="TexturePath">The line texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <returns>A new 3D line node</returns>
-    public static Model.Node3dInput Create(string TexturePath, List<double> BitmapSize) =>
+    public static Model.Node3d Create(string TexturePath, List<double> BitmapSize) =>
         Create(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
@@ -44,7 +44,7 @@ public class Line3d
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <param name="Name">An optional line node name for generator lookups.</param>
     /// <returns>A new 3D line node</returns>
-    public static Model.Node3dInput Create(string TexturePath, List<double> BitmapSize, string Name) =>
+    public static Model.Node3d Create(string TexturePath, List<double> BitmapSize, string Name) =>
         Create(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name });
 
     /// <summary>
@@ -55,7 +55,7 @@ public class Line3d
     /// <param name="Name">An optional line node name for generator lookups.</param>
     /// <param name="Origin">The line anchor origin id (`0..8`).</param>
     /// <returns>A new 3D line node</returns>
-    public static Model.Node3dInput Create(string TexturePath, List<double> BitmapSize, string Name, int? Origin) =>
+    public static Model.Node3d Create(string TexturePath, List<double> BitmapSize, string Name, int? Origin) =>
         Create(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name, Origin = Origin });
 
     /// <summary>
@@ -63,14 +63,14 @@ public class Line3d
     /// </summary>
     /// <param name="options">Create a 3D line node referencing a line texture with optional origin and bitmap size.</param>
     /// <returns>A new 3D line node</returns>
-    public static Model.Node3dInput Create(Line3dCreateOptions options) => Api.Create(new Model.Line3dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath));
+    public static Model.Node3d Create(Line3dCreateOptions options) => Api.Create(new Model.Line3dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath));
 
     /// <summary>
     /// Create an extended 3D line node with separate cap, edge and thickness settings.
     /// </summary>
     /// <param name="TexturePath">The body texture path.</param>
     /// <returns>A new extended 3D line node</returns>
-    public static Model.Node3dInput CreateEx(string TexturePath) =>
+    public static Model.Node3d CreateEx(string TexturePath) =>
         CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
@@ -79,7 +79,7 @@ public class Line3d
     /// <param name="TexturePath">The body texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <returns>A new extended 3D line node</returns>
-    public static Model.Node3dInput CreateEx(string TexturePath, List<double> BitmapSize) =>
+    public static Model.Node3d CreateEx(string TexturePath, List<double> BitmapSize) =>
         CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
@@ -89,7 +89,7 @@ public class Line3d
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <param name="CapOverlap">Cap overlap distance.</param>
     /// <returns>A new extended 3D line node</returns>
-    public static Model.Node3dInput CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap) =>
+    public static Model.Node3d CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap) =>
         CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap });
 
     /// <summary>
@@ -100,7 +100,7 @@ public class Line3d
     /// <param name="CapOverlap">Cap overlap distance.</param>
     /// <param name="CapSprite">Optional cap texture path.</param>
     /// <returns>A new extended 3D line node</returns>
-    public static Model.Node3dInput CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite) =>
+    public static Model.Node3d CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite) =>
         CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite });
 
     /// <summary>
@@ -112,7 +112,7 @@ public class Line3d
     /// <param name="CapSprite">Optional cap texture path.</param>
     /// <param name="EdgeOverlap">Minimum visible edge height.</param>
     /// <returns>A new extended 3D line node</returns>
-    public static Model.Node3dInput CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap) =>
+    public static Model.Node3d CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap) =>
         CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap });
 
     /// <summary>
@@ -125,7 +125,7 @@ public class Line3d
     /// <param name="EdgeOverlap">Minimum visible edge height.</param>
     /// <param name="EdgeSprite">Optional edge texture path.</param>
     /// <returns>A new extended 3D line node</returns>
-    public static Model.Node3dInput CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite) =>
+    public static Model.Node3d CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite) =>
         CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite });
 
     /// <summary>
@@ -139,7 +139,7 @@ public class Line3d
     /// <param name="EdgeSprite">Optional edge texture path.</param>
     /// <param name="EnableEndCap">Whether the end cap is enabled.</param>
     /// <returns>A new extended 3D line node</returns>
-    public static Model.Node3dInput CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap) =>
+    public static Model.Node3d CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap) =>
         CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap });
 
     /// <summary>
@@ -154,7 +154,7 @@ public class Line3d
     /// <param name="EnableEndCap">Whether the end cap is enabled.</param>
     /// <param name="EnableStartCap">Whether the start cap is enabled.</param>
     /// <returns>A new extended 3D line node</returns>
-    public static Model.Node3dInput CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap) =>
+    public static Model.Node3d CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap) =>
         CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap });
 
     /// <summary>
@@ -170,7 +170,7 @@ public class Line3d
     /// <param name="EnableStartCap">Whether the start cap is enabled.</param>
     /// <param name="EndThickness">Initial end thickness multiplier.</param>
     /// <returns>A new extended 3D line node</returns>
-    public static Model.Node3dInput CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness) =>
+    public static Model.Node3d CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness) =>
         CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap, EndThickness = EndThickness });
 
     /// <summary>
@@ -187,7 +187,7 @@ public class Line3d
     /// <param name="EndThickness">Initial end thickness multiplier.</param>
     /// <param name="OrientedCaps">Whether caps rotate with the line direction.</param>
     /// <returns>A new extended 3D line node</returns>
-    public static Model.Node3dInput CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps) =>
+    public static Model.Node3d CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps) =>
         CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap, EndThickness = EndThickness, OrientedCaps = OrientedCaps });
 
     /// <summary>
@@ -205,7 +205,7 @@ public class Line3d
     /// <param name="OrientedCaps">Whether caps rotate with the line direction.</param>
     /// <param name="Origin">The line anchor origin id (`0..8`).</param>
     /// <returns>A new extended 3D line node</returns>
-    public static Model.Node3dInput CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps, int? Origin) =>
+    public static Model.Node3d CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps, int? Origin) =>
         CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap, EndThickness = EndThickness, OrientedCaps = OrientedCaps, Origin = Origin });
 
     /// <summary>
@@ -224,7 +224,7 @@ public class Line3d
     /// <param name="Origin">The line anchor origin id (`0..8`).</param>
     /// <param name="StartThickness">Initial start thickness multiplier.</param>
     /// <returns>A new extended 3D line node</returns>
-    public static Model.Node3dInput CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps, int? Origin, double? StartThickness) =>
+    public static Model.Node3d CreateEx(string TexturePath, List<double> BitmapSize, double? CapOverlap, string CapSprite, double? EdgeOverlap, string EdgeSprite, bool? EnableEndCap, bool? EnableStartCap, double? EndThickness, bool? OrientedCaps, int? Origin, double? StartThickness) =>
         CreateEx(new Line3dExCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, CapOverlap = CapOverlap, CapSprite = CapSprite, EdgeOverlap = EdgeOverlap, EdgeSprite = EdgeSprite, EnableEndCap = EnableEndCap, EnableStartCap = EnableStartCap, EndThickness = EndThickness, OrientedCaps = OrientedCaps, Origin = Origin, StartThickness = StartThickness });
 
     /// <summary>
@@ -232,5 +232,5 @@ public class Line3d
     /// </summary>
     /// <param name="options">A `Line3d.createEx` request (extended line with separate start/end thickness).</param>
     /// <returns>A new extended 3D line node</returns>
-    public static Model.Node3dInput CreateEx(Line3dExCreateOptions options) => Api.CreateEx(new Model.Line3dExCreateRequest(options.BitmapSize, options.CapOverlap, options.CapSprite, options.EdgeOverlap, options.EdgeSprite, options.EnableEndCap, options.EnableStartCap, options.EndThickness, options.OrientedCaps, options.Origin, options.StartThickness, options.TexturePath));
+    public static Model.Node3d CreateEx(Line3dExCreateOptions options) => Api.CreateEx(new Model.Line3dExCreateRequest(options.BitmapSize, options.CapOverlap, options.CapSprite, options.EdgeOverlap, options.EdgeSprite, options.EnableEndCap, options.EnableStartCap, options.EndThickness, options.OrientedCaps, options.Origin, options.StartThickness, options.TexturePath));
 }

@@ -1,8 +1,9 @@
 import type { Configuration } from '../../../runtime';
 import type { EasingAPI } from '../../../api/EasingAPI';
-import type { EasingSegmentInput } from '../../../models/EasingSegmentInput';
+import type { Easing as EasingModel } from '../../../models/Easing';
+import type { EasingSegment } from '../../../models/EasingSegment';
 import type { EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, HelperOptions } from '../../options';
-import { isEasingAmplifyBezierOptions, isEasingBezierValueOptions, isEasingRemapEasingOptions, isEasingSampleBezierOptions, isEasingStaggerEasingOptions, isHelperOptions } from '../../options';
+import { isEasingAmplifyBezierOptions, isEasingAmplifyEasingOptions, isEasingBezierValueOptions, isEasingBlendEasingOptions, isEasingComposeEasingOptions, isEasingMirrorEasingOptions, isEasingPingPongEasingOptions, isEasingRemapEasingOptions, isEasingRepeatEasingOptions, isEasingReverseEasingOptions, isEasingSampleBezierOptions, isEasingSampleEasingOptions, isEasingStaggerEasingOptions, isEasingStretchEasingOptions, isHelperOptions } from '../../options';
 
 /**
  * The stateless osbClient `Easing` base client.
@@ -68,9 +69,32 @@ export class Easing {
     /**
      * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
      *
+     * @param amount The amplification amount.
+     * @param easing The easing function.
+     * @param t The normalized time.
+     *
      * @returns The amplified easing value
      */
-    static async amplifyEasing(options: EasingAmplifyEasingOptions): Promise<number> {
+    static async amplifyEasing(amount: number, easing: EasingModel, t: number): Promise<number>;
+    /**
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
+     *
+     * @param options Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
+     *
+     * @returns The amplified easing value
+     */
+    static async amplifyEasing(options: EasingAmplifyEasingOptions): Promise<number>;
+    /**
+     * Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
+     *
+     * @param options Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
+     *
+     * @returns The amplified easing value
+     */
+    static async amplifyEasing(optionsOrAmount?: EasingAmplifyEasingOptions | number, easing?: EasingModel, t?: number): Promise<number> {
+        const options: EasingAmplifyEasingOptions = isEasingAmplifyEasingOptions(optionsOrAmount)
+            ? optionsOrAmount
+            : ({ amount: optionsOrAmount, easing: easing, t: t } as EasingAmplifyEasingOptions);
         return (await this.api.amplifyEasing(options)).value;
     }
 
@@ -111,9 +135,43 @@ export class Easing {
     /**
      * Blend the outputs of two easing functions by an amount in 0..1.
      *
+     * @param a The first easing.
+     * @param b The second easing.
+     * @param t The normalized time.
+     *
      * @returns The blended easing value
      */
-    static async blendEasing(options: EasingBlendEasingOptions): Promise<number> {
+    static async blendEasing(a: EasingModel, b: EasingModel, t: number): Promise<number>;
+    /**
+     * Blend the outputs of two easing functions by an amount in 0..1.
+     *
+     * @param a The first easing.
+     * @param b The second easing.
+     * @param t The normalized time.
+     * @param amount The blend amount (default `0.5`).
+     *
+     * @returns The blended easing value
+     */
+    static async blendEasing(a: EasingModel, b: EasingModel, t: number, amount: number | null): Promise<number>;
+    /**
+     * Blend the outputs of two easing functions by an amount in 0..1.
+     *
+     * @param options Blend the outputs of two easing functions by an amount in 0..1.
+     *
+     * @returns The blended easing value
+     */
+    static async blendEasing(options: EasingBlendEasingOptions): Promise<number>;
+    /**
+     * Blend the outputs of two easing functions by an amount in 0..1.
+     *
+     * @param options Blend the outputs of two easing functions by an amount in 0..1.
+     *
+     * @returns The blended easing value
+     */
+    static async blendEasing(optionsOrA?: EasingBlendEasingOptions | EasingModel, b?: EasingModel, t?: number, amount?: number | null): Promise<number> {
+        const options: EasingBlendEasingOptions = isEasingBlendEasingOptions(optionsOrA)
+            ? optionsOrA
+            : ({ a: optionsOrA, b: b, t: t, amount: amount } as EasingBlendEasingOptions);
         return (await this.api.blendEasing(options)).value;
     }
 
@@ -159,27 +217,94 @@ export class Easing {
     /**
      * Compose two easing functions as outer(inner(t)).
      *
+     * @param inner The inner easing.
+     * @param outer The outer easing.
+     * @param t The normalized time.
+     *
      * @returns The composed easing value
      */
-    static async composeEasing(options: EasingComposeEasingOptions): Promise<number> {
+    static async composeEasing(inner: EasingModel, outer: EasingModel, t: number): Promise<number>;
+    /**
+     * Compose two easing functions as outer(inner(t)).
+     *
+     * @param options Compose two easing functions as outer(inner(t)).
+     *
+     * @returns The composed easing value
+     */
+    static async composeEasing(options: EasingComposeEasingOptions): Promise<number>;
+    /**
+     * Compose two easing functions as outer(inner(t)).
+     *
+     * @param options Compose two easing functions as outer(inner(t)).
+     *
+     * @returns The composed easing value
+     */
+    static async composeEasing(optionsOrInner?: EasingComposeEasingOptions | EasingModel, outer?: EasingModel, t?: number): Promise<number> {
+        const options: EasingComposeEasingOptions = isEasingComposeEasingOptions(optionsOrInner)
+            ? optionsOrInner
+            : ({ inner: optionsOrInner, outer: outer, t: t } as EasingComposeEasingOptions);
         return (await this.api.composeEasing(options)).value;
     }
 
     /**
      * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
      *
+     * @param easing The easing function.
+     * @param t The normalized time.
+     *
      * @returns The mirrored easing value
      */
-    static async mirrorEasing(options: EasingMirrorEasingOptions): Promise<number> {
+    static async mirrorEasing(easing: EasingModel, t: number): Promise<number>;
+    /**
+     * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
+     *
+     * @param options Mirror an easing about t = 0.5 while keeping the endpoints fixed.
+     *
+     * @returns The mirrored easing value
+     */
+    static async mirrorEasing(options: EasingMirrorEasingOptions): Promise<number>;
+    /**
+     * Mirror an easing about t = 0.5 while keeping the endpoints fixed.
+     *
+     * @param options Mirror an easing about t = 0.5 while keeping the endpoints fixed.
+     *
+     * @returns The mirrored easing value
+     */
+    static async mirrorEasing(optionsOrEasing?: EasingMirrorEasingOptions | EasingModel, t?: number): Promise<number> {
+        const options: EasingMirrorEasingOptions = isEasingMirrorEasingOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, t: t } as EasingMirrorEasingOptions);
         return (await this.api.mirrorEasing(options)).value;
     }
 
     /**
      * Run an easing forward over the first half and backward over the second.
      *
+     * @param easing The easing function.
+     * @param t The normalized time.
+     *
      * @returns The ping-ponged easing value
      */
-    static async pingPongEasing(options: EasingPingPongEasingOptions): Promise<number> {
+    static async pingPongEasing(easing: EasingModel, t: number): Promise<number>;
+    /**
+     * Run an easing forward over the first half and backward over the second.
+     *
+     * @param options Run an easing forward over the first half and backward over the second.
+     *
+     * @returns The ping-ponged easing value
+     */
+    static async pingPongEasing(options: EasingPingPongEasingOptions): Promise<number>;
+    /**
+     * Run an easing forward over the first half and backward over the second.
+     *
+     * @param options Run an easing forward over the first half and backward over the second.
+     *
+     * @returns The ping-ponged easing value
+     */
+    static async pingPongEasing(optionsOrEasing?: EasingPingPongEasingOptions | EasingModel, t?: number): Promise<number> {
+        const options: EasingPingPongEasingOptions = isEasingPingPongEasingOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, t: t } as EasingPingPongEasingOptions);
         return (await this.api.pingPongEasing(options)).value;
     }
 
@@ -191,7 +316,7 @@ export class Easing {
      *
      * @returns The remapped easing value
      */
-    static async remapEasing(segments: EasingSegmentInput[], t: number): Promise<number>;
+    static async remapEasing(segments: EasingSegment[], t: number): Promise<number>;
     /**
      * Evaluate a piecewise easing remap defined by segments.
      *
@@ -207,7 +332,7 @@ export class Easing {
      *
      * @returns The remapped easing value
      */
-    static async remapEasing(optionsOrSegments?: EasingRemapEasingOptions | EasingSegmentInput[], t?: number): Promise<number> {
+    static async remapEasing(optionsOrSegments?: EasingRemapEasingOptions | EasingSegment[], t?: number): Promise<number> {
         const options: EasingRemapEasingOptions = isEasingRemapEasingOptions(optionsOrSegments)
             ? optionsOrSegments
             : ({ segments: optionsOrSegments, t: t } as EasingRemapEasingOptions);
@@ -217,18 +342,72 @@ export class Easing {
     /**
      * Tile an easing function a number of times across normalized time.
      *
+     * @param easing The easing function.
+     * @param t The normalized time.
+     *
      * @returns The repeated easing value
      */
-    static async repeatEasing(options: EasingRepeatEasingOptions): Promise<number> {
+    static async repeatEasing(easing: EasingModel, t: number): Promise<number>;
+    /**
+     * Tile an easing function a number of times across normalized time.
+     *
+     * @param easing The easing function.
+     * @param t The normalized time.
+     * @param count The repeat count (default `2`).
+     *
+     * @returns The repeated easing value
+     */
+    static async repeatEasing(easing: EasingModel, t: number, count: number | null): Promise<number>;
+    /**
+     * Tile an easing function a number of times across normalized time.
+     *
+     * @param options Tile an easing function a number of times across normalized time.
+     *
+     * @returns The repeated easing value
+     */
+    static async repeatEasing(options: EasingRepeatEasingOptions): Promise<number>;
+    /**
+     * Tile an easing function a number of times across normalized time.
+     *
+     * @param options Tile an easing function a number of times across normalized time.
+     *
+     * @returns The repeated easing value
+     */
+    static async repeatEasing(optionsOrEasing?: EasingRepeatEasingOptions | EasingModel, t?: number, count?: number | null): Promise<number> {
+        const options: EasingRepeatEasingOptions = isEasingRepeatEasingOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, t: t, count: count } as EasingRepeatEasingOptions);
         return (await this.api.repeatEasing(options)).value;
     }
 
     /**
      * Time-reverse an easing function while keeping the endpoints fixed.
      *
+     * @param easing The easing function.
+     * @param t The normalized time.
+     *
      * @returns The time-reversed easing value
      */
-    static async reverseEasing(options: EasingReverseEasingOptions): Promise<number> {
+    static async reverseEasing(easing: EasingModel, t: number): Promise<number>;
+    /**
+     * Time-reverse an easing function while keeping the endpoints fixed.
+     *
+     * @param options Time-reverse an easing function while keeping the endpoints fixed.
+     *
+     * @returns The time-reversed easing value
+     */
+    static async reverseEasing(options: EasingReverseEasingOptions): Promise<number>;
+    /**
+     * Time-reverse an easing function while keeping the endpoints fixed.
+     *
+     * @param options Time-reverse an easing function while keeping the endpoints fixed.
+     *
+     * @returns The time-reversed easing value
+     */
+    static async reverseEasing(optionsOrEasing?: EasingReverseEasingOptions | EasingModel, t?: number): Promise<number> {
+        const options: EasingReverseEasingOptions = isEasingReverseEasingOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, t: t } as EasingReverseEasingOptions);
         return (await this.api.reverseEasing(options)).value;
     }
 
@@ -280,9 +459,39 @@ export class Easing {
     /**
      * Sample a named easing function into a list of evenly spaced values.
      *
+     * @param easing The easing function.
+     *
      * @returns The evenly spaced easing samples
      */
-    static async sampleEasing(options: EasingSampleEasingOptions): Promise<number[]> {
+    static async sampleEasing(easing: EasingModel): Promise<number[]>;
+    /**
+     * Sample a named easing function into a list of evenly spaced values.
+     *
+     * @param easing The easing function.
+     * @param count The sample count (default `8`).
+     *
+     * @returns The evenly spaced easing samples
+     */
+    static async sampleEasing(easing: EasingModel, count: number | null): Promise<number[]>;
+    /**
+     * Sample a named easing function into a list of evenly spaced values.
+     *
+     * @param options Sample a named easing function into a list of evenly spaced values.
+     *
+     * @returns The evenly spaced easing samples
+     */
+    static async sampleEasing(options: EasingSampleEasingOptions): Promise<number[]>;
+    /**
+     * Sample a named easing function into a list of evenly spaced values.
+     *
+     * @param options Sample a named easing function into a list of evenly spaced values.
+     *
+     * @returns The evenly spaced easing samples
+     */
+    static async sampleEasing(optionsOrEasing?: EasingSampleEasingOptions | EasingModel, count?: number | null): Promise<number[]> {
+        const options: EasingSampleEasingOptions = isEasingSampleEasingOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, count: count } as EasingSampleEasingOptions);
         return (await this.api.sampleEasing(options)).value;
     }
 
@@ -320,9 +529,33 @@ export class Easing {
     /**
      * Evaluate an easing over a subrange by remapping normalized time before applying it.
      *
+     * @param easing The easing function.
+     * @param from The remap range start.
+     * @param t The normalized time.
+     * @param to The remap range end.
+     *
      * @returns The eased value over the remapped subrange
      */
-    static async stretchEasing(options: EasingStretchEasingOptions): Promise<number> {
+    static async stretchEasing(easing: EasingModel, from: number, t: number, to: number): Promise<number>;
+    /**
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
+     *
+     * @param options Evaluate an easing over a subrange by remapping normalized time before applying it.
+     *
+     * @returns The eased value over the remapped subrange
+     */
+    static async stretchEasing(options: EasingStretchEasingOptions): Promise<number>;
+    /**
+     * Evaluate an easing over a subrange by remapping normalized time before applying it.
+     *
+     * @param options Evaluate an easing over a subrange by remapping normalized time before applying it.
+     *
+     * @returns The eased value over the remapped subrange
+     */
+    static async stretchEasing(optionsOrEasing?: EasingStretchEasingOptions | EasingModel, from?: number, t?: number, to?: number): Promise<number> {
+        const options: EasingStretchEasingOptions = isEasingStretchEasingOptions(optionsOrEasing)
+            ? optionsOrEasing
+            : ({ easing: optionsOrEasing, from: from, t: t, to: to } as EasingStretchEasingOptions);
         return (await this.api.stretchEasing(options)).value;
     }
 }

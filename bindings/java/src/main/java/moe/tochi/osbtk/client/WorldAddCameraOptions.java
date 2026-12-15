@@ -1,7 +1,7 @@
 package moe.tochi.osbtk.client;
 
 import moe.tochi.osbtk.model.SceneCameraValue;
-import moe.tochi.osbtk.model.WorldInput;
+import moe.tochi.osbtk.model.World;
 import java.util.List;
 
 /**
@@ -15,7 +15,7 @@ public final class WorldAddCameraOptions {
     /**
      * The world to update.
      */
-    public final WorldInput world;
+    public final World world;
 
     private WorldAddCameraOptions(Builder builder) {
         this.camera = builder.camera;
@@ -36,7 +36,7 @@ public final class WorldAddCameraOptions {
      */
     public static final class Builder {
         private SceneCameraValue camera;
-        private WorldInput world;
+        private World world;
 
         /**
          * The camera to add.
@@ -49,7 +49,7 @@ public final class WorldAddCameraOptions {
         /**
          * The world to update.
          */
-        public Builder world(WorldInput value) {
+        public Builder world(World value) {
             this.world = value;
             return this;
         }

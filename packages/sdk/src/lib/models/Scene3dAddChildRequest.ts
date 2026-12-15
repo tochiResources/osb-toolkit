@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Scene3dInput } from './Scene3dInput';
+import type { Node3d } from './Node3d';
 import {
-    Scene3dInputFromJSON,
-    Scene3dInputFromJSONTyped,
-    Scene3dInputToJSON,
-    Scene3dInputToJSONTyped,
-} from './Scene3dInput';
-import type { Node3dInput } from './Node3dInput';
+    Node3dFromJSON,
+    Node3dFromJSONTyped,
+    Node3dToJSON,
+    Node3dToJSONTyped,
+} from './Node3d';
+import type { Scene3d } from './Scene3d';
 import {
-    Node3dInputFromJSON,
-    Node3dInputFromJSONTyped,
-    Node3dInputToJSON,
-    Node3dInputToJSONTyped,
-} from './Node3dInput';
+    Scene3dFromJSON,
+    Scene3dFromJSONTyped,
+    Scene3dToJSON,
+    Scene3dToJSONTyped,
+} from './Scene3d';
 
 /**
  * A `Scene3d.addChild` request: append a node to a scene's root list.
@@ -37,11 +37,11 @@ export interface Scene3dAddChildRequest {
     /**
      * The node to append.
      */
-    child: Node3dInput;
+    child: Node3d;
     /**
      * The scene to update.
      */
-    scene: Scene3dInput;
+    scene: Scene3d;
 }
 
 /**
@@ -69,8 +69,8 @@ export function Scene3dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'child': Node3dInputFromJSON(json['child']),
-        'scene': Scene3dInputFromJSON(json['scene']),
+        'child': Node3dFromJSON(json['child']),
+        'scene': Scene3dFromJSON(json['scene']),
     };
 }
 
@@ -91,8 +91,8 @@ export function Scene3dAddChildRequestToJSONTyped(value?: Scene3dAddChildRequest
 
     return {
         
-        'child': Node3dInputToJSON(value['child']),
-        'scene': Scene3dInputToJSON(value['scene']),
+        'child': Node3dToJSON(value['child']),
+        'scene': Scene3dToJSON(value['scene']),
     };
 }
 

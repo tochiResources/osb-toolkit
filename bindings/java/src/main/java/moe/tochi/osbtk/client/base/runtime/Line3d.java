@@ -7,7 +7,7 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Line3dAPI;
 import moe.tochi.osbtk.model.Line3dCreateRequest;
 import moe.tochi.osbtk.model.Line3dExCreateRequest;
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.client.Line3dCreateOptions;
 import moe.tochi.osbtk.client.Line3dExCreateOptions;
 import java.util.List;
@@ -41,7 +41,7 @@ public class Line3d {
      *
      * @return A new 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(String texturePath) throws ApiException {
         return create(Line3dCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -53,7 +53,7 @@ public class Line3d {
      *
      * @return A new 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(String texturePath, List<Double> bitmapSize) throws ApiException {
         return create(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
     }
 
@@ -66,7 +66,7 @@ public class Line3d {
      *
      * @return A new 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
         return create(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).build());
     }
 
@@ -80,7 +80,7 @@ public class Line3d {
      *
      * @return A new 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
         return create(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).origin(origin).build());
     }
 
@@ -91,7 +91,7 @@ public class Line3d {
      *
      * @return A new 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(Line3dCreateOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(Line3dCreateOptions options) throws ApiException {
         return api().create(new Line3dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
@@ -106,7 +106,7 @@ public class Line3d {
      *
      * @return A new extended 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d createEx(String texturePath) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -118,7 +118,7 @@ public class Line3d {
      *
      * @return A new extended 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d createEx(String texturePath, List<Double> bitmapSize) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
     }
 
@@ -131,7 +131,7 @@ public class Line3d {
      *
      * @return A new extended 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d createEx(String texturePath, List<Double> bitmapSize, Double capOverlap) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).build());
     }
 
@@ -145,7 +145,7 @@ public class Line3d {
      *
      * @return A new extended 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).build());
     }
 
@@ -160,7 +160,7 @@ public class Line3d {
      *
      * @return A new extended 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).build());
     }
 
@@ -176,7 +176,7 @@ public class Line3d {
      *
      * @return A new extended 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).build());
     }
 
@@ -193,7 +193,7 @@ public class Line3d {
      *
      * @return A new extended 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).build());
     }
 
@@ -211,7 +211,7 @@ public class Line3d {
      *
      * @return A new extended 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).build());
     }
 
@@ -230,7 +230,7 @@ public class Line3d {
      *
      * @return A new extended 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).endThickness(endThickness).build());
     }
 
@@ -250,7 +250,7 @@ public class Line3d {
      *
      * @return A new extended 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).endThickness(endThickness).orientedCaps(orientedCaps).build());
     }
 
@@ -271,7 +271,7 @@ public class Line3d {
      *
      * @return A new extended 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps, Integer origin) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps, Integer origin) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).endThickness(endThickness).orientedCaps(orientedCaps).origin(origin).build());
     }
 
@@ -293,7 +293,7 @@ public class Line3d {
      *
      * @return A new extended 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps, Integer origin, Double startThickness) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps, Integer origin, Double startThickness) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).endThickness(endThickness).orientedCaps(orientedCaps).origin(origin).startThickness(startThickness).build());
     }
 
@@ -304,7 +304,7 @@ public class Line3d {
      *
      * @return A new extended 3D line node
      */
-    public static moe.tochi.osbtk.model.Node3dInput createEx(Line3dExCreateOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d createEx(Line3dExCreateOptions options) throws ApiException {
         return api().createEx(new Line3dExCreateRequest()
             .bitmapSize(options.bitmapSize)
             .capOverlap(options.capOverlap)

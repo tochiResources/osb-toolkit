@@ -20,7 +20,7 @@ from osbtk.client.options import (
     GeneratorGroupOptions,
     LayerHandleOptions,
     PathOptions,
-    TextOptions,
+    TextRequestOptions,
 )
 from osbtk.models import LayerHandle, OsbLayer
 
@@ -50,7 +50,7 @@ def main() -> None:
         ).handle
         got_layer = generator.get_layer(created_layer).handle
         imported = generator.import_osb(
-            TextOptions(
+            TextRequestOptions(
                 text='[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n F,0,0,100,0,1\n'
             )
         )

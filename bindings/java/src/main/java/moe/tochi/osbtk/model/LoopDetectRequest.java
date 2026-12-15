@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import moe.tochi.osbtk.model.LoopSampleInput;
+import moe.tochi.osbtk.model.LoopSample;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -67,7 +67,7 @@ public class LoopDetectRequest {
   public static final String SERIALIZED_NAME_SAMPLES = "samples";
   @SerializedName(SERIALIZED_NAME_SAMPLES)
   @javax.annotation.Nonnull
-  private List<LoopSampleInput> samples = new ArrayList<>();
+  private List<LoopSample> samples = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_TOLERANCE = "tolerance";
   @SerializedName(SERIALIZED_NAME_TOLERANCE)
@@ -115,12 +115,12 @@ public class LoopDetectRequest {
   }
 
 
-  public LoopDetectRequest samples(@javax.annotation.Nonnull List<LoopSampleInput> samples) {
+  public LoopDetectRequest samples(@javax.annotation.Nonnull List<LoopSample> samples) {
     this.samples = samples;
     return this;
   }
 
-  public LoopDetectRequest addSamplesItem(LoopSampleInput samplesItem) {
+  public LoopDetectRequest addSamplesItem(LoopSample samplesItem) {
     if (this.samples == null) {
       this.samples = new ArrayList<>();
     }
@@ -133,11 +133,11 @@ public class LoopDetectRequest {
    * @return samples
    */
   @javax.annotation.Nonnull
-  public List<LoopSampleInput> getSamples() {
+  public List<LoopSample> getSamples() {
     return samples;
   }
 
-  public void setSamples(@javax.annotation.Nonnull List<LoopSampleInput> samples) {
+  public void setSamples(@javax.annotation.Nonnull List<LoopSample> samples) {
     this.samples = samples;
   }
 
@@ -249,7 +249,7 @@ public class LoopDetectRequest {
         JsonArray jsonArraysamples = jsonObj.getAsJsonArray("samples");
         // validate the required field `samples` (array)
         for (int i = 0; i < jsonArraysamples.size(); i++) {
-          LoopSampleInput.validateJsonElement(jsonArraysamples.get(i));
+          LoopSample.validateJsonElement(jsonArraysamples.get(i));
         }
       }
   }

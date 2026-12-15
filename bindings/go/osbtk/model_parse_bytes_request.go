@@ -24,7 +24,7 @@ type ParseBytesRequest struct {
 	// The file bytes.
 	Bytes []int32 `json:"bytes"`
 	// Parsing/material options.
-	ParseOptions *ObjParseOptionsInput `json:"parseOptions,omitempty"`
+	ParseOptions *ObjParseOptions `json:"parseOptions,omitempty"`
 }
 
 type _ParseBytesRequest ParseBytesRequest
@@ -72,9 +72,9 @@ func (o *ParseBytesRequest) SetBytes(v []int32) {
 }
 
 // GetParseOptions returns the ParseOptions field value if set, zero value otherwise.
-func (o *ParseBytesRequest) GetParseOptions() ObjParseOptionsInput {
+func (o *ParseBytesRequest) GetParseOptions() ObjParseOptions {
 	if o == nil || IsNil(o.ParseOptions) {
-		var ret ObjParseOptionsInput
+		var ret ObjParseOptions
 		return ret
 	}
 	return *o.ParseOptions
@@ -82,7 +82,7 @@ func (o *ParseBytesRequest) GetParseOptions() ObjParseOptionsInput {
 
 // GetParseOptionsOk returns a tuple with the ParseOptions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ParseBytesRequest) GetParseOptionsOk() (*ObjParseOptionsInput, bool) {
+func (o *ParseBytesRequest) GetParseOptionsOk() (*ObjParseOptions, bool) {
 	if o == nil || IsNil(o.ParseOptions) {
 		return nil, false
 	}
@@ -98,8 +98,8 @@ func (o *ParseBytesRequest) HasParseOptions() bool {
 	return false
 }
 
-// SetParseOptions gets a reference to the given ObjParseOptionsInput and assigns it to the ParseOptions field.
-func (o *ParseBytesRequest) SetParseOptions(v ObjParseOptionsInput) {
+// SetParseOptions gets a reference to the given ObjParseOptions and assigns it to the ParseOptions field.
+func (o *ParseBytesRequest) SetParseOptions(v ObjParseOptions) {
 	o.ParseOptions = &v
 }
 

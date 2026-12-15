@@ -2,7 +2,7 @@ import type { Configuration } from '../../../runtime';
 import type { ColorAPI } from '../../../api/ColorAPI';
 import type { Channel2d } from '../../../models/Channel2d';
 import type { Color4 } from '../../../models/Color4';
-import type { ColorStopInput } from '../../../models/ColorStopInput';
+import type { ColorStop } from '../../../models/ColorStop';
 import type { ColorAdjustHueOptions, ColorApplyChannelOptions, ColorApplyOptions, ColorComplementOptions, ColorDarkenOptions, ColorDesaturateOptions, ColorFadeInOptions, ColorFadeOptions, ColorFadeOutOptions, ColorFromSpaceOptions, ColorGradientChannelOptions, ColorGradientOptions, ColorGrayscaleOptions, ColorInvertOptions, ColorLightenOptions, ColorMixOptions, ColorOffsetChannelOptions, ColorOffsetOptions, ColorOpacifyOptions, ColorRandomizeChannelOptions, ColorRandomizeOptions, ColorRotateHueOptions, ColorSaturateOptions, ColorScaleChannelOptions, ColorScaleOptions, ColorSetComponentOptions, ColorShadeOptions, ColorTintOptions, ColorToSpaceOptions, ColorTransparentizeOptions, ColorWithAlphaOptions, HelperOptions } from '../../options';
 import { isColorAdjustHueOptions, isColorApplyChannelOptions, isColorApplyOptions, isColorComplementOptions, isColorDarkenOptions, isColorDesaturateOptions, isColorFadeInOptions, isColorFadeOptions, isColorFadeOutOptions, isColorFromSpaceOptions, isColorGradientChannelOptions, isColorGradientOptions, isColorGrayscaleOptions, isColorInvertOptions, isColorLightenOptions, isColorMixOptions, isColorOffsetChannelOptions, isColorOffsetOptions, isColorOpacifyOptions, isColorRandomizeChannelOptions, isColorRandomizeOptions, isColorRotateHueOptions, isColorSaturateOptions, isColorScaleChannelOptions, isColorScaleOptions, isColorSetComponentOptions, isColorShadeOptions, isColorTintOptions, isColorToSpaceOptions, isColorTransparentizeOptions, isColorWithAlphaOptions, isHelperOptions } from '../../options';
 
@@ -600,7 +600,7 @@ export class Color {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    static async gradient(stops: ColorStopInput[], t: number): Promise<Color4>;
+    static async gradient(stops: ColorStop[], t: number): Promise<Color4>;
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
@@ -610,7 +610,7 @@ export class Color {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    static async gradient(stops: ColorStopInput[], t: number, repeat: boolean | null): Promise<Color4>;
+    static async gradient(stops: ColorStop[], t: number, repeat: boolean | null): Promise<Color4>;
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
@@ -621,7 +621,7 @@ export class Color {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    static async gradient(stops: ColorStopInput[], t: number, repeat: boolean | null, space: string | null): Promise<Color4>;
+    static async gradient(stops: ColorStop[], t: number, repeat: boolean | null, space: string | null): Promise<Color4>;
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
@@ -637,7 +637,7 @@ export class Color {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    static async gradient(optionsOrStops?: ColorGradientOptions | ColorStopInput[], t?: number, repeat?: boolean | null, space?: string | null): Promise<Color4> {
+    static async gradient(optionsOrStops?: ColorGradientOptions | ColorStop[], t?: number, repeat?: boolean | null, space?: string | null): Promise<Color4> {
         const options: ColorGradientOptions = isColorGradientOptions(optionsOrStops)
             ? optionsOrStops
             : ({ stops: optionsOrStops, t: t, repeat: repeat, space: space } as ColorGradientOptions);
@@ -651,7 +651,7 @@ export class Color {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    static async gradientChannel(stops: ColorStopInput[]): Promise<Channel2d>;
+    static async gradientChannel(stops: ColorStop[]): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -660,7 +660,7 @@ export class Color {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    static async gradientChannel(stops: ColorStopInput[], count: number | null): Promise<Channel2d>;
+    static async gradientChannel(stops: ColorStop[], count: number | null): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -670,7 +670,7 @@ export class Color {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    static async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null): Promise<Channel2d>;
+    static async gradientChannel(stops: ColorStop[], count: number | null, end: number | null): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -681,7 +681,7 @@ export class Color {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    static async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null): Promise<Channel2d>;
+    static async gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -693,7 +693,7 @@ export class Color {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    static async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null, space: string | null): Promise<Channel2d>;
+    static async gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null, space: string | null): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -706,7 +706,7 @@ export class Color {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    static async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null, space: string | null, start: number | null): Promise<Channel2d>;
+    static async gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null, space: string | null, start: number | null): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -722,7 +722,7 @@ export class Color {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    static async gradientChannel(optionsOrStops?: ColorGradientChannelOptions | ColorStopInput[], count?: number | null, end?: number | null, repeat?: boolean | null, space?: string | null, start?: number | null): Promise<Channel2d> {
+    static async gradientChannel(optionsOrStops?: ColorGradientChannelOptions | ColorStop[], count?: number | null, end?: number | null, repeat?: boolean | null, space?: string | null, start?: number | null): Promise<Channel2d> {
         const options: ColorGradientChannelOptions = isColorGradientChannelOptions(optionsOrStops)
             ? optionsOrStops
             : ({ stops: optionsOrStops, count: count, end: end, repeat: repeat, space: space, start: start } as ColorGradientChannelOptions);

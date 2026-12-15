@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="scene">The scene to update. (required).</param>
         /// <param name="timeline">The timeline to add. (required).</param>
-        public Scene2dAddTimelineRequest(Scene2dInput scene = default, TimelineContextInput timeline = default)
+        public Scene2dAddTimelineRequest(Scene2d scene = default, TimelineContext timeline = default)
         {
             // to ensure "scene" is required (not null)
             if (scene == null)
@@ -65,14 +65,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The scene to update.</value>
         [DataMember(Name = "scene", IsRequired = true, EmitDefaultValue = true)]
-        public Scene2dInput Scene { get; set; }
+        public Scene2d Scene { get; set; }
 
         /// <summary>
         /// The timeline to add.
         /// </summary>
         /// <value>The timeline to add.</value>
         [DataMember(Name = "timeline", IsRequired = true, EmitDefaultValue = true)]
-        public TimelineContextInput Timeline { get; set; }
+        public TimelineContext Timeline { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

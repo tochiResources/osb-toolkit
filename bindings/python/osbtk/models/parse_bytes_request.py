@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
-from osbtk.models.obj_parse_options_input import ObjParseOptionsInput
+from osbtk.models.obj_parse_options import ObjParseOptions
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class ParseBytesRequest(BaseModel):
     A binary STL/GLB parsing request.
     """ # noqa: E501
     bytes: List[Annotated[int, Field(strict=True, ge=0)]] = Field(description="The file bytes.")
-    parse_options: Optional[ObjParseOptionsInput] = Field(default=None, description="Parsing/material options.", alias="parseOptions")
+    parse_options: Optional[ObjParseOptions] = Field(default=None, description="Parsing/material options.", alias="parseOptions")
     __properties: ClassVar[List[str]] = ["bytes", "parseOptions"]
 
     model_config = ConfigDict(
@@ -88,7 +88,7 @@ class ParseBytesRequest(BaseModel):
 
         _obj = cls.model_validate({
             "bytes": obj.get("bytes"),
-            "parseOptions": ObjParseOptionsInput.from_dict(obj["parseOptions"]) if obj.get("parseOptions") is not None else None
+            "parseOptions": ObjParseOptions.from_dict(obj["parseOptions"]) if obj.get("parseOptions") is not None else None
         })
         return _obj
 

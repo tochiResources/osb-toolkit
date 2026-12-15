@@ -21,7 +21,7 @@ func (c line2dBase) api() *osbtk.Line2dService {
 // options: Create a 2D line node referencing a line texture with optional origin and bitmap size.
 //
 // returns: A new 2D line node
-func (c line2dBase) Create(ctx context.Context, options osbClient.Line2dCreateOptions) (*osbtk.Node2dInput, *http.Response, error) {
+func (c line2dBase) Create(ctx context.Context, options osbClient.Line2dCreateOptions) (*osbtk.Node2d, *http.Response, error) {
 	body := osbtk.NewLine2dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)

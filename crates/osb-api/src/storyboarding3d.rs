@@ -6,7 +6,7 @@ use utoipa::ToSchema;
 
 use crate::enums::OsbLayer;
 use crate::math::{Color4, Vector2, Vector3};
-use crate::storyboarding2d::{Scene2dInput, TimelineInput};
+use crate::storyboarding2d::{Scene2d, Timeline};
 
 /// A keyframed RGBA colour.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
@@ -64,7 +64,7 @@ pub enum Camera3dKind {
 
 /// One face in a plain mesh input.
 #[derive(Debug, Clone, Default, PartialEq, Serialize, Deserialize, ToSchema)]
-pub struct MeshFaceInput {
+pub struct MeshFace {
     /// The triangle/quad vertex indices.
     #[serde(default)]
     pub indices: Vec<u32>,
@@ -103,40 +103,40 @@ pub struct Keyframe3 {
 /// A 3D node's per-field transform timeline.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct TransformTimeline3dInput {
+pub struct TransformTimeline3d {
     /// Position offset over time.
     #[serde(default)]
-    pub position: TimelineInput,
+    pub position: Timeline,
     /// Additional scale over time.
     #[serde(default)]
-    pub scale: TimelineInput,
+    pub scale: Timeline,
     /// Additional rotation over time.
     #[serde(default)]
-    pub rotation: TimelineInput,
+    pub rotation: Timeline,
     /// Additional per-axis X rotation over time (overrides `rotation.x`).
     #[serde(default)]
-    pub rotation_x: TimelineInput,
+    pub rotation_x: Timeline,
     /// Additional per-axis Y rotation over time (overrides `rotation.y`).
     #[serde(default)]
-    pub rotation_y: TimelineInput,
+    pub rotation_y: Timeline,
     /// Additional per-axis Z rotation over time (overrides `rotation.z`).
     #[serde(default)]
-    pub rotation_z: TimelineInput,
+    pub rotation_z: Timeline,
     /// Additional quaternion rotation over time (4 components `[x, y, z, w]`).
     #[serde(default)]
-    pub rotation_quaternion: TimelineInput,
+    pub rotation_quaternion: Timeline,
     /// Pivot offset over time.
     #[serde(default)]
-    pub pivot: TimelineInput,
+    pub pivot: Timeline,
     /// Depth offset over time.
     #[serde(default)]
-    pub z_depth: TimelineInput,
+    pub z_depth: Timeline,
     /// Colour multiplier over time.
     #[serde(default)]
-    pub color: TimelineInput,
+    pub color: Timeline,
     /// Opacity multiplier over time.
     #[serde(default)]
-    pub opacity: TimelineInput,
+    pub opacity: Timeline,
 }
 
 /// An object node in a plain 3D scene tree.
@@ -146,7 +146,7 @@ pub struct TransformTimeline3dInput {
 /// build a group, line, triangle or mesh.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct Node3dInput {
+pub struct Node3d {
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
@@ -299,7 +299,7 @@ pub struct Node3dInput {
     pub vertices: Vec<Vector3>,
     /// Mesh faces.
     #[serde(default)]
-    pub faces: Vec<MeshFaceInput>,
+    pub faces: Vec<MeshFace>,
     /// Material name -> sprite path.
     #[serde(default)]
     pub materials: std::collections::BTreeMap<String, String>,
@@ -308,23 +308,23 @@ pub struct Node3dInput {
     pub bitmap_size: Option<[f64; 2]>,
     /// The node's per-field transform timeline.
     #[serde(default)]
-    pub timeline: Option<TransformTimeline3dInput>,
+    pub timeline: Option<TransformTimeline3d>,
     /// Child nodes.
     #[serde(default)]
     #[schema(no_recursion)]
-    pub children: Vec<Node3dInput>,
+    pub children: Vec<Node3d>,
 
     /// A 2D scene drawn in this node's local space.
     #[serde(default)]
     #[schema(no_recursion)]
-    pub scene2d: Option<Box<Scene2dInput>>,
+    pub scene2d: Option<Box<Scene2d>>,
 }
 
 /// A keyframed 3D camera node (perspective or orthographic). Cameras extend
 /// nodes so they can carry a transform timeline, opacities and child nodes.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Camera3dInput {
+pub struct Camera3d {
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
@@ -394,17 +394,17 @@ pub struct Camera3dInput {
     pub opacity: Vec<Keyframe1>,
     /// The camera node's per-field transform timeline.
     #[serde(default)]
-    pub timeline: Option<TransformTimeline3dInput>,
+    pub timeline: Option<TransformTimeline3d>,
     /// Child nodes attached to the camera node.
     #[serde(default)]
     #[schema(no_recursion)]
-    pub children: Vec<Node3dInput>,
+    pub children: Vec<Node3d>,
 }
 
 /// Bake options.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct BakeOptionsInput {
+pub struct BakeOptions {
     /// Bake start time.
     #[serde(default)]
     pub start_time: Option<f64>,
@@ -443,7 +443,7 @@ pub struct BakeOptionsInput {
 /// A plain 3D scene: nodes, ordered cameras, timelines and bake options.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Scene3dInput {
+pub struct Scene3d {
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
@@ -452,21 +452,21 @@ pub struct Scene3dInput {
     #[serde(default)]
     pub index: Option<i64>,
     /// The root nodes.
-    pub nodes: Vec<Node3dInput>,
+    pub nodes: Vec<Node3d>,
     /// The legacy/single camera (used when `cameras` is empty).
     #[serde(default)]
-    pub camera: Camera3dInput,
+    pub camera: Camera3d,
     /// The scene's cameras, ordered by insertion. The active camera is the one
     /// with active commands and the largest index.
     #[serde(default)]
-    pub cameras: Vec<Camera3dInput>,
+    pub cameras: Vec<Camera3d>,
     /// Timelines hosted by this scene.
     #[serde(default)]
     #[schema(no_recursion)]
-    pub timelines: Vec<crate::world::TimelineContextInput>,
+    pub timelines: Vec<crate::world::TimelineContext>,
     /// The bake options.
     #[serde(default)]
-    pub options: BakeOptionsInput,
+    pub options: BakeOptions,
 }
 
 /// A `Scene3d.addChild` request: append a node to a scene's root list.
@@ -474,9 +474,9 @@ pub struct Scene3dInput {
 #[serde(rename_all = "camelCase")]
 pub struct Scene3dAddChildRequest {
     /// The scene to update.
-    pub scene: Scene3dInput,
+    pub scene: Scene3d,
     /// The node to append.
-    pub child: Node3dInput,
+    pub child: Node3d,
 }
 
 /// A `Scene3d.timeRange` request: read a scene's keyframed span.
@@ -484,7 +484,7 @@ pub struct Scene3dAddChildRequest {
 #[serde(rename_all = "camelCase")]
 pub struct Scene3dTimeRangeRequest {
     /// The scene to inspect.
-    pub scene: Scene3dInput,
+    pub scene: Scene3d,
 }
 
 /// A scene's keyframed time span (`None` when the scene has no keys).

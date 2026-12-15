@@ -31,7 +31,7 @@ int main() {
                 const int created_layer = generator.get_layer(lyrics_options).handle();
                 const int got_layer = generator.get_layer(created_layer).handle();
 
-                osbtk::osb_client::TextOptions import_text;
+                osbtk::osb_client::TextRequestOptions import_text;
                 import_text.text =
                     "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n";
                 const int imported = generator.import_osb(import_text);

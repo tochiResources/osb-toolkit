@@ -26,7 +26,7 @@ public class Object3d
     /// <param name="Child">The child to append.</param>
     /// <param name="Node">The node to update.</param>
     /// <returns>The updated 3D node</returns>
-    public static Model.Node3dInput AddChild(Model.Node3dInput Child, Model.Node3dInput Node) =>
+    public static Model.Node3d AddChild(Model.Node3d Child, Model.Node3d Node) =>
         AddChild(new Node3dAddChildOptions { Child = Child, Node = Node });
 
     /// <summary>
@@ -34,14 +34,14 @@ public class Object3d
     /// </summary>
     /// <param name="options">Append a child node to a 3D group node and return the updated node.</param>
     /// <returns>The updated 3D node</returns>
-    public static Model.Node3dInput AddChild(Node3dAddChildOptions options) => Api.AddChild(new Model.Node3dAddChildRequest(options.Child, options.Node));
+    public static Model.Node3d AddChild(Node3dAddChildOptions options) => Api.AddChild(new Model.Node3dAddChildRequest(options.Child, options.Node));
 
     /// <summary>
     /// Parse a glTF binary or text mesh into a 3D mesh node.
     /// </summary>
     /// <param name="Bytes">The file bytes.</param>
     /// <returns>The parsed mesh node</returns>
-    public static Model.Node3dInput ParseGltf(List<int> Bytes) =>
+    public static Model.Node3d ParseGltf(List<int> Bytes) =>
         ParseGltf(new ParseBytesOptions { Bytes = Bytes });
 
     /// <summary>
@@ -50,7 +50,7 @@ public class Object3d
     /// <param name="Bytes">The file bytes.</param>
     /// <param name="ParseOptions">Parsing/material options.</param>
     /// <returns>The parsed mesh node</returns>
-    public static Model.Node3dInput ParseGltf(List<int> Bytes, Model.ObjParseOptionsInput ParseOptions) =>
+    public static Model.Node3d ParseGltf(List<int> Bytes, Model.ObjParseOptions ParseOptions) =>
         ParseGltf(new ParseBytesOptions { Bytes = Bytes, ParseOptions = ParseOptions });
 
     /// <summary>
@@ -58,14 +58,14 @@ public class Object3d
     /// </summary>
     /// <param name="options">A binary STL/GLB parsing request.</param>
     /// <returns>The parsed mesh node</returns>
-    public static Model.Node3dInput ParseGltf(ParseBytesOptions options) => Api.ParseGltf(new Model.ParseBytesRequest(options.Bytes, options.ParseOptions));
+    public static Model.Node3d ParseGltf(ParseBytesOptions options) => Api.ParseGltf(new Model.ParseBytesRequest(options.Bytes, options.ParseOptions));
 
     /// <summary>
     /// Parse Wavefront OBJ text into a 3D mesh node.
     /// </summary>
     /// <param name="Text">The OBJ text.</param>
     /// <returns>The parsed mesh node</returns>
-    public static Model.Node3dInput ParseObj(string Text) =>
+    public static Model.Node3d ParseObj(string Text) =>
         ParseObj(new ParseObjOptions { Text = Text });
 
     /// <summary>
@@ -74,7 +74,7 @@ public class Object3d
     /// <param name="Text">The OBJ text.</param>
     /// <param name="ParseOptions">Parsing/material options.</param>
     /// <returns>The parsed mesh node</returns>
-    public static Model.Node3dInput ParseObj(string Text, Model.ObjParseOptionsInput ParseOptions) =>
+    public static Model.Node3d ParseObj(string Text, Model.ObjParseOptions ParseOptions) =>
         ParseObj(new ParseObjOptions { Text = Text, ParseOptions = ParseOptions });
 
     /// <summary>
@@ -82,14 +82,14 @@ public class Object3d
     /// </summary>
     /// <param name="options">A text-based OBJ parsing request.</param>
     /// <returns>The parsed mesh node</returns>
-    public static Model.Node3dInput ParseObj(ParseObjOptions options) => Api.ParseObj(new Model.ParseObjRequest(options.ParseOptions, options.Text));
+    public static Model.Node3d ParseObj(ParseObjOptions options) => Api.ParseObj(new Model.ParseObjRequest(options.ParseOptions, options.Text));
 
     /// <summary>
     /// Parse binary or text STL mesh data into a 3D mesh node.
     /// </summary>
     /// <param name="Bytes">The file bytes.</param>
     /// <returns>The parsed mesh node</returns>
-    public static Model.Node3dInput ParseStl(List<int> Bytes) =>
+    public static Model.Node3d ParseStl(List<int> Bytes) =>
         ParseStl(new ParseBytesOptions { Bytes = Bytes });
 
     /// <summary>
@@ -98,7 +98,7 @@ public class Object3d
     /// <param name="Bytes">The file bytes.</param>
     /// <param name="ParseOptions">Parsing/material options.</param>
     /// <returns>The parsed mesh node</returns>
-    public static Model.Node3dInput ParseStl(List<int> Bytes, Model.ObjParseOptionsInput ParseOptions) =>
+    public static Model.Node3d ParseStl(List<int> Bytes, Model.ObjParseOptions ParseOptions) =>
         ParseStl(new ParseBytesOptions { Bytes = Bytes, ParseOptions = ParseOptions });
 
     /// <summary>
@@ -106,7 +106,7 @@ public class Object3d
     /// </summary>
     /// <param name="options">A binary STL/GLB parsing request.</param>
     /// <returns>The parsed mesh node</returns>
-    public static Model.Node3dInput ParseStl(ParseBytesOptions options) => Api.ParseStl(new Model.ParseBytesRequest(options.Bytes, options.ParseOptions));
+    public static Model.Node3d ParseStl(ParseBytesOptions options) => Api.ParseStl(new Model.ParseBytesRequest(options.Bytes, options.ParseOptions));
 
     /// <summary>
     /// Apply a rotation-flip operation to a sampled 3D object state.
@@ -138,7 +138,7 @@ public class Object3d
     /// <param name="Node">The node to sample.</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>The sampled 3D object state</returns>
-    public static Model.Object3dState StateAt(Model.Node3dInput Node, double Time) =>
+    public static Model.Object3dState StateAt(Model.Node3d Node, double Time) =>
         StateAt(new Object3dStateOptions { Node = Node, Time = Time });
 
     /// <summary>

@@ -24,12 +24,12 @@ pub struct TimelineContextTimeRequest {
     pub time: Option<Option<f64>>,
     /// The timeline to inspect.
     #[serde(rename = "timeline")]
-    pub timeline: Box<models::TimelineContextInput>,
+    pub timeline: Box<models::TimelineContext>,
 }
 
 impl TimelineContextTimeRequest {
     /// A timeline context info query at a time.
-    pub fn new(timeline: models::TimelineContextInput) -> TimelineContextTimeRequest {
+    pub fn new(timeline: models::TimelineContext) -> TimelineContextTimeRequest {
         TimelineContextTimeRequest {
             time: None,
             timeline: Box::new(timeline),

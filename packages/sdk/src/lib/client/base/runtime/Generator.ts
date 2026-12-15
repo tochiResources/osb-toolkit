@@ -15,29 +15,29 @@ import type { HitObjectsResult } from '../../../models/HitObjectsResult';
 import type { IntResult } from '../../../models/IntResult';
 import type { LayerHandle } from '../../../models/LayerHandle';
 import type { LoadBeatmapResult } from '../../../models/LoadBeatmapResult';
-import type { MapsetInput } from '../../../models/MapsetInput';
-import type { Node3dInput } from '../../../models/Node3dInput';
+import type { Mapset } from '../../../models/Mapset';
+import type { Node3d } from '../../../models/Node3d';
 import type { OptionalWorldResult } from '../../../models/OptionalWorldResult';
 import type { OsbLayer } from '../../../models/OsbLayer';
 import type { OsbOrigin } from '../../../models/OsbOrigin';
+import type { Scene } from '../../../models/Scene';
 import type { SceneCameraValue } from '../../../models/SceneCameraValue';
-import type { SceneInput } from '../../../models/SceneInput';
 import type { SceneKind } from '../../../models/SceneKind';
 import type { SceneListResult } from '../../../models/SceneListResult';
 import type { SceneNodeValue } from '../../../models/SceneNodeValue';
 import type { SeedResult } from '../../../models/SeedResult';
 import type { Storyboard } from '../../../models/Storyboard';
+import type { TimelineContext } from '../../../models/TimelineContext';
 import type { TimelineContextInfo } from '../../../models/TimelineContextInfo';
-import type { TimelineContextInput } from '../../../models/TimelineContextInput';
 import type { TimingPointsResult } from '../../../models/TimingPointsResult';
 import type { TimingTicksResult } from '../../../models/TimingTicksResult';
-import type { WorldInput } from '../../../models/WorldInput';
-import type { WorldSpaceInput } from '../../../models/WorldSpaceInput';
+import type { World } from '../../../models/World';
+import type { WorldSpace } from '../../../models/WorldSpace';
 import type { Group as GroupClient } from '../../runtime/Group';
 import type { Layer as LayerClient } from '../../runtime/Layer';
 import type { Sprite as SpriteClient } from '../../runtime/Sprite';
-import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorSpriteCreateOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, WorldCreateOptions } from '../../options';
-import { isBeatmapNameOptions, isFftFrequencyOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCameraCreateOptions, isGeneratorContextOptions, isGeneratorGroupOptions, isGeneratorNodeCreateOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorSpriteCreateOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions, isWorldCreateOptions } from '../../options';
+import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorSpriteCreateOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, WorldCreateOptions } from '../../options';
+import { isBeatmapNameOptions, isFftFrequencyOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCameraCreateOptions, isGeneratorContextOptions, isGeneratorGroupOptions, isGeneratorNodeCreateOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorSpriteCreateOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextRequestOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions, isWorldCreateOptions } from '../../options';
 
 /**
  * The abstract osbClient `Generator` base client.
@@ -255,7 +255,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated timeline context information
      */
-    async assignMapset(mapset: MapsetInput): Promise<TimelineContextInfo>;
+    async assignMapset(mapset: Mapset): Promise<TimelineContextInfo>;
     /**
      * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
      *
@@ -264,7 +264,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated timeline context information
      */
-    async assignMapset(mapset: MapsetInput, select: boolean | null): Promise<TimelineContextInfo>;
+    async assignMapset(mapset: Mapset, select: boolean | null): Promise<TimelineContextInfo>;
     /**
      * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
      *
@@ -274,7 +274,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated timeline context information
      */
-    async assignMapset(mapset: MapsetInput, select: boolean | null, timeline: number | null): Promise<TimelineContextInfo>;
+    async assignMapset(mapset: Mapset, select: boolean | null, timeline: number | null): Promise<TimelineContextInfo>;
     /**
      * Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
      *
@@ -290,7 +290,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated timeline context information
      */
-    async assignMapset(optionsOrMapset?: GeneratorAssignMapsetOptions | MapsetInput, select?: boolean | null, timeline?: number | null): Promise<TimelineContextInfo> {
+    async assignMapset(optionsOrMapset?: GeneratorAssignMapsetOptions | Mapset, select?: boolean | null, timeline?: number | null): Promise<TimelineContextInfo> {
         const options: GeneratorAssignMapsetOptions = isGeneratorAssignMapsetOptions(optionsOrMapset)
             ? optionsOrMapset
             : ({ mapset: optionsOrMapset, select: select, timeline: timeline } as GeneratorAssignMapsetOptions);
@@ -662,7 +662,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D line node
      */
-    async createLine(texturePath: string): Promise<Node3dInput>;
+    async createLine(texturePath: string): Promise<Node3d>;
     /**
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      *
@@ -671,7 +671,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D line node
      */
-    async createLine(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
+    async createLine(texturePath: string, bitmapSize: number[] | null): Promise<Node3d>;
     /**
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      *
@@ -681,7 +681,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D line node
      */
-    async createLine(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3dInput>;
+    async createLine(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3d>;
     /**
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      *
@@ -692,7 +692,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D line node
      */
-    async createLine(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3dInput>;
+    async createLine(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3d>;
     /**
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      *
@@ -700,7 +700,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D line node
      */
-    async createLine(options: Line3dCreateOptions): Promise<Node3dInput>;
+    async createLine(options: Line3dCreateOptions): Promise<Node3d>;
     /**
      * Create a 3D line node referencing a line texture and optional thickness metadata.
      *
@@ -708,7 +708,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D line node
      */
-    async createLine(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3dInput> {
+    async createLine(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3d> {
         const options: Line3dCreateOptions = isLine3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Line3dCreateOptions);
@@ -720,7 +720,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D mesh node
      */
-    async createMesh(): Promise<Node3dInput>;
+    async createMesh(): Promise<Node3d>;
     /**
      * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      *
@@ -728,7 +728,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D mesh node
      */
-    async createMesh(name: string | null): Promise<Node3dInput>;
+    async createMesh(name: string | null): Promise<Node3d>;
     /**
      * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      *
@@ -736,7 +736,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D mesh node
      */
-    async createMesh(options: Mesh3dCreateOptions): Promise<Node3dInput>;
+    async createMesh(options: Mesh3dCreateOptions): Promise<Node3d>;
     /**
      * Create a 3D mesh node referencing a mesh texture and optional bitmap size.
      *
@@ -744,7 +744,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D mesh node
      */
-    async createMesh(optionsOrName?: Mesh3dCreateOptions | string | null): Promise<Node3dInput> {
+    async createMesh(optionsOrName?: Mesh3dCreateOptions | string | null): Promise<Node3d> {
         const options: Mesh3dCreateOptions = isMesh3dCreateOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName } as Mesh3dCreateOptions);
@@ -807,7 +807,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns An empty scene value
      */
-    async createScene(kind: SceneKind): Promise<SceneInput>;
+    async createScene(kind: SceneKind): Promise<Scene>;
     /**
      * Create an empty 2D or 3D scene value for building a baked storyboard.
      *
@@ -816,7 +816,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns An empty scene value
      */
-    async createScene(kind: SceneKind, index: number | null): Promise<SceneInput>;
+    async createScene(kind: SceneKind, index: number | null): Promise<Scene>;
     /**
      * Create an empty 2D or 3D scene value for building a baked storyboard.
      *
@@ -826,7 +826,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns An empty scene value
      */
-    async createScene(kind: SceneKind, index: number | null, name: string | null): Promise<SceneInput>;
+    async createScene(kind: SceneKind, index: number | null, name: string | null): Promise<Scene>;
     /**
      * Create an empty 2D or 3D scene value for building a baked storyboard.
      *
@@ -834,7 +834,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns An empty scene value
      */
-    async createScene(options: SceneCreateOptions): Promise<SceneInput>;
+    async createScene(options: SceneCreateOptions): Promise<Scene>;
     /**
      * Create an empty 2D or 3D scene value for building a baked storyboard.
      *
@@ -842,7 +842,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns An empty scene value
      */
-    async createScene(optionsOrKind?: SceneCreateOptions | SceneKind, index?: number | null, name?: string | null): Promise<SceneInput> {
+    async createScene(optionsOrKind?: SceneCreateOptions | SceneKind, index?: number | null, name?: string | null): Promise<Scene> {
         const options: SceneCreateOptions = isSceneCreateOptions(optionsOrKind)
             ? optionsOrKind
             : ({ kind: optionsOrKind, index: index, name: name } as SceneCreateOptions);
@@ -931,7 +931,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The new timeline context
      */
-    async createTimeline(): Promise<TimelineContextInput>;
+    async createTimeline(): Promise<TimelineContext>;
     /**
      * Create a timeline context and append it to the runtime's world when one exists.
      *
@@ -939,7 +939,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The new timeline context
      */
-    async createTimeline(index: number | null): Promise<TimelineContextInput>;
+    async createTimeline(index: number | null): Promise<TimelineContext>;
     /**
      * Create a timeline context and append it to the runtime's world when one exists.
      *
@@ -948,7 +948,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The new timeline context
      */
-    async createTimeline(index: number | null, name: string | null): Promise<TimelineContextInput>;
+    async createTimeline(index: number | null, name: string | null): Promise<TimelineContext>;
     /**
      * Create a timeline context and append it to the runtime's world when one exists.
      *
@@ -956,7 +956,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The new timeline context
      */
-    async createTimeline(options: GeneratorTimelineCreateOptions): Promise<TimelineContextInput>;
+    async createTimeline(options: GeneratorTimelineCreateOptions): Promise<TimelineContext>;
     /**
      * Create a timeline context and append it to the runtime's world when one exists.
      *
@@ -964,7 +964,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The new timeline context
      */
-    async createTimeline(optionsOrIndex?: GeneratorTimelineCreateOptions | number | null, name?: string | null): Promise<TimelineContextInput> {
+    async createTimeline(optionsOrIndex?: GeneratorTimelineCreateOptions | number | null, name?: string | null): Promise<TimelineContext> {
         const options: GeneratorTimelineCreateOptions = isGeneratorTimelineCreateOptions(optionsOrIndex)
             ? optionsOrIndex
             : ({ index: optionsOrIndex, name: name } as GeneratorTimelineCreateOptions);
@@ -978,7 +978,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D triangle node
      */
-    async createTriangle(texturePath: string): Promise<Node3dInput>;
+    async createTriangle(texturePath: string): Promise<Node3d>;
     /**
      * Create a 3D triangle node referencing a triangle texture.
      *
@@ -987,7 +987,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D triangle node
      */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
+    async createTriangle(texturePath: string, bitmapSize: number[] | null): Promise<Node3d>;
     /**
      * Create a 3D triangle node referencing a triangle texture.
      *
@@ -997,7 +997,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D triangle node
      */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3dInput>;
+    async createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3d>;
     /**
      * Create a 3D triangle node referencing a triangle texture.
      *
@@ -1008,7 +1008,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D triangle node
      */
-    async createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3dInput>;
+    async createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3d>;
     /**
      * Create a 3D triangle node referencing a triangle texture.
      *
@@ -1016,7 +1016,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D triangle node
      */
-    async createTriangle(options: Triangle3dCreateOptions): Promise<Node3dInput>;
+    async createTriangle(options: Triangle3dCreateOptions): Promise<Node3d>;
     /**
      * Create a 3D triangle node referencing a triangle texture.
      *
@@ -1024,7 +1024,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A new 3D triangle node
      */
-    async createTriangle(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3dInput> {
+    async createTriangle(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3d> {
         const options: Triangle3dCreateOptions = isTriangle3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Triangle3dCreateOptions);
@@ -1036,7 +1036,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(): Promise<WorldInput>;
+    async createWorld(): Promise<World>;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
@@ -1044,7 +1044,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(kind: SceneKind | null): Promise<WorldInput>;
+    async createWorld(kind: SceneKind | null): Promise<World>;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
@@ -1053,7 +1053,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(kind: SceneKind | null, name: string | null): Promise<WorldInput>;
+    async createWorld(kind: SceneKind | null, name: string | null): Promise<World>;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
@@ -1063,7 +1063,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(kind: SceneKind | null, name: string | null, space: WorldSpaceInput | null): Promise<WorldInput>;
+    async createWorld(kind: SceneKind | null, name: string | null, space: WorldSpace | null): Promise<World>;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
@@ -1071,7 +1071,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(options: WorldCreateOptions): Promise<WorldInput>;
+    async createWorld(options: WorldCreateOptions): Promise<World>;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
@@ -1079,7 +1079,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(optionsOrKind?: WorldCreateOptions | SceneKind | null, name?: string | null, space?: WorldSpaceInput | null): Promise<WorldInput> {
+    async createWorld(optionsOrKind?: WorldCreateOptions | SceneKind | null, name?: string | null, space?: WorldSpace | null): Promise<World> {
         const options: WorldCreateOptions = isWorldCreateOptions(optionsOrKind)
             ? optionsOrKind
             : ({ kind: optionsOrKind, name: name, space: space } as WorldCreateOptions);
@@ -1102,7 +1102,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The baked storyboard model
      */
-    async generateScene(scene: SceneInput): Promise<Storyboard>;
+    async generateScene(scene: Scene): Promise<Storyboard>;
     /**
      * Bake a 2D or 3D scene into a storyboard model.
      *
@@ -1118,7 +1118,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The baked storyboard model
      */
-    async generateScene(optionsOrScene?: SceneGenerateOptions | SceneInput): Promise<Storyboard> {
+    async generateScene(optionsOrScene?: SceneGenerateOptions | Scene): Promise<Storyboard> {
         const options: SceneGenerateOptions = isSceneGenerateOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene } as SceneGenerateOptions);
@@ -1464,7 +1464,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching line node
      */
-    async getLine(index: number): Promise<Node3dInput>;
+    async getLine(index: number): Promise<Node3d>;
     /**
      * Find a created or scene-contained line node by index or name.
      *
@@ -1472,7 +1472,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching line node
      */
-    async getLine(name: string): Promise<Node3dInput>;
+    async getLine(name: string): Promise<Node3d>;
     /**
      * Find a created or scene-contained line node by index or name.
      *
@@ -1480,7 +1480,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching line node
      */
-    async getLine(indexOrName: number | string): Promise<Node3dInput> {
+    async getLine(indexOrName: number | string): Promise<Node3d> {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
         return this.api.getLine(request);
     }
@@ -1522,7 +1522,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching mesh node
      */
-    async getMesh(index: number): Promise<Node3dInput>;
+    async getMesh(index: number): Promise<Node3d>;
     /**
      * Find a created or scene-contained mesh node by index or name.
      *
@@ -1530,7 +1530,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching mesh node
      */
-    async getMesh(name: string): Promise<Node3dInput>;
+    async getMesh(name: string): Promise<Node3d>;
     /**
      * Find a created or scene-contained mesh node by index or name.
      *
@@ -1538,7 +1538,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching mesh node
      */
-    async getMesh(indexOrName: number | string): Promise<Node3dInput> {
+    async getMesh(indexOrName: number | string): Promise<Node3d> {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
         return this.api.getMesh(request);
     }
@@ -1580,7 +1580,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching scene value
      */
-    async getScene(index: number): Promise<SceneInput>;
+    async getScene(index: number): Promise<Scene>;
     /**
      * Find a generator scene by index or name.
      *
@@ -1588,7 +1588,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching scene value
      */
-    async getScene(name: string): Promise<SceneInput>;
+    async getScene(name: string): Promise<Scene>;
     /**
      * Find a generator scene by index or name.
      *
@@ -1596,7 +1596,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching scene value
      */
-    async getScene(indexOrName: number | string): Promise<SceneInput> {
+    async getScene(indexOrName: number | string): Promise<Scene> {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
         return this.api.getScene(request);
     }
@@ -1637,7 +1637,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching triangle node
      */
-    async getTriangle(index: number): Promise<Node3dInput>;
+    async getTriangle(index: number): Promise<Node3d>;
     /**
      * Find a created or scene-contained triangle node by index or name.
      *
@@ -1645,7 +1645,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching triangle node
      */
-    async getTriangle(name: string): Promise<Node3dInput>;
+    async getTriangle(name: string): Promise<Node3d>;
     /**
      * Find a created or scene-contained triangle node by index or name.
      *
@@ -1653,7 +1653,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching triangle node
      */
-    async getTriangle(indexOrName: number | string): Promise<Node3dInput> {
+    async getTriangle(indexOrName: number | string): Promise<Node3d> {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
         return this.api.getTriangle(request);
     }
@@ -1682,7 +1682,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The sprite count after import
      */
-    async importOsb(options: TextOptions): Promise<number>;
+    async importOsb(options: TextRequestOptions): Promise<number>;
     /**
      * Import .osb storyboard text into the active storyboard and return its sprite count.
      *
@@ -1690,10 +1690,10 @@ export abstract class Generator implements Disposable {
      *
      * @returns The sprite count after import
      */
-    async importOsb(optionsOrText?: TextOptions | string): Promise<number> {
-        const options: TextOptions = isTextOptions(optionsOrText)
+    async importOsb(optionsOrText?: TextRequestOptions | string): Promise<number> {
+        const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
             ? optionsOrText
-            : ({ text: optionsOrText } as TextOptions);
+            : ({ text: optionsOrText } as TextRequestOptions);
         return (await this.api.importOsb(options)).spriteCount;
     }
 
@@ -1772,7 +1772,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns A summary of the loaded beatmap
      */
-    async loadBeatmap(options: TextOptions): Promise<LoadBeatmapResult>;
+    async loadBeatmap(options: TextRequestOptions): Promise<LoadBeatmapResult>;
     /**
      * Parse .osu text and make it the active beatmap.
      *
@@ -1780,10 +1780,10 @@ export abstract class Generator implements Disposable {
      *
      * @returns A summary of the loaded beatmap
      */
-    async loadBeatmap(optionsOrText?: TextOptions | string): Promise<LoadBeatmapResult> {
-        const options: TextOptions = isTextOptions(optionsOrText)
+    async loadBeatmap(optionsOrText?: TextRequestOptions | string): Promise<LoadBeatmapResult> {
+        const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
             ? optionsOrText
-            : ({ text: optionsOrText } as TextOptions);
+            : ({ text: optionsOrText } as TextRequestOptions);
         return this.api.loadBeatmap(options);
     }
 
@@ -1862,7 +1862,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The line was appended to the generator log
      */
-    async log(options: TextOptions): Promise<void>;
+    async log(options: TextRequestOptions): Promise<void>;
     /**
      * Append a line to the generator log.
      *
@@ -1870,10 +1870,10 @@ export abstract class Generator implements Disposable {
      *
      * @returns The line was appended to the generator log
      */
-    async log(optionsOrText?: TextOptions | string): Promise<void> {
-        const options: TextOptions = isTextOptions(optionsOrText)
+    async log(optionsOrText?: TextRequestOptions | string): Promise<void> {
+        const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
             ? optionsOrText
-            : ({ text: optionsOrText } as TextOptions);
+            : ({ text: optionsOrText } as TextRequestOptions);
         await this.api.log(options);
     }
 
@@ -2243,7 +2243,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The generator log text was replaced
      */
-    async setLog(options: TextOptions): Promise<void>;
+    async setLog(options: TextRequestOptions): Promise<void>;
     /**
      * Replace the generator log text.
      *
@@ -2251,10 +2251,10 @@ export abstract class Generator implements Disposable {
      *
      * @returns The generator log text was replaced
      */
-    async setLog(optionsOrText?: TextOptions | string): Promise<void> {
-        const options: TextOptions = isTextOptions(optionsOrText)
+    async setLog(optionsOrText?: TextRequestOptions | string): Promise<void> {
+        const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
             ? optionsOrText
-            : ({ text: optionsOrText } as TextOptions);
+            : ({ text: optionsOrText } as TextRequestOptions);
         await this.api.setLog(options);
     }
 

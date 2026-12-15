@@ -143,7 +143,7 @@ func (r TimelineContextAPIAddCameraRequest) TimelineContextAddCameraRequest(time
 	return r
 }
 
-func (r TimelineContextAPIAddCameraRequest) Execute() (*TimelineContextInput, *http.Response, error) {
+func (r TimelineContextAPIAddCameraRequest) Execute() (*TimelineContext, *http.Response, error) {
 	return r.ApiService.addCameraExecute(r)
 }
 
@@ -164,13 +164,13 @@ func (a *TimelineContextService) AddCamera(ctx context.Context) TimelineContextA
 
 // Execute executes the request
 //
-//	@return TimelineContextInput
-func (a *TimelineContextService) addCameraExecute(r TimelineContextAPIAddCameraRequest) (*TimelineContextInput, *http.Response, error) {
+//	@return TimelineContext
+func (a *TimelineContextService) addCameraExecute(r TimelineContextAPIAddCameraRequest) (*TimelineContext, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *TimelineContextInput
+		localVarReturnValue *TimelineContext
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineContextService.AddCamera")
@@ -254,7 +254,7 @@ func (r TimelineContextAPIAddSceneRequest) TimelineContextAddSceneRequest(timeli
 	return r
 }
 
-func (r TimelineContextAPIAddSceneRequest) Execute() (*TimelineContextInput, *http.Response, error) {
+func (r TimelineContextAPIAddSceneRequest) Execute() (*TimelineContext, *http.Response, error) {
 	return r.ApiService.addSceneExecute(r)
 }
 
@@ -275,13 +275,13 @@ func (a *TimelineContextService) AddScene(ctx context.Context) TimelineContextAP
 
 // Execute executes the request
 //
-//	@return TimelineContextInput
-func (a *TimelineContextService) addSceneExecute(r TimelineContextAPIAddSceneRequest) (*TimelineContextInput, *http.Response, error) {
+//	@return TimelineContext
+func (a *TimelineContextService) addSceneExecute(r TimelineContextAPIAddSceneRequest) (*TimelineContext, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *TimelineContextInput
+		localVarReturnValue *TimelineContext
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineContextService.AddScene")
@@ -365,7 +365,7 @@ func (r TimelineContextAPIAssignDifficultyRequest) TimelineContextAssignDifficul
 	return r
 }
 
-func (r TimelineContextAPIAssignDifficultyRequest) Execute() (*TimelineContextInput, *http.Response, error) {
+func (r TimelineContextAPIAssignDifficultyRequest) Execute() (*TimelineContext, *http.Response, error) {
 	return r.ApiService.assignDifficultyExecute(r)
 }
 
@@ -386,13 +386,13 @@ func (a *TimelineContextService) AssignDifficulty(ctx context.Context) TimelineC
 
 // Execute executes the request
 //
-//	@return TimelineContextInput
-func (a *TimelineContextService) assignDifficultyExecute(r TimelineContextAPIAssignDifficultyRequest) (*TimelineContextInput, *http.Response, error) {
+//	@return TimelineContext
+func (a *TimelineContextService) assignDifficultyExecute(r TimelineContextAPIAssignDifficultyRequest) (*TimelineContext, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *TimelineContextInput
+		localVarReturnValue *TimelineContext
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineContextService.AssignDifficulty")
@@ -476,7 +476,7 @@ func (r TimelineContextAPIAssignMapsetRequest) TimelineContextAssignMapsetReques
 	return r
 }
 
-func (r TimelineContextAPIAssignMapsetRequest) Execute() (*TimelineContextInput, *http.Response, error) {
+func (r TimelineContextAPIAssignMapsetRequest) Execute() (*TimelineContext, *http.Response, error) {
 	return r.ApiService.assignMapsetExecute(r)
 }
 
@@ -497,13 +497,13 @@ func (a *TimelineContextService) AssignMapset(ctx context.Context) TimelineConte
 
 // Execute executes the request
 //
-//	@return TimelineContextInput
-func (a *TimelineContextService) assignMapsetExecute(r TimelineContextAPIAssignMapsetRequest) (*TimelineContextInput, *http.Response, error) {
+//	@return TimelineContext
+func (a *TimelineContextService) assignMapsetExecute(r TimelineContextAPIAssignMapsetRequest) (*TimelineContext, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *TimelineContextInput
+		localVarReturnValue *TimelineContext
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineContextService.AssignMapset")
@@ -698,7 +698,7 @@ func (r TimelineContextAPICreateRequest) TimelineContextCreateRequest(timelineCo
 	return r
 }
 
-func (r TimelineContextAPICreateRequest) Execute() (*TimelineContextInput, *http.Response, error) {
+func (r TimelineContextAPICreateRequest) Execute() (*TimelineContext, *http.Response, error) {
 	return r.ApiService.createExecute(r)
 }
 
@@ -719,13 +719,13 @@ func (a *TimelineContextService) Create(ctx context.Context) TimelineContextAPIC
 
 // Execute executes the request
 //
-//	@return TimelineContextInput
-func (a *TimelineContextService) createExecute(r TimelineContextAPICreateRequest) (*TimelineContextInput, *http.Response, error) {
+//	@return TimelineContext
+func (a *TimelineContextService) createExecute(r TimelineContextAPICreateRequest) (*TimelineContext, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *TimelineContextInput
+		localVarReturnValue *TimelineContext
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineContextService.Create")
@@ -809,7 +809,7 @@ func (r TimelineContextAPISelectDifficultyRequest) TimelineContextSelectDifficul
 	return r
 }
 
-func (r TimelineContextAPISelectDifficultyRequest) Execute() (*TimelineContextInput, *http.Response, error) {
+func (r TimelineContextAPISelectDifficultyRequest) Execute() (*TimelineContext, *http.Response, error) {
 	return r.ApiService.selectDifficultyExecute(r)
 }
 
@@ -830,13 +830,13 @@ func (a *TimelineContextService) SelectDifficulty(ctx context.Context) TimelineC
 
 // Execute executes the request
 //
-//	@return TimelineContextInput
-func (a *TimelineContextService) selectDifficultyExecute(r TimelineContextAPISelectDifficultyRequest) (*TimelineContextInput, *http.Response, error) {
+//	@return TimelineContext
+func (a *TimelineContextService) selectDifficultyExecute(r TimelineContextAPISelectDifficultyRequest) (*TimelineContext, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *TimelineContextInput
+		localVarReturnValue *TimelineContext
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineContextService.SelectDifficulty")
@@ -920,7 +920,7 @@ func (r TimelineContextAPISelectMapsetRequest) TimelineContextSelectMapsetReques
 	return r
 }
 
-func (r TimelineContextAPISelectMapsetRequest) Execute() (*TimelineContextInput, *http.Response, error) {
+func (r TimelineContextAPISelectMapsetRequest) Execute() (*TimelineContext, *http.Response, error) {
 	return r.ApiService.selectMapsetExecute(r)
 }
 
@@ -941,13 +941,13 @@ func (a *TimelineContextService) SelectMapset(ctx context.Context) TimelineConte
 
 // Execute executes the request
 //
-//	@return TimelineContextInput
-func (a *TimelineContextService) selectMapsetExecute(r TimelineContextAPISelectMapsetRequest) (*TimelineContextInput, *http.Response, error) {
+//	@return TimelineContext
+func (a *TimelineContextService) selectMapsetExecute(r TimelineContextAPISelectMapsetRequest) (*TimelineContext, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *TimelineContextInput
+		localVarReturnValue *TimelineContext
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TimelineContextService.SelectMapset")

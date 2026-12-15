@@ -1,7 +1,7 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.MapsetInput;
-import moe.tochi.osbtk.model.TimelineContextInput;
+import moe.tochi.osbtk.model.Mapset;
+import moe.tochi.osbtk.model.TimelineContext;
 import java.util.List;
 
 /**
@@ -11,7 +11,7 @@ public final class TimelineContextAssignMapsetOptions {
     /**
      * The mapset to assign (replaces a same-named mapset).
      */
-    public final MapsetInput mapset;
+    public final Mapset mapset;
     /**
      * Whether to select the newly assigned mapset (default `true`).
      */
@@ -19,7 +19,7 @@ public final class TimelineContextAssignMapsetOptions {
     /**
      * The timeline to update.
      */
-    public final TimelineContextInput timeline;
+    public final TimelineContext timeline;
 
     private TimelineContextAssignMapsetOptions(Builder builder) {
         this.mapset = builder.mapset;
@@ -40,14 +40,14 @@ public final class TimelineContextAssignMapsetOptions {
      * Builder for {@link TimelineContextAssignMapsetOptions}.
      */
     public static final class Builder {
-        private MapsetInput mapset;
+        private Mapset mapset;
         private Boolean select;
-        private TimelineContextInput timeline;
+        private TimelineContext timeline;
 
         /**
          * The mapset to assign (replaces a same-named mapset).
          */
-        public Builder mapset(MapsetInput value) {
+        public Builder mapset(Mapset value) {
             this.mapset = value;
             return this;
         }
@@ -63,7 +63,7 @@ public final class TimelineContextAssignMapsetOptions {
         /**
          * The timeline to update.
          */
-        public Builder timeline(TimelineContextInput value) {
+        public Builder timeline(TimelineContext value) {
             this.timeline = value;
             return this;
         }

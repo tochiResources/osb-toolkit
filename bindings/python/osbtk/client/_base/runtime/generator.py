@@ -35,9 +35,9 @@ from ....models.layer_handle import LayerHandle
 from ....models.layer_handle_request import LayerHandleRequest
 from ....models.line3d_create_request import Line3dCreateRequest
 from ....models.load_beatmap_result import LoadBeatmapResult
-from ....models.mapset_input import MapsetInput
+from ....models.mapset import Mapset
 from ....models.mesh3d_create_request import Mesh3dCreateRequest
-from ....models.node3d_input import Node3dInput
+from ....models.node3d import Node3d
 from ....models.optional_world_result import OptionalWorldResult
 from ....models.osb_layer import OsbLayer
 from ....models.osb_origin import OsbOrigin
@@ -45,10 +45,10 @@ from ....models.path_request import PathRequest
 from ....models.random_int_request import RandomIntRequest
 from ....models.random_request import RandomRequest
 from ....models.random_seed_request import RandomSeedRequest
+from ....models.scene import Scene
 from ....models.scene_camera_value import SceneCameraValue
 from ....models.scene_create_request import SceneCreateRequest
 from ....models.scene_generate_request import SceneGenerateRequest
-from ....models.scene_input import SceneInput
 from ....models.scene_kind import SceneKind
 from ....models.scene_list_result import SceneListResult
 from ....models.scene_node_value import SceneNodeValue
@@ -56,17 +56,17 @@ from ....models.seed_result import SeedResult
 from ....models.storyboard import Storyboard
 from ....models.text_request import TextRequest
 from ....models.time_request import TimeRequest
+from ....models.timeline_context import TimelineContext
 from ....models.timeline_context_info import TimelineContextInfo
-from ....models.timeline_context_input import TimelineContextInput
 from ....models.timing_points_result import TimingPointsResult
 from ....models.timing_tick_span_request import TimingTickSpanRequest
 from ....models.timing_ticks_result import TimingTicksResult
 from ....models.triangle3d_create_request import Triangle3dCreateRequest
+from ....models.world import World
 from ....models.world_create_request import WorldCreateRequest
-from ....models.world_input import WorldInput
-from ....models.world_space_input import WorldSpaceInput
+from ....models.world_space import WorldSpace
 from ....client_support import Disposable
-from ...options import BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorSpriteCreateOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, WorldCreateOptions, to_kwargs
+from ...options import BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorSpriteCreateOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, WorldCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 from typing import TYPE_CHECKING
@@ -347,7 +347,7 @@ class Generator(Disposable, ABC):
         return self._api.assign_difficulty(GeneratorAssignDifficultyRequest(**to_kwargs(options)))
 
     @overload
-    def assign_mapset(self, mapset: MapsetInput) -> TimelineContextInfo:
+    def assign_mapset(self, mapset: Mapset) -> TimelineContextInfo:
         """Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
 
         Args:
@@ -359,7 +359,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def assign_mapset(self, mapset: MapsetInput, select: Optional[bool]) -> TimelineContextInfo:
+    def assign_mapset(self, mapset: Mapset, select: Optional[bool]) -> TimelineContextInfo:
         """Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
 
         Args:
@@ -372,7 +372,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def assign_mapset(self, mapset: MapsetInput, select: Optional[bool], timeline: Optional[int]) -> TimelineContextInfo:
+    def assign_mapset(self, mapset: Mapset, select: Optional[bool], timeline: Optional[int]) -> TimelineContextInfo:
         """Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
 
         Args:
@@ -814,7 +814,7 @@ class Generator(Disposable, ABC):
         return self._create_group_client(handle.layer)
 
     @overload
-    def create_line(self, texturePath: str) -> Node3dInput:
+    def create_line(self, texturePath: str) -> Node3d:
         """Create a 3D line node referencing a line texture and optional thickness metadata.
 
         Args:
@@ -826,7 +826,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
+    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3d:
         """Create a 3D line node referencing a line texture and optional thickness metadata.
 
         Args:
@@ -839,7 +839,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3dInput:
+    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3d:
         """Create a 3D line node referencing a line texture and optional thickness metadata.
 
         Args:
@@ -853,7 +853,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3dInput:
+    def create_line(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3d:
         """Create a 3D line node referencing a line texture and optional thickness metadata.
 
         Args:
@@ -868,7 +868,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_line(self, options: Line3dCreateOptions) -> Node3dInput:
+    def create_line(self, options: Line3dCreateOptions) -> Node3d:
         """Create a 3D line node referencing a line texture and optional thickness metadata.
 
         Args:
@@ -879,7 +879,7 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    def create_line(self, *args: object, **kwargs: object) -> Node3dInput:
+    def create_line(self, *args: object, **kwargs: object) -> Node3d:
         """Create a 3D line node referencing a line texture and optional thickness metadata.
 
         Returns:
@@ -889,7 +889,7 @@ class Generator(Disposable, ABC):
         return self._api.create_line(Line3dCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_mesh(self) -> Node3dInput:
+    def create_mesh(self) -> Node3d:
         """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 
         Returns:
@@ -898,7 +898,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_mesh(self, name: Optional[str]) -> Node3dInput:
+    def create_mesh(self, name: Optional[str]) -> Node3d:
         """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 
         Args:
@@ -910,7 +910,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_mesh(self, options: Mesh3dCreateOptions) -> Node3dInput:
+    def create_mesh(self, options: Mesh3dCreateOptions) -> Node3d:
         """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 
         Args:
@@ -921,7 +921,7 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    def create_mesh(self, *args: object, **kwargs: object) -> Node3dInput:
+    def create_mesh(self, *args: object, **kwargs: object) -> Node3d:
         """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 
         Returns:
@@ -991,7 +991,7 @@ class Generator(Disposable, ABC):
         return self._api.create_node(GeneratorNodeCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_scene(self, kind: SceneKind) -> SceneInput:
+    def create_scene(self, kind: SceneKind) -> Scene:
         """Create an empty 2D or 3D scene value for building a baked storyboard.
 
         Args:
@@ -1003,7 +1003,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_scene(self, kind: SceneKind, index: Optional[int]) -> SceneInput:
+    def create_scene(self, kind: SceneKind, index: Optional[int]) -> Scene:
         """Create an empty 2D or 3D scene value for building a baked storyboard.
 
         Args:
@@ -1016,7 +1016,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_scene(self, kind: SceneKind, index: Optional[int], name: Optional[str]) -> SceneInput:
+    def create_scene(self, kind: SceneKind, index: Optional[int], name: Optional[str]) -> Scene:
         """Create an empty 2D or 3D scene value for building a baked storyboard.
 
         Args:
@@ -1030,7 +1030,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_scene(self, options: SceneCreateOptions) -> SceneInput:
+    def create_scene(self, options: SceneCreateOptions) -> Scene:
         """Create an empty 2D or 3D scene value for building a baked storyboard.
 
         Args:
@@ -1041,7 +1041,7 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    def create_scene(self, *args: object, **kwargs: object) -> SceneInput:
+    def create_scene(self, *args: object, **kwargs: object) -> Scene:
         """Create an empty 2D or 3D scene value for building a baked storyboard.
 
         Returns:
@@ -1147,7 +1147,7 @@ class Generator(Disposable, ABC):
         return self._api.create_sprite(GeneratorSpriteCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_timeline(self) -> TimelineContextInput:
+    def create_timeline(self) -> TimelineContext:
         """Create a timeline context and append it to the runtime's world when one exists.
 
         Returns:
@@ -1156,7 +1156,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_timeline(self, index: Optional[int]) -> TimelineContextInput:
+    def create_timeline(self, index: Optional[int]) -> TimelineContext:
         """Create a timeline context and append it to the runtime's world when one exists.
 
         Args:
@@ -1168,7 +1168,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_timeline(self, index: Optional[int], name: Optional[str]) -> TimelineContextInput:
+    def create_timeline(self, index: Optional[int], name: Optional[str]) -> TimelineContext:
         """Create a timeline context and append it to the runtime's world when one exists.
 
         Args:
@@ -1181,7 +1181,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_timeline(self, options: GeneratorTimelineCreateOptions) -> TimelineContextInput:
+    def create_timeline(self, options: GeneratorTimelineCreateOptions) -> TimelineContext:
         """Create a timeline context and append it to the runtime's world when one exists.
 
         Args:
@@ -1192,7 +1192,7 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    def create_timeline(self, *args: object, **kwargs: object) -> TimelineContextInput:
+    def create_timeline(self, *args: object, **kwargs: object) -> TimelineContext:
         """Create a timeline context and append it to the runtime's world when one exists.
 
         Returns:
@@ -1202,7 +1202,7 @@ class Generator(Disposable, ABC):
         return self._api.create_timeline(GeneratorTimelineCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_triangle(self, texturePath: str) -> Node3dInput:
+    def create_triangle(self, texturePath: str) -> Node3d:
         """Create a 3D triangle node referencing a triangle texture.
 
         Args:
@@ -1214,7 +1214,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
+    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3d:
         """Create a 3D triangle node referencing a triangle texture.
 
         Args:
@@ -1227,7 +1227,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3dInput:
+    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3d:
         """Create a 3D triangle node referencing a triangle texture.
 
         Args:
@@ -1241,7 +1241,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3dInput:
+    def create_triangle(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3d:
         """Create a 3D triangle node referencing a triangle texture.
 
         Args:
@@ -1256,7 +1256,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_triangle(self, options: Triangle3dCreateOptions) -> Node3dInput:
+    def create_triangle(self, options: Triangle3dCreateOptions) -> Node3d:
         """Create a 3D triangle node referencing a triangle texture.
 
         Args:
@@ -1267,7 +1267,7 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    def create_triangle(self, *args: object, **kwargs: object) -> Node3dInput:
+    def create_triangle(self, *args: object, **kwargs: object) -> Node3d:
         """Create a 3D triangle node referencing a triangle texture.
 
         Returns:
@@ -1277,7 +1277,7 @@ class Generator(Disposable, ABC):
         return self._api.create_triangle(Triangle3dCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_world(self) -> WorldInput:
+    def create_world(self) -> World:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Returns:
@@ -1286,7 +1286,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_world(self, kind: Optional[SceneKind]) -> WorldInput:
+    def create_world(self, kind: Optional[SceneKind]) -> World:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Args:
@@ -1298,7 +1298,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_world(self, kind: Optional[SceneKind], name: Optional[str]) -> WorldInput:
+    def create_world(self, kind: Optional[SceneKind], name: Optional[str]) -> World:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Args:
@@ -1311,7 +1311,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_world(self, kind: Optional[SceneKind], name: Optional[str], space: Optional[WorldSpaceInput]) -> WorldInput:
+    def create_world(self, kind: Optional[SceneKind], name: Optional[str], space: Optional[WorldSpace]) -> World:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Args:
@@ -1325,7 +1325,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_world(self, options: WorldCreateOptions) -> WorldInput:
+    def create_world(self, options: WorldCreateOptions) -> World:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Args:
@@ -1336,7 +1336,7 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    def create_world(self, *args: object, **kwargs: object) -> WorldInput:
+    def create_world(self, *args: object, **kwargs: object) -> World:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Returns:
@@ -1354,7 +1354,7 @@ class Generator(Disposable, ABC):
         return self._api.generate()
 
     @overload
-    def generate_scene(self, scene: SceneInput) -> Storyboard:
+    def generate_scene(self, scene: Scene) -> Storyboard:
         """Bake a 2D or 3D scene into a storyboard model.
 
         Args:
@@ -1817,7 +1817,7 @@ class Generator(Disposable, ABC):
         return self._create_layer_client(self._api.get_layer(LayerHandleRequest(**to_kwargs(options))).layer)
 
     @overload
-    def get_line(self, index: int) -> Node3dInput:
+    def get_line(self, index: int) -> Node3d:
         """Find a created or scene-contained line node by index or name.
 
         Args:
@@ -1829,7 +1829,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_line(self, name: str) -> Node3dInput:
+    def get_line(self, name: str) -> Node3d:
         """Find a created or scene-contained line node by index or name.
 
         Args:
@@ -1840,7 +1840,7 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    def get_line(self, *args: object, **kwargs: object) -> Node3dInput:
+    def get_line(self, *args: object, **kwargs: object) -> Node3d:
         """Find a created or scene-contained line node by index or name.
 
         Args:
@@ -1895,7 +1895,7 @@ class Generator(Disposable, ABC):
         return self._api.get_mapset_bitmap(PathRequest(**to_kwargs(options)))
 
     @overload
-    def get_mesh(self, index: int) -> Node3dInput:
+    def get_mesh(self, index: int) -> Node3d:
         """Find a created or scene-contained mesh node by index or name.
 
         Args:
@@ -1907,7 +1907,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_mesh(self, name: str) -> Node3dInput:
+    def get_mesh(self, name: str) -> Node3d:
         """Find a created or scene-contained mesh node by index or name.
 
         Args:
@@ -1918,7 +1918,7 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    def get_mesh(self, *args: object, **kwargs: object) -> Node3dInput:
+    def get_mesh(self, *args: object, **kwargs: object) -> Node3d:
         """Find a created or scene-contained mesh node by index or name.
 
         Args:
@@ -1973,7 +1973,7 @@ class Generator(Disposable, ABC):
         return self._api.get_project_bitmap(PathRequest(**to_kwargs(options)))
 
     @overload
-    def get_scene(self, index: int) -> SceneInput:
+    def get_scene(self, index: int) -> Scene:
         """Find a generator scene by index or name.
 
         Args:
@@ -1985,7 +1985,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_scene(self, name: str) -> SceneInput:
+    def get_scene(self, name: str) -> Scene:
         """Find a generator scene by index or name.
 
         Args:
@@ -1996,7 +1996,7 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    def get_scene(self, *args: object, **kwargs: object) -> SceneInput:
+    def get_scene(self, *args: object, **kwargs: object) -> Scene:
         """Find a generator scene by index or name.
 
         Args:
@@ -2064,7 +2064,7 @@ class Generator(Disposable, ABC):
         return self._create_sprite_client(handle.layer, handle.sprite)
 
     @overload
-    def get_triangle(self, index: int) -> Node3dInput:
+    def get_triangle(self, index: int) -> Node3d:
         """Find a created or scene-contained triangle node by index or name.
 
         Args:
@@ -2076,7 +2076,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_triangle(self, name: str) -> Node3dInput:
+    def get_triangle(self, name: str) -> Node3d:
         """Find a created or scene-contained triangle node by index or name.
 
         Args:
@@ -2087,7 +2087,7 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    def get_triangle(self, *args: object, **kwargs: object) -> Node3dInput:
+    def get_triangle(self, *args: object, **kwargs: object) -> Node3d:
         """Find a created or scene-contained triangle node by index or name.
 
         Args:
@@ -2129,7 +2129,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def import_osb(self, options: TextOptions) -> int:
+    def import_osb(self, options: TextRequestOptions) -> int:
         """Import .osb storyboard text into the active storyboard and return its sprite count.
 
         Args:
@@ -2146,7 +2146,7 @@ class Generator(Disposable, ABC):
         Returns:
             The sprite count after import
         """
-        options = args[0] if args and isinstance(args[0], TextOptions) else TextOptions(*args, **kwargs)
+        options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
         return self._api.import_osb(TextRequest(**to_kwargs(options))).sprite_count
 
     @overload
@@ -2228,7 +2228,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def load_beatmap(self, options: TextOptions) -> LoadBeatmapResult:
+    def load_beatmap(self, options: TextRequestOptions) -> LoadBeatmapResult:
         """Parse .osu text and make it the active beatmap.
 
         Args:
@@ -2245,7 +2245,7 @@ class Generator(Disposable, ABC):
         Returns:
             A summary of the loaded beatmap
         """
-        options = args[0] if args and isinstance(args[0], TextOptions) else TextOptions(*args, **kwargs)
+        options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
         return self._api.load_beatmap(TextRequest(**to_kwargs(options)))
 
     @overload
@@ -2327,7 +2327,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def log(self, options: TextOptions) -> None:
+    def log(self, options: TextRequestOptions) -> None:
         """Append a line to the generator log.
 
         Args:
@@ -2344,7 +2344,7 @@ class Generator(Disposable, ABC):
         Returns:
             The line was appended to the generator log
         """
-        options = args[0] if args and isinstance(args[0], TextOptions) else TextOptions(*args, **kwargs)
+        options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
         self._api.log(TextRequest(**to_kwargs(options)))
 
     def log_text(self) -> str:
@@ -2753,7 +2753,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def set_log(self, options: TextOptions) -> None:
+    def set_log(self, options: TextRequestOptions) -> None:
         """Replace the generator log text.
 
         Args:
@@ -2770,7 +2770,7 @@ class Generator(Disposable, ABC):
         Returns:
             The generator log text was replaced
         """
-        options = args[0] if args and isinstance(args[0], TextOptions) else TextOptions(*args, **kwargs)
+        options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
         self._api.set_log(TextRequest(**to_kwargs(options)))
 
     def sprite_count(self) -> int:

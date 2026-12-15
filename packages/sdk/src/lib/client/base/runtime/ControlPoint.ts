@@ -1,6 +1,8 @@
 import type { Configuration } from '../../../runtime';
 import type { ControlPointAPI } from '../../../api/ControlPointAPI';
+import type { ControlPoint as ControlPointModel } from '../../../models/ControlPoint';
 import type { ControlPointValueOptions } from '../../options';
+import { isControlPointValueOptions } from '../../options';
 
 /**
  * The stateless osbClient `ControlPoint` base client.
@@ -19,18 +21,60 @@ export class ControlPoint {
     /**
      * Return the control point's effective beats per minute.
      *
+     * @param controlPoint The control point whose properties are queried.
+     *
      * @returns The BPM for the control point
      */
-    static async bpm(options: ControlPointValueOptions): Promise<number> {
+    static async bpm(controlPoint: ControlPointModel): Promise<number>;
+    /**
+     * Return the control point's effective beats per minute.
+     *
+     * @param options A property query against a control point.
+     *
+     * @returns The BPM for the control point
+     */
+    static async bpm(options: ControlPointValueOptions): Promise<number>;
+    /**
+     * Return the control point's effective beats per minute.
+     *
+     * @param options A property query against a control point.
+     *
+     * @returns The BPM for the control point
+     */
+    static async bpm(optionsOrControlPoint?: ControlPointValueOptions | ControlPointModel): Promise<number> {
+        const options: ControlPointValueOptions = isControlPointValueOptions(optionsOrControlPoint)
+            ? optionsOrControlPoint
+            : ({ controlPoint: optionsOrControlPoint } as ControlPointValueOptions);
         return (await this.api.bpm(options)).value;
     }
 
     /**
      * Return whether the control point is inherited rather than a red timing point.
      *
+     * @param controlPoint The control point whose properties are queried.
+     *
      * @returns Whether the control point is inherited
      */
-    static async isInherited(options: ControlPointValueOptions): Promise<boolean> {
+    static async isInherited(controlPoint: ControlPointModel): Promise<boolean>;
+    /**
+     * Return whether the control point is inherited rather than a red timing point.
+     *
+     * @param options A property query against a control point.
+     *
+     * @returns Whether the control point is inherited
+     */
+    static async isInherited(options: ControlPointValueOptions): Promise<boolean>;
+    /**
+     * Return whether the control point is inherited rather than a red timing point.
+     *
+     * @param options A property query against a control point.
+     *
+     * @returns Whether the control point is inherited
+     */
+    static async isInherited(optionsOrControlPoint?: ControlPointValueOptions | ControlPointModel): Promise<boolean> {
+        const options: ControlPointValueOptions = isControlPointValueOptions(optionsOrControlPoint)
+            ? optionsOrControlPoint
+            : ({ controlPoint: optionsOrControlPoint } as ControlPointValueOptions);
         return (await this.api.isInherited(options)).value;
     }
 }

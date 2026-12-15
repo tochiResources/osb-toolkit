@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { TimelineContextInput } from './TimelineContextInput';
+import type { TimelineContext } from './TimelineContext';
 import {
-    TimelineContextInputFromJSON,
-    TimelineContextInputFromJSONTyped,
-    TimelineContextInputToJSON,
-    TimelineContextInputToJSONTyped,
-} from './TimelineContextInput';
-import type { WorldInput } from './WorldInput';
+    TimelineContextFromJSON,
+    TimelineContextFromJSONTyped,
+    TimelineContextToJSON,
+    TimelineContextToJSONTyped,
+} from './TimelineContext';
+import type { World } from './World';
 import {
-    WorldInputFromJSON,
-    WorldInputFromJSONTyped,
-    WorldInputToJSON,
-    WorldInputToJSONTyped,
-} from './WorldInput';
+    WorldFromJSON,
+    WorldFromJSONTyped,
+    WorldToJSON,
+    WorldToJSONTyped,
+} from './World';
 
 /**
  * Wire request for `World.addTimeline` with its payload fields.
@@ -37,11 +37,11 @@ export interface WorldAddTimelineRequest {
     /**
      * The timeline to add.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
     /**
      * The world to update.
      */
-    world: WorldInput;
+    world: World;
 }
 
 /**
@@ -69,8 +69,8 @@ export function WorldAddTimelineRequestFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
-        'timeline': TimelineContextInputFromJSON(json['timeline']),
-        'world': WorldInputFromJSON(json['world']),
+        'timeline': TimelineContextFromJSON(json['timeline']),
+        'world': WorldFromJSON(json['world']),
     };
 }
 
@@ -91,8 +91,8 @@ export function WorldAddTimelineRequestToJSONTyped(value?: WorldAddTimelineReque
 
     return {
         
-        'timeline': TimelineContextInputToJSON(value['timeline']),
-        'world': WorldInputToJSON(value['world']),
+        'timeline': TimelineContextToJSON(value['timeline']),
+        'world': WorldToJSON(value['world']),
     };
 }
 

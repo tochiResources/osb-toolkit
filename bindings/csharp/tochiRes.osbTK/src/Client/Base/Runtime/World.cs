@@ -25,7 +25,7 @@ public class World
     /// </summary>
     /// <param name="World">The world to inspect.</param>
     /// <returns>The active world camera selection</returns>
-    public static Model.ActiveItemResult ActiveCamera(Model.WorldInput World) =>
+    public static Model.ActiveItemResult ActiveCamera(Model.World World) =>
         ActiveCamera(new WorldTimeOptions { World = World });
 
     /// <summary>
@@ -34,7 +34,7 @@ public class World
     /// <param name="World">The world to inspect.</param>
     /// <param name="Time">The query time in milliseconds (any time when omitted).</param>
     /// <returns>The active world camera selection</returns>
-    public static Model.ActiveItemResult ActiveCamera(Model.WorldInput World, double? Time) =>
+    public static Model.ActiveItemResult ActiveCamera(Model.World World, double? Time) =>
         ActiveCamera(new WorldTimeOptions { World = World, Time = Time });
 
     /// <summary>
@@ -49,7 +49,7 @@ public class World
     /// </summary>
     /// <param name="World">The world to inspect.</param>
     /// <returns>The active world scene selection</returns>
-    public static Model.ActiveItemResult ActiveScene(Model.WorldInput World) =>
+    public static Model.ActiveItemResult ActiveScene(Model.World World) =>
         ActiveScene(new WorldTimeOptions { World = World });
 
     /// <summary>
@@ -58,7 +58,7 @@ public class World
     /// <param name="World">The world to inspect.</param>
     /// <param name="Time">The query time in milliseconds (any time when omitted).</param>
     /// <returns>The active world scene selection</returns>
-    public static Model.ActiveItemResult ActiveScene(Model.WorldInput World, double? Time) =>
+    public static Model.ActiveItemResult ActiveScene(Model.World World, double? Time) =>
         ActiveScene(new WorldTimeOptions { World = World, Time = Time });
 
     /// <summary>
@@ -73,7 +73,7 @@ public class World
     /// </summary>
     /// <param name="World">The world to inspect.</param>
     /// <returns>The active world timeline selection</returns>
-    public static Model.ActiveItemResult ActiveTimeline(Model.WorldInput World) =>
+    public static Model.ActiveItemResult ActiveTimeline(Model.World World) =>
         ActiveTimeline(new WorldTimeOptions { World = World });
 
     /// <summary>
@@ -82,7 +82,7 @@ public class World
     /// <param name="World">The world to inspect.</param>
     /// <param name="Time">The query time in milliseconds (any time when omitted).</param>
     /// <returns>The active world timeline selection</returns>
-    public static Model.ActiveItemResult ActiveTimeline(Model.WorldInput World, double? Time) =>
+    public static Model.ActiveItemResult ActiveTimeline(Model.World World, double? Time) =>
         ActiveTimeline(new WorldTimeOptions { World = World, Time = Time });
 
     /// <summary>
@@ -98,7 +98,7 @@ public class World
     /// <param name="Camera">The camera to add.</param>
     /// <param name="World">The world to update.</param>
     /// <returns>The world with the camera added</returns>
-    public static Model.WorldInput AddCamera(Model.SceneCameraValue Camera, Model.WorldInput World) =>
+    public static Model.World AddCamera(Model.SceneCameraValue Camera, Model.World World) =>
         AddCamera(new WorldAddCameraOptions { Camera = Camera, World = World });
 
     /// <summary>
@@ -106,7 +106,7 @@ public class World
     /// </summary>
     /// <param name="options">Wire request for `World.addCamera` with its payload fields.</param>
     /// <returns>The world with the camera added</returns>
-    public static Model.WorldInput AddCamera(WorldAddCameraOptions options) => Api.AddCamera(new Model.WorldAddCameraRequest(options.Camera, options.World));
+    public static Model.World AddCamera(WorldAddCameraOptions options) => Api.AddCamera(new Model.WorldAddCameraRequest(options.Camera, options.World));
 
     /// <summary>
     /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
@@ -114,7 +114,7 @@ public class World
     /// <param name="Scene">The scene to add.</param>
     /// <param name="World">The world to update.</param>
     /// <returns>The world with the scene added</returns>
-    public static Model.WorldInput AddScene(Model.SceneInput Scene, Model.WorldInput World) =>
+    public static Model.World AddScene(Model.Scene Scene, Model.World World) =>
         AddScene(new WorldAddSceneOptions { Scene = Scene, World = World });
 
     /// <summary>
@@ -122,7 +122,7 @@ public class World
     /// </summary>
     /// <param name="options">Wire request for `World.addScene` with its payload fields.</param>
     /// <returns>The world with the scene added</returns>
-    public static Model.WorldInput AddScene(WorldAddSceneOptions options) => Api.AddScene(new Model.WorldAddSceneRequest(options.Scene, options.World));
+    public static Model.World AddScene(WorldAddSceneOptions options) => Api.AddScene(new Model.WorldAddSceneRequest(options.Scene, options.World));
 
     /// <summary>
     /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
@@ -130,7 +130,7 @@ public class World
     /// <param name="Timeline">The timeline to add.</param>
     /// <param name="World">The world to update.</param>
     /// <returns>The world with the timeline added</returns>
-    public static Model.WorldInput AddTimeline(Model.TimelineContextInput Timeline, Model.WorldInput World) =>
+    public static Model.World AddTimeline(Model.TimelineContext Timeline, Model.World World) =>
         AddTimeline(new WorldAddTimelineOptions { Timeline = Timeline, World = World });
 
     /// <summary>
@@ -138,13 +138,13 @@ public class World
     /// </summary>
     /// <param name="options">Wire request for `World.addTimeline` with its payload fields.</param>
     /// <returns>The world with the timeline added</returns>
-    public static Model.WorldInput AddTimeline(WorldAddTimelineOptions options) => Api.AddTimeline(new Model.WorldAddTimelineRequest(options.Timeline, options.World));
+    public static Model.World AddTimeline(WorldAddTimelineOptions options) => Api.AddTimeline(new Model.WorldAddTimelineRequest(options.Timeline, options.World));
 
     /// <summary>
     /// Create an empty world value with its default 10x-50x scene-space configuration.
     /// </summary>
     /// <returns>The new world value</returns>
-    public static Model.WorldInput Create() =>
+    public static Model.World Create() =>
         Create(new WorldCreateOptions {  });
 
     /// <summary>
@@ -152,7 +152,7 @@ public class World
     /// </summary>
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <returns>The new world value</returns>
-    public static Model.WorldInput Create(Model.SceneKind? Kind) =>
+    public static Model.World Create(Model.SceneKind? Kind) =>
         Create(new WorldCreateOptions { Kind = Kind });
 
     /// <summary>
@@ -161,7 +161,7 @@ public class World
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
     /// <returns>The new world value</returns>
-    public static Model.WorldInput Create(Model.SceneKind? Kind, string Name) =>
+    public static Model.World Create(Model.SceneKind? Kind, string Name) =>
         Create(new WorldCreateOptions { Kind = Kind, Name = Name });
 
     /// <summary>
@@ -171,7 +171,7 @@ public class World
     /// <param name="Name">An optional label for the world.</param>
     /// <param name="Space">The world space configuration.</param>
     /// <returns>The new world value</returns>
-    public static Model.WorldInput Create(Model.SceneKind? Kind, string Name, Model.WorldSpaceInput Space) =>
+    public static Model.World Create(Model.SceneKind? Kind, string Name, Model.WorldSpace Space) =>
         Create(new WorldCreateOptions { Kind = Kind, Name = Name, Space = Space });
 
     /// <summary>
@@ -179,7 +179,7 @@ public class World
     /// </summary>
     /// <param name="options">Wire request for `World.create` / `Generator.createWorld` with its payload fields.</param>
     /// <returns>The new world value</returns>
-    public static Model.WorldInput Create(WorldCreateOptions options) => Api.Create(new Model.WorldCreateRequest(options.Kind, options.Name, options.Space));
+    public static Model.World Create(WorldCreateOptions options) => Api.Create(new Model.WorldCreateRequest(options.Kind, options.Name, options.Space));
 
     /// <summary>
     /// Sample world-space depth-of-field opacity and blur for a camera distance.
@@ -187,7 +187,7 @@ public class World
     /// <param name="Distance">The distance in world units.</param>
     /// <param name="World">The world to inspect.</param>
     /// <returns>The world-space DOF sample</returns>
-    public static Model.WorldDofResult DofAt(double Distance, Model.WorldInput World) =>
+    public static Model.WorldDofResult DofAt(double Distance, Model.World World) =>
         DofAt(new WorldDistanceOptions { Distance = Distance, World = World });
 
     /// <summary>
@@ -202,7 +202,7 @@ public class World
     /// </summary>
     /// <param name="World">The world to bake.</param>
     /// <returns>The baked storyboard model</returns>
-    public static Model.Storyboard Generate(Model.WorldInput World) =>
+    public static Model.Storyboard Generate(Model.World World) =>
         Generate(new WorldGenerateOptions { World = World });
 
     /// <summary>
@@ -211,7 +211,7 @@ public class World
     /// <param name="World">The world to bake.</param>
     /// <param name="Options">The bake options.</param>
     /// <returns>The baked storyboard model</returns>
-    public static Model.Storyboard Generate(Model.WorldInput World, Model.BakeOptionsInput Options) =>
+    public static Model.Storyboard Generate(Model.World World, Model.BakeOptions Options) =>
         Generate(new WorldGenerateOptions { World = World, Options = Options });
 
     /// <summary>
@@ -227,7 +227,7 @@ public class World
     /// <param name="Distance">The distance in world units.</param>
     /// <param name="World">The world to inspect.</param>
     /// <returns>The selected LOD level and detail scale</returns>
-    public static Model.LodSampleResult LodAt(double Distance, Model.WorldInput World) =>
+    public static Model.LodSampleResult LodAt(double Distance, Model.World World) =>
         LodAt(new WorldDistanceOptions { Distance = Distance, World = World });
 
     /// <summary>
@@ -242,7 +242,7 @@ public class World
     /// </summary>
     /// <param name="World">The world to inspect.</param>
     /// <returns>The resolved world space</returns>
-    public static Model.WorldSpaceResult Space(Model.WorldInput World) =>
+    public static Model.WorldSpaceResult Space(Model.World World) =>
         Space(new WorldOptions { World = World });
 
     /// <summary>
@@ -257,7 +257,7 @@ public class World
     /// </summary>
     /// <param name="World">The world to inspect.</param>
     /// <returns>The world's keyframed span</returns>
-    public static Model.TimeRangeResult TimeRange(Model.WorldInput World) =>
+    public static Model.TimeRangeResult TimeRange(Model.World World) =>
         TimeRange(new WorldOptions { World = World });
 
     /// <summary>

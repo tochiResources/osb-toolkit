@@ -35,14 +35,14 @@ pub struct TimelineContextAssignDifficultyRequest {
     pub select: Option<Option<bool>>,
     /// The timeline to update.
     #[serde(rename = "timeline")]
-    pub timeline: Box<models::TimelineContextInput>,
+    pub timeline: Box<models::TimelineContext>,
 }
 
 impl TimelineContextAssignDifficultyRequest {
     /// Wire request for `TimelineContext.assignDifficulty` with its payload fields.
     pub fn new(
         beatmap: models::Beatmap,
-        timeline: models::TimelineContextInput,
+        timeline: models::TimelineContext,
     ) -> TimelineContextAssignDifficultyRequest {
         TimelineContextAssignDifficultyRequest {
             beatmap: Box::new(beatmap),

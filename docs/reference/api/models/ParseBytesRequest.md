@@ -6,7 +6,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **bytes** | **List** | The file bytes. | [default to null] |
-| **parseOptions** | [**ObjParseOptionsInput**](ObjParseOptionsInput.md) | Parsing/material options. | [optional] [default to null] |
+| **parseOptions** | [**ObjParseOptions**](ObjParseOptions.md) | Parsing/material options. | [optional] [default to null] |
 
 
 

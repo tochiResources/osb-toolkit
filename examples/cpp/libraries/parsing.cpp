@@ -12,7 +12,7 @@ int main() {
         examples::write_text(osu_path, examples::OSU);
         std::filesystem::create_directories(osz_dir);
 
-        osbtk::osb_client::TextOptions text_options;
+        osbtk::osb_client::TextRequestOptions text_options;
         text_options.text = examples::OSU;
         const osbtk::sdk::Beatmap beatmap = osbtk::osb_client::Parsing::parse_osu(text_options);
         examples::print_field("audio", beatmap.audio_filename);

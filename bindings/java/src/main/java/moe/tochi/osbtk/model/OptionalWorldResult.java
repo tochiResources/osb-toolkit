@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.WorldInput;
+import moe.tochi.osbtk.model.World;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -56,12 +56,12 @@ public class OptionalWorldResult {
   public static final String SERIALIZED_NAME_WORLD = "world";
   @SerializedName(SERIALIZED_NAME_WORLD)
   @javax.annotation.Nullable
-  private WorldInput world;
+  private World world;
 
   public OptionalWorldResult() {
   }
 
-  public OptionalWorldResult world(@javax.annotation.Nullable WorldInput world) {
+  public OptionalWorldResult world(@javax.annotation.Nullable World world) {
     this.world = world;
     return this;
   }
@@ -71,11 +71,11 @@ public class OptionalWorldResult {
    * @return world
    */
   @javax.annotation.Nullable
-  public WorldInput getWorld() {
+  public World getWorld() {
     return world;
   }
 
-  public void setWorld(@javax.annotation.Nullable WorldInput world) {
+  public void setWorld(@javax.annotation.Nullable World world) {
     this.world = world;
   }
 
@@ -161,7 +161,7 @@ public class OptionalWorldResult {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `world`
       if (jsonObj.get("world") != null && !jsonObj.get("world").isJsonNull()) {
-        WorldInput.validateJsonElement(jsonObj.get("world"));
+        World.validateJsonElement(jsonObj.get("world"));
       }
   }
 

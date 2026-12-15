@@ -21,7 +21,7 @@ pub struct SceneNodeValue {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub node2d: Option<Option<Box<models::Node2dInput>>>,
+    pub node2d: Option<Option<Box<models::Node2d>>>,
     /// A 3D node.
     #[serde(
         rename = "node3d",
@@ -29,7 +29,7 @@ pub struct SceneNodeValue {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub node3d: Option<Option<Box<models::Node3dInput>>>,
+    pub node3d: Option<Option<Box<models::Node3d>>>,
 }
 
 impl SceneNodeValue {

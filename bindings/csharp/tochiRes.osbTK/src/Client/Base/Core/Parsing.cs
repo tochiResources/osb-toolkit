@@ -73,14 +73,14 @@ public class Parsing
     /// <param name="Text">The text payload.</param>
     /// <returns>The storyboard summary</returns>
     public static Model.ParseOsbResult ParseOsb(string Text) =>
-        ParseOsb(new TextOptions { Text = Text });
+        ParseOsb(new TextRequestOptions { Text = Text });
 
     /// <summary>
     /// Parse .osb storyboard text into a sprite-count summary.
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
     /// <returns>The storyboard summary</returns>
-    public static Model.ParseOsbResult ParseOsb(TextOptions options) => Api.ParseOsb(new Model.TextRequest(options.Text));
+    public static Model.ParseOsbResult ParseOsb(TextRequestOptions options) => Api.ParseOsb(new Model.TextRequest(options.Text));
 
     /// <summary>
     /// Parse .osu beatmap text into the typed beatmap model.
@@ -88,14 +88,14 @@ public class Parsing
     /// <param name="Text">The text payload.</param>
     /// <returns>The parsed beatmap</returns>
     public static Model.Beatmap ParseOsu(string Text) =>
-        ParseOsu(new TextOptions { Text = Text });
+        ParseOsu(new TextRequestOptions { Text = Text });
 
     /// <summary>
     /// Parse .osu beatmap text into the typed beatmap model.
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
     /// <returns>The parsed beatmap</returns>
-    public static Model.Beatmap ParseOsu(TextOptions options) => Api.ParseOsu(new Model.TextRequest(options.Text));
+    public static Model.Beatmap ParseOsu(TextRequestOptions options) => Api.ParseOsu(new Model.TextRequest(options.Text));
 
     /// <summary>
     /// Parse a .osu beatmap file into the typed beatmap model.

@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
-from osbtk.models.world_input import WorldInput
+from osbtk.models.world import World
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +29,7 @@ class WorldDistanceRequest(BaseModel):
     A world distance query (LOD/DOF).
     """ # noqa: E501
     distance: Union[StrictFloat, StrictInt] = Field(description="The distance in world units.")
-    world: WorldInput = Field(description="The world to inspect.")
+    world: World = Field(description="The world to inspect.")
     __properties: ClassVar[List[str]] = ["distance", "world"]
 
     model_config = ConfigDict(
@@ -87,7 +87,7 @@ class WorldDistanceRequest(BaseModel):
 
         _obj = cls.model_validate({
             "distance": obj.get("distance"),
-            "world": WorldInput.from_dict(obj["world"]) if obj.get("world") is not None else None
+            "world": World.from_dict(obj["world"]) if obj.get("world") is not None else None
         })
         return _obj
 

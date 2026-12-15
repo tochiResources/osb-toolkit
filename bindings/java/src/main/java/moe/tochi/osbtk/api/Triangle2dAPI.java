@@ -27,7 +27,7 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import moe.tochi.osbtk.model.Node2dInput;
+import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.Triangle2dCreateRequest;
 
 import java.lang.reflect.Type;
@@ -146,7 +146,7 @@ public class Triangle2dAPI {
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      * @param triangle2dCreateRequest  (required)
-     * @return Node2dInput
+     * @return Node2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -155,8 +155,8 @@ public class Triangle2dAPI {
         <tr><td> 200 </td><td> A new 2D triangle node </td><td>  -  </td></tr>
      </table>
      */
-    public Node2dInput create(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest) throws ApiException {
-        ApiResponse<Node2dInput> localVarResp = _createWithHttpInfo(triangle2dCreateRequest);
+    public Node2d create(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _createWithHttpInfo(triangle2dCreateRequest);
         return localVarResp.getData();
     }
 
@@ -164,7 +164,7 @@ public class Triangle2dAPI {
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      * @param triangle2dCreateRequest  (required)
-     * @return ApiResponse&lt;Node2dInput&gt;
+     * @return ApiResponse&lt;Node2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -173,9 +173,9 @@ public class Triangle2dAPI {
         <tr><td> 200 </td><td> A new 2D triangle node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node2dInput> _createWithHttpInfo(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest) throws ApiException {
+    protected ApiResponse<Node2d> _createWithHttpInfo(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createValidateBeforeCall(triangle2dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -193,10 +193,10 @@ public class Triangle2dAPI {
         <tr><td> 200 </td><td> A new 2D triangle node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAsync(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest, final ApiCallback<Node2dInput> _callback) throws ApiException {
+    public okhttp3.Call createAsync(@javax.annotation.Nonnull Triangle2dCreateRequest triangle2dCreateRequest, final ApiCallback<Node2d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createValidateBeforeCall(triangle2dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

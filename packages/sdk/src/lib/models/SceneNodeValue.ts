@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Node3dInput } from './Node3dInput';
+import type { Node2d } from './Node2d';
 import {
-    Node3dInputFromJSON,
-    Node3dInputFromJSONTyped,
-    Node3dInputToJSON,
-    Node3dInputToJSONTyped,
-} from './Node3dInput';
-import type { Node2dInput } from './Node2dInput';
+    Node2dFromJSON,
+    Node2dFromJSONTyped,
+    Node2dToJSON,
+    Node2dToJSONTyped,
+} from './Node2d';
+import type { Node3d } from './Node3d';
 import {
-    Node2dInputFromJSON,
-    Node2dInputFromJSONTyped,
-    Node2dInputToJSON,
-    Node2dInputToJSONTyped,
-} from './Node2dInput';
+    Node3dFromJSON,
+    Node3dFromJSONTyped,
+    Node3dToJSON,
+    Node3dToJSONTyped,
+} from './Node3d';
 
 /**
  * A 2D-or-3D node value returned by the common generator factories.
@@ -37,11 +37,11 @@ export interface SceneNodeValue {
     /**
      * A 2D node.
      */
-    node2d?: Node2dInput | null;
+    node2d?: Node2d | null;
     /**
      * A 3D node.
      */
-    node3d?: Node3dInput | null;
+    node3d?: Node3d | null;
 }
 
 /**
@@ -67,8 +67,8 @@ export function SceneNodeValueFromJSONTyped(json: any, ignoreDiscriminator: bool
     }
     return {
         
-        'node2d': json['node2d'] === undefined ? undefined : json['node2d'] === null ? null : Node2dInputFromJSON(json['node2d']),
-        'node3d': json['node3d'] === undefined ? undefined : json['node3d'] === null ? null : Node3dInputFromJSON(json['node3d']),
+        'node2d': json['node2d'] === undefined ? undefined : json['node2d'] === null ? null : Node2dFromJSON(json['node2d']),
+        'node3d': json['node3d'] === undefined ? undefined : json['node3d'] === null ? null : Node3dFromJSON(json['node3d']),
     };
 }
 
@@ -89,8 +89,8 @@ export function SceneNodeValueToJSONTyped(value?: SceneNodeValue | null, ignoreD
 
     return {
         
-        'node2d': Node2dInputToJSON(value['node2d']),
-        'node3d': Node3dInputToJSON(value['node3d']),
+        'node2d': Node2dToJSON(value['node2d']),
+        'node3d': Node3dToJSON(value['node3d']),
     };
 }
 

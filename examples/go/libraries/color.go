@@ -26,7 +26,7 @@ func main() {
 	rgb := shared.RGB
 	other := osbtk.Color4{R: 0, G: 0, B: 1, A: 1}
 	channel := shared.ColorChannel()
-	stops := []osbtk.ColorStopInput{
+	stops := []osbtk.ColorStop{
 		{Offset: 0, Color: osbtk.Color4{R: 0, G: 0, B: 0, A: 1}},
 		{Offset: 1, Color: osbtk.Color4{R: 1, G: 1, B: 1, A: 1}},
 	}

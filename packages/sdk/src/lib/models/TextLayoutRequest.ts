@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { GlyphAtlasInput } from './GlyphAtlasInput';
+import type { GlyphAtlas } from './GlyphAtlas';
 import {
-    GlyphAtlasInputFromJSON,
-    GlyphAtlasInputFromJSONTyped,
-    GlyphAtlasInputToJSON,
-    GlyphAtlasInputToJSONTyped,
-} from './GlyphAtlasInput';
-import type { TextOptionsInput } from './TextOptionsInput';
+    GlyphAtlasFromJSON,
+    GlyphAtlasFromJSONTyped,
+    GlyphAtlasToJSON,
+    GlyphAtlasToJSONTyped,
+} from './GlyphAtlas';
+import type { TextOptions } from './TextOptions';
 import {
-    TextOptionsInputFromJSON,
-    TextOptionsInputFromJSONTyped,
-    TextOptionsInputToJSON,
-    TextOptionsInputToJSONTyped,
-} from './TextOptionsInput';
+    TextOptionsFromJSON,
+    TextOptionsFromJSONTyped,
+    TextOptionsToJSON,
+    TextOptionsToJSONTyped,
+} from './TextOptions';
 
 /**
  * A text layout/plane request.
@@ -37,11 +37,11 @@ export interface TextLayoutRequest {
     /**
      * The glyph atlas.
      */
-    atlas: GlyphAtlasInput;
+    atlas: GlyphAtlas;
     /**
      * The layout options.
      */
-    layoutOptions?: TextOptionsInput;
+    layoutOptions?: TextOptions;
     /**
      * The text.
      */
@@ -73,8 +73,8 @@ export function TextLayoutRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     }
     return {
         
-        'atlas': GlyphAtlasInputFromJSON(json['atlas']),
-        'layoutOptions': json['layoutOptions'] == null ? undefined : TextOptionsInputFromJSON(json['layoutOptions']),
+        'atlas': GlyphAtlasFromJSON(json['atlas']),
+        'layoutOptions': json['layoutOptions'] == null ? undefined : TextOptionsFromJSON(json['layoutOptions']),
         'text': json['text'],
     };
 }
@@ -96,8 +96,8 @@ export function TextLayoutRequestToJSONTyped(value?: TextLayoutRequest | null, i
 
     return {
         
-        'atlas': GlyphAtlasInputToJSON(value['atlas']),
-        'layoutOptions': TextOptionsInputToJSON(value['layoutOptions']),
+        'atlas': GlyphAtlasToJSON(value['atlas']),
+        'layoutOptions': TextOptionsToJSON(value['layoutOptions']),
         'text': value['text'],
     };
 }

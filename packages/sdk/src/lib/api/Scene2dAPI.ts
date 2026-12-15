@@ -19,15 +19,20 @@ import {
     ActiveItemResultToJSON,
 } from '../models/ActiveItemResult';
 import {
-    type Camera2dInput,
-    Camera2dInputFromJSON,
-    Camera2dInputToJSON,
-} from '../models/Camera2dInput';
+    type Camera2d,
+    Camera2dFromJSON,
+    Camera2dToJSON,
+} from '../models/Camera2d';
 import {
-    type Node2dInput,
-    Node2dInputFromJSON,
-    Node2dInputToJSON,
-} from '../models/Node2dInput';
+    type Node2d,
+    Node2dFromJSON,
+    Node2dToJSON,
+} from '../models/Node2d';
+import {
+    type Scene2d,
+    Scene2dFromJSON,
+    Scene2dToJSON,
+} from '../models/Scene2d';
 import {
     type Scene2dActiveCameraRequest,
     Scene2dActiveCameraRequestFromJSON,
@@ -58,11 +63,6 @@ import {
     Scene2dGenerateRequestFromJSON,
     Scene2dGenerateRequestToJSON,
 } from '../models/Scene2dGenerateRequest';
-import {
-    type Scene2dInput,
-    Scene2dInputFromJSON,
-    Scene2dInputToJSON,
-} from '../models/Scene2dInput';
 import {
     type Scene2dTimeRangeRequest,
     Scene2dTimeRangeRequestFromJSON,
@@ -215,18 +215,18 @@ export class Scene2dAPI extends runtime.BaseAPI {
      * Add a 2D camera node to a scene and return the updated scene.
      * Add a 2D camera node to a scene and return the updated scene.
      */
-    protected async _addCameraRaw(requestParameters: ApiScene2dAPIAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2dInput>> {
+    protected async _addCameraRaw(requestParameters: ApiScene2dAPIAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2d>> {
         const requestOptions = await this._addCameraRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Scene2dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene2dFromJSON(jsonValue));
     }
 
     /**
      * Add a 2D camera node to a scene and return the updated scene.
      * Add a 2D camera node to a scene and return the updated scene.
      */
-    async addCamera(scene2dAddCameraRequest: Scene2dAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2dInput> {
+    async addCamera(scene2dAddCameraRequest: Scene2dAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2d> {
         const response = await this._addCameraRaw({ scene2dAddCameraRequest: scene2dAddCameraRequest }, initOverrides);
         return await response.value();
     }
@@ -264,18 +264,18 @@ export class Scene2dAPI extends runtime.BaseAPI {
      * Append a child node to a 2D scene and return the updated scene.
      * Append a child node to a 2D scene and return the updated scene.
      */
-    protected async _addChildRaw(requestParameters: ApiScene2dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2dInput>> {
+    protected async _addChildRaw(requestParameters: ApiScene2dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2d>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Scene2dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene2dFromJSON(jsonValue));
     }
 
     /**
      * Append a child node to a 2D scene and return the updated scene.
      * Append a child node to a 2D scene and return the updated scene.
      */
-    async addChild(scene2dAddChildRequest: Scene2dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2dInput> {
+    async addChild(scene2dAddChildRequest: Scene2dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2d> {
         const response = await this._addChildRaw({ scene2dAddChildRequest: scene2dAddChildRequest }, initOverrides);
         return await response.value();
     }
@@ -313,18 +313,18 @@ export class Scene2dAPI extends runtime.BaseAPI {
      * Add a timeline context to a 2D scene and return the updated scene.
      * Add a timeline context to a 2D scene and return the updated scene.
      */
-    protected async _addTimelineRaw(requestParameters: ApiScene2dAPIAddTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2dInput>> {
+    protected async _addTimelineRaw(requestParameters: ApiScene2dAPIAddTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene2d>> {
         const requestOptions = await this._addTimelineRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Scene2dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Scene2dFromJSON(jsonValue));
     }
 
     /**
      * Add a timeline context to a 2D scene and return the updated scene.
      * Add a timeline context to a 2D scene and return the updated scene.
      */
-    async addTimeline(scene2dAddTimelineRequest: Scene2dAddTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2dInput> {
+    async addTimeline(scene2dAddTimelineRequest: Scene2dAddTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene2d> {
         const response = await this._addTimelineRaw({ scene2dAddTimelineRequest: scene2dAddTimelineRequest }, initOverrides);
         return await response.value();
     }
@@ -352,18 +352,18 @@ export class Scene2dAPI extends runtime.BaseAPI {
      * Create an empty 2D camera value for a 2D scene.
      * Create an empty 2D camera value for a 2D scene.
      */
-    protected async _createCameraRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2dInput>> {
+    protected async _createCameraRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2d>> {
         const requestOptions = await this._createCameraRequestOpts();
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Camera2dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Camera2dFromJSON(jsonValue));
     }
 
     /**
      * Create an empty 2D camera value for a 2D scene.
      * Create an empty 2D camera value for a 2D scene.
      */
-    async createCamera(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2dInput> {
+    async createCamera(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2d> {
         const response = await this._createCameraRaw(initOverrides);
         return await response.value();
     }
@@ -401,18 +401,18 @@ export class Scene2dAPI extends runtime.BaseAPI {
      * Create a 2D group node for a scene with an optional layer and name.
      * Create a 2D group node for a scene with an optional layer and name.
      */
-    protected async _createNodeRaw(requestParameters: ApiScene2dAPICreateNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
+    protected async _createNodeRaw(requestParameters: ApiScene2dAPICreateNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
         const requestOptions = await this._createNodeRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
     }
 
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      * Create a 2D group node for a scene with an optional layer and name.
      */
-    async createNode(scene2dCreateNodeRequest: Scene2dCreateNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
+    async createNode(scene2dCreateNodeRequest: Scene2dCreateNodeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
         const response = await this._createNodeRaw({ scene2dCreateNodeRequest: scene2dCreateNodeRequest }, initOverrides);
         return await response.value();
     }

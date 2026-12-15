@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
-from osbtk.models.mapset_input import MapsetInput
+from osbtk.models.mapset import Mapset
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +29,7 @@ class GeneratorAssignMapsetRequest(BaseModel):
     """
     A generator runtime mapset assignment request.
     """ # noqa: E501
-    mapset: MapsetInput = Field(description="The mapset to assign.")
+    mapset: Mapset = Field(description="The mapset to assign.")
     select: Optional[StrictBool] = Field(default=None, description="Whether to activate the mapset (default `true`).")
     timeline: Optional[Annotated[int, Field(strict=True, ge=0)]] = Field(default=None, description="The target timeline index (defaults to the active timeline).")
     __properties: ClassVar[List[str]] = ["mapset", "select", "timeline"]
@@ -98,7 +98,7 @@ class GeneratorAssignMapsetRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "mapset": MapsetInput.from_dict(obj["mapset"]) if obj.get("mapset") is not None else None,
+            "mapset": Mapset.from_dict(obj["mapset"]) if obj.get("mapset") is not None else None,
             "select": obj.get("select"),
             "timeline": obj.get("timeline")
         })

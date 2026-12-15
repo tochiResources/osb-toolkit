@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from ....api.line2d_api import Line2dAPI
 from ....models.line2d_create_request import Line2dCreateRequest
-from ....models.node2d_input import Node2dInput
+from ....models.node2d import Node2d
 from ....models.osb_origin import OsbOrigin
 from ...options import Line2dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
@@ -24,7 +24,7 @@ class Line2d:
 
     @overload
     @classmethod
-    def create(cls, texturePath: str) -> Node2dInput:
+    def create(cls, texturePath: str) -> Node2d:
         """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
@@ -37,7 +37,7 @@ class Line2d:
 
     @overload
     @classmethod
-    def create(cls, texturePath: str, bitmapSize: Optional[List[float]]) -> Node2dInput:
+    def create(cls, texturePath: str, bitmapSize: Optional[List[float]]) -> Node2d:
         """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
@@ -51,7 +51,7 @@ class Line2d:
 
     @overload
     @classmethod
-    def create(cls, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin]) -> Node2dInput:
+    def create(cls, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin]) -> Node2d:
         """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
@@ -66,7 +66,7 @@ class Line2d:
 
     @overload
     @classmethod
-    def create(cls, options: Line2dCreateOptions) -> Node2dInput:
+    def create(cls, options: Line2dCreateOptions) -> Node2d:
         """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
@@ -78,7 +78,7 @@ class Line2d:
         ...
 
     @classmethod
-    def create(cls, *args: object, **kwargs: object) -> Node2dInput:
+    def create(cls, *args: object, **kwargs: object) -> Node2d:
         """Create a 2D line node referencing a line texture with optional origin and bitmap size.
 
         Returns:

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { TimelineContextInput } from './TimelineContextInput';
+import type { TimelineContext } from './TimelineContext';
 import {
-    TimelineContextInputFromJSON,
-    TimelineContextInputFromJSONTyped,
-    TimelineContextInputToJSON,
-    TimelineContextInputToJSONTyped,
-} from './TimelineContextInput';
+    TimelineContextFromJSON,
+    TimelineContextFromJSONTyped,
+    TimelineContextToJSON,
+    TimelineContextToJSONTyped,
+} from './TimelineContext';
 
 /**
  * A timeline inspection request.
@@ -30,7 +30,7 @@ export interface TimelineContextRequest {
     /**
      * The timeline to inspect.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /**
@@ -57,7 +57,7 @@ export function TimelineContextRequestFromJSONTyped(json: any, ignoreDiscriminat
     }
     return {
         
-        'timeline': TimelineContextInputFromJSON(json['timeline']),
+        'timeline': TimelineContextFromJSON(json['timeline']),
     };
 }
 
@@ -78,7 +78,7 @@ export function TimelineContextRequestToJSONTyped(value?: TimelineContextRequest
 
     return {
         
-        'timeline': TimelineContextInputToJSON(value['timeline']),
+        'timeline': TimelineContextToJSON(value['timeline']),
     };
 }
 

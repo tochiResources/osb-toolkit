@@ -75,16 +75,16 @@ func main() {
 		panic(err)
 	}
 
-	var scene osbtk.SceneInput
-	var scene2dInput osbtk.Scene2dInput
-	var root osbtk.Node2dInput
+	var scene osbtk.Scene
+	var scene2dInput osbtk.Scene2d
+	var root osbtk.Node2d
 	root.SetName("root")
-	var child osbtk.Node2dInput
-	child.SetSprite(osbtk.Sprite2dInput{
+	var child osbtk.Node2d
+	child.SetSprite(osbtk.Sprite2d{
 		TexturePath: "sb/dot.png",
 		Origin:      osbtk.OSBORIGIN_CENTRE,
 	})
-	root.Children = []osbtk.Node2dInput{child}
+	root.Children = []osbtk.Node2d{child}
 	scene2dInput.Root = &root
 	scene.SetScene2d(scene2dInput)
 	generatedScene, _, err := client.Generator.GenerateScene(ctx, options.SceneGenerateOptions{

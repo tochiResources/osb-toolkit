@@ -23,8 +23,8 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import moe.tochi.osbtk.model.ProjectionContextInput;
-import moe.tochi.osbtk.model.SpriteProjectionInput;
+import moe.tochi.osbtk.model.ProjectionContext;
+import moe.tochi.osbtk.model.SpriteProjection;
 import moe.tochi.osbtk.model.Vector2;
 
 import com.google.gson.Gson;
@@ -69,12 +69,12 @@ public class SubdivisionRequest {
   public static final String SERIALIZED_NAME_CONTEXT = "context";
   @SerializedName(SERIALIZED_NAME_CONTEXT)
   @javax.annotation.Nonnull
-  private ProjectionContextInput context;
+  private ProjectionContext context;
 
   public static final String SERIALIZED_NAME_PROJECTION = "projection";
   @SerializedName(SERIALIZED_NAME_PROJECTION)
   @javax.annotation.Nonnull
-  private SpriteProjectionInput projection;
+  private SpriteProjection projection;
 
   public SubdivisionRequest() {
   }
@@ -125,7 +125,7 @@ public class SubdivisionRequest {
   }
 
 
-  public SubdivisionRequest context(@javax.annotation.Nonnull ProjectionContextInput context) {
+  public SubdivisionRequest context(@javax.annotation.Nonnull ProjectionContext context) {
     this.context = context;
     return this;
   }
@@ -135,16 +135,16 @@ public class SubdivisionRequest {
    * @return context
    */
   @javax.annotation.Nonnull
-  public ProjectionContextInput getContext() {
+  public ProjectionContext getContext() {
     return context;
   }
 
-  public void setContext(@javax.annotation.Nonnull ProjectionContextInput context) {
+  public void setContext(@javax.annotation.Nonnull ProjectionContext context) {
     this.context = context;
   }
 
 
-  public SubdivisionRequest projection(@javax.annotation.Nonnull SpriteProjectionInput projection) {
+  public SubdivisionRequest projection(@javax.annotation.Nonnull SpriteProjection projection) {
     this.projection = projection;
     return this;
   }
@@ -154,11 +154,11 @@ public class SubdivisionRequest {
    * @return projection
    */
   @javax.annotation.Nonnull
-  public SpriteProjectionInput getProjection() {
+  public SpriteProjection getProjection() {
     return projection;
   }
 
-  public void setProjection(@javax.annotation.Nonnull SpriteProjectionInput projection) {
+  public void setProjection(@javax.annotation.Nonnull SpriteProjection projection) {
     this.projection = projection;
   }
 
@@ -253,9 +253,9 @@ public class SubdivisionRequest {
       // validate the required field `bitmapSize`
       Vector2.validateJsonElement(jsonObj.get("bitmapSize"));
       // validate the required field `context`
-      ProjectionContextInput.validateJsonElement(jsonObj.get("context"));
+      ProjectionContext.validateJsonElement(jsonObj.get("context"));
       // validate the required field `projection`
-      SpriteProjectionInput.validateJsonElement(jsonObj.get("projection"));
+      SpriteProjection.validateJsonElement(jsonObj.get("projection"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

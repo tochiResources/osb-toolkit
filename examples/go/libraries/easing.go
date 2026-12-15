@@ -26,7 +26,7 @@ func main() {
 	inQuad := osbtk.EASING_IN_QUAD
 	outQuad := osbtk.EASING_OUT_QUAD
 
-	segments := []osbtk.EasingSegmentInput{
+	segments := []osbtk.EasingSegment{
 		{
 			Start: 0, End: 0.5, From: 0, To: 0.5,
 			Easing: *osbtk.NewNullableEasing(&inQuad),

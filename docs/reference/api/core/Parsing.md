@@ -67,10 +67,10 @@ Parse .osb storyboard text into a sprite-count summary.
 
 ```ts
 static parseOsb(text: string): ParseOsbResult
-static parseOsb(options: TextOptions): ParseOsbResult
+static parseOsb(options: TextRequestOptions): ParseOsbResult
 ```
 
-**Options — `TextOptions`**
+**Options — `TextRequestOptions`**
 
 A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
@@ -84,10 +84,10 @@ Parse .osu beatmap text into the typed beatmap model.
 
 ```ts
 static parseOsu(text: string): Beatmap
-static parseOsu(options: TextOptions): Beatmap
+static parseOsu(options: TextRequestOptions): Beatmap
 ```
 
-**Options — `TextOptions`**
+**Options — `TextRequestOptions`**
 
 A request carrying a block of text (an effect script, `.osu` or `.osb`).
 

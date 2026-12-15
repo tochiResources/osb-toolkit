@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.timeline_context_input import TimelineContextInput
+from osbtk.models.timeline_context import TimelineContext
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +29,7 @@ class TimelineContextSelectMapsetRequest(BaseModel):
     Wire request for `TimelineContext.selectMapset` with its payload fields.
     """ # noqa: E501
     name: StrictStr = Field(description="The mapset name to activate.")
-    timeline: TimelineContextInput = Field(description="The timeline to update.")
+    timeline: TimelineContext = Field(description="The timeline to update.")
     __properties: ClassVar[List[str]] = ["name", "timeline"]
 
     model_config = ConfigDict(
@@ -87,7 +87,7 @@ class TimelineContextSelectMapsetRequest(BaseModel):
 
         _obj = cls.model_validate({
             "name": obj.get("name"),
-            "timeline": TimelineContextInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
+            "timeline": TimelineContext.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
         })
         return _obj
 

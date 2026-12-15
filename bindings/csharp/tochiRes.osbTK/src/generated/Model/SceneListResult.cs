@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="count">The scene count. (required).</param>
         /// <param name="scenes">The scenes. (required).</param>
-        public SceneListResult(int count = default, List<SceneInput> scenes = default)
+        public SceneListResult(int count = default, List<Scene> scenes = default)
         {
             this.Count = count;
             // to ensure "scenes" is required (not null)
@@ -67,7 +67,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The scenes.</value>
         [DataMember(Name = "scenes", IsRequired = true, EmitDefaultValue = true)]
-        public List<SceneInput> Scenes { get; set; }
+        public List<Scene> Scenes { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

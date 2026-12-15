@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.WorldInput;
+import moe.tochi.osbtk.model.World;
 import java.util.List;
 
 /**
@@ -10,7 +10,7 @@ public final class WorldOptions {
     /**
      * The world to inspect.
      */
-    public final WorldInput world;
+    public final World world;
 
     private WorldOptions(Builder builder) {
         this.world = builder.world;
@@ -29,12 +29,12 @@ public final class WorldOptions {
      * Builder for {@link WorldOptions}.
      */
     public static final class Builder {
-        private WorldInput world;
+        private World world;
 
         /**
          * The world to inspect.
          */
-        public Builder world(WorldInput value) {
+        public Builder world(World value) {
             this.world = value;
             return this;
         }

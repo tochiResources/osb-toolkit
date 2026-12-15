@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **camera** | [**Camera3dInput**](Camera3dInput.md) | The camera to add. | [default to null] |
-| **scene** | [**Scene3dInput**](Scene3dInput.md) | The scene to update. | [default to null] |
+| **camera** | [**Camera3d**](Camera3d.md) | The camera to add. | [default to null] |
+| **scene** | [**Scene3d**](Scene3d.md) | The scene to update. | [default to null] |
 
 
 

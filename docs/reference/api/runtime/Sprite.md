@@ -304,7 +304,7 @@ Write the sprite as .osb text using optional writer settings.
 
 ```ts
 writeOsb(): string
-writeOsb(exportSettings: ExportSettingsInput | null): string
+writeOsb(exportSettings: ExportSettings | null): string
 writeOsb(options: SpriteWriteOsbOptions): string
 ```
 
@@ -314,4 +314,4 @@ Write one sprite to its `.osb` text form with writer settings.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `exportSettings` | `ExportSettingsInput | null` | no | Optional writer/export settings. |
+| `exportSettings` | `ExportSettings | null` | no | Optional writer/export settings. |

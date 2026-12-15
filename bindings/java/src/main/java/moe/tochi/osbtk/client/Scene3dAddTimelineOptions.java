@@ -1,7 +1,7 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Scene3dInput;
-import moe.tochi.osbtk.model.TimelineContextInput;
+import moe.tochi.osbtk.model.Scene3d;
+import moe.tochi.osbtk.model.TimelineContext;
 import java.util.List;
 
 /**
@@ -11,11 +11,11 @@ public final class Scene3dAddTimelineOptions {
     /**
      * The scene to update.
      */
-    public final Scene3dInput scene;
+    public final Scene3d scene;
     /**
      * The timeline to add.
      */
-    public final TimelineContextInput timeline;
+    public final TimelineContext timeline;
 
     private Scene3dAddTimelineOptions(Builder builder) {
         this.scene = builder.scene;
@@ -35,13 +35,13 @@ public final class Scene3dAddTimelineOptions {
      * Builder for {@link Scene3dAddTimelineOptions}.
      */
     public static final class Builder {
-        private Scene3dInput scene;
-        private TimelineContextInput timeline;
+        private Scene3d scene;
+        private TimelineContext timeline;
 
         /**
          * The scene to update.
          */
-        public Builder scene(Scene3dInput value) {
+        public Builder scene(Scene3d value) {
             this.scene = value;
             return this;
         }
@@ -49,7 +49,7 @@ public final class Scene3dAddTimelineOptions {
         /**
          * The timeline to add.
          */
-        public Builder timeline(TimelineContextInput value) {
+        public Builder timeline(TimelineContext value) {
             this.timeline = value;
             return this;
         }

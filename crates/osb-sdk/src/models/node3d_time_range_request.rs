@@ -16,12 +16,12 @@ use serde::{Deserialize, Serialize};
 pub struct Node3dTimeRangeRequest {
     /// The node to inspect.
     #[serde(rename = "node")]
-    pub node: Box<models::Node3dInput>,
+    pub node: Box<models::Node3d>,
 }
 
 impl Node3dTimeRangeRequest {
     /// Return the 3D node subtree's keyframed time span.
-    pub fn new(node: models::Node3dInput) -> Node3dTimeRangeRequest {
+    pub fn new(node: models::Node3d) -> Node3dTimeRangeRequest {
         Node3dTimeRangeRequest {
             node: Box::new(node),
         }

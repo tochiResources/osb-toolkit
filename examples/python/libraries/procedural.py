@@ -28,7 +28,7 @@ from osbtk.models import (
     RgbaColor,
     Shape,
     ShapeKind,
-    SpriteProjectionInput,
+    SpriteProjection,
     Vector2,
 )
 
@@ -36,7 +36,7 @@ from osbtk.models import (
 def main() -> None:
     root = create_temp_root("libraries-procedural")
     shape_output = root / "shape.png"
-    projection = SpriteProjectionInput.from_json(
+    projection = SpriteProjection.from_json(
         json.dumps({"mode": "grid", "slicesX": 2, "slicesY": 2})
     )
 

@@ -21,8 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.ExportSettingsInput;
-import moe.tochi.osbtk.model.OptimizeOptionsInput;
+import moe.tochi.osbtk.model.ExportSettings;
+import moe.tochi.osbtk.model.OptimizeOptions;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -57,12 +57,12 @@ public class OptimizeRequest {
   public static final String SERIALIZED_NAME_EXPORT_SETTINGS = "exportSettings";
   @SerializedName(SERIALIZED_NAME_EXPORT_SETTINGS)
   @javax.annotation.Nullable
-  private ExportSettingsInput exportSettings;
+  private ExportSettings exportSettings;
 
   public static final String SERIALIZED_NAME_OPTIONS = "options";
   @SerializedName(SERIALIZED_NAME_OPTIONS)
   @javax.annotation.Nonnull
-  private OptimizeOptionsInput options;
+  private OptimizeOptions options;
 
   public static final String SERIALIZED_NAME_TEXT = "text";
   @SerializedName(SERIALIZED_NAME_TEXT)
@@ -72,7 +72,7 @@ public class OptimizeRequest {
   public OptimizeRequest() {
   }
 
-  public OptimizeRequest exportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+  public OptimizeRequest exportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
     this.exportSettings = exportSettings;
     return this;
   }
@@ -82,16 +82,16 @@ public class OptimizeRequest {
    * @return exportSettings
    */
   @javax.annotation.Nullable
-  public ExportSettingsInput getExportSettings() {
+  public ExportSettings getExportSettings() {
     return exportSettings;
   }
 
-  public void setExportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+  public void setExportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
     this.exportSettings = exportSettings;
   }
 
 
-  public OptimizeRequest options(@javax.annotation.Nonnull OptimizeOptionsInput options) {
+  public OptimizeRequest options(@javax.annotation.Nonnull OptimizeOptions options) {
     this.options = options;
     return this;
   }
@@ -101,11 +101,11 @@ public class OptimizeRequest {
    * @return options
    */
   @javax.annotation.Nonnull
-  public OptimizeOptionsInput getOptions() {
+  public OptimizeOptions getOptions() {
     return options;
   }
 
-  public void setOptions(@javax.annotation.Nonnull OptimizeOptionsInput options) {
+  public void setOptions(@javax.annotation.Nonnull OptimizeOptions options) {
     this.options = options;
   }
 
@@ -221,10 +221,10 @@ public class OptimizeRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `exportSettings`
       if (jsonObj.get("exportSettings") != null && !jsonObj.get("exportSettings").isJsonNull()) {
-        ExportSettingsInput.validateJsonElement(jsonObj.get("exportSettings"));
+        ExportSettings.validateJsonElement(jsonObj.get("exportSettings"));
       }
       // validate the required field `options`
-      OptimizeOptionsInput.validateJsonElement(jsonObj.get("options"));
+      OptimizeOptions.validateJsonElement(jsonObj.get("options"));
       if (!jsonObj.get("text").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `text` to be a primitive type in the JSON string but got `%s`", jsonObj.get("text").toString()));
       }

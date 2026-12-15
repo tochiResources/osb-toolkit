@@ -43,7 +43,7 @@ public static class AnimationsAndSamples
                 string sampleLine = sample.WriteOsb(
                     new SampleWriteOsbOptions
                     {
-                        ExportSettings = new ExportSettingsInput(numberPrecision: 2),
+                        ExportSettings = new ExportSettings(numberPrecision: 2),
                     }
                 );
                 Sample sample2 = sample.Create("audio/hit.wav", 750, 70, "Foreground");

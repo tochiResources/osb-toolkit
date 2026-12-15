@@ -24,7 +24,7 @@ type WorldDistanceRequest struct {
 	// The distance in world units.
 	Distance float64 `json:"distance"`
 	// The world to inspect.
-	World WorldInput `json:"world"`
+	World World `json:"world"`
 }
 
 type _WorldDistanceRequest WorldDistanceRequest
@@ -33,7 +33,7 @@ type _WorldDistanceRequest WorldDistanceRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorldDistanceRequest(distance float64, world WorldInput) *WorldDistanceRequest {
+func NewWorldDistanceRequest(distance float64, world World) *WorldDistanceRequest {
 	this := WorldDistanceRequest{}
 	this.Distance = distance
 	this.World = world
@@ -73,9 +73,9 @@ func (o *WorldDistanceRequest) SetDistance(v float64) {
 }
 
 // GetWorld returns the World field value
-func (o *WorldDistanceRequest) GetWorld() WorldInput {
+func (o *WorldDistanceRequest) GetWorld() World {
 	if o == nil {
-		var ret WorldInput
+		var ret World
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *WorldDistanceRequest) GetWorld() WorldInput {
 
 // GetWorldOk returns a tuple with the World field value
 // and a boolean to check if the value has been set.
-func (o *WorldDistanceRequest) GetWorldOk() (*WorldInput, bool) {
+func (o *WorldDistanceRequest) GetWorldOk() (*World, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *WorldDistanceRequest) GetWorldOk() (*WorldInput, bool) {
 }
 
 // SetWorld sets field value
-func (o *WorldDistanceRequest) SetWorld(v WorldInput) {
+func (o *WorldDistanceRequest) SetWorld(v World) {
 	o.World = v
 }
 

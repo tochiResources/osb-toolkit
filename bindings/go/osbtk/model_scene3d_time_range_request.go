@@ -22,7 +22,7 @@ var _ MappedNullable = &Scene3dTimeRangeRequest{}
 // Scene3dTimeRangeRequest A `Scene3d.timeRange` request: read a scene's keyframed span.
 type Scene3dTimeRangeRequest struct {
 	// The scene to inspect.
-	Scene Scene3dInput `json:"scene"`
+	Scene Scene3d `json:"scene"`
 }
 
 type _Scene3dTimeRangeRequest Scene3dTimeRangeRequest
@@ -31,7 +31,7 @@ type _Scene3dTimeRangeRequest Scene3dTimeRangeRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewScene3dTimeRangeRequest(scene Scene3dInput) *Scene3dTimeRangeRequest {
+func NewScene3dTimeRangeRequest(scene Scene3d) *Scene3dTimeRangeRequest {
 	this := Scene3dTimeRangeRequest{}
 	this.Scene = scene
 	return &this
@@ -46,9 +46,9 @@ func NewScene3dTimeRangeRequestWithDefaults() *Scene3dTimeRangeRequest {
 }
 
 // GetScene returns the Scene field value
-func (o *Scene3dTimeRangeRequest) GetScene() Scene3dInput {
+func (o *Scene3dTimeRangeRequest) GetScene() Scene3d {
 	if o == nil {
-		var ret Scene3dInput
+		var ret Scene3d
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *Scene3dTimeRangeRequest) GetScene() Scene3dInput {
 
 // GetSceneOk returns a tuple with the Scene field value
 // and a boolean to check if the value has been set.
-func (o *Scene3dTimeRangeRequest) GetSceneOk() (*Scene3dInput, bool) {
+func (o *Scene3dTimeRangeRequest) GetSceneOk() (*Scene3d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +65,7 @@ func (o *Scene3dTimeRangeRequest) GetSceneOk() (*Scene3dInput, bool) {
 }
 
 // SetScene sets field value
-func (o *Scene3dTimeRangeRequest) SetScene(v Scene3dInput) {
+func (o *Scene3dTimeRangeRequest) SetScene(v Scene3d) {
 	o.Scene = v
 }
 

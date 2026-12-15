@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { SpriteProjectionInput } from './SpriteProjectionInput';
+import type { ProjectionContext } from './ProjectionContext';
 import {
-    SpriteProjectionInputFromJSON,
-    SpriteProjectionInputFromJSONTyped,
-    SpriteProjectionInputToJSON,
-    SpriteProjectionInputToJSONTyped,
-} from './SpriteProjectionInput';
+    ProjectionContextFromJSON,
+    ProjectionContextFromJSONTyped,
+    ProjectionContextToJSON,
+    ProjectionContextToJSONTyped,
+} from './ProjectionContext';
 import type { Vector2 } from './Vector2';
 import {
     Vector2FromJSON,
@@ -27,13 +27,13 @@ import {
     Vector2ToJSON,
     Vector2ToJSONTyped,
 } from './Vector2';
-import type { ProjectionContextInput } from './ProjectionContextInput';
+import type { SpriteProjection } from './SpriteProjection';
 import {
-    ProjectionContextInputFromJSON,
-    ProjectionContextInputFromJSONTyped,
-    ProjectionContextInputToJSON,
-    ProjectionContextInputToJSONTyped,
-} from './ProjectionContextInput';
+    SpriteProjectionFromJSON,
+    SpriteProjectionFromJSONTyped,
+    SpriteProjectionToJSON,
+    SpriteProjectionToJSONTyped,
+} from './SpriteProjection';
 
 /**
  * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
@@ -52,11 +52,11 @@ export interface SubdivisionRequest {
     /**
      * The projected sprite context.
      */
-    context: ProjectionContextInput;
+    context: ProjectionContext;
     /**
      * The subdivision strategy.
      */
-    projection: SpriteProjectionInput;
+    projection: SpriteProjection;
 }
 
 /**
@@ -88,8 +88,8 @@ export function SubdivisionRequestFromJSONTyped(json: any, ignoreDiscriminator: 
         
         'anchor': json['anchor'],
         'bitmapSize': Vector2FromJSON(json['bitmapSize']),
-        'context': ProjectionContextInputFromJSON(json['context']),
-        'projection': SpriteProjectionInputFromJSON(json['projection']),
+        'context': ProjectionContextFromJSON(json['context']),
+        'projection': SpriteProjectionFromJSON(json['projection']),
     };
 }
 
@@ -112,8 +112,8 @@ export function SubdivisionRequestToJSONTyped(value?: SubdivisionRequest | null,
         
         'anchor': value['anchor'],
         'bitmapSize': Vector2ToJSON(value['bitmapSize']),
-        'context': ProjectionContextInputToJSON(value['context']),
-        'projection': SpriteProjectionInputToJSON(value['projection']),
+        'context': ProjectionContextToJSON(value['context']),
+        'projection': SpriteProjectionToJSON(value['projection']),
     };
 }
 

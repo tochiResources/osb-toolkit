@@ -1,8 +1,8 @@
 from __future__ import annotations
 
 from ....api.object2d_api import Object2dAPI
+from ....models.node2d import Node2d
 from ....models.node2d_add_child_request import Node2dAddChildRequest
-from ....models.node2d_input import Node2dInput
 from ....models.object2d_state import Object2dState
 from ....models.object2d_state_request import Object2dStateRequest
 from ...options import Node2dAddChildOptions, Object2dStateOptions, to_kwargs
@@ -25,7 +25,7 @@ class Object2d:
 
     @overload
     @classmethod
-    def add_child(cls, child: Node2dInput, node: Node2dInput) -> Node2dInput:
+    def add_child(cls, child: Node2d, node: Node2d) -> Node2d:
         """Append a child to a 2D object node and return the updated node.
 
         Args:
@@ -39,7 +39,7 @@ class Object2d:
 
     @overload
     @classmethod
-    def add_child(cls, options: Node2dAddChildOptions) -> Node2dInput:
+    def add_child(cls, options: Node2dAddChildOptions) -> Node2d:
         """Append a child to a 2D object node and return the updated node.
 
         Args:
@@ -51,7 +51,7 @@ class Object2d:
         ...
 
     @classmethod
-    def add_child(cls, *args: object, **kwargs: object) -> Node2dInput:
+    def add_child(cls, *args: object, **kwargs: object) -> Node2d:
         """Append a child to a 2D object node and return the updated node.
 
         Returns:
@@ -62,7 +62,7 @@ class Object2d:
 
     @overload
     @classmethod
-    def state_at(cls, node: Node2dInput, time: float) -> Object2dState:
+    def state_at(cls, node: Node2d, time: float) -> Object2dState:
         """Sample a 2D object node's transform, opacity and color state at a time.
 
         Args:

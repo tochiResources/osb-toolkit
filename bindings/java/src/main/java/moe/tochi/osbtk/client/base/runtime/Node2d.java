@@ -7,7 +7,6 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Node2dAPI;
 import moe.tochi.osbtk.model.Node2dAddChildRequest;
 import moe.tochi.osbtk.model.Node2dCreateRequest;
-import moe.tochi.osbtk.model.Node2dInput;
 import moe.tochi.osbtk.model.Node2dTimeRangeRequest;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.TimeRangeResult;
@@ -46,7 +45,7 @@ public class Node2d {
      *
      * @return The updated 2D node
      */
-    public static moe.tochi.osbtk.model.Node2dInput addChild(Node2dInput child, Node2dInput node) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d addChild(moe.tochi.osbtk.model.Node2d child, moe.tochi.osbtk.model.Node2d node) throws ApiException {
         return addChild(Node2dAddChildOptions.builder().child(child).node(node).build());
     }
 
@@ -57,7 +56,7 @@ public class Node2d {
      *
      * @return The updated 2D node
      */
-    public static moe.tochi.osbtk.model.Node2dInput addChild(Node2dAddChildOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d addChild(Node2dAddChildOptions options) throws ApiException {
         return api().addChild(new Node2dAddChildRequest()
             .child(options.child)
             .node(options.node));
@@ -68,7 +67,7 @@ public class Node2d {
      *
      * @return An empty 2D group node
      */
-    public static moe.tochi.osbtk.model.Node2dInput create() throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d create() throws ApiException {
         return create(Node2dCreateOptions.builder().build());
     }
 
@@ -79,7 +78,7 @@ public class Node2d {
      *
      * @return An empty 2D group node
      */
-    public static moe.tochi.osbtk.model.Node2dInput create(OsbLayer layer) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d create(OsbLayer layer) throws ApiException {
         return create(Node2dCreateOptions.builder().layer(layer).build());
     }
 
@@ -91,7 +90,7 @@ public class Node2d {
      *
      * @return An empty 2D group node
      */
-    public static moe.tochi.osbtk.model.Node2dInput create(OsbLayer layer, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d create(OsbLayer layer, String name) throws ApiException {
         return create(Node2dCreateOptions.builder().layer(layer).name(name).build());
     }
 
@@ -102,7 +101,7 @@ public class Node2d {
      *
      * @return An empty 2D group node
      */
-    public static moe.tochi.osbtk.model.Node2dInput create(Node2dCreateOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d create(Node2dCreateOptions options) throws ApiException {
         return api().create(new Node2dCreateRequest()
             .layer(options.layer)
             .name(options.name));
@@ -115,7 +114,7 @@ public class Node2d {
      *
      * @return The node's keyframed span
      */
-    public static moe.tochi.osbtk.model.TimeRangeResult timeRange(Node2dInput node) throws ApiException {
+    public static moe.tochi.osbtk.model.TimeRangeResult timeRange(moe.tochi.osbtk.model.Node2d node) throws ApiException {
         return timeRange(Node2dTimeRangeOptions.builder().node(node).build());
     }
 

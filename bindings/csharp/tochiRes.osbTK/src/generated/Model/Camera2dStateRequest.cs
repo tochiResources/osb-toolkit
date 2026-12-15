@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="camera">The camera to sample. (required).</param>
         /// <param name="time">The sample time in milliseconds. (required).</param>
-        public Camera2dStateRequest(Camera2dInput camera = default, double time = default)
+        public Camera2dStateRequest(Camera2d camera = default, double time = default)
         {
             // to ensure "camera" is required (not null)
             if (camera == null)
@@ -60,7 +60,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The camera to sample.</value>
         [DataMember(Name = "camera", IsRequired = true, EmitDefaultValue = true)]
-        public Camera2dInput Camera { get; set; }
+        public Camera2d Camera { get; set; }
 
         /// <summary>
         /// The sample time in milliseconds.

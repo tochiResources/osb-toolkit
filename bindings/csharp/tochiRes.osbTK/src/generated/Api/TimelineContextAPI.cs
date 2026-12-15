@@ -57,8 +57,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddCameraRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        TimelineContextInput AddCamera(TimelineContextAddCameraRequest timelineContextAddCameraRequest);
+        /// <returns>TimelineContext</returns>
+        TimelineContext AddCamera(TimelineContextAddCameraRequest timelineContextAddCameraRequest);
 
         /// <summary>
         /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
@@ -68,7 +68,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddCameraRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
+        /// <returns>ApiResponse of TimelineContext</returns>
         /// <summary>
         /// Add a scene to a timeline context; scenes may belong to worlds and timelines.
         /// </summary>
@@ -77,8 +77,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddSceneRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        TimelineContextInput AddScene(TimelineContextAddSceneRequest timelineContextAddSceneRequest);
+        /// <returns>TimelineContext</returns>
+        TimelineContext AddScene(TimelineContextAddSceneRequest timelineContextAddSceneRequest);
 
         /// <summary>
         /// Add a scene to a timeline context; scenes may belong to worlds and timelines.
@@ -88,7 +88,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddSceneRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
+        /// <returns>ApiResponse of TimelineContext</returns>
         /// <summary>
         /// Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
         /// </summary>
@@ -97,8 +97,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignDifficultyRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        TimelineContextInput AssignDifficulty(TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest);
+        /// <returns>TimelineContext</returns>
+        TimelineContext AssignDifficulty(TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest);
 
         /// <summary>
         /// Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
@@ -108,7 +108,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignDifficultyRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
+        /// <returns>ApiResponse of TimelineContext</returns>
         /// <summary>
         /// Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
         /// </summary>
@@ -117,8 +117,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignMapsetRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        TimelineContextInput AssignMapset(TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest);
+        /// <returns>TimelineContext</returns>
+        TimelineContext AssignMapset(TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest);
 
         /// <summary>
         /// Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
@@ -128,7 +128,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignMapsetRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
+        /// <returns>ApiResponse of TimelineContext</returns>
         /// <summary>
         /// Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
         /// </summary>
@@ -157,8 +157,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        TimelineContextInput Create(TimelineContextCreateRequest timelineContextCreateRequest);
+        /// <returns>TimelineContext</returns>
+        TimelineContext Create(TimelineContextCreateRequest timelineContextCreateRequest);
 
         /// <summary>
         /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
@@ -168,7 +168,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
+        /// <returns>ApiResponse of TimelineContext</returns>
         /// <summary>
         /// Switch a timeline&#39;s active .osu difficulty by name.
         /// </summary>
@@ -177,8 +177,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectDifficultyRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        TimelineContextInput SelectDifficulty(TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest);
+        /// <returns>TimelineContext</returns>
+        TimelineContext SelectDifficulty(TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest);
 
         /// <summary>
         /// Switch a timeline&#39;s active .osu difficulty by name.
@@ -188,7 +188,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectDifficultyRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
+        /// <returns>ApiResponse of TimelineContext</returns>
         /// <summary>
         /// Switch a timeline&#39;s active mapset by name.
         /// </summary>
@@ -197,8 +197,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectMapsetRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        TimelineContextInput SelectMapset(TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest);
+        /// <returns>TimelineContext</returns>
+        TimelineContext SelectMapset(TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest);
 
         /// <summary>
         /// Switch a timeline&#39;s active mapset by name.
@@ -208,7 +208,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectMapsetRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
+        /// <returns>ApiResponse of TimelineContext</returns>
         #endregion Synchronous Operations
     }
 
@@ -249,8 +249,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddCameraRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        System.Threading.Tasks.Task<TimelineContextInput> AddCameraAsync(TimelineContextAddCameraRequest timelineContextAddCameraRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineContext</returns>
+        System.Threading.Tasks.Task<TimelineContext> AddCameraAsync(TimelineContextAddCameraRequest timelineContextAddCameraRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
@@ -261,7 +261,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddCameraRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
         /// <summary>
         /// Add a scene to a timeline context; scenes may belong to worlds and timelines.
         /// </summary>
@@ -271,8 +271,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddSceneRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        System.Threading.Tasks.Task<TimelineContextInput> AddSceneAsync(TimelineContextAddSceneRequest timelineContextAddSceneRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineContext</returns>
+        System.Threading.Tasks.Task<TimelineContext> AddSceneAsync(TimelineContextAddSceneRequest timelineContextAddSceneRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a scene to a timeline context; scenes may belong to worlds and timelines.
@@ -283,7 +283,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddSceneRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
         /// <summary>
         /// Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
         /// </summary>
@@ -293,8 +293,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignDifficultyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        System.Threading.Tasks.Task<TimelineContextInput> AssignDifficultyAsync(TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineContext</returns>
+        System.Threading.Tasks.Task<TimelineContext> AssignDifficultyAsync(TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
@@ -305,7 +305,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignDifficultyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
         /// <summary>
         /// Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
         /// </summary>
@@ -315,8 +315,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignMapsetRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        System.Threading.Tasks.Task<TimelineContextInput> AssignMapsetAsync(TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineContext</returns>
+        System.Threading.Tasks.Task<TimelineContext> AssignMapsetAsync(TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
@@ -327,7 +327,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignMapsetRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
         /// <summary>
         /// Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
         /// </summary>
@@ -359,8 +359,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        System.Threading.Tasks.Task<TimelineContextInput> CreateAsync(TimelineContextCreateRequest timelineContextCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineContext</returns>
+        System.Threading.Tasks.Task<TimelineContext> CreateAsync(TimelineContextCreateRequest timelineContextCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
@@ -371,7 +371,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
         /// <summary>
         /// Switch a timeline&#39;s active .osu difficulty by name.
         /// </summary>
@@ -381,8 +381,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectDifficultyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        System.Threading.Tasks.Task<TimelineContextInput> SelectDifficultyAsync(TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineContext</returns>
+        System.Threading.Tasks.Task<TimelineContext> SelectDifficultyAsync(TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Switch a timeline&#39;s active .osu difficulty by name.
@@ -393,7 +393,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectDifficultyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
         /// <summary>
         /// Switch a timeline&#39;s active mapset by name.
         /// </summary>
@@ -403,8 +403,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectMapsetRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        System.Threading.Tasks.Task<TimelineContextInput> SelectMapsetAsync(TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of TimelineContext</returns>
+        System.Threading.Tasks.Task<TimelineContext> SelectMapsetAsync(TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Switch a timeline&#39;s active mapset by name.
@@ -415,7 +415,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectMapsetRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -751,10 +751,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddCameraRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        public TimelineContextInput AddCamera(TimelineContextAddCameraRequest timelineContextAddCameraRequest)
+        /// <returns>TimelineContext</returns>
+        public TimelineContext AddCamera(TimelineContextAddCameraRequest timelineContextAddCameraRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = _AddCameraWithHttpInfo(timelineContextAddCameraRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = _AddCameraWithHttpInfo(timelineContextAddCameraRequest);
             return localVarResponse.Data;
         }
 
@@ -763,8 +763,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddCameraRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> _AddCameraWithHttpInfo(TimelineContextAddCameraRequest timelineContextAddCameraRequest)
+        /// <returns>ApiResponse of TimelineContext</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineContext> _AddCameraWithHttpInfo(TimelineContextAddCameraRequest timelineContextAddCameraRequest)
         {
             // verify the required parameter 'timelineContextAddCameraRequest' is set
             if (timelineContextAddCameraRequest == null)
@@ -791,7 +791,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<TimelineContextInput>("/bridge/TimelineContext.addCamera", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineContext>("/bridge/TimelineContext.addCamera", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -808,10 +808,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddCameraRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        public async System.Threading.Tasks.Task<TimelineContextInput> AddCameraAsync(TimelineContextAddCameraRequest timelineContextAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineContext</returns>
+        public async System.Threading.Tasks.Task<TimelineContext> AddCameraAsync(TimelineContextAddCameraRequest timelineContextAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = await _AddCameraWithHttpInfoAsync(timelineContextAddCameraRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = await _AddCameraWithHttpInfoAsync(timelineContextAddCameraRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -821,8 +821,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddCameraRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContextInput>> _AddCameraWithHttpInfoAsync(TimelineContextAddCameraRequest timelineContextAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContext>> _AddCameraWithHttpInfoAsync(TimelineContextAddCameraRequest timelineContextAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'timelineContextAddCameraRequest' is set
             if (timelineContextAddCameraRequest == null)
@@ -852,7 +852,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContextInput>("/bridge/TimelineContext.addCamera", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContext>("/bridge/TimelineContext.addCamera", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -868,10 +868,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddSceneRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        public TimelineContextInput AddScene(TimelineContextAddSceneRequest timelineContextAddSceneRequest)
+        /// <returns>TimelineContext</returns>
+        public TimelineContext AddScene(TimelineContextAddSceneRequest timelineContextAddSceneRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = _AddSceneWithHttpInfo(timelineContextAddSceneRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = _AddSceneWithHttpInfo(timelineContextAddSceneRequest);
             return localVarResponse.Data;
         }
 
@@ -880,8 +880,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddSceneRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> _AddSceneWithHttpInfo(TimelineContextAddSceneRequest timelineContextAddSceneRequest)
+        /// <returns>ApiResponse of TimelineContext</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineContext> _AddSceneWithHttpInfo(TimelineContextAddSceneRequest timelineContextAddSceneRequest)
         {
             // verify the required parameter 'timelineContextAddSceneRequest' is set
             if (timelineContextAddSceneRequest == null)
@@ -908,7 +908,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<TimelineContextInput>("/bridge/TimelineContext.addScene", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineContext>("/bridge/TimelineContext.addScene", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -925,10 +925,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddSceneRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        public async System.Threading.Tasks.Task<TimelineContextInput> AddSceneAsync(TimelineContextAddSceneRequest timelineContextAddSceneRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineContext</returns>
+        public async System.Threading.Tasks.Task<TimelineContext> AddSceneAsync(TimelineContextAddSceneRequest timelineContextAddSceneRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = await _AddSceneWithHttpInfoAsync(timelineContextAddSceneRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = await _AddSceneWithHttpInfoAsync(timelineContextAddSceneRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -938,8 +938,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAddSceneRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContextInput>> _AddSceneWithHttpInfoAsync(TimelineContextAddSceneRequest timelineContextAddSceneRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContext>> _AddSceneWithHttpInfoAsync(TimelineContextAddSceneRequest timelineContextAddSceneRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'timelineContextAddSceneRequest' is set
             if (timelineContextAddSceneRequest == null)
@@ -969,7 +969,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContextInput>("/bridge/TimelineContext.addScene", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContext>("/bridge/TimelineContext.addScene", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -985,10 +985,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignDifficultyRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        public TimelineContextInput AssignDifficulty(TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest)
+        /// <returns>TimelineContext</returns>
+        public TimelineContext AssignDifficulty(TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = _AssignDifficultyWithHttpInfo(timelineContextAssignDifficultyRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = _AssignDifficultyWithHttpInfo(timelineContextAssignDifficultyRequest);
             return localVarResponse.Data;
         }
 
@@ -997,8 +997,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignDifficultyRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> _AssignDifficultyWithHttpInfo(TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest)
+        /// <returns>ApiResponse of TimelineContext</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineContext> _AssignDifficultyWithHttpInfo(TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest)
         {
             // verify the required parameter 'timelineContextAssignDifficultyRequest' is set
             if (timelineContextAssignDifficultyRequest == null)
@@ -1025,7 +1025,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<TimelineContextInput>("/bridge/TimelineContext.assignDifficulty", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineContext>("/bridge/TimelineContext.assignDifficulty", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1042,10 +1042,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignDifficultyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        public async System.Threading.Tasks.Task<TimelineContextInput> AssignDifficultyAsync(TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineContext</returns>
+        public async System.Threading.Tasks.Task<TimelineContext> AssignDifficultyAsync(TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = await _AssignDifficultyWithHttpInfoAsync(timelineContextAssignDifficultyRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = await _AssignDifficultyWithHttpInfoAsync(timelineContextAssignDifficultyRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1055,8 +1055,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignDifficultyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContextInput>> _AssignDifficultyWithHttpInfoAsync(TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContext>> _AssignDifficultyWithHttpInfoAsync(TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'timelineContextAssignDifficultyRequest' is set
             if (timelineContextAssignDifficultyRequest == null)
@@ -1086,7 +1086,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContextInput>("/bridge/TimelineContext.assignDifficulty", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContext>("/bridge/TimelineContext.assignDifficulty", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1102,10 +1102,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignMapsetRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        public TimelineContextInput AssignMapset(TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest)
+        /// <returns>TimelineContext</returns>
+        public TimelineContext AssignMapset(TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = _AssignMapsetWithHttpInfo(timelineContextAssignMapsetRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = _AssignMapsetWithHttpInfo(timelineContextAssignMapsetRequest);
             return localVarResponse.Data;
         }
 
@@ -1114,8 +1114,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignMapsetRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> _AssignMapsetWithHttpInfo(TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest)
+        /// <returns>ApiResponse of TimelineContext</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineContext> _AssignMapsetWithHttpInfo(TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest)
         {
             // verify the required parameter 'timelineContextAssignMapsetRequest' is set
             if (timelineContextAssignMapsetRequest == null)
@@ -1142,7 +1142,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<TimelineContextInput>("/bridge/TimelineContext.assignMapset", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineContext>("/bridge/TimelineContext.assignMapset", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1159,10 +1159,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignMapsetRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        public async System.Threading.Tasks.Task<TimelineContextInput> AssignMapsetAsync(TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineContext</returns>
+        public async System.Threading.Tasks.Task<TimelineContext> AssignMapsetAsync(TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = await _AssignMapsetWithHttpInfoAsync(timelineContextAssignMapsetRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = await _AssignMapsetWithHttpInfoAsync(timelineContextAssignMapsetRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1172,8 +1172,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextAssignMapsetRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContextInput>> _AssignMapsetWithHttpInfoAsync(TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContext>> _AssignMapsetWithHttpInfoAsync(TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'timelineContextAssignMapsetRequest' is set
             if (timelineContextAssignMapsetRequest == null)
@@ -1203,7 +1203,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContextInput>("/bridge/TimelineContext.assignMapset", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContext>("/bridge/TimelineContext.assignMapset", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1336,10 +1336,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        public TimelineContextInput Create(TimelineContextCreateRequest timelineContextCreateRequest)
+        /// <returns>TimelineContext</returns>
+        public TimelineContext Create(TimelineContextCreateRequest timelineContextCreateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = _CreateWithHttpInfo(timelineContextCreateRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = _CreateWithHttpInfo(timelineContextCreateRequest);
             return localVarResponse.Data;
         }
 
@@ -1348,8 +1348,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> _CreateWithHttpInfo(TimelineContextCreateRequest timelineContextCreateRequest)
+        /// <returns>ApiResponse of TimelineContext</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineContext> _CreateWithHttpInfo(TimelineContextCreateRequest timelineContextCreateRequest)
         {
             // verify the required parameter 'timelineContextCreateRequest' is set
             if (timelineContextCreateRequest == null)
@@ -1376,7 +1376,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<TimelineContextInput>("/bridge/TimelineContext.create", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineContext>("/bridge/TimelineContext.create", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1393,10 +1393,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        public async System.Threading.Tasks.Task<TimelineContextInput> CreateAsync(TimelineContextCreateRequest timelineContextCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineContext</returns>
+        public async System.Threading.Tasks.Task<TimelineContext> CreateAsync(TimelineContextCreateRequest timelineContextCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = await _CreateWithHttpInfoAsync(timelineContextCreateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = await _CreateWithHttpInfoAsync(timelineContextCreateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1406,8 +1406,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContextInput>> _CreateWithHttpInfoAsync(TimelineContextCreateRequest timelineContextCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContext>> _CreateWithHttpInfoAsync(TimelineContextCreateRequest timelineContextCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'timelineContextCreateRequest' is set
             if (timelineContextCreateRequest == null)
@@ -1437,7 +1437,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContextInput>("/bridge/TimelineContext.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContext>("/bridge/TimelineContext.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1453,10 +1453,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectDifficultyRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        public TimelineContextInput SelectDifficulty(TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest)
+        /// <returns>TimelineContext</returns>
+        public TimelineContext SelectDifficulty(TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = _SelectDifficultyWithHttpInfo(timelineContextSelectDifficultyRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = _SelectDifficultyWithHttpInfo(timelineContextSelectDifficultyRequest);
             return localVarResponse.Data;
         }
 
@@ -1465,8 +1465,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectDifficultyRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> _SelectDifficultyWithHttpInfo(TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest)
+        /// <returns>ApiResponse of TimelineContext</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineContext> _SelectDifficultyWithHttpInfo(TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest)
         {
             // verify the required parameter 'timelineContextSelectDifficultyRequest' is set
             if (timelineContextSelectDifficultyRequest == null)
@@ -1493,7 +1493,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<TimelineContextInput>("/bridge/TimelineContext.selectDifficulty", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineContext>("/bridge/TimelineContext.selectDifficulty", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1510,10 +1510,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectDifficultyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        public async System.Threading.Tasks.Task<TimelineContextInput> SelectDifficultyAsync(TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineContext</returns>
+        public async System.Threading.Tasks.Task<TimelineContext> SelectDifficultyAsync(TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = await _SelectDifficultyWithHttpInfoAsync(timelineContextSelectDifficultyRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = await _SelectDifficultyWithHttpInfoAsync(timelineContextSelectDifficultyRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1523,8 +1523,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectDifficultyRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContextInput>> _SelectDifficultyWithHttpInfoAsync(TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContext>> _SelectDifficultyWithHttpInfoAsync(TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'timelineContextSelectDifficultyRequest' is set
             if (timelineContextSelectDifficultyRequest == null)
@@ -1554,7 +1554,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContextInput>("/bridge/TimelineContext.selectDifficulty", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContext>("/bridge/TimelineContext.selectDifficulty", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1570,10 +1570,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectMapsetRequest"></param>
-        /// <returns>TimelineContextInput</returns>
-        public TimelineContextInput SelectMapset(TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest)
+        /// <returns>TimelineContext</returns>
+        public TimelineContext SelectMapset(TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = _SelectMapsetWithHttpInfo(timelineContextSelectMapsetRequest);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = _SelectMapsetWithHttpInfo(timelineContextSelectMapsetRequest);
             return localVarResponse.Data;
         }
 
@@ -1582,8 +1582,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectMapsetRequest"></param>
-        /// <returns>ApiResponse of TimelineContextInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> _SelectMapsetWithHttpInfo(TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest)
+        /// <returns>ApiResponse of TimelineContext</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<TimelineContext> _SelectMapsetWithHttpInfo(TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest)
         {
             // verify the required parameter 'timelineContextSelectMapsetRequest' is set
             if (timelineContextSelectMapsetRequest == null)
@@ -1610,7 +1610,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<TimelineContextInput>("/bridge/TimelineContext.selectMapset", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<TimelineContext>("/bridge/TimelineContext.selectMapset", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1627,10 +1627,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectMapsetRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContextInput</returns>
-        public async System.Threading.Tasks.Task<TimelineContextInput> SelectMapsetAsync(TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of TimelineContext</returns>
+        public async System.Threading.Tasks.Task<TimelineContext> SelectMapsetAsync(TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContextInput> localVarResponse = await _SelectMapsetWithHttpInfoAsync(timelineContextSelectMapsetRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = await _SelectMapsetWithHttpInfoAsync(timelineContextSelectMapsetRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1640,8 +1640,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextSelectMapsetRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContextInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContextInput>> _SelectMapsetWithHttpInfoAsync(TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (TimelineContext)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContext>> _SelectMapsetWithHttpInfoAsync(TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'timelineContextSelectMapsetRequest' is set
             if (timelineContextSelectMapsetRequest == null)
@@ -1671,7 +1671,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContextInput>("/bridge/TimelineContext.selectMapset", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContext>("/bridge/TimelineContext.selectMapset", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

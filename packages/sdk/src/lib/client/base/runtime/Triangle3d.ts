@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../runtime';
 import type { Triangle3dAPI } from '../../../api/Triangle3dAPI';
-import type { Node3dInput } from '../../../models/Node3dInput';
+import type { Node3d } from '../../../models/Node3d';
 import type { Triangle3dCreateOptions } from '../../options';
 import { isTriangle3dCreateOptions } from '../../options';
 
@@ -25,7 +25,7 @@ export class Triangle3d {
      *
      * @returns A new 3D triangle node
      */
-    static async create(texturePath: string): Promise<Node3dInput>;
+    static async create(texturePath: string): Promise<Node3d>;
     /**
      * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
@@ -34,7 +34,7 @@ export class Triangle3d {
      *
      * @returns A new 3D triangle node
      */
-    static async create(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null): Promise<Node3d>;
     /**
      * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
@@ -44,7 +44,7 @@ export class Triangle3d {
      *
      * @returns A new 3D triangle node
      */
-    static async create(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3d>;
     /**
      * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
@@ -55,7 +55,7 @@ export class Triangle3d {
      *
      * @returns A new 3D triangle node
      */
-    static async create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3d>;
     /**
      * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
@@ -63,7 +63,7 @@ export class Triangle3d {
      *
      * @returns A new 3D triangle node
      */
-    static async create(options: Triangle3dCreateOptions): Promise<Node3dInput>;
+    static async create(options: Triangle3dCreateOptions): Promise<Node3d>;
     /**
      * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
@@ -71,7 +71,7 @@ export class Triangle3d {
      *
      * @returns A new 3D triangle node
      */
-    static async create(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3dInput> {
+    static async create(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3d> {
         const options: Triangle3dCreateOptions = isTriangle3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Triangle3dCreateOptions);

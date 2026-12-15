@@ -148,7 +148,7 @@ int main() {
                 sprite.set_exclude(exclude);
 
                 osbtk::osb_client::SpriteWriteOsbOptions write_options;
-                osbtk::osb_client::ExportSettingsInput settings;
+                osbtk::osb_client::ExportSettings settings;
                 settings.number_precision = 3;
                 write_options.export_settings = settings;
                 const std::string osb_text = sprite.write_osb(write_options);

@@ -143,7 +143,7 @@ func (r Scene3dAPIAddCameraRequest) Scene3dAddCameraRequest(scene3dAddCameraRequ
 	return r
 }
 
-func (r Scene3dAPIAddCameraRequest) Execute() (*Scene3dInput, *http.Response, error) {
+func (r Scene3dAPIAddCameraRequest) Execute() (*Scene3d, *http.Response, error) {
 	return r.ApiService.addCameraExecute(r)
 }
 
@@ -164,13 +164,13 @@ func (a *Scene3dService) AddCamera(ctx context.Context) Scene3dAPIAddCameraReque
 
 // Execute executes the request
 //
-//	@return Scene3dInput
-func (a *Scene3dService) addCameraExecute(r Scene3dAPIAddCameraRequest) (*Scene3dInput, *http.Response, error) {
+//	@return Scene3d
+func (a *Scene3dService) addCameraExecute(r Scene3dAPIAddCameraRequest) (*Scene3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Scene3dInput
+		localVarReturnValue *Scene3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dService.AddCamera")
@@ -254,7 +254,7 @@ func (r Scene3dAPIAddChildRequest) Scene3dAddChildRequest(scene3dAddChildRequest
 	return r
 }
 
-func (r Scene3dAPIAddChildRequest) Execute() (*Scene3dInput, *http.Response, error) {
+func (r Scene3dAPIAddChildRequest) Execute() (*Scene3d, *http.Response, error) {
 	return r.ApiService.addChildExecute(r)
 }
 
@@ -275,13 +275,13 @@ func (a *Scene3dService) AddChild(ctx context.Context) Scene3dAPIAddChildRequest
 
 // Execute executes the request
 //
-//	@return Scene3dInput
-func (a *Scene3dService) addChildExecute(r Scene3dAPIAddChildRequest) (*Scene3dInput, *http.Response, error) {
+//	@return Scene3d
+func (a *Scene3dService) addChildExecute(r Scene3dAPIAddChildRequest) (*Scene3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Scene3dInput
+		localVarReturnValue *Scene3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dService.AddChild")
@@ -365,7 +365,7 @@ func (r Scene3dAPIAddTimelineRequest) Scene3dAddTimelineRequest(scene3dAddTimeli
 	return r
 }
 
-func (r Scene3dAPIAddTimelineRequest) Execute() (*Scene3dInput, *http.Response, error) {
+func (r Scene3dAPIAddTimelineRequest) Execute() (*Scene3d, *http.Response, error) {
 	return r.ApiService.addTimelineExecute(r)
 }
 
@@ -386,13 +386,13 @@ func (a *Scene3dService) AddTimeline(ctx context.Context) Scene3dAPIAddTimelineR
 
 // Execute executes the request
 //
-//	@return Scene3dInput
-func (a *Scene3dService) addTimelineExecute(r Scene3dAPIAddTimelineRequest) (*Scene3dInput, *http.Response, error) {
+//	@return Scene3d
+func (a *Scene3dService) addTimelineExecute(r Scene3dAPIAddTimelineRequest) (*Scene3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Scene3dInput
+		localVarReturnValue *Scene3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dService.AddTimeline")
@@ -476,7 +476,7 @@ func (r Scene3dAPICreateCameraRequest) Camera3dCreateRequest(camera3dCreateReque
 	return r
 }
 
-func (r Scene3dAPICreateCameraRequest) Execute() (*Camera3dInput, *http.Response, error) {
+func (r Scene3dAPICreateCameraRequest) Execute() (*Camera3d, *http.Response, error) {
 	return r.ApiService.createCameraExecute(r)
 }
 
@@ -497,13 +497,13 @@ func (a *Scene3dService) CreateCamera(ctx context.Context) Scene3dAPICreateCamer
 
 // Execute executes the request
 //
-//	@return Camera3dInput
-func (a *Scene3dService) createCameraExecute(r Scene3dAPICreateCameraRequest) (*Camera3dInput, *http.Response, error) {
+//	@return Camera3d
+func (a *Scene3dService) createCameraExecute(r Scene3dAPICreateCameraRequest) (*Camera3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Camera3dInput
+		localVarReturnValue *Camera3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dService.CreateCamera")
@@ -587,7 +587,7 @@ func (r Scene3dAPICreateLineRequest) Line3dCreateRequest(line3dCreateRequest Lin
 	return r
 }
 
-func (r Scene3dAPICreateLineRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r Scene3dAPICreateLineRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.createLineExecute(r)
 }
 
@@ -608,13 +608,13 @@ func (a *Scene3dService) CreateLine(ctx context.Context) Scene3dAPICreateLineReq
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *Scene3dService) createLineExecute(r Scene3dAPICreateLineRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *Scene3dService) createLineExecute(r Scene3dAPICreateLineRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dService.CreateLine")
@@ -698,7 +698,7 @@ func (r Scene3dAPICreateMeshRequest) Mesh3dCreateRequest(mesh3dCreateRequest Mes
 	return r
 }
 
-func (r Scene3dAPICreateMeshRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r Scene3dAPICreateMeshRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.createMeshExecute(r)
 }
 
@@ -719,13 +719,13 @@ func (a *Scene3dService) CreateMesh(ctx context.Context) Scene3dAPICreateMeshReq
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *Scene3dService) createMeshExecute(r Scene3dAPICreateMeshRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *Scene3dService) createMeshExecute(r Scene3dAPICreateMeshRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dService.CreateMesh")
@@ -809,7 +809,7 @@ func (r Scene3dAPICreateNodeRequest) Node3dCreateRequest(node3dCreateRequest Nod
 	return r
 }
 
-func (r Scene3dAPICreateNodeRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r Scene3dAPICreateNodeRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.createNodeExecute(r)
 }
 
@@ -830,13 +830,13 @@ func (a *Scene3dService) CreateNode(ctx context.Context) Scene3dAPICreateNodeReq
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *Scene3dService) createNodeExecute(r Scene3dAPICreateNodeRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *Scene3dService) createNodeExecute(r Scene3dAPICreateNodeRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dService.CreateNode")
@@ -920,7 +920,7 @@ func (r Scene3dAPICreateTriangleRequest) Triangle3dCreateRequest(triangle3dCreat
 	return r
 }
 
-func (r Scene3dAPICreateTriangleRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r Scene3dAPICreateTriangleRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.createTriangleExecute(r)
 }
 
@@ -941,13 +941,13 @@ func (a *Scene3dService) CreateTriangle(ctx context.Context) Scene3dAPICreateTri
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *Scene3dService) createTriangleExecute(r Scene3dAPICreateTriangleRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *Scene3dService) createTriangleExecute(r Scene3dAPICreateTriangleRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Scene3dService.CreateTriangle")

@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.scene_kind import SceneKind
-from osbtk.models.world_space_input import WorldSpaceInput
+from osbtk.models.world_space import WorldSpace
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -31,7 +31,7 @@ class WorldCreateRequest(BaseModel):
     """ # noqa: E501
     kind: Optional[SceneKind] = Field(default=None, description="Optionally create an initial empty scene of this dimension in the world.")
     name: Optional[StrictStr] = Field(default=None, description="An optional label for the world.")
-    space: Optional[WorldSpaceInput] = Field(default=None, description="The world space configuration.")
+    space: Optional[WorldSpace] = Field(default=None, description="The world space configuration.")
     __properties: ClassVar[List[str]] = ["kind", "name", "space"]
 
     model_config = ConfigDict(
@@ -105,7 +105,7 @@ class WorldCreateRequest(BaseModel):
         _obj = cls.model_validate({
             "kind": obj.get("kind"),
             "name": obj.get("name"),
-            "space": WorldSpaceInput.from_dict(obj["space"]) if obj.get("space") is not None else None
+            "space": WorldSpace.from_dict(obj["space"]) if obj.get("space") is not None else None
         })
         return _obj
 

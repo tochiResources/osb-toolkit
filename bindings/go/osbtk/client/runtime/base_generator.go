@@ -331,7 +331,7 @@ func (c *generatorBase) CreateGroup(ctx context.Context, options osbClient.Gener
 // options: Create a 3D line node referencing a line texture with optional origin and bitmap size.
 //
 // returns: A new 3D line node
-func (c *generatorBase) CreateLine(ctx context.Context, options osbClient.Line3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *generatorBase) CreateLine(ctx context.Context, options osbClient.Line3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewLine3dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
@@ -351,7 +351,7 @@ func (c *generatorBase) CreateLine(ctx context.Context, options osbClient.Line3d
 // options: Create a 3D mesh node with optional name, texture, origin and bitmap size.
 //
 // returns: A new 3D mesh node
-func (c *generatorBase) CreateMesh(ctx context.Context, options osbClient.Mesh3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *generatorBase) CreateMesh(ctx context.Context, options osbClient.Mesh3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewMesh3dCreateRequest()
 	if options.Name != nil {
 		body.SetName(*options.Name)
@@ -382,7 +382,7 @@ func (c *generatorBase) CreateNode(ctx context.Context, options osbClient.Genera
 // options: A `Generator.createScene` request: the scene dimension and optional metadata.
 //
 // returns: An empty scene value
-func (c *generatorBase) CreateScene(ctx context.Context, options osbClient.SceneCreateOptions) (*osbtk.SceneInput, *http.Response, error) {
+func (c *generatorBase) CreateScene(ctx context.Context, options osbClient.SceneCreateOptions) (*osbtk.Scene, *http.Response, error) {
 	body := osbtk.NewSceneCreateRequest(options.Kind)
 	if options.Index != nil {
 		body.SetIndex(*options.Index)
@@ -422,7 +422,7 @@ func (c *generatorBase) CreateSprite(ctx context.Context, options osbClient.Gene
 // options: Wire request for `Generator.createTimeline` with its payload fields.
 //
 // returns: The new timeline context
-func (c *generatorBase) CreateTimeline(ctx context.Context, options osbClient.GeneratorTimelineCreateOptions) (*osbtk.TimelineContextInput, *http.Response, error) {
+func (c *generatorBase) CreateTimeline(ctx context.Context, options osbClient.GeneratorTimelineCreateOptions) (*osbtk.TimelineContext, *http.Response, error) {
 	body := osbtk.NewGeneratorTimelineCreateRequest()
 	if options.Index != nil {
 		body.SetIndex(*options.Index)
@@ -439,7 +439,7 @@ func (c *generatorBase) CreateTimeline(ctx context.Context, options osbClient.Ge
 // options: Create a 3D triangle node with optional texture, origin and bitmap size.
 //
 // returns: A new 3D triangle node
-func (c *generatorBase) CreateTriangle(ctx context.Context, options osbClient.Triangle3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *generatorBase) CreateTriangle(ctx context.Context, options osbClient.Triangle3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewTriangle3dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
@@ -459,7 +459,7 @@ func (c *generatorBase) CreateTriangle(ctx context.Context, options osbClient.Tr
 // options: Wire request for `World.create` / `Generator.createWorld` with its payload fields.
 //
 // returns: The created world value
-func (c *generatorBase) CreateWorld(ctx context.Context, options osbClient.WorldCreateOptions) (*osbtk.WorldInput, *http.Response, error) {
+func (c *generatorBase) CreateWorld(ctx context.Context, options osbClient.WorldCreateOptions) (*osbtk.World, *http.Response, error) {
 	body := osbtk.NewWorldCreateRequest()
 	if options.Kind != nil {
 		body.SetKind(*options.Kind)
@@ -622,7 +622,7 @@ func (c *generatorBase) GetLayer(ctx context.Context, options osbClient.LayerHan
 // lookup: The object index (int or int32) or object name (string).
 //
 // returns: The matching line node
-func (c *generatorBase) GetLine(ctx context.Context, lookup any) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *generatorBase) GetLine(ctx context.Context, lookup any) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewGeneratorObjectRequest()
 	switch value := lookup.(type) {
 	case int:
@@ -654,7 +654,7 @@ func (c *generatorBase) GetMapsetBitmap(ctx context.Context, options osbClient.P
 // lookup: The object index (int or int32) or object name (string).
 //
 // returns: The matching mesh node
-func (c *generatorBase) GetMesh(ctx context.Context, lookup any) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *generatorBase) GetMesh(ctx context.Context, lookup any) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewGeneratorObjectRequest()
 	switch value := lookup.(type) {
 	case int:
@@ -686,7 +686,7 @@ func (c *generatorBase) GetProjectBitmap(ctx context.Context, options osbClient.
 // lookup: The object index (int or int32) or object name (string).
 //
 // returns: The matching scene value
-func (c *generatorBase) GetScene(ctx context.Context, lookup any) (*osbtk.SceneInput, *http.Response, error) {
+func (c *generatorBase) GetScene(ctx context.Context, lookup any) (*osbtk.Scene, *http.Response, error) {
 	body := osbtk.NewGeneratorObjectRequest()
 	switch value := lookup.(type) {
 	case int:
@@ -732,7 +732,7 @@ func (c *generatorBase) GetSprite(ctx context.Context, lookup any) (*Sprite, *ht
 // lookup: The object index (int or int32) or object name (string).
 //
 // returns: The matching triangle node
-func (c *generatorBase) GetTriangle(ctx context.Context, lookup any) (*osbtk.Node3dInput, *http.Response, error) {
+func (c *generatorBase) GetTriangle(ctx context.Context, lookup any) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewGeneratorObjectRequest()
 	switch value := lookup.(type) {
 	case int:
@@ -762,7 +762,7 @@ func (c *generatorBase) HitObjects(ctx context.Context) (*osbtk.HitObjectsResult
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
 // returns: The sprite count after import
-func (c *generatorBase) ImportOsb(ctx context.Context, options osbClient.TextOptions) (int32, *http.Response, error) {
+func (c *generatorBase) ImportOsb(ctx context.Context, options osbClient.TextRequestOptions) (int32, *http.Response, error) {
 	body := osbtk.NewTextRequest(options.Text)
 	value, resp, err := c.api.ImportOsb(ctx).TextRequest(*body).Execute()
 	if err != nil {
@@ -807,7 +807,7 @@ func (c *generatorBase) LoadAudio(ctx context.Context, options osbClient.PathOpt
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
 // returns: A summary of the loaded beatmap
-func (c *generatorBase) LoadBeatmap(ctx context.Context, options osbClient.TextOptions) (*osbtk.LoadBeatmapResult, *http.Response, error) {
+func (c *generatorBase) LoadBeatmap(ctx context.Context, options osbClient.TextRequestOptions) (*osbtk.LoadBeatmapResult, *http.Response, error) {
 	body := osbtk.NewTextRequest(options.Text)
 	return c.api.LoadBeatmap(ctx).TextRequest(*body).Execute()
 }
@@ -840,7 +840,7 @@ func (c *generatorBase) LoadMapset(ctx context.Context, options osbClient.PathOp
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
 // returns: The line was appended to the generator log
-func (c *generatorBase) Log(ctx context.Context, options osbClient.TextOptions) (*http.Response, error) {
+func (c *generatorBase) Log(ctx context.Context, options osbClient.TextRequestOptions) (*http.Response, error) {
 	body := osbtk.NewTextRequest(options.Text)
 	_, resp, err := c.api.Log(ctx).TextRequest(*body).Execute()
 	return resp, err
@@ -1038,7 +1038,7 @@ func (c *generatorBase) SelectTimeline(ctx context.Context, options osbClient.Ge
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
 // returns: The generator log text was replaced
-func (c *generatorBase) SetLog(ctx context.Context, options osbClient.TextOptions) (*http.Response, error) {
+func (c *generatorBase) SetLog(ctx context.Context, options osbClient.TextRequestOptions) (*http.Response, error) {
 	body := osbtk.NewTextRequest(options.Text)
 	_, resp, err := c.api.SetLog(ctx).TextRequest(*body).Execute()
 	return resp, err

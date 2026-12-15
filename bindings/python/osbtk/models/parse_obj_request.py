@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from osbtk.models.obj_parse_options_input import ObjParseOptionsInput
+from osbtk.models.obj_parse_options import ObjParseOptions
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +28,7 @@ class ParseObjRequest(BaseModel):
     """
     A text-based OBJ parsing request.
     """ # noqa: E501
-    parse_options: Optional[ObjParseOptionsInput] = Field(default=None, description="Parsing/material options.", alias="parseOptions")
+    parse_options: Optional[ObjParseOptions] = Field(default=None, description="Parsing/material options.", alias="parseOptions")
     text: StrictStr = Field(description="The OBJ text.")
     __properties: ClassVar[List[str]] = ["parseOptions", "text"]
 
@@ -86,7 +86,7 @@ class ParseObjRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "parseOptions": ObjParseOptionsInput.from_dict(obj["parseOptions"]) if obj.get("parseOptions") is not None else None,
+            "parseOptions": ObjParseOptions.from_dict(obj["parseOptions"]) if obj.get("parseOptions") is not None else None,
             "text": obj.get("text")
         })
         return _obj

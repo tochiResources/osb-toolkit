@@ -9,7 +9,7 @@ import moe.tochi.osbtk.client.runtime.Animation;
 import moe.tochi.osbtk.client.runtime.Layer;
 import moe.tochi.osbtk.client.runtime.Sample;
 import moe.tochi.osbtk.client.runtime.Sprite;
-import moe.tochi.osbtk.model.ExportSettingsInput;
+import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.FrameIndexResult;
 import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
@@ -48,7 +48,7 @@ public final class AnimationsAndSamples {
                     Sample sample = foreground.createSample("audio/hit.wav", 500.0, 80.0);
                     SampleInfo sampleInfo = sample.info();
                     sample.setExclude(false);
-                    String sampleLine = sample.writeOsb(new ExportSettingsInput().numberPrecision(2));
+                    String sampleLine = sample.writeOsb(new ExportSettings().numberPrecision(2));
                     Sample sample2 = sample.create("audio/hit.wav", 750.0, 70.0, "Foreground");
                     List<Boolean> guards =
                             List.of(

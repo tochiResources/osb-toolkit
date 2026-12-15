@@ -21,8 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.TimelineContextInput;
-import moe.tochi.osbtk.model.WorldInput;
+import moe.tochi.osbtk.model.TimelineContext;
+import moe.tochi.osbtk.model.World;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -56,17 +56,17 @@ public class WorldAddTimelineRequest {
   public static final String SERIALIZED_NAME_TIMELINE = "timeline";
   @SerializedName(SERIALIZED_NAME_TIMELINE)
   @javax.annotation.Nonnull
-  private TimelineContextInput timeline;
+  private TimelineContext timeline;
 
   public static final String SERIALIZED_NAME_WORLD = "world";
   @SerializedName(SERIALIZED_NAME_WORLD)
   @javax.annotation.Nonnull
-  private WorldInput world;
+  private World world;
 
   public WorldAddTimelineRequest() {
   }
 
-  public WorldAddTimelineRequest timeline(@javax.annotation.Nonnull TimelineContextInput timeline) {
+  public WorldAddTimelineRequest timeline(@javax.annotation.Nonnull TimelineContext timeline) {
     this.timeline = timeline;
     return this;
   }
@@ -76,16 +76,16 @@ public class WorldAddTimelineRequest {
    * @return timeline
    */
   @javax.annotation.Nonnull
-  public TimelineContextInput getTimeline() {
+  public TimelineContext getTimeline() {
     return timeline;
   }
 
-  public void setTimeline(@javax.annotation.Nonnull TimelineContextInput timeline) {
+  public void setTimeline(@javax.annotation.Nonnull TimelineContext timeline) {
     this.timeline = timeline;
   }
 
 
-  public WorldAddTimelineRequest world(@javax.annotation.Nonnull WorldInput world) {
+  public WorldAddTimelineRequest world(@javax.annotation.Nonnull World world) {
     this.world = world;
     return this;
   }
@@ -95,11 +95,11 @@ public class WorldAddTimelineRequest {
    * @return world
    */
   @javax.annotation.Nonnull
-  public WorldInput getWorld() {
+  public World getWorld() {
     return world;
   }
 
-  public void setWorld(@javax.annotation.Nonnull WorldInput world) {
+  public void setWorld(@javax.annotation.Nonnull World world) {
     this.world = world;
   }
 
@@ -182,9 +182,9 @@ public class WorldAddTimelineRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `timeline`
-      TimelineContextInput.validateJsonElement(jsonObj.get("timeline"));
+      TimelineContext.validateJsonElement(jsonObj.get("timeline"));
       // validate the required field `world`
-      WorldInput.validateJsonElement(jsonObj.get("world"));
+      World.validateJsonElement(jsonObj.get("world"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

@@ -46,7 +46,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="mapset">The target mapset name (defaults to the active mapset)..</param>
         /// <param name="select">Whether to select the newly assigned difficulty (default &#x60;true&#x60;)..</param>
         /// <param name="timeline">The timeline to update. (required).</param>
-        public TimelineContextAssignDifficultyRequest(Beatmap beatmap = default, string mapset = default, bool? select = default, TimelineContextInput timeline = default)
+        public TimelineContextAssignDifficultyRequest(Beatmap beatmap = default, string mapset = default, bool? select = default, TimelineContext timeline = default)
         {
             // to ensure "beatmap" is required (not null)
             if (beatmap == null)
@@ -90,7 +90,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The timeline to update.</value>
         [DataMember(Name = "timeline", IsRequired = true, EmitDefaultValue = true)]
-        public TimelineContextInput Timeline { get; set; }
+        public TimelineContext Timeline { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

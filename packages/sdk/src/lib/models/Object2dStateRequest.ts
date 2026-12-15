@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Node2dInput } from './Node2dInput';
+import type { Node2d } from './Node2d';
 import {
-    Node2dInputFromJSON,
-    Node2dInputFromJSONTyped,
-    Node2dInputToJSON,
-    Node2dInputToJSONTyped,
-} from './Node2dInput';
+    Node2dFromJSON,
+    Node2dFromJSONTyped,
+    Node2dToJSON,
+    Node2dToJSONTyped,
+} from './Node2d';
 
 /**
  * A request to sample a 2D node.
@@ -30,7 +30,7 @@ export interface Object2dStateRequest {
     /**
      * The node to sample.
      */
-    node: Node2dInput;
+    node: Node2d;
     /**
      * The sample time in milliseconds.
      */
@@ -62,7 +62,7 @@ export function Object2dStateRequestFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
         
-        'node': Node2dInputFromJSON(json['node']),
+        'node': Node2dFromJSON(json['node']),
         'time': json['time'],
     };
 }
@@ -84,7 +84,7 @@ export function Object2dStateRequestToJSONTyped(value?: Object2dStateRequest | n
 
     return {
         
-        'node': Node2dInputToJSON(value['node']),
+        'node': Node2dToJSON(value['node']),
         'time': value['time'],
     };
 }

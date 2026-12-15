@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ExportSettingsInput } from './ExportSettingsInput';
+import type { ExportSettings } from './ExportSettings';
 import {
-    ExportSettingsInputFromJSON,
-    ExportSettingsInputFromJSONTyped,
-    ExportSettingsInputToJSON,
-    ExportSettingsInputToJSONTyped,
-} from './ExportSettingsInput';
+    ExportSettingsFromJSON,
+    ExportSettingsFromJSONTyped,
+    ExportSettingsToJSON,
+    ExportSettingsToJSONTyped,
+} from './ExportSettings';
 import type { Storyboard } from './Storyboard';
 import {
     StoryboardFromJSON,
@@ -37,7 +37,7 @@ export interface ExportStoryboardRequest {
     /**
      * Optional writer/export settings.
      */
-    exportSettings?: ExportSettingsInput | null;
+    exportSettings?: ExportSettings | null;
     /**
      * The storyboard model to export.
      */
@@ -68,7 +68,7 @@ export function ExportStoryboardRequestFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
-        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsInputFromJSON(json['exportSettings']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromJSON(json['exportSettings']),
         'storyboard': StoryboardFromJSON(json['storyboard']),
     };
 }
@@ -90,7 +90,7 @@ export function ExportStoryboardRequestToJSONTyped(value?: ExportStoryboardReque
 
     return {
         
-        'exportSettings': ExportSettingsInputToJSON(value['exportSettings']),
+        'exportSettings': ExportSettingsToJSON(value['exportSettings']),
         'storyboard': StoryboardToJSON(value['storyboard']),
     };
 }

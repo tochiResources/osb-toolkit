@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool
 from typing import Any, ClassVar, Dict, List, Optional
-from osbtk.models.mapset_input import MapsetInput
-from osbtk.models.timeline_context_input import TimelineContextInput
+from osbtk.models.mapset import Mapset
+from osbtk.models.timeline_context import TimelineContext
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,9 +29,9 @@ class TimelineContextAssignMapsetRequest(BaseModel):
     """
     Wire request for `TimelineContext.assignMapset` with its payload fields.
     """ # noqa: E501
-    mapset: MapsetInput = Field(description="The mapset to assign (replaces a same-named mapset).")
+    mapset: Mapset = Field(description="The mapset to assign (replaces a same-named mapset).")
     select: Optional[StrictBool] = Field(default=None, description="Whether to select the newly assigned mapset (default `true`).")
-    timeline: TimelineContextInput = Field(description="The timeline to update.")
+    timeline: TimelineContext = Field(description="The timeline to update.")
     __properties: ClassVar[List[str]] = ["mapset", "select", "timeline"]
 
     model_config = ConfigDict(
@@ -96,9 +96,9 @@ class TimelineContextAssignMapsetRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "mapset": MapsetInput.from_dict(obj["mapset"]) if obj.get("mapset") is not None else None,
+            "mapset": Mapset.from_dict(obj["mapset"]) if obj.get("mapset") is not None else None,
             "select": obj.get("select"),
-            "timeline": TimelineContextInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
+            "timeline": TimelineContext.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
         })
         return _obj
 

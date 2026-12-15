@@ -38,9 +38,9 @@ import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.LayerHandleRequest;
 import moe.tochi.osbtk.model.Line3dCreateRequest;
 import moe.tochi.osbtk.model.LoadBeatmapResult;
-import moe.tochi.osbtk.model.MapsetInput;
+import moe.tochi.osbtk.model.Mapset;
 import moe.tochi.osbtk.model.Mesh3dCreateRequest;
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.OptionalWorldResult;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
@@ -48,10 +48,10 @@ import moe.tochi.osbtk.model.PathRequest;
 import moe.tochi.osbtk.model.RandomIntRequest;
 import moe.tochi.osbtk.model.RandomRequest;
 import moe.tochi.osbtk.model.RandomSeedRequest;
+import moe.tochi.osbtk.model.Scene;
 import moe.tochi.osbtk.model.SceneCameraValue;
 import moe.tochi.osbtk.model.SceneCreateRequest;
 import moe.tochi.osbtk.model.SceneGenerateRequest;
-import moe.tochi.osbtk.model.SceneInput;
 import moe.tochi.osbtk.model.SceneKind;
 import moe.tochi.osbtk.model.SceneListResult;
 import moe.tochi.osbtk.model.SceneNodeValue;
@@ -59,15 +59,15 @@ import moe.tochi.osbtk.model.SeedResult;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TextRequest;
 import moe.tochi.osbtk.model.TimeRequest;
+import moe.tochi.osbtk.model.TimelineContext;
 import moe.tochi.osbtk.model.TimelineContextInfo;
-import moe.tochi.osbtk.model.TimelineContextInput;
 import moe.tochi.osbtk.model.TimingPointsResult;
 import moe.tochi.osbtk.model.TimingTickSpanRequest;
 import moe.tochi.osbtk.model.TimingTicksResult;
 import moe.tochi.osbtk.model.Triangle3dCreateRequest;
+import moe.tochi.osbtk.model.World;
 import moe.tochi.osbtk.model.WorldCreateRequest;
-import moe.tochi.osbtk.model.WorldInput;
-import moe.tochi.osbtk.model.WorldSpaceInput;
+import moe.tochi.osbtk.model.WorldSpace;
 import moe.tochi.osbtk.client.BeatmapNameOptions;
 import moe.tochi.osbtk.client.FftFrequencyOptions;
 import moe.tochi.osbtk.client.GeneratorAssignDifficultyOptions;
@@ -92,7 +92,7 @@ import moe.tochi.osbtk.client.RandomOptions;
 import moe.tochi.osbtk.client.RandomSeedOptions;
 import moe.tochi.osbtk.client.SceneCreateOptions;
 import moe.tochi.osbtk.client.SceneGenerateOptions;
-import moe.tochi.osbtk.client.TextOptions;
+import moe.tochi.osbtk.client.TextRequestOptions;
 import moe.tochi.osbtk.client.TimeOptions;
 import moe.tochi.osbtk.client.TimingTickSpanOptions;
 import moe.tochi.osbtk.client.Triangle3dCreateOptions;
@@ -361,7 +361,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated timeline context information
      */
-    public moe.tochi.osbtk.model.TimelineContextInfo assignMapset(MapsetInput mapset) throws ApiException {
+    public moe.tochi.osbtk.model.TimelineContextInfo assignMapset(Mapset mapset) throws ApiException {
         return assignMapset(GeneratorAssignMapsetOptions.builder().mapset(mapset).build());
     }
 
@@ -373,7 +373,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated timeline context information
      */
-    public moe.tochi.osbtk.model.TimelineContextInfo assignMapset(MapsetInput mapset, Boolean select) throws ApiException {
+    public moe.tochi.osbtk.model.TimelineContextInfo assignMapset(Mapset mapset, Boolean select) throws ApiException {
         return assignMapset(GeneratorAssignMapsetOptions.builder().mapset(mapset).select(select).build());
     }
 
@@ -386,7 +386,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated timeline context information
      */
-    public moe.tochi.osbtk.model.TimelineContextInfo assignMapset(MapsetInput mapset, Boolean select, Integer timeline) throws ApiException {
+    public moe.tochi.osbtk.model.TimelineContextInfo assignMapset(Mapset mapset, Boolean select, Integer timeline) throws ApiException {
         return assignMapset(GeneratorAssignMapsetOptions.builder().mapset(mapset).select(select).timeline(timeline).build());
     }
 
@@ -764,7 +764,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d createLine(String texturePath) throws ApiException {
         return createLine(Line3dCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -776,7 +776,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath, List<Double> bitmapSize) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d createLine(String texturePath, List<Double> bitmapSize) throws ApiException {
         return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
     }
 
@@ -789,7 +789,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d createLine(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
         return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).build());
     }
 
@@ -803,7 +803,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createLine(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d createLine(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
         return createLine(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).origin(origin).build());
     }
 
@@ -814,7 +814,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createLine(Line3dCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d createLine(Line3dCreateOptions options) throws ApiException {
         return api.createLine(new Line3dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
@@ -827,7 +827,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput createMesh() throws ApiException {
+    public moe.tochi.osbtk.model.Node3d createMesh() throws ApiException {
         return createMesh(Mesh3dCreateOptions.builder().build());
     }
 
@@ -838,7 +838,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput createMesh(String name) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d createMesh(String name) throws ApiException {
         return createMesh(Mesh3dCreateOptions.builder().name(name).build());
     }
 
@@ -849,7 +849,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput createMesh(Mesh3dCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d createMesh(Mesh3dCreateOptions options) throws ApiException {
         return api.createMesh(new Mesh3dCreateRequest()
             .name(options.name));
     }
@@ -911,7 +911,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return An empty scene value
      */
-    public moe.tochi.osbtk.model.SceneInput createScene(SceneKind kind) throws ApiException {
+    public moe.tochi.osbtk.model.Scene createScene(SceneKind kind) throws ApiException {
         return createScene(SceneCreateOptions.builder().kind(kind).build());
     }
 
@@ -923,7 +923,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return An empty scene value
      */
-    public moe.tochi.osbtk.model.SceneInput createScene(SceneKind kind, Long index) throws ApiException {
+    public moe.tochi.osbtk.model.Scene createScene(SceneKind kind, Long index) throws ApiException {
         return createScene(SceneCreateOptions.builder().kind(kind).index(index).build());
     }
 
@@ -936,7 +936,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return An empty scene value
      */
-    public moe.tochi.osbtk.model.SceneInput createScene(SceneKind kind, Long index, String name) throws ApiException {
+    public moe.tochi.osbtk.model.Scene createScene(SceneKind kind, Long index, String name) throws ApiException {
         return createScene(SceneCreateOptions.builder().kind(kind).index(index).name(name).build());
     }
 
@@ -947,7 +947,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return An empty scene value
      */
-    public moe.tochi.osbtk.model.SceneInput createScene(SceneCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Scene createScene(SceneCreateOptions options) throws ApiException {
         return api.createScene(new SceneCreateRequest()
             .index(options.index)
             .kind(options.kind)
@@ -1046,7 +1046,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The new timeline context
      */
-    public moe.tochi.osbtk.model.TimelineContextInput createTimeline() throws ApiException {
+    public moe.tochi.osbtk.model.TimelineContext createTimeline() throws ApiException {
         return createTimeline(GeneratorTimelineCreateOptions.builder().build());
     }
 
@@ -1057,7 +1057,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The new timeline context
      */
-    public moe.tochi.osbtk.model.TimelineContextInput createTimeline(Long index) throws ApiException {
+    public moe.tochi.osbtk.model.TimelineContext createTimeline(Long index) throws ApiException {
         return createTimeline(GeneratorTimelineCreateOptions.builder().index(index).build());
     }
 
@@ -1069,7 +1069,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The new timeline context
      */
-    public moe.tochi.osbtk.model.TimelineContextInput createTimeline(Long index, String name) throws ApiException {
+    public moe.tochi.osbtk.model.TimelineContext createTimeline(Long index, String name) throws ApiException {
         return createTimeline(GeneratorTimelineCreateOptions.builder().index(index).name(name).build());
     }
 
@@ -1080,7 +1080,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The new timeline context
      */
-    public moe.tochi.osbtk.model.TimelineContextInput createTimeline(GeneratorTimelineCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.TimelineContext createTimeline(GeneratorTimelineCreateOptions options) throws ApiException {
         return api.createTimeline(new GeneratorTimelineCreateRequest()
             .index(options.index)
             .name(options.name));
@@ -1093,7 +1093,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D triangle node
      */
-    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d createTriangle(String texturePath) throws ApiException {
         return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -1105,7 +1105,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D triangle node
      */
-    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath, List<Double> bitmapSize) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d createTriangle(String texturePath, List<Double> bitmapSize) throws ApiException {
         return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
     }
 
@@ -1118,7 +1118,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D triangle node
      */
-    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d createTriangle(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
         return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).build());
     }
 
@@ -1132,7 +1132,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D triangle node
      */
-    public moe.tochi.osbtk.model.Node3dInput createTriangle(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d createTriangle(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
         return createTriangle(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).origin(origin).build());
     }
 
@@ -1143,7 +1143,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A new 3D triangle node
      */
-    public moe.tochi.osbtk.model.Node3dInput createTriangle(Triangle3dCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d createTriangle(Triangle3dCreateOptions options) throws ApiException {
         return api.createTriangle(new Triangle3dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
@@ -1156,7 +1156,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.WorldInput createWorld() throws ApiException {
+    public moe.tochi.osbtk.model.World createWorld() throws ApiException {
         return createWorld(WorldCreateOptions.builder().build());
     }
 
@@ -1167,7 +1167,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.WorldInput createWorld(SceneKind kind) throws ApiException {
+    public moe.tochi.osbtk.model.World createWorld(SceneKind kind) throws ApiException {
         return createWorld(WorldCreateOptions.builder().kind(kind).build());
     }
 
@@ -1179,7 +1179,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.WorldInput createWorld(SceneKind kind, String name) throws ApiException {
+    public moe.tochi.osbtk.model.World createWorld(SceneKind kind, String name) throws ApiException {
         return createWorld(WorldCreateOptions.builder().kind(kind).name(name).build());
     }
 
@@ -1192,7 +1192,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.WorldInput createWorld(SceneKind kind, String name, WorldSpaceInput space) throws ApiException {
+    public moe.tochi.osbtk.model.World createWorld(SceneKind kind, String name, WorldSpace space) throws ApiException {
         return createWorld(WorldCreateOptions.builder().kind(kind).name(name).space(space).build());
     }
 
@@ -1203,7 +1203,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.WorldInput createWorld(WorldCreateOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.World createWorld(WorldCreateOptions options) throws ApiException {
         return api.createWorld(new WorldCreateRequest()
             .kind(options.kind)
             .name(options.name)
@@ -1226,7 +1226,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The baked storyboard model
      */
-    public moe.tochi.osbtk.model.Storyboard generateScene(SceneInput scene) throws ApiException {
+    public moe.tochi.osbtk.model.Storyboard generateScene(Scene scene) throws ApiException {
         return generateScene(SceneGenerateOptions.builder().scene(scene).build());
     }
 
@@ -1587,7 +1587,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching line node
      */
-    public moe.tochi.osbtk.model.Node3dInput getLine(int index) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d getLine(int index) throws ApiException {
         return api.getLine(new GeneratorObjectRequest().index(index));
     }
 
@@ -1598,7 +1598,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching line node
      */
-    public moe.tochi.osbtk.model.Node3dInput getLine(String name) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d getLine(String name) throws ApiException {
         return api.getLine(new GeneratorObjectRequest().name(name));
     }
 
@@ -1632,7 +1632,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput getMesh(int index) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d getMesh(int index) throws ApiException {
         return api.getMesh(new GeneratorObjectRequest().index(index));
     }
 
@@ -1643,7 +1643,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput getMesh(String name) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d getMesh(String name) throws ApiException {
         return api.getMesh(new GeneratorObjectRequest().name(name));
     }
 
@@ -1677,7 +1677,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching scene value
      */
-    public moe.tochi.osbtk.model.SceneInput getScene(int index) throws ApiException {
+    public moe.tochi.osbtk.model.Scene getScene(int index) throws ApiException {
         return api.getScene(new GeneratorObjectRequest().index(index));
     }
 
@@ -1688,7 +1688,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching scene value
      */
-    public moe.tochi.osbtk.model.SceneInput getScene(String name) throws ApiException {
+    public moe.tochi.osbtk.model.Scene getScene(String name) throws ApiException {
         return api.getScene(new GeneratorObjectRequest().name(name));
     }
 
@@ -1723,7 +1723,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching triangle node
      */
-    public moe.tochi.osbtk.model.Node3dInput getTriangle(int index) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d getTriangle(int index) throws ApiException {
         return api.getTriangle(new GeneratorObjectRequest().index(index));
     }
 
@@ -1734,7 +1734,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The matching triangle node
      */
-    public moe.tochi.osbtk.model.Node3dInput getTriangle(String name) throws ApiException {
+    public moe.tochi.osbtk.model.Node3d getTriangle(String name) throws ApiException {
         return api.getTriangle(new GeneratorObjectRequest().name(name));
     }
 
@@ -1755,7 +1755,7 @@ public abstract class Generator implements AutoCloseable {
      * @return The sprite count after import
      */
     public int importOsb(String text) throws ApiException {
-        return importOsb(TextOptions.builder().text(text).build());
+        return importOsb(TextRequestOptions.builder().text(text).build());
     }
 
     /**
@@ -1765,7 +1765,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The sprite count after import
      */
-    public int importOsb(TextOptions options) throws ApiException {
+    public int importOsb(TextRequestOptions options) throws ApiException {
         return api.importOsb(new TextRequest()
             .text(options.text)).getSpriteCount();
     }
@@ -1824,7 +1824,7 @@ public abstract class Generator implements AutoCloseable {
      * @return A summary of the loaded beatmap
      */
     public moe.tochi.osbtk.model.LoadBeatmapResult loadBeatmap(String text) throws ApiException {
-        return loadBeatmap(TextOptions.builder().text(text).build());
+        return loadBeatmap(TextRequestOptions.builder().text(text).build());
     }
 
     /**
@@ -1834,7 +1834,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return A summary of the loaded beatmap
      */
-    public moe.tochi.osbtk.model.LoadBeatmapResult loadBeatmap(TextOptions options) throws ApiException {
+    public moe.tochi.osbtk.model.LoadBeatmapResult loadBeatmap(TextRequestOptions options) throws ApiException {
         return api.loadBeatmap(new TextRequest()
             .text(options.text));
     }
@@ -1891,7 +1891,7 @@ public abstract class Generator implements AutoCloseable {
      * @param text The text payload.
      */
     public void log(String text) throws ApiException {
-        log(TextOptions.builder().text(text).build());
+        log(TextRequestOptions.builder().text(text).build());
     }
 
     /**
@@ -1899,7 +1899,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      */
-    public void log(TextOptions options) throws ApiException {
+    public void log(TextRequestOptions options) throws ApiException {
         api.log(new TextRequest()
             .text(options.text));
     }
@@ -2219,7 +2219,7 @@ public abstract class Generator implements AutoCloseable {
      * @param text The text payload.
      */
     public void setLog(String text) throws ApiException {
-        setLog(TextOptions.builder().text(text).build());
+        setLog(TextRequestOptions.builder().text(text).build());
     }
 
     /**
@@ -2227,7 +2227,7 @@ public abstract class Generator implements AutoCloseable {
      *
      * @param options A request carrying a block of text (an effect script, `.osu` or `.osb`).
      */
-    public void setLog(TextOptions options) throws ApiException {
+    public void setLog(TextRequestOptions options) throws ApiException {
         api.setLog(new TextRequest()
             .text(options.text));
     }

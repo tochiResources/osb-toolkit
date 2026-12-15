@@ -171,7 +171,7 @@ Run an easing forward over the first half and backward over the second.
 Evaluate a piecewise easing remap defined by segments.
 
 ```ts
-static remapEasing(segments: EasingSegmentInput[], t: number): number
+static remapEasing(segments: EasingSegment[], t: number): number
 static remapEasing(options: EasingRemapEasingOptions): number
 ```
 
@@ -181,7 +181,7 @@ Evaluate a piecewise easing remap defined by segments.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `segments` | `EasingSegmentInput[]` | yes | The piecewise remap segments. |
+| `segments` | `EasingSegment[]` | yes | The piecewise remap segments. |
 | `t` | `number` | yes | The normalized time. |
 
 ### `repeatEasing`

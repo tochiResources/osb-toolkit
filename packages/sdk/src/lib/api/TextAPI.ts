@@ -14,10 +14,10 @@
 
 import * as runtime from '../runtime';
 import {
-    type Node3dInput,
-    Node3dInputFromJSON,
-    Node3dInputToJSON,
-} from '../models/Node3dInput';
+    type Node3d,
+    Node3dFromJSON,
+    Node3dToJSON,
+} from '../models/Node3d';
 import {
     type TextLayoutRequest,
     TextLayoutRequestFromJSON,
@@ -130,18 +130,18 @@ export class TextAPI extends runtime.BaseAPI {
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      */
-    protected async _planeRaw(requestParameters: ApiTextAPIPlaneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _planeRaw(requestParameters: ApiTextAPIPlaneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._planeRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      */
-    async plane(textLayoutRequest: TextLayoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async plane(textLayoutRequest: TextLayoutRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._planeRaw({ textLayoutRequest: textLayoutRequest }, initOverrides);
         return await response.value();
     }

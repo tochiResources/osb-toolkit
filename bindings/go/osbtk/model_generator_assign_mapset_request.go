@@ -22,7 +22,7 @@ var _ MappedNullable = &GeneratorAssignMapsetRequest{}
 // GeneratorAssignMapsetRequest A generator runtime mapset assignment request.
 type GeneratorAssignMapsetRequest struct {
 	// The mapset to assign.
-	Mapset MapsetInput `json:"mapset"`
+	Mapset Mapset `json:"mapset"`
 	// Whether to activate the mapset (default `true`).
 	Select NullableBool `json:"select,omitempty"`
 	// The target timeline index (defaults to the active timeline).
@@ -35,7 +35,7 @@ type _GeneratorAssignMapsetRequest GeneratorAssignMapsetRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewGeneratorAssignMapsetRequest(mapset MapsetInput) *GeneratorAssignMapsetRequest {
+func NewGeneratorAssignMapsetRequest(mapset Mapset) *GeneratorAssignMapsetRequest {
 	this := GeneratorAssignMapsetRequest{}
 	this.Mapset = mapset
 	return &this
@@ -50,9 +50,9 @@ func NewGeneratorAssignMapsetRequestWithDefaults() *GeneratorAssignMapsetRequest
 }
 
 // GetMapset returns the Mapset field value
-func (o *GeneratorAssignMapsetRequest) GetMapset() MapsetInput {
+func (o *GeneratorAssignMapsetRequest) GetMapset() Mapset {
 	if o == nil {
-		var ret MapsetInput
+		var ret Mapset
 		return ret
 	}
 
@@ -61,7 +61,7 @@ func (o *GeneratorAssignMapsetRequest) GetMapset() MapsetInput {
 
 // GetMapsetOk returns a tuple with the Mapset field value
 // and a boolean to check if the value has been set.
-func (o *GeneratorAssignMapsetRequest) GetMapsetOk() (*MapsetInput, bool) {
+func (o *GeneratorAssignMapsetRequest) GetMapsetOk() (*Mapset, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -69,7 +69,7 @@ func (o *GeneratorAssignMapsetRequest) GetMapsetOk() (*MapsetInput, bool) {
 }
 
 // SetMapset sets field value
-func (o *GeneratorAssignMapsetRequest) SetMapset(v MapsetInput) {
+func (o *GeneratorAssignMapsetRequest) SetMapset(v Mapset) {
 	o.Mapset = v
 }
 

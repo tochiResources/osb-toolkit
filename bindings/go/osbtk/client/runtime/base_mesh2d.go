@@ -21,7 +21,7 @@ func (c mesh2dBase) api() *osbtk.Mesh2dService {
 // options: Create a 2D mesh node with optional texture, origin and bitmap size.
 //
 // returns: A new 2D mesh node
-func (c mesh2dBase) Create(ctx context.Context, options osbClient.Mesh2dCreateOptions) (*osbtk.Node2dInput, *http.Response, error) {
+func (c mesh2dBase) Create(ctx context.Context, options osbClient.Mesh2dCreateOptions) (*osbtk.Node2d, *http.Response, error) {
 	body := osbtk.NewMesh2dCreateRequest()
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)

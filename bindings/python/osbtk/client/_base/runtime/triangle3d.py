@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from ....api.triangle3d_api import Triangle3dAPI
-from ....models.node3d_input import Node3dInput
+from ....models.node3d import Node3d
 from ....models.triangle3d_create_request import Triangle3dCreateRequest
 from ...options import Triangle3dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
@@ -23,7 +23,7 @@ class Triangle3d:
 
     @overload
     @classmethod
-    def create(cls, texturePath: str) -> Node3dInput:
+    def create(cls, texturePath: str) -> Node3d:
         """Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Args:
@@ -36,7 +36,7 @@ class Triangle3d:
 
     @overload
     @classmethod
-    def create(cls, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
+    def create(cls, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3d:
         """Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Args:
@@ -50,7 +50,7 @@ class Triangle3d:
 
     @overload
     @classmethod
-    def create(cls, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3dInput:
+    def create(cls, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3d:
         """Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Args:
@@ -65,7 +65,7 @@ class Triangle3d:
 
     @overload
     @classmethod
-    def create(cls, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3dInput:
+    def create(cls, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3d:
         """Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Args:
@@ -81,7 +81,7 @@ class Triangle3d:
 
     @overload
     @classmethod
-    def create(cls, options: Triangle3dCreateOptions) -> Node3dInput:
+    def create(cls, options: Triangle3dCreateOptions) -> Node3d:
         """Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Args:
@@ -93,7 +93,7 @@ class Triangle3d:
         ...
 
     @classmethod
-    def create(cls, *args: object, **kwargs: object) -> Node3dInput:
+    def create(cls, *args: object, **kwargs: object) -> Node3d:
         """Create a 3D triangle node with optional texture, origin and bitmap size.
 
         Returns:

@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../runtime';
 import type { Triangle2dAPI } from '../../../api/Triangle2dAPI';
-import type { Node2dInput } from '../../../models/Node2dInput';
+import type { Node2d } from '../../../models/Node2d';
 import type { OsbOrigin } from '../../../models/OsbOrigin';
 import type { Triangle2dCreateOptions } from '../../options';
 import { isTriangle2dCreateOptions } from '../../options';
@@ -26,7 +26,7 @@ export class Triangle2d {
      *
      * @returns A new 2D triangle node
      */
-    static async create(texturePath: string): Promise<Node2dInput>;
+    static async create(texturePath: string): Promise<Node2d>;
     /**
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
@@ -35,7 +35,7 @@ export class Triangle2d {
      *
      * @returns A new 2D triangle node
      */
-    static async create(texturePath: string, bitmapSize: number[] | null): Promise<Node2dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null): Promise<Node2d>;
     /**
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
@@ -45,7 +45,7 @@ export class Triangle2d {
      *
      * @returns A new 2D triangle node
      */
-    static async create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Node2dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Node2d>;
     /**
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
@@ -53,7 +53,7 @@ export class Triangle2d {
      *
      * @returns A new 2D triangle node
      */
-    static async create(options: Triangle2dCreateOptions): Promise<Node2dInput>;
+    static async create(options: Triangle2dCreateOptions): Promise<Node2d>;
     /**
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
@@ -61,7 +61,7 @@ export class Triangle2d {
      *
      * @returns A new 2D triangle node
      */
-    static async create(optionsOrTexturePath?: Triangle2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null): Promise<Node2dInput> {
+    static async create(optionsOrTexturePath?: Triangle2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null): Promise<Node2d> {
         const options: Triangle2dCreateOptions = isTriangle2dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin } as Triangle2dCreateOptions);

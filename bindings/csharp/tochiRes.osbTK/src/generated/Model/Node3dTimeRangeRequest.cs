@@ -43,7 +43,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="Node3dTimeRangeRequest" /> class.
         /// </summary>
         /// <param name="node">The node to inspect. (required).</param>
-        public Node3dTimeRangeRequest(Node3dInput node = default)
+        public Node3dTimeRangeRequest(Node3d node = default)
         {
             // to ensure "node" is required (not null)
             if (node == null)
@@ -58,7 +58,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The node to inspect.</value>
         [DataMember(Name = "node", IsRequired = true, EmitDefaultValue = true)]
-        public Node3dInput Node { get; set; }
+        public Node3d Node { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

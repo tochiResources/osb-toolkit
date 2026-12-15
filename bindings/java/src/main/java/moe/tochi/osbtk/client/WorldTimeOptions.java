@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.WorldInput;
+import moe.tochi.osbtk.model.World;
 import java.util.List;
 
 /**
@@ -14,7 +14,7 @@ public final class WorldTimeOptions {
     /**
      * The world to inspect.
      */
-    public final WorldInput world;
+    public final World world;
 
     private WorldTimeOptions(Builder builder) {
         this.time = builder.time;
@@ -35,7 +35,7 @@ public final class WorldTimeOptions {
      */
     public static final class Builder {
         private Double time;
-        private WorldInput world;
+        private World world;
 
         /**
          * The query time in milliseconds (any time when omitted).
@@ -48,7 +48,7 @@ public final class WorldTimeOptions {
         /**
          * The world to inspect.
          */
-        public Builder world(WorldInput value) {
+        public Builder world(World value) {
             this.world = value;
             return this;
         }

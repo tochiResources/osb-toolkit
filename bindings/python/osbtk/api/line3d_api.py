@@ -17,7 +17,7 @@ from typing_extensions import Annotated
 
 from osbtk.models.line3d_create_request import Line3dCreateRequest
 from osbtk.models.line3d_ex_create_request import Line3dExCreateRequest
-from osbtk.models.node3d_input import Node3dInput
+from osbtk.models.node3d import Node3d
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse
@@ -53,7 +53,7 @@ class Line3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Create a 3D line node referencing a line texture with optional origin and bitmap size.
@@ -91,7 +91,7 @@ class Line3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -120,7 +120,7 @@ class Line3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Create a 3D line node referencing a line texture with optional origin and bitmap size.
@@ -158,7 +158,7 @@ class Line3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -225,7 +225,7 @@ class Line3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -326,7 +326,7 @@ class Line3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Create an extended 3D line node with separate cap, edge and thickness settings.
@@ -364,7 +364,7 @@ class Line3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -393,7 +393,7 @@ class Line3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Create an extended 3D line node with separate cap, edge and thickness settings.
@@ -431,7 +431,7 @@ class Line3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -498,7 +498,7 @@ class Line3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,

@@ -19,15 +19,12 @@ pub struct WorldAddCameraRequest {
     pub camera: Box<models::SceneCameraValue>,
     /// The world to update.
     #[serde(rename = "world")]
-    pub world: Box<models::WorldInput>,
+    pub world: Box<models::World>,
 }
 
 impl WorldAddCameraRequest {
     /// Wire request for `World.addCamera` with its payload fields.
-    pub fn new(
-        camera: models::SceneCameraValue,
-        world: models::WorldInput,
-    ) -> WorldAddCameraRequest {
+    pub fn new(camera: models::SceneCameraValue, world: models::World) -> WorldAddCameraRequest {
         WorldAddCameraRequest {
             camera: Box::new(camera),
             world: Box::new(world),

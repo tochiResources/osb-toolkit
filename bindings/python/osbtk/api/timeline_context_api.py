@@ -16,13 +16,13 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from osbtk.models.optional_beatmap_result import OptionalBeatmapResult
+from osbtk.models.timeline_context import TimelineContext
 from osbtk.models.timeline_context_add_camera_request import TimelineContextAddCameraRequest
 from osbtk.models.timeline_context_add_scene_request import TimelineContextAddSceneRequest
 from osbtk.models.timeline_context_assign_difficulty_request import TimelineContextAssignDifficultyRequest
 from osbtk.models.timeline_context_assign_mapset_request import TimelineContextAssignMapsetRequest
 from osbtk.models.timeline_context_create_request import TimelineContextCreateRequest
 from osbtk.models.timeline_context_info import TimelineContextInfo
-from osbtk.models.timeline_context_input import TimelineContextInput
 from osbtk.models.timeline_context_request import TimelineContextRequest
 from osbtk.models.timeline_context_select_difficulty_request import TimelineContextSelectDifficultyRequest
 from osbtk.models.timeline_context_select_mapset_request import TimelineContextSelectMapsetRequest
@@ -335,7 +335,7 @@ class TimelineContextAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TimelineContextInput:
+    ) -> TimelineContext:
         """Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
 
         Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
@@ -373,7 +373,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -402,7 +402,7 @@ class TimelineContextAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TimelineContextInput]:
+    ) -> ApiResponse[TimelineContext]:
         """Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
 
         Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
@@ -440,7 +440,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -507,7 +507,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -608,7 +608,7 @@ class TimelineContextAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TimelineContextInput:
+    ) -> TimelineContext:
         """Add a scene to a timeline context; scenes may belong to worlds and timelines.
 
         Add a scene to a timeline context; scenes may belong to worlds and timelines.
@@ -646,7 +646,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -675,7 +675,7 @@ class TimelineContextAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TimelineContextInput]:
+    ) -> ApiResponse[TimelineContext]:
         """Add a scene to a timeline context; scenes may belong to worlds and timelines.
 
         Add a scene to a timeline context; scenes may belong to worlds and timelines.
@@ -713,7 +713,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -780,7 +780,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -881,7 +881,7 @@ class TimelineContextAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TimelineContextInput:
+    ) -> TimelineContext:
         """Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
 
         Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
@@ -919,7 +919,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -948,7 +948,7 @@ class TimelineContextAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TimelineContextInput]:
+    ) -> ApiResponse[TimelineContext]:
         """Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
 
         Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
@@ -986,7 +986,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1053,7 +1053,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1154,7 +1154,7 @@ class TimelineContextAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TimelineContextInput:
+    ) -> TimelineContext:
         """Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
 
         Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
@@ -1192,7 +1192,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1221,7 +1221,7 @@ class TimelineContextAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TimelineContextInput]:
+    ) -> ApiResponse[TimelineContext]:
         """Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
 
         Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
@@ -1259,7 +1259,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1326,7 +1326,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1700,7 +1700,7 @@ class TimelineContextAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TimelineContextInput:
+    ) -> TimelineContext:
         """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
 
         Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
@@ -1738,7 +1738,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1767,7 +1767,7 @@ class TimelineContextAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TimelineContextInput]:
+    ) -> ApiResponse[TimelineContext]:
         """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
 
         Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
@@ -1805,7 +1805,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1872,7 +1872,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1973,7 +1973,7 @@ class TimelineContextAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TimelineContextInput:
+    ) -> TimelineContext:
         """Switch a timeline's active .osu difficulty by name.
 
         Switch a timeline's active .osu difficulty by name.
@@ -2011,7 +2011,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2040,7 +2040,7 @@ class TimelineContextAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TimelineContextInput]:
+    ) -> ApiResponse[TimelineContext]:
         """Switch a timeline's active .osu difficulty by name.
 
         Switch a timeline's active .osu difficulty by name.
@@ -2078,7 +2078,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2145,7 +2145,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2246,7 +2246,7 @@ class TimelineContextAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TimelineContextInput:
+    ) -> TimelineContext:
         """Switch a timeline's active mapset by name.
 
         Switch a timeline's active mapset by name.
@@ -2284,7 +2284,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2313,7 +2313,7 @@ class TimelineContextAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TimelineContextInput]:
+    ) -> ApiResponse[TimelineContext]:
         """Switch a timeline's active mapset by name.
 
         Switch a timeline's active mapset by name.
@@ -2351,7 +2351,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2418,7 +2418,7 @@ class TimelineContextAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,

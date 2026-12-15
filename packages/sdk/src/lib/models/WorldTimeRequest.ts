@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { WorldInput } from './WorldInput';
+import type { World } from './World';
 import {
-    WorldInputFromJSON,
-    WorldInputFromJSONTyped,
-    WorldInputToJSON,
-    WorldInputToJSONTyped,
-} from './WorldInput';
+    WorldFromJSON,
+    WorldFromJSONTyped,
+    WorldToJSON,
+    WorldToJSONTyped,
+} from './World';
 
 /**
  * A world active-selection query at a time.
@@ -34,7 +34,7 @@ export interface WorldTimeRequest {
     /**
      * The world to inspect.
      */
-    world: WorldInput;
+    world: World;
 }
 
 /**
@@ -62,7 +62,7 @@ export function WorldTimeRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     return {
         
         'time': json['time'] === undefined ? undefined : json['time'] === null ? null : json['time'],
-        'world': WorldInputFromJSON(json['world']),
+        'world': WorldFromJSON(json['world']),
     };
 }
 
@@ -84,7 +84,7 @@ export function WorldTimeRequestToJSONTyped(value?: WorldTimeRequest | null, ign
     return {
         
         'time': value['time'],
-        'world': WorldInputToJSON(value['world']),
+        'world': WorldToJSON(value['world']),
     };
 }
 

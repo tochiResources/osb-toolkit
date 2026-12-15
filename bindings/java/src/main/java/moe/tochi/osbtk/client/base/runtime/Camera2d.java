@@ -5,7 +5,6 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Camera2dAPI;
-import moe.tochi.osbtk.model.Camera2dInput;
 import moe.tochi.osbtk.model.Camera2dState;
 import moe.tochi.osbtk.model.Camera2dStateRequest;
 import moe.tochi.osbtk.client.Camera2dStateOptions;
@@ -38,7 +37,7 @@ public class Camera2d {
      *
      * @return A new 2D camera value
      */
-    public static moe.tochi.osbtk.model.Camera2dInput create() throws ApiException {
+    public static moe.tochi.osbtk.model.Camera2d create() throws ApiException {
         return api().create();
     }
 
@@ -50,7 +49,7 @@ public class Camera2d {
      *
      * @return The sampled 2D camera
      */
-    public static moe.tochi.osbtk.model.Camera2dState stateAt(Camera2dInput camera, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.Camera2dState stateAt(moe.tochi.osbtk.model.Camera2d camera, Double time) throws ApiException {
         return stateAt(Camera2dStateOptions.builder().camera(camera).time(time).build());
     }
 

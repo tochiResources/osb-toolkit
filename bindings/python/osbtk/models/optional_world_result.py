@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from osbtk.models.world_input import WorldInput
+from osbtk.models.world import World
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +28,7 @@ class OptionalWorldResult(BaseModel):
     """
     An optional world result (the generator runtime has zero or one world).
     """ # noqa: E501
-    world: Optional[WorldInput] = Field(default=None, description="The generator's world, if one was created.")
+    world: Optional[World] = Field(default=None, description="The generator's world, if one was created.")
     __properties: ClassVar[List[str]] = ["world"]
 
     model_config = ConfigDict(
@@ -90,7 +90,7 @@ class OptionalWorldResult(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "world": WorldInput.from_dict(obj["world"]) if obj.get("world") is not None else None
+            "world": World.from_dict(obj["world"]) if obj.get("world") is not None else None
         })
         return _obj
 

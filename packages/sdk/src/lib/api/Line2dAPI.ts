@@ -19,10 +19,10 @@ import {
     Line2dCreateRequestToJSON,
 } from '../models/Line2dCreateRequest';
 import {
-    type Node2dInput,
-    Node2dInputFromJSON,
-    Node2dInputToJSON,
-} from '../models/Node2dInput';
+    type Node2d,
+    Node2dFromJSON,
+    Node2dToJSON,
+} from '../models/Node2d';
 
 export interface ApiLine2dAPICreateRequest {
     /**
@@ -69,18 +69,18 @@ export class Line2dAPI extends runtime.BaseAPI {
      * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      */
-    protected async _createRaw(requestParameters: ApiLine2dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
+    protected async _createRaw(requestParameters: ApiLine2dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
     }
 
     /**
      * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      * Create a 2D line node referencing a line texture with optional origin and bitmap size.
      */
-    async create(line2dCreateRequest: Line2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
+    async create(line2dCreateRequest: Line2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
         const response = await this._createRaw({ line2dCreateRequest: line2dCreateRequest }, initOverrides);
         return await response.value();
     }

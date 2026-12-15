@@ -1,7 +1,7 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.ProjectionContextInput;
-import moe.tochi.osbtk.model.SpriteProjectionInput;
+import moe.tochi.osbtk.model.ProjectionContext;
+import moe.tochi.osbtk.model.SpriteProjection;
 import moe.tochi.osbtk.model.Vector2;
 import java.util.List;
 
@@ -20,11 +20,11 @@ public final class SubdivisionOptions {
     /**
      * The projected sprite context.
      */
-    public final ProjectionContextInput context;
+    public final ProjectionContext context;
     /**
      * The subdivision strategy.
      */
-    public final SpriteProjectionInput projection;
+    public final SpriteProjection projection;
 
     private SubdivisionOptions(Builder builder) {
         this.anchor = builder.anchor;
@@ -48,8 +48,8 @@ public final class SubdivisionOptions {
     public static final class Builder {
         private List<Double> anchor;
         private Vector2 bitmapSize;
-        private ProjectionContextInput context;
-        private SpriteProjectionInput projection;
+        private ProjectionContext context;
+        private SpriteProjection projection;
 
         /**
          * The sprite anchor in local `0..1` space.
@@ -70,7 +70,7 @@ public final class SubdivisionOptions {
         /**
          * The projected sprite context.
          */
-        public Builder context(ProjectionContextInput value) {
+        public Builder context(ProjectionContext value) {
             this.context = value;
             return this;
         }
@@ -78,7 +78,7 @@ public final class SubdivisionOptions {
         /**
          * The subdivision strategy.
          */
-        public Builder projection(SpriteProjectionInput value) {
+        public Builder projection(SpriteProjection value) {
             this.projection = value;
             return this;
         }

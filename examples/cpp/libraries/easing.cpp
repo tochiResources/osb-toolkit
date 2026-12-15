@@ -57,13 +57,13 @@ int main() {
         ping_pong.t = 0.75;
         examples::print_field("pingPong", osbtk::osb_client::Easing::ping_pong_easing(ping_pong));
 
-        osbtk::osb_client::EasingSegmentInput first;
+        osbtk::osb_client::EasingSegment first;
         first.start = 0.0;
         first.end = 0.5;
         first.from = 0.0;
         first.to = 0.5;
         first.easing = "InQuad";
-        osbtk::osb_client::EasingSegmentInput second;
+        osbtk::osb_client::EasingSegment second;
         second.start = 0.5;
         second.end = 1.0;
         second.from = 0.5;

@@ -22,7 +22,7 @@ var _ MappedNullable = &Scene2dTimeRangeRequest{}
 // Scene2dTimeRangeRequest A `Scene2d.timeRange` request: read a scene's keyframed span.
 type Scene2dTimeRangeRequest struct {
 	// The scene to inspect.
-	Scene Scene2dInput `json:"scene"`
+	Scene Scene2d `json:"scene"`
 }
 
 type _Scene2dTimeRangeRequest Scene2dTimeRangeRequest
@@ -31,7 +31,7 @@ type _Scene2dTimeRangeRequest Scene2dTimeRangeRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewScene2dTimeRangeRequest(scene Scene2dInput) *Scene2dTimeRangeRequest {
+func NewScene2dTimeRangeRequest(scene Scene2d) *Scene2dTimeRangeRequest {
 	this := Scene2dTimeRangeRequest{}
 	this.Scene = scene
 	return &this
@@ -46,9 +46,9 @@ func NewScene2dTimeRangeRequestWithDefaults() *Scene2dTimeRangeRequest {
 }
 
 // GetScene returns the Scene field value
-func (o *Scene2dTimeRangeRequest) GetScene() Scene2dInput {
+func (o *Scene2dTimeRangeRequest) GetScene() Scene2d {
 	if o == nil {
-		var ret Scene2dInput
+		var ret Scene2d
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *Scene2dTimeRangeRequest) GetScene() Scene2dInput {
 
 // GetSceneOk returns a tuple with the Scene field value
 // and a boolean to check if the value has been set.
-func (o *Scene2dTimeRangeRequest) GetSceneOk() (*Scene2dInput, bool) {
+func (o *Scene2dTimeRangeRequest) GetSceneOk() (*Scene2d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +65,7 @@ func (o *Scene2dTimeRangeRequest) GetSceneOk() (*Scene2dInput, bool) {
 }
 
 // SetScene sets field value
-func (o *Scene2dTimeRangeRequest) SetScene(v Scene2dInput) {
+func (o *Scene2dTimeRangeRequest) SetScene(v Scene2d) {
 	o.Scene = v
 }
 

@@ -17,18 +17,18 @@ from typing_extensions import Annotated
 
 from osbtk.models.active_item_result import ActiveItemResult
 from osbtk.models.baked_storyboard import BakedStoryboard
+from osbtk.models.camera3d import Camera3d
 from osbtk.models.camera3d_create_request import Camera3dCreateRequest
-from osbtk.models.camera3d_input import Camera3dInput
 from osbtk.models.line3d_create_request import Line3dCreateRequest
 from osbtk.models.mesh3d_create_request import Mesh3dCreateRequest
+from osbtk.models.node3d import Node3d
 from osbtk.models.node3d_create_request import Node3dCreateRequest
-from osbtk.models.node3d_input import Node3dInput
+from osbtk.models.scene3d import Scene3d
 from osbtk.models.scene3d_active_camera_request import Scene3dActiveCameraRequest
 from osbtk.models.scene3d_add_camera_request import Scene3dAddCameraRequest
 from osbtk.models.scene3d_add_child_request import Scene3dAddChildRequest
 from osbtk.models.scene3d_add_timeline_request import Scene3dAddTimelineRequest
 from osbtk.models.scene3d_generate_request import Scene3dGenerateRequest
-from osbtk.models.scene3d_input import Scene3dInput
 from osbtk.models.scene3d_time_range_request import Scene3dTimeRangeRequest
 from osbtk.models.scene3d_time_range_result import Scene3dTimeRangeResult
 from osbtk.models.triangle3d_create_request import Triangle3dCreateRequest
@@ -340,7 +340,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Scene3dInput:
+    ) -> Scene3d:
         """Add a 3D camera node to a scene and return the updated scene.
 
         Add a 3D camera node to a scene and return the updated scene.
@@ -378,7 +378,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene3dInput",
+            '200': "Scene3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -407,7 +407,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Scene3dInput]:
+    ) -> ApiResponse[Scene3d]:
         """Add a 3D camera node to a scene and return the updated scene.
 
         Add a 3D camera node to a scene and return the updated scene.
@@ -445,7 +445,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene3dInput",
+            '200': "Scene3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -512,7 +512,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene3dInput",
+            '200': "Scene3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -613,7 +613,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Scene3dInput:
+    ) -> Scene3d:
         """Append a child node to a 3D scene and return the updated scene.
 
         Append a child node to a 3D scene and return the updated scene.
@@ -651,7 +651,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene3dInput",
+            '200': "Scene3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -680,7 +680,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Scene3dInput]:
+    ) -> ApiResponse[Scene3d]:
         """Append a child node to a 3D scene and return the updated scene.
 
         Append a child node to a 3D scene and return the updated scene.
@@ -718,7 +718,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene3dInput",
+            '200': "Scene3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -785,7 +785,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene3dInput",
+            '200': "Scene3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -886,7 +886,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Scene3dInput:
+    ) -> Scene3d:
         """Add a timeline context to a 3D scene and return the updated scene.
 
         Add a timeline context to a 3D scene and return the updated scene.
@@ -924,7 +924,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene3dInput",
+            '200': "Scene3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -953,7 +953,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Scene3dInput]:
+    ) -> ApiResponse[Scene3d]:
         """Add a timeline context to a 3D scene and return the updated scene.
 
         Add a timeline context to a 3D scene and return the updated scene.
@@ -991,7 +991,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene3dInput",
+            '200': "Scene3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1058,7 +1058,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene3dInput",
+            '200': "Scene3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1159,7 +1159,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Camera3dInput:
+    ) -> Camera3d:
         """Create an empty 3D camera value of the requested kind.
 
         Create an empty 3D camera value of the requested kind.
@@ -1197,7 +1197,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Camera3dInput",
+            '200': "Camera3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1226,7 +1226,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Camera3dInput]:
+    ) -> ApiResponse[Camera3d]:
         """Create an empty 3D camera value of the requested kind.
 
         Create an empty 3D camera value of the requested kind.
@@ -1264,7 +1264,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Camera3dInput",
+            '200': "Camera3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1331,7 +1331,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Camera3dInput",
+            '200': "Camera3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1432,7 +1432,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Create a 3D line node for a scene with optional thickness and bitmap size.
 
         Create a 3D line node for a scene with optional thickness and bitmap size.
@@ -1470,7 +1470,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1499,7 +1499,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Create a 3D line node for a scene with optional thickness and bitmap size.
 
         Create a 3D line node for a scene with optional thickness and bitmap size.
@@ -1537,7 +1537,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1604,7 +1604,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1705,7 +1705,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Create a 3D mesh node for a scene with optional texture and bitmap size.
 
         Create a 3D mesh node for a scene with optional texture and bitmap size.
@@ -1743,7 +1743,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1772,7 +1772,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Create a 3D mesh node for a scene with optional texture and bitmap size.
 
         Create a 3D mesh node for a scene with optional texture and bitmap size.
@@ -1810,7 +1810,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1877,7 +1877,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1978,7 +1978,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Create an empty 3D group node for a scene with optional layer and name.
 
         Create an empty 3D group node for a scene with optional layer and name.
@@ -2016,7 +2016,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2045,7 +2045,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Create an empty 3D group node for a scene with optional layer and name.
 
         Create an empty 3D group node for a scene with optional layer and name.
@@ -2083,7 +2083,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2150,7 +2150,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2251,7 +2251,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Create a 3D triangle node for a scene with a texture path and optional origin.
 
         Create a 3D triangle node for a scene with a texture path and optional origin.
@@ -2289,7 +2289,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2318,7 +2318,7 @@ class Scene3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Create a 3D triangle node for a scene with a texture path and optional origin.
 
         Create a 3D triangle node for a scene with a texture path and optional origin.
@@ -2356,7 +2356,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -2423,7 +2423,7 @@ class Scene3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,

@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.TimelineContextInput;
+import moe.tochi.osbtk.model.TimelineContext;
 import java.util.List;
 
 /**
@@ -18,7 +18,7 @@ public final class TimelineContextSelectDifficultyOptions {
     /**
      * The timeline to update.
      */
-    public final TimelineContextInput timeline;
+    public final TimelineContext timeline;
 
     private TimelineContextSelectDifficultyOptions(Builder builder) {
         this.difficulty = builder.difficulty;
@@ -41,7 +41,7 @@ public final class TimelineContextSelectDifficultyOptions {
     public static final class Builder {
         private String difficulty;
         private String mapset;
-        private TimelineContextInput timeline;
+        private TimelineContext timeline;
 
         /**
          * The difficulty name (`.osu` `version`) to activate.
@@ -62,7 +62,7 @@ public final class TimelineContextSelectDifficultyOptions {
         /**
          * The timeline to update.
          */
-        public Builder timeline(TimelineContextInput value) {
+        public Builder timeline(TimelineContext value) {
             this.timeline = value;
             return this;
         }

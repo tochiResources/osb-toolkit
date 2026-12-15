@@ -22,7 +22,7 @@ pub struct LoopDetectRequest {
     pub min_period: f64,
     /// The sampled signal.
     #[serde(rename = "samples")]
-    pub samples: Vec<models::LoopSampleInput>,
+    pub samples: Vec<models::LoopSample>,
     /// Maximum allowed mismatch.
     #[serde(rename = "tolerance")]
     pub tolerance: f64,
@@ -33,7 +33,7 @@ impl LoopDetectRequest {
     pub fn new(
         max_period: f64,
         min_period: f64,
-        samples: Vec<models::LoopSampleInput>,
+        samples: Vec<models::LoopSample>,
         tolerance: f64,
     ) -> LoopDetectRequest {
         LoopDetectRequest {

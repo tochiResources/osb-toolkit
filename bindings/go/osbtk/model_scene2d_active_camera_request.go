@@ -22,7 +22,7 @@ var _ MappedNullable = &Scene2dActiveCameraRequest{}
 // Scene2dActiveCameraRequest Wire request for `Scene2d.activeCamera` with its payload fields.
 type Scene2dActiveCameraRequest struct {
 	// The scene to inspect.
-	Scene Scene2dInput `json:"scene"`
+	Scene Scene2d `json:"scene"`
 	// The query time in milliseconds (any time when omitted).
 	Time NullableFloat64 `json:"time,omitempty"`
 }
@@ -33,7 +33,7 @@ type _Scene2dActiveCameraRequest Scene2dActiveCameraRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewScene2dActiveCameraRequest(scene Scene2dInput) *Scene2dActiveCameraRequest {
+func NewScene2dActiveCameraRequest(scene Scene2d) *Scene2dActiveCameraRequest {
 	this := Scene2dActiveCameraRequest{}
 	this.Scene = scene
 	return &this
@@ -48,9 +48,9 @@ func NewScene2dActiveCameraRequestWithDefaults() *Scene2dActiveCameraRequest {
 }
 
 // GetScene returns the Scene field value
-func (o *Scene2dActiveCameraRequest) GetScene() Scene2dInput {
+func (o *Scene2dActiveCameraRequest) GetScene() Scene2d {
 	if o == nil {
-		var ret Scene2dInput
+		var ret Scene2d
 		return ret
 	}
 
@@ -59,7 +59,7 @@ func (o *Scene2dActiveCameraRequest) GetScene() Scene2dInput {
 
 // GetSceneOk returns a tuple with the Scene field value
 // and a boolean to check if the value has been set.
-func (o *Scene2dActiveCameraRequest) GetSceneOk() (*Scene2dInput, bool) {
+func (o *Scene2dActiveCameraRequest) GetSceneOk() (*Scene2d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -67,7 +67,7 @@ func (o *Scene2dActiveCameraRequest) GetSceneOk() (*Scene2dInput, bool) {
 }
 
 // SetScene sets field value
-func (o *Scene2dActiveCameraRequest) SetScene(v Scene2dInput) {
+func (o *Scene2dActiveCameraRequest) SetScene(v Scene2d) {
 	o.Scene = v
 }
 

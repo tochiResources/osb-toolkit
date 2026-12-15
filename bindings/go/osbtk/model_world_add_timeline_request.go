@@ -22,9 +22,9 @@ var _ MappedNullable = &WorldAddTimelineRequest{}
 // WorldAddTimelineRequest Wire request for `World.addTimeline` with its payload fields.
 type WorldAddTimelineRequest struct {
 	// The timeline to add.
-	Timeline TimelineContextInput `json:"timeline"`
+	Timeline TimelineContext `json:"timeline"`
 	// The world to update.
-	World WorldInput `json:"world"`
+	World World `json:"world"`
 }
 
 type _WorldAddTimelineRequest WorldAddTimelineRequest
@@ -33,7 +33,7 @@ type _WorldAddTimelineRequest WorldAddTimelineRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorldAddTimelineRequest(timeline TimelineContextInput, world WorldInput) *WorldAddTimelineRequest {
+func NewWorldAddTimelineRequest(timeline TimelineContext, world World) *WorldAddTimelineRequest {
 	this := WorldAddTimelineRequest{}
 	this.Timeline = timeline
 	this.World = world
@@ -49,9 +49,9 @@ func NewWorldAddTimelineRequestWithDefaults() *WorldAddTimelineRequest {
 }
 
 // GetTimeline returns the Timeline field value
-func (o *WorldAddTimelineRequest) GetTimeline() TimelineContextInput {
+func (o *WorldAddTimelineRequest) GetTimeline() TimelineContext {
 	if o == nil {
-		var ret TimelineContextInput
+		var ret TimelineContext
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *WorldAddTimelineRequest) GetTimeline() TimelineContextInput {
 
 // GetTimelineOk returns a tuple with the Timeline field value
 // and a boolean to check if the value has been set.
-func (o *WorldAddTimelineRequest) GetTimelineOk() (*TimelineContextInput, bool) {
+func (o *WorldAddTimelineRequest) GetTimelineOk() (*TimelineContext, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,14 +68,14 @@ func (o *WorldAddTimelineRequest) GetTimelineOk() (*TimelineContextInput, bool) 
 }
 
 // SetTimeline sets field value
-func (o *WorldAddTimelineRequest) SetTimeline(v TimelineContextInput) {
+func (o *WorldAddTimelineRequest) SetTimeline(v TimelineContext) {
 	o.Timeline = v
 }
 
 // GetWorld returns the World field value
-func (o *WorldAddTimelineRequest) GetWorld() WorldInput {
+func (o *WorldAddTimelineRequest) GetWorld() World {
 	if o == nil {
-		var ret WorldInput
+		var ret World
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *WorldAddTimelineRequest) GetWorld() WorldInput {
 
 // GetWorldOk returns a tuple with the World field value
 // and a boolean to check if the value has been set.
-func (o *WorldAddTimelineRequest) GetWorldOk() (*WorldInput, bool) {
+func (o *WorldAddTimelineRequest) GetWorldOk() (*World, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *WorldAddTimelineRequest) GetWorldOk() (*WorldInput, bool) {
 }
 
 // SetWorld sets field value
-func (o *WorldAddTimelineRequest) SetWorld(v WorldInput) {
+func (o *WorldAddTimelineRequest) SetWorld(v World) {
 	o.World = v
 }
 

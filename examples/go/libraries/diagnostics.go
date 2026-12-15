@@ -22,15 +22,15 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextOptions{Text: shared.OSU})
+	beatmap, _, err := client.Parsing.ParseOsu(ctx, options.TextRequestOptions{Text: shared.OSU})
 	if err != nil {
 		panic(err)
 	}
-	osuReport, _, err := client.Diagnostics.DiagnoseOsu(ctx, options.TextOptions{Text: shared.OSU})
+	osuReport, _, err := client.Diagnostics.DiagnoseOsu(ctx, options.TextRequestOptions{Text: shared.OSU})
 	if err != nil {
 		panic(err)
 	}
-	osbReport, _, err := client.Diagnostics.DiagnoseOsb(ctx, options.TextOptions{Text: shared.OSB})
+	osbReport, _, err := client.Diagnostics.DiagnoseOsb(ctx, options.TextRequestOptions{Text: shared.OSB})
 	if err != nil {
 		panic(err)
 	}

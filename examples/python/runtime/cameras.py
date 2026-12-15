@@ -24,7 +24,7 @@ from osbtk.client.options import (
     Camera3dStateOptions,
     Camera3dToScreenSpaceOptions,
 )
-from osbtk.models import Camera2dInput, Vector3
+from osbtk.models import Camera2d, Vector3
 
 
 def main() -> None:
@@ -32,7 +32,7 @@ def main() -> None:
     camera2d_value = camera2d.create()
     camera2d_state = camera2d.state_at(
         Camera2dStateOptions(
-            camera=Camera2dInput(
+            camera=Camera2d(
                 position={"keys": [{"time": 0, "value": [0, 0]}]},
                 zoom={"keys": [{"time": 0, "value": [1, 1]}]},
                 rotation={"keys": [{"time": 0, "value": [0]}]},

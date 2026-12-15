@@ -22,9 +22,9 @@ var _ MappedNullable = &OptimizeStoryboardRequest{}
 // OptimizeStoryboardRequest A live-model optimization/export request.
 type OptimizeStoryboardRequest struct {
 	// Optional writer/export settings for the optimized `.osb` text.
-	ExportSettings NullableExportSettingsInput `json:"exportSettings,omitempty"`
+	ExportSettings NullableExportSettings `json:"exportSettings,omitempty"`
 	// The optimization options.
-	Options OptimizeOptionsInput `json:"options"`
+	Options OptimizeOptions `json:"options"`
 	// The storyboard model (`Generator.storyboard` shape).
 	Storyboard Storyboard `json:"storyboard"`
 }
@@ -35,7 +35,7 @@ type _OptimizeStoryboardRequest OptimizeStoryboardRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOptimizeStoryboardRequest(options OptimizeOptionsInput, storyboard Storyboard) *OptimizeStoryboardRequest {
+func NewOptimizeStoryboardRequest(options OptimizeOptions, storyboard Storyboard) *OptimizeStoryboardRequest {
 	this := OptimizeStoryboardRequest{}
 	this.Options = options
 	this.Storyboard = storyboard
@@ -51,9 +51,9 @@ func NewOptimizeStoryboardRequestWithDefaults() *OptimizeStoryboardRequest {
 }
 
 // GetExportSettings returns the ExportSettings field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *OptimizeStoryboardRequest) GetExportSettings() ExportSettingsInput {
+func (o *OptimizeStoryboardRequest) GetExportSettings() ExportSettings {
 	if o == nil || IsNil(o.ExportSettings.Get()) {
-		var ret ExportSettingsInput
+		var ret ExportSettings
 		return ret
 	}
 	return *o.ExportSettings.Get()
@@ -62,7 +62,7 @@ func (o *OptimizeStoryboardRequest) GetExportSettings() ExportSettingsInput {
 // GetExportSettingsOk returns a tuple with the ExportSettings field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *OptimizeStoryboardRequest) GetExportSettingsOk() (*ExportSettingsInput, bool) {
+func (o *OptimizeStoryboardRequest) GetExportSettingsOk() (*ExportSettings, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -78,8 +78,8 @@ func (o *OptimizeStoryboardRequest) HasExportSettings() bool {
 	return false
 }
 
-// SetExportSettings gets a reference to the given NullableExportSettingsInput and assigns it to the ExportSettings field.
-func (o *OptimizeStoryboardRequest) SetExportSettings(v ExportSettingsInput) {
+// SetExportSettings gets a reference to the given NullableExportSettings and assigns it to the ExportSettings field.
+func (o *OptimizeStoryboardRequest) SetExportSettings(v ExportSettings) {
 	o.ExportSettings.Set(&v)
 }
 
@@ -94,9 +94,9 @@ func (o *OptimizeStoryboardRequest) UnsetExportSettings() {
 }
 
 // GetOptions returns the Options field value
-func (o *OptimizeStoryboardRequest) GetOptions() OptimizeOptionsInput {
+func (o *OptimizeStoryboardRequest) GetOptions() OptimizeOptions {
 	if o == nil {
-		var ret OptimizeOptionsInput
+		var ret OptimizeOptions
 		return ret
 	}
 
@@ -105,7 +105,7 @@ func (o *OptimizeStoryboardRequest) GetOptions() OptimizeOptionsInput {
 
 // GetOptionsOk returns a tuple with the Options field value
 // and a boolean to check if the value has been set.
-func (o *OptimizeStoryboardRequest) GetOptionsOk() (*OptimizeOptionsInput, bool) {
+func (o *OptimizeStoryboardRequest) GetOptionsOk() (*OptimizeOptions, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -113,7 +113,7 @@ func (o *OptimizeStoryboardRequest) GetOptionsOk() (*OptimizeOptionsInput, bool)
 }
 
 // SetOptions sets field value
-func (o *OptimizeStoryboardRequest) SetOptions(v OptimizeOptionsInput) {
+func (o *OptimizeStoryboardRequest) SetOptions(v OptimizeOptions) {
 	o.Options = v
 }
 

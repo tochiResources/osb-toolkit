@@ -5,11 +5,11 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.TextAPI;
-import moe.tochi.osbtk.model.GlyphAtlasInput;
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.GlyphAtlas;
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.TextLayoutRequest;
 import moe.tochi.osbtk.model.TextLayoutResult;
-import moe.tochi.osbtk.model.TextOptionsInput;
+import moe.tochi.osbtk.model.TextOptions;
 import moe.tochi.osbtk.client.TextLayoutOptions;
 import java.util.List;
 
@@ -43,7 +43,7 @@ public class Text {
      *
      * @return The laid-out glyphs
      */
-    public static moe.tochi.osbtk.model.TextLayoutResult layout(GlyphAtlasInput atlas, String text) throws ApiException {
+    public static moe.tochi.osbtk.model.TextLayoutResult layout(GlyphAtlas atlas, String text) throws ApiException {
         return layout(TextLayoutOptions.builder().atlas(atlas).text(text).build());
     }
 
@@ -56,7 +56,7 @@ public class Text {
      *
      * @return The laid-out glyphs
      */
-    public static moe.tochi.osbtk.model.TextLayoutResult layout(GlyphAtlasInput atlas, String text, TextOptionsInput layoutOptions) throws ApiException {
+    public static moe.tochi.osbtk.model.TextLayoutResult layout(GlyphAtlas atlas, String text, TextOptions layoutOptions) throws ApiException {
         return layout(TextLayoutOptions.builder().atlas(atlas).text(text).layoutOptions(layoutOptions).build());
     }
 
@@ -82,7 +82,7 @@ public class Text {
      *
      * @return A text node ready for a scene
      */
-    public static moe.tochi.osbtk.model.Node3dInput plane(GlyphAtlasInput atlas, String text) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d plane(GlyphAtlas atlas, String text) throws ApiException {
         return plane(TextLayoutOptions.builder().atlas(atlas).text(text).build());
     }
 
@@ -95,7 +95,7 @@ public class Text {
      *
      * @return A text node ready for a scene
      */
-    public static moe.tochi.osbtk.model.Node3dInput plane(GlyphAtlasInput atlas, String text, TextOptionsInput layoutOptions) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d plane(GlyphAtlas atlas, String text, TextOptions layoutOptions) throws ApiException {
         return plane(TextLayoutOptions.builder().atlas(atlas).text(text).layoutOptions(layoutOptions).build());
     }
 
@@ -106,7 +106,7 @@ public class Text {
      *
      * @return A text node ready for a scene
      */
-    public static moe.tochi.osbtk.model.Node3dInput plane(TextLayoutOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d plane(TextLayoutOptions options) throws ApiException {
         return api().plane(new TextLayoutRequest()
             .atlas(options.atlas)
             .layoutOptions(options.layoutOptions)

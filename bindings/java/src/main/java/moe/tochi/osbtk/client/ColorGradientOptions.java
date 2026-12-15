@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.ColorStopInput;
+import moe.tochi.osbtk.model.ColorStop;
 import java.util.List;
 
 /**
@@ -18,7 +18,7 @@ public final class ColorGradientOptions {
     /**
      * The gradient stops.
      */
-    public final List<ColorStopInput> stops;
+    public final List<ColorStop> stops;
     /**
      * The sample time.
      */
@@ -46,7 +46,7 @@ public final class ColorGradientOptions {
     public static final class Builder {
         private Boolean repeat;
         private String space;
-        private List<ColorStopInput> stops;
+        private List<ColorStop> stops;
         private Double t;
 
         /**
@@ -68,7 +68,7 @@ public final class ColorGradientOptions {
         /**
          * The gradient stops.
          */
-        public Builder stops(List<ColorStopInput> value) {
+        public Builder stops(List<ColorStop> value) {
             this.stops = value;
             return this;
         }

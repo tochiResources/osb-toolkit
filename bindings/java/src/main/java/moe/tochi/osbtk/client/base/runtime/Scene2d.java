@@ -6,8 +6,8 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Scene2dAPI;
 import moe.tochi.osbtk.model.ActiveItemResult;
-import moe.tochi.osbtk.model.Camera2dInput;
-import moe.tochi.osbtk.model.Node2dInput;
+import moe.tochi.osbtk.model.Camera2d;
+import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.Scene2dActiveCameraRequest;
 import moe.tochi.osbtk.model.Scene2dAddCameraRequest;
@@ -15,11 +15,10 @@ import moe.tochi.osbtk.model.Scene2dAddChildRequest;
 import moe.tochi.osbtk.model.Scene2dAddTimelineRequest;
 import moe.tochi.osbtk.model.Scene2dCreateNodeRequest;
 import moe.tochi.osbtk.model.Scene2dGenerateRequest;
-import moe.tochi.osbtk.model.Scene2dInput;
 import moe.tochi.osbtk.model.Scene2dTimeRangeRequest;
 import moe.tochi.osbtk.model.Scene2dTimeRangeResult;
 import moe.tochi.osbtk.model.Storyboard;
-import moe.tochi.osbtk.model.TimelineContextInput;
+import moe.tochi.osbtk.model.TimelineContext;
 import moe.tochi.osbtk.client.Scene2dActiveCameraOptions;
 import moe.tochi.osbtk.client.Scene2dAddCameraOptions;
 import moe.tochi.osbtk.client.Scene2dAddChildOptions;
@@ -58,7 +57,7 @@ public class Scene2d {
      *
      * @return The active 2D scene camera selection
      */
-    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(Scene2dInput scene) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(moe.tochi.osbtk.model.Scene2d scene) throws ApiException {
         return activeCamera(Scene2dActiveCameraOptions.builder().scene(scene).build());
     }
 
@@ -70,7 +69,7 @@ public class Scene2d {
      *
      * @return The active 2D scene camera selection
      */
-    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(Scene2dInput scene, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(moe.tochi.osbtk.model.Scene2d scene, Double time) throws ApiException {
         return activeCamera(Scene2dActiveCameraOptions.builder().scene(scene).time(time).build());
     }
 
@@ -95,7 +94,7 @@ public class Scene2d {
      *
      * @return The scene with the camera added
      */
-    public static moe.tochi.osbtk.model.Scene2dInput addCamera(Camera2dInput camera, Scene2dInput scene) throws ApiException {
+    public static moe.tochi.osbtk.model.Scene2d addCamera(Camera2d camera, moe.tochi.osbtk.model.Scene2d scene) throws ApiException {
         return addCamera(Scene2dAddCameraOptions.builder().camera(camera).scene(scene).build());
     }
 
@@ -106,7 +105,7 @@ public class Scene2d {
      *
      * @return The scene with the camera added
      */
-    public static moe.tochi.osbtk.model.Scene2dInput addCamera(Scene2dAddCameraOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Scene2d addCamera(Scene2dAddCameraOptions options) throws ApiException {
         return api().addCamera(new Scene2dAddCameraRequest()
             .camera(options.camera)
             .scene(options.scene));
@@ -120,7 +119,7 @@ public class Scene2d {
      *
      * @return The updated scene
      */
-    public static moe.tochi.osbtk.model.Scene2dInput addChild(Node2dInput child, Scene2dInput scene) throws ApiException {
+    public static moe.tochi.osbtk.model.Scene2d addChild(Node2d child, moe.tochi.osbtk.model.Scene2d scene) throws ApiException {
         return addChild(Scene2dAddChildOptions.builder().child(child).scene(scene).build());
     }
 
@@ -131,7 +130,7 @@ public class Scene2d {
      *
      * @return The updated scene
      */
-    public static moe.tochi.osbtk.model.Scene2dInput addChild(Scene2dAddChildOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Scene2d addChild(Scene2dAddChildOptions options) throws ApiException {
         return api().addChild(new Scene2dAddChildRequest()
             .child(options.child)
             .scene(options.scene));
@@ -145,7 +144,7 @@ public class Scene2d {
      *
      * @return The scene with the timeline added
      */
-    public static moe.tochi.osbtk.model.Scene2dInput addTimeline(Scene2dInput scene, TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.Scene2d addTimeline(moe.tochi.osbtk.model.Scene2d scene, TimelineContext timeline) throws ApiException {
         return addTimeline(Scene2dAddTimelineOptions.builder().scene(scene).timeline(timeline).build());
     }
 
@@ -156,7 +155,7 @@ public class Scene2d {
      *
      * @return The scene with the timeline added
      */
-    public static moe.tochi.osbtk.model.Scene2dInput addTimeline(Scene2dAddTimelineOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Scene2d addTimeline(Scene2dAddTimelineOptions options) throws ApiException {
         return api().addTimeline(new Scene2dAddTimelineRequest()
             .scene(options.scene)
             .timeline(options.timeline));
@@ -167,7 +166,7 @@ public class Scene2d {
      *
      * @return A new 2D camera value
      */
-    public static moe.tochi.osbtk.model.Camera2dInput createCamera() throws ApiException {
+    public static moe.tochi.osbtk.model.Camera2d createCamera() throws ApiException {
         return api().createCamera();
     }
 
@@ -176,7 +175,7 @@ public class Scene2d {
      *
      * @return A new group node
      */
-    public static moe.tochi.osbtk.model.Node2dInput createNode() throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d createNode() throws ApiException {
         return createNode(Scene2dCreateNodeOptions.builder().build());
     }
 
@@ -187,7 +186,7 @@ public class Scene2d {
      *
      * @return A new group node
      */
-    public static moe.tochi.osbtk.model.Node2dInput createNode(OsbLayer layer) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d createNode(OsbLayer layer) throws ApiException {
         return createNode(Scene2dCreateNodeOptions.builder().layer(layer).build());
     }
 
@@ -199,7 +198,7 @@ public class Scene2d {
      *
      * @return A new group node
      */
-    public static moe.tochi.osbtk.model.Node2dInput createNode(OsbLayer layer, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d createNode(OsbLayer layer, String name) throws ApiException {
         return createNode(Scene2dCreateNodeOptions.builder().layer(layer).name(name).build());
     }
 
@@ -210,7 +209,7 @@ public class Scene2d {
      *
      * @return A new group node
      */
-    public static moe.tochi.osbtk.model.Node2dInput createNode(Scene2dCreateNodeOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d createNode(Scene2dCreateNodeOptions options) throws ApiException {
         return api().createNode(new Scene2dCreateNodeRequest()
             .layer(options.layer)
             .name(options.name));
@@ -223,7 +222,7 @@ public class Scene2d {
      *
      * @return The baked 2D storyboard
      */
-    public static moe.tochi.osbtk.model.Storyboard generate(Scene2dInput input) throws ApiException {
+    public static moe.tochi.osbtk.model.Storyboard generate(moe.tochi.osbtk.model.Scene2d input) throws ApiException {
         return generate(Scene2dGenerateOptions.builder().input(input).build());
     }
 
@@ -246,7 +245,7 @@ public class Scene2d {
      *
      * @return The scene's keyframed span
      */
-    public static moe.tochi.osbtk.model.Scene2dTimeRangeResult timeRange(Scene2dInput scene) throws ApiException {
+    public static moe.tochi.osbtk.model.Scene2dTimeRangeResult timeRange(moe.tochi.osbtk.model.Scene2d scene) throws ApiException {
         return timeRange(Scene2dTimeRangeOptions.builder().scene(scene).build());
     }
 

@@ -16,15 +16,15 @@ use serde::{Deserialize, Serialize};
 pub struct Scene3dAddChildRequest {
     /// The node to append.
     #[serde(rename = "child")]
-    pub child: Box<models::Node3dInput>,
+    pub child: Box<models::Node3d>,
     /// The scene to update.
     #[serde(rename = "scene")]
-    pub scene: Box<models::Scene3dInput>,
+    pub scene: Box<models::Scene3d>,
 }
 
 impl Scene3dAddChildRequest {
     /// A `Scene3d.addChild` request: append a node to a scene's root list.
-    pub fn new(child: models::Node3dInput, scene: models::Scene3dInput) -> Scene3dAddChildRequest {
+    pub fn new(child: models::Node3d, scene: models::Scene3d) -> Scene3dAddChildRequest {
         Scene3dAddChildRequest {
             child: Box::new(child),
             scene: Box::new(scene),

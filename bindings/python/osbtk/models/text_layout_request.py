@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
-from osbtk.models.glyph_atlas_input import GlyphAtlasInput
-from osbtk.models.text_options_input import TextOptionsInput
+from osbtk.models.glyph_atlas import GlyphAtlas
+from osbtk.models.text_options import TextOptions
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +29,8 @@ class TextLayoutRequest(BaseModel):
     """
     A text layout/plane request.
     """ # noqa: E501
-    atlas: GlyphAtlasInput = Field(description="The glyph atlas.")
-    layout_options: Optional[TextOptionsInput] = Field(default=None, description="The layout options.", alias="layoutOptions")
+    atlas: GlyphAtlas = Field(description="The glyph atlas.")
+    layout_options: Optional[TextOptions] = Field(default=None, description="The layout options.", alias="layoutOptions")
     text: StrictStr = Field(description="The text.")
     __properties: ClassVar[List[str]] = ["atlas", "layoutOptions", "text"]
 
@@ -91,8 +91,8 @@ class TextLayoutRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "atlas": GlyphAtlasInput.from_dict(obj["atlas"]) if obj.get("atlas") is not None else None,
-            "layoutOptions": TextOptionsInput.from_dict(obj["layoutOptions"]) if obj.get("layoutOptions") is not None else None,
+            "atlas": GlyphAtlas.from_dict(obj["atlas"]) if obj.get("atlas") is not None else None,
+            "layoutOptions": TextOptions.from_dict(obj["layoutOptions"]) if obj.get("layoutOptions") is not None else None,
             "text": obj.get("text")
         })
         return _obj

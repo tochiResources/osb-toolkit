@@ -7,18 +7,18 @@
 mod helpers;
 
 use helpers::{OSB, OSU};
-use osb_sdk::models::{OptimizeOptionsInput, Storyboard};
-use osb_sdk::osb_client::{Client, OptimizeOptions, OptimizeOsuOptions, OptimizeStoryboardOptions};
+use osb_sdk::models::{OptimizeOptions, Storyboard};
+use osb_sdk::osb_client::{Client, OptimizeOsuOptions, OptimizeRequestOptions, OptimizeStoryboardOptions};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let _client = Client::new();
-    let optimize_options = OptimizeOptionsInput {
+    let optimize_options = OptimizeOptions {
         deduplicate: Some(Some(true)),
         ..Default::default()
     };
 
-    let optimized_osb = osb_sdk::osb_client::Optimize::optimize_osb(OptimizeOptions {
+    let optimized_osb = osb_sdk::osb_client::Optimize::optimize_osb(OptimizeRequestOptions {
         text: OSB.to_string(),
         options: optimize_options.clone(),
         export_settings: None,
@@ -26,9 +26,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let optimized_osu = osb_sdk::osb_client::Optimize::optimize_osu(OptimizeOsuOptions {
         text: OSU.to_string(),
     })?;
-    let exported_osb = osb_sdk::osb_client::Optimize::optimize_osb(OptimizeOptions {
+    let exported_osb = osb_sdk::osb_client::Optimize::optimize_osb(OptimizeRequestOptions {
         text: OSB.to_string(),
-        options: OptimizeOptionsInput::default(),
+        options: OptimizeOptions::default(),
         export_settings: None,
     })?;
     let optimized_storyboard = osb_sdk::osb_client::Optimize::optimize_storyboard(OptimizeStoryboardOptions {

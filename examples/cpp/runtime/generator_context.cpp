@@ -27,10 +27,10 @@ int main() {
                 const osbtk::sdk::Json context = generator.configure_context(context_options);
                 const osbtk::sdk::Json info = generator.context_info();
 
-                generator.log(osbtk::osb_client::TextOptions{"runtime example"});
-                generator.log(osbtk::osb_client::TextOptions{"second line"});
+                generator.log(osbtk::osb_client::TextRequestOptions{"runtime example"});
+                generator.log(osbtk::osb_client::TextRequestOptions{"second line"});
                 const std::string log_text = generator.log_text();
-                generator.set_log(osbtk::osb_client::TextOptions{"reset"});
+                generator.set_log(osbtk::osb_client::TextRequestOptions{"reset"});
                 generator.add_dependency(osbtk::osb_client::PathOptions{"dep.txt"});
                 const bool watched = generator.is_watched(osbtk::osb_client::PathOptions{"dep.txt"});
 

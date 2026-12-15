@@ -41,14 +41,14 @@ public class Diagnostics
     /// <param name="Text">The text payload.</param>
     /// <returns>Diagnostics for an `.osb` storyboard</returns>
     public static Model.DiagnosticReport DiagnoseOsb(string Text) =>
-        DiagnoseOsb(new TextOptions { Text = Text });
+        DiagnoseOsb(new TextRequestOptions { Text = Text });
 
     /// <summary>
     /// Diagnose .osb storyboard text for parse and authoring issues.
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
     /// <returns>Diagnostics for an `.osb` storyboard</returns>
-    public static Model.DiagnosticReport DiagnoseOsb(TextOptions options) => Api.DiagnoseOsb(new Model.TextRequest(options.Text));
+    public static Model.DiagnosticReport DiagnoseOsb(TextRequestOptions options) => Api.DiagnoseOsb(new Model.TextRequest(options.Text));
 
     /// <summary>
     /// Diagnose .osu beatmap text for timing and structure issues.
@@ -56,14 +56,14 @@ public class Diagnostics
     /// <param name="Text">The text payload.</param>
     /// <returns>Diagnostics for an `.osu` beatmap</returns>
     public static Model.DiagnosticReport DiagnoseOsu(string Text) =>
-        DiagnoseOsu(new TextOptions { Text = Text });
+        DiagnoseOsu(new TextRequestOptions { Text = Text });
 
     /// <summary>
     /// Diagnose .osu beatmap text for timing and structure issues.
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
     /// <returns>Diagnostics for an `.osu` beatmap</returns>
-    public static Model.DiagnosticReport DiagnoseOsu(TextOptions options) => Api.DiagnoseOsu(new Model.TextRequest(options.Text));
+    public static Model.DiagnosticReport DiagnoseOsu(TextRequestOptions options) => Api.DiagnoseOsu(new Model.TextRequest(options.Text));
 
     /// <summary>
     /// Diagnose a storyboard model for command, timing and overlap issues.

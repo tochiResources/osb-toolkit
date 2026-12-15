@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="options">The bake options..</param>
         /// <param name="world">The world to bake. (required).</param>
-        public WorldGenerateRequest(BakeOptionsInput options = default, WorldInput world = default)
+        public WorldGenerateRequest(BakeOptions options = default, World world = default)
         {
             // to ensure "world" is required (not null)
             if (world == null)
@@ -60,14 +60,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The bake options.</value>
         [DataMember(Name = "options", EmitDefaultValue = false)]
-        public BakeOptionsInput Options { get; set; }
+        public BakeOptions Options { get; set; }
 
         /// <summary>
         /// The world to bake.
         /// </summary>
         /// <value>The world to bake.</value>
         [DataMember(Name = "world", IsRequired = true, EmitDefaultValue = true)]
-        public WorldInput World { get; set; }
+        public World World { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

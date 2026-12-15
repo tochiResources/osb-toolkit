@@ -31,10 +31,10 @@ Diagnose .osb storyboard text for parse and authoring issues.
 
 ```ts
 static diagnoseOsb(text: string): DiagnosticReport
-static diagnoseOsb(options: TextOptions): DiagnosticReport
+static diagnoseOsb(options: TextRequestOptions): DiagnosticReport
 ```
 
-**Options — `TextOptions`**
+**Options — `TextRequestOptions`**
 
 A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
@@ -48,10 +48,10 @@ Diagnose .osu beatmap text for timing and structure issues.
 
 ```ts
 static diagnoseOsu(text: string): DiagnosticReport
-static diagnoseOsu(options: TextOptions): DiagnosticReport
+static diagnoseOsu(options: TextRequestOptions): DiagnosticReport
 ```
 
-**Options — `TextOptions`**
+**Options — `TextRequestOptions`**
 
 A request carrying a block of text (an effect script, `.osu` or `.osb`).
 

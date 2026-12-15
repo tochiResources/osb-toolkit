@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.timeline_context_input import TimelineContextInput
+from osbtk.models.timeline_context import TimelineContext
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +28,7 @@ class TimelineContextRequest(BaseModel):
     """
     A timeline inspection request.
     """ # noqa: E501
-    timeline: TimelineContextInput = Field(description="The timeline to inspect.")
+    timeline: TimelineContext = Field(description="The timeline to inspect.")
     __properties: ClassVar[List[str]] = ["timeline"]
 
     model_config = ConfigDict(
@@ -85,7 +85,7 @@ class TimelineContextRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "timeline": TimelineContextInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
+            "timeline": TimelineContext.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
         })
         return _obj
 

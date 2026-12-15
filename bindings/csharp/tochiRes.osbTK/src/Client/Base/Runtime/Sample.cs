@@ -149,7 +149,7 @@ public abstract class Sample : IDisposable
     /// </summary>
     /// <param name="ExportSettings">Optional writer/export settings.</param>
     /// <returns>The sample's `.osb` line</returns>
-    public string WriteOsb(Model.ExportSettingsInput ExportSettings) =>
+    public string WriteOsb(Model.ExportSettings ExportSettings) =>
         this.WriteOsb(new SampleWriteOsbOptions { ExportSettings = ExportSettings });
 
     /// <summary>

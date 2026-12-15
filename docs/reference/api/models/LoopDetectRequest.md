@@ -7,7 +7,7 @@
 |------------ | ------------- | ------------- | -------------|
 | **maxPeriod** | **Double** | Maximum candidate period. | [default to null] |
 | **minPeriod** | **Double** | Minimum candidate period. | [default to null] |
-| **samples** | [**List**](LoopSampleInput.md) | The sampled signal. | [default to null] |
+| **samples** | [**List**](LoopSample.md) | The sampled signal. | [default to null] |
 | **tolerance** | **Double** | Maximum allowed mismatch. | [default to null] |
 
 

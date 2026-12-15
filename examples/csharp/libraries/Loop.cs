@@ -17,11 +17,11 @@ public static class Loop
             {
                 Samples =
                 [
-                    new LoopSampleInput(0, 0),
-                    new LoopSampleInput(10, 0.5),
-                    new LoopSampleInput(20, 0),
-                    new LoopSampleInput(30, 0.5),
-                    new LoopSampleInput(40, 0),
+                    new LoopSample(0, 0),
+                    new LoopSample(10, 0.5),
+                    new LoopSample(20, 0),
+                    new LoopSample(30, 0.5),
+                    new LoopSample(40, 0),
                 ],
                 MinPeriod = 10,
                 MaxPeriod = 40,

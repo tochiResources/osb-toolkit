@@ -1,10 +1,10 @@
 package libraries;
 
 import moe.tochi.osbtk.api.OrientationAPI;
-import moe.tochi.osbtk.model.LegacyAxisInput;
+import moe.tochi.osbtk.model.LegacyAxis;
 import moe.tochi.osbtk.model.ResolvedSpriteOutput;
-import moe.tochi.osbtk.model.SpriteOrientationInput;
-import moe.tochi.osbtk.model.SpriteOrientationInputOneOf;
+import moe.tochi.osbtk.model.SpriteOrientation;
+import moe.tochi.osbtk.model.SpriteOrientationOneOf;
 import shared.Examples;
 
 /** Orientation library: resolving sprite orientation against a 3D camera context. */
@@ -13,11 +13,11 @@ public final class Orientation {
 
     public static void main(String[] args) throws Exception {
 
-        SpriteOrientationInput orientation =
-                new SpriteOrientationInput(
-                        new SpriteOrientationInputOneOf()
-                                .mode(SpriteOrientationInputOneOf.ModeEnum.LEGACY)
-                                .axis(LegacyAxisInput.UNIT_X));
+        SpriteOrientation orientation =
+                new SpriteOrientation(
+                        new SpriteOrientationOneOf()
+                                .mode(SpriteOrientationOneOf.ModeEnum.LEGACY)
+                                .axis(LegacyAxis.UNIT_X));
         ResolvedSpriteOutput resolved =
                 moe.tochi.osbtk.client.libraries.Orientation.resolve(Examples.cameraContext(), orientation);
 

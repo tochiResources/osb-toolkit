@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../runtime';
 import type { Mesh3dAPI } from '../../../api/Mesh3dAPI';
-import type { Node3dInput } from '../../../models/Node3dInput';
+import type { Node3d } from '../../../models/Node3d';
 import type { Mesh3dCreateOptions } from '../../options';
 import { isMesh3dCreateOptions } from '../../options';
 
@@ -23,7 +23,7 @@ export class Mesh3d {
      *
      * @returns A new 3D mesh node
      */
-    static async create(): Promise<Node3dInput>;
+    static async create(): Promise<Node3d>;
     /**
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
@@ -31,7 +31,7 @@ export class Mesh3d {
      *
      * @returns A new 3D mesh node
      */
-    static async create(name: string | null): Promise<Node3dInput>;
+    static async create(name: string | null): Promise<Node3d>;
     /**
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
@@ -39,7 +39,7 @@ export class Mesh3d {
      *
      * @returns A new 3D mesh node
      */
-    static async create(options: Mesh3dCreateOptions): Promise<Node3dInput>;
+    static async create(options: Mesh3dCreateOptions): Promise<Node3d>;
     /**
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
@@ -47,7 +47,7 @@ export class Mesh3d {
      *
      * @returns A new 3D mesh node
      */
-    static async create(optionsOrName?: Mesh3dCreateOptions | string | null): Promise<Node3dInput> {
+    static async create(optionsOrName?: Mesh3dCreateOptions | string | null): Promise<Node3d> {
         const options: Mesh3dCreateOptions = isMesh3dCreateOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName } as Mesh3dCreateOptions);

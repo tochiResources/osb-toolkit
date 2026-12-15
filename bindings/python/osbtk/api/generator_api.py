@@ -50,7 +50,7 @@ from osbtk.models.layer_handle_request import LayerHandleRequest
 from osbtk.models.line3d_create_request import Line3dCreateRequest
 from osbtk.models.load_beatmap_result import LoadBeatmapResult
 from osbtk.models.mesh3d_create_request import Mesh3dCreateRequest
-from osbtk.models.node3d_input import Node3dInput
+from osbtk.models.node3d import Node3d
 from osbtk.models.ok_result import OkResult
 from osbtk.models.optional_world_result import OptionalWorldResult
 from osbtk.models.path_request import PathRequest
@@ -59,10 +59,10 @@ from osbtk.models.random_request import RandomRequest
 from osbtk.models.random_result import RandomResult
 from osbtk.models.random_seed_request import RandomSeedRequest
 from osbtk.models.scalar_result import ScalarResult
+from osbtk.models.scene import Scene
 from osbtk.models.scene_camera_value import SceneCameraValue
 from osbtk.models.scene_create_request import SceneCreateRequest
 from osbtk.models.scene_generate_request import SceneGenerateRequest
-from osbtk.models.scene_input import SceneInput
 from osbtk.models.scene_list_result import SceneListResult
 from osbtk.models.scene_node_value import SceneNodeValue
 from osbtk.models.seed_result import SeedResult
@@ -71,14 +71,14 @@ from osbtk.models.storyboard import Storyboard
 from osbtk.models.string_result import StringResult
 from osbtk.models.text_request import TextRequest
 from osbtk.models.time_request import TimeRequest
+from osbtk.models.timeline_context import TimelineContext
 from osbtk.models.timeline_context_info import TimelineContextInfo
-from osbtk.models.timeline_context_input import TimelineContextInput
 from osbtk.models.timing_points_result import TimingPointsResult
 from osbtk.models.timing_tick_span_request import TimingTickSpanRequest
 from osbtk.models.timing_ticks_result import TimingTicksResult
 from osbtk.models.triangle3d_create_request import Triangle3dCreateRequest
+from osbtk.models.world import World
 from osbtk.models.world_create_request import WorldCreateRequest
-from osbtk.models.world_input import WorldInput
 
 from osbtk.api_client import ApiClient, RequestSerialized
 from osbtk.api_response import ApiResponse
@@ -5077,7 +5077,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Create a 3D line node referencing a line texture and optional thickness metadata.
 
         Create a 3D line node referencing a line texture and optional thickness metadata.
@@ -5115,7 +5115,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5144,7 +5144,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Create a 3D line node referencing a line texture and optional thickness metadata.
 
         Create a 3D line node referencing a line texture and optional thickness metadata.
@@ -5182,7 +5182,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5249,7 +5249,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5350,7 +5350,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 
         Create a 3D mesh node referencing a mesh texture and optional bitmap size.
@@ -5388,7 +5388,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5417,7 +5417,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 
         Create a 3D mesh node referencing a mesh texture and optional bitmap size.
@@ -5455,7 +5455,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5522,7 +5522,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5896,7 +5896,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> SceneInput:
+    ) -> Scene:
         """Create an empty 2D or 3D scene value for building a baked storyboard.
 
         Create an empty 2D or 3D scene value for building a baked storyboard.
@@ -5934,7 +5934,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneInput",
+            '200': "Scene",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -5963,7 +5963,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[SceneInput]:
+    ) -> ApiResponse[Scene]:
         """Create an empty 2D or 3D scene value for building a baked storyboard.
 
         Create an empty 2D or 3D scene value for building a baked storyboard.
@@ -6001,7 +6001,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneInput",
+            '200': "Scene",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6068,7 +6068,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneInput",
+            '200': "Scene",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6442,7 +6442,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> TimelineContextInput:
+    ) -> TimelineContext:
         """Create a timeline context and append it to the runtime's world when one exists.
 
         Create a timeline context and append it to the runtime's world when one exists.
@@ -6480,7 +6480,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6509,7 +6509,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[TimelineContextInput]:
+    ) -> ApiResponse[TimelineContext]:
         """Create a timeline context and append it to the runtime's world when one exists.
 
         Create a timeline context and append it to the runtime's world when one exists.
@@ -6547,7 +6547,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6614,7 +6614,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "TimelineContextInput",
+            '200': "TimelineContext",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6715,7 +6715,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Create a 3D triangle node referencing a triangle texture.
 
         Create a 3D triangle node referencing a triangle texture.
@@ -6753,7 +6753,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6782,7 +6782,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Create a 3D triangle node referencing a triangle texture.
 
         Create a 3D triangle node referencing a triangle texture.
@@ -6820,7 +6820,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6887,7 +6887,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -6988,7 +6988,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> WorldInput:
+    ) -> World:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -7026,7 +7026,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7055,7 +7055,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[WorldInput]:
+    ) -> ApiResponse[World]:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
@@ -7093,7 +7093,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -7160,7 +7160,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "WorldInput",
+            '200': "World",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9417,7 +9417,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Find a created or scene-contained line node by index or name.
 
         Find a created or scene-contained line node by index or name.
@@ -9455,7 +9455,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9484,7 +9484,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Find a created or scene-contained line node by index or name.
 
         Find a created or scene-contained line node by index or name.
@@ -9522,7 +9522,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9589,7 +9589,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -9963,7 +9963,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Find a created or scene-contained mesh node by index or name.
 
         Find a created or scene-contained mesh node by index or name.
@@ -10001,7 +10001,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10030,7 +10030,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Find a created or scene-contained mesh node by index or name.
 
         Find a created or scene-contained mesh node by index or name.
@@ -10068,7 +10068,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10135,7 +10135,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10509,7 +10509,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> SceneInput:
+    ) -> Scene:
         """Find a generator scene by index or name.
 
         Find a generator scene by index or name.
@@ -10547,7 +10547,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneInput",
+            '200': "Scene",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10576,7 +10576,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[SceneInput]:
+    ) -> ApiResponse[Scene]:
         """Find a generator scene by index or name.
 
         Find a generator scene by index or name.
@@ -10614,7 +10614,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneInput",
+            '200': "Scene",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -10681,7 +10681,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "SceneInput",
+            '200': "Scene",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11055,7 +11055,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Find a created or scene-contained triangle node by index or name.
 
         Find a created or scene-contained triangle node by index or name.
@@ -11093,7 +11093,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11122,7 +11122,7 @@ class GeneratorAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Find a created or scene-contained triangle node by index or name.
 
         Find a created or scene-contained triangle node by index or name.
@@ -11160,7 +11160,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -11227,7 +11227,7 @@ class GeneratorAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,

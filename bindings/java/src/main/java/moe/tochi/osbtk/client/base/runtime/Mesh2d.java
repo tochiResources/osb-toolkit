@@ -6,7 +6,7 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Mesh2dAPI;
 import moe.tochi.osbtk.model.Mesh2dCreateRequest;
-import moe.tochi.osbtk.model.Node2dInput;
+import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.client.Mesh2dCreateOptions;
 import java.util.List;
@@ -38,7 +38,7 @@ public class Mesh2d {
      *
      * @return A new 2D mesh node
      */
-    public static moe.tochi.osbtk.model.Node2dInput create() throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d create() throws ApiException {
         return create(Mesh2dCreateOptions.builder().build());
     }
 
@@ -49,7 +49,7 @@ public class Mesh2d {
      *
      * @return A new 2D mesh node
      */
-    public static moe.tochi.osbtk.model.Node2dInput create(List<Double> bitmapSize) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d create(List<Double> bitmapSize) throws ApiException {
         return create(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).build());
     }
 
@@ -61,7 +61,7 @@ public class Mesh2d {
      *
      * @return A new 2D mesh node
      */
-    public static moe.tochi.osbtk.model.Node2dInput create(List<Double> bitmapSize, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d create(List<Double> bitmapSize, String name) throws ApiException {
         return create(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).build());
     }
 
@@ -74,7 +74,7 @@ public class Mesh2d {
      *
      * @return A new 2D mesh node
      */
-    public static moe.tochi.osbtk.model.Node2dInput create(List<Double> bitmapSize, String name, OsbOrigin origin) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d create(List<Double> bitmapSize, String name, OsbOrigin origin) throws ApiException {
         return create(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).origin(origin).build());
     }
 
@@ -88,7 +88,7 @@ public class Mesh2d {
      *
      * @return A new 2D mesh node
      */
-    public static moe.tochi.osbtk.model.Node2dInput create(List<Double> bitmapSize, String name, OsbOrigin origin, String texturePath) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d create(List<Double> bitmapSize, String name, OsbOrigin origin, String texturePath) throws ApiException {
         return create(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).origin(origin).texturePath(texturePath).build());
     }
 
@@ -99,7 +99,7 @@ public class Mesh2d {
      *
      * @return A new 2D mesh node
      */
-    public static moe.tochi.osbtk.model.Node2dInput create(Mesh2dCreateOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d create(Mesh2dCreateOptions options) throws ApiException {
         return api().create(new Mesh2dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)

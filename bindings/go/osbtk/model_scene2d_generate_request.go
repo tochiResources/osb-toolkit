@@ -22,7 +22,7 @@ var _ MappedNullable = &Scene2dGenerateRequest{}
 // Scene2dGenerateRequest A `Scene2d.generate` request: a plain 2D scene.
 type Scene2dGenerateRequest struct {
 	// The 2D scene.
-	Input Scene2dInput `json:"input"`
+	Input Scene2d `json:"input"`
 }
 
 type _Scene2dGenerateRequest Scene2dGenerateRequest
@@ -31,7 +31,7 @@ type _Scene2dGenerateRequest Scene2dGenerateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewScene2dGenerateRequest(input Scene2dInput) *Scene2dGenerateRequest {
+func NewScene2dGenerateRequest(input Scene2d) *Scene2dGenerateRequest {
 	this := Scene2dGenerateRequest{}
 	this.Input = input
 	return &this
@@ -46,9 +46,9 @@ func NewScene2dGenerateRequestWithDefaults() *Scene2dGenerateRequest {
 }
 
 // GetInput returns the Input field value
-func (o *Scene2dGenerateRequest) GetInput() Scene2dInput {
+func (o *Scene2dGenerateRequest) GetInput() Scene2d {
 	if o == nil {
-		var ret Scene2dInput
+		var ret Scene2d
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *Scene2dGenerateRequest) GetInput() Scene2dInput {
 
 // GetInputOk returns a tuple with the Input field value
 // and a boolean to check if the value has been set.
-func (o *Scene2dGenerateRequest) GetInputOk() (*Scene2dInput, bool) {
+func (o *Scene2dGenerateRequest) GetInputOk() (*Scene2d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +65,7 @@ func (o *Scene2dGenerateRequest) GetInputOk() (*Scene2dInput, bool) {
 }
 
 // SetInput sets field value
-func (o *Scene2dGenerateRequest) SetInput(v Scene2dInput) {
+func (o *Scene2dGenerateRequest) SetInput(v Scene2d) {
 	o.Input = v
 }
 

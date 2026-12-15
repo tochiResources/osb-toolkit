@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Scene2dInput } from './Scene2dInput';
+import type { Scene2d } from './Scene2d';
 import {
-    Scene2dInputFromJSON,
-    Scene2dInputFromJSONTyped,
-    Scene2dInputToJSON,
-    Scene2dInputToJSONTyped,
-} from './Scene2dInput';
+    Scene2dFromJSON,
+    Scene2dFromJSONTyped,
+    Scene2dToJSON,
+    Scene2dToJSONTyped,
+} from './Scene2d';
 
 /**
  * A `Scene2d.timeRange` request: read a scene's keyframed span.
@@ -30,7 +30,7 @@ export interface Scene2dTimeRangeRequest {
     /**
      * The scene to inspect.
      */
-    scene: Scene2dInput;
+    scene: Scene2d;
 }
 
 /**
@@ -57,7 +57,7 @@ export function Scene2dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
-        'scene': Scene2dInputFromJSON(json['scene']),
+        'scene': Scene2dFromJSON(json['scene']),
     };
 }
 
@@ -78,7 +78,7 @@ export function Scene2dTimeRangeRequestToJSONTyped(value?: Scene2dTimeRangeReque
 
     return {
         
-        'scene': Scene2dInputToJSON(value['scene']),
+        'scene': Scene2dToJSON(value['scene']),
     };
 }
 

@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="time">The query time in milliseconds (any time when omitted)..</param>
         /// <param name="world">The world to inspect. (required).</param>
-        public WorldTimeRequest(double? time = default, WorldInput world = default)
+        public WorldTimeRequest(double? time = default, World world = default)
         {
             // to ensure "world" is required (not null)
             if (world == null)
@@ -67,7 +67,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The world to inspect.</value>
         [DataMember(Name = "world", IsRequired = true, EmitDefaultValue = true)]
-        public WorldInput World { get; set; }
+        public World World { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

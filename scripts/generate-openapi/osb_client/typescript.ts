@@ -19,22 +19,44 @@ import {
 } from './shared';
 import type { Contract, Operation, OptionModel, OptionProperty } from './shared';
 
-export function tsPropertyType(property: OptionProperty): string {
-  return `${property.type}${property.nullable ? ' | null' : ''}`;
+export type TsTypeMapper = (type: string) => string;
+
+const identityType: TsTypeMapper = type => type;
+
+function tsModelAliasResolver(aliases: Map<string, string>): TsTypeMapper {
+  const entries = [...aliases.entries()].sort((a, b) => b[0].length - a[0].length);
+  return type => {
+    let mapped = type;
+    for (const [name, alias] of entries) {
+      mapped = mapped.replace(new RegExp(`\\b${name}\\b`, 'g'), alias);
+    }
+    return mapped;
+  };
+}
+
+export function tsPropertyType(
+  property: OptionProperty,
+  modelType: TsTypeMapper = identityType
+): string {
+  return `${modelType(property.type)}${property.nullable ? ' | null' : ''}`;
 }
 
 function isCommandOptionsSource(source: string): boolean {
   return source === 'CommandRequest' || source === 'GroupCommandRequest';
 }
 
-function tsPropertyTypeFor(option: OptionModel, property: OptionProperty): string {
+function tsPropertyTypeFor(
+  option: OptionModel,
+  property: OptionProperty,
+  modelType: TsTypeMapper = identityType
+): string {
   if (isCommandOptionsSource(option.source)) {
     if (property.name === 'easing') return 'CommandEasing';
     if (property.name === 'cubicBezier') {
       return `CubicBezierEasingInput${property.nullable ? ' | null' : ''}`;
     }
   }
-  return tsPropertyType(property);
+  return tsPropertyType(property, modelType);
 }
 
 const commandEasingHelpers = `
@@ -95,9 +117,16 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
       for (const ref of property.refs) models.add(ref);
     }
   }
-  const imports = [...models]
-    .sort()
-    .map(type => `import type { ${type} } from '../models/${type}';`);
+  const optionNames = new Set([...contract.options.values()].map(option => option.name));
+  const aliases = new Map<string, string>();
+  for (const model of models) {
+    if (optionNames.has(model)) aliases.set(model, `${model}Model`);
+  }
+  const modelType = tsModelAliasResolver(aliases);
+  const imports = [...models].sort().map(type => {
+    const alias = aliases.get(type);
+    return `import type { ${type}${alias ? ` as ${alias}` : ''} } from '../models/${type}';`;
+  });
   const interfaces = [...contract.options.values()]
     .filter(option => option.properties.length > 0)
     .map(option => {
@@ -105,7 +134,7 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
         .map(property => {
           const optional = property.required ? '' : '?';
           const description = property.description || `The \`${property.name}\` value.`;
-          return `${jsdoc(description, '    ')}    ${property.name}${optional}: ${tsPropertyTypeFor(option, property)};`;
+          return `${jsdoc(description, '    ')}    ${property.name}${optional}: ${tsPropertyTypeFor(option, property, modelType)};`;
         })
         .join('\n');
       const guard =
@@ -123,7 +152,8 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
 export function tsResultType(
   tag: string,
   op: Operation,
-  clientType: (name: string) => string = name => name
+  clientType: (name: string) => string = name => name,
+  modelType: TsTypeMapper = identityType
 ): string {
   const info = osbClientResultInfo(tag, op);
   switch (info.kind) {
@@ -157,12 +187,17 @@ export function tsResultType(
       return 'unknown';
     case 'numberArray':
       return 'number[]';
-    case 'model':
-      return `${info.raw}${info.nullable ? ' | null' : ''}`;
-    case 'modelArray':
-      return `${info.raw}[]`;
+    case 'model': {
+      const raw = info.raw ? modelType(info.raw) : info.raw;
+      return `${raw}${info.nullable ? ' | null' : ''}`;
+    }
+    case 'modelArray': {
+      const raw = info.raw ? modelType(info.raw) : info.raw;
+      return `${raw}[]`;
+    }
     default: {
-      const raw = info.raw === tag ? `${tag}Model` : info.raw;
+      const mapped = info.raw ? modelType(info.raw) : info.raw;
+      const raw = mapped === tag ? `${tag}Model` : mapped;
       return info.array ? `${raw}[]` : (raw ?? 'void');
     }
   }
@@ -261,11 +296,12 @@ function tsGeneratorGetterMethod(
   tag: string,
   op: Operation,
   option: OptionModel | undefined,
-  clientType: (name: string) => string = name => name
+  clientType: (name: string) => string = name => name,
+  modelType: TsTypeMapper = identityType
 ): string | undefined {
   if (tag !== 'Generator') return undefined;
   if (op.name !== 'getLayer' && !generatorGetterNames.has(op.name)) return undefined;
-  const result = tsResultType(tag, op, clientType);
+  const result = tsResultType(tag, op, clientType, modelType);
   if (op.name === 'getLayer') {
     if (!option) return undefined;
     const options = 'LayerHandleOptions';
@@ -327,13 +363,14 @@ function tsMethod(
   op: Operation,
   option: OptionModel | undefined,
   clientType: (name: string) => string = name => name,
-  isStatic = false
+  isStatic = false,
+  modelType: TsTypeMapper = identityType
 ): string {
-  const getter = tsGeneratorGetterMethod(tag, op, option, clientType);
+  const getter = tsGeneratorGetterMethod(tag, op, option, clientType, modelType);
   if (getter) return getter;
   const methodPrefix = isStatic ? 'static ' : '';
   const apiMethod = tsApiMethodName(op.name);
-  const result = tsResultType(tag, op, clientType);
+  const result = tsResultType(tag, op, clientType, modelType);
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const isLayer = tag === 'Layer' || tag === 'Group';
   const isSprite = tag === 'Sprite';
@@ -407,12 +444,7 @@ function tsMethod(
     statement = `        return ${clientApi}.${apiMethod}(${call});`;
   }
 
-  const overload =
-    option &&
-    option.properties.length > 0 &&
-    !option.properties.some(property => property.type === tag)
-      ? orderedProperties(option)
-      : [];
+  const overload = option && option.properties.length > 0 ? orderedProperties(option) : [];
   if (overload.length === 0) {
     const params =
       isLayer && op.body === 'HandleRequest'
@@ -428,10 +460,12 @@ function tsMethod(
     return name === 'options' ? 'optionsValue' : name;
   };
   const implementation = [
-    `${firstVar}?: ${option.name} | ${tsPropertyTypeFor(option, first)}`,
+    `${firstVar}?: ${option.name} | ${tsPropertyTypeFor(option, first, modelType)}`,
     ...overload
       .slice(1)
-      .map(property => `${implParam(property)}?: ${tsPropertyTypeFor(option, property)}`),
+      .map(
+        property => `${implParam(property)}?: ${tsPropertyTypeFor(option, property, modelType)}`
+      ),
   ].join(', ');
   const fields = overload
     .map(property => `${property.name}: ${property === first ? firstVar : implParam(property)}`)
@@ -443,7 +477,10 @@ function tsMethod(
   for (let arity = start; arity <= overload.length; arity++) {
     const subset = overload.slice(0, arity);
     const parameters = subset
-      .map(property => `${tsParamName(property.name)}: ${tsPropertyTypeFor(option, property)}`)
+      .map(
+        property =>
+          `${tsParamName(property.name)}: ${tsPropertyTypeFor(option, property, modelType)}`
+      )
       .join(', ');
     const doc = tsDoc(
       tag,
@@ -664,10 +701,25 @@ function emitTypeScript(contract: Contract): void {
         }
       }
     }
-    const returnsOwnModel = operations.some(op => {
-      const info = osbClientResultInfo(tag, op);
-      return info.kind === 'raw' && info.raw === tag;
-    });
+    const options = new Set<string>();
+    const guards = new Set<string>();
+    for (const op of operations) {
+      const option = optionFor(contract, op);
+      if (option && option.properties.length > 0) {
+        options.add(option.name);
+        const specialGeneratorGetter =
+          tag === 'Generator' && (op.name === 'getLayer' || generatorGetterNames.has(op.name));
+        if (!specialGeneratorGetter) {
+          guards.add(tsGuardName(option));
+        }
+      }
+    }
+    const collidingNames = new Set<string>([tag, className, ...options]);
+    const modelAliases = new Map<string, string>();
+    for (const type of results) {
+      if (collidingNames.has(type)) modelAliases.set(type, `${type}Model`);
+    }
+    const modelType = tsModelAliasResolver(modelAliases);
 
     // ---------------------------------------------------------------------
     // Abstract generated base/subset class (not exported from public barrels).
@@ -678,15 +730,10 @@ function emitTypeScript(contract: Contract): void {
         ? [`import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';`]
         : [`import type { ${tag}API } from '../../../api/${tag}API';`]),
       ...(isRuntime ? [`import type { ${tag}API } from '../../../api/${tag}API';`] : []),
-      ...[...results]
-        .sort()
-        .flatMap(type =>
-          type === tag
-            ? returnsOwnModel
-              ? [`import type { ${type} as ${type}Model } from '../../../models/${type}';`]
-              : []
-            : [`import type { ${type} } from '../../../models/${type}';`]
-        ),
+      ...[...results].sort().map(type => {
+        const alias = modelAliases.get(type);
+        return `import type { ${type}${alias ? ` as ${alias}` : ''} } from '../../../models/${type}';`;
+      }),
       ...[...baseClientRefs]
         .sort()
         .map(
@@ -700,19 +747,6 @@ function emitTypeScript(contract: Contract): void {
           ]
         : []),
     ];
-    const options = new Set<string>();
-    const guards = new Set<string>();
-    for (const op of operations) {
-      const option = optionFor(contract, op);
-      if (option && option.properties.length > 0) {
-        options.add(option.name);
-        const specialGeneratorGetter =
-          tag === 'Generator' && (op.name === 'getLayer' || generatorGetterNames.has(op.name));
-        if (!specialGeneratorGetter && !option.properties.some(property => property.type === tag)) {
-          guards.add(tsGuardName(option));
-        }
-      }
-    }
     if (options.size) {
       baseImports.push(`import type { ${[...options].sort().join(', ')} } from '../../options';`);
     }
@@ -727,7 +761,7 @@ function emitTypeScript(contract: Contract): void {
     }
     const clientType = (name: string) => `${name}Client`;
     const methods = operations
-      .map(op => tsMethod(tag, op, optionFor(contract, op), clientType, !isRuntime))
+      .map(op => tsMethod(tag, op, optionFor(contract, op), clientType, !isRuntime, modelType))
       .join('\n\n');
     const extras =
       tag === 'Sprite'

@@ -22,7 +22,7 @@ import moe.tochi.osbtk.client.OszExportOptions;
 import moe.tochi.osbtk.client.OszImportOptions;
 import moe.tochi.osbtk.client.PathOptions;
 import moe.tochi.osbtk.client.SimplifyOptions;
-import moe.tochi.osbtk.client.TextOptions;
+import moe.tochi.osbtk.client.TextRequestOptions;
 import java.util.List;
 
 /**
@@ -128,7 +128,7 @@ public class Parsing {
      * @return The storyboard summary
      */
     public static moe.tochi.osbtk.model.ParseOsbResult parseOsb(String text) throws ApiException {
-        return parseOsb(TextOptions.builder().text(text).build());
+        return parseOsb(TextRequestOptions.builder().text(text).build());
     }
 
     /**
@@ -138,7 +138,7 @@ public class Parsing {
      *
      * @return The storyboard summary
      */
-    public static moe.tochi.osbtk.model.ParseOsbResult parseOsb(TextOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.ParseOsbResult parseOsb(TextRequestOptions options) throws ApiException {
         return api().parseOsb(new TextRequest()
             .text(options.text));
     }
@@ -151,7 +151,7 @@ public class Parsing {
      * @return The parsed beatmap
      */
     public static moe.tochi.osbtk.model.Beatmap parseOsu(String text) throws ApiException {
-        return parseOsu(TextOptions.builder().text(text).build());
+        return parseOsu(TextRequestOptions.builder().text(text).build());
     }
 
     /**
@@ -161,7 +161,7 @@ public class Parsing {
      *
      * @return The parsed beatmap
      */
-    public static moe.tochi.osbtk.model.Beatmap parseOsu(TextOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Beatmap parseOsu(TextRequestOptions options) throws ApiException {
         return api().parseOsu(new TextRequest()
             .text(options.text));
     }

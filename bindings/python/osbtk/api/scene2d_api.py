@@ -16,15 +16,15 @@ from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
 from osbtk.models.active_item_result import ActiveItemResult
-from osbtk.models.camera2d_input import Camera2dInput
-from osbtk.models.node2d_input import Node2dInput
+from osbtk.models.camera2d import Camera2d
+from osbtk.models.node2d import Node2d
+from osbtk.models.scene2d import Scene2d
 from osbtk.models.scene2d_active_camera_request import Scene2dActiveCameraRequest
 from osbtk.models.scene2d_add_camera_request import Scene2dAddCameraRequest
 from osbtk.models.scene2d_add_child_request import Scene2dAddChildRequest
 from osbtk.models.scene2d_add_timeline_request import Scene2dAddTimelineRequest
 from osbtk.models.scene2d_create_node_request import Scene2dCreateNodeRequest
 from osbtk.models.scene2d_generate_request import Scene2dGenerateRequest
-from osbtk.models.scene2d_input import Scene2dInput
 from osbtk.models.scene2d_time_range_request import Scene2dTimeRangeRequest
 from osbtk.models.scene2d_time_range_result import Scene2dTimeRangeResult
 from osbtk.models.storyboard import Storyboard
@@ -336,7 +336,7 @@ class Scene2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Scene2dInput:
+    ) -> Scene2d:
         """Add a 2D camera node to a scene and return the updated scene.
 
         Add a 2D camera node to a scene and return the updated scene.
@@ -374,7 +374,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene2dInput",
+            '200': "Scene2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -403,7 +403,7 @@ class Scene2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Scene2dInput]:
+    ) -> ApiResponse[Scene2d]:
         """Add a 2D camera node to a scene and return the updated scene.
 
         Add a 2D camera node to a scene and return the updated scene.
@@ -441,7 +441,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene2dInput",
+            '200': "Scene2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -508,7 +508,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene2dInput",
+            '200': "Scene2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -609,7 +609,7 @@ class Scene2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Scene2dInput:
+    ) -> Scene2d:
         """Append a child node to a 2D scene and return the updated scene.
 
         Append a child node to a 2D scene and return the updated scene.
@@ -647,7 +647,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene2dInput",
+            '200': "Scene2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -676,7 +676,7 @@ class Scene2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Scene2dInput]:
+    ) -> ApiResponse[Scene2d]:
         """Append a child node to a 2D scene and return the updated scene.
 
         Append a child node to a 2D scene and return the updated scene.
@@ -714,7 +714,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene2dInput",
+            '200': "Scene2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -781,7 +781,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene2dInput",
+            '200': "Scene2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -882,7 +882,7 @@ class Scene2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Scene2dInput:
+    ) -> Scene2d:
         """Add a timeline context to a 2D scene and return the updated scene.
 
         Add a timeline context to a 2D scene and return the updated scene.
@@ -920,7 +920,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene2dInput",
+            '200': "Scene2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -949,7 +949,7 @@ class Scene2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Scene2dInput]:
+    ) -> ApiResponse[Scene2d]:
         """Add a timeline context to a 2D scene and return the updated scene.
 
         Add a timeline context to a 2D scene and return the updated scene.
@@ -987,7 +987,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene2dInput",
+            '200': "Scene2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1054,7 +1054,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Scene2dInput",
+            '200': "Scene2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1154,7 +1154,7 @@ class Scene2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Camera2dInput:
+    ) -> Camera2d:
         """Create an empty 2D camera value for a 2D scene.
 
         Create an empty 2D camera value for a 2D scene.
@@ -1189,7 +1189,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Camera2dInput",
+            '200': "Camera2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1217,7 +1217,7 @@ class Scene2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Camera2dInput]:
+    ) -> ApiResponse[Camera2d]:
         """Create an empty 2D camera value for a 2D scene.
 
         Create an empty 2D camera value for a 2D scene.
@@ -1252,7 +1252,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Camera2dInput",
+            '200': "Camera2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1315,7 +1315,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Camera2dInput",
+            '200': "Camera2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1400,7 +1400,7 @@ class Scene2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node2dInput:
+    ) -> Node2d:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Create a 2D group node for a scene with an optional layer and name.
@@ -1438,7 +1438,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1467,7 +1467,7 @@ class Scene2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node2dInput]:
+    ) -> ApiResponse[Node2d]:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Create a 2D group node for a scene with an optional layer and name.
@@ -1505,7 +1505,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1572,7 +1572,7 @@ class Scene2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,

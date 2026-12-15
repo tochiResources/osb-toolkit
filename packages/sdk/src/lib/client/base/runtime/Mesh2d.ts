@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../runtime';
 import type { Mesh2dAPI } from '../../../api/Mesh2dAPI';
-import type { Node2dInput } from '../../../models/Node2dInput';
+import type { Node2d } from '../../../models/Node2d';
 import type { OsbOrigin } from '../../../models/OsbOrigin';
 import type { Mesh2dCreateOptions } from '../../options';
 import { isMesh2dCreateOptions } from '../../options';
@@ -24,7 +24,7 @@ export class Mesh2d {
      *
      * @returns A new 2D mesh node
      */
-    static async create(): Promise<Node2dInput>;
+    static async create(): Promise<Node2d>;
     /**
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
@@ -32,7 +32,7 @@ export class Mesh2d {
      *
      * @returns A new 2D mesh node
      */
-    static async create(bitmapSize: number[] | null): Promise<Node2dInput>;
+    static async create(bitmapSize: number[] | null): Promise<Node2d>;
     /**
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
@@ -41,7 +41,7 @@ export class Mesh2d {
      *
      * @returns A new 2D mesh node
      */
-    static async create(bitmapSize: number[] | null, name: string | null): Promise<Node2dInput>;
+    static async create(bitmapSize: number[] | null, name: string | null): Promise<Node2d>;
     /**
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
@@ -51,7 +51,7 @@ export class Mesh2d {
      *
      * @returns A new 2D mesh node
      */
-    static async create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null): Promise<Node2dInput>;
+    static async create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null): Promise<Node2d>;
     /**
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
@@ -62,7 +62,7 @@ export class Mesh2d {
      *
      * @returns A new 2D mesh node
      */
-    static async create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null, texturePath: string | null): Promise<Node2dInput>;
+    static async create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null, texturePath: string | null): Promise<Node2d>;
     /**
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
@@ -70,7 +70,7 @@ export class Mesh2d {
      *
      * @returns A new 2D mesh node
      */
-    static async create(options: Mesh2dCreateOptions): Promise<Node2dInput>;
+    static async create(options: Mesh2dCreateOptions): Promise<Node2d>;
     /**
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
@@ -78,7 +78,7 @@ export class Mesh2d {
      *
      * @returns A new 2D mesh node
      */
-    static async create(optionsOrBitmapSize?: Mesh2dCreateOptions | number[] | null, name?: string | null, origin?: OsbOrigin | null, texturePath?: string | null): Promise<Node2dInput> {
+    static async create(optionsOrBitmapSize?: Mesh2dCreateOptions | number[] | null, name?: string | null, origin?: OsbOrigin | null, texturePath?: string | null): Promise<Node2d> {
         const options: Mesh2dCreateOptions = isMesh2dCreateOptions(optionsOrBitmapSize)
             ? optionsOrBitmapSize
             : ({ bitmapSize: optionsOrBitmapSize, name: name, origin: origin, texturePath: texturePath } as Mesh2dCreateOptions);

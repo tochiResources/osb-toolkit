@@ -78,14 +78,14 @@ public static class Easing
                 {
                     Segments =
                     [
-                        new EasingSegmentInput(
+                        new EasingSegment(
                             start: 0,
                             end: 0.5,
                             from: 0,
                             to: 0.5,
                             easing: EasingValue.InQuad
                         ),
-                        new EasingSegmentInput(
+                        new EasingSegment(
                             start: 0.5,
                             end: 1,
                             from: 0.5,

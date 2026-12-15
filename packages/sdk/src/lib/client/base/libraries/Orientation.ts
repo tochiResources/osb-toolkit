@@ -1,8 +1,8 @@
 import type { Configuration } from '../../../runtime';
 import type { OrientationAPI } from '../../../api/OrientationAPI';
-import type { ProjectionContextInput } from '../../../models/ProjectionContextInput';
+import type { ProjectionContext } from '../../../models/ProjectionContext';
 import type { ResolvedSpriteOutput } from '../../../models/ResolvedSpriteOutput';
-import type { SpriteOrientationInput } from '../../../models/SpriteOrientationInput';
+import type { SpriteOrientation } from '../../../models/SpriteOrientation';
 import type { OrientationResolveOptions } from '../../options';
 import { isOrientationResolveOptions } from '../../options';
 
@@ -28,7 +28,7 @@ export class Orientation {
      *
      * @returns The resolved screen rotation and scale
      */
-    static async resolve(context: ProjectionContextInput, orientation: SpriteOrientationInput): Promise<ResolvedSpriteOutput>;
+    static async resolve(context: ProjectionContext, orientation: SpriteOrientation): Promise<ResolvedSpriteOutput>;
     /**
      * Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
      *
@@ -44,7 +44,7 @@ export class Orientation {
      *
      * @returns The resolved screen rotation and scale
      */
-    static async resolve(optionsOrContext?: OrientationResolveOptions | ProjectionContextInput, orientation?: SpriteOrientationInput): Promise<ResolvedSpriteOutput> {
+    static async resolve(optionsOrContext?: OrientationResolveOptions | ProjectionContext, orientation?: SpriteOrientation): Promise<ResolvedSpriteOutput> {
         const options: OrientationResolveOptions = isOrientationResolveOptions(optionsOrContext)
             ? optionsOrContext
             : ({ context: optionsOrContext, orientation: orientation } as OrientationResolveOptions);

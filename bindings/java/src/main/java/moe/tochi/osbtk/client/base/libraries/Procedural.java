@@ -5,10 +5,10 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.ProceduralAPI;
-import moe.tochi.osbtk.model.ProjectionContextInput;
+import moe.tochi.osbtk.model.ProjectionContext;
 import moe.tochi.osbtk.model.SpriteGenerateRequest;
 import moe.tochi.osbtk.model.SpriteManifestResult;
-import moe.tochi.osbtk.model.SpriteProjectionInput;
+import moe.tochi.osbtk.model.SpriteProjection;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.client.SpriteGenerateOptions;
 import java.util.List;
@@ -47,7 +47,7 @@ public class Procedural {
      *
      * @return The generated sprite manifest
      */
-    public static moe.tochi.osbtk.model.SpriteManifestResult generate(List<Double> anchor, Vector2 bitmapSize, ProjectionContextInput context, String outDir, SpriteProjectionInput projection, String sourcePath) throws ApiException {
+    public static moe.tochi.osbtk.model.SpriteManifestResult generate(List<Double> anchor, Vector2 bitmapSize, ProjectionContext context, String outDir, SpriteProjection projection, String sourcePath) throws ApiException {
         return generate(SpriteGenerateOptions.builder().anchor(anchor).bitmapSize(bitmapSize).context(context).outDir(outDir).projection(projection).sourcePath(sourcePath).build());
     }
 

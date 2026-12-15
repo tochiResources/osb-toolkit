@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="exportSettings">Optional writer/export settings..</param>
         /// <param name="text">The &#x60;.osb&#x60; storyboard text to re-export. (required).</param>
-        public ExportOsbRequest(ExportSettingsInput exportSettings = default, string text = default)
+        public ExportOsbRequest(ExportSettings exportSettings = default, string text = default)
         {
             // to ensure "text" is required (not null)
             if (text == null)
@@ -60,7 +60,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>Optional writer/export settings.</value>
         [DataMember(Name = "exportSettings", EmitDefaultValue = true)]
-        public ExportSettingsInput ExportSettings { get; set; }
+        public ExportSettings ExportSettings { get; set; }
 
         /// <summary>
         /// The &#x60;.osb&#x60; storyboard text to re-export.

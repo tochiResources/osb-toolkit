@@ -1,7 +1,7 @@
 import type { Configuration } from '../../../runtime';
 import type { SubdivisionAPI } from '../../../api/SubdivisionAPI';
-import type { ProjectionContextInput } from '../../../models/ProjectionContextInput';
-import type { SpriteProjectionInput } from '../../../models/SpriteProjectionInput';
+import type { ProjectionContext } from '../../../models/ProjectionContext';
+import type { SpriteProjection } from '../../../models/SpriteProjection';
 import type { SubdivisionResult } from '../../../models/SubdivisionResult';
 import type { Vector2 } from '../../../models/Vector2';
 import type { SubdivisionOptions } from '../../options';
@@ -31,7 +31,7 @@ export class Subdivision {
      *
      * @returns The subdivision cells
      */
-    static async sprite(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, projection: SpriteProjectionInput): Promise<SubdivisionResult>;
+    static async sprite(anchor: number[], bitmapSize: Vector2, context: ProjectionContext, projection: SpriteProjection): Promise<SubdivisionResult>;
     /**
      * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
@@ -47,7 +47,7 @@ export class Subdivision {
      *
      * @returns The subdivision cells
      */
-    static async sprite(optionsOrAnchor?: SubdivisionOptions | number[], bitmapSize?: Vector2, context?: ProjectionContextInput, projection?: SpriteProjectionInput): Promise<SubdivisionResult> {
+    static async sprite(optionsOrAnchor?: SubdivisionOptions | number[], bitmapSize?: Vector2, context?: ProjectionContext, projection?: SpriteProjection): Promise<SubdivisionResult> {
         const options: SubdivisionOptions = isSubdivisionOptions(optionsOrAnchor)
             ? optionsOrAnchor
             : ({ anchor: optionsOrAnchor, bitmapSize: bitmapSize, context: context, projection: projection } as SubdivisionOptions);

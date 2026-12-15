@@ -5,7 +5,7 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Triangle3dAPI;
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Triangle3dCreateRequest;
 import moe.tochi.osbtk.client.Triangle3dCreateOptions;
 import java.util.List;
@@ -39,7 +39,7 @@ public class Triangle3d {
      *
      * @return A new 3D triangle node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(String texturePath) throws ApiException {
         return create(Triangle3dCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -51,7 +51,7 @@ public class Triangle3d {
      *
      * @return A new 3D triangle node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(String texturePath, List<Double> bitmapSize) throws ApiException {
         return create(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
     }
 
@@ -64,7 +64,7 @@ public class Triangle3d {
      *
      * @return A new 3D triangle node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
         return create(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).build());
     }
 
@@ -78,7 +78,7 @@ public class Triangle3d {
      *
      * @return A new 3D triangle node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
         return create(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).origin(origin).build());
     }
 
@@ -89,7 +89,7 @@ public class Triangle3d {
      *
      * @return A new 3D triangle node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(Triangle3dCreateOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(Triangle3dCreateOptions options) throws ApiException {
         return api().create(new Triangle3dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)

@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **scene** | [**Scene3dInput**](Scene3dInput.md) | The scene to inspect. | [default to null] |
+| **scene** | [**Scene3d**](Scene3d.md) | The scene to inspect. | [default to null] |
 | **time** | **Double** | The query time in milliseconds (any time when omitted). | [optional] [default to null] |
 
 

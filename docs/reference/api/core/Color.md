@@ -244,9 +244,9 @@ Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 Sample a multi-stop gradient at a normalized time in the chosen color space.
 
 ```ts
-static gradient(stops: ColorStopInput[], t: number): Color4
-static gradient(stops: ColorStopInput[], t: number, repeat: boolean | null): Color4
-static gradient(stops: ColorStopInput[], t: number, repeat: boolean | null, space: string | null): Color4
+static gradient(stops: ColorStop[], t: number): Color4
+static gradient(stops: ColorStop[], t: number, repeat: boolean | null): Color4
+static gradient(stops: ColorStop[], t: number, repeat: boolean | null, space: string | null): Color4
 static gradient(options: ColorGradientOptions): Color4
 ```
 
@@ -256,7 +256,7 @@ Sample a multi-stop gradient at a normalized time in the chosen color space.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `stops` | `ColorStopInput[]` | yes | The gradient stops. |
+| `stops` | `ColorStop[]` | yes | The gradient stops. |
 | `t` | `number` | yes | The sample time. |
 | `repeat` | `boolean | null` | no | Whether the gradient repeats. |
 | `space` | `string | null` | no | The color space (default `rgb`). |
@@ -266,12 +266,12 @@ Sample a multi-stop gradient at a normalized time in the chosen color space.
 Build a color keyframe channel by sampling a gradient across a time range.
 
 ```ts
-static gradientChannel(stops: ColorStopInput[]): Channel2d
-static gradientChannel(stops: ColorStopInput[], count: number | null): Channel2d
-static gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null): Channel2d
-static gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null): Channel2d
-static gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null, space: string | null): Channel2d
-static gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null, space: string | null, start: number | null): Channel2d
+static gradientChannel(stops: ColorStop[]): Channel2d
+static gradientChannel(stops: ColorStop[], count: number | null): Channel2d
+static gradientChannel(stops: ColorStop[], count: number | null, end: number | null): Channel2d
+static gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null): Channel2d
+static gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null, space: string | null): Channel2d
+static gradientChannel(stops: ColorStop[], count: number | null, end: number | null, repeat: boolean | null, space: string | null, start: number | null): Channel2d
 static gradientChannel(options: ColorGradientChannelOptions): Channel2d
 ```
 
@@ -281,7 +281,7 @@ Build a color keyframe channel by sampling a gradient across a time range.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `stops` | `ColorStopInput[]` | yes | The gradient stops. |
+| `stops` | `ColorStop[]` | yes | The gradient stops. |
 | `count` | `number | null` | no | The sample count (default `16`). |
 | `end` | `number | null` | no | The range end. |
 | `repeat` | `boolean | null` | no | Whether the gradient repeats. |

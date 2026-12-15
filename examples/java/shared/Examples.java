@@ -20,7 +20,7 @@ import moe.tochi.osbtk.model.Camera3dState;
 import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.Matrix4;
-import moe.tochi.osbtk.model.ProjectionContextInput;
+import moe.tochi.osbtk.model.ProjectionContext;
 import moe.tochi.osbtk.model.TimelineTree;
 import moe.tochi.osbtk.model.Vector2;
 import moe.tochi.osbtk.model.Vector3;
@@ -139,8 +139,8 @@ public final class Examples {
                 .dofMaxBlur(0.0);
     }
 
-    public static ProjectionContextInput cameraContext() {
-        return new ProjectionContextInput()
+    public static ProjectionContext cameraContext() {
+        return new ProjectionContext()
                 .wvp(identity())
                 .camera(cameraState())
                 .spriteScale(new Vector2().x(1.0).y(1.0))

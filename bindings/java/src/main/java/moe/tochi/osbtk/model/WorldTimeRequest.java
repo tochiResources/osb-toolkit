@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.WorldInput;
+import moe.tochi.osbtk.model.World;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -61,7 +61,7 @@ public class WorldTimeRequest {
   public static final String SERIALIZED_NAME_WORLD = "world";
   @SerializedName(SERIALIZED_NAME_WORLD)
   @javax.annotation.Nonnull
-  private WorldInput world;
+  private World world;
 
   public WorldTimeRequest() {
   }
@@ -85,7 +85,7 @@ public class WorldTimeRequest {
   }
 
 
-  public WorldTimeRequest world(@javax.annotation.Nonnull WorldInput world) {
+  public WorldTimeRequest world(@javax.annotation.Nonnull World world) {
     this.world = world;
     return this;
   }
@@ -95,11 +95,11 @@ public class WorldTimeRequest {
    * @return world
    */
   @javax.annotation.Nonnull
-  public WorldInput getWorld() {
+  public World getWorld() {
     return world;
   }
 
-  public void setWorld(@javax.annotation.Nonnull WorldInput world) {
+  public void setWorld(@javax.annotation.Nonnull World world) {
     this.world = world;
   }
 
@@ -193,7 +193,7 @@ public class WorldTimeRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `world`
-      WorldInput.validateJsonElement(jsonObj.get("world"));
+      World.validateJsonElement(jsonObj.get("world"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

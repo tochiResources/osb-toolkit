@@ -36,8 +36,8 @@ namespace tochiRes.osbTK.Api
         /// Create an empty 2D camera value to keyframe in a scene.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>Camera2dInput</returns>
-        Camera2dInput Create();
+        /// <returns>Camera2d</returns>
+        Camera2d Create();
 
         /// <summary>
         /// Create an empty 2D camera value to keyframe in a scene.
@@ -46,7 +46,7 @@ namespace tochiRes.osbTK.Api
         /// Create an empty 2D camera value to keyframe in a scene.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>ApiResponse of Camera2dInput</returns>
+        /// <returns>ApiResponse of Camera2d</returns>
         /// <summary>
         /// Sample a 2D camera&#39;s position, zoom and rotation at a time.
         /// </summary>
@@ -84,8 +84,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Camera2dInput</returns>
-        System.Threading.Tasks.Task<Camera2dInput> CreateAsync(System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Camera2d</returns>
+        System.Threading.Tasks.Task<Camera2d> CreateAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create an empty 2D camera value to keyframe in a scene.
@@ -95,7 +95,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Camera2dInput)</returns>
+        /// <returns>Task of ApiResponse (Camera2d)</returns>
         /// <summary>
         /// Sample a 2D camera&#39;s position, zoom and rotation at a time.
         /// </summary>
@@ -335,10 +335,10 @@ namespace tochiRes.osbTK.Api
         /// Create an empty 2D camera value to keyframe in a scene. Create an empty 2D camera value to keyframe in a scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>Camera2dInput</returns>
-        public Camera2dInput Create()
+        /// <returns>Camera2d</returns>
+        public Camera2d Create()
         {
-            tochiRes.osbTK.Client.ApiResponse<Camera2dInput> localVarResponse = _CreateWithHttpInfo();
+            tochiRes.osbTK.Client.ApiResponse<Camera2d> localVarResponse = _CreateWithHttpInfo();
             return localVarResponse.Data;
         }
 
@@ -346,8 +346,8 @@ namespace tochiRes.osbTK.Api
         /// Create an empty 2D camera value to keyframe in a scene. Create an empty 2D camera value to keyframe in a scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>ApiResponse of Camera2dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Camera2dInput> _CreateWithHttpInfo()
+        /// <returns>ApiResponse of Camera2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Camera2d> _CreateWithHttpInfo()
         {
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -368,7 +368,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Camera2dInput>("/bridge/Camera2d.create", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Camera2d>("/bridge/Camera2d.create", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -384,10 +384,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Camera2dInput</returns>
-        public async System.Threading.Tasks.Task<Camera2dInput> CreateAsync(System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Camera2d</returns>
+        public async System.Threading.Tasks.Task<Camera2d> CreateAsync(System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Camera2dInput> localVarResponse = await _CreateWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Camera2d> localVarResponse = await _CreateWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -396,8 +396,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Camera2dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera2dInput>> _CreateWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Camera2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera2d>> _CreateWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
         {
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -421,7 +421,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera2dInput>("/bridge/Camera2d.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera2d>("/bridge/Camera2d.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

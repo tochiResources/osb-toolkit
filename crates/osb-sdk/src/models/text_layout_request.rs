@@ -16,10 +16,10 @@ use serde::{Deserialize, Serialize};
 pub struct TextLayoutRequest {
     /// The glyph atlas.
     #[serde(rename = "atlas")]
-    pub atlas: Box<models::GlyphAtlasInput>,
+    pub atlas: Box<models::GlyphAtlas>,
     /// The layout options.
     #[serde(rename = "layoutOptions", skip_serializing_if = "Option::is_none")]
-    pub layout_options: Option<Box<models::TextOptionsInput>>,
+    pub layout_options: Option<Box<models::TextOptions>>,
     /// The text.
     #[serde(rename = "text")]
     pub text: String,
@@ -27,7 +27,7 @@ pub struct TextLayoutRequest {
 
 impl TextLayoutRequest {
     /// A text layout/plane request.
-    pub fn new(atlas: models::GlyphAtlasInput, text: String) -> TextLayoutRequest {
+    pub fn new(atlas: models::GlyphAtlas, text: String) -> TextLayoutRequest {
         TextLayoutRequest {
             atlas: Box::new(atlas),
             layout_options: None,

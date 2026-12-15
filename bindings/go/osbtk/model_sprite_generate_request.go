@@ -26,11 +26,11 @@ type SpriteGenerateRequest struct {
 	// The source bitmap size.
 	BitmapSize Vector2 `json:"bitmapSize"`
 	// The projected sprite context.
-	Context ProjectionContextInput `json:"context"`
+	Context ProjectionContext `json:"context"`
 	// The output directory.
 	OutDir string `json:"outDir"`
 	// The subdivision strategy.
-	Projection SpriteProjectionInput `json:"projection"`
+	Projection SpriteProjection `json:"projection"`
 	// The source sprite path.
 	SourcePath string `json:"sourcePath"`
 }
@@ -41,7 +41,7 @@ type _SpriteGenerateRequest SpriteGenerateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSpriteGenerateRequest(anchor []float64, bitmapSize Vector2, context ProjectionContextInput, outDir string, projection SpriteProjectionInput, sourcePath string) *SpriteGenerateRequest {
+func NewSpriteGenerateRequest(anchor []float64, bitmapSize Vector2, context ProjectionContext, outDir string, projection SpriteProjection, sourcePath string) *SpriteGenerateRequest {
 	this := SpriteGenerateRequest{}
 	this.Anchor = anchor
 	this.BitmapSize = bitmapSize
@@ -109,9 +109,9 @@ func (o *SpriteGenerateRequest) SetBitmapSize(v Vector2) {
 }
 
 // GetContext returns the Context field value
-func (o *SpriteGenerateRequest) GetContext() ProjectionContextInput {
+func (o *SpriteGenerateRequest) GetContext() ProjectionContext {
 	if o == nil {
-		var ret ProjectionContextInput
+		var ret ProjectionContext
 		return ret
 	}
 
@@ -120,7 +120,7 @@ func (o *SpriteGenerateRequest) GetContext() ProjectionContextInput {
 
 // GetContextOk returns a tuple with the Context field value
 // and a boolean to check if the value has been set.
-func (o *SpriteGenerateRequest) GetContextOk() (*ProjectionContextInput, bool) {
+func (o *SpriteGenerateRequest) GetContextOk() (*ProjectionContext, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -128,7 +128,7 @@ func (o *SpriteGenerateRequest) GetContextOk() (*ProjectionContextInput, bool) {
 }
 
 // SetContext sets field value
-func (o *SpriteGenerateRequest) SetContext(v ProjectionContextInput) {
+func (o *SpriteGenerateRequest) SetContext(v ProjectionContext) {
 	o.Context = v
 }
 
@@ -157,9 +157,9 @@ func (o *SpriteGenerateRequest) SetOutDir(v string) {
 }
 
 // GetProjection returns the Projection field value
-func (o *SpriteGenerateRequest) GetProjection() SpriteProjectionInput {
+func (o *SpriteGenerateRequest) GetProjection() SpriteProjection {
 	if o == nil {
-		var ret SpriteProjectionInput
+		var ret SpriteProjection
 		return ret
 	}
 
@@ -168,7 +168,7 @@ func (o *SpriteGenerateRequest) GetProjection() SpriteProjectionInput {
 
 // GetProjectionOk returns a tuple with the Projection field value
 // and a boolean to check if the value has been set.
-func (o *SpriteGenerateRequest) GetProjectionOk() (*SpriteProjectionInput, bool) {
+func (o *SpriteGenerateRequest) GetProjectionOk() (*SpriteProjection, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -176,7 +176,7 @@ func (o *SpriteGenerateRequest) GetProjectionOk() (*SpriteProjectionInput, bool)
 }
 
 // SetProjection sets field value
-func (o *SpriteGenerateRequest) SetProjection(v SpriteProjectionInput) {
+func (o *SpriteGenerateRequest) SetProjection(v SpriteProjection) {
 	o.Projection = v
 }
 

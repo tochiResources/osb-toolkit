@@ -67,8 +67,8 @@ inline const std::vector<double>& identity_matrix_values() {
     return values;
 }
 
-inline osbtk::osb_client::ProjectionContextInput camera_context() {
-    osbtk::osb_client::ProjectionContextInput context;
+inline osbtk::osb_client::ProjectionContext camera_context() {
+    osbtk::osb_client::ProjectionContext context;
     context.wvp.m = identity_matrix_values();
     context.camera.view_projection.m = identity_matrix_values();
     context.camera.aspect_ratio = 1.0;

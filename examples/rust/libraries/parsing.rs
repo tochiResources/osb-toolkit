@@ -10,7 +10,7 @@ mod helpers;
 use helpers::{attempt, create_temp_root, describe, OSB, OSU};
 use osb_sdk::io;
 use osb_sdk::osb_client::{
-    Client, ExportOsuOptions, OszExportOptions, OszImportOptions, SimplifyOptions, TextOptions,
+    Client, ExportOsuOptions, OszExportOptions, OszImportOptions, SimplifyOptions, TextRequestOptions,
 };
 use serde_json::json;
 
@@ -23,17 +23,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     io::create_dir_all(&osz_dir)?;
     let _client = Client::new();
 
-    let beatmap = osb_sdk::osb_client::Parsing::parse_osu(TextOptions {
+    let beatmap = osb_sdk::osb_client::Parsing::parse_osu(TextRequestOptions {
         text: OSU.to_string(),
     })?;
     let audio = beatmap.audio_filename.clone();
     let parsed_file = attempt("Parsing.parseOsuFile", || {
         let text = io::read_string(&osu_path).map_err(|error| error.to_string())?;
-        osb_sdk::osb_client::Parsing::parse_osu(TextOptions { text })
+        osb_sdk::osb_client::Parsing::parse_osu(TextRequestOptions { text })
             .map(|beatmap| beatmap.title)
             .map_err(|error| error.to_string())
     });
-    let parsed_osb = osb_sdk::osb_client::Parsing::parse_osb(TextOptions {
+    let parsed_osb = osb_sdk::osb_client::Parsing::parse_osb(TextRequestOptions {
         text: OSB.to_string(),
     })?;
     let simplified = osb_sdk::osb_client::Parsing::simplify(SimplifyOptions {

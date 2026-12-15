@@ -23,7 +23,7 @@ func main() {
 		panic(err)
 	}
 
-	var optimizeOptions osbtk.OptimizeOptionsInput
+	var optimizeOptions osbtk.OptimizeOptions
 	optimizeOptions.SetDeduplicate(true)
 	optimizeOptions.SetRemoveRedundant(false)
 	optimizeOptions.SetMergeAdjacent(false)
@@ -32,12 +32,12 @@ func main() {
 	optimizeOptions.SetDeduplicateSprites(false)
 	optimizeOptions.SetSortSprites(false)
 
-	var precisionSettings osbtk.ExportSettingsInput
+	var precisionSettings osbtk.ExportSettings
 	precisionSettings.SetNumberPrecision(3)
-	var floatSettings osbtk.ExportSettingsInput
+	var floatSettings osbtk.ExportSettings
 	floatSettings.SetUseFloatForMove(true)
 
-	optimizedOsb, _, err := client.Optimize.OptimizeOsb(ctx, options.OptimizeOptions{Text: shared.OSB, Options: optimizeOptions})
+	optimizedOsb, _, err := client.Optimize.OptimizeOsb(ctx, options.OptimizeRequestOptions{Text: shared.OSB, Options: optimizeOptions})
 	if err != nil {
 		panic(err)
 	}

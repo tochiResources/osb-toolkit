@@ -34,6 +34,17 @@ public class ControlPoint {
     /**
      * Return the control point's effective beats per minute.
      *
+     * @param controlPoint The control point whose properties are queried.
+     *
+     * @return The BPM for the control point
+     */
+    public static double bpm(moe.tochi.osbtk.model.ControlPoint controlPoint) throws ApiException {
+        return bpm(ControlPointValueOptions.builder().controlPoint(controlPoint).build());
+    }
+
+    /**
+     * Return the control point's effective beats per minute.
+     *
      * @param options A property query against a control point.
      *
      * @return The BPM for the control point
@@ -41,6 +52,17 @@ public class ControlPoint {
     public static double bpm(ControlPointValueOptions options) throws ApiException {
         return api().bpm(new ControlPointValueRequest()
             .controlPoint(options.controlPoint)).getValue();
+    }
+
+    /**
+     * Return whether the control point is inherited rather than a red timing point.
+     *
+     * @param controlPoint The control point whose properties are queried.
+     *
+     * @return Whether the control point is inherited
+     */
+    public static boolean isInherited(moe.tochi.osbtk.model.ControlPoint controlPoint) throws ApiException {
+        return isInherited(ControlPointValueOptions.builder().controlPoint(controlPoint).build());
     }
 
     /**

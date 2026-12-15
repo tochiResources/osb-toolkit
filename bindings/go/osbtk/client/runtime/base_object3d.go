@@ -21,7 +21,7 @@ func (c object3dBase) api() *osbtk.Object3dService {
 // options: Append a child node to a 3D group node and return the updated node.
 //
 // returns: The updated 3D node
-func (c object3dBase) AddChild(ctx context.Context, options osbClient.Node3dAddChildOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c object3dBase) AddChild(ctx context.Context, options osbClient.Node3dAddChildOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewNode3dAddChildRequest(options.Child, options.Node)
 	return c.api().AddChild(ctx).Node3dAddChildRequest(*body).Execute()
 }
@@ -32,7 +32,7 @@ func (c object3dBase) AddChild(ctx context.Context, options osbClient.Node3dAddC
 // options: A binary STL/GLB parsing request.
 //
 // returns: The parsed mesh node
-func (c object3dBase) ParseGltf(ctx context.Context, options osbClient.ParseBytesOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c object3dBase) ParseGltf(ctx context.Context, options osbClient.ParseBytesOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewParseBytesRequest(options.Bytes)
 	if options.ParseOptions != nil {
 		body.SetParseOptions(*options.ParseOptions)
@@ -46,7 +46,7 @@ func (c object3dBase) ParseGltf(ctx context.Context, options osbClient.ParseByte
 // options: A text-based OBJ parsing request.
 //
 // returns: The parsed mesh node
-func (c object3dBase) ParseObj(ctx context.Context, options osbClient.ParseObjOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c object3dBase) ParseObj(ctx context.Context, options osbClient.ParseObjOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewParseObjRequest(options.Text)
 	if options.ParseOptions != nil {
 		body.SetParseOptions(*options.ParseOptions)
@@ -60,7 +60,7 @@ func (c object3dBase) ParseObj(ctx context.Context, options osbClient.ParseObjOp
 // options: A binary STL/GLB parsing request.
 //
 // returns: The parsed mesh node
-func (c object3dBase) ParseStl(ctx context.Context, options osbClient.ParseBytesOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c object3dBase) ParseStl(ctx context.Context, options osbClient.ParseBytesOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewParseBytesRequest(options.Bytes)
 	if options.ParseOptions != nil {
 		body.SetParseOptions(*options.ParseOptions)

@@ -13,9 +13,9 @@ unwrapped into ordinary values.
 Create a 3D mesh node with optional name, texture, origin and bitmap size.
 
 ```ts
-static create(): Node3dInput
-static create(name: string | null): Node3dInput
-static create(options: Mesh3dCreateOptions): Node3dInput
+static create(): Node3d
+static create(name: string | null): Node3d
+static create(options: Mesh3dCreateOptions): Node3d
 ```
 
 **Options — `Mesh3dCreateOptions`**

@@ -9,8 +9,8 @@ use utoipa::ToSchema;
 use crate::enums::{OsbLayer, OsbOrigin};
 use crate::math::{Color4, Matrix4, Vector2, Vector3};
 use crate::model::LayerHandle;
-use crate::storyboarding2d::{Camera2dInput, Node2dInput, Scene2dInput};
-use crate::storyboarding3d::{Camera3dInput, Node3dInput, Scene3dInput};
+use crate::storyboarding2d::{Camera2d, Node2d, Scene2d};
+use crate::storyboarding3d::{Camera3d, Node3d, Scene3d};
 
 /// The dimension of an empty scene created by the generator.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
@@ -25,13 +25,13 @@ pub enum SceneKind {
 /// A 2D-or-3D scene value. Exactly one field is expected.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct SceneInput {
+pub struct Scene {
     /// A 2D scene.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub scene2d: Option<Scene2dInput>,
+    pub scene2d: Option<Scene2d>,
     /// A 3D scene.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub scene3d: Option<Scene3dInput>,
+    pub scene3d: Option<Scene3d>,
 }
 
 /// Create an anonymous nested child group beneath the specified parent layer or group.
@@ -59,7 +59,7 @@ pub struct SceneCreateRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct SceneGenerateRequest {
     /// The 2D or 3D scene.
-    pub scene: SceneInput,
+    pub scene: Scene,
 }
 
 /// A 2D-or-3D node value returned by the common generator factories.
@@ -68,10 +68,10 @@ pub struct SceneGenerateRequest {
 pub struct SceneNodeValue {
     /// A 2D node.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub node2d: Option<Node2dInput>,
+    pub node2d: Option<Node2d>,
     /// A 3D node.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub node3d: Option<Node3dInput>,
+    pub node3d: Option<Node3d>,
 }
 
 /// A 2D-or-3D camera value returned by the common generator factories.
@@ -80,10 +80,10 @@ pub struct SceneNodeValue {
 pub struct SceneCameraValue {
     /// A 2D camera.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub camera2d: Option<Camera2dInput>,
+    pub camera2d: Option<Camera2d>,
     /// A 3D camera.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub camera3d: Option<Camera3dInput>,
+    pub camera3d: Option<Camera3d>,
 }
 
 /// Create a 2D or 3D scene node value of the requested dimension.
@@ -154,16 +154,16 @@ pub struct Node3dCreateRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Node3dAddChildRequest {
     /// The node to update.
-    pub node: Node3dInput,
+    pub node: Node3d,
     /// The child to append.
-    pub child: Node3dInput,
+    pub child: Node3d,
 }
 
 /// Return the 3D node subtree's keyframed time span.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Node3dTimeRangeRequest {
     /// The node to inspect.
-    pub node: Node3dInput,
+    pub node: Node3d,
 }
 
 /// A keyframed span (`None` when a node has no keys).
@@ -235,7 +235,7 @@ pub struct Camera2dState {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Object3dStateRequest {
     /// The node to sample.
-    pub node: Node3dInput,
+    pub node: Node3d,
     /// The sample time in milliseconds.
     pub time: f64,
 }
@@ -244,7 +244,7 @@ pub struct Object3dStateRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Object2dStateRequest {
     /// The node to sample.
-    pub node: Node2dInput,
+    pub node: Node2d,
     /// The sample time in milliseconds.
     pub time: f64,
 }
@@ -253,7 +253,7 @@ pub struct Object2dStateRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Camera3dStateRequest {
     /// The camera to sample.
-    pub camera: Camera3dInput,
+    pub camera: Camera3d,
     /// The sample time in milliseconds.
     pub time: f64,
 }
@@ -262,7 +262,7 @@ pub struct Camera3dStateRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Camera2dStateRequest {
     /// The camera to sample.
-    pub camera: Camera2dInput,
+    pub camera: Camera2d,
     /// The sample time in milliseconds.
     pub time: f64,
 }
@@ -462,14 +462,14 @@ pub struct Node2dCreateRequest {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Node2dAddChildRequest {
     /// The node to update.
-    pub node: Node2dInput,
+    pub node: Node2d,
     /// The child to append.
-    pub child: Node2dInput,
+    pub child: Node2d,
 }
 
 /// Return the 2D node subtree's keyframed time span.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Node2dTimeRangeRequest {
     /// The node to inspect.
-    pub node: Node2dInput,
+    pub node: Node2d,
 }

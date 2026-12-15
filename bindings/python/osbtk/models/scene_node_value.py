@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from osbtk.models.node2d_input import Node2dInput
-from osbtk.models.node3d_input import Node3dInput
+from osbtk.models.node2d import Node2d
+from osbtk.models.node3d import Node3d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +29,8 @@ class SceneNodeValue(BaseModel):
     """
     A 2D-or-3D node value returned by the common generator factories.
     """ # noqa: E501
-    node2d: Optional[Node2dInput] = Field(default=None, description="A 2D node.")
-    node3d: Optional[Node3dInput] = Field(default=None, description="A 3D node.")
+    node2d: Optional[Node2d] = Field(default=None, description="A 2D node.")
+    node3d: Optional[Node3d] = Field(default=None, description="A 3D node.")
     __properties: ClassVar[List[str]] = ["node2d", "node3d"]
 
     model_config = ConfigDict(
@@ -100,8 +100,8 @@ class SceneNodeValue(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "node2d": Node2dInput.from_dict(obj["node2d"]) if obj.get("node2d") is not None else None,
-            "node3d": Node3dInput.from_dict(obj["node3d"]) if obj.get("node3d") is not None else None
+            "node2d": Node2d.from_dict(obj["node2d"]) if obj.get("node2d") is not None else None,
+            "node3d": Node3d.from_dict(obj["node3d"]) if obj.get("node3d") is not None else None
         })
         return _obj
 

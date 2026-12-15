@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="scene">The scene to inspect. (required).</param>
         /// <param name="time">The query time in milliseconds (any time when omitted)..</param>
-        public Scene2dActiveCameraRequest(Scene2dInput scene = default, double? time = default)
+        public Scene2dActiveCameraRequest(Scene2d scene = default, double? time = default)
         {
             // to ensure "scene" is required (not null)
             if (scene == null)
@@ -60,7 +60,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The scene to inspect.</value>
         [DataMember(Name = "scene", IsRequired = true, EmitDefaultValue = true)]
-        public Scene2dInput Scene { get; set; }
+        public Scene2d Scene { get; set; }
 
         /// <summary>
         /// The query time in milliseconds (any time when omitted).

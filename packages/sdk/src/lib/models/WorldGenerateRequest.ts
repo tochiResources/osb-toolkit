@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { BakeOptionsInput } from './BakeOptionsInput';
+import type { World } from './World';
 import {
-    BakeOptionsInputFromJSON,
-    BakeOptionsInputFromJSONTyped,
-    BakeOptionsInputToJSON,
-    BakeOptionsInputToJSONTyped,
-} from './BakeOptionsInput';
-import type { WorldInput } from './WorldInput';
+    WorldFromJSON,
+    WorldFromJSONTyped,
+    WorldToJSON,
+    WorldToJSONTyped,
+} from './World';
+import type { BakeOptions } from './BakeOptions';
 import {
-    WorldInputFromJSON,
-    WorldInputFromJSONTyped,
-    WorldInputToJSON,
-    WorldInputToJSONTyped,
-} from './WorldInput';
+    BakeOptionsFromJSON,
+    BakeOptionsFromJSONTyped,
+    BakeOptionsToJSON,
+    BakeOptionsToJSONTyped,
+} from './BakeOptions';
 
 /**
  * Wire request for `World.generate` with its payload fields.
@@ -37,11 +37,11 @@ export interface WorldGenerateRequest {
     /**
      * The bake options.
      */
-    options?: BakeOptionsInput;
+    options?: BakeOptions;
     /**
      * The world to bake.
      */
-    world: WorldInput;
+    world: World;
 }
 
 /**
@@ -68,8 +68,8 @@ export function WorldGenerateRequestFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
         
-        'options': json['options'] == null ? undefined : BakeOptionsInputFromJSON(json['options']),
-        'world': WorldInputFromJSON(json['world']),
+        'options': json['options'] == null ? undefined : BakeOptionsFromJSON(json['options']),
+        'world': WorldFromJSON(json['world']),
     };
 }
 
@@ -90,8 +90,8 @@ export function WorldGenerateRequestToJSONTyped(value?: WorldGenerateRequest | n
 
     return {
         
-        'options': BakeOptionsInputToJSON(value['options']),
-        'world': WorldInputToJSON(value['world']),
+        'options': BakeOptionsToJSON(value['options']),
+        'world': WorldToJSON(value['world']),
     };
 }
 

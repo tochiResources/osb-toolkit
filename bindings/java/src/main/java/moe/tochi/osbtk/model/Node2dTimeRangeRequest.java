@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Node2dInput;
+import moe.tochi.osbtk.model.Node2d;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,12 +55,12 @@ public class Node2dTimeRangeRequest {
   public static final String SERIALIZED_NAME_NODE = "node";
   @SerializedName(SERIALIZED_NAME_NODE)
   @javax.annotation.Nonnull
-  private Node2dInput node;
+  private Node2d node;
 
   public Node2dTimeRangeRequest() {
   }
 
-  public Node2dTimeRangeRequest node(@javax.annotation.Nonnull Node2dInput node) {
+  public Node2dTimeRangeRequest node(@javax.annotation.Nonnull Node2d node) {
     this.node = node;
     return this;
   }
@@ -70,11 +70,11 @@ public class Node2dTimeRangeRequest {
    * @return node
    */
   @javax.annotation.Nonnull
-  public Node2dInput getNode() {
+  public Node2d getNode() {
     return node;
   }
 
-  public void setNode(@javax.annotation.Nonnull Node2dInput node) {
+  public void setNode(@javax.annotation.Nonnull Node2d node) {
     this.node = node;
   }
 
@@ -155,7 +155,7 @@ public class Node2dTimeRangeRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `node`
-      Node2dInput.validateJsonElement(jsonObj.get("node"));
+      Node2d.validateJsonElement(jsonObj.get("node"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

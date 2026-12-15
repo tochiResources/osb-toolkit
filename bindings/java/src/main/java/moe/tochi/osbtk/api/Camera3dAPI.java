@@ -27,8 +27,8 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.Camera3d;
 import moe.tochi.osbtk.model.Camera3dCreateRequest;
-import moe.tochi.osbtk.model.Camera3dInput;
 import moe.tochi.osbtk.model.Camera3dLinearizeZRequest;
 import moe.tochi.osbtk.model.Camera3dOpacityAtRequest;
 import moe.tochi.osbtk.model.Camera3dState;
@@ -153,7 +153,7 @@ public class Camera3dAPI {
      * Create an empty 3D camera value of the requested kind.
      * Create an empty 3D camera value of the requested kind.
      * @param camera3dCreateRequest  (required)
-     * @return Camera3dInput
+     * @return Camera3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -162,8 +162,8 @@ public class Camera3dAPI {
         <tr><td> 200 </td><td> A new 3D camera value </td><td>  -  </td></tr>
      </table>
      */
-    public Camera3dInput create(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest) throws ApiException {
-        ApiResponse<Camera3dInput> localVarResp = _createWithHttpInfo(camera3dCreateRequest);
+    public Camera3d create(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest) throws ApiException {
+        ApiResponse<Camera3d> localVarResp = _createWithHttpInfo(camera3dCreateRequest);
         return localVarResp.getData();
     }
 
@@ -171,7 +171,7 @@ public class Camera3dAPI {
      * Create an empty 3D camera value of the requested kind.
      * Create an empty 3D camera value of the requested kind.
      * @param camera3dCreateRequest  (required)
-     * @return ApiResponse&lt;Camera3dInput&gt;
+     * @return ApiResponse&lt;Camera3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -180,9 +180,9 @@ public class Camera3dAPI {
         <tr><td> 200 </td><td> A new 3D camera value </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Camera3dInput> _createWithHttpInfo(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest) throws ApiException {
+    protected ApiResponse<Camera3d> _createWithHttpInfo(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createValidateBeforeCall(camera3dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Camera3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Camera3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -200,10 +200,10 @@ public class Camera3dAPI {
         <tr><td> 200 </td><td> A new 3D camera value </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAsync(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest, final ApiCallback<Camera3dInput> _callback) throws ApiException {
+    public okhttp3.Call createAsync(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest, final ApiCallback<Camera3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createValidateBeforeCall(camera3dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Camera3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Camera3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

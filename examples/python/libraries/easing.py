@@ -16,13 +16,13 @@ from shared.helpers import STATELESS
 from osbtk.api.easing_api import EasingAPI
 from osbtk.client import Easing as EasingClient
 from osbtk.client.options import EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, HelperOptions
-from osbtk.models import Easing, EasingSegmentInput
+from osbtk.models import Easing, EasingSegment
 
 
 def main() -> None:
     easing = EasingClient
     segments = [
-        EasingSegmentInput(
+        EasingSegment(
             **{
                 "from": 0,
                 "to": 0.5,
@@ -31,7 +31,7 @@ def main() -> None:
                 "easing": Easing.INQUAD,
             }
         ),
-        EasingSegmentInput(
+        EasingSegment(
             **{
                 "from": 0.5,
                 "to": 1,

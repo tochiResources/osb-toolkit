@@ -195,7 +195,7 @@ public class Easing
     /// <param name="Segments">The piecewise remap segments.</param>
     /// <param name="T">The normalized time.</param>
     /// <returns>The remapped easing value</returns>
-    public static double RemapEasing(List<Model.EasingSegmentInput> Segments, double T) =>
+    public static double RemapEasing(List<Model.EasingSegment> Segments, double T) =>
         RemapEasing(new EasingRemapEasingOptions { Segments = Segments, T = T });
 
     /// <summary>

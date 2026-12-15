@@ -1,7 +1,7 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Node2dInput;
-import moe.tochi.osbtk.model.Scene2dInput;
+import moe.tochi.osbtk.model.Node2d;
+import moe.tochi.osbtk.model.Scene2d;
 import java.util.List;
 
 /**
@@ -11,11 +11,11 @@ public final class Scene2dAddChildOptions {
     /**
      * The node to append.
      */
-    public final Node2dInput child;
+    public final Node2d child;
     /**
      * The scene to update.
      */
-    public final Scene2dInput scene;
+    public final Scene2d scene;
 
     private Scene2dAddChildOptions(Builder builder) {
         this.child = builder.child;
@@ -35,13 +35,13 @@ public final class Scene2dAddChildOptions {
      * Builder for {@link Scene2dAddChildOptions}.
      */
     public static final class Builder {
-        private Node2dInput child;
-        private Scene2dInput scene;
+        private Node2d child;
+        private Scene2d scene;
 
         /**
          * The node to append.
          */
-        public Builder child(Node2dInput value) {
+        public Builder child(Node2d value) {
             this.child = value;
             return this;
         }
@@ -49,7 +49,7 @@ public final class Scene2dAddChildOptions {
         /**
          * The scene to update.
          */
-        public Builder scene(Scene2dInput value) {
+        public Builder scene(Scene2d value) {
             this.scene = value;
             return this;
         }

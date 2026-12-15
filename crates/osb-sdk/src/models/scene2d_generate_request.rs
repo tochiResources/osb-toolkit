@@ -16,12 +16,12 @@ use serde::{Deserialize, Serialize};
 pub struct Scene2dGenerateRequest {
     /// The 2D scene.
     #[serde(rename = "input")]
-    pub input: Box<models::Scene2dInput>,
+    pub input: Box<models::Scene2d>,
 }
 
 impl Scene2dGenerateRequest {
     /// A `Scene2d.generate` request: a plain 2D scene.
-    pub fn new(input: models::Scene2dInput) -> Scene2dGenerateRequest {
+    pub fn new(input: models::Scene2d) -> Scene2dGenerateRequest {
         Scene2dGenerateRequest {
             input: Box::new(input),
         }

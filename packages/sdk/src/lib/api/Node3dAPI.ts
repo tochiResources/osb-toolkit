@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime';
 import {
+    type Node3d,
+    Node3dFromJSON,
+    Node3dToJSON,
+} from '../models/Node3d';
+import {
     type Node3dAddChildRequest,
     Node3dAddChildRequestFromJSON,
     Node3dAddChildRequestToJSON,
@@ -23,11 +28,6 @@ import {
     Node3dCreateRequestFromJSON,
     Node3dCreateRequestToJSON,
 } from '../models/Node3dCreateRequest';
-import {
-    type Node3dInput,
-    Node3dInputFromJSON,
-    Node3dInputToJSON,
-} from '../models/Node3dInput';
 import {
     type Node3dTimeRangeRequest,
     Node3dTimeRangeRequestFromJSON,
@@ -98,18 +98,18 @@ export class Node3dAPI extends runtime.BaseAPI {
      * Append a child node to a 3D group node and return the updated node.
      * Append a child node to a 3D group node and return the updated node.
      */
-    protected async _addChildRaw(requestParameters: ApiNode3dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _addChildRaw(requestParameters: ApiNode3dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Append a child node to a 3D group node and return the updated node.
      * Append a child node to a 3D group node and return the updated node.
      */
-    async addChild(node3dAddChildRequest: Node3dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async addChild(node3dAddChildRequest: Node3dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._addChildRaw({ node3dAddChildRequest: node3dAddChildRequest }, initOverrides);
         return await response.value();
     }
@@ -147,18 +147,18 @@ export class Node3dAPI extends runtime.BaseAPI {
      * Create an empty 3D group node with an optional name and layer.
      * Create an empty 3D group node with an optional name and layer.
      */
-    protected async _createRaw(requestParameters: ApiNode3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _createRaw(requestParameters: ApiNode3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Create an empty 3D group node with an optional name and layer.
      * Create an empty 3D group node with an optional name and layer.
      */
-    async create(node3dCreateRequest: Node3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async create(node3dCreateRequest: Node3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._createRaw({ node3dCreateRequest: node3dCreateRequest }, initOverrides);
         return await response.value();
     }

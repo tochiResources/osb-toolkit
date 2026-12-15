@@ -39,22 +39,22 @@ from osbtk.client.options import (
 from osbtk.libraries._client import STATELESS
 from osbtk.exceptions import ApiException
 from osbtk.models import (
-    Camera3dInput,
+    Camera3d,
     CommandRequest,
     CreateSpriteRequest,
     CurveKind,
     CurveSpec,
     Easing,
     Keyframe3,
-    Node2dInput,
-    OptimizeOptionsInput,
+    Node2d,
+    OptimizeOptions,
     OsbLoopType,
     OsbOrigin,
     RgbaColor,
-    Scene2dInput,
-    Scene3dInput,
+    Scene2d,
+    Scene3d,
     SceneKind,
-    Sprite2dInput,
+    Sprite2d,
     Shape,
     ShapeKind,
     SpriteTimeRequest,
@@ -413,7 +413,7 @@ class SdkTests(unittest.TestCase):
             texturePath="sb/mesh.png", bitmapSize=[100.0, 100.0], origin=OsbOrigin.TOPLEFT
         )
         self.assertIsNotNone(mesh.mesh)
-        scene = osb.scene2d.add_child(sprite, Scene2dInput(root=root))
+        scene = osb.scene2d.add_child(sprite, Scene2d(root=root))
         scene = osb.scene2d.add_child(line, scene)
         scene = osb.scene2d.add_child(triangle, scene)
         scene = osb.scene2d.add_child(mesh, scene)
@@ -429,7 +429,7 @@ class SdkTests(unittest.TestCase):
                 origin=OsbOrigin.CENTRE,
             )
         ).node2d
-        subtree = osb.scene2d.add_child(leaf, Scene2dInput(root=osb.scene2d.create_node(None, "root")))
+        subtree = osb.scene2d.add_child(leaf, Scene2d(root=osb.scene2d.create_node(None, "root")))
         node = osb.generator.create_sprite(
             GeneratorSpriteCreateOptions(
                 dimension=SceneKind.SCENE3D,
@@ -437,12 +437,12 @@ class SdkTests(unittest.TestCase):
             )
         ).node3d
         node.scene2d = subtree
-        scene = osb.scene3d.add_child(node, Scene3dInput(nodes=[]))
+        scene = osb.scene3d.add_child(node, Scene3d(nodes=[]))
         self.assertIsNotNone(osb.scene3d.time_range(scene))
         baked = osb.scene3d.generate(
-            Scene3dInput(
+            Scene3d(
                 nodes=scene.nodes,
-                camera=Camera3dInput(
+                camera=Camera3d(
                     position=[Keyframe3(time=0.0, value=[0.0, 0.0, 5.0])]
                 ),
             )
@@ -499,7 +499,7 @@ class SdkTests(unittest.TestCase):
 
     def test_optimizes_storyboards(self) -> None:
         result = osb.optimize.optimize_osb(
-            OptimizeOptionsInput(deduplicate=True),
+            OptimizeOptions(deduplicate=True),
             '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n'
             " F,0,0,100,0,1\n F,0,0,100,0,1\n",
         )
@@ -883,7 +883,7 @@ class SdkTests(unittest.TestCase):
         try:
             effect.generate()
             storyboard = effect.storyboard()
-            result = osb.optimize.optimize_storyboard(OptimizeOptionsInput(), storyboard)
+            result = osb.optimize.optimize_storyboard(OptimizeOptions(), storyboard)
             self.assertIn('"sb/lyric.png"', result.osb)
             self.assertIn("L,400,2", result.osb)
             self.assertIn("T,Passing", result.osb)
@@ -894,7 +894,7 @@ class SdkTests(unittest.TestCase):
             self.assertGreaterEqual(osb.parsing.parse_osb(result.osb).sprite_count, 2)
 
             flat = osb.optimize.optimize_storyboard(
-                OptimizeOptionsInput(flatten_loops=True, flatten_triggers=True), storyboard
+                OptimizeOptions(flatten_loops=True, flatten_triggers=True), storyboard
             )
             self.assertNotIn("\n L,", flat.osb)
             self.assertNotIn("\n T,", flat.osb)
@@ -905,7 +905,7 @@ class SdkTests(unittest.TestCase):
             try:
                 sb.import_osb(result.osb)
                 reimported = sb.storyboard()
-                again = osb.optimize.optimize_storyboard(OptimizeOptionsInput(), reimported)
+                again = osb.optimize.optimize_storyboard(OptimizeOptions(), reimported)
                 self.assertEqual(again.osb, result.osb)
             finally:
                 sb.close()

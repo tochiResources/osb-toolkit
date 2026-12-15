@@ -32,7 +32,7 @@ func (r Object3dAPIAddChildRequest) Node3dAddChildRequest(node3dAddChildRequest 
 	return r
 }
 
-func (r Object3dAPIAddChildRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r Object3dAPIAddChildRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.addChildExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *Object3dService) AddChild(ctx context.Context) Object3dAPIAddChildReque
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *Object3dService) addChildExecute(r Object3dAPIAddChildRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *Object3dService) addChildExecute(r Object3dAPIAddChildRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.AddChild")
@@ -143,7 +143,7 @@ func (r Object3dAPIParseGltfRequest) ParseBytesRequest(parseBytesRequest ParseBy
 	return r
 }
 
-func (r Object3dAPIParseGltfRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r Object3dAPIParseGltfRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.parseGltfExecute(r)
 }
 
@@ -164,13 +164,13 @@ func (a *Object3dService) ParseGltf(ctx context.Context) Object3dAPIParseGltfReq
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *Object3dService) parseGltfExecute(r Object3dAPIParseGltfRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *Object3dService) parseGltfExecute(r Object3dAPIParseGltfRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.ParseGltf")
@@ -254,7 +254,7 @@ func (r Object3dAPIParseObjRequest) ParseObjRequest(parseObjRequest ParseObjRequ
 	return r
 }
 
-func (r Object3dAPIParseObjRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r Object3dAPIParseObjRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.parseObjExecute(r)
 }
 
@@ -275,13 +275,13 @@ func (a *Object3dService) ParseObj(ctx context.Context) Object3dAPIParseObjReque
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *Object3dService) parseObjExecute(r Object3dAPIParseObjRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *Object3dService) parseObjExecute(r Object3dAPIParseObjRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.ParseObj")
@@ -365,7 +365,7 @@ func (r Object3dAPIParseStlRequest) ParseBytesRequest(parseBytesRequest ParseByt
 	return r
 }
 
-func (r Object3dAPIParseStlRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r Object3dAPIParseStlRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.parseStlExecute(r)
 }
 
@@ -386,13 +386,13 @@ func (a *Object3dService) ParseStl(ctx context.Context) Object3dAPIParseStlReque
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *Object3dService) parseStlExecute(r Object3dAPIParseStlRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *Object3dService) parseStlExecute(r Object3dAPIParseStlRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Object3dService.ParseStl")

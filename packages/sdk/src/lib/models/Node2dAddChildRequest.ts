@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Node2dInput } from './Node2dInput';
+import type { Node2d } from './Node2d';
 import {
-    Node2dInputFromJSON,
-    Node2dInputFromJSONTyped,
-    Node2dInputToJSON,
-    Node2dInputToJSONTyped,
-} from './Node2dInput';
+    Node2dFromJSON,
+    Node2dFromJSONTyped,
+    Node2dToJSON,
+    Node2dToJSONTyped,
+} from './Node2d';
 
 /**
  * Append a child node to a 2D group node and return the updated node.
@@ -30,11 +30,11 @@ export interface Node2dAddChildRequest {
     /**
      * The child to append.
      */
-    child: Node2dInput;
+    child: Node2d;
     /**
      * The node to update.
      */
-    node: Node2dInput;
+    node: Node2d;
 }
 
 /**
@@ -62,8 +62,8 @@ export function Node2dAddChildRequestFromJSONTyped(json: any, ignoreDiscriminato
     }
     return {
         
-        'child': Node2dInputFromJSON(json['child']),
-        'node': Node2dInputFromJSON(json['node']),
+        'child': Node2dFromJSON(json['child']),
+        'node': Node2dFromJSON(json['node']),
     };
 }
 
@@ -84,8 +84,8 @@ export function Node2dAddChildRequestToJSONTyped(value?: Node2dAddChildRequest |
 
     return {
         
-        'child': Node2dInputToJSON(value['child']),
-        'node': Node2dInputToJSON(value['node']),
+        'child': Node2dToJSON(value['child']),
+        'node': Node2dToJSON(value['node']),
     };
 }
 

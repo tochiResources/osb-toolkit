@@ -93,9 +93,9 @@ A generator runtime difficulty assignment request.
 Assign a mapset and its .osu difficulties to a runtime timeline and optionally activate it.
 
 ```ts
-assignMapset(mapset: MapsetInput): TimelineContextInfo
-assignMapset(mapset: MapsetInput, select: boolean | null): TimelineContextInfo
-assignMapset(mapset: MapsetInput, select: boolean | null, timeline: number | null): TimelineContextInfo
+assignMapset(mapset: Mapset): TimelineContextInfo
+assignMapset(mapset: Mapset, select: boolean | null): TimelineContextInfo
+assignMapset(mapset: Mapset, select: boolean | null, timeline: number | null): TimelineContextInfo
 assignMapset(options: GeneratorAssignMapsetOptions): TimelineContextInfo
 ```
 
@@ -105,7 +105,7 @@ A generator runtime mapset assignment request.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `mapset` | `MapsetInput` | yes | The mapset to assign. |
+| `mapset` | `Mapset` | yes | The mapset to assign. |
 | `select` | `boolean | null` | no | Whether to activate the mapset (default `true`). |
 | `timeline` | `number | null` | no | The target timeline index (defaults to the active timeline). |
 
@@ -299,11 +299,11 @@ Create an anonymous nested child group beneath the specified parent layer or gro
 Create a 3D line node referencing a line texture and optional thickness metadata.
 
 ```ts
-createLine(texturePath: string): Node3dInput
-createLine(texturePath: string, bitmapSize: number[] | null): Node3dInput
-createLine(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3dInput
-createLine(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3dInput
-createLine(options: Line3dCreateOptions): Node3dInput
+createLine(texturePath: string): Node3d
+createLine(texturePath: string, bitmapSize: number[] | null): Node3d
+createLine(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3d
+createLine(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3d
+createLine(options: Line3dCreateOptions): Node3d
 ```
 
 **Options — `Line3dCreateOptions`**
@@ -322,9 +322,9 @@ Create a 3D line node referencing a line texture with optional origin and bitmap
 Create a 3D mesh node referencing a mesh texture and optional bitmap size.
 
 ```ts
-createMesh(): Node3dInput
-createMesh(name: string | null): Node3dInput
-createMesh(options: Mesh3dCreateOptions): Node3dInput
+createMesh(): Node3d
+createMesh(name: string | null): Node3d
+createMesh(options: Mesh3dCreateOptions): Node3d
 ```
 
 **Options — `Mesh3dCreateOptions`**
@@ -361,10 +361,10 @@ Create a 2D or 3D scene node value of the requested dimension.
 Create an empty 2D or 3D scene value for building a baked storyboard.
 
 ```ts
-createScene(kind: SceneKind): SceneInput
-createScene(kind: SceneKind, index: number | null): SceneInput
-createScene(kind: SceneKind, index: number | null, name: string | null): SceneInput
-createScene(options: SceneCreateOptions): SceneInput
+createScene(kind: SceneKind): Scene
+createScene(kind: SceneKind, index: number | null): Scene
+createScene(kind: SceneKind, index: number | null, name: string | null): Scene
+createScene(options: SceneCreateOptions): Scene
 ```
 
 **Options — `SceneCreateOptions`**
@@ -408,10 +408,10 @@ Create a 2D or 3D sprite node value of the requested dimension.
 Create a timeline context and append it to the runtime's world when one exists.
 
 ```ts
-createTimeline(): TimelineContextInput
-createTimeline(index: number | null): TimelineContextInput
-createTimeline(index: number | null, name: string | null): TimelineContextInput
-createTimeline(options: GeneratorTimelineCreateOptions): TimelineContextInput
+createTimeline(): TimelineContext
+createTimeline(index: number | null): TimelineContext
+createTimeline(index: number | null, name: string | null): TimelineContext
+createTimeline(options: GeneratorTimelineCreateOptions): TimelineContext
 ```
 
 **Options — `GeneratorTimelineCreateOptions`**
@@ -428,11 +428,11 @@ Wire request for `Generator.createTimeline` with its payload fields.
 Create a 3D triangle node referencing a triangle texture.
 
 ```ts
-createTriangle(texturePath: string): Node3dInput
-createTriangle(texturePath: string, bitmapSize: number[] | null): Node3dInput
-createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3dInput
-createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3dInput
-createTriangle(options: Triangle3dCreateOptions): Node3dInput
+createTriangle(texturePath: string): Node3d
+createTriangle(texturePath: string, bitmapSize: number[] | null): Node3d
+createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3d
+createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3d
+createTriangle(options: Triangle3dCreateOptions): Node3d
 ```
 
 **Options — `Triangle3dCreateOptions`**
@@ -451,11 +451,11 @@ Create a 3D triangle node with optional texture, origin and bitmap size.
 Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
 ```ts
-createWorld(): WorldInput
-createWorld(kind: SceneKind | null): WorldInput
-createWorld(kind: SceneKind | null, name: string | null): WorldInput
-createWorld(kind: SceneKind | null, name: string | null, space: WorldSpaceInput | null): WorldInput
-createWorld(options: WorldCreateOptions): WorldInput
+createWorld(): World
+createWorld(kind: SceneKind | null): World
+createWorld(kind: SceneKind | null, name: string | null): World
+createWorld(kind: SceneKind | null, name: string | null, space: WorldSpace | null): World
+createWorld(options: WorldCreateOptions): World
 ```
 
 **Options — `WorldCreateOptions`**
@@ -466,7 +466,7 @@ Wire request for `World.create` / `Generator.createWorld` with its payload field
 | --- | --- | --- | --- |
 | `kind` | `SceneKind | null` | no | Optionally create an initial empty scene of this dimension in the world. |
 | `name` | `string | null` | no | An optional label for the world. |
-| `space` | `WorldSpaceInput | null` | no | The world space configuration. |
+| `space` | `WorldSpace | null` | no | The world space configuration. |
 
 ### `generate`
 
@@ -481,7 +481,7 @@ generate(): Storyboard
 Bake a 2D or 3D scene into a storyboard model.
 
 ```ts
-generateScene(scene: SceneInput): Storyboard
+generateScene(scene: Scene): Storyboard
 generateScene(options: SceneGenerateOptions): Storyboard
 ```
 
@@ -491,7 +491,7 @@ A `Generator.generateScene` request: the scene to bake.
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `scene` | `SceneInput` | yes | The 2D or 3D scene. |
+| `scene` | `Scene` | yes | The 2D or 3D scene. |
 
 ### `getBeatmap`
 
@@ -622,8 +622,8 @@ to `Foreground`. |
 Find a created or scene-contained line node by index or name.
 
 ```ts
-getLine(index: number): Node3dInput
-getLine(name: string): Node3dInput
+getLine(index: number): Node3d
+getLine(name: string): Node3d
 ```
 
 ### `getMapsetBitmap`
@@ -648,8 +648,8 @@ A request carrying a single file path.
 Find a created or scene-contained mesh node by index or name.
 
 ```ts
-getMesh(index: number): Node3dInput
-getMesh(name: string): Node3dInput
+getMesh(index: number): Node3d
+getMesh(name: string): Node3d
 ```
 
 ### `getProjectBitmap`
@@ -674,8 +674,8 @@ A request carrying a single file path.
 Find a generator scene by index or name.
 
 ```ts
-getScene(index: number): SceneInput
-getScene(name: string): SceneInput
+getScene(index: number): Scene
+getScene(name: string): Scene
 ```
 
 ### `getSprite`
@@ -692,8 +692,8 @@ getSprite(name: string): Sprite
 Find a created or scene-contained triangle node by index or name.
 
 ```ts
-getTriangle(index: number): Node3dInput
-getTriangle(name: string): Node3dInput
+getTriangle(index: number): Node3d
+getTriangle(name: string): Node3d
 ```
 
 ### `hitObjects`
@@ -710,10 +710,10 @@ Import .osb storyboard text into the active storyboard and return its sprite cou
 
 ```ts
 importOsb(text: string): number
-importOsb(options: TextOptions): number
+importOsb(options: TextRequestOptions): number
 ```
 
-**Options — `TextOptions`**
+**Options — `TextRequestOptions`**
 
 A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
@@ -761,10 +761,10 @@ Parse .osu text and make it the active beatmap.
 
 ```ts
 loadBeatmap(text: string): LoadBeatmapResult
-loadBeatmap(options: TextOptions): LoadBeatmapResult
+loadBeatmap(options: TextRequestOptions): LoadBeatmapResult
 ```
 
-**Options — `TextOptions`**
+**Options — `TextRequestOptions`**
 
 A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
@@ -812,10 +812,10 @@ Append a line to the generator log.
 
 ```ts
 log(text: string): void
-log(options: TextOptions): void
+log(options: TextRequestOptions): void
 ```
 
-**Options — `TextOptions`**
+**Options — `TextRequestOptions`**
 
 A request carrying a block of text (an effect script, `.osu` or `.osb`).
 
@@ -1025,10 +1025,10 @@ Replace the generator log text.
 
 ```ts
 setLog(text: string): void
-setLog(options: TextOptions): void
+setLog(options: TextRequestOptions): void
 ```
 
-**Options — `TextOptions`**
+**Options — `TextRequestOptions`**
 
 A request carrying a block of text (an effect script, `.osu` or `.osb`).
 

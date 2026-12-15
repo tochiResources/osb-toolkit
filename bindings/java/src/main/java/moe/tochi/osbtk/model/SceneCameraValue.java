@@ -21,8 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Camera2dInput;
-import moe.tochi.osbtk.model.Camera3dInput;
+import moe.tochi.osbtk.model.Camera2d;
+import moe.tochi.osbtk.model.Camera3d;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -57,17 +57,17 @@ public class SceneCameraValue {
   public static final String SERIALIZED_NAME_CAMERA2D = "camera2d";
   @SerializedName(SERIALIZED_NAME_CAMERA2D)
   @javax.annotation.Nullable
-  private Camera2dInput camera2d;
+  private Camera2d camera2d;
 
   public static final String SERIALIZED_NAME_CAMERA3D = "camera3d";
   @SerializedName(SERIALIZED_NAME_CAMERA3D)
   @javax.annotation.Nullable
-  private Camera3dInput camera3d;
+  private Camera3d camera3d;
 
   public SceneCameraValue() {
   }
 
-  public SceneCameraValue camera2d(@javax.annotation.Nullable Camera2dInput camera2d) {
+  public SceneCameraValue camera2d(@javax.annotation.Nullable Camera2d camera2d) {
     this.camera2d = camera2d;
     return this;
   }
@@ -77,16 +77,16 @@ public class SceneCameraValue {
    * @return camera2d
    */
   @javax.annotation.Nullable
-  public Camera2dInput getCamera2d() {
+  public Camera2d getCamera2d() {
     return camera2d;
   }
 
-  public void setCamera2d(@javax.annotation.Nullable Camera2dInput camera2d) {
+  public void setCamera2d(@javax.annotation.Nullable Camera2d camera2d) {
     this.camera2d = camera2d;
   }
 
 
-  public SceneCameraValue camera3d(@javax.annotation.Nullable Camera3dInput camera3d) {
+  public SceneCameraValue camera3d(@javax.annotation.Nullable Camera3d camera3d) {
     this.camera3d = camera3d;
     return this;
   }
@@ -96,11 +96,11 @@ public class SceneCameraValue {
    * @return camera3d
    */
   @javax.annotation.Nullable
-  public Camera3dInput getCamera3d() {
+  public Camera3d getCamera3d() {
     return camera3d;
   }
 
-  public void setCamera3d(@javax.annotation.Nullable Camera3dInput camera3d) {
+  public void setCamera3d(@javax.annotation.Nullable Camera3d camera3d) {
     this.camera3d = camera3d;
   }
 
@@ -188,11 +188,11 @@ public class SceneCameraValue {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `camera2d`
       if (jsonObj.get("camera2d") != null && !jsonObj.get("camera2d").isJsonNull()) {
-        Camera2dInput.validateJsonElement(jsonObj.get("camera2d"));
+        Camera2d.validateJsonElement(jsonObj.get("camera2d"));
       }
       // validate the optional field `camera3d`
       if (jsonObj.get("camera3d") != null && !jsonObj.get("camera3d").isJsonNull()) {
-        Camera3dInput.validateJsonElement(jsonObj.get("camera3d"));
+        Camera3d.validateJsonElement(jsonObj.get("camera3d"));
       }
   }
 

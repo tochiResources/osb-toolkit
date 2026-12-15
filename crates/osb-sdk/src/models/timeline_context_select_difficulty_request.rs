@@ -27,14 +27,14 @@ pub struct TimelineContextSelectDifficultyRequest {
     pub mapset: Option<Option<String>>,
     /// The timeline to update.
     #[serde(rename = "timeline")]
-    pub timeline: Box<models::TimelineContextInput>,
+    pub timeline: Box<models::TimelineContext>,
 }
 
 impl TimelineContextSelectDifficultyRequest {
     /// Wire request for `TimelineContext.selectDifficulty` with its payload fields.
     pub fn new(
         difficulty: String,
-        timeline: models::TimelineContextInput,
+        timeline: models::TimelineContext,
     ) -> TimelineContextSelectDifficultyRequest {
         TimelineContextSelectDifficultyRequest {
             difficulty,

@@ -13,6 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
+import type { TimelineContext } from './TimelineContext';
+import {
+    TimelineContextFromJSON,
+    TimelineContextFromJSONTyped,
+    TimelineContextToJSON,
+    TimelineContextToJSONTyped,
+} from './TimelineContext';
 import type { Beatmap } from './Beatmap';
 import {
     BeatmapFromJSON,
@@ -20,13 +27,6 @@ import {
     BeatmapToJSON,
     BeatmapToJSONTyped,
 } from './Beatmap';
-import type { TimelineContextInput } from './TimelineContextInput';
-import {
-    TimelineContextInputFromJSON,
-    TimelineContextInputFromJSONTyped,
-    TimelineContextInputToJSON,
-    TimelineContextInputToJSONTyped,
-} from './TimelineContextInput';
 
 /**
  * Wire request for `TimelineContext.assignDifficulty` with its payload fields.
@@ -49,7 +49,7 @@ export interface TimelineContextAssignDifficultyRequest {
     /**
      * The timeline to update.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /**
@@ -80,7 +80,7 @@ export function TimelineContextAssignDifficultyRequestFromJSONTyped(json: any, i
         'beatmap': BeatmapFromJSON(json['beatmap']),
         'mapset': json['mapset'] === undefined ? undefined : json['mapset'] === null ? null : json['mapset'],
         'select': json['select'] === undefined ? undefined : json['select'] === null ? null : json['select'],
-        'timeline': TimelineContextInputFromJSON(json['timeline']),
+        'timeline': TimelineContextFromJSON(json['timeline']),
     };
 }
 
@@ -104,7 +104,7 @@ export function TimelineContextAssignDifficultyRequestToJSONTyped(value?: Timeli
         'beatmap': BeatmapToJSON(value['beatmap']),
         'mapset': value['mapset'],
         'select': value['select'],
-        'timeline': TimelineContextInputToJSON(value['timeline']),
+        'timeline': TimelineContextToJSON(value['timeline']),
     };
 }
 

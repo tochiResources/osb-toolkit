@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Camera2dInput;
+import moe.tochi.osbtk.model.Camera2d;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,7 +55,7 @@ public class Camera2dStateRequest {
   public static final String SERIALIZED_NAME_CAMERA = "camera";
   @SerializedName(SERIALIZED_NAME_CAMERA)
   @javax.annotation.Nonnull
-  private Camera2dInput camera;
+  private Camera2d camera;
 
   public static final String SERIALIZED_NAME_TIME = "time";
   @SerializedName(SERIALIZED_NAME_TIME)
@@ -65,7 +65,7 @@ public class Camera2dStateRequest {
   public Camera2dStateRequest() {
   }
 
-  public Camera2dStateRequest camera(@javax.annotation.Nonnull Camera2dInput camera) {
+  public Camera2dStateRequest camera(@javax.annotation.Nonnull Camera2d camera) {
     this.camera = camera;
     return this;
   }
@@ -75,11 +75,11 @@ public class Camera2dStateRequest {
    * @return camera
    */
   @javax.annotation.Nonnull
-  public Camera2dInput getCamera() {
+  public Camera2d getCamera() {
     return camera;
   }
 
-  public void setCamera(@javax.annotation.Nonnull Camera2dInput camera) {
+  public void setCamera(@javax.annotation.Nonnull Camera2d camera) {
     this.camera = camera;
   }
 
@@ -181,7 +181,7 @@ public class Camera2dStateRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `camera`
-      Camera2dInput.validateJsonElement(jsonObj.get("camera"));
+      Camera2d.validateJsonElement(jsonObj.get("camera"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

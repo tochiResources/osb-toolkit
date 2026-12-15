@@ -22,11 +22,11 @@ var _ MappedNullable = &TimelineContextAssignMapsetRequest{}
 // TimelineContextAssignMapsetRequest Wire request for `TimelineContext.assignMapset` with its payload fields.
 type TimelineContextAssignMapsetRequest struct {
 	// The mapset to assign (replaces a same-named mapset).
-	Mapset MapsetInput `json:"mapset"`
+	Mapset Mapset `json:"mapset"`
 	// Whether to select the newly assigned mapset (default `true`).
 	Select NullableBool `json:"select,omitempty"`
 	// The timeline to update.
-	Timeline TimelineContextInput `json:"timeline"`
+	Timeline TimelineContext `json:"timeline"`
 }
 
 type _TimelineContextAssignMapsetRequest TimelineContextAssignMapsetRequest
@@ -35,7 +35,7 @@ type _TimelineContextAssignMapsetRequest TimelineContextAssignMapsetRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTimelineContextAssignMapsetRequest(mapset MapsetInput, timeline TimelineContextInput) *TimelineContextAssignMapsetRequest {
+func NewTimelineContextAssignMapsetRequest(mapset Mapset, timeline TimelineContext) *TimelineContextAssignMapsetRequest {
 	this := TimelineContextAssignMapsetRequest{}
 	this.Mapset = mapset
 	this.Timeline = timeline
@@ -51,9 +51,9 @@ func NewTimelineContextAssignMapsetRequestWithDefaults() *TimelineContextAssignM
 }
 
 // GetMapset returns the Mapset field value
-func (o *TimelineContextAssignMapsetRequest) GetMapset() MapsetInput {
+func (o *TimelineContextAssignMapsetRequest) GetMapset() Mapset {
 	if o == nil {
-		var ret MapsetInput
+		var ret Mapset
 		return ret
 	}
 
@@ -62,7 +62,7 @@ func (o *TimelineContextAssignMapsetRequest) GetMapset() MapsetInput {
 
 // GetMapsetOk returns a tuple with the Mapset field value
 // and a boolean to check if the value has been set.
-func (o *TimelineContextAssignMapsetRequest) GetMapsetOk() (*MapsetInput, bool) {
+func (o *TimelineContextAssignMapsetRequest) GetMapsetOk() (*Mapset, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -70,7 +70,7 @@ func (o *TimelineContextAssignMapsetRequest) GetMapsetOk() (*MapsetInput, bool) 
 }
 
 // SetMapset sets field value
-func (o *TimelineContextAssignMapsetRequest) SetMapset(v MapsetInput) {
+func (o *TimelineContextAssignMapsetRequest) SetMapset(v Mapset) {
 	o.Mapset = v
 }
 
@@ -118,9 +118,9 @@ func (o *TimelineContextAssignMapsetRequest) UnsetSelect() {
 }
 
 // GetTimeline returns the Timeline field value
-func (o *TimelineContextAssignMapsetRequest) GetTimeline() TimelineContextInput {
+func (o *TimelineContextAssignMapsetRequest) GetTimeline() TimelineContext {
 	if o == nil {
-		var ret TimelineContextInput
+		var ret TimelineContext
 		return ret
 	}
 
@@ -129,7 +129,7 @@ func (o *TimelineContextAssignMapsetRequest) GetTimeline() TimelineContextInput 
 
 // GetTimelineOk returns a tuple with the Timeline field value
 // and a boolean to check if the value has been set.
-func (o *TimelineContextAssignMapsetRequest) GetTimelineOk() (*TimelineContextInput, bool) {
+func (o *TimelineContextAssignMapsetRequest) GetTimelineOk() (*TimelineContext, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -137,7 +137,7 @@ func (o *TimelineContextAssignMapsetRequest) GetTimelineOk() (*TimelineContextIn
 }
 
 // SetTimeline sets field value
-func (o *TimelineContextAssignMapsetRequest) SetTimeline(v TimelineContextInput) {
+func (o *TimelineContextAssignMapsetRequest) SetTimeline(v TimelineContext) {
 	o.Timeline = v
 }
 

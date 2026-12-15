@@ -73,7 +73,7 @@ func main() {
 		if _, err := sample.SetExclude(ctx, options.SampleExcludeOptions{Exclude: false}); err != nil {
 			panic(err)
 		}
-		var exportSettings osbtk.ExportSettingsInput
+		var exportSettings osbtk.ExportSettings
 		exportSettings.SetNumberPrecision(2)
 		sampleLine, _, err := sample.WriteOsb(ctx, options.SampleWriteOsbOptions{ExportSettings: &exportSettings})
 		if err != nil {

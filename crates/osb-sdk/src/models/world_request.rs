@@ -16,12 +16,12 @@ use serde::{Deserialize, Serialize};
 pub struct WorldRequest {
     /// The world to inspect.
     #[serde(rename = "world")]
-    pub world: Box<models::WorldInput>,
+    pub world: Box<models::World>,
 }
 
 impl WorldRequest {
     /// A world inspection request.
-    pub fn new(world: models::WorldInput) -> WorldRequest {
+    pub fn new(world: models::World) -> WorldRequest {
         WorldRequest {
             world: Box::new(world),
         }

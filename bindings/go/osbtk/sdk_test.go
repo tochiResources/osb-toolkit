@@ -216,7 +216,7 @@ func TestOptimize(t *testing.T) {
 	deduplicate := true
 	result, err := Optimize.OptimizeOsb(
 		"[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n F,0,0,100,0,1\n",
-		OptimizeOptionsInput{Deduplicate: *NewNullableBool(&deduplicate)})
+		OptimizeOptions{Deduplicate: *NewNullableBool(&deduplicate)})
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -239,9 +239,9 @@ func TestDiagnostics(t *testing.T) {
 func TestScene3dGenerate(t *testing.T) {
 	five := 5.0
 	sprite := "sb/dot.png"
-	scene := Scene3dInput{
-		Nodes: []Node3dInput{{Sprite: &sprite}},
-		Camera: &Camera3dInput{
+	scene := Scene3d{
+		Nodes: []Node3d{{Sprite: &sprite}},
+		Camera: &Camera3d{
 			Position: []Keyframe3{{Time: 0, Value: []float64{0, 0, five}}},
 		},
 	}

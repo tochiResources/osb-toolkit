@@ -23,9 +23,9 @@ func main() {
 		panic(err)
 	}
 
-	atlas := osbtk.GlyphAtlasInput{
+	atlas := osbtk.GlyphAtlas{
 		LineHeight: shared.Ptr(16.0),
-		Glyphs: map[string]osbtk.GlyphInput{
+		Glyphs: map[string]osbtk.Glyph{
 			"A": {
 				Sprite:  "sb/a.png",
 				Advance: shared.Ptr(12.0),

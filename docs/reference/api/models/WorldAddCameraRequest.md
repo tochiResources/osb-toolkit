@@ -6,7 +6,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **camera** | [**SceneCameraValue**](SceneCameraValue.md) | The camera to add. | [default to null] |
-| **world** | [**WorldInput**](WorldInput.md) | The world to update. | [default to null] |
+| **world** | [**World**](World.md) | The world to update. | [default to null] |
 
 
 

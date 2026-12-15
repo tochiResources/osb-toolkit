@@ -22,7 +22,7 @@ var _ MappedNullable = &EasingRemapEasingRequest{}
 // EasingRemapEasingRequest Evaluate a piecewise easing remap defined by segments.
 type EasingRemapEasingRequest struct {
 	// The piecewise remap segments.
-	Segments []EasingSegmentInput `json:"segments"`
+	Segments []EasingSegment `json:"segments"`
 	// The normalized time.
 	T float64 `json:"t"`
 }
@@ -33,7 +33,7 @@ type _EasingRemapEasingRequest EasingRemapEasingRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewEasingRemapEasingRequest(segments []EasingSegmentInput, t float64) *EasingRemapEasingRequest {
+func NewEasingRemapEasingRequest(segments []EasingSegment, t float64) *EasingRemapEasingRequest {
 	this := EasingRemapEasingRequest{}
 	this.Segments = segments
 	this.T = t
@@ -49,9 +49,9 @@ func NewEasingRemapEasingRequestWithDefaults() *EasingRemapEasingRequest {
 }
 
 // GetSegments returns the Segments field value
-func (o *EasingRemapEasingRequest) GetSegments() []EasingSegmentInput {
+func (o *EasingRemapEasingRequest) GetSegments() []EasingSegment {
 	if o == nil {
-		var ret []EasingSegmentInput
+		var ret []EasingSegment
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *EasingRemapEasingRequest) GetSegments() []EasingSegmentInput {
 
 // GetSegmentsOk returns a tuple with the Segments field value
 // and a boolean to check if the value has been set.
-func (o *EasingRemapEasingRequest) GetSegmentsOk() ([]EasingSegmentInput, bool) {
+func (o *EasingRemapEasingRequest) GetSegmentsOk() ([]EasingSegment, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *EasingRemapEasingRequest) GetSegmentsOk() ([]EasingSegmentInput, bool) 
 }
 
 // SetSegments sets field value
-func (o *EasingRemapEasingRequest) SetSegments(v []EasingSegmentInput) {
+func (o *EasingRemapEasingRequest) SetSegments(v []EasingSegment) {
 	o.Segments = v
 }
 

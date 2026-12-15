@@ -16,7 +16,7 @@ from shared.helpers import STATELESS
 from osbtk.api.loop_api import LoopAPI
 from osbtk.client import Loop
 from osbtk.client.options import LoopDetectOptions
-from osbtk.models import LoopSampleInput
+from osbtk.models import LoopSample
 
 
 def main() -> None:
@@ -24,11 +24,11 @@ def main() -> None:
     result = loop.detect(
         LoopDetectOptions(
             samples=[
-                LoopSampleInput(time=0, value=0),
-                LoopSampleInput(time=10, value=0.5),
-                LoopSampleInput(time=20, value=0),
-                LoopSampleInput(time=30, value=0.5),
-                LoopSampleInput(time=40, value=0),
+                LoopSample(time=0, value=0),
+                LoopSample(time=10, value=0.5),
+                LoopSample(time=20, value=0),
+                LoopSample(time=30, value=0.5),
+                LoopSample(time=40, value=0),
             ],
             minPeriod=10,
             maxPeriod=40,

@@ -14,7 +14,7 @@ import moe.tochi.osbtk.client.runtime.Sprite;
 import moe.tochi.osbtk.model.Color4;
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
-import moe.tochi.osbtk.model.ExportSettingsInput;
+import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.ParameterType;
 import moe.tochi.osbtk.model.SpriteCommandStats;
@@ -116,7 +116,7 @@ public final class Sprites {
                             sprite.writeOsb(
                                     SpriteWriteOsbOptions.builder()
                                             .exportSettings(
-                                                    new ExportSettingsInput().numberPrecision(3))
+                                                    new ExportSettings().numberPrecision(3))
                                             .build());
                     sprite.clearCommands(
                             SpriteClearCommandsOptions.builder()

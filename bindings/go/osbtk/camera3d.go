@@ -32,7 +32,7 @@ func (r Camera3dAPICreateRequest) Camera3dCreateRequest(camera3dCreateRequest Ca
 	return r
 }
 
-func (r Camera3dAPICreateRequest) Execute() (*Camera3dInput, *http.Response, error) {
+func (r Camera3dAPICreateRequest) Execute() (*Camera3d, *http.Response, error) {
 	return r.ApiService.createExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *Camera3dService) Create(ctx context.Context) Camera3dAPICreateRequest {
 
 // Execute executes the request
 //
-//	@return Camera3dInput
-func (a *Camera3dService) createExecute(r Camera3dAPICreateRequest) (*Camera3dInput, *http.Response, error) {
+//	@return Camera3d
+func (a *Camera3dService) createExecute(r Camera3dAPICreateRequest) (*Camera3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Camera3dInput
+		localVarReturnValue *Camera3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Camera3dService.Create")

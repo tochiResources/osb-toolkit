@@ -24,7 +24,7 @@ public class Camera3d
     /// Create an empty 3D camera value of the requested kind.
     /// </summary>
     /// <returns>A new 3D camera value</returns>
-    public static Model.Camera3dInput Create() =>
+    public static Model.Camera3d Create() =>
         Create(new Camera3dCreateOptions {  });
 
     /// <summary>
@@ -32,7 +32,7 @@ public class Camera3d
     /// </summary>
     /// <param name="Kind">The camera projection (default perspective).</param>
     /// <returns>A new 3D camera value</returns>
-    public static Model.Camera3dInput Create(Model.Camera3dKind? Kind) =>
+    public static Model.Camera3d Create(Model.Camera3dKind? Kind) =>
         Create(new Camera3dCreateOptions { Kind = Kind });
 
     /// <summary>
@@ -40,7 +40,7 @@ public class Camera3d
     /// </summary>
     /// <param name="options">Create an empty 3D camera value of the requested kind.</param>
     /// <returns>A new 3D camera value</returns>
-    public static Model.Camera3dInput Create(Camera3dCreateOptions options) => Api.Create(new Model.Camera3dCreateRequest(options.Kind));
+    public static Model.Camera3d Create(Camera3dCreateOptions options) => Api.Create(new Model.Camera3dCreateRequest(options.Kind));
 
     /// <summary>
     /// Linearize a normalized device depth value through the camera's clip planes.
@@ -80,7 +80,7 @@ public class Camera3d
     /// <param name="Camera">The camera to sample.</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>The sampled 3D camera</returns>
-    public static Model.Camera3dState StateAt(Model.Camera3dInput Camera, double Time) =>
+    public static Model.Camera3dState StateAt(Model.Camera3d Camera, double Time) =>
         StateAt(new Camera3dStateOptions { Camera = Camera, Time = Time });
 
     /// <summary>

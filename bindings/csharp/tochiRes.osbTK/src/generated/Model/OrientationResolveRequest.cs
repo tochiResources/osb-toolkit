@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="context">The projected sprite context. (required).</param>
         /// <param name="orientation">The orientation algorithm. (required).</param>
-        public OrientationResolveRequest(ProjectionContextInput context = default, SpriteOrientationInput orientation = default)
+        public OrientationResolveRequest(ProjectionContext context = default, SpriteOrientation orientation = default)
         {
             // to ensure "context" is required (not null)
             if (context == null)
@@ -65,14 +65,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The projected sprite context.</value>
         [DataMember(Name = "context", IsRequired = true, EmitDefaultValue = true)]
-        public ProjectionContextInput Context { get; set; }
+        public ProjectionContext Context { get; set; }
 
         /// <summary>
         /// The orientation algorithm.
         /// </summary>
         /// <value>The orientation algorithm.</value>
         [DataMember(Name = "orientation", IsRequired = true, EmitDefaultValue = true)]
-        public SpriteOrientationInput Orientation { get; set; }
+        public SpriteOrientation Orientation { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

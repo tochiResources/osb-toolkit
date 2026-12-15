@@ -11,7 +11,7 @@ import moe.tochi.osbtk.model.CommandRequest;
 import moe.tochi.osbtk.model.CommandValue;
 import moe.tochi.osbtk.model.CubicBezierEasing;
 import moe.tochi.osbtk.model.Easing;
-import moe.tochi.osbtk.model.ExportSettingsInput;
+import moe.tochi.osbtk.model.ExportSettings;
 import moe.tochi.osbtk.model.HandleRequest;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.model.ParameterType;
@@ -901,7 +901,7 @@ public abstract class Sprite implements AutoCloseable {
      *
      * @return The sprite's `.osb` text
      */
-    public String writeOsb(ExportSettingsInput exportSettings) throws ApiException {
+    public String writeOsb(ExportSettings exportSettings) throws ApiException {
         return writeOsb(SpriteWriteOsbOptions.builder().exportSettings(exportSettings).build());
     }
 

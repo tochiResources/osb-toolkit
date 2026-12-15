@@ -13,7 +13,7 @@ unwrapped into ordinary values.
 Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 
 ```ts
-static resolve(context: ProjectionContextInput, orientation: SpriteOrientationInput): ResolvedSpriteOutput
+static resolve(context: ProjectionContext, orientation: SpriteOrientation): ResolvedSpriteOutput
 static resolve(options: OrientationResolveOptions): ResolvedSpriteOutput
 ```
 
@@ -23,5 +23,5 @@ Resolve a sprite's screen-space rotation and scale from its orientation mode and
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
-| `context` | `ProjectionContextInput` | yes | The projected sprite context. |
-| `orientation` | `SpriteOrientationInput` | yes | The orientation algorithm. |
+| `context` | `ProjectionContext` | yes | The projected sprite context. |
+| `orientation` | `SpriteOrientation` | yes | The orientation algorithm. |

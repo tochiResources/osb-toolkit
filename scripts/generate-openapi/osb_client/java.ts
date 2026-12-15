@@ -585,11 +585,7 @@ function emitJava(contract: Contract): void {
           text = `    public ${result} ${name}(${args}) throws ApiException {\n        return api.${apiMethod}(${call})${access};\n    }`;
         }
         const overloads: string[] = [];
-        if (
-          option &&
-          option.properties.length > 0 &&
-          !option.properties.some(property => property.type === tag)
-        ) {
+        if (option && option.properties.length > 0) {
           const order = orderedProperties(option);
           const requiredCount = order.filter(property => property.required).length;
           const start = requiredCount === 0 ? 0 : requiredCount;
@@ -597,11 +593,15 @@ function emitJava(contract: Contract): void {
             const subset = order.slice(0, arity);
             const parameters = subset
               .map(property => {
-                const type = javaType({
+                const rawType = javaType({
                   name: property.name,
                   property: property.schema,
                   required: property.required,
                 });
+                const type = rawType.replace(
+                  new RegExp(`\\b${tag}\\b`, 'g'),
+                  `moe.tochi.osbtk.model.${tag}`
+                );
                 return `${type} ${property.name}`;
               })
               .join(', ');

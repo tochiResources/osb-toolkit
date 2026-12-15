@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.node2d_input import Node2dInput
+from osbtk.models.node2d import Node2d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +28,7 @@ class Node2dTimeRangeRequest(BaseModel):
     """
     Return the 2D node subtree's keyframed time span.
     """ # noqa: E501
-    node: Node2dInput = Field(description="The node to inspect.")
+    node: Node2d = Field(description="The node to inspect.")
     __properties: ClassVar[List[str]] = ["node"]
 
     model_config = ConfigDict(
@@ -85,7 +85,7 @@ class Node2dTimeRangeRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "node": Node2dInput.from_dict(obj["node"]) if obj.get("node") is not None else None
+            "node": Node2d.from_dict(obj["node"]) if obj.get("node") is not None else None
         })
         return _obj
 

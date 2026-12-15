@@ -6,14 +6,14 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.WorldAPI;
 import moe.tochi.osbtk.model.ActiveItemResult;
-import moe.tochi.osbtk.model.BakeOptionsInput;
+import moe.tochi.osbtk.model.BakeOptions;
 import moe.tochi.osbtk.model.LodSampleResult;
+import moe.tochi.osbtk.model.Scene;
 import moe.tochi.osbtk.model.SceneCameraValue;
-import moe.tochi.osbtk.model.SceneInput;
 import moe.tochi.osbtk.model.SceneKind;
 import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.model.TimeRangeResult;
-import moe.tochi.osbtk.model.TimelineContextInput;
+import moe.tochi.osbtk.model.TimelineContext;
 import moe.tochi.osbtk.model.WorldAddCameraRequest;
 import moe.tochi.osbtk.model.WorldAddSceneRequest;
 import moe.tochi.osbtk.model.WorldAddTimelineRequest;
@@ -21,9 +21,8 @@ import moe.tochi.osbtk.model.WorldCreateRequest;
 import moe.tochi.osbtk.model.WorldDistanceRequest;
 import moe.tochi.osbtk.model.WorldDofResult;
 import moe.tochi.osbtk.model.WorldGenerateRequest;
-import moe.tochi.osbtk.model.WorldInput;
 import moe.tochi.osbtk.model.WorldRequest;
-import moe.tochi.osbtk.model.WorldSpaceInput;
+import moe.tochi.osbtk.model.WorldSpace;
 import moe.tochi.osbtk.model.WorldSpaceResult;
 import moe.tochi.osbtk.model.WorldTimeRequest;
 import moe.tochi.osbtk.client.WorldAddCameraOptions;
@@ -65,7 +64,7 @@ public class World {
      *
      * @return The active world camera selection
      */
-    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(moe.tochi.osbtk.model.World world) throws ApiException {
         return activeCamera(WorldTimeOptions.builder().world(world).build());
     }
 
@@ -77,7 +76,7 @@ public class World {
      *
      * @return The active world camera selection
      */
-    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(WorldInput world, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(moe.tochi.osbtk.model.World world, Double time) throws ApiException {
         return activeCamera(WorldTimeOptions.builder().world(world).time(time).build());
     }
 
@@ -101,7 +100,7 @@ public class World {
      *
      * @return The active world scene selection
      */
-    public static moe.tochi.osbtk.model.ActiveItemResult activeScene(WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeScene(moe.tochi.osbtk.model.World world) throws ApiException {
         return activeScene(WorldTimeOptions.builder().world(world).build());
     }
 
@@ -113,7 +112,7 @@ public class World {
      *
      * @return The active world scene selection
      */
-    public static moe.tochi.osbtk.model.ActiveItemResult activeScene(WorldInput world, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeScene(moe.tochi.osbtk.model.World world, Double time) throws ApiException {
         return activeScene(WorldTimeOptions.builder().world(world).time(time).build());
     }
 
@@ -137,7 +136,7 @@ public class World {
      *
      * @return The active world timeline selection
      */
-    public static moe.tochi.osbtk.model.ActiveItemResult activeTimeline(WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeTimeline(moe.tochi.osbtk.model.World world) throws ApiException {
         return activeTimeline(WorldTimeOptions.builder().world(world).build());
     }
 
@@ -149,7 +148,7 @@ public class World {
      *
      * @return The active world timeline selection
      */
-    public static moe.tochi.osbtk.model.ActiveItemResult activeTimeline(WorldInput world, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeTimeline(moe.tochi.osbtk.model.World world, Double time) throws ApiException {
         return activeTimeline(WorldTimeOptions.builder().world(world).time(time).build());
     }
 
@@ -174,7 +173,7 @@ public class World {
      *
      * @return The world with the camera added
      */
-    public static moe.tochi.osbtk.model.WorldInput addCamera(SceneCameraValue camera, WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.World addCamera(SceneCameraValue camera, moe.tochi.osbtk.model.World world) throws ApiException {
         return addCamera(WorldAddCameraOptions.builder().camera(camera).world(world).build());
     }
 
@@ -185,7 +184,7 @@ public class World {
      *
      * @return The world with the camera added
      */
-    public static moe.tochi.osbtk.model.WorldInput addCamera(WorldAddCameraOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.World addCamera(WorldAddCameraOptions options) throws ApiException {
         return api().addCamera(new WorldAddCameraRequest()
             .camera(options.camera)
             .world(options.world));
@@ -199,7 +198,7 @@ public class World {
      *
      * @return The world with the scene added
      */
-    public static moe.tochi.osbtk.model.WorldInput addScene(SceneInput scene, WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.World addScene(Scene scene, moe.tochi.osbtk.model.World world) throws ApiException {
         return addScene(WorldAddSceneOptions.builder().scene(scene).world(world).build());
     }
 
@@ -210,7 +209,7 @@ public class World {
      *
      * @return The world with the scene added
      */
-    public static moe.tochi.osbtk.model.WorldInput addScene(WorldAddSceneOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.World addScene(WorldAddSceneOptions options) throws ApiException {
         return api().addScene(new WorldAddSceneRequest()
             .scene(options.scene)
             .world(options.world));
@@ -224,7 +223,7 @@ public class World {
      *
      * @return The world with the timeline added
      */
-    public static moe.tochi.osbtk.model.WorldInput addTimeline(TimelineContextInput timeline, WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.World addTimeline(TimelineContext timeline, moe.tochi.osbtk.model.World world) throws ApiException {
         return addTimeline(WorldAddTimelineOptions.builder().timeline(timeline).world(world).build());
     }
 
@@ -235,7 +234,7 @@ public class World {
      *
      * @return The world with the timeline added
      */
-    public static moe.tochi.osbtk.model.WorldInput addTimeline(WorldAddTimelineOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.World addTimeline(WorldAddTimelineOptions options) throws ApiException {
         return api().addTimeline(new WorldAddTimelineRequest()
             .timeline(options.timeline)
             .world(options.world));
@@ -246,7 +245,7 @@ public class World {
      *
      * @return The new world value
      */
-    public static moe.tochi.osbtk.model.WorldInput create() throws ApiException {
+    public static moe.tochi.osbtk.model.World create() throws ApiException {
         return create(WorldCreateOptions.builder().build());
     }
 
@@ -257,7 +256,7 @@ public class World {
      *
      * @return The new world value
      */
-    public static moe.tochi.osbtk.model.WorldInput create(SceneKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.World create(SceneKind kind) throws ApiException {
         return create(WorldCreateOptions.builder().kind(kind).build());
     }
 
@@ -269,7 +268,7 @@ public class World {
      *
      * @return The new world value
      */
-    public static moe.tochi.osbtk.model.WorldInput create(SceneKind kind, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.World create(SceneKind kind, String name) throws ApiException {
         return create(WorldCreateOptions.builder().kind(kind).name(name).build());
     }
 
@@ -282,7 +281,7 @@ public class World {
      *
      * @return The new world value
      */
-    public static moe.tochi.osbtk.model.WorldInput create(SceneKind kind, String name, WorldSpaceInput space) throws ApiException {
+    public static moe.tochi.osbtk.model.World create(SceneKind kind, String name, WorldSpace space) throws ApiException {
         return create(WorldCreateOptions.builder().kind(kind).name(name).space(space).build());
     }
 
@@ -293,7 +292,7 @@ public class World {
      *
      * @return The new world value
      */
-    public static moe.tochi.osbtk.model.WorldInput create(WorldCreateOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.World create(WorldCreateOptions options) throws ApiException {
         return api().create(new WorldCreateRequest()
             .kind(options.kind)
             .name(options.name)
@@ -308,7 +307,7 @@ public class World {
      *
      * @return The world-space DOF sample
      */
-    public static moe.tochi.osbtk.model.WorldDofResult dofAt(Double distance, WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.WorldDofResult dofAt(Double distance, moe.tochi.osbtk.model.World world) throws ApiException {
         return dofAt(WorldDistanceOptions.builder().distance(distance).world(world).build());
     }
 
@@ -332,7 +331,7 @@ public class World {
      *
      * @return The baked storyboard model
      */
-    public static moe.tochi.osbtk.model.Storyboard generate(WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.Storyboard generate(moe.tochi.osbtk.model.World world) throws ApiException {
         return generate(WorldGenerateOptions.builder().world(world).build());
     }
 
@@ -344,7 +343,7 @@ public class World {
      *
      * @return The baked storyboard model
      */
-    public static moe.tochi.osbtk.model.Storyboard generate(WorldInput world, BakeOptionsInput options) throws ApiException {
+    public static moe.tochi.osbtk.model.Storyboard generate(moe.tochi.osbtk.model.World world, BakeOptions options) throws ApiException {
         return generate(WorldGenerateOptions.builder().world(world).options(options).build());
     }
 
@@ -369,7 +368,7 @@ public class World {
      *
      * @return The selected LOD level and detail scale
      */
-    public static moe.tochi.osbtk.model.LodSampleResult lodAt(Double distance, WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.LodSampleResult lodAt(Double distance, moe.tochi.osbtk.model.World world) throws ApiException {
         return lodAt(WorldDistanceOptions.builder().distance(distance).world(world).build());
     }
 
@@ -393,7 +392,7 @@ public class World {
      *
      * @return The resolved world space
      */
-    public static moe.tochi.osbtk.model.WorldSpaceResult space(WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.WorldSpaceResult space(moe.tochi.osbtk.model.World world) throws ApiException {
         return space(WorldOptions.builder().world(world).build());
     }
 
@@ -416,7 +415,7 @@ public class World {
      *
      * @return The world's keyframed span
      */
-    public static moe.tochi.osbtk.model.TimeRangeResult timeRange(WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.TimeRangeResult timeRange(moe.tochi.osbtk.model.World world) throws ApiException {
         return timeRange(WorldOptions.builder().world(world).build());
     }
 

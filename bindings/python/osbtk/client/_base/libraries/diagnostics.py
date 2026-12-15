@@ -7,7 +7,7 @@ from ....models.diagnose_storyboard_request import DiagnoseStoryboardRequest
 from ....models.diagnostic_report import DiagnosticReport
 from ....models.storyboard import Storyboard
 from ....models.text_request import TextRequest
-from ...options import DiagnoseBeatmapOptions, DiagnoseStoryboardOptions, TextOptions, to_kwargs
+from ...options import DiagnoseBeatmapOptions, DiagnoseStoryboardOptions, TextRequestOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -76,7 +76,7 @@ class Diagnostics:
 
     @overload
     @classmethod
-    def diagnose_osb(cls, options: TextOptions) -> DiagnosticReport:
+    def diagnose_osb(cls, options: TextRequestOptions) -> DiagnosticReport:
         """Diagnose .osb storyboard text for parse and authoring issues.
 
         Args:
@@ -94,7 +94,7 @@ class Diagnostics:
         Returns:
             Diagnostics for an `.osb` storyboard
         """
-        options = args[0] if args and isinstance(args[0], TextOptions) else TextOptions(*args, **kwargs)
+        options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
         return cls._api().diagnose_osb(TextRequest(**to_kwargs(options)))
 
     @overload
@@ -112,7 +112,7 @@ class Diagnostics:
 
     @overload
     @classmethod
-    def diagnose_osu(cls, options: TextOptions) -> DiagnosticReport:
+    def diagnose_osu(cls, options: TextRequestOptions) -> DiagnosticReport:
         """Diagnose .osu beatmap text for timing and structure issues.
 
         Args:
@@ -130,7 +130,7 @@ class Diagnostics:
         Returns:
             Diagnostics for an `.osu` beatmap
         """
-        options = args[0] if args and isinstance(args[0], TextOptions) else TextOptions(*args, **kwargs)
+        options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
         return cls._api().diagnose_osu(TextRequest(**to_kwargs(options)))
 
     @overload

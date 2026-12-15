@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
 from typing_extensions import Annotated
-from osbtk.models.export_settings_input import ExportSettingsInput
+from osbtk.models.export_settings import ExportSettings
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +29,7 @@ class SpriteWriteOsbRequest(BaseModel):
     """
     Write one sprite to its `.osb` text form with writer settings.
     """ # noqa: E501
-    export_settings: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings.", alias="exportSettings")
+    export_settings: Optional[ExportSettings] = Field(default=None, description="Optional writer/export settings.", alias="exportSettings")
     layer: Annotated[int, Field(strict=True, ge=0)] = Field(description="The layer handle.")
     sprite: Annotated[int, Field(strict=True, ge=0)] = Field(description="The sprite handle.")
     __properties: ClassVar[List[str]] = ["exportSettings", "layer", "sprite"]
@@ -93,7 +93,7 @@ class SpriteWriteOsbRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "exportSettings": ExportSettingsInput.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
+            "exportSettings": ExportSettings.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
             "layer": obj.get("layer"),
             "sprite": obj.get("sprite")
         })

@@ -335,7 +335,7 @@ struct Channel2d {
 };
 
 /// A line/capsule leaf inside a 2D scene.
-struct Line2dInput {
+struct Line2dModel {
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
     /// The line end point in local coordinates.
@@ -351,7 +351,7 @@ struct Line2dInput {
 };
 
 /// One face in a plain mesh input.
-struct MeshFaceInput {
+struct MeshFace {
     /// The triangle/quad vertex indices.
     std::optional<std::vector<int>> indices;
     /// The material name (mapped by the node's `materials`).
@@ -359,11 +359,11 @@ struct MeshFaceInput {
 };
 
 /// An indexed mesh leaf inside a 2D scene.
-struct Mesh2dInput {
+struct Mesh2dModel {
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
     /// The mesh faces.
-    std::optional<std::vector<MeshFaceInput>> faces;
+    std::optional<std::vector<MeshFace>> faces;
     /// Material name -> sprite path.
     std::optional<std::string> materials;
     /// The texture anchor origin.
@@ -407,7 +407,7 @@ struct StoryboardCommand {
 };
 
 /// A sprite leaf inside a 2D scene.
-struct Sprite2dInput {
+struct Sprite2d {
     /// Whether the sprite composites additively.
     std::optional<bool> additive;
     /// The sprite's command list.
@@ -419,7 +419,7 @@ struct Sprite2dInput {
 };
 
 /// A timeline keyframe: a time, a value vector and an optional easing id.
-struct TimelineKeyInput {
+struct TimelineKey {
     /// The easing id applied from this key.
     std::optional<int> easing;
     /// The key time in milliseconds.
@@ -429,39 +429,39 @@ struct TimelineKeyInput {
 };
 
 /// A timeline clip: a channel placed at `start` (key times are clip-relative).
-struct TimelineClipInput {
+struct TimelineClip {
     /// The clip's keys.
-    std::optional<std::vector<TimelineKeyInput>> keys;
+    std::optional<std::vector<TimelineKey>> keys;
     /// The clip start time in milliseconds.
     std::optional<double> start;
 };
 
 /// A timeline: clips plus nested groups sharing the same time coordinate.
-struct TimelineInput {
+struct TimelineModel {
     /// Nested timelines.
-    std::optional<std::vector<TimelineInput>> children;
+    std::optional<std::vector<TimelineModel>> children;
     /// The timeline clips.
-    std::optional<std::vector<TimelineClipInput>> clips;
+    std::optional<std::vector<TimelineClip>> clips;
 };
 
 /// A 2D node's per-field transform timeline.
-struct TransformTimeline2dInput {
+struct TransformTimeline2d {
     /// Anchor offset over time.
-    std::optional<TimelineInput> anchor;
+    std::optional<TimelineModel> anchor;
     /// Colour multiplier over time.
-    std::optional<TimelineInput> color;
+    std::optional<TimelineModel> color;
     /// Opacity multiplier over time.
-    std::optional<TimelineInput> opacity;
+    std::optional<TimelineModel> opacity;
     /// Position offset over time.
-    std::optional<TimelineInput> position;
+    std::optional<TimelineModel> position;
     /// Additional rotation over time.
-    std::optional<TimelineInput> rotation;
+    std::optional<TimelineModel> rotation;
     /// Additional scale over time.
-    std::optional<TimelineInput> scale;
+    std::optional<TimelineModel> scale;
 };
 
 /// A node's static transform channels.
-struct Transform2dInput {
+struct Transform2d {
     /// The rotation/scale pivot.
     std::optional<Channel2d> anchor;
     /// Tint color.
@@ -477,7 +477,7 @@ struct Transform2dInput {
 };
 
 /// A filled triangle leaf inside a 2D scene.
-struct Triangle2dInput {
+struct Triangle2dModel {
     /// The texture size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
     /// The texture anchor origin.
@@ -489,9 +489,9 @@ struct Triangle2dInput {
 };
 
 /// A node in a plain 2D scene tree.
-struct Node2dInput {
+struct Node2dModel {
     /// Child nodes.
-    std::optional<std::vector<Node2dInput>> children;
+    std::optional<std::vector<Node2dModel>> children;
     /// Whether children inherit this node's tint.
     std::optional<bool> inherits_color;
     /// Whether children inherit this node's opacity.
@@ -501,27 +501,27 @@ struct Node2dInput {
     /// The osu! layer this node's sprites are written to.
     std::optional<sdk::OsbLayer> layer;
     /// A line leaf; absent for other node kinds.
-    std::optional<Line2dInput> line;
+    std::optional<Line2dModel> line;
     /// A mesh leaf; absent for other node kinds.
-    std::optional<Mesh2dInput> mesh;
+    std::optional<Mesh2dModel> mesh;
     /// A label for debugging.
     std::optional<std::string> name;
     /// A sprite leaf; absent for a group node.
-    std::optional<Sprite2dInput> sprite;
+    std::optional<Sprite2d> sprite;
     /// The node's per-field transform timeline.
-    std::optional<TransformTimeline2dInput> timeline;
+    std::optional<TransformTimeline2d> timeline;
     /// The node's static transform channels.
-    std::optional<Transform2dInput> transform;
+    std::optional<Transform2d> transform;
     /// A triangle leaf; absent for other node kinds.
-    std::optional<Triangle2dInput> triangle;
+    std::optional<Triangle2dModel> triangle;
 };
 
 /// A 2D camera node: pan, zoom, roll and anchor channels plus node-level animation, opacity, tint, timeline and children. Cameras extend nodes so they can be animated and composed like any other scene node.
-struct Camera2dInput {
+struct Camera2dModel {
     /// Camera anchor.
     std::optional<Channel2d> anchor;
     /// Child nodes attached to the camera node.
-    std::optional<std::vector<Node2dInput>> children;
+    std::optional<std::vector<Node2dModel>> children;
     /// Camera tint channel.
     std::optional<Channel2d> color;
     /// The camera's selection index. The active camera is the active camera with the largest index (the list position is used when omitted).
@@ -535,7 +535,7 @@ struct Camera2dInput {
     /// Camera roll in radians.
     std::optional<Channel2d> rotation;
     /// The camera node's per-field transform timeline.
-    std::optional<TransformTimeline2dInput> timeline;
+    std::optional<TransformTimeline2d> timeline;
     /// Camera zoom.
     std::optional<Channel2d> zoom;
 };
@@ -597,11 +597,11 @@ struct Keyframe1 {
 };
 
 /// A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
-struct Scene2dInput {
+struct Scene2dModel {
     /// The legacy/single camera (used when `cameras` is empty).
-    std::optional<Camera2dInput> camera;
+    std::optional<Camera2dModel> camera;
     /// The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
-    std::optional<std::vector<Camera2dInput>> cameras;
+    std::optional<std::vector<Camera2dModel>> cameras;
     /// The bake end time in milliseconds.
     std::optional<double> end_time;
     /// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
@@ -609,7 +609,7 @@ struct Scene2dInput {
     /// A label for debugging.
     std::optional<std::string> name;
     /// The root node.
-    std::optional<Node2dInput> root;
+    std::optional<Node2dModel> root;
     /// The bake start time in milliseconds.
     std::optional<double> start_time;
     /// Timelines hosted by this scene (the only valid hosts are worlds, scenes and timelines).
@@ -625,33 +625,33 @@ struct Keyframe2 {
 };
 
 /// A 3D node's per-field transform timeline.
-struct TransformTimeline3dInput {
+struct TransformTimeline3d {
     /// Colour multiplier over time.
-    std::optional<TimelineInput> color;
+    std::optional<TimelineModel> color;
     /// Opacity multiplier over time.
-    std::optional<TimelineInput> opacity;
+    std::optional<TimelineModel> opacity;
     /// Pivot offset over time.
-    std::optional<TimelineInput> pivot;
+    std::optional<TimelineModel> pivot;
     /// Position offset over time.
-    std::optional<TimelineInput> position;
+    std::optional<TimelineModel> position;
     /// Additional rotation over time.
-    std::optional<TimelineInput> rotation;
+    std::optional<TimelineModel> rotation;
     /// Additional quaternion rotation over time (4 components `[x, y, z, w]`).
-    std::optional<TimelineInput> rotation_quaternion;
+    std::optional<TimelineModel> rotation_quaternion;
     /// Additional per-axis X rotation over time (overrides `rotation.x`).
-    std::optional<TimelineInput> rotation_x;
+    std::optional<TimelineModel> rotation_x;
     /// Additional per-axis Y rotation over time (overrides `rotation.y`).
-    std::optional<TimelineInput> rotation_y;
+    std::optional<TimelineModel> rotation_y;
     /// Additional per-axis Z rotation over time (overrides `rotation.z`).
-    std::optional<TimelineInput> rotation_z;
+    std::optional<TimelineModel> rotation_z;
     /// Additional scale over time.
-    std::optional<TimelineInput> scale;
+    std::optional<TimelineModel> scale;
     /// Depth offset over time.
-    std::optional<TimelineInput> z_depth;
+    std::optional<TimelineModel> z_depth;
 };
 
 /// An object node in a plain 3D scene tree. A sprite-only node (`sprite` plus optional sprite fields) remains the compatibility shape. Set `kind` or the corresponding primitive fields to build a group, line, triangle or mesh.
-struct Node3dInput {
+struct Node3dModel {
     /// Whether the sprite composites additively.
     std::optional<bool> additive;
     /// The sprite bitmap size used for primitive scale conversion.
@@ -661,7 +661,7 @@ struct Node3dInput {
     /// Optional Line3dEx cap sprite path.
     std::optional<std::string> cap_sprite;
     /// Child nodes.
-    std::optional<std::vector<Node3dInput>> children;
+    std::optional<std::vector<Node3dModel>> children;
     /// Whether this object's children inherit its osu! layer.
     std::optional<bool> children_inherit_layer;
     /// Tint colour keyframes.
@@ -681,7 +681,7 @@ struct Node3dInput {
     /// Line3dEx thickness multiplier near the end.
     std::optional<std::vector<Keyframe1>> end_thickness;
     /// Mesh faces.
-    std::optional<std::vector<MeshFaceInput>> faces;
+    std::optional<std::vector<MeshFace>> faces;
     /// Delay between animation frames, in milliseconds.
     std::optional<double> frame_delay;
     /// Animation frame paths (empty = a still sprite).
@@ -737,7 +737,7 @@ struct Node3dInput {
     /// World scale keyframes.
     std::optional<std::vector<Keyframe3>> scale;
     /// A 2D scene drawn in this node's local space.
-    std::optional<Scene2dInput> scene2d;
+    std::optional<Scene2dModel> scene2d;
     /// The child ordering strategy used during traversal.
     std::optional<std::string> sorter;
     /// The sprite texture path (required for a sprite, optional otherwise).
@@ -753,7 +753,7 @@ struct Node3dInput {
     /// The line thickness.
     std::optional<std::vector<Keyframe1>> thickness;
     /// The node's per-field transform timeline.
-    std::optional<TransformTimeline3dInput> timeline;
+    std::optional<TransformTimeline3d> timeline;
     /// Whether distance fade applies to the node's sprite leaves.
     std::optional<bool> use_distance_fade;
     /// Mesh vertices.
@@ -767,9 +767,9 @@ struct Node3dInput {
 };
 
 /// A keyframed 3D camera node (perspective or orthographic). Cameras extend nodes so they can carry a transform timeline, opacities and child nodes.
-struct Camera3dInput {
+struct Camera3dModel {
     /// Child nodes attached to the camera node.
-    std::optional<std::vector<Node3dInput>> children;
+    std::optional<std::vector<Node3dModel>> children;
     /// Node-local colour keyframes.
     std::optional<std::vector<Keyframe4>> color;
     /// Depth-of-field focus keyframes.
@@ -807,7 +807,7 @@ struct Camera3dInput {
     /// Camera target keyframes.
     std::optional<std::vector<Keyframe3>> target;
     /// The camera node's per-field transform timeline.
-    std::optional<TransformTimeline3dInput> timeline;
+    std::optional<TransformTimeline3d> timeline;
     /// Camera up-vector keyframes.
     std::optional<std::vector<Keyframe3>> up;
     /// Vertical FOV keyframes (degrees).
@@ -819,7 +819,7 @@ struct Camera3dInput {
 };
 
 /// A gradient stop input for color helpers.
-struct ColorStopInput {
+struct ColorStop {
     /// The stop color.
     sdk::Color4 color = {};
     /// The stop offset in `0..=1`.
@@ -937,7 +937,7 @@ struct Storyboard {
 };
 
 /// A piecewise easing remap segment.
-struct EasingSegmentInput {
+struct EasingSegment {
     /// The easing applied inside the segment.
     std::optional<std::string> easing;
     /// The segment end in normalized time.
@@ -951,7 +951,7 @@ struct EasingSegmentInput {
 };
 
 /// Writer/export controls for `.osb` text output.
-struct ExportSettingsInput {
+struct ExportSettings {
     /// Optional number format pattern (`F2` or `0.###`-style).
     std::optional<std::string> number_format;
     /// Maximum decimal places for formatted numbers.
@@ -965,7 +965,7 @@ struct ExportSettingsInput {
 };
 
 /// A mapset assigned to a timeline: a named group of `.osu` difficulties.
-struct MapsetInput {
+struct Mapset {
     /// The `.osu` difficulties in this mapset.
     std::optional<std::vector<BeatmapModel>> beatmaps;
     /// The mapset name used for assignment and selection.
@@ -1127,7 +1127,7 @@ struct ImageOptions {
 };
 
 /// One sampled signal point used by loop detection.
-struct LoopSampleInput {
+struct LoopSample {
     /// Sample time.
     double time = 0.0;
     /// Sampled value.
@@ -1155,7 +1155,7 @@ struct Object3dState {
 };
 
 /// The projected sprite context used by subdivision and orientation.
-struct ProjectionContextInput {
+struct ProjectionContext {
     /// The sampled camera.
     Camera3dState camera = {};
     /// The node's Euler rotation in radians.
@@ -1171,7 +1171,7 @@ struct ProjectionContextInput {
 };
 
 /// Fine-grained mesh parsing/material options.
-struct ObjParseOptionsInput {
+struct ObjParseOptions {
     /// The sprite bitmap size used for scale conversion.
     std::optional<std::vector<double>> bitmap_size;
     /// Material name -> sprite path.
@@ -1259,13 +1259,13 @@ struct Shape {
 /// A 2D-or-3D camera value returned by the common generator factories.
 struct SceneCameraValue {
     /// A 2D camera.
-    std::optional<Camera2dInput> camera2d;
+    std::optional<Camera2dModel> camera2d;
     /// A 3D camera.
-    std::optional<Camera3dInput> camera3d;
+    std::optional<Camera3dModel> camera3d;
 };
 
 /// Bake options.
-struct BakeOptionsInput {
+struct BakeOptions {
     /// Use adaptive time sampling (default).
     std::optional<bool> adaptive_sampling;
     /// Adaptive-sampling pixel tolerance.
@@ -1291,33 +1291,33 @@ struct BakeOptionsInput {
 };
 
 /// A plain 3D scene: nodes, ordered cameras, timelines and bake options.
-struct Scene3dInput {
+struct Scene3dModel {
     /// The legacy/single camera (used when `cameras` is empty).
-    std::optional<Camera3dInput> camera;
+    std::optional<Camera3dModel> camera;
     /// The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
-    std::optional<std::vector<Camera3dInput>> cameras;
+    std::optional<std::vector<Camera3dModel>> cameras;
     /// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
     std::optional<int> index;
     /// A label for debugging.
     std::optional<std::string> name;
     /// The root nodes.
-    std::vector<Node3dInput> nodes = {};
+    std::vector<Node3dModel> nodes = {};
     /// The bake options.
-    std::optional<BakeOptionsInput> options;
+    std::optional<BakeOptions> options;
     /// Timelines hosted by this scene.
     std::optional<std::string> timelines;
 };
 
 /// A 2D-or-3D scene value. Exactly one field is expected.
-struct SceneInput {
+struct Scene {
     /// A 2D scene.
-    std::optional<Scene2dInput> scene2d;
+    std::optional<Scene2dModel> scene2d;
     /// A 3D scene.
-    std::optional<Scene3dInput> scene3d;
+    std::optional<Scene3dModel> scene3d;
 };
 
 /// A timeline context: a timeline hosted by a world or scene that can contain cameras and scenes and owns switchable mapsets/difficulties for generator context queries.
-struct TimelineContextInput {
+struct TimelineContextModel {
     /// The selected difficulty name (`.osu` `version`) in the active mapset.
     std::optional<std::string> active_difficulty;
     /// The selected mapset name.
@@ -1329,17 +1329,17 @@ struct TimelineContextInput {
     /// The timeline's selection index (largest active index wins).
     std::optional<int> index;
     /// Mapsets assigned to the timeline.
-    std::optional<std::vector<MapsetInput>> mapsets;
+    std::optional<std::vector<Mapset>> mapsets;
     /// A label for debugging.
     std::optional<std::string> name;
     /// Scenes hosted by the timeline.
-    std::optional<std::vector<SceneInput>> scenes;
+    std::optional<std::vector<Scene>> scenes;
     /// The timeline's start time in milliseconds.
     std::optional<double> start_time;
 };
 
 /// A bitmap glyph atlas keyed by character.
-struct GlyphAtlasInput {
+struct GlyphAtlas {
     /// The glyphs keyed by character.
     std::optional<std::string> glyphs;
     /// The line height.
@@ -1347,7 +1347,7 @@ struct GlyphAtlasInput {
 };
 
 /// Text layout options.
-struct TextOptionsInput {
+struct TextOptions {
     /// The tint.
     std::optional<sdk::Color4> color;
     /// The fallback advance.
@@ -1379,7 +1379,7 @@ struct TimelineTree {
 };
 
 /// Configuration for the world's initial space.
-struct WorldSpaceInput {
+struct WorldSpace {
     /// Default depth-of-field focus distance in world units.
     std::optional<double> dof_focus;
     /// Default depth-of-field maximum blur radius in pixels.
@@ -1399,7 +1399,7 @@ struct WorldSpaceInput {
 };
 
 /// A world container: the single root space hosting scenes, cameras and timelines.
-struct WorldInput {
+struct WorldModel {
     /// Cameras hosted by the world.
     std::optional<std::vector<SceneCameraValue>> cameras;
     /// The world's end time in milliseconds.
@@ -1407,13 +1407,13 @@ struct WorldInput {
     /// A label for debugging.
     std::optional<std::string> name;
     /// Scenes hosted by the world.
-    std::optional<std::vector<SceneInput>> scenes;
+    std::optional<std::vector<Scene>> scenes;
     /// The world space configuration.
-    std::optional<WorldSpaceInput> space;
+    std::optional<WorldSpace> space;
     /// The world's start time in milliseconds.
     std::optional<double> start_time;
     /// Timelines hosted by the world.
-    std::optional<std::vector<TimelineContextInput>> timelines;
+    std::optional<std::vector<TimelineContextModel>> timelines;
 };
 
 /// An easing evaluation request.
@@ -1483,7 +1483,7 @@ struct BooleanOptions {
 /// A request to sample a 2D camera.
 struct Camera2dStateOptions {
     /// The camera to sample.
-    Camera2dInput camera = {};
+    Camera2dModel camera = {};
     /// The sample time in milliseconds.
     double time = 0.0;
 };
@@ -1513,7 +1513,7 @@ struct Camera3dOpacityAtOptions {
 /// A request to sample a 3D camera.
 struct Camera3dStateOptions {
     /// The camera to sample.
-    Camera3dInput camera = {};
+    Camera3dModel camera = {};
     /// The sample time in milliseconds.
     double time = 0.0;
 };
@@ -1651,7 +1651,7 @@ struct ColorGradientChannelOptions {
     /// The range start.
     std::optional<double> start;
     /// The gradient stops.
-    std::vector<ColorStopInput> stops = {};
+    std::vector<ColorStop> stops = {};
 };
 
 /// Sample a multi-stop gradient at a normalized time in the chosen color space.
@@ -1661,7 +1661,7 @@ struct ColorGradientOptions {
     /// The color space (default `rgb`).
     std::optional<std::string> space;
     /// The gradient stops.
-    std::vector<ColorStopInput> stops = {};
+    std::vector<ColorStop> stops = {};
     /// The sample time.
     double t = 0.0;
 };
@@ -2247,7 +2247,7 @@ struct EasingPingPongEasingOptions {
 /// Evaluate a piecewise easing remap defined by segments.
 struct EasingRemapEasingOptions {
     /// The piecewise remap segments.
-    std::vector<EasingSegmentInput> segments = {};
+    std::vector<EasingSegment> segments = {};
     /// The normalized time.
     double t = 0.0;
 };
@@ -2353,7 +2353,7 @@ struct EncodeVideoOptions {
 /// A direct `.osb` export request from raw text.
 struct ExportOsbOptions {
     /// Optional writer/export settings.
-    std::optional<ExportSettingsInput> export_settings;
+    std::optional<ExportSettings> export_settings;
     /// The `.osb` storyboard text to re-export.
     std::string text = "";
 };
@@ -2367,7 +2367,7 @@ struct ExportOsuOptions {
 /// A direct `.osb` export request from a storyboard model.
 struct ExportStoryboardOptions {
     /// Optional writer/export settings.
-    std::optional<ExportSettingsInput> export_settings;
+    std::optional<ExportSettings> export_settings;
     /// The storyboard model to export.
     Storyboard storyboard = {};
 };
@@ -2457,7 +2457,7 @@ struct GeneratorAssignDifficultyOptions {
 /// A generator runtime mapset assignment request.
 struct GeneratorAssignMapsetOptions {
     /// The mapset to assign.
-    MapsetInput mapset = {};
+    Mapset mapset = {};
     /// Whether to activate the mapset (default `true`).
     std::optional<bool> select;
     /// The target timeline index (defaults to the active timeline).
@@ -3059,7 +3059,7 @@ struct LoopDetectOptions {
     /// Minimum candidate period.
     double min_period = 0.0;
     /// The sampled signal.
-    std::vector<LoopSampleInput> samples = {};
+    std::vector<LoopSample> samples = {};
     /// Maximum allowed mismatch.
     double tolerance = 0.0;
 };
@@ -3093,9 +3093,9 @@ struct Mesh3dCreateOptions {
 /// Append a child node to a 2D group node and return the updated node.
 struct Node2dAddChildOptions {
     /// The child to append.
-    Node2dInput child = {};
+    Node2dModel child = {};
     /// The node to update.
-    Node2dInput node = {};
+    Node2dModel node = {};
 };
 
 /// Create an empty 2D group node with an optional name and layer.
@@ -3109,15 +3109,15 @@ struct Node2dCreateOptions {
 /// Return the 2D node subtree's keyframed time span.
 struct Node2dTimeRangeOptions {
     /// The node to inspect.
-    Node2dInput node = {};
+    Node2dModel node = {};
 };
 
 /// Append a child node to a 3D group node and return the updated node.
 struct Node3dAddChildOptions {
     /// The child to append.
-    Node3dInput child = {};
+    Node3dModel child = {};
     /// The node to update.
-    Node3dInput node = {};
+    Node3dModel node = {};
 };
 
 /// A `Node3d.create` request: an empty group node.
@@ -3131,13 +3131,13 @@ struct Node3dCreateOptions {
 /// Return the 3D node subtree's keyframed time span.
 struct Node3dTimeRangeOptions {
     /// The node to inspect.
-    Node3dInput node = {};
+    Node3dModel node = {};
 };
 
 /// A request to sample a 2D node.
 struct Object2dStateOptions {
     /// The node to sample.
-    Node2dInput node = {};
+    Node2dModel node = {};
     /// The sample time in milliseconds.
     double time = 0.0;
 };
@@ -3153,13 +3153,19 @@ struct Object3dRotationFlipOptions {
 /// A request to sample a 3D node.
 struct Object3dStateOptions {
     /// The node to sample.
-    Node3dInput node = {};
+    Node3dModel node = {};
     /// The sample time in milliseconds.
     double time = 0.0;
 };
 
+/// An `.osu` optimization request.
+struct OptimizeOsuOptions {
+    /// The `.osu` beatmap text.
+    std::string text = "";
+};
+
 /// An `.osb` optimization request.
-struct OptimizeOptions {
+struct OptimizeRequestOptions {
     /// The storyboard text.
     std::string text = "";
     /// Whether to deduplicate commands.
@@ -3180,12 +3186,6 @@ struct OptimizeOptions {
     bool sort_sprites = false;
 };
 
-/// An `.osu` optimization request.
-struct OptimizeOsuOptions {
-    /// The `.osu` beatmap text.
-    std::string text = "";
-};
-
 /// A live-model optimization/export request.
 struct OptimizeStoryboardOptions {
     /// The storyboard model as JSON.
@@ -3197,7 +3197,7 @@ struct OptimizeStoryboardOptions {
 /// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 struct OrientationResolveOptions {
     /// The projected sprite context.
-    ProjectionContextInput context = {};
+    ProjectionContext context = {};
     /// The orientation algorithm.
     std::string orientation = "";
 };
@@ -3269,13 +3269,13 @@ struct ParseBytesOptions {
     /// The file bytes.
     std::vector<int> bytes = {};
     /// Parsing/material options.
-    std::optional<ObjParseOptionsInput> parse_options;
+    std::optional<ObjParseOptions> parse_options;
 };
 
 /// A text-based OBJ parsing request.
 struct ParseObjOptions {
     /// Parsing/material options.
-    std::optional<ObjParseOptionsInput> parse_options;
+    std::optional<ObjParseOptions> parse_options;
     /// The OBJ text.
     std::string text = "";
 };
@@ -3333,13 +3333,13 @@ struct SampleExcludeOptions {
 /// Write one sample to its `.osb` text line with writer settings.
 struct SampleWriteOsbOptions {
     /// Optional writer/export settings.
-    std::optional<ExportSettingsInput> export_settings;
+    std::optional<ExportSettings> export_settings;
 };
 
 /// Wire request for `Scene2d.activeCamera` with its payload fields.
 struct Scene2dActiveCameraOptions {
     /// The scene to inspect.
-    Scene2dInput scene = {};
+    Scene2dModel scene = {};
     /// The query time in milliseconds (any time when omitted).
     std::optional<double> time;
 };
@@ -3347,9 +3347,9 @@ struct Scene2dActiveCameraOptions {
 /// Wire request for `Scene2d.addCamera` with its payload fields.
 struct Scene2dAddCameraOptions {
     /// The camera to add.
-    Camera2dInput camera = {};
+    Camera2dModel camera = {};
     /// The scene to update.
-    Scene2dInput scene = {};
+    Scene2dModel scene = {};
 };
 
 /// A `Scene2d.addChild` request: append a node to a scene's root.
@@ -3363,9 +3363,9 @@ struct Scene2dAddChildOptions {
 /// Wire request for `Scene2d.addTimeline` with its payload fields.
 struct Scene2dAddTimelineOptions {
     /// The scene to update.
-    Scene2dInput scene = {};
+    Scene2dModel scene = {};
     /// The timeline to add.
-    TimelineContextInput timeline = {};
+    TimelineContextModel timeline = {};
 };
 
 /// A `Scene2d.createNode` request: an empty group node.
@@ -3391,7 +3391,7 @@ struct Scene2dTimeRangeOptions {
 /// Wire request for `Scene3d.activeCamera` with its payload fields.
 struct Scene3dActiveCameraOptions {
     /// The scene to inspect.
-    Scene3dInput scene = {};
+    Scene3dModel scene = {};
     /// The query time in milliseconds (any time when omitted).
     std::optional<double> time;
 };
@@ -3399,9 +3399,9 @@ struct Scene3dActiveCameraOptions {
 /// Wire request for `Scene3d.addCamera` with its payload fields.
 struct Scene3dAddCameraOptions {
     /// The camera to add.
-    Camera3dInput camera = {};
+    Camera3dModel camera = {};
     /// The scene to update.
-    Scene3dInput scene = {};
+    Scene3dModel scene = {};
 };
 
 /// A `Scene3d.addChild` request: append a node to a scene's root list.
@@ -3415,9 +3415,9 @@ struct Scene3dAddChildOptions {
 /// Wire request for `Scene3d.addTimeline` with its payload fields.
 struct Scene3dAddTimelineOptions {
     /// The scene to update.
-    Scene3dInput scene = {};
+    Scene3dModel scene = {};
     /// The timeline to add.
-    TimelineContextInput timeline = {};
+    TimelineContextModel timeline = {};
 };
 
 /// A `Scene3d.generate` request: a plain 3D scene.
@@ -3445,7 +3445,7 @@ struct SceneCreateOptions {
 /// A `Generator.generateScene` request: the scene to bake.
 struct SceneGenerateOptions {
     /// The 2D or 3D scene.
-    SceneInput scene = {};
+    Scene scene = {};
 };
 
 /// A Douglas-Peucker simplification request.
@@ -3503,7 +3503,7 @@ struct SpriteGenerateOptions {
     /// The source bitmap size.
     sdk::Vector2 bitmap_size = {};
     /// The projected sprite context.
-    ProjectionContextInput context = {};
+    ProjectionContext context = {};
     /// The output directory.
     std::string out_dir = "";
     /// The subdivision strategy.
@@ -3557,7 +3557,7 @@ struct SpriteTimeOptions {
 /// Write one sprite to its `.osb` text form with writer settings.
 struct SpriteWriteOsbOptions {
     /// Optional writer/export settings.
-    std::optional<ExportSettingsInput> export_settings;
+    std::optional<ExportSettings> export_settings;
 };
 
 /// Start a loop group.
@@ -3627,7 +3627,7 @@ struct SubdivisionOptions {
     /// The source bitmap size.
     sdk::Vector2 bitmap_size = {};
     /// The projected sprite context.
-    ProjectionContextInput context = {};
+    ProjectionContext context = {};
     /// The subdivision strategy.
     std::string projection = "";
 };
@@ -3635,15 +3635,15 @@ struct SubdivisionOptions {
 /// A text layout/plane request.
 struct TextLayoutOptions {
     /// The glyph atlas.
-    GlyphAtlasInput atlas = {};
+    GlyphAtlas atlas = {};
     /// The layout options.
-    std::optional<TextOptionsInput> layout_options;
+    std::optional<TextOptions> layout_options;
     /// The text.
     std::string text = "";
 };
 
 /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
-struct TextOptions {
+struct TextRequestOptions {
     /// The text payload.
     std::string text = "";
 };
@@ -3681,15 +3681,15 @@ struct TimelineContextAddCameraOptions {
     /// The camera to add.
     SceneCameraValue camera = {};
     /// The timeline to update.
-    TimelineContextInput timeline = {};
+    TimelineContextModel timeline = {};
 };
 
 /// Wire request for `TimelineContext.addScene` with its payload fields.
 struct TimelineContextAddSceneOptions {
     /// The scene to add.
-    SceneInput scene = {};
+    Scene scene = {};
     /// The timeline to update.
-    TimelineContextInput timeline = {};
+    TimelineContextModel timeline = {};
 };
 
 /// Wire request for `TimelineContext.assignDifficulty` with its payload fields.
@@ -3701,17 +3701,17 @@ struct TimelineContextAssignDifficultyOptions {
     /// Whether to select the newly assigned difficulty (default `true`).
     std::optional<bool> select;
     /// The timeline to update.
-    TimelineContextInput timeline = {};
+    TimelineContextModel timeline = {};
 };
 
 /// Wire request for `TimelineContext.assignMapset` with its payload fields.
 struct TimelineContextAssignMapsetOptions {
     /// The mapset to assign (replaces a same-named mapset).
-    MapsetInput mapset = {};
+    Mapset mapset = {};
     /// Whether to select the newly assigned mapset (default `true`).
     std::optional<bool> select;
     /// The timeline to update.
-    TimelineContextInput timeline = {};
+    TimelineContextModel timeline = {};
 };
 
 /// Wire request for `TimelineContext.create` with its payload fields.
@@ -3729,7 +3729,7 @@ struct TimelineContextCreateOptions {
 /// A timeline inspection request.
 struct TimelineContextOptions {
     /// The timeline to inspect.
-    TimelineContextInput timeline = {};
+    TimelineContextModel timeline = {};
 };
 
 /// Wire request for `TimelineContext.selectDifficulty` with its payload fields.
@@ -3739,7 +3739,7 @@ struct TimelineContextSelectDifficultyOptions {
     /// The mapset name (defaults to the active mapset).
     std::optional<std::string> mapset;
     /// The timeline to update.
-    TimelineContextInput timeline = {};
+    TimelineContextModel timeline = {};
 };
 
 /// Wire request for `TimelineContext.selectMapset` with its payload fields.
@@ -3747,7 +3747,7 @@ struct TimelineContextSelectMapsetOptions {
     /// The mapset name to activate.
     std::string name = "";
     /// The timeline to update.
-    TimelineContextInput timeline = {};
+    TimelineContextModel timeline = {};
 };
 
 /// A timeline context info query at a time.
@@ -3755,7 +3755,7 @@ struct TimelineContextTimeOptions {
     /// The time in milliseconds used for the BPM sample (default `0`).
     std::optional<double> time;
     /// The timeline to inspect.
-    TimelineContextInput timeline = {};
+    TimelineContextModel timeline = {};
 };
 
 /// Return a timeline tree's latest clip end time.
@@ -3903,23 +3903,23 @@ struct WorldAddCameraOptions {
     /// The camera to add.
     SceneCameraValue camera = {};
     /// The world to update.
-    WorldInput world = {};
+    WorldModel world = {};
 };
 
 /// Wire request for `World.addScene` with its payload fields.
 struct WorldAddSceneOptions {
     /// The scene to add.
-    SceneInput scene = {};
+    Scene scene = {};
     /// The world to update.
-    WorldInput world = {};
+    WorldModel world = {};
 };
 
 /// Wire request for `World.addTimeline` with its payload fields.
 struct WorldAddTimelineOptions {
     /// The timeline to add.
-    TimelineContextInput timeline = {};
+    TimelineContextModel timeline = {};
     /// The world to update.
-    WorldInput world = {};
+    WorldModel world = {};
 };
 
 /// Wire request for `World.create` / `Generator.createWorld` with its payload fields.
@@ -3929,7 +3929,7 @@ struct WorldCreateOptions {
     /// An optional label for the world.
     std::optional<std::string> name;
     /// The world space configuration.
-    std::optional<WorldSpaceInput> space;
+    std::optional<WorldSpace> space;
 };
 
 /// A world distance query (LOD/DOF).
@@ -3937,21 +3937,21 @@ struct WorldDistanceOptions {
     /// The distance in world units.
     double distance = 0.0;
     /// The world to inspect.
-    WorldInput world = {};
+    WorldModel world = {};
 };
 
 /// Wire request for `World.generate` with its payload fields.
 struct WorldGenerateOptions {
     /// The bake options.
-    std::optional<BakeOptionsInput> options;
+    std::optional<BakeOptions> options;
     /// The world to bake.
-    WorldInput world = {};
+    WorldModel world = {};
 };
 
 /// A world inspection request.
 struct WorldOptions {
     /// The world to inspect.
-    WorldInput world = {};
+    WorldModel world = {};
 };
 
 /// A world active-selection query at a time.
@@ -3959,7 +3959,7 @@ struct WorldTimeOptions {
     /// The query time in milliseconds (any time when omitted).
     std::optional<double> time;
     /// The world to inspect.
-    WorldInput world = {};
+    WorldModel world = {};
 };
 
 inline std::string json(const BeatmapBreak& value);
@@ -3969,31 +3969,31 @@ inline std::string json(const ControlPointModel& value);
 inline std::string json(const BeatmapModel& value);
 inline std::string json(const Keyframe2d& value);
 inline std::string json(const Channel2d& value);
-inline std::string json(const Line2dInput& value);
-inline std::string json(const MeshFaceInput& value);
-inline std::string json(const Mesh2dInput& value);
+inline std::string json(const Line2dModel& value);
+inline std::string json(const MeshFace& value);
+inline std::string json(const Mesh2dModel& value);
 inline std::string json(const CubicBezierEasing& value);
 inline std::string json(const StoryboardCommand& value);
-inline std::string json(const Sprite2dInput& value);
-inline std::string json(const TimelineKeyInput& value);
-inline std::string json(const TimelineClipInput& value);
-inline std::string json(const TimelineInput& value);
-inline std::string json(const TransformTimeline2dInput& value);
-inline std::string json(const Transform2dInput& value);
-inline std::string json(const Triangle2dInput& value);
-inline std::string json(const Node2dInput& value);
-inline std::string json(const Camera2dInput& value);
+inline std::string json(const Sprite2d& value);
+inline std::string json(const TimelineKey& value);
+inline std::string json(const TimelineClip& value);
+inline std::string json(const TimelineModel& value);
+inline std::string json(const TransformTimeline2d& value);
+inline std::string json(const Transform2d& value);
+inline std::string json(const Triangle2dModel& value);
+inline std::string json(const Node2dModel& value);
+inline std::string json(const Camera2dModel& value);
 inline std::string json(const Matrix4& value);
 inline std::string json(const Camera3dState& value);
 inline std::string json(const Keyframe4& value);
 inline std::string json(const Keyframe3& value);
 inline std::string json(const Keyframe1& value);
-inline std::string json(const Scene2dInput& value);
+inline std::string json(const Scene2dModel& value);
 inline std::string json(const Keyframe2& value);
-inline std::string json(const TransformTimeline3dInput& value);
-inline std::string json(const Node3dInput& value);
-inline std::string json(const Camera3dInput& value);
-inline std::string json(const ColorStopInput& value);
+inline std::string json(const TransformTimeline3d& value);
+inline std::string json(const Node3dModel& value);
+inline std::string json(const Camera3dModel& value);
+inline std::string json(const ColorStop& value);
 inline std::string json(const StoryboardSample& value);
 inline std::string json(const AnimationMeta& value);
 inline std::string json(const StoryboardLoop& value);
@@ -4001,9 +4001,9 @@ inline std::string json(const StoryboardTrigger& value);
 inline std::string json(const StoryboardSprite& value);
 inline std::string json(const StoryboardLayer& value);
 inline std::string json(const Storyboard& value);
-inline std::string json(const EasingSegmentInput& value);
-inline std::string json(const ExportSettingsInput& value);
-inline std::string json(const MapsetInput& value);
+inline std::string json(const EasingSegment& value);
+inline std::string json(const ExportSettings& value);
+inline std::string json(const Mapset& value);
 inline std::string json(const LayerHandle& value);
 inline std::string json(const Box2& value);
 inline std::string json(const ImageColor& value);
@@ -4015,25 +4015,25 @@ inline std::string json(const ImageGradientMap& value);
 inline std::string json(const ImageOutline& value);
 inline std::string json(const ImagePattern& value);
 inline std::string json(const ImageOptions& value);
-inline std::string json(const LoopSampleInput& value);
+inline std::string json(const LoopSample& value);
 inline std::string json(const Object3dState& value);
-inline std::string json(const ProjectionContextInput& value);
-inline std::string json(const ObjParseOptionsInput& value);
+inline std::string json(const ProjectionContext& value);
+inline std::string json(const ObjParseOptions& value);
 inline std::string json(const RgbaColor& value);
 inline std::string json(const LinearGradient& value);
 inline std::string json(const PatternFill& value);
 inline std::string json(const Shape& value);
 inline std::string json(const SceneCameraValue& value);
-inline std::string json(const BakeOptionsInput& value);
-inline std::string json(const Scene3dInput& value);
-inline std::string json(const SceneInput& value);
-inline std::string json(const TimelineContextInput& value);
-inline std::string json(const GlyphAtlasInput& value);
-inline std::string json(const TextOptionsInput& value);
+inline std::string json(const BakeOptions& value);
+inline std::string json(const Scene3dModel& value);
+inline std::string json(const Scene& value);
+inline std::string json(const TimelineContextModel& value);
+inline std::string json(const GlyphAtlas& value);
+inline std::string json(const TextOptions& value);
 inline std::string json(const TimelineClipItem& value);
 inline std::string json(const TimelineTree& value);
-inline std::string json(const WorldSpaceInput& value);
-inline std::string json(const WorldInput& value);
+inline std::string json(const WorldSpace& value);
+inline std::string json(const WorldModel& value);
 inline std::string json(const std::vector<sdk::Vector2>& value);
 inline std::string json(const std::vector<double>& value);
 inline std::string json(const std::vector<BeatmapBreak>& value);
@@ -4042,15 +4042,15 @@ inline std::string json(const std::vector<HitObject>& value);
 inline std::string json(const std::vector<ControlPointModel>& value);
 inline std::string json(const std::vector<Keyframe2d>& value);
 inline std::string json(const std::vector<int>& value);
-inline std::string json(const std::vector<MeshFaceInput>& value);
+inline std::string json(const std::vector<MeshFace>& value);
 inline std::string json(const std::vector<StoryboardCommand>& value);
-inline std::string json(const std::vector<TimelineKeyInput>& value);
-inline std::string json(const std::vector<TimelineInput>& value);
-inline std::string json(const std::vector<TimelineClipInput>& value);
+inline std::string json(const std::vector<TimelineKey>& value);
+inline std::string json(const std::vector<TimelineModel>& value);
+inline std::string json(const std::vector<TimelineClip>& value);
 inline std::string json(const std::vector<Channel2d>& value);
-inline std::string json(const std::vector<Node2dInput>& value);
-inline std::string json(const std::vector<Camera2dInput>& value);
-inline std::string json(const std::vector<Node3dInput>& value);
+inline std::string json(const std::vector<Node2dModel>& value);
+inline std::string json(const std::vector<Camera2dModel>& value);
+inline std::string json(const std::vector<Node3dModel>& value);
 inline std::string json(const std::vector<Keyframe4>& value);
 inline std::string json(const std::vector<Keyframe3>& value);
 inline std::string json(const std::vector<Keyframe1>& value);
@@ -4064,16 +4064,16 @@ inline std::string json(const std::vector<StoryboardSample>& value);
 inline std::string json(const std::vector<StoryboardSprite>& value);
 inline std::string json(const std::vector<StoryboardLayer>& value);
 inline std::string json(const std::vector<BeatmapModel>& value);
-inline std::string json(const std::vector<Camera3dInput>& value);
+inline std::string json(const std::vector<Camera3dModel>& value);
 inline std::string json(const std::vector<SceneCameraValue>& value);
-inline std::string json(const std::vector<MapsetInput>& value);
-inline std::string json(const std::vector<SceneInput>& value);
+inline std::string json(const std::vector<Mapset>& value);
+inline std::string json(const std::vector<Scene>& value);
 inline std::string json(const std::vector<TimelineTree>& value);
 inline std::string json(const std::vector<TimelineClipItem>& value);
-inline std::string json(const std::vector<TimelineContextInput>& value);
-inline std::string json(const std::vector<ColorStopInput>& value);
-inline std::string json(const std::vector<EasingSegmentInput>& value);
-inline std::string json(const std::vector<LoopSampleInput>& value);
+inline std::string json(const std::vector<TimelineContextModel>& value);
+inline std::string json(const std::vector<ColorStop>& value);
+inline std::string json(const std::vector<EasingSegment>& value);
+inline std::string json(const std::vector<LoopSample>& value);
 inline std::string json(const std::vector<Shape>& value);
 
 inline std::string json(const sdk::Color4& value) {
@@ -4240,7 +4240,7 @@ inline std::string json(const Channel2d& value) {
     return body;
 }
 
-inline std::string json(const Line2dInput& value) {
+inline std::string json(const Line2dModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4258,7 +4258,7 @@ inline std::string json(const Line2dInput& value) {
     return body;
 }
 
-inline std::string json(const MeshFaceInput& value) {
+inline std::string json(const MeshFace& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4272,7 +4272,7 @@ inline std::string json(const MeshFaceInput& value) {
     return body;
 }
 
-inline std::string json(const Mesh2dInput& value) {
+inline std::string json(const Mesh2dModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4326,7 +4326,7 @@ inline std::string json(const StoryboardCommand& value) {
     return body;
 }
 
-inline std::string json(const Sprite2dInput& value) {
+inline std::string json(const Sprite2d& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4342,7 +4342,7 @@ inline std::string json(const Sprite2dInput& value) {
     return body;
 }
 
-inline std::string json(const TimelineKeyInput& value) {
+inline std::string json(const TimelineKey& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4357,7 +4357,7 @@ inline std::string json(const TimelineKeyInput& value) {
     return body;
 }
 
-inline std::string json(const TimelineClipInput& value) {
+inline std::string json(const TimelineClip& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4371,7 +4371,7 @@ inline std::string json(const TimelineClipInput& value) {
     return body;
 }
 
-inline std::string json(const TimelineInput& value) {
+inline std::string json(const TimelineModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4385,7 +4385,7 @@ inline std::string json(const TimelineInput& value) {
     return body;
 }
 
-inline std::string json(const TransformTimeline2dInput& value) {
+inline std::string json(const TransformTimeline2d& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4403,7 +4403,7 @@ inline std::string json(const TransformTimeline2dInput& value) {
     return body;
 }
 
-inline std::string json(const Transform2dInput& value) {
+inline std::string json(const Transform2d& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4421,7 +4421,7 @@ inline std::string json(const Transform2dInput& value) {
     return body;
 }
 
-inline std::string json(const Triangle2dInput& value) {
+inline std::string json(const Triangle2dModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4437,7 +4437,7 @@ inline std::string json(const Triangle2dInput& value) {
     return body;
 }
 
-inline std::string json(const Node2dInput& value) {
+inline std::string json(const Node2dModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4461,7 +4461,7 @@ inline std::string json(const Node2dInput& value) {
     return body;
 }
 
-inline std::string json(const Camera2dInput& value) {
+inline std::string json(const Camera2dModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4561,7 +4561,7 @@ inline std::string json(const Keyframe1& value) {
     return body;
 }
 
-inline std::string json(const Scene2dInput& value) {
+inline std::string json(const Scene2dModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4595,7 +4595,7 @@ inline std::string json(const Keyframe2& value) {
     return body;
 }
 
-inline std::string json(const TransformTimeline3dInput& value) {
+inline std::string json(const TransformTimeline3d& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4618,7 +4618,7 @@ inline std::string json(const TransformTimeline3dInput& value) {
     return body;
 }
 
-inline std::string json(const Node3dInput& value) {
+inline std::string json(const Node3dModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4686,7 +4686,7 @@ inline std::string json(const Node3dInput& value) {
     return body;
 }
 
-inline std::string json(const Camera3dInput& value) {
+inline std::string json(const Camera3dModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4722,7 +4722,7 @@ inline std::string json(const Camera3dInput& value) {
     return body;
 }
 
-inline std::string json(const ColorStopInput& value) {
+inline std::string json(const ColorStop& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4861,7 +4861,7 @@ inline std::string json(const Storyboard& value) {
     return body;
 }
 
-inline std::string json(const EasingSegmentInput& value) {
+inline std::string json(const EasingSegment& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4878,7 +4878,7 @@ inline std::string json(const EasingSegmentInput& value) {
     return body;
 }
 
-inline std::string json(const ExportSettingsInput& value) {
+inline std::string json(const ExportSettings& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -4895,7 +4895,7 @@ inline std::string json(const ExportSettingsInput& value) {
     return body;
 }
 
-inline std::string json(const MapsetInput& value) {
+inline std::string json(const Mapset& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -5096,7 +5096,7 @@ inline std::string json(const ImageOptions& value) {
     return body;
 }
 
-inline std::string json(const LoopSampleInput& value) {
+inline std::string json(const LoopSample& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -5130,7 +5130,7 @@ inline std::string json(const Object3dState& value) {
     return body;
 }
 
-inline std::string json(const ProjectionContextInput& value) {
+inline std::string json(const ProjectionContext& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -5148,7 +5148,7 @@ inline std::string json(const ProjectionContextInput& value) {
     return body;
 }
 
-inline std::string json(const ObjParseOptionsInput& value) {
+inline std::string json(const ObjParseOptions& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -5255,7 +5255,7 @@ inline std::string json(const SceneCameraValue& value) {
     return body;
 }
 
-inline std::string json(const BakeOptionsInput& value) {
+inline std::string json(const BakeOptions& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -5278,7 +5278,7 @@ inline std::string json(const BakeOptionsInput& value) {
     return body;
 }
 
-inline std::string json(const Scene3dInput& value) {
+inline std::string json(const Scene3dModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -5297,7 +5297,7 @@ inline std::string json(const Scene3dInput& value) {
     return body;
 }
 
-inline std::string json(const SceneInput& value) {
+inline std::string json(const Scene& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -5311,7 +5311,7 @@ inline std::string json(const SceneInput& value) {
     return body;
 }
 
-inline std::string json(const TimelineContextInput& value) {
+inline std::string json(const TimelineContextModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -5332,7 +5332,7 @@ inline std::string json(const TimelineContextInput& value) {
     return body;
 }
 
-inline std::string json(const GlyphAtlasInput& value) {
+inline std::string json(const GlyphAtlas& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -5346,7 +5346,7 @@ inline std::string json(const GlyphAtlasInput& value) {
     return body;
 }
 
-inline std::string json(const TextOptionsInput& value) {
+inline std::string json(const TextOptions& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -5392,7 +5392,7 @@ inline std::string json(const TimelineTree& value) {
     return body;
 }
 
-inline std::string json(const WorldSpaceInput& value) {
+inline std::string json(const WorldSpace& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -5412,7 +5412,7 @@ inline std::string json(const WorldSpaceInput& value) {
     return body;
 }
 
-inline std::string json(const WorldInput& value) {
+inline std::string json(const WorldModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -5479,8 +5479,8 @@ inline std::string json(const std::vector<int>& value) {
     });
 }
 
-inline std::string json(const std::vector<MeshFaceInput>& value) {
-    return detail::array_json(value, [](const MeshFaceInput& item) {
+inline std::string json(const std::vector<MeshFace>& value) {
+    return detail::array_json(value, [](const MeshFace& item) {
         return json(item);
     });
 }
@@ -5491,20 +5491,20 @@ inline std::string json(const std::vector<StoryboardCommand>& value) {
     });
 }
 
-inline std::string json(const std::vector<TimelineKeyInput>& value) {
-    return detail::array_json(value, [](const TimelineKeyInput& item) {
+inline std::string json(const std::vector<TimelineKey>& value) {
+    return detail::array_json(value, [](const TimelineKey& item) {
         return json(item);
     });
 }
 
-inline std::string json(const std::vector<TimelineInput>& value) {
-    return detail::array_json(value, [](const TimelineInput& item) {
+inline std::string json(const std::vector<TimelineModel>& value) {
+    return detail::array_json(value, [](const TimelineModel& item) {
         return json(item);
     });
 }
 
-inline std::string json(const std::vector<TimelineClipInput>& value) {
-    return detail::array_json(value, [](const TimelineClipInput& item) {
+inline std::string json(const std::vector<TimelineClip>& value) {
+    return detail::array_json(value, [](const TimelineClip& item) {
         return json(item);
     });
 }
@@ -5515,20 +5515,20 @@ inline std::string json(const std::vector<Channel2d>& value) {
     });
 }
 
-inline std::string json(const std::vector<Node2dInput>& value) {
-    return detail::array_json(value, [](const Node2dInput& item) {
+inline std::string json(const std::vector<Node2dModel>& value) {
+    return detail::array_json(value, [](const Node2dModel& item) {
         return json(item);
     });
 }
 
-inline std::string json(const std::vector<Camera2dInput>& value) {
-    return detail::array_json(value, [](const Camera2dInput& item) {
+inline std::string json(const std::vector<Camera2dModel>& value) {
+    return detail::array_json(value, [](const Camera2dModel& item) {
         return json(item);
     });
 }
 
-inline std::string json(const std::vector<Node3dInput>& value) {
-    return detail::array_json(value, [](const Node3dInput& item) {
+inline std::string json(const std::vector<Node3dModel>& value) {
+    return detail::array_json(value, [](const Node3dModel& item) {
         return json(item);
     });
 }
@@ -5611,8 +5611,8 @@ inline std::string json(const std::vector<BeatmapModel>& value) {
     });
 }
 
-inline std::string json(const std::vector<Camera3dInput>& value) {
-    return detail::array_json(value, [](const Camera3dInput& item) {
+inline std::string json(const std::vector<Camera3dModel>& value) {
+    return detail::array_json(value, [](const Camera3dModel& item) {
         return json(item);
     });
 }
@@ -5623,14 +5623,14 @@ inline std::string json(const std::vector<SceneCameraValue>& value) {
     });
 }
 
-inline std::string json(const std::vector<MapsetInput>& value) {
-    return detail::array_json(value, [](const MapsetInput& item) {
+inline std::string json(const std::vector<Mapset>& value) {
+    return detail::array_json(value, [](const Mapset& item) {
         return json(item);
     });
 }
 
-inline std::string json(const std::vector<SceneInput>& value) {
-    return detail::array_json(value, [](const SceneInput& item) {
+inline std::string json(const std::vector<Scene>& value) {
+    return detail::array_json(value, [](const Scene& item) {
         return json(item);
     });
 }
@@ -5647,26 +5647,26 @@ inline std::string json(const std::vector<TimelineClipItem>& value) {
     });
 }
 
-inline std::string json(const std::vector<TimelineContextInput>& value) {
-    return detail::array_json(value, [](const TimelineContextInput& item) {
+inline std::string json(const std::vector<TimelineContextModel>& value) {
+    return detail::array_json(value, [](const TimelineContextModel& item) {
         return json(item);
     });
 }
 
-inline std::string json(const std::vector<ColorStopInput>& value) {
-    return detail::array_json(value, [](const ColorStopInput& item) {
+inline std::string json(const std::vector<ColorStop>& value) {
+    return detail::array_json(value, [](const ColorStop& item) {
         return json(item);
     });
 }
 
-inline std::string json(const std::vector<EasingSegmentInput>& value) {
-    return detail::array_json(value, [](const EasingSegmentInput& item) {
+inline std::string json(const std::vector<EasingSegment>& value) {
+    return detail::array_json(value, [](const EasingSegment& item) {
         return json(item);
     });
 }
 
-inline std::string json(const std::vector<LoopSampleInput>& value) {
-    return detail::array_json(value, [](const LoopSampleInput& item) {
+inline std::string json(const std::vector<LoopSample>& value) {
+    return detail::array_json(value, [](const LoopSample& item) {
         return json(item);
     });
 }
@@ -8939,7 +8939,7 @@ inline std::string request_json(const SpriteTimeOptions& value) {
     return body;
 }
 
-inline std::string request_json(const TextOptions& value) {
+inline std::string request_json(const TextRequestOptions& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -9081,10 +9081,10 @@ public:
     static Json import_osz(const OszImportOptions& options);
 
     /// Parse .osb storyboard text into a sprite-count summary.
-    static Json parse_osb(const TextOptions& options);
+    static Json parse_osb(const TextRequestOptions& options);
 
     /// Parse .osu beatmap text into the typed beatmap model.
-    static sdk::Beatmap parse_osu(const TextOptions& options);
+    static sdk::Beatmap parse_osu(const TextRequestOptions& options);
 
     /// Parse a .osu beatmap file into the typed beatmap model.
     static sdk::Beatmap parse_osu_file(const PathOptions& options);
@@ -9563,10 +9563,10 @@ public:
     static Json diagnose_beatmap(const DiagnoseBeatmapOptions& options);
 
     /// Diagnose .osb storyboard text for parse and authoring issues.
-    static Json diagnose_osb(const TextOptions& options);
+    static Json diagnose_osb(const TextRequestOptions& options);
 
     /// Diagnose .osu beatmap text for timing and structure issues.
-    static Json diagnose_osu(const TextOptions& options);
+    static Json diagnose_osu(const TextRequestOptions& options);
 
     /// Diagnose a storyboard model for command, timing and overlap issues.
     static Json diagnose_storyboard(const DiagnoseStoryboardOptions& options);
@@ -9588,7 +9588,7 @@ public:
     static std::string export_storyboard(const ExportStoryboardOptions& options);
 
     /// Optimize .osb storyboard text and return the rewritten text with statistics.
-    static Json optimize_osb(const OptimizeOptions& options);
+    static Json optimize_osb(const OptimizeRequestOptions& options);
 
     /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
     static Json optimize_osu(const OptimizeOsuOptions& options);
@@ -10546,7 +10546,7 @@ public:
     Json hit_objects();
 
     /// Import .osb storyboard text into the active storyboard and return its sprite count.
-    int import_osb(const TextOptions& options);
+    int import_osb(const TextRequestOptions& options);
 
     /// Return whether a path is registered as a generator dependency.
     bool is_watched(const PathOptions& options);
@@ -10555,7 +10555,7 @@ public:
     double load_audio(const PathOptions& options);
 
     /// Parse .osu text and make it the active beatmap.
-    Json load_beatmap(const TextOptions& options);
+    Json load_beatmap(const TextRequestOptions& options);
 
     /// Parse a .osu file and make it the active beatmap.
     Json load_beatmap_file(const PathOptions& options);
@@ -10564,7 +10564,7 @@ public:
     Json load_mapset(const PathOptions& options);
 
     /// Append a line to the generator log.
-    void log(const TextOptions& options);
+    void log(const TextRequestOptions& options);
 
     /// Return the accumulated generator log text.
     std::string log_text();
@@ -10606,7 +10606,7 @@ public:
     bool select_timeline(const GeneratorTimelineSelectOptions& options);
 
     /// Replace the generator log text.
-    void set_log(const TextOptions& options);
+    void set_log(const TextRequestOptions& options);
 
     /// Return the number of sprites in the generated storyboard.
     int sprite_count();
@@ -11403,11 +11403,11 @@ inline Json ParsingBase::import_osz(const OszImportOptions& options) {
     return impl().import_osz(request_json(options));
 }
 
-inline Json ParsingBase::parse_osb(const TextOptions& options) {
+inline Json ParsingBase::parse_osb(const TextRequestOptions& options) {
     return impl().parse_osb(options.text);
 }
 
-inline sdk::Beatmap ParsingBase::parse_osu(const TextOptions& options) {
+inline sdk::Beatmap ParsingBase::parse_osu(const TextRequestOptions& options) {
     return impl().parse_beatmap(options.text);
 }
 
@@ -11923,11 +11923,11 @@ inline Json DiagnosticsBase::diagnose_beatmap(const DiagnoseBeatmapOptions& opti
     return detail::call(configuration(), "Diagnostics.diagnoseBeatmap", request_json(options));
 }
 
-inline Json DiagnosticsBase::diagnose_osb(const TextOptions& options) {
+inline Json DiagnosticsBase::diagnose_osb(const TextRequestOptions& options) {
     return impl().diagnose_osb(options.text);
 }
 
-inline Json DiagnosticsBase::diagnose_osu(const TextOptions& options) {
+inline Json DiagnosticsBase::diagnose_osu(const TextRequestOptions& options) {
     return impl().diagnose_osu(options.text);
 }
 
@@ -11943,7 +11943,7 @@ inline std::string OptimizeBase::export_storyboard(const ExportStoryboardOptions
     return detail::call(configuration(), "Optimize.exportStoryboard", request_json(options)).at("value").string();
 }
 
-inline Json OptimizeBase::optimize_osb(const OptimizeOptions& options) {
+inline Json OptimizeBase::optimize_osb(const OptimizeRequestOptions& options) {
     std::string optimize = "{\"deduplicate\":" + std::string(options.deduplicate ? "true" : "false");
     if (options.remove_redundant) optimize += ",\"removeRedundant\":true";
     if (options.merge_adjacent) optimize += ",\"mergeAdjacent\":true";
@@ -12773,7 +12773,7 @@ inline Json GeneratorBase::hit_objects() {
     return sb_->exec("Generator.hitObjects", "{}");
 }
 
-inline int GeneratorBase::import_osb(const TextOptions& options) {
+inline int GeneratorBase::import_osb(const TextRequestOptions& options) {
     return static_cast<int>(sb_->exec("Generator.importOsb", "{\"text\":" + sdk::detail::quote(options.text) + "}").at("spriteCount").number());
 }
 
@@ -12785,7 +12785,7 @@ inline double GeneratorBase::load_audio(const PathOptions& options) {
     return sb_->exec("Generator.loadAudio", detail::merge_json("{}", request_json(options))).at("audioDuration").number();
 }
 
-inline Json GeneratorBase::load_beatmap(const TextOptions& options) {
+inline Json GeneratorBase::load_beatmap(const TextRequestOptions& options) {
     return sb_->exec("Generator.loadBeatmap", "{\"text\":" + sdk::detail::quote(options.text) + "}");
 }
 
@@ -12797,7 +12797,7 @@ inline Json GeneratorBase::load_mapset(const PathOptions& options) {
     return sb_->exec("Generator.loadMapset", detail::merge_json("{}", request_json(options)));
 }
 
-inline void GeneratorBase::log(const TextOptions& options) {
+inline void GeneratorBase::log(const TextRequestOptions& options) {
     sb_->exec("Generator.log", detail::merge_json("{}", request_json(options)));
 }
 
@@ -12853,7 +12853,7 @@ inline bool GeneratorBase::select_timeline(const GeneratorTimelineSelectOptions&
     return sb_->exec("Generator.selectTimeline", detail::merge_json("{}", request_json(options))).at("value").boolean();
 }
 
-inline void GeneratorBase::set_log(const TextOptions& options) {
+inline void GeneratorBase::set_log(const TextRequestOptions& options) {
     sb_->exec("Generator.setLog", detail::merge_json("{}", request_json(options)));
 }
 

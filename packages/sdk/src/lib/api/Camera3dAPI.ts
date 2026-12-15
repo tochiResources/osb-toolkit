@@ -14,15 +14,15 @@
 
 import * as runtime from '../runtime';
 import {
+    type Camera3d,
+    Camera3dFromJSON,
+    Camera3dToJSON,
+} from '../models/Camera3d';
+import {
     type Camera3dCreateRequest,
     Camera3dCreateRequestFromJSON,
     Camera3dCreateRequestToJSON,
 } from '../models/Camera3dCreateRequest';
-import {
-    type Camera3dInput,
-    Camera3dInputFromJSON,
-    Camera3dInputToJSON,
-} from '../models/Camera3dInput';
 import {
     type Camera3dLinearizeZRequest,
     Camera3dLinearizeZRequestFromJSON,
@@ -132,18 +132,18 @@ export class Camera3dAPI extends runtime.BaseAPI {
      * Create an empty 3D camera value of the requested kind.
      * Create an empty 3D camera value of the requested kind.
      */
-    protected async _createRaw(requestParameters: ApiCamera3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera3dInput>> {
+    protected async _createRaw(requestParameters: ApiCamera3dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera3d>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Camera3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Camera3dFromJSON(jsonValue));
     }
 
     /**
      * Create an empty 3D camera value of the requested kind.
      * Create an empty 3D camera value of the requested kind.
      */
-    async create(camera3dCreateRequest: Camera3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3dInput> {
+    async create(camera3dCreateRequest: Camera3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3d> {
         const response = await this._createRaw({ camera3dCreateRequest: camera3dCreateRequest }, initOverrides);
         return await response.value();
     }

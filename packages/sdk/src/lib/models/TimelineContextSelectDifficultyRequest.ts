@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { TimelineContextInput } from './TimelineContextInput';
+import type { TimelineContext } from './TimelineContext';
 import {
-    TimelineContextInputFromJSON,
-    TimelineContextInputFromJSONTyped,
-    TimelineContextInputToJSON,
-    TimelineContextInputToJSONTyped,
-} from './TimelineContextInput';
+    TimelineContextFromJSON,
+    TimelineContextFromJSONTyped,
+    TimelineContextToJSON,
+    TimelineContextToJSONTyped,
+} from './TimelineContext';
 
 /**
  * Wire request for `TimelineContext.selectDifficulty` with its payload fields.
@@ -38,7 +38,7 @@ export interface TimelineContextSelectDifficultyRequest {
     /**
      * The timeline to update.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /**
@@ -68,7 +68,7 @@ export function TimelineContextSelectDifficultyRequestFromJSONTyped(json: any, i
         
         'difficulty': json['difficulty'],
         'mapset': json['mapset'] === undefined ? undefined : json['mapset'] === null ? null : json['mapset'],
-        'timeline': TimelineContextInputFromJSON(json['timeline']),
+        'timeline': TimelineContextFromJSON(json['timeline']),
     };
 }
 
@@ -91,7 +91,7 @@ export function TimelineContextSelectDifficultyRequestToJSONTyped(value?: Timeli
         
         'difficulty': value['difficulty'],
         'mapset': value['mapset'],
-        'timeline': TimelineContextInputToJSON(value['timeline']),
+        'timeline': TimelineContextToJSON(value['timeline']),
     };
 }
 

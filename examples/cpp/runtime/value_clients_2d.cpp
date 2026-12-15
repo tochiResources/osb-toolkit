@@ -40,11 +40,11 @@ int main() {
                 node_options.name = "root";
                 const osbtk::sdk::Json node2d = osbtk::osb_client::Node2d::create(node_options);
 
-                osbtk::osb_client::Node2dInput root;
+                osbtk::osb_client::Node2dModel root;
                 root.layer = osbtk::sdk::OsbLayer::Foreground;
                 root.name = "root";
-                osbtk::osb_client::Node2dInput child;
-                osbtk::osb_client::Sprite2dInput sprite_leaf;
+                osbtk::osb_client::Node2dModel child;
+                osbtk::osb_client::Sprite2d sprite_leaf;
                 sprite_leaf.texture_path = "sb/dot.png";
                 sprite_leaf.origin = osbtk::sdk::OsbOrigin::Centre;
                 sprite_leaf.additive = false;
@@ -55,8 +55,8 @@ int main() {
                 add_child.child = child;
                 const osbtk::sdk::Json node2d_with_child = osbtk::osb_client::Node2d::add_child(add_child);
 
-                osbtk::osb_client::Node2dInput root_with_child = root;
-                root_with_child.children = std::vector<osbtk::osb_client::Node2dInput>{child};
+                osbtk::osb_client::Node2dModel root_with_child = root;
+                root_with_child.children = std::vector<osbtk::osb_client::Node2dModel>{child};
                 osbtk::osb_client::Node2dTimeRangeOptions range_options;
                 range_options.node = root_with_child;
                 const osbtk::sdk::Json node2d_range = osbtk::osb_client::Node2d::time_range(range_options);

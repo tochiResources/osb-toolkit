@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from osbtk.models.scene3d_input import Scene3dInput
+from osbtk.models.scene3d import Scene3d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +28,7 @@ class Scene3dActiveCameraRequest(BaseModel):
     """
     Wire request for `Scene3d.activeCamera` with its payload fields.
     """ # noqa: E501
-    scene: Scene3dInput = Field(description="The scene to inspect.")
+    scene: Scene3d = Field(description="The scene to inspect.")
     time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The query time in milliseconds (any time when omitted).")
     __properties: ClassVar[List[str]] = ["scene", "time"]
 
@@ -91,7 +91,7 @@ class Scene3dActiveCameraRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "scene": Scene3dInput.from_dict(obj["scene"]) if obj.get("scene") is not None else None,
+            "scene": Scene3d.from_dict(obj["scene"]) if obj.get("scene") is not None else None,
             "time": obj.get("time")
         })
         return _obj

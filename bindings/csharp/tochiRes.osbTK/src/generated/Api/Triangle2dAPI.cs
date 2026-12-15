@@ -37,8 +37,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
-        /// <returns>Node2dInput</returns>
-        Node2dInput Create(Triangle2dCreateRequest triangle2dCreateRequest);
+        /// <returns>Node2d</returns>
+        Node2d Create(Triangle2dCreateRequest triangle2dCreateRequest);
 
         /// <summary>
         /// Create a 2D triangle node with optional texture, origin and bitmap size.
@@ -48,7 +48,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
-        /// <returns>ApiResponse of Node2dInput</returns>
+        /// <returns>ApiResponse of Node2d</returns>
         #endregion Synchronous Operations
     }
 
@@ -67,8 +67,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node2dInput</returns>
-        System.Threading.Tasks.Task<Node2dInput> CreateAsync(Triangle2dCreateRequest triangle2dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node2d</returns>
+        System.Threading.Tasks.Task<Node2d> CreateAsync(Triangle2dCreateRequest triangle2dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a 2D triangle node with optional texture, origin and bitmap size.
@@ -79,7 +79,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node2dInput)</returns>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -298,10 +298,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
-        /// <returns>Node2dInput</returns>
-        public Node2dInput Create(Triangle2dCreateRequest triangle2dCreateRequest)
+        /// <returns>Node2d</returns>
+        public Node2d Create(Triangle2dCreateRequest triangle2dCreateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node2dInput> localVarResponse = _CreateWithHttpInfo(triangle2dCreateRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = _CreateWithHttpInfo(triangle2dCreateRequest);
             return localVarResponse.Data;
         }
 
@@ -310,8 +310,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
-        /// <returns>ApiResponse of Node2dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node2dInput> _CreateWithHttpInfo(Triangle2dCreateRequest triangle2dCreateRequest)
+        /// <returns>ApiResponse of Node2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node2d> _CreateWithHttpInfo(Triangle2dCreateRequest triangle2dCreateRequest)
         {
             // verify the required parameter 'triangle2dCreateRequest' is set
             if (triangle2dCreateRequest == null)
@@ -338,7 +338,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node2dInput>("/bridge/Triangle2d.create", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node2d>("/bridge/Triangle2d.create", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -355,10 +355,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node2dInput</returns>
-        public async System.Threading.Tasks.Task<Node2dInput> CreateAsync(Triangle2dCreateRequest triangle2dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node2d</returns>
+        public async System.Threading.Tasks.Task<Node2d> CreateAsync(Triangle2dCreateRequest triangle2dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node2dInput> localVarResponse = await _CreateWithHttpInfoAsync(triangle2dCreateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = await _CreateWithHttpInfoAsync(triangle2dCreateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -368,8 +368,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="triangle2dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node2dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2dInput>> _CreateWithHttpInfoAsync(Triangle2dCreateRequest triangle2dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2d>> _CreateWithHttpInfoAsync(Triangle2dCreateRequest triangle2dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'triangle2dCreateRequest' is set
             if (triangle2dCreateRequest == null)
@@ -399,7 +399,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2dInput>("/bridge/Triangle2d.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2d>("/bridge/Triangle2d.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

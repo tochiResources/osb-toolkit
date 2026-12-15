@@ -17,7 +17,7 @@ from osbtk import Generator, StoryboardOptions, create_storyboard
 from osbtk.client.options import (
     CommandOptions,
     CreateSpriteOptions,
-    ExportSettingsInput,
+    ExportSettings,
     SpriteBoundsOptions,
     SpriteClearCommandsOptions,
     SpriteExcludeOptions,
@@ -110,7 +110,7 @@ def main() -> None:
         sprite.set_exclude(SpriteExcludeOptions(exclude=False))
         osb_text = sprite.write_osb(
             SpriteWriteOsbOptions(
-                exportSettings=ExportSettingsInput(numberPrecision=3)
+                exportSettings=ExportSettings(numberPrecision=3)
             )
         )
         cleared = sprite.clear_commands(

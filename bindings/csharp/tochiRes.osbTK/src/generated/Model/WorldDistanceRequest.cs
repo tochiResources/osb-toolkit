@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="distance">The distance in world units. (required).</param>
         /// <param name="world">The world to inspect. (required).</param>
-        public WorldDistanceRequest(double distance = default, WorldInput world = default)
+        public WorldDistanceRequest(double distance = default, World world = default)
         {
             this.Distance = distance;
             // to ensure "world" is required (not null)
@@ -67,7 +67,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The world to inspect.</value>
         [DataMember(Name = "world", IsRequired = true, EmitDefaultValue = true)]
-        public WorldInput World { get; set; }
+        public World World { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

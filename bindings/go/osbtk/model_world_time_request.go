@@ -24,7 +24,7 @@ type WorldTimeRequest struct {
 	// The query time in milliseconds (any time when omitted).
 	Time NullableFloat64 `json:"time,omitempty"`
 	// The world to inspect.
-	World WorldInput `json:"world"`
+	World World `json:"world"`
 }
 
 type _WorldTimeRequest WorldTimeRequest
@@ -33,7 +33,7 @@ type _WorldTimeRequest WorldTimeRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorldTimeRequest(world WorldInput) *WorldTimeRequest {
+func NewWorldTimeRequest(world World) *WorldTimeRequest {
 	this := WorldTimeRequest{}
 	this.World = world
 	return &this
@@ -91,9 +91,9 @@ func (o *WorldTimeRequest) UnsetTime() {
 }
 
 // GetWorld returns the World field value
-func (o *WorldTimeRequest) GetWorld() WorldInput {
+func (o *WorldTimeRequest) GetWorld() World {
 	if o == nil {
-		var ret WorldInput
+		var ret World
 		return ret
 	}
 
@@ -102,7 +102,7 @@ func (o *WorldTimeRequest) GetWorld() WorldInput {
 
 // GetWorldOk returns a tuple with the World field value
 // and a boolean to check if the value has been set.
-func (o *WorldTimeRequest) GetWorldOk() (*WorldInput, bool) {
+func (o *WorldTimeRequest) GetWorldOk() (*World, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -110,7 +110,7 @@ func (o *WorldTimeRequest) GetWorldOk() (*WorldInput, bool) {
 }
 
 // SetWorld sets field value
-func (o *WorldTimeRequest) SetWorld(v WorldInput) {
+func (o *WorldTimeRequest) SetWorld(v World) {
 	o.World = v
 }
 

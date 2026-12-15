@@ -21,7 +21,7 @@ func (c node3dBase) api() *osbtk.Node3dService {
 // options: Append a child node to a 3D group node and return the updated node.
 //
 // returns: The updated 3D node
-func (c node3dBase) AddChild(ctx context.Context, options osbClient.Node3dAddChildOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c node3dBase) AddChild(ctx context.Context, options osbClient.Node3dAddChildOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewNode3dAddChildRequest(options.Child, options.Node)
 	return c.api().AddChild(ctx).Node3dAddChildRequest(*body).Execute()
 }
@@ -32,7 +32,7 @@ func (c node3dBase) AddChild(ctx context.Context, options osbClient.Node3dAddChi
 // options: A `Node3d.create` request: an empty group node.
 //
 // returns: An empty 3D group node
-func (c node3dBase) Create(ctx context.Context, options osbClient.Node3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c node3dBase) Create(ctx context.Context, options osbClient.Node3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewNode3dCreateRequest()
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)

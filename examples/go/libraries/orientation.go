@@ -23,8 +23,8 @@ func main() {
 		panic(err)
 	}
 
-	axis := osbtk.LEGACYAXISINPUT_UNIT_X
-	orientation := osbtk.SpriteOrientationInputOneOfAsSpriteOrientationInput(&osbtk.SpriteOrientationInputOneOf{
+	axis := osbtk.LEGACYAXIS_UNIT_X
+	orientation := osbtk.SpriteOrientationOneOfAsSpriteOrientation(&osbtk.SpriteOrientationOneOf{
 		Mode: "legacy",
 		Axis: &axis,
 	})

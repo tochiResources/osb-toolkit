@@ -5,9 +5,9 @@ import java.util.List;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.api.Camera2dAPI;
 import moe.tochi.osbtk.api.Camera3dAPI;
-import moe.tochi.osbtk.model.Camera2dInput;
+import moe.tochi.osbtk.model.Camera2d;
 import moe.tochi.osbtk.model.Camera2dState;
-import moe.tochi.osbtk.model.Camera3dInput;
+import moe.tochi.osbtk.model.Camera3d;
 import moe.tochi.osbtk.model.Camera3dState;
 import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.Keyframe2d;
@@ -23,9 +23,9 @@ public final class Cameras {
         ApiClient client = Examples.statelessClient();
 
 
-        Camera2dInput camera2dValue = moe.tochi.osbtk.client.runtime.Camera2d.create();
-        Camera2dInput cameraInput =
-                new Camera2dInput()
+        Camera2d camera2dValue = moe.tochi.osbtk.client.runtime.Camera2d.create();
+        Camera2d cameraInput =
+                new Camera2d()
                         .position(
                                 new Channel2d()
                                         .keys(
@@ -57,7 +57,7 @@ public final class Cameras {
         Camera2dState camera2dState = moe.tochi.osbtk.client.runtime.Camera2d.stateAt(cameraInput, 0.0);
 
 
-        Camera3dInput camera3dValue = moe.tochi.osbtk.client.runtime.Camera3d.create();
+        Camera3d camera3dValue = moe.tochi.osbtk.client.runtime.Camera3d.create();
         Camera3dState camera3dState = moe.tochi.osbtk.client.runtime.Camera3d.stateAt(camera3dValue, 0.0);
         Vector4 screen =
                 moe.tochi.osbtk.client.runtime.Camera3d.toScreenSpace(

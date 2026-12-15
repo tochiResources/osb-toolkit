@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { LoopSampleInput } from './LoopSampleInput';
+import type { LoopSample } from './LoopSample';
 import {
-    LoopSampleInputFromJSON,
-    LoopSampleInputFromJSONTyped,
-    LoopSampleInputToJSON,
-    LoopSampleInputToJSONTyped,
-} from './LoopSampleInput';
+    LoopSampleFromJSON,
+    LoopSampleFromJSONTyped,
+    LoopSampleToJSON,
+    LoopSampleToJSONTyped,
+} from './LoopSample';
 
 /**
  * Detect a repeating loop period in a channel or sample sequence.
@@ -38,7 +38,7 @@ export interface LoopDetectRequest {
     /**
      * The sampled signal.
      */
-    samples: Array<LoopSampleInput>;
+    samples: Array<LoopSample>;
     /**
      * Maximum allowed mismatch.
      */
@@ -74,7 +74,7 @@ export function LoopDetectRequestFromJSONTyped(json: any, ignoreDiscriminator: b
         
         'maxPeriod': json['maxPeriod'],
         'minPeriod': json['minPeriod'],
-        'samples': ((json['samples'] as Array<any>).map(LoopSampleInputFromJSON)),
+        'samples': ((json['samples'] as Array<any>).map(LoopSampleFromJSON)),
         'tolerance': json['tolerance'],
     };
 }
@@ -98,7 +98,7 @@ export function LoopDetectRequestToJSONTyped(value?: LoopDetectRequest | null, i
         
         'maxPeriod': value['maxPeriod'],
         'minPeriod': value['minPeriod'],
-        'samples': ((value['samples'] as Array<any>).map(LoopSampleInputToJSON)),
+        'samples': ((value['samples'] as Array<any>).map(LoopSampleToJSON)),
         'tolerance': value['tolerance'],
     };
 }

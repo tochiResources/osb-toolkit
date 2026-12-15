@@ -24,7 +24,7 @@ type SceneListResult struct {
 	// The scene count.
 	Count int32 `json:"count"`
 	// The scenes.
-	Scenes []SceneInput `json:"scenes"`
+	Scenes []Scene `json:"scenes"`
 }
 
 type _SceneListResult SceneListResult
@@ -33,7 +33,7 @@ type _SceneListResult SceneListResult
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSceneListResult(count int32, scenes []SceneInput) *SceneListResult {
+func NewSceneListResult(count int32, scenes []Scene) *SceneListResult {
 	this := SceneListResult{}
 	this.Count = count
 	this.Scenes = scenes
@@ -73,9 +73,9 @@ func (o *SceneListResult) SetCount(v int32) {
 }
 
 // GetScenes returns the Scenes field value
-func (o *SceneListResult) GetScenes() []SceneInput {
+func (o *SceneListResult) GetScenes() []Scene {
 	if o == nil {
-		var ret []SceneInput
+		var ret []Scene
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *SceneListResult) GetScenes() []SceneInput {
 
 // GetScenesOk returns a tuple with the Scenes field value
 // and a boolean to check if the value has been set.
-func (o *SceneListResult) GetScenesOk() ([]SceneInput, bool) {
+func (o *SceneListResult) GetScenesOk() ([]Scene, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *SceneListResult) GetScenesOk() ([]SceneInput, bool) {
 }
 
 // SetScenes sets field value
-func (o *SceneListResult) SetScenes(v []SceneInput) {
+func (o *SceneListResult) SetScenes(v []Scene) {
 	o.Scenes = v
 }
 

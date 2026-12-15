@@ -13,7 +13,7 @@ unwrapped into ordinary values.
 Detect a repeating loop period in a channel or sample sequence.
 
 ```ts
-static detect(maxPeriod: number, minPeriod: number, samples: LoopSampleInput[], tolerance: number): LoopDetectResult
+static detect(maxPeriod: number, minPeriod: number, samples: LoopSample[], tolerance: number): LoopDetectResult
 static detect(options: LoopDetectOptions): LoopDetectResult
 ```
 
@@ -25,5 +25,5 @@ Detect a repeating loop period in a channel or sample sequence.
 | --- | --- | --- | --- |
 | `maxPeriod` | `number` | yes | Maximum candidate period. |
 | `minPeriod` | `number` | yes | Minimum candidate period. |
-| `samples` | `LoopSampleInput[]` | yes | The sampled signal. |
+| `samples` | `LoopSample[]` | yes | The sampled signal. |
 | `tolerance` | `number` | yes | Maximum allowed mismatch. |

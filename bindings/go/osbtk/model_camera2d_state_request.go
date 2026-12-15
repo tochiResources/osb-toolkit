@@ -22,7 +22,7 @@ var _ MappedNullable = &Camera2dStateRequest{}
 // Camera2dStateRequest A request to sample a 2D camera.
 type Camera2dStateRequest struct {
 	// The camera to sample.
-	Camera Camera2dInput `json:"camera"`
+	Camera Camera2d `json:"camera"`
 	// The sample time in milliseconds.
 	Time float64 `json:"time"`
 }
@@ -33,7 +33,7 @@ type _Camera2dStateRequest Camera2dStateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewCamera2dStateRequest(camera Camera2dInput, time float64) *Camera2dStateRequest {
+func NewCamera2dStateRequest(camera Camera2d, time float64) *Camera2dStateRequest {
 	this := Camera2dStateRequest{}
 	this.Camera = camera
 	this.Time = time
@@ -49,9 +49,9 @@ func NewCamera2dStateRequestWithDefaults() *Camera2dStateRequest {
 }
 
 // GetCamera returns the Camera field value
-func (o *Camera2dStateRequest) GetCamera() Camera2dInput {
+func (o *Camera2dStateRequest) GetCamera() Camera2d {
 	if o == nil {
-		var ret Camera2dInput
+		var ret Camera2d
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *Camera2dStateRequest) GetCamera() Camera2dInput {
 
 // GetCameraOk returns a tuple with the Camera field value
 // and a boolean to check if the value has been set.
-func (o *Camera2dStateRequest) GetCameraOk() (*Camera2dInput, bool) {
+func (o *Camera2dStateRequest) GetCameraOk() (*Camera2d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,7 +68,7 @@ func (o *Camera2dStateRequest) GetCameraOk() (*Camera2dInput, bool) {
 }
 
 // SetCamera sets field value
-func (o *Camera2dStateRequest) SetCamera(v Camera2dInput) {
+func (o *Camera2dStateRequest) SetCamera(v Camera2d) {
 	o.Camera = v
 }
 

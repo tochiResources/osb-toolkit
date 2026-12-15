@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct EasingRemapEasingRequest {
     /// The piecewise remap segments.
     #[serde(rename = "segments")]
-    pub segments: Vec<models::EasingSegmentInput>,
+    pub segments: Vec<models::EasingSegment>,
     /// The normalized time.
     #[serde(rename = "t")]
     pub t: f64,
@@ -24,7 +24,7 @@ pub struct EasingRemapEasingRequest {
 
 impl EasingRemapEasingRequest {
     /// Evaluate a piecewise easing remap defined by segments.
-    pub fn new(segments: Vec<models::EasingSegmentInput>, t: f64) -> EasingRemapEasingRequest {
+    pub fn new(segments: Vec<models::EasingSegment>, t: f64) -> EasingRemapEasingRequest {
         EasingRemapEasingRequest { segments, t }
     }
 }

@@ -22,10 +22,10 @@ pub struct SubdivisionRequest {
     pub bitmap_size: Box<models::Vector2>,
     /// The projected sprite context.
     #[serde(rename = "context")]
-    pub context: Box<models::ProjectionContextInput>,
+    pub context: Box<models::ProjectionContext>,
     /// The subdivision strategy.
     #[serde(rename = "projection")]
-    pub projection: Box<models::SpriteProjectionInput>,
+    pub projection: Box<models::SpriteProjection>,
 }
 
 impl SubdivisionRequest {
@@ -33,8 +33,8 @@ impl SubdivisionRequest {
     pub fn new(
         anchor: Vec<f64>,
         bitmap_size: models::Vector2,
-        context: models::ProjectionContextInput,
-        projection: models::SpriteProjectionInput,
+        context: models::ProjectionContext,
+        projection: models::SpriteProjection,
     ) -> SubdivisionRequest {
         SubdivisionRequest {
             anchor,

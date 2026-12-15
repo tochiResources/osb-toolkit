@@ -34,7 +34,7 @@ import moe.tochi.osbtk.model.ColorScaleChannelRequest;
 import moe.tochi.osbtk.model.ColorScaleRequest;
 import moe.tochi.osbtk.model.ColorSetComponentRequest;
 import moe.tochi.osbtk.model.ColorShadeRequest;
-import moe.tochi.osbtk.model.ColorStopInput;
+import moe.tochi.osbtk.model.ColorStop;
 import moe.tochi.osbtk.model.ColorTintRequest;
 import moe.tochi.osbtk.model.ColorToSpaceRequest;
 import moe.tochi.osbtk.model.ColorTransparentizeRequest;
@@ -679,7 +679,7 @@ public class Color {
      *
      * @return The color sampled from the gradient at the requested time
      */
-    public static moe.tochi.osbtk.model.Color4 gradient(List<ColorStopInput> stops, Double t) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 gradient(List<ColorStop> stops, Double t) throws ApiException {
         return gradient(ColorGradientOptions.builder().stops(stops).t(t).build());
     }
 
@@ -692,7 +692,7 @@ public class Color {
      *
      * @return The color sampled from the gradient at the requested time
      */
-    public static moe.tochi.osbtk.model.Color4 gradient(List<ColorStopInput> stops, Double t, Boolean repeat) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 gradient(List<ColorStop> stops, Double t, Boolean repeat) throws ApiException {
         return gradient(ColorGradientOptions.builder().stops(stops).t(t).repeat(repeat).build());
     }
 
@@ -706,7 +706,7 @@ public class Color {
      *
      * @return The color sampled from the gradient at the requested time
      */
-    public static moe.tochi.osbtk.model.Color4 gradient(List<ColorStopInput> stops, Double t, Boolean repeat, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 gradient(List<ColorStop> stops, Double t, Boolean repeat, String space) throws ApiException {
         return gradient(ColorGradientOptions.builder().stops(stops).t(t).repeat(repeat).space(space).build());
     }
 
@@ -732,7 +732,7 @@ public class Color {
      *
      * @return The color channel sampled from the gradient over the requested range
      */
-    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStop> stops) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).build());
     }
 
@@ -744,7 +744,7 @@ public class Color {
      *
      * @return The color channel sampled from the gradient over the requested range
      */
-    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStop> stops, Integer count) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).build());
     }
 
@@ -757,7 +757,7 @@ public class Color {
      *
      * @return The color channel sampled from the gradient over the requested range
      */
-    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStop> stops, Integer count, Double end) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).end(end).build());
     }
 
@@ -771,7 +771,7 @@ public class Color {
      *
      * @return The color channel sampled from the gradient over the requested range
      */
-    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end, Boolean repeat) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStop> stops, Integer count, Double end, Boolean repeat) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).end(end).repeat(repeat).build());
     }
 
@@ -786,7 +786,7 @@ public class Color {
      *
      * @return The color channel sampled from the gradient over the requested range
      */
-    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end, Boolean repeat, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStop> stops, Integer count, Double end, Boolean repeat, String space) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).end(end).repeat(repeat).space(space).build());
     }
 
@@ -802,7 +802,7 @@ public class Color {
      *
      * @return The color channel sampled from the gradient over the requested range
      */
-    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end, Boolean repeat, String space, Double start) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStop> stops, Integer count, Double end, Boolean repeat, String space, Double start) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).end(end).repeat(repeat).space(space).start(start).build());
     }
 

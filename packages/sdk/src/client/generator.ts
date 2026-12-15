@@ -3,11 +3,11 @@ import {
   type Configuration,
   type ControlPoint,
   type FftResult,
-  type Node3dInput,
+  type Node3d,
   type OsbLayer,
   type OsbOrigin,
   type SceneCameraValue,
-  type SceneInput,
+  type Scene,
   type SceneNodeValue,
   type Storyboard,
 } from '../lib';
@@ -125,28 +125,28 @@ export abstract class EffectGenerator implements Disposable {
   }
 
   /** Finds a generated line node by index or name. */
-  getLine(indexOrName: number | string): Promise<Node3dInput> {
+  getLine(indexOrName: number | string): Promise<Node3d> {
     return typeof indexOrName === 'number'
       ? this.client.getLine(indexOrName)
       : this.client.getLine(indexOrName);
   }
 
   /** Finds a generated triangle node by index or name. */
-  getTriangle(indexOrName: number | string): Promise<Node3dInput> {
+  getTriangle(indexOrName: number | string): Promise<Node3d> {
     return typeof indexOrName === 'number'
       ? this.client.getTriangle(indexOrName)
       : this.client.getTriangle(indexOrName);
   }
 
   /** Finds a generated mesh node by index or name. */
-  getMesh(indexOrName: number | string): Promise<Node3dInput> {
+  getMesh(indexOrName: number | string): Promise<Node3d> {
     return typeof indexOrName === 'number'
       ? this.client.getMesh(indexOrName)
       : this.client.getMesh(indexOrName);
   }
 
   /** Finds a generator scene by index or name. */
-  getScene(indexOrName: number | string): Promise<SceneInput> {
+  getScene(indexOrName: number | string): Promise<Scene> {
     return typeof indexOrName === 'number'
       ? this.client.getScene(indexOrName)
       : this.client.getScene(indexOrName);

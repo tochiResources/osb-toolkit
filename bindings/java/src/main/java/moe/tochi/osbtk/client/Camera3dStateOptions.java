@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Camera3dInput;
+import moe.tochi.osbtk.model.Camera3d;
 import java.util.List;
 
 /**
@@ -10,7 +10,7 @@ public final class Camera3dStateOptions {
     /**
      * The camera to sample.
      */
-    public final Camera3dInput camera;
+    public final Camera3d camera;
     /**
      * The sample time in milliseconds.
      */
@@ -34,13 +34,13 @@ public final class Camera3dStateOptions {
      * Builder for {@link Camera3dStateOptions}.
      */
     public static final class Builder {
-        private Camera3dInput camera;
+        private Camera3d camera;
         private Double time;
 
         /**
          * The camera to sample.
          */
-        public Builder camera(Camera3dInput value) {
+        public Builder camera(Camera3d value) {
             this.camera = value;
             return this;
         }

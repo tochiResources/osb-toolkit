@@ -15,8 +15,8 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
+from osbtk.models.node3d import Node3d
 from osbtk.models.node3d_add_child_request import Node3dAddChildRequest
-from osbtk.models.node3d_input import Node3dInput
 from osbtk.models.object3d_rotation_flip_request import Object3dRotationFlipRequest
 from osbtk.models.object3d_state import Object3dState
 from osbtk.models.object3d_state_request import Object3dStateRequest
@@ -57,7 +57,7 @@ class Object3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Append a child to a 3D object node and return the updated node.
 
         Append a child to a 3D object node and return the updated node.
@@ -95,7 +95,7 @@ class Object3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -124,7 +124,7 @@ class Object3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Append a child to a 3D object node and return the updated node.
 
         Append a child to a 3D object node and return the updated node.
@@ -162,7 +162,7 @@ class Object3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -229,7 +229,7 @@ class Object3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -330,7 +330,7 @@ class Object3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Parse a glTF binary or text mesh into a 3D mesh node.
 
         Parse a glTF binary or text mesh into a 3D mesh node.
@@ -368,7 +368,7 @@ class Object3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -397,7 +397,7 @@ class Object3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Parse a glTF binary or text mesh into a 3D mesh node.
 
         Parse a glTF binary or text mesh into a 3D mesh node.
@@ -435,7 +435,7 @@ class Object3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -502,7 +502,7 @@ class Object3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -603,7 +603,7 @@ class Object3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Parse Wavefront OBJ text into a 3D mesh node.
 
         Parse Wavefront OBJ text into a 3D mesh node.
@@ -641,7 +641,7 @@ class Object3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -670,7 +670,7 @@ class Object3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Parse Wavefront OBJ text into a 3D mesh node.
 
         Parse Wavefront OBJ text into a 3D mesh node.
@@ -708,7 +708,7 @@ class Object3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -775,7 +775,7 @@ class Object3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -876,7 +876,7 @@ class Object3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node3dInput:
+    ) -> Node3d:
         """Parse binary or text STL mesh data into a 3D mesh node.
 
         Parse binary or text STL mesh data into a 3D mesh node.
@@ -914,7 +914,7 @@ class Object3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -943,7 +943,7 @@ class Object3dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node3dInput]:
+    ) -> ApiResponse[Node3d]:
         """Parse binary or text STL mesh data into a 3D mesh node.
 
         Parse binary or text STL mesh data into a 3D mesh node.
@@ -981,7 +981,7 @@ class Object3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -1048,7 +1048,7 @@ class Object3dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node3dInput",
+            '200': "Node3d",
         }
         response_data = self.api_client.call_api(
             *_param,

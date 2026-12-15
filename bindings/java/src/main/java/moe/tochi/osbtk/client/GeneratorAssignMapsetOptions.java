@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.MapsetInput;
+import moe.tochi.osbtk.model.Mapset;
 import java.util.List;
 
 /**
@@ -10,7 +10,7 @@ public final class GeneratorAssignMapsetOptions {
     /**
      * The mapset to assign.
      */
-    public final MapsetInput mapset;
+    public final Mapset mapset;
     /**
      * Whether to activate the mapset (default `true`).
      */
@@ -39,14 +39,14 @@ public final class GeneratorAssignMapsetOptions {
      * Builder for {@link GeneratorAssignMapsetOptions}.
      */
     public static final class Builder {
-        private MapsetInput mapset;
+        private Mapset mapset;
         private Boolean select;
         private Integer timeline;
 
         /**
          * The mapset to assign.
          */
-        public Builder mapset(MapsetInput value) {
+        public Builder mapset(Mapset value) {
             this.mapset = value;
             return this;
         }

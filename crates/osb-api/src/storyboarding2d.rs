@@ -10,7 +10,7 @@ use utoipa::ToSchema;
 use crate::enums::{Easing, OsbLayer, OsbOrigin};
 use crate::math::Vector2;
 use crate::storyboard::StoryboardCommand;
-use crate::storyboarding3d::MeshFaceInput;
+use crate::storyboarding3d::MeshFace;
 
 /// A keyframe with a scalar, vector or color value.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
@@ -35,7 +35,7 @@ pub struct Channel2d {
 /// A node's static transform channels.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Transform2dInput {
+pub struct Transform2d {
     /// Translation in storyboard pixels.
     #[serde(default)]
     pub position: Option<Channel2d>,
@@ -59,7 +59,7 @@ pub struct Transform2dInput {
 /// A sprite leaf inside a 2D scene.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct Sprite2dInput {
+pub struct Sprite2d {
     /// The texture path (relative to the mapset).
     pub texture_path: String,
     /// The sprite anchor origin.
@@ -75,7 +75,7 @@ pub struct Sprite2dInput {
 /// A line/capsule leaf inside a 2D scene.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct Line2dInput {
+pub struct Line2d {
     /// The line texture path (relative to the mapset).
     pub texture_path: String,
     /// The texture anchor origin.
@@ -97,7 +97,7 @@ pub struct Line2dInput {
 /// A filled triangle leaf inside a 2D scene.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct Triangle2dInput {
+pub struct Triangle2d {
     /// The triangle texture path (relative to the mapset).
     pub texture_path: String,
     /// The texture anchor origin.
@@ -113,7 +113,7 @@ pub struct Triangle2dInput {
 /// An indexed mesh leaf inside a 2D scene.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct Mesh2dInput {
+pub struct Mesh2d {
     /// The default texture path (used when a face has no material).
     #[serde(default)]
     pub texture_path: String,
@@ -124,7 +124,7 @@ pub struct Mesh2dInput {
     pub vertices: Vec<Vector2>,
     /// The mesh faces.
     #[serde(default)]
-    pub faces: Vec<MeshFaceInput>,
+    pub faces: Vec<MeshFace>,
     /// Material name -> sprite path.
     #[serde(default)]
     pub materials: std::collections::BTreeMap<String, String>,
@@ -136,7 +136,7 @@ pub struct Mesh2dInput {
 /// A timeline keyframe: a time, a value vector and an optional easing id.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct TimelineKeyInput {
+pub struct TimelineKey {
     /// The key time in milliseconds.
     pub time: f64,
     /// The key value (1-4 components depending on the channel).
@@ -150,56 +150,56 @@ pub struct TimelineKeyInput {
 /// A timeline clip: a channel placed at `start` (key times are clip-relative).
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct TimelineClipInput {
+pub struct TimelineClip {
     /// The clip start time in milliseconds.
     #[serde(default)]
     pub start: f64,
     /// The clip's keys.
     #[serde(default)]
-    pub keys: Vec<TimelineKeyInput>,
+    pub keys: Vec<TimelineKey>,
 }
 
 /// A timeline: clips plus nested groups sharing the same time coordinate.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct TimelineInput {
+pub struct Timeline {
     /// The timeline clips.
     #[serde(default)]
-    pub clips: Vec<TimelineClipInput>,
+    pub clips: Vec<TimelineClip>,
     /// Nested timelines.
     #[serde(default)]
     #[schema(no_recursion)]
-    pub children: Vec<TimelineInput>,
+    pub children: Vec<Timeline>,
 }
 
 /// A 2D node's per-field transform timeline.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct TransformTimeline2dInput {
+pub struct TransformTimeline2d {
     /// Position offset over time.
     #[serde(default)]
-    pub position: TimelineInput,
+    pub position: Timeline,
     /// Additional scale over time.
     #[serde(default)]
-    pub scale: TimelineInput,
+    pub scale: Timeline,
     /// Additional rotation over time.
     #[serde(default)]
-    pub rotation: TimelineInput,
+    pub rotation: Timeline,
     /// Opacity multiplier over time.
     #[serde(default)]
-    pub opacity: TimelineInput,
+    pub opacity: Timeline,
     /// Colour multiplier over time.
     #[serde(default)]
-    pub color: TimelineInput,
+    pub color: Timeline,
     /// Anchor offset over time.
     #[serde(default)]
-    pub anchor: TimelineInput,
+    pub anchor: Timeline,
 }
 
 /// A node in a plain 2D scene tree.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Node2dInput {
+pub struct Node2d {
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
@@ -208,26 +208,26 @@ pub struct Node2dInput {
     pub layer: Option<OsbLayer>,
     /// The node's static transform channels.
     #[serde(default)]
-    pub transform: Option<Transform2dInput>,
+    pub transform: Option<Transform2d>,
     /// A sprite leaf; absent for a group node.
     #[serde(default)]
-    pub sprite: Option<Sprite2dInput>,
+    pub sprite: Option<Sprite2d>,
     /// A line leaf; absent for other node kinds.
     #[serde(default)]
-    pub line: Option<Line2dInput>,
+    pub line: Option<Line2d>,
     /// A triangle leaf; absent for other node kinds.
     #[serde(default)]
-    pub triangle: Option<Triangle2dInput>,
+    pub triangle: Option<Triangle2d>,
     /// A mesh leaf; absent for other node kinds.
     #[serde(default)]
-    pub mesh: Option<Mesh2dInput>,
+    pub mesh: Option<Mesh2d>,
     /// The node's per-field transform timeline.
     #[serde(default)]
-    pub timeline: Option<TransformTimeline2dInput>,
+    pub timeline: Option<TransformTimeline2d>,
     /// Child nodes.
     #[serde(default)]
     #[schema(no_recursion)]
-    pub children: Vec<Node2dInput>,
+    pub children: Vec<Node2d>,
     /// Whether children inherit this node's transform.
     #[serde(default)]
     pub inherits_transform: Option<bool>,
@@ -244,7 +244,7 @@ pub struct Node2dInput {
 /// they can be animated and composed like any other scene node.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Camera2dInput {
+pub struct Camera2d {
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
@@ -272,17 +272,17 @@ pub struct Camera2dInput {
     pub color: Option<Channel2d>,
     /// The camera node's per-field transform timeline.
     #[serde(default)]
-    pub timeline: Option<TransformTimeline2dInput>,
+    pub timeline: Option<TransformTimeline2d>,
     /// Child nodes attached to the camera node.
     #[serde(default)]
     #[schema(no_recursion)]
-    pub children: Vec<Node2dInput>,
+    pub children: Vec<Node2d>,
 }
 
 /// A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct Scene2dInput {
+pub struct Scene2d {
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
@@ -292,19 +292,19 @@ pub struct Scene2dInput {
     pub index: Option<i64>,
     /// The root node.
     #[serde(default)]
-    pub root: Node2dInput,
+    pub root: Node2d,
     /// The legacy/single camera (used when `cameras` is empty).
     #[serde(default)]
-    pub camera: Option<Camera2dInput>,
+    pub camera: Option<Camera2d>,
     /// The scene's cameras, ordered by insertion. The active camera is the one
     /// with active commands and the largest index.
     #[serde(default)]
-    pub cameras: Vec<Camera2dInput>,
+    pub cameras: Vec<Camera2d>,
     /// Timelines hosted by this scene (the only valid hosts are worlds, scenes
     /// and timelines).
     #[serde(default)]
     #[schema(no_recursion)]
-    pub timelines: Vec<crate::world::TimelineContextInput>,
+    pub timelines: Vec<crate::world::TimelineContext>,
     /// The bake start time in milliseconds.
     #[serde(default)]
     pub start_time: Option<f64>,
@@ -318,7 +318,7 @@ pub struct Scene2dInput {
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dGenerateRequest {
     /// The 2D scene.
-    pub input: Scene2dInput,
+    pub input: Scene2d,
 }
 
 /// A `Scene2d.createNode` request: an empty group node.
@@ -338,9 +338,9 @@ pub struct Scene2dCreateNodeRequest {
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dAddChildRequest {
     /// The scene to update.
-    pub scene: Scene2dInput,
+    pub scene: Scene2d,
     /// The node to append.
-    pub child: Node2dInput,
+    pub child: Node2d,
 }
 
 /// A `Scene2d.timeRange` request: read a scene's keyframed span.
@@ -348,7 +348,7 @@ pub struct Scene2dAddChildRequest {
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dTimeRangeRequest {
     /// The scene to inspect.
-    pub scene: Scene2dInput,
+    pub scene: Scene2d,
 }
 
 /// A scene's keyframed time span (`None` when the scene has no keys).

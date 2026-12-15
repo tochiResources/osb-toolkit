@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.world_input import WorldInput
+from osbtk.models.world import World
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +28,7 @@ class WorldRequest(BaseModel):
     """
     A world inspection request.
     """ # noqa: E501
-    world: WorldInput = Field(description="The world to inspect.")
+    world: World = Field(description="The world to inspect.")
     __properties: ClassVar[List[str]] = ["world"]
 
     model_config = ConfigDict(
@@ -85,7 +85,7 @@ class WorldRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "world": WorldInput.from_dict(obj["world"]) if obj.get("world") is not None else None
+            "world": World.from_dict(obj["world"]) if obj.get("world") is not None else None
         })
         return _obj
 

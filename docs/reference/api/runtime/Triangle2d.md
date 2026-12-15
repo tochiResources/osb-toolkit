@@ -13,10 +13,10 @@ unwrapped into ordinary values.
 Create a 2D triangle node with optional texture, origin and bitmap size.
 
 ```ts
-static create(texturePath: string): Node2dInput
-static create(texturePath: string, bitmapSize: number[] | null): Node2dInput
-static create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Node2dInput
-static create(options: Triangle2dCreateOptions): Node2dInput
+static create(texturePath: string): Node2d
+static create(texturePath: string, bitmapSize: number[] | null): Node2d
+static create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Node2d
+static create(options: Triangle2dCreateOptions): Node2d
 ```
 
 **Options — `Triangle2dCreateOptions`**

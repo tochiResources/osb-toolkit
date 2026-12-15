@@ -22,9 +22,9 @@ var _ MappedNullable = &WorldGenerateRequest{}
 // WorldGenerateRequest Wire request for `World.generate` with its payload fields.
 type WorldGenerateRequest struct {
 	// The bake options.
-	Options *BakeOptionsInput `json:"options,omitempty"`
+	Options *BakeOptions `json:"options,omitempty"`
 	// The world to bake.
-	World WorldInput `json:"world"`
+	World World `json:"world"`
 }
 
 type _WorldGenerateRequest WorldGenerateRequest
@@ -33,7 +33,7 @@ type _WorldGenerateRequest WorldGenerateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorldGenerateRequest(world WorldInput) *WorldGenerateRequest {
+func NewWorldGenerateRequest(world World) *WorldGenerateRequest {
 	this := WorldGenerateRequest{}
 	this.World = world
 	return &this
@@ -48,9 +48,9 @@ func NewWorldGenerateRequestWithDefaults() *WorldGenerateRequest {
 }
 
 // GetOptions returns the Options field value if set, zero value otherwise.
-func (o *WorldGenerateRequest) GetOptions() BakeOptionsInput {
+func (o *WorldGenerateRequest) GetOptions() BakeOptions {
 	if o == nil || IsNil(o.Options) {
-		var ret BakeOptionsInput
+		var ret BakeOptions
 		return ret
 	}
 	return *o.Options
@@ -58,7 +58,7 @@ func (o *WorldGenerateRequest) GetOptions() BakeOptionsInput {
 
 // GetOptionsOk returns a tuple with the Options field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *WorldGenerateRequest) GetOptionsOk() (*BakeOptionsInput, bool) {
+func (o *WorldGenerateRequest) GetOptionsOk() (*BakeOptions, bool) {
 	if o == nil || IsNil(o.Options) {
 		return nil, false
 	}
@@ -74,15 +74,15 @@ func (o *WorldGenerateRequest) HasOptions() bool {
 	return false
 }
 
-// SetOptions gets a reference to the given BakeOptionsInput and assigns it to the Options field.
-func (o *WorldGenerateRequest) SetOptions(v BakeOptionsInput) {
+// SetOptions gets a reference to the given BakeOptions and assigns it to the Options field.
+func (o *WorldGenerateRequest) SetOptions(v BakeOptions) {
 	o.Options = &v
 }
 
 // GetWorld returns the World field value
-func (o *WorldGenerateRequest) GetWorld() WorldInput {
+func (o *WorldGenerateRequest) GetWorld() World {
 	if o == nil {
-		var ret WorldInput
+		var ret World
 		return ret
 	}
 
@@ -91,7 +91,7 @@ func (o *WorldGenerateRequest) GetWorld() WorldInput {
 
 // GetWorldOk returns a tuple with the World field value
 // and a boolean to check if the value has been set.
-func (o *WorldGenerateRequest) GetWorldOk() (*WorldInput, bool) {
+func (o *WorldGenerateRequest) GetWorldOk() (*World, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -99,7 +99,7 @@ func (o *WorldGenerateRequest) GetWorldOk() (*WorldInput, bool) {
 }
 
 // SetWorld sets field value
-func (o *WorldGenerateRequest) SetWorld(v WorldInput) {
+func (o *WorldGenerateRequest) SetWorld(v World) {
 	o.World = v
 }
 

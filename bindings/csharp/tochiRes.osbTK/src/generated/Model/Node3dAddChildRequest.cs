@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="child">The child to append. (required).</param>
         /// <param name="node">The node to update. (required).</param>
-        public Node3dAddChildRequest(Node3dInput child = default, Node3dInput node = default)
+        public Node3dAddChildRequest(Node3d child = default, Node3d node = default)
         {
             // to ensure "child" is required (not null)
             if (child == null)
@@ -65,14 +65,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The child to append.</value>
         [DataMember(Name = "child", IsRequired = true, EmitDefaultValue = true)]
-        public Node3dInput Child { get; set; }
+        public Node3d Child { get; set; }
 
         /// <summary>
         /// The node to update.
         /// </summary>
         /// <value>The node to update.</value>
         [DataMember(Name = "node", IsRequired = true, EmitDefaultValue = true)]
-        public Node3dInput Node { get; set; }
+        public Node3d Node { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

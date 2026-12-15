@@ -41,28 +41,28 @@ public abstract class Generator : IGenerator
     public Client.Runtime.Sprite GetSprite(string name) => _client.GetSprite(name);
 
     /// <summary>Finds a generated line node by index.</summary>
-    public Node3dInput GetLine(int index) => _client.GetLine(index);
+    public Node3d GetLine(int index) => _client.GetLine(index);
 
     /// <summary>Finds a generated line node by name.</summary>
-    public Node3dInput GetLine(string name) => _client.GetLine(name);
+    public Node3d GetLine(string name) => _client.GetLine(name);
 
     /// <summary>Finds a generated triangle node by index.</summary>
-    public Node3dInput GetTriangle(int index) => _client.GetTriangle(index);
+    public Node3d GetTriangle(int index) => _client.GetTriangle(index);
 
     /// <summary>Finds a generated triangle node by name.</summary>
-    public Node3dInput GetTriangle(string name) => _client.GetTriangle(name);
+    public Node3d GetTriangle(string name) => _client.GetTriangle(name);
 
     /// <summary>Finds a generated mesh node by index.</summary>
-    public Node3dInput GetMesh(int index) => _client.GetMesh(index);
+    public Node3d GetMesh(int index) => _client.GetMesh(index);
 
     /// <summary>Finds a generated mesh node by name.</summary>
-    public Node3dInput GetMesh(string name) => _client.GetMesh(name);
+    public Node3d GetMesh(string name) => _client.GetMesh(name);
 
     /// <summary>Finds a generator scene by index.</summary>
-    public SceneInput GetScene(int index) => _client.GetScene(index);
+    public Scene GetScene(int index) => _client.GetScene(index);
 
     /// <summary>Finds a generator scene by name.</summary>
-    public SceneInput GetScene(string name) => _client.GetScene(name);
+    public Scene GetScene(string name) => _client.GetScene(name);
 
     /// <summary>Finds a generator or scene camera by index.</summary>
     public SceneCameraValue GetCamera(int index) => _client.GetCamera(index);

@@ -60,7 +60,7 @@ func TestComposedScene2dClient(t *testing.T) {
 		context.Background(),
 		osbClient.Scene2dAddChildOptions{
 			Child: sprite.GetNode2d(),
-			Scene: osbtk.Scene2dInput{Root: root},
+			Scene: osbtk.Scene2d{Root: root},
 		},
 	)
 	if err != nil {

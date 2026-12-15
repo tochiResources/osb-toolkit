@@ -26,7 +26,7 @@ type ColorGradientRequest struct {
 	// The color space (default `rgb`).
 	Space NullableString `json:"space,omitempty"`
 	// The gradient stops.
-	Stops []ColorStopInput `json:"stops"`
+	Stops []ColorStop `json:"stops"`
 	// The sample time.
 	T float64 `json:"t"`
 }
@@ -37,7 +37,7 @@ type _ColorGradientRequest ColorGradientRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewColorGradientRequest(stops []ColorStopInput, t float64) *ColorGradientRequest {
+func NewColorGradientRequest(stops []ColorStop, t float64) *ColorGradientRequest {
 	this := ColorGradientRequest{}
 	this.Stops = stops
 	this.T = t
@@ -139,9 +139,9 @@ func (o *ColorGradientRequest) UnsetSpace() {
 }
 
 // GetStops returns the Stops field value
-func (o *ColorGradientRequest) GetStops() []ColorStopInput {
+func (o *ColorGradientRequest) GetStops() []ColorStop {
 	if o == nil {
-		var ret []ColorStopInput
+		var ret []ColorStop
 		return ret
 	}
 
@@ -150,7 +150,7 @@ func (o *ColorGradientRequest) GetStops() []ColorStopInput {
 
 // GetStopsOk returns a tuple with the Stops field value
 // and a boolean to check if the value has been set.
-func (o *ColorGradientRequest) GetStopsOk() ([]ColorStopInput, bool) {
+func (o *ColorGradientRequest) GetStopsOk() ([]ColorStop, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -158,7 +158,7 @@ func (o *ColorGradientRequest) GetStopsOk() ([]ColorStopInput, bool) {
 }
 
 // SetStops sets field value
-func (o *ColorGradientRequest) SetStops(v []ColorStopInput) {
+func (o *ColorGradientRequest) SetStops(v []ColorStop) {
 	o.Stops = v
 }
 

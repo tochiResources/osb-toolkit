@@ -644,7 +644,7 @@ public abstract class Sprite : IDisposable
     /// </summary>
     /// <param name="ExportSettings">Optional writer/export settings.</param>
     /// <returns>The sprite's `.osb` text</returns>
-    public string WriteOsb(Model.ExportSettingsInput ExportSettings) =>
+    public string WriteOsb(Model.ExportSettings ExportSettings) =>
         this.WriteOsb(new SpriteWriteOsbOptions { ExportSettings = ExportSettings });
 
     /// <summary>

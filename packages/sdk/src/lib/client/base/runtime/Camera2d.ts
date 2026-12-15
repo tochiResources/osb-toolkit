@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../runtime';
 import type { Camera2dAPI } from '../../../api/Camera2dAPI';
-import type { Camera2dInput } from '../../../models/Camera2dInput';
+import type { Camera2d as Camera2dModel } from '../../../models/Camera2d';
 import type { Camera2dState } from '../../../models/Camera2dState';
 import type { Camera2dStateOptions } from '../../options';
 import { isCamera2dStateOptions } from '../../options';
@@ -24,7 +24,7 @@ export class Camera2d {
      *
      * @returns A new 2D camera value
      */
-    static async create(): Promise<Camera2dInput> {
+    static async create(): Promise<Camera2dModel> {
         return this.api.create();
     }
 
@@ -36,7 +36,7 @@ export class Camera2d {
      *
      * @returns The sampled 2D camera
      */
-    static async stateAt(camera: Camera2dInput, time: number): Promise<Camera2dState>;
+    static async stateAt(camera: Camera2dModel, time: number): Promise<Camera2dState>;
     /**
      * Sample a 2D camera's position, zoom and rotation at a time.
      *
@@ -52,7 +52,7 @@ export class Camera2d {
      *
      * @returns The sampled 2D camera
      */
-    static async stateAt(optionsOrCamera?: Camera2dStateOptions | Camera2dInput, time?: number): Promise<Camera2dState> {
+    static async stateAt(optionsOrCamera?: Camera2dStateOptions | Camera2dModel, time?: number): Promise<Camera2dState> {
         const options: Camera2dStateOptions = isCamera2dStateOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, time: time } as Camera2dStateOptions);

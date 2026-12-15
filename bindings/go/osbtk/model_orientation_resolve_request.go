@@ -22,9 +22,9 @@ var _ MappedNullable = &OrientationResolveRequest{}
 // OrientationResolveRequest Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 type OrientationResolveRequest struct {
 	// The projected sprite context.
-	Context ProjectionContextInput `json:"context"`
+	Context ProjectionContext `json:"context"`
 	// The orientation algorithm.
-	Orientation SpriteOrientationInput `json:"orientation"`
+	Orientation SpriteOrientation `json:"orientation"`
 }
 
 type _OrientationResolveRequest OrientationResolveRequest
@@ -33,7 +33,7 @@ type _OrientationResolveRequest OrientationResolveRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewOrientationResolveRequest(context ProjectionContextInput, orientation SpriteOrientationInput) *OrientationResolveRequest {
+func NewOrientationResolveRequest(context ProjectionContext, orientation SpriteOrientation) *OrientationResolveRequest {
 	this := OrientationResolveRequest{}
 	this.Context = context
 	this.Orientation = orientation
@@ -49,9 +49,9 @@ func NewOrientationResolveRequestWithDefaults() *OrientationResolveRequest {
 }
 
 // GetContext returns the Context field value
-func (o *OrientationResolveRequest) GetContext() ProjectionContextInput {
+func (o *OrientationResolveRequest) GetContext() ProjectionContext {
 	if o == nil {
-		var ret ProjectionContextInput
+		var ret ProjectionContext
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *OrientationResolveRequest) GetContext() ProjectionContextInput {
 
 // GetContextOk returns a tuple with the Context field value
 // and a boolean to check if the value has been set.
-func (o *OrientationResolveRequest) GetContextOk() (*ProjectionContextInput, bool) {
+func (o *OrientationResolveRequest) GetContextOk() (*ProjectionContext, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,14 +68,14 @@ func (o *OrientationResolveRequest) GetContextOk() (*ProjectionContextInput, boo
 }
 
 // SetContext sets field value
-func (o *OrientationResolveRequest) SetContext(v ProjectionContextInput) {
+func (o *OrientationResolveRequest) SetContext(v ProjectionContext) {
 	o.Context = v
 }
 
 // GetOrientation returns the Orientation field value
-func (o *OrientationResolveRequest) GetOrientation() SpriteOrientationInput {
+func (o *OrientationResolveRequest) GetOrientation() SpriteOrientation {
 	if o == nil {
-		var ret SpriteOrientationInput
+		var ret SpriteOrientation
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *OrientationResolveRequest) GetOrientation() SpriteOrientationInput {
 
 // GetOrientationOk returns a tuple with the Orientation field value
 // and a boolean to check if the value has been set.
-func (o *OrientationResolveRequest) GetOrientationOk() (*SpriteOrientationInput, bool) {
+func (o *OrientationResolveRequest) GetOrientationOk() (*SpriteOrientation, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *OrientationResolveRequest) GetOrientationOk() (*SpriteOrientationInput,
 }
 
 // SetOrientation sets field value
-func (o *OrientationResolveRequest) SetOrientation(v SpriteOrientationInput) {
+func (o *OrientationResolveRequest) SetOrientation(v SpriteOrientation) {
 	o.Orientation = v
 }
 

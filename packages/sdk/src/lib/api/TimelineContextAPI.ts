@@ -19,6 +19,11 @@ import {
     OptionalBeatmapResultToJSON,
 } from '../models/OptionalBeatmapResult';
 import {
+    type TimelineContext,
+    TimelineContextFromJSON,
+    TimelineContextToJSON,
+} from '../models/TimelineContext';
+import {
     type TimelineContextAddCameraRequest,
     TimelineContextAddCameraRequestFromJSON,
     TimelineContextAddCameraRequestToJSON,
@@ -48,11 +53,6 @@ import {
     TimelineContextInfoFromJSON,
     TimelineContextInfoToJSON,
 } from '../models/TimelineContextInfo';
-import {
-    type TimelineContextInput,
-    TimelineContextInputFromJSON,
-    TimelineContextInputToJSON,
-} from '../models/TimelineContextInput';
 import {
     type TimelineContextRequest,
     TimelineContextRequestFromJSON,
@@ -224,18 +224,18 @@ export class TimelineContextAPI extends runtime.BaseAPI {
      * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
      * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
      */
-    protected async _addCameraRaw(requestParameters: ApiTimelineContextAPIAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInput>> {
+    protected async _addCameraRaw(requestParameters: ApiTimelineContextAPIAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
         const requestOptions = await this._addCameraRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
     }
 
     /**
      * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
      * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
      */
-    async addCamera(timelineContextAddCameraRequest: TimelineContextAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInput> {
+    async addCamera(timelineContextAddCameraRequest: TimelineContextAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
         const response = await this._addCameraRaw({ timelineContextAddCameraRequest: timelineContextAddCameraRequest }, initOverrides);
         return await response.value();
     }
@@ -273,18 +273,18 @@ export class TimelineContextAPI extends runtime.BaseAPI {
      * Add a scene to a timeline context; scenes may belong to worlds and timelines.
      * Add a scene to a timeline context; scenes may belong to worlds and timelines.
      */
-    protected async _addSceneRaw(requestParameters: ApiTimelineContextAPIAddSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInput>> {
+    protected async _addSceneRaw(requestParameters: ApiTimelineContextAPIAddSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
         const requestOptions = await this._addSceneRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
     }
 
     /**
      * Add a scene to a timeline context; scenes may belong to worlds and timelines.
      * Add a scene to a timeline context; scenes may belong to worlds and timelines.
      */
-    async addScene(timelineContextAddSceneRequest: TimelineContextAddSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInput> {
+    async addScene(timelineContextAddSceneRequest: TimelineContextAddSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
         const response = await this._addSceneRaw({ timelineContextAddSceneRequest: timelineContextAddSceneRequest }, initOverrides);
         return await response.value();
     }
@@ -322,18 +322,18 @@ export class TimelineContextAPI extends runtime.BaseAPI {
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      */
-    protected async _assignDifficultyRaw(requestParameters: ApiTimelineContextAPIAssignDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInput>> {
+    protected async _assignDifficultyRaw(requestParameters: ApiTimelineContextAPIAssignDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
         const requestOptions = await this._assignDifficultyRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
     }
 
     /**
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      */
-    async assignDifficulty(timelineContextAssignDifficultyRequest: TimelineContextAssignDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInput> {
+    async assignDifficulty(timelineContextAssignDifficultyRequest: TimelineContextAssignDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
         const response = await this._assignDifficultyRaw({ timelineContextAssignDifficultyRequest: timelineContextAssignDifficultyRequest }, initOverrides);
         return await response.value();
     }
@@ -371,18 +371,18 @@ export class TimelineContextAPI extends runtime.BaseAPI {
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      */
-    protected async _assignMapsetRaw(requestParameters: ApiTimelineContextAPIAssignMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInput>> {
+    protected async _assignMapsetRaw(requestParameters: ApiTimelineContextAPIAssignMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
         const requestOptions = await this._assignMapsetRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
     }
 
     /**
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      */
-    async assignMapset(timelineContextAssignMapsetRequest: TimelineContextAssignMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInput> {
+    async assignMapset(timelineContextAssignMapsetRequest: TimelineContextAssignMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
         const response = await this._assignMapsetRaw({ timelineContextAssignMapsetRequest: timelineContextAssignMapsetRequest }, initOverrides);
         return await response.value();
     }
@@ -469,18 +469,18 @@ export class TimelineContextAPI extends runtime.BaseAPI {
      * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
      * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
      */
-    protected async _createRaw(requestParameters: ApiTimelineContextAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInput>> {
+    protected async _createRaw(requestParameters: ApiTimelineContextAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
     }
 
     /**
      * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
      * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
      */
-    async create(timelineContextCreateRequest: TimelineContextCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInput> {
+    async create(timelineContextCreateRequest: TimelineContextCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
         const response = await this._createRaw({ timelineContextCreateRequest: timelineContextCreateRequest }, initOverrides);
         return await response.value();
     }
@@ -518,18 +518,18 @@ export class TimelineContextAPI extends runtime.BaseAPI {
      * Switch a timeline\'s active .osu difficulty by name.
      * Switch a timeline\'s active .osu difficulty by name.
      */
-    protected async _selectDifficultyRaw(requestParameters: ApiTimelineContextAPISelectDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInput>> {
+    protected async _selectDifficultyRaw(requestParameters: ApiTimelineContextAPISelectDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
         const requestOptions = await this._selectDifficultyRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
     }
 
     /**
      * Switch a timeline\'s active .osu difficulty by name.
      * Switch a timeline\'s active .osu difficulty by name.
      */
-    async selectDifficulty(timelineContextSelectDifficultyRequest: TimelineContextSelectDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInput> {
+    async selectDifficulty(timelineContextSelectDifficultyRequest: TimelineContextSelectDifficultyRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
         const response = await this._selectDifficultyRaw({ timelineContextSelectDifficultyRequest: timelineContextSelectDifficultyRequest }, initOverrides);
         return await response.value();
     }
@@ -567,18 +567,18 @@ export class TimelineContextAPI extends runtime.BaseAPI {
      * Switch a timeline\'s active mapset by name.
      * Switch a timeline\'s active mapset by name.
      */
-    protected async _selectMapsetRaw(requestParameters: ApiTimelineContextAPISelectMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContextInput>> {
+    protected async _selectMapsetRaw(requestParameters: ApiTimelineContextAPISelectMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
         const requestOptions = await this._selectMapsetRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
     }
 
     /**
      * Switch a timeline\'s active mapset by name.
      * Switch a timeline\'s active mapset by name.
      */
-    async selectMapset(timelineContextSelectMapsetRequest: TimelineContextSelectMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContextInput> {
+    async selectMapset(timelineContextSelectMapsetRequest: TimelineContextSelectMapsetRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
         const response = await this._selectMapsetRaw({ timelineContextSelectMapsetRequest: timelineContextSelectMapsetRequest }, initOverrides);
         return await response.value();
     }

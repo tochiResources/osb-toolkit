@@ -34,7 +34,7 @@ func main() {
 			panic(err)
 		}
 
-		loaded, _, err := sb.LoadBeatmap(ctx, options.TextOptions{Text: shared.OSU})
+		loaded, _, err := sb.LoadBeatmap(ctx, options.TextRequestOptions{Text: shared.OSU})
 		if err != nil {
 			panic(err)
 		}

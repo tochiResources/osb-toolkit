@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { TimelineContextInput } from './TimelineContextInput';
+import type { TimelineContext } from './TimelineContext';
 import {
-    TimelineContextInputFromJSON,
-    TimelineContextInputFromJSONTyped,
-    TimelineContextInputToJSON,
-    TimelineContextInputToJSONTyped,
-} from './TimelineContextInput';
+    TimelineContextFromJSON,
+    TimelineContextFromJSONTyped,
+    TimelineContextToJSON,
+    TimelineContextToJSONTyped,
+} from './TimelineContext';
 
 /**
  * Wire request for `TimelineContext.selectMapset` with its payload fields.
@@ -34,7 +34,7 @@ export interface TimelineContextSelectMapsetRequest {
     /**
      * The timeline to update.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /**
@@ -63,7 +63,7 @@ export function TimelineContextSelectMapsetRequestFromJSONTyped(json: any, ignor
     return {
         
         'name': json['name'],
-        'timeline': TimelineContextInputFromJSON(json['timeline']),
+        'timeline': TimelineContextFromJSON(json['timeline']),
     };
 }
 
@@ -85,7 +85,7 @@ export function TimelineContextSelectMapsetRequestToJSONTyped(value?: TimelineCo
     return {
         
         'name': value['name'],
-        'timeline': TimelineContextInputToJSON(value['timeline']),
+        'timeline': TimelineContextToJSON(value['timeline']),
     };
 }
 

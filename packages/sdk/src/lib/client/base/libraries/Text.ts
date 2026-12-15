@@ -1,9 +1,9 @@
 import type { Configuration } from '../../../runtime';
 import type { TextAPI } from '../../../api/TextAPI';
-import type { GlyphAtlasInput } from '../../../models/GlyphAtlasInput';
-import type { Node3dInput } from '../../../models/Node3dInput';
+import type { GlyphAtlas } from '../../../models/GlyphAtlas';
+import type { Node3d } from '../../../models/Node3d';
 import type { TextLayoutResult } from '../../../models/TextLayoutResult';
-import type { TextOptionsInput } from '../../../models/TextOptionsInput';
+import type { TextOptions } from '../../../models/TextOptions';
 import type { TextLayoutOptions } from '../../options';
 import { isTextLayoutOptions } from '../../options';
 
@@ -29,7 +29,7 @@ export class Text {
      *
      * @returns The laid-out glyphs
      */
-    static async layout(atlas: GlyphAtlasInput, text: string): Promise<TextLayoutResult>;
+    static async layout(atlas: GlyphAtlas, text: string): Promise<TextLayoutResult>;
     /**
      * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
@@ -39,7 +39,7 @@ export class Text {
      *
      * @returns The laid-out glyphs
      */
-    static async layout(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): Promise<TextLayoutResult>;
+    static async layout(atlas: GlyphAtlas, text: string, layoutOptions: TextOptions): Promise<TextLayoutResult>;
     /**
      * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
@@ -55,7 +55,7 @@ export class Text {
      *
      * @returns The laid-out glyphs
      */
-    static async layout(optionsOrAtlas?: TextLayoutOptions | GlyphAtlasInput, text?: string, layoutOptions?: TextOptionsInput): Promise<TextLayoutResult> {
+    static async layout(optionsOrAtlas?: TextLayoutOptions | GlyphAtlas, text?: string, layoutOptions?: TextOptions): Promise<TextLayoutResult> {
         const options: TextLayoutOptions = isTextLayoutOptions(optionsOrAtlas)
             ? optionsOrAtlas
             : ({ atlas: optionsOrAtlas, text: text, layoutOptions: layoutOptions } as TextLayoutOptions);
@@ -70,7 +70,7 @@ export class Text {
      *
      * @returns A text node ready for a scene
      */
-    static async plane(atlas: GlyphAtlasInput, text: string): Promise<Node3dInput>;
+    static async plane(atlas: GlyphAtlas, text: string): Promise<Node3d>;
     /**
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
@@ -80,7 +80,7 @@ export class Text {
      *
      * @returns A text node ready for a scene
      */
-    static async plane(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): Promise<Node3dInput>;
+    static async plane(atlas: GlyphAtlas, text: string, layoutOptions: TextOptions): Promise<Node3d>;
     /**
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
@@ -88,7 +88,7 @@ export class Text {
      *
      * @returns A text node ready for a scene
      */
-    static async plane(options: TextLayoutOptions): Promise<Node3dInput>;
+    static async plane(options: TextLayoutOptions): Promise<Node3d>;
     /**
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
@@ -96,7 +96,7 @@ export class Text {
      *
      * @returns A text node ready for a scene
      */
-    static async plane(optionsOrAtlas?: TextLayoutOptions | GlyphAtlasInput, text?: string, layoutOptions?: TextOptionsInput): Promise<Node3dInput> {
+    static async plane(optionsOrAtlas?: TextLayoutOptions | GlyphAtlas, text?: string, layoutOptions?: TextOptions): Promise<Node3d> {
         const options: TextLayoutOptions = isTextLayoutOptions(optionsOrAtlas)
             ? optionsOrAtlas
             : ({ atlas: optionsOrAtlas, text: text, layoutOptions: layoutOptions } as TextLayoutOptions);

@@ -47,7 +47,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="kind">Optionally create an initial empty scene of this dimension in the world..</param>
         /// <param name="name">An optional label for the world..</param>
         /// <param name="space">The world space configuration..</param>
-        public WorldCreateRequest(SceneKind? kind = default, string name = default, WorldSpaceInput space = default)
+        public WorldCreateRequest(SceneKind? kind = default, string name = default, WorldSpace space = default)
         {
             this.Kind = kind;
             this.Name = name;
@@ -66,7 +66,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The world space configuration.</value>
         [DataMember(Name = "space", EmitDefaultValue = true)]
-        public WorldSpaceInput Space { get; set; }
+        public WorldSpace Space { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

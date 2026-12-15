@@ -21,7 +21,7 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Scene2dInput;
+import moe.tochi.osbtk.model.Scene2d;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -55,12 +55,12 @@ public class Scene2dGenerateRequest {
   public static final String SERIALIZED_NAME_INPUT = "input";
   @SerializedName(SERIALIZED_NAME_INPUT)
   @javax.annotation.Nonnull
-  private Scene2dInput input;
+  private Scene2d input;
 
   public Scene2dGenerateRequest() {
   }
 
-  public Scene2dGenerateRequest input(@javax.annotation.Nonnull Scene2dInput input) {
+  public Scene2dGenerateRequest input(@javax.annotation.Nonnull Scene2d input) {
     this.input = input;
     return this;
   }
@@ -70,11 +70,11 @@ public class Scene2dGenerateRequest {
    * @return input
    */
   @javax.annotation.Nonnull
-  public Scene2dInput getInput() {
+  public Scene2d getInput() {
     return input;
   }
 
-  public void setInput(@javax.annotation.Nonnull Scene2dInput input) {
+  public void setInput(@javax.annotation.Nonnull Scene2d input) {
     this.input = input;
   }
 
@@ -155,7 +155,7 @@ public class Scene2dGenerateRequest {
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the required field `input`
-      Scene2dInput.validateJsonElement(jsonObj.get("input"));
+      Scene2d.validateJsonElement(jsonObj.get("input"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

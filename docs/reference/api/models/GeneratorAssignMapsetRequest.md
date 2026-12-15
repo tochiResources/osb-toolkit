@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **mapset** | [**MapsetInput**](MapsetInput.md) | The mapset to assign. | [default to null] |
+| **mapset** | [**Mapset**](Mapset.md) | The mapset to assign. | [default to null] |
 | **select** | **Boolean** | Whether to activate the mapset (default &#x60;true&#x60;). | [optional] [default to null] |
 | **timeline** | **Integer** | The target timeline index (defaults to the active timeline). | [optional] [default to null] |
 

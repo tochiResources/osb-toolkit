@@ -45,7 +45,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="difficulty">The difficulty name (&#x60;.osu&#x60; &#x60;version&#x60;) to activate. (required).</param>
         /// <param name="mapset">The mapset name (defaults to the active mapset)..</param>
         /// <param name="timeline">The timeline to update. (required).</param>
-        public TimelineContextSelectDifficultyRequest(string difficulty = default, string mapset = default, TimelineContextInput timeline = default)
+        public TimelineContextSelectDifficultyRequest(string difficulty = default, string mapset = default, TimelineContext timeline = default)
         {
             // to ensure "difficulty" is required (not null)
             if (difficulty == null)
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The timeline to update.</value>
         [DataMember(Name = "timeline", IsRequired = true, EmitDefaultValue = true)]
-        public TimelineContextInput Timeline { get; set; }
+        public TimelineContext Timeline { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Scene3dInput } from './Scene3dInput';
+import type { Scene3d } from './Scene3d';
 import {
-    Scene3dInputFromJSON,
-    Scene3dInputFromJSONTyped,
-    Scene3dInputToJSON,
-    Scene3dInputToJSONTyped,
-} from './Scene3dInput';
+    Scene3dFromJSON,
+    Scene3dFromJSONTyped,
+    Scene3dToJSON,
+    Scene3dToJSONTyped,
+} from './Scene3d';
 
 /**
  * A `Scene3d.timeRange` request: read a scene's keyframed span.
@@ -30,7 +30,7 @@ export interface Scene3dTimeRangeRequest {
     /**
      * The scene to inspect.
      */
-    scene: Scene3dInput;
+    scene: Scene3d;
 }
 
 /**
@@ -57,7 +57,7 @@ export function Scene3dTimeRangeRequestFromJSONTyped(json: any, ignoreDiscrimina
     }
     return {
         
-        'scene': Scene3dInputFromJSON(json['scene']),
+        'scene': Scene3dFromJSON(json['scene']),
     };
 }
 
@@ -78,7 +78,7 @@ export function Scene3dTimeRangeRequestToJSONTyped(value?: Scene3dTimeRangeReque
 
     return {
         
-        'scene': Scene3dInputToJSON(value['scene']),
+        'scene': Scene3dToJSON(value['scene']),
     };
 }
 

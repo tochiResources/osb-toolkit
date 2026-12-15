@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import moe.tochi.osbtk.model.SceneInput;
+import moe.tochi.osbtk.model.Scene;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -62,7 +62,7 @@ public class SceneListResult {
   public static final String SERIALIZED_NAME_SCENES = "scenes";
   @SerializedName(SERIALIZED_NAME_SCENES)
   @javax.annotation.Nonnull
-  private List<SceneInput> scenes = new ArrayList<>();
+  private List<Scene> scenes = new ArrayList<>();
 
   public SceneListResult() {
   }
@@ -87,12 +87,12 @@ public class SceneListResult {
   }
 
 
-  public SceneListResult scenes(@javax.annotation.Nonnull List<SceneInput> scenes) {
+  public SceneListResult scenes(@javax.annotation.Nonnull List<Scene> scenes) {
     this.scenes = scenes;
     return this;
   }
 
-  public SceneListResult addScenesItem(SceneInput scenesItem) {
+  public SceneListResult addScenesItem(Scene scenesItem) {
     if (this.scenes == null) {
       this.scenes = new ArrayList<>();
     }
@@ -105,11 +105,11 @@ public class SceneListResult {
    * @return scenes
    */
   @javax.annotation.Nonnull
-  public List<SceneInput> getScenes() {
+  public List<Scene> getScenes() {
     return scenes;
   }
 
-  public void setScenes(@javax.annotation.Nonnull List<SceneInput> scenes) {
+  public void setScenes(@javax.annotation.Nonnull List<Scene> scenes) {
     this.scenes = scenes;
   }
 
@@ -198,7 +198,7 @@ public class SceneListResult {
         JsonArray jsonArrayscenes = jsonObj.getAsJsonArray("scenes");
         // validate the required field `scenes` (array)
         for (int i = 0; i < jsonArrayscenes.size(); i++) {
-          SceneInput.validateJsonElement(jsonArrayscenes.get(i));
+          Scene.validateJsonElement(jsonArrayscenes.get(i));
         }
       }
   }

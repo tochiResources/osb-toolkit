@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Camera2dInput } from './Camera2dInput';
+import type { Camera2d } from './Camera2d';
 import {
-    Camera2dInputFromJSON,
-    Camera2dInputFromJSONTyped,
-    Camera2dInputToJSON,
-    Camera2dInputToJSONTyped,
-} from './Camera2dInput';
-import type { Camera3dInput } from './Camera3dInput';
+    Camera2dFromJSON,
+    Camera2dFromJSONTyped,
+    Camera2dToJSON,
+    Camera2dToJSONTyped,
+} from './Camera2d';
+import type { Camera3d } from './Camera3d';
 import {
-    Camera3dInputFromJSON,
-    Camera3dInputFromJSONTyped,
-    Camera3dInputToJSON,
-    Camera3dInputToJSONTyped,
-} from './Camera3dInput';
+    Camera3dFromJSON,
+    Camera3dFromJSONTyped,
+    Camera3dToJSON,
+    Camera3dToJSONTyped,
+} from './Camera3d';
 
 /**
  * A 2D-or-3D camera value returned by the common generator factories.
@@ -37,11 +37,11 @@ export interface SceneCameraValue {
     /**
      * A 2D camera.
      */
-    camera2d?: Camera2dInput | null;
+    camera2d?: Camera2d | null;
     /**
      * A 3D camera.
      */
-    camera3d?: Camera3dInput | null;
+    camera3d?: Camera3d | null;
 }
 
 /**
@@ -67,8 +67,8 @@ export function SceneCameraValueFromJSONTyped(json: any, ignoreDiscriminator: bo
     }
     return {
         
-        'camera2d': json['camera2d'] === undefined ? undefined : json['camera2d'] === null ? null : Camera2dInputFromJSON(json['camera2d']),
-        'camera3d': json['camera3d'] === undefined ? undefined : json['camera3d'] === null ? null : Camera3dInputFromJSON(json['camera3d']),
+        'camera2d': json['camera2d'] === undefined ? undefined : json['camera2d'] === null ? null : Camera2dFromJSON(json['camera2d']),
+        'camera3d': json['camera3d'] === undefined ? undefined : json['camera3d'] === null ? null : Camera3dFromJSON(json['camera3d']),
     };
 }
 
@@ -89,8 +89,8 @@ export function SceneCameraValueToJSONTyped(value?: SceneCameraValue | null, ign
 
     return {
         
-        'camera2d': Camera2dInputToJSON(value['camera2d']),
-        'camera3d': Camera3dInputToJSON(value['camera3d']),
+        'camera2d': Camera2dToJSON(value['camera2d']),
+        'camera3d': Camera3dToJSON(value['camera3d']),
     };
 }
 

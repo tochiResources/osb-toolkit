@@ -24,12 +24,12 @@ pub struct WorldTimeRequest {
     pub time: Option<Option<f64>>,
     /// The world to inspect.
     #[serde(rename = "world")]
-    pub world: Box<models::WorldInput>,
+    pub world: Box<models::World>,
 }
 
 impl WorldTimeRequest {
     /// A world active-selection query at a time.
-    pub fn new(world: models::WorldInput) -> WorldTimeRequest {
+    pub fn new(world: models::World) -> WorldTimeRequest {
         WorldTimeRequest {
             time: None,
             world: Box::new(world),

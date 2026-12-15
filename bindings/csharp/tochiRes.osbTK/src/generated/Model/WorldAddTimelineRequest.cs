@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="timeline">The timeline to add. (required).</param>
         /// <param name="world">The world to update. (required).</param>
-        public WorldAddTimelineRequest(TimelineContextInput timeline = default, WorldInput world = default)
+        public WorldAddTimelineRequest(TimelineContext timeline = default, World world = default)
         {
             // to ensure "timeline" is required (not null)
             if (timeline == null)
@@ -65,14 +65,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The timeline to add.</value>
         [DataMember(Name = "timeline", IsRequired = true, EmitDefaultValue = true)]
-        public TimelineContextInput Timeline { get; set; }
+        public TimelineContext Timeline { get; set; }
 
         /// <summary>
         /// The world to update.
         /// </summary>
         /// <value>The world to update.</value>
         [DataMember(Name = "world", IsRequired = true, EmitDefaultValue = true)]
-        public WorldInput World { get; set; }
+        public World World { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

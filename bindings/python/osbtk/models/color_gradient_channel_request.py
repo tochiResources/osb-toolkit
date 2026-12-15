@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing_extensions import Annotated
-from osbtk.models.color_stop_input import ColorStopInput
+from osbtk.models.color_stop import ColorStop
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -34,7 +34,7 @@ class ColorGradientChannelRequest(BaseModel):
     repeat: Optional[StrictBool] = Field(default=None, description="Whether the gradient repeats.")
     space: Optional[StrictStr] = Field(default=None, description="The color space (default `rgb`).")
     start: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The range start.")
-    stops: List[ColorStopInput] = Field(description="The gradient stops.")
+    stops: List[ColorStop] = Field(description="The gradient stops.")
     __properties: ClassVar[List[str]] = ["count", "end", "repeat", "space", "start", "stops"]
 
     model_config = ConfigDict(
@@ -124,7 +124,7 @@ class ColorGradientChannelRequest(BaseModel):
             "repeat": obj.get("repeat"),
             "space": obj.get("space"),
             "start": obj.get("start"),
-            "stops": [ColorStopInput.from_dict(_item) for _item in obj["stops"]] if obj.get("stops") is not None else None
+            "stops": [ColorStop.from_dict(_item) for _item in obj["stops"]] if obj.get("stops") is not None else None
         })
         return _obj
 

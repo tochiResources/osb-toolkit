@@ -64,7 +64,7 @@ public static class ExampleHelpers
 
     public static Matrix4 Identity => new([1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]);
 
-    public static ProjectionContextInput CameraContext() =>
+    public static ProjectionContext CameraContext() =>
         new(
             camera: new Camera3dState(
                 aspectRatio: 1,

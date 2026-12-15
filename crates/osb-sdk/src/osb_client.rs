@@ -544,17 +544,6 @@ pub struct Node3dCreateOptions {
     pub name: Option<String>,
 }
 
-/// An `.osb` optimization request.
-#[derive(Clone, Debug)]
-pub struct OptimizeOptions {
-    /// The optimization options.
-    pub options: models::OptimizeOptionsInput,
-    /// The `.osb` storyboard text.
-    pub text: String,
-    /// Optional writer/export settings for the optimized `.osb` text.
-    pub export_settings: Option<models::ExportSettingsInput>,
-}
-
 /// An `.osu` optimization request.
 #[derive(Clone, Debug)]
 pub struct OptimizeOsuOptions {
@@ -562,15 +551,26 @@ pub struct OptimizeOsuOptions {
     pub text: String,
 }
 
+/// An `.osb` optimization request.
+#[derive(Clone, Debug)]
+pub struct OptimizeRequestOptions {
+    /// The optimization options.
+    pub options: models::OptimizeOptions,
+    /// The `.osb` storyboard text.
+    pub text: String,
+    /// Optional writer/export settings for the optimized `.osb` text.
+    pub export_settings: Option<models::ExportSettings>,
+}
+
 /// A live-model optimization/export request.
 #[derive(Clone, Debug)]
 pub struct OptimizeStoryboardOptions {
     /// The optimization options.
-    pub options: models::OptimizeOptionsInput,
+    pub options: models::OptimizeOptions,
     /// The storyboard model (`Generator.storyboard` shape).
     pub storyboard: models::Storyboard,
     /// Optional writer/export settings for the optimized `.osb` text.
-    pub export_settings: Option<models::ExportSettingsInput>,
+    pub export_settings: Option<models::ExportSettings>,
 }
 
 /// An `.osz` export request.
@@ -635,16 +635,16 @@ pub struct SampleExcludeOptions {
 #[derive(Clone, Debug)]
 pub struct SampleWriteOsbOptions {
     /// Optional writer/export settings.
-    pub export_settings: Option<models::ExportSettingsInput>,
+    pub export_settings: Option<models::ExportSettings>,
 }
 
 /// A `Scene2d.addChild` request: append a node to a scene's root.
 #[derive(Clone, Debug)]
 pub struct Scene2dAddChildOptions {
     /// The node to append.
-    pub child: models::Node2dInput,
+    pub child: models::Node2d,
     /// The scene to update.
-    pub scene: models::Scene2dInput,
+    pub scene: models::Scene2d,
 }
 
 /// A `Scene2d.createNode` request: an empty group node.
@@ -660,37 +660,37 @@ pub struct Scene2dCreateNodeOptions {
 #[derive(Clone, Debug)]
 pub struct Scene2dGenerateOptions {
     /// The 2D scene.
-    pub input: models::Scene2dInput,
+    pub input: models::Scene2d,
 }
 
 /// A `Scene2d.timeRange` request: read a scene's keyframed span.
 #[derive(Clone, Debug)]
 pub struct Scene2dTimeRangeOptions {
     /// The scene to inspect.
-    pub scene: models::Scene2dInput,
+    pub scene: models::Scene2d,
 }
 
 /// A `Scene3d.addChild` request: append a node to a scene's root list.
 #[derive(Clone, Debug)]
 pub struct Scene3dAddChildOptions {
     /// The node to append.
-    pub child: models::Node3dInput,
+    pub child: models::Node3d,
     /// The scene to update.
-    pub scene: models::Scene3dInput,
+    pub scene: models::Scene3d,
 }
 
 /// A `Scene3d.generate` request: a plain 3D scene.
 #[derive(Clone, Debug)]
 pub struct Scene3dGenerateOptions {
     /// The 3D scene.
-    pub input: models::Scene3dInput,
+    pub input: models::Scene3d,
 }
 
 /// A `Scene3d.timeRange` request: read a scene's keyframed span.
 #[derive(Clone, Debug)]
 pub struct Scene3dTimeRangeOptions {
     /// The scene to inspect.
-    pub scene: models::Scene3dInput,
+    pub scene: models::Scene3d,
 }
 
 /// A Douglas-Peucker simplification request.
@@ -775,7 +775,7 @@ pub struct StrokeOptions {
 
 /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
 #[derive(Clone, Debug)]
-pub struct TextOptions {
+pub struct TextRequestOptions {
     /// The text payload.
     pub text: String,
 }
@@ -958,12 +958,12 @@ impl Parsing {
     }
 
     /// Parse .osb storyboard text into a sprite-count summary.
-    pub fn parse_osb(options: TextOptions) -> Result<models::ParseOsbResult, Error> {
+    pub fn parse_osb(options: TextRequestOptions) -> Result<models::ParseOsbResult, Error> {
         crate::Client::parse_osb(&options.text)
     }
 
     /// Parse .osu beatmap text into the typed beatmap model.
-    pub fn parse_osu(options: TextOptions) -> Result<models::Beatmap, Error> {
+    pub fn parse_osu(options: TextRequestOptions) -> Result<models::Beatmap, Error> {
         crate::Client::parse_beatmap(&options.text)
     }
 
@@ -978,12 +978,12 @@ pub struct Diagnostics;
 
 impl Diagnostics {
     /// Diagnose .osb storyboard text for parse and authoring issues.
-    pub fn diagnose_osb(options: TextOptions) -> Result<models::DiagnosticReport, Error> {
+    pub fn diagnose_osb(options: TextRequestOptions) -> Result<models::DiagnosticReport, Error> {
         crate::Client::diagnose_osb(&options.text)
     }
 
     /// Diagnose .osu beatmap text for timing and structure issues.
-    pub fn diagnose_osu(options: TextOptions) -> Result<models::DiagnosticReport, Error> {
+    pub fn diagnose_osu(options: TextRequestOptions) -> Result<models::DiagnosticReport, Error> {
         crate::Client::diagnose_osu(&options.text)
     }
 }
@@ -1116,7 +1116,7 @@ pub struct Optimize;
 
 impl Optimize {
     /// Optimize .osb storyboard text and return the rewritten text with statistics.
-    pub fn optimize_osb(options: OptimizeOptions) -> Result<models::OptimizeResult, Error> {
+    pub fn optimize_osb(options: OptimizeRequestOptions) -> Result<models::OptimizeResult, Error> {
         crate::Client::optimize_osb(&options.text, options.options)
     }
 
@@ -1138,7 +1138,7 @@ pub struct Scene2d;
 
 impl Scene2d {
     /// Append a child node to a 2D scene and return the updated scene.
-    pub fn add_child(options: Scene2dAddChildOptions) -> Result<models::Scene2dInput, Error> {
+    pub fn add_child(options: Scene2dAddChildOptions) -> Result<models::Scene2d, Error> {
         crate::Client::scene2d_add_child(models::Scene2dAddChildRequest {
             child: Box::new(options.child),
             scene: Box::new(options.scene),
@@ -1146,7 +1146,7 @@ impl Scene2d {
     }
 
     /// Create a 2D group node for a scene with an optional layer and name.
-    pub fn create_node(options: Scene2dCreateNodeOptions) -> Result<models::Node2dInput, Error> {
+    pub fn create_node(options: Scene2dCreateNodeOptions) -> Result<models::Node2d, Error> {
         crate::Client::scene2d_create_node(models::Scene2dCreateNodeRequest {
             layer: Some(options.layer),
             name: Some(options.name),
@@ -1173,7 +1173,7 @@ pub struct Scene3d;
 
 impl Scene3d {
     /// Append a child node to a 3D scene and return the updated scene.
-    pub fn add_child(options: Scene3dAddChildOptions) -> Result<models::Scene3dInput, Error> {
+    pub fn add_child(options: Scene3dAddChildOptions) -> Result<models::Scene3d, Error> {
         crate::Client::scene3d_add_child(models::Scene3dAddChildRequest {
             child: Box::new(options.child),
             scene: Box::new(options.scene),
@@ -1181,7 +1181,7 @@ impl Scene3d {
     }
 
     /// Create an empty 3D group node for a scene with optional layer and name.
-    pub fn create_node(options: Node3dCreateOptions) -> Result<models::Node3dInput, Error> {
+    pub fn create_node(options: Node3dCreateOptions) -> Result<models::Node3d, Error> {
         crate::Client::scene3d_create_node(models::Node3dCreateRequest {
             layer: options.layer.map(Some),
             name: options.name.map(Some),
@@ -1208,7 +1208,7 @@ pub struct Line2d;
 
 impl Line2d {
     /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    pub fn create(options: Line2dCreateOptions) -> Result<models::Node2dInput, Error> {
+    pub fn create(options: Line2dCreateOptions) -> Result<models::Node2d, Error> {
         crate::Client::line2d_create(models::Line2dCreateRequest {
             texture_path: options.texture_path,
             origin: options.origin.map(Some),
@@ -1222,7 +1222,7 @@ pub struct Triangle2d;
 
 impl Triangle2d {
     /// Create a 2D triangle node with optional texture, origin and bitmap size.
-    pub fn create(options: Triangle2dCreateOptions) -> Result<models::Node2dInput, Error> {
+    pub fn create(options: Triangle2dCreateOptions) -> Result<models::Node2d, Error> {
         crate::Client::triangle2d_create(models::Triangle2dCreateRequest {
             texture_path: options.texture_path,
             origin: options.origin.map(Some),
@@ -1236,7 +1236,7 @@ pub struct Mesh2d;
 
 impl Mesh2d {
     /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    pub fn create(options: Mesh2dCreateOptions) -> Result<models::Node2dInput, Error> {
+    pub fn create(options: Mesh2dCreateOptions) -> Result<models::Node2d, Error> {
         crate::Client::mesh2d_create(models::Mesh2dCreateRequest {
             name: options.name.map(Some),
             texture_path: options.texture_path.map(Some),
@@ -1434,10 +1434,7 @@ impl Generator {
     }
 
     /// Find a created or scene-contained line node by index or name.
-    pub fn get_line(
-        &mut self,
-        key: impl crate::IntoObjectLookup,
-    ) -> Result<models::Node3dInput, Error> {
+    pub fn get_line(&mut self, key: impl crate::IntoObjectLookup) -> Result<models::Node3d, Error> {
         let lookup = key.into_object_lookup();
         let mut request = json!({ "op": "Generator.getLine" });
         match lookup {
@@ -1448,10 +1445,7 @@ impl Generator {
     }
 
     /// Find a created or scene-contained mesh node by index or name.
-    pub fn get_mesh(
-        &mut self,
-        key: impl crate::IntoObjectLookup,
-    ) -> Result<models::Node3dInput, Error> {
+    pub fn get_mesh(&mut self, key: impl crate::IntoObjectLookup) -> Result<models::Node3d, Error> {
         let lookup = key.into_object_lookup();
         let mut request = json!({ "op": "Generator.getMesh" });
         match lookup {
@@ -1462,10 +1456,7 @@ impl Generator {
     }
 
     /// Find a generator scene by index or name.
-    pub fn get_scene(
-        &mut self,
-        key: impl crate::IntoObjectLookup,
-    ) -> Result<models::SceneInput, Error> {
+    pub fn get_scene(&mut self, key: impl crate::IntoObjectLookup) -> Result<models::Scene, Error> {
         let lookup = key.into_object_lookup();
         let mut request = json!({ "op": "Generator.getScene" });
         match lookup {
@@ -1494,7 +1485,7 @@ impl Generator {
     pub fn get_triangle(
         &mut self,
         key: impl crate::IntoObjectLookup,
-    ) -> Result<models::Node3dInput, Error> {
+    ) -> Result<models::Node3d, Error> {
         let lookup = key.into_object_lookup();
         let mut request = json!({ "op": "Generator.getTriangle" });
         match lookup {
@@ -1505,7 +1496,7 @@ impl Generator {
     }
 
     /// Import .osb storyboard text into the active storyboard and return its sprite count.
-    pub fn import_osb(&mut self, options: TextOptions) -> Result<i32, Error> {
+    pub fn import_osb(&mut self, options: TextRequestOptions) -> Result<i32, Error> {
         let result: models::ImportOsbResult = self
             .sb
             .exec(json!({ "op": "Generator.importOsb", "text": options.text }))?;
@@ -1515,7 +1506,7 @@ impl Generator {
     /// Parse .osu text and make it the active beatmap.
     pub fn load_beatmap(
         &mut self,
-        options: TextOptions,
+        options: TextRequestOptions,
     ) -> Result<models::LoadBeatmapResult, Error> {
         self.sb
             .exec(json!({ "op": "Generator.loadBeatmap", "text": options.text }))

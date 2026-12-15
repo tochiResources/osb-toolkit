@@ -2,7 +2,7 @@ from __future__ import annotations
 
 from ....api.mesh2d_api import Mesh2dAPI
 from ....models.mesh2d_create_request import Mesh2dCreateRequest
-from ....models.node2d_input import Node2dInput
+from ....models.node2d import Node2d
 from ....models.osb_origin import OsbOrigin
 from ...options import Mesh2dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
@@ -24,7 +24,7 @@ class Mesh2d:
 
     @overload
     @classmethod
-    def create(cls) -> Node2dInput:
+    def create(cls) -> Node2d:
         """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Returns:
@@ -34,7 +34,7 @@ class Mesh2d:
 
     @overload
     @classmethod
-    def create(cls, bitmapSize: Optional[List[float]]) -> Node2dInput:
+    def create(cls, bitmapSize: Optional[List[float]]) -> Node2d:
         """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Args:
@@ -47,7 +47,7 @@ class Mesh2d:
 
     @overload
     @classmethod
-    def create(cls, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node2dInput:
+    def create(cls, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node2d:
         """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Args:
@@ -61,7 +61,7 @@ class Mesh2d:
 
     @overload
     @classmethod
-    def create(cls, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[OsbOrigin]) -> Node2dInput:
+    def create(cls, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[OsbOrigin]) -> Node2d:
         """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Args:
@@ -76,7 +76,7 @@ class Mesh2d:
 
     @overload
     @classmethod
-    def create(cls, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[OsbOrigin], texturePath: Optional[str]) -> Node2dInput:
+    def create(cls, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[OsbOrigin], texturePath: Optional[str]) -> Node2d:
         """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Args:
@@ -92,7 +92,7 @@ class Mesh2d:
 
     @overload
     @classmethod
-    def create(cls, options: Mesh2dCreateOptions) -> Node2dInput:
+    def create(cls, options: Mesh2dCreateOptions) -> Node2d:
         """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Args:
@@ -104,7 +104,7 @@ class Mesh2d:
         ...
 
     @classmethod
-    def create(cls, *args: object, **kwargs: object) -> Node2dInput:
+    def create(cls, *args: object, **kwargs: object) -> Node2d:
         """Create a 2D mesh node with optional texture, origin and bitmap size.
 
         Returns:

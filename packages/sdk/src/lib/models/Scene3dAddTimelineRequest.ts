@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { Scene3dInput } from './Scene3dInput';
+import type { TimelineContext } from './TimelineContext';
 import {
-    Scene3dInputFromJSON,
-    Scene3dInputFromJSONTyped,
-    Scene3dInputToJSON,
-    Scene3dInputToJSONTyped,
-} from './Scene3dInput';
-import type { TimelineContextInput } from './TimelineContextInput';
+    TimelineContextFromJSON,
+    TimelineContextFromJSONTyped,
+    TimelineContextToJSON,
+    TimelineContextToJSONTyped,
+} from './TimelineContext';
+import type { Scene3d } from './Scene3d';
 import {
-    TimelineContextInputFromJSON,
-    TimelineContextInputFromJSONTyped,
-    TimelineContextInputToJSON,
-    TimelineContextInputToJSONTyped,
-} from './TimelineContextInput';
+    Scene3dFromJSON,
+    Scene3dFromJSONTyped,
+    Scene3dToJSON,
+    Scene3dToJSONTyped,
+} from './Scene3d';
 
 /**
  * Wire request for `Scene3d.addTimeline` with its payload fields.
@@ -37,11 +37,11 @@ export interface Scene3dAddTimelineRequest {
     /**
      * The scene to update.
      */
-    scene: Scene3dInput;
+    scene: Scene3d;
     /**
      * The timeline to add.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /**
@@ -69,8 +69,8 @@ export function Scene3dAddTimelineRequestFromJSONTyped(json: any, ignoreDiscrimi
     }
     return {
         
-        'scene': Scene3dInputFromJSON(json['scene']),
-        'timeline': TimelineContextInputFromJSON(json['timeline']),
+        'scene': Scene3dFromJSON(json['scene']),
+        'timeline': TimelineContextFromJSON(json['timeline']),
     };
 }
 
@@ -91,8 +91,8 @@ export function Scene3dAddTimelineRequestToJSONTyped(value?: Scene3dAddTimelineR
 
     return {
         
-        'scene': Scene3dInputToJSON(value['scene']),
-        'timeline': TimelineContextInputToJSON(value['timeline']),
+        'scene': Scene3dToJSON(value['scene']),
+        'timeline': TimelineContextToJSON(value['timeline']),
     };
 }
 

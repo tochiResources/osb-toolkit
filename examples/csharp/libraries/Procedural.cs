@@ -50,9 +50,9 @@ public static class Procedural
                             Anchor = [0.5, 0.5],
                             BitmapSize = new Vector2(100, 100),
                             Context = ExampleHelpers.CameraContext(),
-                            Projection = new SpriteProjectionInput(
-                                new SpriteProjectionInputOneOf2(
-                                    mode: SpriteProjectionInputOneOf2.ModeEnum.Grid,
+                            Projection = new SpriteProjection(
+                                new SpriteProjectionOneOf2(
+                                    mode: SpriteProjectionOneOf2.ModeEnum.Grid,
                                     slicesX: 2,
                                     slicesY: 2
                                 )

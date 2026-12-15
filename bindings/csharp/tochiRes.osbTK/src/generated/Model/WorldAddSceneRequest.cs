@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="scene">The scene to add. (required).</param>
         /// <param name="world">The world to update. (required).</param>
-        public WorldAddSceneRequest(SceneInput scene = default, WorldInput world = default)
+        public WorldAddSceneRequest(Scene scene = default, World world = default)
         {
             // to ensure "scene" is required (not null)
             if (scene == null)
@@ -65,14 +65,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The scene to add.</value>
         [DataMember(Name = "scene", IsRequired = true, EmitDefaultValue = true)]
-        public SceneInput Scene { get; set; }
+        public Scene Scene { get; set; }
 
         /// <summary>
         /// The world to update.
         /// </summary>
         /// <value>The world to update.</value>
         [DataMember(Name = "world", IsRequired = true, EmitDefaultValue = true)]
-        public WorldInput World { get; set; }
+        public World World { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

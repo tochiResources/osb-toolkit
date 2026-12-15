@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 from ....api.node2d_api import Node2dAPI
+from ....models.node2d import Node2d
 from ....models.node2d_add_child_request import Node2dAddChildRequest
 from ....models.node2d_create_request import Node2dCreateRequest
-from ....models.node2d_input import Node2dInput
 from ....models.node2d_time_range_request import Node2dTimeRangeRequest
 from ....models.osb_layer import OsbLayer
 from ....models.time_range_result import TimeRangeResult
@@ -27,7 +27,7 @@ class Node2d:
 
     @overload
     @classmethod
-    def add_child(cls, child: Node2dInput, node: Node2dInput) -> Node2dInput:
+    def add_child(cls, child: Node2d, node: Node2d) -> Node2d:
         """Append a child node to a 2D group node and return the updated node.
 
         Args:
@@ -41,7 +41,7 @@ class Node2d:
 
     @overload
     @classmethod
-    def add_child(cls, options: Node2dAddChildOptions) -> Node2dInput:
+    def add_child(cls, options: Node2dAddChildOptions) -> Node2d:
         """Append a child node to a 2D group node and return the updated node.
 
         Args:
@@ -53,7 +53,7 @@ class Node2d:
         ...
 
     @classmethod
-    def add_child(cls, *args: object, **kwargs: object) -> Node2dInput:
+    def add_child(cls, *args: object, **kwargs: object) -> Node2d:
         """Append a child node to a 2D group node and return the updated node.
 
         Returns:
@@ -64,7 +64,7 @@ class Node2d:
 
     @overload
     @classmethod
-    def create(cls) -> Node2dInput:
+    def create(cls) -> Node2d:
         """Create an empty 2D group node with an optional name and layer.
 
         Returns:
@@ -74,7 +74,7 @@ class Node2d:
 
     @overload
     @classmethod
-    def create(cls, layer: Optional[OsbLayer]) -> Node2dInput:
+    def create(cls, layer: Optional[OsbLayer]) -> Node2d:
         """Create an empty 2D group node with an optional name and layer.
 
         Args:
@@ -87,7 +87,7 @@ class Node2d:
 
     @overload
     @classmethod
-    def create(cls, layer: Optional[OsbLayer], name: Optional[str]) -> Node2dInput:
+    def create(cls, layer: Optional[OsbLayer], name: Optional[str]) -> Node2d:
         """Create an empty 2D group node with an optional name and layer.
 
         Args:
@@ -101,7 +101,7 @@ class Node2d:
 
     @overload
     @classmethod
-    def create(cls, options: Node2dCreateOptions) -> Node2dInput:
+    def create(cls, options: Node2dCreateOptions) -> Node2d:
         """Create an empty 2D group node with an optional name and layer.
 
         Args:
@@ -113,7 +113,7 @@ class Node2d:
         ...
 
     @classmethod
-    def create(cls, *args: object, **kwargs: object) -> Node2dInput:
+    def create(cls, *args: object, **kwargs: object) -> Node2d:
         """Create an empty 2D group node with an optional name and layer.
 
         Returns:
@@ -124,7 +124,7 @@ class Node2d:
 
     @overload
     @classmethod
-    def time_range(cls, node: Node2dInput) -> TimeRangeResult:
+    def time_range(cls, node: Node2d) -> TimeRangeResult:
         """Return the 2D node subtree's keyframed time span.
 
         Args:

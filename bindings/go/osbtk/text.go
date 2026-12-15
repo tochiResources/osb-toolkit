@@ -143,7 +143,7 @@ func (r TextAPIPlaneRequest) TextLayoutRequest(textLayoutRequest TextLayoutReque
 	return r
 }
 
-func (r TextAPIPlaneRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r TextAPIPlaneRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.planeExecute(r)
 }
 
@@ -164,13 +164,13 @@ func (a *TextService) Plane(ctx context.Context) TextAPIPlaneRequest {
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *TextService) planeExecute(r TextAPIPlaneRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *TextService) planeExecute(r TextAPIPlaneRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "TextService.Plane")

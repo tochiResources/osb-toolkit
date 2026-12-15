@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="camera">The camera to add. (required).</param>
         /// <param name="scene">The scene to update. (required).</param>
-        public Scene2dAddCameraRequest(Camera2dInput camera = default, Scene2dInput scene = default)
+        public Scene2dAddCameraRequest(Camera2d camera = default, Scene2d scene = default)
         {
             // to ensure "camera" is required (not null)
             if (camera == null)
@@ -65,14 +65,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The camera to add.</value>
         [DataMember(Name = "camera", IsRequired = true, EmitDefaultValue = true)]
-        public Camera2dInput Camera { get; set; }
+        public Camera2d Camera { get; set; }
 
         /// <summary>
         /// The scene to update.
         /// </summary>
         /// <value>The scene to update.</value>
         [DataMember(Name = "scene", IsRequired = true, EmitDefaultValue = true)]
-        public Scene2dInput Scene { get; set; }
+        public Scene2d Scene { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

@@ -2,22 +2,22 @@
 
 use osb_api::mapset::Beatmap as ApiBeatmap;
 use osb_api::math::Vector3;
-use osb_api::scene_ops::{SceneCameraValue, SceneInput, SceneKind};
-use osb_api::storyboarding2d::{Camera2dInput, Scene2dInput};
-use osb_api::storyboarding3d::{BakeOptionsInput, Camera3dInput, Scene3dInput};
+use osb_api::scene_ops::{Scene, SceneCameraValue, SceneKind};
+use osb_api::storyboarding2d::{Camera2d, Scene2d};
+use osb_api::storyboarding3d::{BakeOptions, Camera3d, Scene3d};
 use osb_api::world::{
     ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,
     GeneratorSelectDifficultyRequest, GeneratorSelectMapsetRequest, GeneratorTimelineCreateRequest,
-    GeneratorTimelineInfoRequest, LodSampleResult, MapsetInput, OptionalBeatmapResult,
+    GeneratorTimelineInfoRequest, LodSampleResult, Mapset, OptionalBeatmapResult,
     OptionalWorldResult, Scene2dActiveCameraRequest, Scene2dAddCameraRequest,
     Scene2dAddTimelineRequest, Scene3dActiveCameraRequest, Scene3dAddCameraRequest,
-    Scene3dAddTimelineRequest, SceneListResult, TimelineContextAddCameraRequest,
+    Scene3dAddTimelineRequest, SceneListResult, TimelineContext, TimelineContextAddCameraRequest,
     TimelineContextAddSceneRequest, TimelineContextAssignDifficultyRequest,
     TimelineContextAssignMapsetRequest, TimelineContextCreateRequest, TimelineContextInfo,
-    TimelineContextInput, TimelineContextRequest, TimelineContextSelectDifficultyRequest,
-    TimelineContextSelectMapsetRequest, TimelineContextTimeRequest, WorldAddCameraRequest,
+    TimelineContextRequest, TimelineContextSelectDifficultyRequest,
+    TimelineContextSelectMapsetRequest, TimelineContextTimeRequest, World, WorldAddCameraRequest,
     WorldAddSceneRequest, WorldAddTimelineRequest, WorldCreateRequest, WorldDistanceRequest,
-    WorldDofResult, WorldGenerateRequest, WorldInput, WorldSpaceInput, WorldSpaceResult,
+    WorldDofResult, WorldGenerateRequest, WorldSpace as ApiWorldSpace, WorldSpaceResult,
     WorldTimeRequest,
 };
 use osb_runtime::context::{MapsetContext, TimelineContext as RuntimeTimelineContext};
@@ -90,7 +90,7 @@ pub(crate) fn value_has_active_commands(value: &Value, time: Option<f64>) -> boo
     }
 }
 
-fn timeline_window_active(timeline: &TimelineContextInput, time: Option<f64>) -> bool {
+fn timeline_window_active(timeline: &TimelineContext, time: Option<f64>) -> bool {
     match (timeline.start_time, timeline.end_time, time) {
         (Some(start), Some(end), Some(time)) => time >= start.min(end) && time <= start.max(end),
         (Some(_), Some(_), None) => true,
@@ -98,7 +98,7 @@ fn timeline_window_active(timeline: &TimelineContextInput, time: Option<f64>) ->
     }
 }
 
-fn timeline_has_active_commands(timeline: &TimelineContextInput, time: Option<f64>) -> bool {
+fn timeline_has_active_commands(timeline: &TimelineContext, time: Option<f64>) -> bool {
     if timeline_window_active(timeline, time) {
         return true;
     }
@@ -139,7 +139,7 @@ fn camera_info_at(
     }
 }
 
-fn scene_meta(scene: &SceneInput) -> (Option<i64>, Option<String>, Option<SceneKind>) {
+fn scene_meta(scene: &Scene) -> (Option<i64>, Option<String>, Option<SceneKind>) {
     if let Some(scene2d) = &scene.scene2d {
         (
             scene2d.index,
@@ -157,7 +157,7 @@ fn scene_meta(scene: &SceneInput) -> (Option<i64>, Option<String>, Option<SceneK
     }
 }
 
-fn scene_active_at(scene: &SceneInput, time: Option<f64>) -> bool {
+fn scene_active_at(scene: &Scene, time: Option<f64>) -> bool {
     let value = match (&scene.scene2d, &scene.scene3d) {
         (Some(scene), _) => serde_json::to_value(scene).unwrap_or(Value::Null),
         (_, Some(scene)) => serde_json::to_value(scene).unwrap_or(Value::Null),
@@ -217,7 +217,7 @@ fn pick_active(kind: &str, time: Option<f64>, entries: Vec<ActiveEntry>) -> Acti
 
 // -- world space -------------------------------------------------------------
 
-pub(crate) fn runtime_world_space(space: Option<&WorldSpaceInput>) -> WorldSpace {
+pub(crate) fn runtime_world_space(space: Option<&ApiWorldSpace>) -> WorldSpace {
     let Some(space) = space else {
         return WorldSpace::default();
     };
@@ -256,10 +256,10 @@ pub fn world_space_result(space: &WorldSpace) -> WorldSpaceResult {
     }
 }
 
-fn default_world_input() -> WorldInput {
-    WorldInput {
+fn default_world_input() -> World {
+    World {
         name: None,
-        space: Some(WorldSpaceInput::default()),
+        space: Some(ApiWorldSpace::default()),
         scenes: Vec::new(),
         cameras: Vec::new(),
         timelines: Vec::new(),
@@ -268,22 +268,22 @@ fn default_world_input() -> WorldInput {
     }
 }
 
-fn empty_scene(kind: SceneKind) -> SceneInput {
+fn empty_scene(kind: SceneKind) -> Scene {
     match kind {
-        SceneKind::Scene2d => SceneInput {
-            scene2d: Some(Scene2dInput::default()),
+        SceneKind::Scene2d => Scene {
+            scene2d: Some(Scene2d::default()),
             scene3d: None,
         },
-        SceneKind::Scene3d => SceneInput {
+        SceneKind::Scene3d => Scene {
             scene2d: None,
-            scene3d: Some(Scene3dInput::default()),
+            scene3d: Some(Scene3d::default()),
         },
     }
 }
 
 // -- timeline context conversions / operations --------------------------------
 
-pub(crate) fn runtime_timeline_context(timeline: &TimelineContextInput) -> RuntimeTimelineContext {
+pub(crate) fn runtime_timeline_context(timeline: &TimelineContext) -> RuntimeTimelineContext {
     RuntimeTimelineContext {
         name: timeline.name.clone().unwrap_or_default(),
         index: timeline.index,
@@ -306,7 +306,7 @@ pub(crate) fn runtime_timeline_context(timeline: &TimelineContextInput) -> Runti
     }
 }
 
-pub(crate) fn timeline_active_beatmap(timeline: &TimelineContextInput) -> Option<ApiBeatmap> {
+pub(crate) fn timeline_active_beatmap(timeline: &TimelineContext) -> Option<ApiBeatmap> {
     let mapset = timeline
         .active_mapset
         .as_ref()
@@ -325,7 +325,7 @@ pub(crate) fn timeline_active_beatmap(timeline: &TimelineContextInput) -> Option
 }
 
 pub(crate) fn timeline_context_info_at(
-    timeline: &TimelineContextInput,
+    timeline: &TimelineContext,
     time: Option<f64>,
 ) -> TimelineContextInfo {
     let beatmap = timeline_active_beatmap(timeline);
@@ -349,7 +349,7 @@ pub(crate) fn timeline_context_info_at(
     }
 }
 
-fn assign_mapset(timeline: &mut TimelineContextInput, mapset: MapsetInput, select: bool) {
+fn assign_mapset(timeline: &mut TimelineContext, mapset: Mapset, select: bool) {
     let name = mapset.name.clone();
     match timeline
         .mapsets
@@ -385,7 +385,7 @@ fn assign_mapset(timeline: &mut TimelineContextInput, mapset: MapsetInput, selec
 }
 
 fn assign_difficulty(
-    timeline: &mut TimelineContextInput,
+    timeline: &mut TimelineContext,
     mapset_name: Option<String>,
     beatmap: ApiBeatmap,
     select: bool,
@@ -401,7 +401,7 @@ fn assign_difficulty(
     {
         Some(mapset) => mapset,
         None => {
-            timeline.mapsets.push(MapsetInput {
+            timeline.mapsets.push(Mapset {
                 name: target.clone(),
                 beatmaps: Vec::new(),
             });
@@ -423,7 +423,7 @@ fn assign_difficulty(
     }
 }
 
-fn select_mapset(timeline: &mut TimelineContextInput, name: &str) -> bool {
+fn select_mapset(timeline: &mut TimelineContext, name: &str) -> bool {
     let Some(mapset) = timeline.mapsets.iter().find(|mapset| mapset.name == name) else {
         return false;
     };
@@ -447,7 +447,7 @@ fn select_mapset(timeline: &mut TimelineContextInput, name: &str) -> bool {
 }
 
 fn select_difficulty(
-    timeline: &mut TimelineContextInput,
+    timeline: &mut TimelineContext,
     mapset_name: Option<&str>,
     difficulty: &str,
 ) -> bool {
@@ -473,7 +473,7 @@ fn select_difficulty(
 
 // -- world / scene / timeline operations ------------------------------------
 
-fn validate_node3d(node: &osb_api::storyboarding3d::Node3dInput) -> Result<(), String> {
+fn validate_node3d(node: &osb_api::storyboarding3d::Node3d) -> Result<(), String> {
     if node.is_scene.unwrap_or(false) {
         return Err(
             "a scene node may only be added to a world or timeline; use World.addScene or TimelineContext.addScene"
@@ -492,14 +492,14 @@ fn validate_node3d(node: &osb_api::storyboarding3d::Node3dInput) -> Result<(), S
     Ok(())
 }
 
-fn validate_camera3d(camera: &Camera3dInput) -> Result<(), String> {
+fn validate_camera3d(camera: &Camera3d) -> Result<(), String> {
     for child in &camera.children {
         validate_node3d(child)?;
     }
     Ok(())
 }
 
-fn validate_scene(scene: &SceneInput) -> Result<(), String> {
+fn validate_scene(scene: &Scene) -> Result<(), String> {
     if let Some(scene2d) = &scene.scene2d {
         for timeline in &scene2d.timelines {
             validate_timeline(timeline)?;
@@ -521,7 +521,7 @@ fn validate_scene(scene: &SceneInput) -> Result<(), String> {
     Err("scene input needs scene2d or scene3d".to_string())
 }
 
-fn validate_timeline(timeline: &TimelineContextInput) -> Result<(), String> {
+fn validate_timeline(timeline: &TimelineContext) -> Result<(), String> {
     for camera in &timeline.cameras {
         if let Some(camera3d) = &camera.camera3d {
             validate_camera3d(camera3d)?;
@@ -533,7 +533,7 @@ fn validate_timeline(timeline: &TimelineContextInput) -> Result<(), String> {
     Ok(())
 }
 
-fn validate_world(world: &WorldInput) -> Result<(), String> {
+fn validate_world(world: &World) -> Result<(), String> {
     for scene in &world.scenes {
         validate_scene(scene)?;
     }
@@ -548,7 +548,7 @@ fn validate_world(world: &WorldInput) -> Result<(), String> {
     Ok(())
 }
 
-fn active_world_camera(world: &WorldInput, time: Option<f64>) -> ActiveItemResult {
+fn active_world_camera(world: &World, time: Option<f64>) -> ActiveItemResult {
     let entries = world
         .cameras
         .iter()
@@ -567,7 +567,7 @@ fn active_world_camera(world: &WorldInput, time: Option<f64>) -> ActiveItemResul
     pick_active("camera", time, entries)
 }
 
-fn active_world_scene(world: &WorldInput, time: Option<f64>) -> ActiveItemResult {
+fn active_world_scene(world: &World, time: Option<f64>) -> ActiveItemResult {
     let entries = world
         .scenes
         .iter()
@@ -586,7 +586,7 @@ fn active_world_scene(world: &WorldInput, time: Option<f64>) -> ActiveItemResult
     pick_active("scene", time, entries)
 }
 
-fn active_world_timeline(world: &WorldInput, time: Option<f64>) -> ActiveItemResult {
+fn active_world_timeline(world: &World, time: Option<f64>) -> ActiveItemResult {
     let entries = world
         .timelines
         .iter()
@@ -634,14 +634,14 @@ fn active_scene_camera(
     pick_active("camera", time, entries)
 }
 
-fn scene2d_camera_value(camera: &Camera2dInput) -> SceneCameraValue {
+fn scene2d_camera_value(camera: &Camera2d) -> SceneCameraValue {
     SceneCameraValue {
         camera2d: Some(camera.clone()),
         camera3d: None,
     }
 }
 
-fn scene3d_camera_value(camera: &Camera3dInput) -> SceneCameraValue {
+fn scene3d_camera_value(camera: &Camera3d) -> SceneCameraValue {
     SceneCameraValue {
         camera2d: None,
         camera3d: Some(camera.clone()),
@@ -763,7 +763,7 @@ pub fn world_dof_at(value: &Value) -> String {
     })
 }
 
-fn world_time_range(world: &WorldInput) -> Option<(f64, f64)> {
+fn world_time_range(world: &World) -> Option<(f64, f64)> {
     let mut times = Vec::new();
     fn collect_times(value: &Value, times: &mut Vec<f64>) {
         match value {
@@ -804,11 +804,7 @@ pub fn world_time_range_op(value: &Value) -> String {
     })
 }
 
-fn apply_space_to_camera(
-    camera: &Camera3dInput,
-    space: &WorldSpace,
-    explicit_space: bool,
-) -> Camera3dInput {
+fn apply_space_to_camera(camera: &Camera3d, space: &WorldSpace, explicit_space: bool) -> Camera3d {
     let mut camera = camera.clone();
     if camera.near_clip.is_empty() {
         camera.near_clip.push(osb_api::storyboarding3d::Keyframe1 {
@@ -847,11 +843,11 @@ fn apply_space_to_camera(
     camera
 }
 
-fn active_camera_input_3d(scene: &Scene3dInput, time: Option<f64>) -> Camera3dInput {
+fn active_camera_input_3d(scene: &Scene3d, time: Option<f64>) -> Camera3d {
     if scene.cameras.is_empty() {
         return scene.camera.clone();
     }
-    let mut best: Option<(i64, usize, &Camera3dInput)> = None;
+    let mut best: Option<(i64, usize, &Camera3d)> = None;
     for (position, camera) in scene.cameras.iter().enumerate() {
         let active =
             value_has_active_commands(&serde_json::to_value(camera).unwrap_or(Value::Null), time);
@@ -870,11 +866,11 @@ fn active_camera_input_3d(scene: &Scene3dInput, time: Option<f64>) -> Camera3dIn
         .unwrap_or_else(|| scene.cameras[0].clone())
 }
 
-fn active_camera_input_2d(scene: &Scene2dInput, time: Option<f64>) -> Camera2dInput {
+fn active_camera_input_2d(scene: &Scene2d, time: Option<f64>) -> Camera2d {
     if scene.cameras.is_empty() {
         return scene.camera.clone().unwrap_or_default();
     }
-    let mut best: Option<(i64, usize, &Camera2dInput)> = None;
+    let mut best: Option<(i64, usize, &Camera2d)> = None;
     for (position, camera) in scene.cameras.iter().enumerate() {
         let active =
             value_has_active_commands(&serde_json::to_value(camera).unwrap_or(Value::Null), time);
@@ -893,7 +889,7 @@ fn active_camera_input_2d(scene: &Scene2dInput, time: Option<f64>) -> Camera2dIn
         .unwrap_or_else(|| scene.cameras[0].clone())
 }
 
-fn options2d(options: &BakeOptionsInput) -> Scene2dOptions {
+fn options2d(options: &BakeOptions) -> Scene2dOptions {
     Scene2dOptions {
         start_time: options.start_time.unwrap_or(0.0),
         end_time: options.end_time.unwrap_or(0.0),
@@ -905,8 +901,8 @@ fn options2d(options: &BakeOptionsInput) -> Scene2dOptions {
 }
 
 pub(crate) fn bake_scene_input(
-    scene: &SceneInput,
-    options: &BakeOptionsInput,
+    scene: &Scene,
+    options: &BakeOptions,
     space: &WorldSpace,
     explicit_space: bool,
     storyboard: &mut RuntimeStoryboard,
@@ -958,7 +954,7 @@ pub fn world_generate(value: &Value) -> String {
     let mut storyboard = RuntimeStoryboard::new();
     let time = request.options.start_time;
     let active_scene = active_world_scene(&request.world, time);
-    let mut scenes: Vec<SceneInput> = Vec::new();
+    let mut scenes: Vec<Scene> = Vec::new();
     if active_scene.found {
         if let Some(scene) = active_scene
             .position
@@ -1064,7 +1060,7 @@ pub fn scene3d_active_camera(value: &Value) -> String {
         .iter()
         .map(scene3d_camera_value)
         .collect();
-    let legacy = (request.scene.camera != Camera3dInput::default())
+    let legacy = (request.scene.camera != Camera3d::default())
         .then(|| scene3d_camera_value(&request.scene.camera));
     to_json(&active_scene_camera(&cameras, legacy, request.time))
 }
@@ -1074,12 +1070,12 @@ pub fn timeline_create(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    to_json(&TimelineContextInput {
+    to_json(&TimelineContext {
         name: request.name,
         index: request.index,
         start_time: request.start_time,
         end_time: request.end_time,
-        ..TimelineContextInput::default()
+        ..TimelineContext::default()
     })
 }
 
@@ -1184,7 +1180,7 @@ pub fn timeline_context_info_op(value: &Value) -> String {
 
 // -- generator runtime helpers (stateless value side) ------------------------
 
-pub(crate) fn runtime_world_create(request: WorldCreateRequest) -> WorldInput {
+pub(crate) fn runtime_world_create(request: WorldCreateRequest) -> World {
     let mut world = default_world_input();
     world.name = request.name;
     world.space = Some(request.space.unwrap_or_default());
@@ -1194,16 +1190,12 @@ pub(crate) fn runtime_world_create(request: WorldCreateRequest) -> WorldInput {
     world
 }
 
-pub(crate) fn assign_mapset_value(
-    timeline: &mut TimelineContextInput,
-    mapset: MapsetInput,
-    select: bool,
-) {
+pub(crate) fn assign_mapset_value(timeline: &mut TimelineContext, mapset: Mapset, select: bool) {
     assign_mapset(timeline, mapset, select);
 }
 
 pub(crate) fn assign_difficulty_value(
-    timeline: &mut TimelineContextInput,
+    timeline: &mut TimelineContext,
     mapset: Option<String>,
     beatmap: ApiBeatmap,
     select: bool,
@@ -1211,30 +1203,27 @@ pub(crate) fn assign_difficulty_value(
     assign_difficulty(timeline, mapset, beatmap, select);
 }
 
-pub(crate) fn select_mapset_value(timeline: &mut TimelineContextInput, name: &str) -> bool {
+pub(crate) fn select_mapset_value(timeline: &mut TimelineContext, name: &str) -> bool {
     select_mapset(timeline, name)
 }
 
 pub(crate) fn select_difficulty_value(
-    timeline: &mut TimelineContextInput,
+    timeline: &mut TimelineContext,
     mapset: Option<&str>,
     difficulty: &str,
 ) -> bool {
     select_difficulty(timeline, mapset, difficulty)
 }
 
-pub(crate) fn timeline_commands_active_at(
-    timeline: &TimelineContextInput,
-    time: Option<f64>,
-) -> bool {
+pub(crate) fn timeline_commands_active_at(timeline: &TimelineContext, time: Option<f64>) -> bool {
     timeline_has_active_commands(timeline, time)
 }
 
-pub(crate) fn active_timeline_result(world: &WorldInput, time: Option<f64>) -> ActiveItemResult {
+pub(crate) fn active_timeline_result(world: &World, time: Option<f64>) -> ActiveItemResult {
     active_world_timeline(world, time)
 }
 
-pub(crate) fn select_active_camera3d(scene: &Scene3dInput, time: Option<f64>) -> Camera3dInput {
+pub(crate) fn select_active_camera3d(scene: &Scene3d, time: Option<f64>) -> Camera3d {
     active_camera_input_3d(scene, time)
 }
 
@@ -1256,10 +1245,10 @@ pub fn generator_create_timeline(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    to_json(&TimelineContextInput {
+    to_json(&TimelineContext {
         name: request.name,
         index: request.index,
-        ..TimelineContextInput::default()
+        ..TimelineContext::default()
     })
 }
 

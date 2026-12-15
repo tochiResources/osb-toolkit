@@ -97,8 +97,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
-        /// <returns>WorldInput</returns>
-        WorldInput AddCamera(WorldAddCameraRequest worldAddCameraRequest);
+        /// <returns>World</returns>
+        World AddCamera(WorldAddCameraRequest worldAddCameraRequest);
 
         /// <summary>
         /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
@@ -108,7 +108,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
-        /// <returns>ApiResponse of WorldInput</returns>
+        /// <returns>ApiResponse of World</returns>
         /// <summary>
         /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
         /// </summary>
@@ -117,8 +117,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddSceneRequest"></param>
-        /// <returns>WorldInput</returns>
-        WorldInput AddScene(WorldAddSceneRequest worldAddSceneRequest);
+        /// <returns>World</returns>
+        World AddScene(WorldAddSceneRequest worldAddSceneRequest);
 
         /// <summary>
         /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
@@ -128,7 +128,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddSceneRequest"></param>
-        /// <returns>ApiResponse of WorldInput</returns>
+        /// <returns>ApiResponse of World</returns>
         /// <summary>
         /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
         /// </summary>
@@ -137,8 +137,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddTimelineRequest"></param>
-        /// <returns>WorldInput</returns>
-        WorldInput AddTimeline(WorldAddTimelineRequest worldAddTimelineRequest);
+        /// <returns>World</returns>
+        World AddTimeline(WorldAddTimelineRequest worldAddTimelineRequest);
 
         /// <summary>
         /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
@@ -148,7 +148,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddTimelineRequest"></param>
-        /// <returns>ApiResponse of WorldInput</returns>
+        /// <returns>ApiResponse of World</returns>
         /// <summary>
         /// Create an empty world value with its default 10x-50x scene-space configuration.
         /// </summary>
@@ -157,8 +157,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
-        /// <returns>WorldInput</returns>
-        WorldInput Create(WorldCreateRequest worldCreateRequest);
+        /// <returns>World</returns>
+        World Create(WorldCreateRequest worldCreateRequest);
 
         /// <summary>
         /// Create an empty world value with its default 10x-50x scene-space configuration.
@@ -168,7 +168,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
-        /// <returns>ApiResponse of WorldInput</returns>
+        /// <returns>ApiResponse of World</returns>
         /// <summary>
         /// Sample world-space depth-of-field opacity and blur for a camera distance.
         /// </summary>
@@ -353,8 +353,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of WorldInput</returns>
-        System.Threading.Tasks.Task<WorldInput> AddCameraAsync(WorldAddCameraRequest worldAddCameraRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of World</returns>
+        System.Threading.Tasks.Task<World> AddCameraAsync(WorldAddCameraRequest worldAddCameraRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
@@ -365,7 +365,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (WorldInput)</returns>
+        /// <returns>Task of ApiResponse (World)</returns>
         /// <summary>
         /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
         /// </summary>
@@ -375,8 +375,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddSceneRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of WorldInput</returns>
-        System.Threading.Tasks.Task<WorldInput> AddSceneAsync(WorldAddSceneRequest worldAddSceneRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of World</returns>
+        System.Threading.Tasks.Task<World> AddSceneAsync(WorldAddSceneRequest worldAddSceneRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
@@ -387,7 +387,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddSceneRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (WorldInput)</returns>
+        /// <returns>Task of ApiResponse (World)</returns>
         /// <summary>
         /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
         /// </summary>
@@ -397,8 +397,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddTimelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of WorldInput</returns>
-        System.Threading.Tasks.Task<WorldInput> AddTimelineAsync(WorldAddTimelineRequest worldAddTimelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of World</returns>
+        System.Threading.Tasks.Task<World> AddTimelineAsync(WorldAddTimelineRequest worldAddTimelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
@@ -409,7 +409,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddTimelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (WorldInput)</returns>
+        /// <returns>Task of ApiResponse (World)</returns>
         /// <summary>
         /// Create an empty world value with its default 10x-50x scene-space configuration.
         /// </summary>
@@ -419,8 +419,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of WorldInput</returns>
-        System.Threading.Tasks.Task<WorldInput> CreateAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of World</returns>
+        System.Threading.Tasks.Task<World> CreateAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create an empty world value with its default 10x-50x scene-space configuration.
@@ -431,7 +431,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (WorldInput)</returns>
+        /// <returns>Task of ApiResponse (World)</returns>
         /// <summary>
         /// Sample world-space depth-of-field opacity and blur for a camera distance.
         /// </summary>
@@ -1111,10 +1111,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
-        /// <returns>WorldInput</returns>
-        public WorldInput AddCamera(WorldAddCameraRequest worldAddCameraRequest)
+        /// <returns>World</returns>
+        public World AddCamera(WorldAddCameraRequest worldAddCameraRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<WorldInput> localVarResponse = _AddCameraWithHttpInfo(worldAddCameraRequest);
+            tochiRes.osbTK.Client.ApiResponse<World> localVarResponse = _AddCameraWithHttpInfo(worldAddCameraRequest);
             return localVarResponse.Data;
         }
 
@@ -1123,8 +1123,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
-        /// <returns>ApiResponse of WorldInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<WorldInput> _AddCameraWithHttpInfo(WorldAddCameraRequest worldAddCameraRequest)
+        /// <returns>ApiResponse of World</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<World> _AddCameraWithHttpInfo(WorldAddCameraRequest worldAddCameraRequest)
         {
             // verify the required parameter 'worldAddCameraRequest' is set
             if (worldAddCameraRequest == null)
@@ -1151,7 +1151,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<WorldInput>("/bridge/World.addCamera", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<World>("/bridge/World.addCamera", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1168,10 +1168,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of WorldInput</returns>
-        public async System.Threading.Tasks.Task<WorldInput> AddCameraAsync(WorldAddCameraRequest worldAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of World</returns>
+        public async System.Threading.Tasks.Task<World> AddCameraAsync(WorldAddCameraRequest worldAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<WorldInput> localVarResponse = await _AddCameraWithHttpInfoAsync(worldAddCameraRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<World> localVarResponse = await _AddCameraWithHttpInfoAsync(worldAddCameraRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1181,8 +1181,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (WorldInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<WorldInput>> _AddCameraWithHttpInfoAsync(WorldAddCameraRequest worldAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (World)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<World>> _AddCameraWithHttpInfoAsync(WorldAddCameraRequest worldAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'worldAddCameraRequest' is set
             if (worldAddCameraRequest == null)
@@ -1212,7 +1212,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<WorldInput>("/bridge/World.addCamera", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<World>("/bridge/World.addCamera", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1228,10 +1228,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddSceneRequest"></param>
-        /// <returns>WorldInput</returns>
-        public WorldInput AddScene(WorldAddSceneRequest worldAddSceneRequest)
+        /// <returns>World</returns>
+        public World AddScene(WorldAddSceneRequest worldAddSceneRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<WorldInput> localVarResponse = _AddSceneWithHttpInfo(worldAddSceneRequest);
+            tochiRes.osbTK.Client.ApiResponse<World> localVarResponse = _AddSceneWithHttpInfo(worldAddSceneRequest);
             return localVarResponse.Data;
         }
 
@@ -1240,8 +1240,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddSceneRequest"></param>
-        /// <returns>ApiResponse of WorldInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<WorldInput> _AddSceneWithHttpInfo(WorldAddSceneRequest worldAddSceneRequest)
+        /// <returns>ApiResponse of World</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<World> _AddSceneWithHttpInfo(WorldAddSceneRequest worldAddSceneRequest)
         {
             // verify the required parameter 'worldAddSceneRequest' is set
             if (worldAddSceneRequest == null)
@@ -1268,7 +1268,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<WorldInput>("/bridge/World.addScene", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<World>("/bridge/World.addScene", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1285,10 +1285,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddSceneRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of WorldInput</returns>
-        public async System.Threading.Tasks.Task<WorldInput> AddSceneAsync(WorldAddSceneRequest worldAddSceneRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of World</returns>
+        public async System.Threading.Tasks.Task<World> AddSceneAsync(WorldAddSceneRequest worldAddSceneRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<WorldInput> localVarResponse = await _AddSceneWithHttpInfoAsync(worldAddSceneRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<World> localVarResponse = await _AddSceneWithHttpInfoAsync(worldAddSceneRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1298,8 +1298,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddSceneRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (WorldInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<WorldInput>> _AddSceneWithHttpInfoAsync(WorldAddSceneRequest worldAddSceneRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (World)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<World>> _AddSceneWithHttpInfoAsync(WorldAddSceneRequest worldAddSceneRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'worldAddSceneRequest' is set
             if (worldAddSceneRequest == null)
@@ -1329,7 +1329,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<WorldInput>("/bridge/World.addScene", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<World>("/bridge/World.addScene", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1345,10 +1345,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddTimelineRequest"></param>
-        /// <returns>WorldInput</returns>
-        public WorldInput AddTimeline(WorldAddTimelineRequest worldAddTimelineRequest)
+        /// <returns>World</returns>
+        public World AddTimeline(WorldAddTimelineRequest worldAddTimelineRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<WorldInput> localVarResponse = _AddTimelineWithHttpInfo(worldAddTimelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<World> localVarResponse = _AddTimelineWithHttpInfo(worldAddTimelineRequest);
             return localVarResponse.Data;
         }
 
@@ -1357,8 +1357,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddTimelineRequest"></param>
-        /// <returns>ApiResponse of WorldInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<WorldInput> _AddTimelineWithHttpInfo(WorldAddTimelineRequest worldAddTimelineRequest)
+        /// <returns>ApiResponse of World</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<World> _AddTimelineWithHttpInfo(WorldAddTimelineRequest worldAddTimelineRequest)
         {
             // verify the required parameter 'worldAddTimelineRequest' is set
             if (worldAddTimelineRequest == null)
@@ -1385,7 +1385,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<WorldInput>("/bridge/World.addTimeline", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<World>("/bridge/World.addTimeline", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1402,10 +1402,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddTimelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of WorldInput</returns>
-        public async System.Threading.Tasks.Task<WorldInput> AddTimelineAsync(WorldAddTimelineRequest worldAddTimelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of World</returns>
+        public async System.Threading.Tasks.Task<World> AddTimelineAsync(WorldAddTimelineRequest worldAddTimelineRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<WorldInput> localVarResponse = await _AddTimelineWithHttpInfoAsync(worldAddTimelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<World> localVarResponse = await _AddTimelineWithHttpInfoAsync(worldAddTimelineRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1415,8 +1415,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddTimelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (WorldInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<WorldInput>> _AddTimelineWithHttpInfoAsync(WorldAddTimelineRequest worldAddTimelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (World)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<World>> _AddTimelineWithHttpInfoAsync(WorldAddTimelineRequest worldAddTimelineRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'worldAddTimelineRequest' is set
             if (worldAddTimelineRequest == null)
@@ -1446,7 +1446,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<WorldInput>("/bridge/World.addTimeline", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<World>("/bridge/World.addTimeline", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1462,10 +1462,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
-        /// <returns>WorldInput</returns>
-        public WorldInput Create(WorldCreateRequest worldCreateRequest)
+        /// <returns>World</returns>
+        public World Create(WorldCreateRequest worldCreateRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<WorldInput> localVarResponse = _CreateWithHttpInfo(worldCreateRequest);
+            tochiRes.osbTK.Client.ApiResponse<World> localVarResponse = _CreateWithHttpInfo(worldCreateRequest);
             return localVarResponse.Data;
         }
 
@@ -1474,8 +1474,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
-        /// <returns>ApiResponse of WorldInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<WorldInput> _CreateWithHttpInfo(WorldCreateRequest worldCreateRequest)
+        /// <returns>ApiResponse of World</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<World> _CreateWithHttpInfo(WorldCreateRequest worldCreateRequest)
         {
             // verify the required parameter 'worldCreateRequest' is set
             if (worldCreateRequest == null)
@@ -1502,7 +1502,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<WorldInput>("/bridge/World.create", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<World>("/bridge/World.create", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1519,10 +1519,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of WorldInput</returns>
-        public async System.Threading.Tasks.Task<WorldInput> CreateAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of World</returns>
+        public async System.Threading.Tasks.Task<World> CreateAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<WorldInput> localVarResponse = await _CreateWithHttpInfoAsync(worldCreateRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<World> localVarResponse = await _CreateWithHttpInfoAsync(worldCreateRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1532,8 +1532,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (WorldInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<WorldInput>> _CreateWithHttpInfoAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (World)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<World>> _CreateWithHttpInfoAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'worldCreateRequest' is set
             if (worldCreateRequest == null)
@@ -1563,7 +1563,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<WorldInput>("/bridge/World.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<World>("/bridge/World.create", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Scene3dInput;
+import moe.tochi.osbtk.model.Scene3d;
 import java.util.List;
 
 /**
@@ -10,7 +10,7 @@ public final class Scene3dTimeRangeOptions {
     /**
      * The scene to inspect.
      */
-    public final Scene3dInput scene;
+    public final Scene3d scene;
 
     private Scene3dTimeRangeOptions(Builder builder) {
         this.scene = builder.scene;
@@ -29,12 +29,12 @@ public final class Scene3dTimeRangeOptions {
      * Builder for {@link Scene3dTimeRangeOptions}.
      */
     public static final class Builder {
-        private Scene3dInput scene;
+        private Scene3d scene;
 
         /**
          * The scene to inspect.
          */
-        public Builder scene(Scene3dInput value) {
+        public Builder scene(Scene3d value) {
             this.scene = value;
             return this;
         }

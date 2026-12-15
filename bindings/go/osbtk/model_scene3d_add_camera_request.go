@@ -22,9 +22,9 @@ var _ MappedNullable = &Scene3dAddCameraRequest{}
 // Scene3dAddCameraRequest Wire request for `Scene3d.addCamera` with its payload fields.
 type Scene3dAddCameraRequest struct {
 	// The camera to add.
-	Camera Camera3dInput `json:"camera"`
+	Camera Camera3d `json:"camera"`
 	// The scene to update.
-	Scene Scene3dInput `json:"scene"`
+	Scene Scene3d `json:"scene"`
 }
 
 type _Scene3dAddCameraRequest Scene3dAddCameraRequest
@@ -33,7 +33,7 @@ type _Scene3dAddCameraRequest Scene3dAddCameraRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewScene3dAddCameraRequest(camera Camera3dInput, scene Scene3dInput) *Scene3dAddCameraRequest {
+func NewScene3dAddCameraRequest(camera Camera3d, scene Scene3d) *Scene3dAddCameraRequest {
 	this := Scene3dAddCameraRequest{}
 	this.Camera = camera
 	this.Scene = scene
@@ -49,9 +49,9 @@ func NewScene3dAddCameraRequestWithDefaults() *Scene3dAddCameraRequest {
 }
 
 // GetCamera returns the Camera field value
-func (o *Scene3dAddCameraRequest) GetCamera() Camera3dInput {
+func (o *Scene3dAddCameraRequest) GetCamera() Camera3d {
 	if o == nil {
-		var ret Camera3dInput
+		var ret Camera3d
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *Scene3dAddCameraRequest) GetCamera() Camera3dInput {
 
 // GetCameraOk returns a tuple with the Camera field value
 // and a boolean to check if the value has been set.
-func (o *Scene3dAddCameraRequest) GetCameraOk() (*Camera3dInput, bool) {
+func (o *Scene3dAddCameraRequest) GetCameraOk() (*Camera3d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,14 +68,14 @@ func (o *Scene3dAddCameraRequest) GetCameraOk() (*Camera3dInput, bool) {
 }
 
 // SetCamera sets field value
-func (o *Scene3dAddCameraRequest) SetCamera(v Camera3dInput) {
+func (o *Scene3dAddCameraRequest) SetCamera(v Camera3d) {
 	o.Camera = v
 }
 
 // GetScene returns the Scene field value
-func (o *Scene3dAddCameraRequest) GetScene() Scene3dInput {
+func (o *Scene3dAddCameraRequest) GetScene() Scene3d {
 	if o == nil {
-		var ret Scene3dInput
+		var ret Scene3d
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *Scene3dAddCameraRequest) GetScene() Scene3dInput {
 
 // GetSceneOk returns a tuple with the Scene field value
 // and a boolean to check if the value has been set.
-func (o *Scene3dAddCameraRequest) GetSceneOk() (*Scene3dInput, bool) {
+func (o *Scene3dAddCameraRequest) GetSceneOk() (*Scene3d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *Scene3dAddCameraRequest) GetSceneOk() (*Scene3dInput, bool) {
 }
 
 // SetScene sets field value
-func (o *Scene3dAddCameraRequest) SetScene(v Scene3dInput) {
+func (o *Scene3dAddCameraRequest) SetScene(v Scene3d) {
 	o.Scene = v
 }
 

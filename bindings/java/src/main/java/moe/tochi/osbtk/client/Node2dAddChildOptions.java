@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Node2dInput;
+import moe.tochi.osbtk.model.Node2d;
 import java.util.List;
 
 /**
@@ -10,11 +10,11 @@ public final class Node2dAddChildOptions {
     /**
      * The child to append.
      */
-    public final Node2dInput child;
+    public final Node2d child;
     /**
      * The node to update.
      */
-    public final Node2dInput node;
+    public final Node2d node;
 
     private Node2dAddChildOptions(Builder builder) {
         this.child = builder.child;
@@ -34,13 +34,13 @@ public final class Node2dAddChildOptions {
      * Builder for {@link Node2dAddChildOptions}.
      */
     public static final class Builder {
-        private Node2dInput child;
-        private Node2dInput node;
+        private Node2d child;
+        private Node2d node;
 
         /**
          * The child to append.
          */
-        public Builder child(Node2dInput value) {
+        public Builder child(Node2d value) {
             this.child = value;
             return this;
         }
@@ -48,7 +48,7 @@ public final class Node2dAddChildOptions {
         /**
          * The node to update.
          */
-        public Builder node(Node2dInput value) {
+        public Builder node(Node2d value) {
             this.node = value;
             return this;
         }

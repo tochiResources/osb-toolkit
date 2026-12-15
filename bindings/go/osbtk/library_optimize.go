@@ -9,7 +9,7 @@ type optimizeLib struct{}
 var Optimize = optimizeLib{}
 
 // OptimizeOsb optimizes an `.osb` storyboard, returning the optimized text and stats.
-func (optimizeLib) OptimizeOsb(text string, options OptimizeOptionsInput) (*OptimizeResult, error) {
+func (optimizeLib) OptimizeOsb(text string, options OptimizeOptions) (*OptimizeResult, error) {
 	return decodeBridge[*OptimizeResult](map[string]any{
 		"op": "Optimize.optimizeOsb", "text": text, "options": options,
 	})

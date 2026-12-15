@@ -16,12 +16,12 @@ use serde::{Deserialize, Serialize};
 pub struct Scene2dTimeRangeRequest {
     /// The scene to inspect.
     #[serde(rename = "scene")]
-    pub scene: Box<models::Scene2dInput>,
+    pub scene: Box<models::Scene2d>,
 }
 
 impl Scene2dTimeRangeRequest {
     /// A `Scene2d.timeRange` request: read a scene's keyframed span.
-    pub fn new(scene: models::Scene2dInput) -> Scene2dTimeRangeRequest {
+    pub fn new(scene: models::Scene2d) -> Scene2dTimeRangeRequest {
         Scene2dTimeRangeRequest {
             scene: Box::new(scene),
         }

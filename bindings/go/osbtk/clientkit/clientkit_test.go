@@ -133,7 +133,7 @@ func TestScene2dValueOps(t *testing.T) {
 	}
 	scene, _, err := client.Scene2d.AddChild(ctx, osbClient.Scene2dAddChildOptions{
 		Child: sprite.GetNode2d(),
-		Scene: osbtk.Scene2dInput{Root: root},
+		Scene: osbtk.Scene2d{Root: root},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -364,7 +364,7 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 	}
 	subtree, _, err := client.Scene2d.AddChild(ctx, osbClient.Scene2dAddChildOptions{
 		Child: leaf.GetNode2d(),
-		Scene: osbtk.Scene2dInput{},
+		Scene: osbtk.Scene2d{},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -378,10 +378,10 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 		t.Fatal(err)
 	}
 	node3d := node.GetNode3d()
-	node3d.Scene2d = *osbtk.NewNullableScene2dInput(subtree)
+	node3d.Scene2d = *osbtk.NewNullableScene2d(subtree)
 	scene, _, err := client.Scene3d.AddChild(ctx, osbClient.Scene3dAddChildOptions{
 		Child: node3d,
-		Scene: osbtk.Scene3dInput{Nodes: []osbtk.Node3dInput{}},
+		Scene: osbtk.Scene3d{Nodes: []osbtk.Node3d{}},
 	})
 	if err != nil {
 		t.Fatal(err)
@@ -391,9 +391,9 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 	}
 	five := 5.0
 	baked, _, err := client.Scene3d.Generate(ctx, osbClient.Scene3dGenerateOptions{
-		Input: osbtk.Scene3dInput{
+		Input: osbtk.Scene3d{
 			Nodes: scene.Nodes,
-			Camera: &osbtk.Camera3dInput{
+			Camera: &osbtk.Camera3d{
 				Position: []osbtk.Keyframe3{{Time: 0, Value: []float64{0, 0, five}}},
 			},
 		},

@@ -22,13 +22,13 @@ pub struct SpriteGenerateRequest {
     pub bitmap_size: Box<models::Vector2>,
     /// The projected sprite context.
     #[serde(rename = "context")]
-    pub context: Box<models::ProjectionContextInput>,
+    pub context: Box<models::ProjectionContext>,
     /// The output directory.
     #[serde(rename = "outDir")]
     pub out_dir: String,
     /// The subdivision strategy.
     #[serde(rename = "projection")]
-    pub projection: Box<models::SpriteProjectionInput>,
+    pub projection: Box<models::SpriteProjection>,
     /// The source sprite path.
     #[serde(rename = "sourcePath")]
     pub source_path: String,
@@ -39,9 +39,9 @@ impl SpriteGenerateRequest {
     pub fn new(
         anchor: Vec<f64>,
         bitmap_size: models::Vector2,
-        context: models::ProjectionContextInput,
+        context: models::ProjectionContext,
         out_dir: String,
-        projection: models::SpriteProjectionInput,
+        projection: models::SpriteProjection,
         source_path: String,
     ) -> SpriteGenerateRequest {
         SpriteGenerateRequest {

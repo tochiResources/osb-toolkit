@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.Scene3dInput;
+import moe.tochi.osbtk.model.Scene3d;
 import java.util.List;
 
 /**
@@ -10,7 +10,7 @@ public final class Scene3dGenerateOptions {
     /**
      * The 3D scene.
      */
-    public final Scene3dInput input;
+    public final Scene3d input;
 
     private Scene3dGenerateOptions(Builder builder) {
         this.input = builder.input;
@@ -29,12 +29,12 @@ public final class Scene3dGenerateOptions {
      * Builder for {@link Scene3dGenerateOptions}.
      */
     public static final class Builder {
-        private Scene3dInput input;
+        private Scene3d input;
 
         /**
          * The 3D scene.
          */
-        public Builder input(Scene3dInput value) {
+        public Builder input(Scene3d value) {
             this.input = value;
             return this;
         }

@@ -1,56 +1,56 @@
-import type { BakeOptionsInput } from '../models/BakeOptionsInput';
+import type { BakeOptions } from '../models/BakeOptions';
 import type { Beatmap } from '../models/Beatmap';
 import type { BooleanOperation } from '../models/BooleanOperation';
 import type { Box2 } from '../models/Box2';
-import type { Camera2dInput } from '../models/Camera2dInput';
-import type { Camera3dInput } from '../models/Camera3dInput';
+import type { Camera2d } from '../models/Camera2d';
+import type { Camera3d } from '../models/Camera3d';
 import type { Camera3dKind } from '../models/Camera3dKind';
 import type { Camera3dState } from '../models/Camera3dState';
 import type { Channel2d } from '../models/Channel2d';
 import type { Color4 } from '../models/Color4';
-import type { ColorStopInput } from '../models/ColorStopInput';
+import type { ColorStop } from '../models/ColorStop';
 import type { CommandValue } from '../models/CommandValue';
 import type { ControlPoint } from '../models/ControlPoint';
 import type { CubicBezierEasing } from '../models/CubicBezierEasing';
 import type { CurveSpec } from '../models/CurveSpec';
 import type { Easing } from '../models/Easing';
-import type { EasingSegmentInput } from '../models/EasingSegmentInput';
-import type { ExportSettingsInput } from '../models/ExportSettingsInput';
-import type { GlyphAtlasInput } from '../models/GlyphAtlasInput';
+import type { EasingSegment } from '../models/EasingSegment';
+import type { ExportSettings } from '../models/ExportSettings';
+import type { GlyphAtlas } from '../models/GlyphAtlas';
 import type { ImageOptions } from '../models/ImageOptions';
 import type { LayerHandle } from '../models/LayerHandle';
-import type { LoopSampleInput } from '../models/LoopSampleInput';
-import type { MapsetInput } from '../models/MapsetInput';
+import type { LoopSample } from '../models/LoopSample';
+import type { Mapset } from '../models/Mapset';
 import type { Matrix4 } from '../models/Matrix4';
-import type { Node2dInput } from '../models/Node2dInput';
-import type { Node3dInput } from '../models/Node3dInput';
-import type { ObjParseOptionsInput } from '../models/ObjParseOptionsInput';
+import type { Node2d } from '../models/Node2d';
+import type { Node3d } from '../models/Node3d';
+import type { ObjParseOptions } from '../models/ObjParseOptions';
 import type { Object3dState } from '../models/Object3dState';
-import type { OptimizeOptionsInput } from '../models/OptimizeOptionsInput';
+import type { OptimizeOptions } from '../models/OptimizeOptions';
 import type { OsbLayer } from '../models/OsbLayer';
 import type { OsbLoopType } from '../models/OsbLoopType';
 import type { OsbOrigin } from '../models/OsbOrigin';
 import type { ParameterType } from '../models/ParameterType';
-import type { ProjectionContextInput } from '../models/ProjectionContextInput';
+import type { ProjectionContext } from '../models/ProjectionContext';
 import type { RgbaColor } from '../models/RgbaColor';
-import type { Scene2dInput } from '../models/Scene2dInput';
-import type { Scene3dInput } from '../models/Scene3dInput';
+import type { Scene } from '../models/Scene';
+import type { Scene2d } from '../models/Scene2d';
+import type { Scene3d } from '../models/Scene3d';
 import type { SceneCameraValue } from '../models/SceneCameraValue';
-import type { SceneInput } from '../models/SceneInput';
 import type { SceneKind } from '../models/SceneKind';
 import type { Shape } from '../models/Shape';
-import type { SpriteOrientationInput } from '../models/SpriteOrientationInput';
-import type { SpriteProjectionInput } from '../models/SpriteProjectionInput';
+import type { SpriteOrientation } from '../models/SpriteOrientation';
+import type { SpriteProjection } from '../models/SpriteProjection';
 import type { Storyboard } from '../models/Storyboard';
 import type { StoryboardCommand } from '../models/StoryboardCommand';
 import type { StoryboardCommandKind } from '../models/StoryboardCommandKind';
-import type { TextOptionsInput } from '../models/TextOptionsInput';
-import type { TimelineContextInput } from '../models/TimelineContextInput';
+import type { TextOptions } from '../models/TextOptions';
+import type { TimelineContext } from '../models/TimelineContext';
 import type { TimelineTree } from '../models/TimelineTree';
 import type { Vector2 } from '../models/Vector2';
 import type { Vector3 } from '../models/Vector3';
-import type { WorldInput } from '../models/WorldInput';
-import type { WorldSpaceInput } from '../models/WorldSpaceInput';
+import type { World } from '../models/World';
+import type { WorldSpace } from '../models/WorldSpace';
 
 /**
  * An easing evaluation request.
@@ -208,7 +208,7 @@ export interface Camera2dStateOptions {
     /**
      * The camera to sample.
      */
-    camera: Camera2dInput;
+    camera: Camera2d;
     /**
      * The sample time in milliseconds.
      */
@@ -280,7 +280,7 @@ export interface Camera3dStateOptions {
     /**
      * The camera to sample.
      */
-    camera: Camera3dInput;
+    camera: Camera3d;
     /**
      * The sample time in milliseconds.
      */
@@ -592,7 +592,7 @@ export interface ColorGradientChannelOptions {
     /**
      * The gradient stops.
      */
-    stops: ColorStopInput[];
+    stops: ColorStop[];
 }
 
 /** Type guard for {@link ColorGradientChannelOptions}. */
@@ -615,7 +615,7 @@ export interface ColorGradientOptions {
     /**
      * The gradient stops.
      */
-    stops: ColorStopInput[];
+    stops: ColorStop[];
     /**
      * The sample time.
      */
@@ -1969,7 +1969,7 @@ export interface EasingRemapEasingOptions {
     /**
      * The piecewise remap segments.
      */
-    segments: EasingSegmentInput[];
+    segments: EasingSegment[];
     /**
      * The normalized time.
      */
@@ -2211,7 +2211,7 @@ export interface ExportOsbOptions {
     /**
      * Optional writer/export settings.
      */
-    exportSettings?: ExportSettingsInput | null;
+    exportSettings?: ExportSettings | null;
     /**
      * The `.osb` storyboard text to re-export.
      */
@@ -2245,7 +2245,7 @@ export interface ExportStoryboardOptions {
     /**
      * Optional writer/export settings.
      */
-    exportSettings?: ExportSettingsInput | null;
+    exportSettings?: ExportSettings | null;
     /**
      * The storyboard model to export.
      */
@@ -2446,7 +2446,7 @@ export interface GeneratorAssignMapsetOptions {
     /**
      * The mapset to assign.
      */
-    mapset: MapsetInput;
+    mapset: Mapset;
     /**
      * Whether to activate the mapset (default `true`).
      */
@@ -3807,7 +3807,7 @@ export interface LoopDetectOptions {
     /**
      * The sampled signal.
      */
-    samples: LoopSampleInput[];
+    samples: LoopSample[];
     /**
      * Maximum allowed mismatch.
      */
@@ -3887,11 +3887,11 @@ export interface Node2dAddChildOptions {
     /**
      * The child to append.
      */
-    child: Node2dInput;
+    child: Node2d;
     /**
      * The node to update.
      */
-    node: Node2dInput;
+    node: Node2d;
 }
 
 /** Type guard for {@link Node2dAddChildOptions}. */
@@ -3925,7 +3925,7 @@ export interface Node2dTimeRangeOptions {
     /**
      * The node to inspect.
      */
-    node: Node2dInput;
+    node: Node2d;
 }
 
 /** Type guard for {@link Node2dTimeRangeOptions}. */
@@ -3940,11 +3940,11 @@ export interface Node3dAddChildOptions {
     /**
      * The child to append.
      */
-    child: Node3dInput;
+    child: Node3d;
     /**
      * The node to update.
      */
-    node: Node3dInput;
+    node: Node3d;
 }
 
 /** Type guard for {@link Node3dAddChildOptions}. */
@@ -3978,7 +3978,7 @@ export interface Node3dTimeRangeOptions {
     /**
      * The node to inspect.
      */
-    node: Node3dInput;
+    node: Node3d;
 }
 
 /** Type guard for {@link Node3dTimeRangeOptions}. */
@@ -3993,7 +3993,7 @@ export interface Object2dStateOptions {
     /**
      * The node to sample.
      */
-    node: Node2dInput;
+    node: Node2d;
     /**
      * The sample time in milliseconds.
      */
@@ -4031,7 +4031,7 @@ export interface Object3dStateOptions {
     /**
      * The node to sample.
      */
-    node: Node3dInput;
+    node: Node3d;
     /**
      * The sample time in milliseconds.
      */
@@ -4061,23 +4061,23 @@ export function isOptimizeOsuOptions(value: unknown): value is OptimizeOsuOption
 /**
  * An `.osb` optimization request.
  */
-export interface OptimizeOptions {
+export interface OptimizeRequestOptions {
     /**
      * Optional writer/export settings for the optimized `.osb` text.
      */
-    exportSettings?: ExportSettingsInput | null;
+    exportSettings?: ExportSettings | null;
     /**
      * The optimization options.
      */
-    options: OptimizeOptionsInput;
+    options: OptimizeOptions;
     /**
      * The `.osb` storyboard text.
      */
     text: string;
 }
 
-/** Type guard for {@link OptimizeOptions}. */
-export function isOptimizeOptions(value: unknown): value is OptimizeOptions {
+/** Type guard for {@link OptimizeRequestOptions}. */
+export function isOptimizeRequestOptions(value: unknown): value is OptimizeRequestOptions {
     return typeof value === 'object' && value !== null && ('options' in value && 'text' in value);
 }
 
@@ -4088,11 +4088,11 @@ export interface OptimizeStoryboardOptions {
     /**
      * Optional writer/export settings for the optimized `.osb` text.
      */
-    exportSettings?: ExportSettingsInput | null;
+    exportSettings?: ExportSettings | null;
     /**
      * The optimization options.
      */
-    options: OptimizeOptionsInput;
+    options: OptimizeOptions;
     /**
      * The storyboard model (`Generator.storyboard` shape).
      */
@@ -4111,11 +4111,11 @@ export interface OrientationResolveOptions {
     /**
      * The projected sprite context.
      */
-    context: ProjectionContextInput;
+    context: ProjectionContext;
     /**
      * The orientation algorithm.
      */
-    orientation: SpriteOrientationInput;
+    orientation: SpriteOrientation;
 }
 
 /** Type guard for {@link OrientationResolveOptions}. */
@@ -4276,7 +4276,7 @@ export interface ParseBytesOptions {
     /**
      * Parsing/material options.
      */
-    parseOptions?: ObjParseOptionsInput;
+    parseOptions?: ObjParseOptions;
 }
 
 /** Type guard for {@link ParseBytesOptions}. */
@@ -4291,7 +4291,7 @@ export interface ParseObjOptions {
     /**
      * Parsing/material options.
      */
-    parseOptions?: ObjParseOptionsInput;
+    parseOptions?: ObjParseOptions;
     /**
      * The OBJ text.
      */
@@ -4428,7 +4428,7 @@ export interface SampleWriteOsbOptions {
     /**
      * Optional writer/export settings.
      */
-    exportSettings?: ExportSettingsInput | null;
+    exportSettings?: ExportSettings | null;
 }
 
 /** Type guard for {@link SampleWriteOsbOptions}. */
@@ -4443,7 +4443,7 @@ export interface Scene2dActiveCameraOptions {
     /**
      * The scene to inspect.
      */
-    scene: Scene2dInput;
+    scene: Scene2d;
     /**
      * The query time in milliseconds (any time when omitted).
      */
@@ -4462,11 +4462,11 @@ export interface Scene2dAddCameraOptions {
     /**
      * The camera to add.
      */
-    camera: Camera2dInput;
+    camera: Camera2d;
     /**
      * The scene to update.
      */
-    scene: Scene2dInput;
+    scene: Scene2d;
 }
 
 /** Type guard for {@link Scene2dAddCameraOptions}. */
@@ -4481,11 +4481,11 @@ export interface Scene2dAddChildOptions {
     /**
      * The node to append.
      */
-    child: Node2dInput;
+    child: Node2d;
     /**
      * The scene to update.
      */
-    scene: Scene2dInput;
+    scene: Scene2d;
 }
 
 /** Type guard for {@link Scene2dAddChildOptions}. */
@@ -4500,11 +4500,11 @@ export interface Scene2dAddTimelineOptions {
     /**
      * The scene to update.
      */
-    scene: Scene2dInput;
+    scene: Scene2d;
     /**
      * The timeline to add.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /** Type guard for {@link Scene2dAddTimelineOptions}. */
@@ -4538,7 +4538,7 @@ export interface Scene2dGenerateOptions {
     /**
      * The 2D scene.
      */
-    input: Scene2dInput;
+    input: Scene2d;
 }
 
 /** Type guard for {@link Scene2dGenerateOptions}. */
@@ -4553,7 +4553,7 @@ export interface Scene2dTimeRangeOptions {
     /**
      * The scene to inspect.
      */
-    scene: Scene2dInput;
+    scene: Scene2d;
 }
 
 /** Type guard for {@link Scene2dTimeRangeOptions}. */
@@ -4568,7 +4568,7 @@ export interface Scene3dActiveCameraOptions {
     /**
      * The scene to inspect.
      */
-    scene: Scene3dInput;
+    scene: Scene3d;
     /**
      * The query time in milliseconds (any time when omitted).
      */
@@ -4587,11 +4587,11 @@ export interface Scene3dAddCameraOptions {
     /**
      * The camera to add.
      */
-    camera: Camera3dInput;
+    camera: Camera3d;
     /**
      * The scene to update.
      */
-    scene: Scene3dInput;
+    scene: Scene3d;
 }
 
 /** Type guard for {@link Scene3dAddCameraOptions}. */
@@ -4606,11 +4606,11 @@ export interface Scene3dAddChildOptions {
     /**
      * The node to append.
      */
-    child: Node3dInput;
+    child: Node3d;
     /**
      * The scene to update.
      */
-    scene: Scene3dInput;
+    scene: Scene3d;
 }
 
 /** Type guard for {@link Scene3dAddChildOptions}. */
@@ -4625,11 +4625,11 @@ export interface Scene3dAddTimelineOptions {
     /**
      * The scene to update.
      */
-    scene: Scene3dInput;
+    scene: Scene3d;
     /**
      * The timeline to add.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /** Type guard for {@link Scene3dAddTimelineOptions}. */
@@ -4644,7 +4644,7 @@ export interface Scene3dGenerateOptions {
     /**
      * The 3D scene.
      */
-    input: Scene3dInput;
+    input: Scene3d;
 }
 
 /** Type guard for {@link Scene3dGenerateOptions}. */
@@ -4659,7 +4659,7 @@ export interface Scene3dTimeRangeOptions {
     /**
      * The scene to inspect.
      */
-    scene: Scene3dInput;
+    scene: Scene3d;
 }
 
 /** Type guard for {@link Scene3dTimeRangeOptions}. */
@@ -4697,7 +4697,7 @@ export interface SceneGenerateOptions {
     /**
      * The 2D or 3D scene.
      */
-    scene: SceneInput;
+    scene: Scene;
 }
 
 /** Type guard for {@link SceneGenerateOptions}. */
@@ -4831,7 +4831,7 @@ export interface SpriteGenerateOptions {
     /**
      * The projected sprite context.
      */
-    context: ProjectionContextInput;
+    context: ProjectionContext;
     /**
      * The output directory.
      */
@@ -4839,7 +4839,7 @@ export interface SpriteGenerateOptions {
     /**
      * The subdivision strategy.
      */
-    projection: SpriteProjectionInput;
+    projection: SpriteProjection;
     /**
      * The source sprite path.
      */
@@ -4951,7 +4951,7 @@ export interface SpriteWriteOsbOptions {
     /**
      * Optional writer/export settings.
      */
-    exportSettings?: ExportSettingsInput | null;
+    exportSettings?: ExportSettings | null;
 }
 
 /** Type guard for {@link SpriteWriteOsbOptions}. */
@@ -5106,11 +5106,11 @@ export interface SubdivisionOptions {
     /**
      * The projected sprite context.
      */
-    context: ProjectionContextInput;
+    context: ProjectionContext;
     /**
      * The subdivision strategy.
      */
-    projection: SpriteProjectionInput;
+    projection: SpriteProjection;
 }
 
 /** Type guard for {@link SubdivisionOptions}. */
@@ -5125,11 +5125,11 @@ export interface TextLayoutOptions {
     /**
      * The glyph atlas.
      */
-    atlas: GlyphAtlasInput;
+    atlas: GlyphAtlas;
     /**
      * The layout options.
      */
-    layoutOptions?: TextOptionsInput;
+    layoutOptions?: TextOptions;
     /**
      * The text.
      */
@@ -5144,15 +5144,15 @@ export function isTextLayoutOptions(value: unknown): value is TextLayoutOptions 
 /**
  * A request carrying a block of text (an effect script, `.osu` or `.osb`).
  */
-export interface TextOptions {
+export interface TextRequestOptions {
     /**
      * The text payload.
      */
     text: string;
 }
 
-/** Type guard for {@link TextOptions}. */
-export function isTextOptions(value: unknown): value is TextOptions {
+/** Type guard for {@link TextRequestOptions}. */
+export function isTextRequestOptions(value: unknown): value is TextRequestOptions {
     return typeof value === 'object' && value !== null && ('text' in value);
 }
 
@@ -5250,7 +5250,7 @@ export interface TimelineContextAddCameraOptions {
     /**
      * The timeline to update.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /** Type guard for {@link TimelineContextAddCameraOptions}. */
@@ -5265,11 +5265,11 @@ export interface TimelineContextAddSceneOptions {
     /**
      * The scene to add.
      */
-    scene: SceneInput;
+    scene: Scene;
     /**
      * The timeline to update.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /** Type guard for {@link TimelineContextAddSceneOptions}. */
@@ -5296,7 +5296,7 @@ export interface TimelineContextAssignDifficultyOptions {
     /**
      * The timeline to update.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /** Type guard for {@link TimelineContextAssignDifficultyOptions}. */
@@ -5311,7 +5311,7 @@ export interface TimelineContextAssignMapsetOptions {
     /**
      * The mapset to assign (replaces a same-named mapset).
      */
-    mapset: MapsetInput;
+    mapset: Mapset;
     /**
      * Whether to select the newly assigned mapset (default `true`).
      */
@@ -5319,7 +5319,7 @@ export interface TimelineContextAssignMapsetOptions {
     /**
      * The timeline to update.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /** Type guard for {@link TimelineContextAssignMapsetOptions}. */
@@ -5361,7 +5361,7 @@ export interface TimelineContextOptions {
     /**
      * The timeline to inspect.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /** Type guard for {@link TimelineContextOptions}. */
@@ -5384,7 +5384,7 @@ export interface TimelineContextSelectDifficultyOptions {
     /**
      * The timeline to update.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /** Type guard for {@link TimelineContextSelectDifficultyOptions}. */
@@ -5403,7 +5403,7 @@ export interface TimelineContextSelectMapsetOptions {
     /**
      * The timeline to update.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /** Type guard for {@link TimelineContextSelectMapsetOptions}. */
@@ -5422,7 +5422,7 @@ export interface TimelineContextTimeOptions {
     /**
      * The timeline to inspect.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
 }
 
 /** Type guard for {@link TimelineContextTimeOptions}. */
@@ -5754,7 +5754,7 @@ export interface WorldAddCameraOptions {
     /**
      * The world to update.
      */
-    world: WorldInput;
+    world: World;
 }
 
 /** Type guard for {@link WorldAddCameraOptions}. */
@@ -5769,11 +5769,11 @@ export interface WorldAddSceneOptions {
     /**
      * The scene to add.
      */
-    scene: SceneInput;
+    scene: Scene;
     /**
      * The world to update.
      */
-    world: WorldInput;
+    world: World;
 }
 
 /** Type guard for {@link WorldAddSceneOptions}. */
@@ -5788,11 +5788,11 @@ export interface WorldAddTimelineOptions {
     /**
      * The timeline to add.
      */
-    timeline: TimelineContextInput;
+    timeline: TimelineContext;
     /**
      * The world to update.
      */
-    world: WorldInput;
+    world: World;
 }
 
 /** Type guard for {@link WorldAddTimelineOptions}. */
@@ -5815,7 +5815,7 @@ export interface WorldCreateOptions {
     /**
      * The world space configuration.
      */
-    space?: WorldSpaceInput | null;
+    space?: WorldSpace | null;
 }
 
 /** Type guard for {@link WorldCreateOptions}. */
@@ -5834,7 +5834,7 @@ export interface WorldDistanceOptions {
     /**
      * The world to inspect.
      */
-    world: WorldInput;
+    world: World;
 }
 
 /** Type guard for {@link WorldDistanceOptions}. */
@@ -5849,11 +5849,11 @@ export interface WorldGenerateOptions {
     /**
      * The bake options.
      */
-    options?: BakeOptionsInput;
+    options?: BakeOptions;
     /**
      * The world to bake.
      */
-    world: WorldInput;
+    world: World;
 }
 
 /** Type guard for {@link WorldGenerateOptions}. */
@@ -5868,7 +5868,7 @@ export interface WorldOptions {
     /**
      * The world to inspect.
      */
-    world: WorldInput;
+    world: World;
 }
 
 /** Type guard for {@link WorldOptions}. */
@@ -5887,7 +5887,7 @@ export interface WorldTimeOptions {
     /**
      * The world to inspect.
      */
-    world: WorldInput;
+    world: World;
 }
 
 /** Type guard for {@link WorldTimeOptions}. */

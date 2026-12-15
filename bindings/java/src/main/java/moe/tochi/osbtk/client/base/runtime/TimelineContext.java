@@ -6,17 +6,16 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.TimelineContextAPI;
 import moe.tochi.osbtk.model.Beatmap;
-import moe.tochi.osbtk.model.MapsetInput;
+import moe.tochi.osbtk.model.Mapset;
 import moe.tochi.osbtk.model.OptionalBeatmapResult;
+import moe.tochi.osbtk.model.Scene;
 import moe.tochi.osbtk.model.SceneCameraValue;
-import moe.tochi.osbtk.model.SceneInput;
 import moe.tochi.osbtk.model.TimelineContextAddCameraRequest;
 import moe.tochi.osbtk.model.TimelineContextAddSceneRequest;
 import moe.tochi.osbtk.model.TimelineContextAssignDifficultyRequest;
 import moe.tochi.osbtk.model.TimelineContextAssignMapsetRequest;
 import moe.tochi.osbtk.model.TimelineContextCreateRequest;
 import moe.tochi.osbtk.model.TimelineContextInfo;
-import moe.tochi.osbtk.model.TimelineContextInput;
 import moe.tochi.osbtk.model.TimelineContextRequest;
 import moe.tochi.osbtk.model.TimelineContextSelectDifficultyRequest;
 import moe.tochi.osbtk.model.TimelineContextSelectMapsetRequest;
@@ -61,7 +60,7 @@ public class TimelineContext {
      *
      * @return The active beatmap selected by the timeline context
      */
-    public static moe.tochi.osbtk.model.OptionalBeatmapResult activeBeatmap(TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.OptionalBeatmapResult activeBeatmap(moe.tochi.osbtk.model.TimelineContext timeline) throws ApiException {
         return activeBeatmap(TimelineContextOptions.builder().timeline(timeline).build());
     }
 
@@ -85,7 +84,7 @@ public class TimelineContext {
      *
      * @return The timeline with the camera added
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput addCamera(SceneCameraValue camera, TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext addCamera(SceneCameraValue camera, moe.tochi.osbtk.model.TimelineContext timeline) throws ApiException {
         return addCamera(TimelineContextAddCameraOptions.builder().camera(camera).timeline(timeline).build());
     }
 
@@ -96,7 +95,7 @@ public class TimelineContext {
      *
      * @return The timeline with the camera added
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput addCamera(TimelineContextAddCameraOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext addCamera(TimelineContextAddCameraOptions options) throws ApiException {
         return api().addCamera(new TimelineContextAddCameraRequest()
             .camera(options.camera)
             .timeline(options.timeline));
@@ -110,7 +109,7 @@ public class TimelineContext {
      *
      * @return The timeline with the scene added
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput addScene(SceneInput scene, TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext addScene(Scene scene, moe.tochi.osbtk.model.TimelineContext timeline) throws ApiException {
         return addScene(TimelineContextAddSceneOptions.builder().scene(scene).timeline(timeline).build());
     }
 
@@ -121,7 +120,7 @@ public class TimelineContext {
      *
      * @return The timeline with the scene added
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput addScene(TimelineContextAddSceneOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext addScene(TimelineContextAddSceneOptions options) throws ApiException {
         return api().addScene(new TimelineContextAddSceneRequest()
             .scene(options.scene)
             .timeline(options.timeline));
@@ -135,7 +134,7 @@ public class TimelineContext {
      *
      * @return The timeline with the difficulty assigned
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput assignDifficulty(Beatmap beatmap, TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext assignDifficulty(Beatmap beatmap, moe.tochi.osbtk.model.TimelineContext timeline) throws ApiException {
         return assignDifficulty(TimelineContextAssignDifficultyOptions.builder().beatmap(beatmap).timeline(timeline).build());
     }
 
@@ -148,7 +147,7 @@ public class TimelineContext {
      *
      * @return The timeline with the difficulty assigned
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput assignDifficulty(Beatmap beatmap, TimelineContextInput timeline, String mapset) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext assignDifficulty(Beatmap beatmap, moe.tochi.osbtk.model.TimelineContext timeline, String mapset) throws ApiException {
         return assignDifficulty(TimelineContextAssignDifficultyOptions.builder().beatmap(beatmap).timeline(timeline).mapset(mapset).build());
     }
 
@@ -162,7 +161,7 @@ public class TimelineContext {
      *
      * @return The timeline with the difficulty assigned
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput assignDifficulty(Beatmap beatmap, TimelineContextInput timeline, String mapset, Boolean select) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext assignDifficulty(Beatmap beatmap, moe.tochi.osbtk.model.TimelineContext timeline, String mapset, Boolean select) throws ApiException {
         return assignDifficulty(TimelineContextAssignDifficultyOptions.builder().beatmap(beatmap).timeline(timeline).mapset(mapset).select(select).build());
     }
 
@@ -173,7 +172,7 @@ public class TimelineContext {
      *
      * @return The timeline with the difficulty assigned
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput assignDifficulty(TimelineContextAssignDifficultyOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext assignDifficulty(TimelineContextAssignDifficultyOptions options) throws ApiException {
         return api().assignDifficulty(new TimelineContextAssignDifficultyRequest()
             .beatmap(options.beatmap)
             .mapset(options.mapset)
@@ -189,7 +188,7 @@ public class TimelineContext {
      *
      * @return The timeline with the mapset assigned
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput assignMapset(MapsetInput mapset, TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext assignMapset(Mapset mapset, moe.tochi.osbtk.model.TimelineContext timeline) throws ApiException {
         return assignMapset(TimelineContextAssignMapsetOptions.builder().mapset(mapset).timeline(timeline).build());
     }
 
@@ -202,7 +201,7 @@ public class TimelineContext {
      *
      * @return The timeline with the mapset assigned
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput assignMapset(MapsetInput mapset, TimelineContextInput timeline, Boolean select) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext assignMapset(Mapset mapset, moe.tochi.osbtk.model.TimelineContext timeline, Boolean select) throws ApiException {
         return assignMapset(TimelineContextAssignMapsetOptions.builder().mapset(mapset).timeline(timeline).select(select).build());
     }
 
@@ -213,7 +212,7 @@ public class TimelineContext {
      *
      * @return The timeline with the mapset assigned
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput assignMapset(TimelineContextAssignMapsetOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext assignMapset(TimelineContextAssignMapsetOptions options) throws ApiException {
         return api().assignMapset(new TimelineContextAssignMapsetRequest()
             .mapset(options.mapset)
             .select(options.select)
@@ -227,7 +226,7 @@ public class TimelineContext {
      *
      * @return The timeline context information
      */
-    public static moe.tochi.osbtk.model.TimelineContextInfo contextInfo(TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInfo contextInfo(moe.tochi.osbtk.model.TimelineContext timeline) throws ApiException {
         return contextInfo(TimelineContextTimeOptions.builder().timeline(timeline).build());
     }
 
@@ -239,7 +238,7 @@ public class TimelineContext {
      *
      * @return The timeline context information
      */
-    public static moe.tochi.osbtk.model.TimelineContextInfo contextInfo(TimelineContextInput timeline, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInfo contextInfo(moe.tochi.osbtk.model.TimelineContext timeline, Double time) throws ApiException {
         return contextInfo(TimelineContextTimeOptions.builder().timeline(timeline).time(time).build());
     }
 
@@ -261,7 +260,7 @@ public class TimelineContext {
      *
      * @return The new timeline context
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput create() throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext create() throws ApiException {
         return create(TimelineContextCreateOptions.builder().build());
     }
 
@@ -272,7 +271,7 @@ public class TimelineContext {
      *
      * @return The new timeline context
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput create(Double endTime) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext create(Double endTime) throws ApiException {
         return create(TimelineContextCreateOptions.builder().endTime(endTime).build());
     }
 
@@ -284,7 +283,7 @@ public class TimelineContext {
      *
      * @return The new timeline context
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput create(Double endTime, Long index) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext create(Double endTime, Long index) throws ApiException {
         return create(TimelineContextCreateOptions.builder().endTime(endTime).index(index).build());
     }
 
@@ -297,7 +296,7 @@ public class TimelineContext {
      *
      * @return The new timeline context
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput create(Double endTime, Long index, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext create(Double endTime, Long index, String name) throws ApiException {
         return create(TimelineContextCreateOptions.builder().endTime(endTime).index(index).name(name).build());
     }
 
@@ -311,7 +310,7 @@ public class TimelineContext {
      *
      * @return The new timeline context
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput create(Double endTime, Long index, String name, Double startTime) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext create(Double endTime, Long index, String name, Double startTime) throws ApiException {
         return create(TimelineContextCreateOptions.builder().endTime(endTime).index(index).name(name).startTime(startTime).build());
     }
 
@@ -322,7 +321,7 @@ public class TimelineContext {
      *
      * @return The new timeline context
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput create(TimelineContextCreateOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext create(TimelineContextCreateOptions options) throws ApiException {
         return api().create(new TimelineContextCreateRequest()
             .endTime(options.endTime)
             .index(options.index)
@@ -338,7 +337,7 @@ public class TimelineContext {
      *
      * @return The timeline with the difficulty selected
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput selectDifficulty(String difficulty, TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext selectDifficulty(String difficulty, moe.tochi.osbtk.model.TimelineContext timeline) throws ApiException {
         return selectDifficulty(TimelineContextSelectDifficultyOptions.builder().difficulty(difficulty).timeline(timeline).build());
     }
 
@@ -351,7 +350,7 @@ public class TimelineContext {
      *
      * @return The timeline with the difficulty selected
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput selectDifficulty(String difficulty, TimelineContextInput timeline, String mapset) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext selectDifficulty(String difficulty, moe.tochi.osbtk.model.TimelineContext timeline, String mapset) throws ApiException {
         return selectDifficulty(TimelineContextSelectDifficultyOptions.builder().difficulty(difficulty).timeline(timeline).mapset(mapset).build());
     }
 
@@ -362,7 +361,7 @@ public class TimelineContext {
      *
      * @return The timeline with the difficulty selected
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput selectDifficulty(TimelineContextSelectDifficultyOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext selectDifficulty(TimelineContextSelectDifficultyOptions options) throws ApiException {
         return api().selectDifficulty(new TimelineContextSelectDifficultyRequest()
             .difficulty(options.difficulty)
             .mapset(options.mapset)
@@ -377,7 +376,7 @@ public class TimelineContext {
      *
      * @return The timeline with the mapset selected
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput selectMapset(String name, TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext selectMapset(String name, moe.tochi.osbtk.model.TimelineContext timeline) throws ApiException {
         return selectMapset(TimelineContextSelectMapsetOptions.builder().name(name).timeline(timeline).build());
     }
 
@@ -388,7 +387,7 @@ public class TimelineContext {
      *
      * @return The timeline with the mapset selected
      */
-    public static moe.tochi.osbtk.model.TimelineContextInput selectMapset(TimelineContextSelectMapsetOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContext selectMapset(TimelineContextSelectMapsetOptions options) throws ApiException {
         return api().selectMapset(new TimelineContextSelectMapsetRequest()
             .name(options.name)
             .timeline(options.timeline));

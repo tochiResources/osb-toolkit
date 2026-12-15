@@ -410,11 +410,11 @@ fn diagnoses_storyboards_and_mapsets() {
 
 #[test]
 fn optimizes_storyboards() {
-    use osb_sdk::models::OptimizeOptionsInput;
+    use osb_sdk::models::OptimizeOptions;
 
     let result = osb_sdk::optimize::optimize_osb(
         "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n F,0,0,100,0,1\n",
-        OptimizeOptionsInput {
+        OptimizeOptions {
             deduplicate: Some(Some(true)),
             ..Default::default()
         },
@@ -489,21 +489,21 @@ fn drives_the_curve_library() {
 
 #[test]
 fn bakes_a_typed_scene_and_evaluates_custom_easing() {
-    use osb_sdk::models::{BakeOptionsInput, Camera3dInput, Keyframe3, Node3dInput, Scene3dInput};
+    use osb_sdk::models::{BakeOptions, Camera3d, Keyframe3, Node3d, Scene3d};
 
-    let scene = Scene3dInput {
-        nodes: vec![Node3dInput {
+    let scene = Scene3d {
+        nodes: vec![Node3d {
             sprite: Some("sb/dot.png".to_string()),
             ..Default::default()
         }],
-        camera: Some(Box::new(Camera3dInput {
+        camera: Some(Box::new(Camera3d {
             position: Some(vec![Keyframe3 {
                 time: 0.0,
                 value: vec![0.0, 0.0, 5.0],
             }]),
             ..Default::default()
         })),
-        options: Some(Box::new(BakeOptionsInput {
+        options: Some(Box::new(BakeOptions {
             end_time: Some(Some(0.0)),
             ..Default::default()
         })),

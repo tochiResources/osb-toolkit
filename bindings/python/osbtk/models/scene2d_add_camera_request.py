@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.camera2d_input import Camera2dInput
-from osbtk.models.scene2d_input import Scene2dInput
+from osbtk.models.camera2d import Camera2d
+from osbtk.models.scene2d import Scene2d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +29,8 @@ class Scene2dAddCameraRequest(BaseModel):
     """
     Wire request for `Scene2d.addCamera` with its payload fields.
     """ # noqa: E501
-    camera: Camera2dInput = Field(description="The camera to add.")
-    scene: Scene2dInput = Field(description="The scene to update.")
+    camera: Camera2d = Field(description="The camera to add.")
+    scene: Scene2d = Field(description="The scene to update.")
     __properties: ClassVar[List[str]] = ["camera", "scene"]
 
     model_config = ConfigDict(
@@ -90,8 +90,8 @@ class Scene2dAddCameraRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "camera": Camera2dInput.from_dict(obj["camera"]) if obj.get("camera") is not None else None,
-            "scene": Scene2dInput.from_dict(obj["scene"]) if obj.get("scene") is not None else None
+            "camera": Camera2d.from_dict(obj["camera"]) if obj.get("camera") is not None else None,
+            "scene": Scene2d.from_dict(obj["scene"]) if obj.get("scene") is not None else None
         })
         return _obj
 

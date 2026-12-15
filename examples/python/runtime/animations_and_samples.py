@@ -18,7 +18,7 @@ from osbtk.client import Animation, Sample, Sprite
 from osbtk.client.options import (
     CreateAnimationOptions,
     CreateSampleOptions,
-    ExportSettingsInput,
+    ExportSettings,
     SampleWriteOsbOptions,
 )
 from osbtk.models import OsbLoopType, OsbOrigin, Vector2
@@ -52,7 +52,7 @@ def main() -> None:
         sample.set_exclude(False)
         sample_line = sample.write_osb(
             SampleWriteOsbOptions(
-                exportSettings=ExportSettingsInput(numberPrecision=2)
+                exportSettings=ExportSettings(numberPrecision=2)
             )
         )
         sample2 = sample.create("audio/hit.wav", 750, 70, "Foreground")

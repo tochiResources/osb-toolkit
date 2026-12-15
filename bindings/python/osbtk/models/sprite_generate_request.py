@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Union
-from osbtk.models.projection_context_input import ProjectionContextInput
-from osbtk.models.sprite_projection_input import SpriteProjectionInput
+from osbtk.models.projection_context import ProjectionContext
+from osbtk.models.sprite_projection import SpriteProjection
 from osbtk.models.vector2 import Vector2
 from typing import Optional, Set
 from typing_extensions import Self
@@ -32,9 +32,9 @@ class SpriteGenerateRequest(BaseModel):
     """ # noqa: E501
     anchor: List[Union[StrictFloat, StrictInt]] = Field(description="The sprite anchor in local `0..1` space.")
     bitmap_size: Vector2 = Field(description="The source bitmap size.", alias="bitmapSize")
-    context: ProjectionContextInput = Field(description="The projected sprite context.")
+    context: ProjectionContext = Field(description="The projected sprite context.")
     out_dir: StrictStr = Field(description="The output directory.", alias="outDir")
-    projection: SpriteProjectionInput = Field(description="The subdivision strategy.")
+    projection: SpriteProjection = Field(description="The subdivision strategy.")
     source_path: StrictStr = Field(description="The source sprite path.", alias="sourcePath")
     __properties: ClassVar[List[str]] = ["anchor", "bitmapSize", "context", "outDir", "projection", "sourcePath"]
 
@@ -100,9 +100,9 @@ class SpriteGenerateRequest(BaseModel):
         _obj = cls.model_validate({
             "anchor": obj.get("anchor"),
             "bitmapSize": Vector2.from_dict(obj["bitmapSize"]) if obj.get("bitmapSize") is not None else None,
-            "context": ProjectionContextInput.from_dict(obj["context"]) if obj.get("context") is not None else None,
+            "context": ProjectionContext.from_dict(obj["context"]) if obj.get("context") is not None else None,
             "outDir": obj.get("outDir"),
-            "projection": SpriteProjectionInput.from_dict(obj["projection"]) if obj.get("projection") is not None else None,
+            "projection": SpriteProjection.from_dict(obj["projection"]) if obj.get("projection") is not None else None,
             "sourcePath": obj.get("sourcePath")
         })
         return _obj

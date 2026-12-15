@@ -12,7 +12,7 @@ pub use osb_runtime::optimize::OptimizeStats;
 /// Writer/export controls for `.osb` text output.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct ExportSettingsInput {
+pub struct ExportSettings {
     /// Emit move coordinates as floats (`false` rounds them to integers).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub use_float_for_move: Option<bool>,
@@ -31,7 +31,7 @@ pub struct ExportSettingsInput {
     pub number_format: Option<String>,
 }
 
-impl ExportSettingsInput {
+impl ExportSettings {
     /// Converts these wire settings into the runtime writer settings, using the
     /// backwards-compatible lossless defaults for omitted fields.
     pub fn to_runtime(&self) -> osb_runtime::optimize::ExportSettings {
@@ -52,10 +52,10 @@ pub struct OptimizeRequest {
     /// The `.osb` storyboard text.
     pub text: String,
     /// The optimization options.
-    pub options: OptimizeOptionsInput,
+    pub options: OptimizeOptions,
     /// Optional writer/export settings for the optimized `.osb` text.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub export_settings: Option<ExportSettingsInput>,
+    pub export_settings: Option<ExportSettings>,
 }
 
 /// A live-model optimization/export request.
@@ -65,10 +65,10 @@ pub struct OptimizeStoryboardRequest {
     /// The storyboard model (`Generator.storyboard` shape).
     pub storyboard: Storyboard,
     /// The optimization options.
-    pub options: OptimizeOptionsInput,
+    pub options: OptimizeOptions,
     /// Optional writer/export settings for the optimized `.osb` text.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub export_settings: Option<ExportSettingsInput>,
+    pub export_settings: Option<ExportSettings>,
 }
 
 /// A direct `.osb` export request from raw text.
@@ -79,7 +79,7 @@ pub struct ExportOsbRequest {
     pub text: String,
     /// Optional writer/export settings.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub export_settings: Option<ExportSettingsInput>,
+    pub export_settings: Option<ExportSettings>,
 }
 
 /// A direct `.osb` export request from a storyboard model.
@@ -90,13 +90,13 @@ pub struct ExportStoryboardRequest {
     pub storyboard: Storyboard,
     /// Optional writer/export settings.
     #[serde(default, skip_serializing_if = "Option::is_none")]
-    pub export_settings: Option<ExportSettingsInput>,
+    pub export_settings: Option<ExportSettings>,
 }
 
 /// The knobs controlling an optimization pass (all default to `false`/none).
 #[derive(Debug, Clone, Copy, Default, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct OptimizeOptionsInput {
+pub struct OptimizeOptions {
     /// Remove zero-duration commands whose value does not change.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub remove_redundant: Option<bool>,

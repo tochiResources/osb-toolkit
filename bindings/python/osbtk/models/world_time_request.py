@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from osbtk.models.world_input import WorldInput
+from osbtk.models.world import World
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +29,7 @@ class WorldTimeRequest(BaseModel):
     A world active-selection query at a time.
     """ # noqa: E501
     time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The query time in milliseconds (any time when omitted).")
-    world: WorldInput = Field(description="The world to inspect.")
+    world: World = Field(description="The world to inspect.")
     __properties: ClassVar[List[str]] = ["time", "world"]
 
     model_config = ConfigDict(
@@ -92,7 +92,7 @@ class WorldTimeRequest(BaseModel):
 
         _obj = cls.model_validate({
             "time": obj.get("time"),
-            "world": WorldInput.from_dict(obj["world"]) if obj.get("world") is not None else None
+            "world": World.from_dict(obj["world"]) if obj.get("world") is not None else None
         })
         return _obj
 

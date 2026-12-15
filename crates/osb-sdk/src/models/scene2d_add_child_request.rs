@@ -16,15 +16,15 @@ use serde::{Deserialize, Serialize};
 pub struct Scene2dAddChildRequest {
     /// The node to append.
     #[serde(rename = "child")]
-    pub child: Box<models::Node2dInput>,
+    pub child: Box<models::Node2d>,
     /// The scene to update.
     #[serde(rename = "scene")]
-    pub scene: Box<models::Scene2dInput>,
+    pub scene: Box<models::Scene2d>,
 }
 
 impl Scene2dAddChildRequest {
     /// A `Scene2d.addChild` request: append a node to a scene's root.
-    pub fn new(child: models::Node2dInput, scene: models::Scene2dInput) -> Scene2dAddChildRequest {
+    pub fn new(child: models::Node2d, scene: models::Scene2d) -> Scene2dAddChildRequest {
         Scene2dAddChildRequest {
             child: Box::new(child),
             scene: Box::new(scene),

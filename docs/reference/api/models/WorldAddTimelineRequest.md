@@ -5,8 +5,8 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **timeline** | [**TimelineContextInput**](TimelineContextInput.md) | The timeline to add. | [default to null] |
-| **world** | [**WorldInput**](WorldInput.md) | The world to update. | [default to null] |
+| **timeline** | [**TimelineContext**](TimelineContext.md) | The timeline to add. | [default to null] |
+| **world** | [**World**](World.md) | The world to update. | [default to null] |
 
 
 

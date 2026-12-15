@@ -1,7 +1,7 @@
 from __future__ import annotations
 
 from ....api.triangle2d_api import Triangle2dAPI
-from ....models.node2d_input import Node2dInput
+from ....models.node2d import Node2d
 from ....models.osb_origin import OsbOrigin
 from ....models.triangle2d_create_request import Triangle2dCreateRequest
 from ...options import Triangle2dCreateOptions, to_kwargs
@@ -24,7 +24,7 @@ class Triangle2d:
 
     @overload
     @classmethod
-    def create(cls, texturePath: str) -> Node2dInput:
+    def create(cls, texturePath: str) -> Node2d:
         """Create a 2D triangle node with optional texture, origin and bitmap size.
 
         Args:
@@ -37,7 +37,7 @@ class Triangle2d:
 
     @overload
     @classmethod
-    def create(cls, texturePath: str, bitmapSize: Optional[List[float]]) -> Node2dInput:
+    def create(cls, texturePath: str, bitmapSize: Optional[List[float]]) -> Node2d:
         """Create a 2D triangle node with optional texture, origin and bitmap size.
 
         Args:
@@ -51,7 +51,7 @@ class Triangle2d:
 
     @overload
     @classmethod
-    def create(cls, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin]) -> Node2dInput:
+    def create(cls, texturePath: str, bitmapSize: Optional[List[float]], origin: Optional[OsbOrigin]) -> Node2d:
         """Create a 2D triangle node with optional texture, origin and bitmap size.
 
         Args:
@@ -66,7 +66,7 @@ class Triangle2d:
 
     @overload
     @classmethod
-    def create(cls, options: Triangle2dCreateOptions) -> Node2dInput:
+    def create(cls, options: Triangle2dCreateOptions) -> Node2d:
         """Create a 2D triangle node with optional texture, origin and bitmap size.
 
         Args:
@@ -78,7 +78,7 @@ class Triangle2d:
         ...
 
     @classmethod
-    def create(cls, *args: object, **kwargs: object) -> Node2dInput:
+    def create(cls, *args: object, **kwargs: object) -> Node2d:
         """Create a 2D triangle node with optional texture, origin and bitmap size.
 
         Returns:

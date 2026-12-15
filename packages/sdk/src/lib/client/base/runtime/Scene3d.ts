@@ -2,13 +2,13 @@ import type { Configuration } from '../../../runtime';
 import type { Scene3dAPI } from '../../../api/Scene3dAPI';
 import type { ActiveItemResult } from '../../../models/ActiveItemResult';
 import type { BakedStoryboard } from '../../../models/BakedStoryboard';
-import type { Camera3dInput } from '../../../models/Camera3dInput';
+import type { Camera3d } from '../../../models/Camera3d';
 import type { Camera3dKind } from '../../../models/Camera3dKind';
-import type { Node3dInput } from '../../../models/Node3dInput';
+import type { Node3d } from '../../../models/Node3d';
 import type { OsbLayer } from '../../../models/OsbLayer';
-import type { Scene3dInput } from '../../../models/Scene3dInput';
+import type { Scene3d as Scene3dModel } from '../../../models/Scene3d';
 import type { Scene3dTimeRangeResult } from '../../../models/Scene3dTimeRangeResult';
-import type { TimelineContextInput } from '../../../models/TimelineContextInput';
+import type { TimelineContext } from '../../../models/TimelineContext';
 import type { Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dActiveCameraOptions, Scene3dAddCameraOptions, Scene3dAddChildOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Triangle3dCreateOptions } from '../../options';
 import { isCamera3dCreateOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isScene3dActiveCameraOptions, isScene3dAddCameraOptions, isScene3dAddChildOptions, isScene3dAddTimelineOptions, isScene3dGenerateOptions, isScene3dTimeRangeOptions, isTriangle3dCreateOptions } from '../../options';
 
@@ -33,7 +33,7 @@ export class Scene3d {
      *
      * @returns The active 3D scene camera selection
      */
-    static async activeCamera(scene: Scene3dInput): Promise<ActiveItemResult>;
+    static async activeCamera(scene: Scene3dModel): Promise<ActiveItemResult>;
     /**
      * Select a 3D scene's active camera: the active-command camera with the largest index.
      *
@@ -42,7 +42,7 @@ export class Scene3d {
      *
      * @returns The active 3D scene camera selection
      */
-    static async activeCamera(scene: Scene3dInput, time: number | null): Promise<ActiveItemResult>;
+    static async activeCamera(scene: Scene3dModel, time: number | null): Promise<ActiveItemResult>;
     /**
      * Select a 3D scene's active camera: the active-command camera with the largest index.
      *
@@ -58,7 +58,7 @@ export class Scene3d {
      *
      * @returns The active 3D scene camera selection
      */
-    static async activeCamera(optionsOrScene?: Scene3dActiveCameraOptions | Scene3dInput, time?: number | null): Promise<ActiveItemResult> {
+    static async activeCamera(optionsOrScene?: Scene3dActiveCameraOptions | Scene3dModel, time?: number | null): Promise<ActiveItemResult> {
         const options: Scene3dActiveCameraOptions = isScene3dActiveCameraOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene, time: time } as Scene3dActiveCameraOptions);
@@ -73,7 +73,7 @@ export class Scene3d {
      *
      * @returns The scene with the camera added
      */
-    static async addCamera(camera: Camera3dInput, scene: Scene3dInput): Promise<Scene3dInput>;
+    static async addCamera(camera: Camera3d, scene: Scene3dModel): Promise<Scene3dModel>;
     /**
      * Add a 3D camera node to a scene and return the updated scene.
      *
@@ -81,7 +81,7 @@ export class Scene3d {
      *
      * @returns The scene with the camera added
      */
-    static async addCamera(options: Scene3dAddCameraOptions): Promise<Scene3dInput>;
+    static async addCamera(options: Scene3dAddCameraOptions): Promise<Scene3dModel>;
     /**
      * Add a 3D camera node to a scene and return the updated scene.
      *
@@ -89,7 +89,7 @@ export class Scene3d {
      *
      * @returns The scene with the camera added
      */
-    static async addCamera(optionsOrCamera?: Scene3dAddCameraOptions | Camera3dInput, scene?: Scene3dInput): Promise<Scene3dInput> {
+    static async addCamera(optionsOrCamera?: Scene3dAddCameraOptions | Camera3d, scene?: Scene3dModel): Promise<Scene3dModel> {
         const options: Scene3dAddCameraOptions = isScene3dAddCameraOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, scene: scene } as Scene3dAddCameraOptions);
@@ -104,7 +104,7 @@ export class Scene3d {
      *
      * @returns The updated scene
      */
-    static async addChild(child: Node3dInput, scene: Scene3dInput): Promise<Scene3dInput>;
+    static async addChild(child: Node3d, scene: Scene3dModel): Promise<Scene3dModel>;
     /**
      * Append a child node to a 3D scene and return the updated scene.
      *
@@ -112,7 +112,7 @@ export class Scene3d {
      *
      * @returns The updated scene
      */
-    static async addChild(options: Scene3dAddChildOptions): Promise<Scene3dInput>;
+    static async addChild(options: Scene3dAddChildOptions): Promise<Scene3dModel>;
     /**
      * Append a child node to a 3D scene and return the updated scene.
      *
@@ -120,7 +120,7 @@ export class Scene3d {
      *
      * @returns The updated scene
      */
-    static async addChild(optionsOrChild?: Scene3dAddChildOptions | Node3dInput, scene?: Scene3dInput): Promise<Scene3dInput> {
+    static async addChild(optionsOrChild?: Scene3dAddChildOptions | Node3d, scene?: Scene3dModel): Promise<Scene3dModel> {
         const options: Scene3dAddChildOptions = isScene3dAddChildOptions(optionsOrChild)
             ? optionsOrChild
             : ({ child: optionsOrChild, scene: scene } as Scene3dAddChildOptions);
@@ -135,7 +135,7 @@ export class Scene3d {
      *
      * @returns The scene with the timeline added
      */
-    static async addTimeline(scene: Scene3dInput, timeline: TimelineContextInput): Promise<Scene3dInput>;
+    static async addTimeline(scene: Scene3dModel, timeline: TimelineContext): Promise<Scene3dModel>;
     /**
      * Add a timeline context to a 3D scene and return the updated scene.
      *
@@ -143,7 +143,7 @@ export class Scene3d {
      *
      * @returns The scene with the timeline added
      */
-    static async addTimeline(options: Scene3dAddTimelineOptions): Promise<Scene3dInput>;
+    static async addTimeline(options: Scene3dAddTimelineOptions): Promise<Scene3dModel>;
     /**
      * Add a timeline context to a 3D scene and return the updated scene.
      *
@@ -151,7 +151,7 @@ export class Scene3d {
      *
      * @returns The scene with the timeline added
      */
-    static async addTimeline(optionsOrScene?: Scene3dAddTimelineOptions | Scene3dInput, timeline?: TimelineContextInput): Promise<Scene3dInput> {
+    static async addTimeline(optionsOrScene?: Scene3dAddTimelineOptions | Scene3dModel, timeline?: TimelineContext): Promise<Scene3dModel> {
         const options: Scene3dAddTimelineOptions = isScene3dAddTimelineOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene, timeline: timeline } as Scene3dAddTimelineOptions);
@@ -163,7 +163,7 @@ export class Scene3d {
      *
      * @returns A new 3D camera value
      */
-    static async createCamera(): Promise<Camera3dInput>;
+    static async createCamera(): Promise<Camera3d>;
     /**
      * Create an empty 3D camera value of the requested kind.
      *
@@ -171,7 +171,7 @@ export class Scene3d {
      *
      * @returns A new 3D camera value
      */
-    static async createCamera(kind: Camera3dKind | null): Promise<Camera3dInput>;
+    static async createCamera(kind: Camera3dKind | null): Promise<Camera3d>;
     /**
      * Create an empty 3D camera value of the requested kind.
      *
@@ -179,7 +179,7 @@ export class Scene3d {
      *
      * @returns A new 3D camera value
      */
-    static async createCamera(options: Camera3dCreateOptions): Promise<Camera3dInput>;
+    static async createCamera(options: Camera3dCreateOptions): Promise<Camera3d>;
     /**
      * Create an empty 3D camera value of the requested kind.
      *
@@ -187,7 +187,7 @@ export class Scene3d {
      *
      * @returns A new 3D camera value
      */
-    static async createCamera(optionsOrKind?: Camera3dCreateOptions | Camera3dKind | null): Promise<Camera3dInput> {
+    static async createCamera(optionsOrKind?: Camera3dCreateOptions | Camera3dKind | null): Promise<Camera3d> {
         const options: Camera3dCreateOptions = isCamera3dCreateOptions(optionsOrKind)
             ? optionsOrKind
             : ({ kind: optionsOrKind } as Camera3dCreateOptions);
@@ -201,7 +201,7 @@ export class Scene3d {
      *
      * @returns A new 3D line node
      */
-    static async createLine(texturePath: string): Promise<Node3dInput>;
+    static async createLine(texturePath: string): Promise<Node3d>;
     /**
      * Create a 3D line node for a scene with optional thickness and bitmap size.
      *
@@ -210,7 +210,7 @@ export class Scene3d {
      *
      * @returns A new 3D line node
      */
-    static async createLine(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
+    static async createLine(texturePath: string, bitmapSize: number[] | null): Promise<Node3d>;
     /**
      * Create a 3D line node for a scene with optional thickness and bitmap size.
      *
@@ -220,7 +220,7 @@ export class Scene3d {
      *
      * @returns A new 3D line node
      */
-    static async createLine(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3dInput>;
+    static async createLine(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3d>;
     /**
      * Create a 3D line node for a scene with optional thickness and bitmap size.
      *
@@ -231,7 +231,7 @@ export class Scene3d {
      *
      * @returns A new 3D line node
      */
-    static async createLine(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3dInput>;
+    static async createLine(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3d>;
     /**
      * Create a 3D line node for a scene with optional thickness and bitmap size.
      *
@@ -239,7 +239,7 @@ export class Scene3d {
      *
      * @returns A new 3D line node
      */
-    static async createLine(options: Line3dCreateOptions): Promise<Node3dInput>;
+    static async createLine(options: Line3dCreateOptions): Promise<Node3d>;
     /**
      * Create a 3D line node for a scene with optional thickness and bitmap size.
      *
@@ -247,7 +247,7 @@ export class Scene3d {
      *
      * @returns A new 3D line node
      */
-    static async createLine(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3dInput> {
+    static async createLine(optionsOrTexturePath?: Line3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3d> {
         const options: Line3dCreateOptions = isLine3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Line3dCreateOptions);
@@ -259,7 +259,7 @@ export class Scene3d {
      *
      * @returns A new 3D mesh node
      */
-    static async createMesh(): Promise<Node3dInput>;
+    static async createMesh(): Promise<Node3d>;
     /**
      * Create a 3D mesh node for a scene with optional texture and bitmap size.
      *
@@ -267,7 +267,7 @@ export class Scene3d {
      *
      * @returns A new 3D mesh node
      */
-    static async createMesh(name: string | null): Promise<Node3dInput>;
+    static async createMesh(name: string | null): Promise<Node3d>;
     /**
      * Create a 3D mesh node for a scene with optional texture and bitmap size.
      *
@@ -275,7 +275,7 @@ export class Scene3d {
      *
      * @returns A new 3D mesh node
      */
-    static async createMesh(options: Mesh3dCreateOptions): Promise<Node3dInput>;
+    static async createMesh(options: Mesh3dCreateOptions): Promise<Node3d>;
     /**
      * Create a 3D mesh node for a scene with optional texture and bitmap size.
      *
@@ -283,7 +283,7 @@ export class Scene3d {
      *
      * @returns A new 3D mesh node
      */
-    static async createMesh(optionsOrName?: Mesh3dCreateOptions | string | null): Promise<Node3dInput> {
+    static async createMesh(optionsOrName?: Mesh3dCreateOptions | string | null): Promise<Node3d> {
         const options: Mesh3dCreateOptions = isMesh3dCreateOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName } as Mesh3dCreateOptions);
@@ -295,7 +295,7 @@ export class Scene3d {
      *
      * @returns A new 3D node
      */
-    static async createNode(): Promise<Node3dInput>;
+    static async createNode(): Promise<Node3d>;
     /**
      * Create an empty 3D group node for a scene with optional layer and name.
      *
@@ -303,7 +303,7 @@ export class Scene3d {
      *
      * @returns A new 3D node
      */
-    static async createNode(layer: OsbLayer | null): Promise<Node3dInput>;
+    static async createNode(layer: OsbLayer | null): Promise<Node3d>;
     /**
      * Create an empty 3D group node for a scene with optional layer and name.
      *
@@ -312,7 +312,7 @@ export class Scene3d {
      *
      * @returns A new 3D node
      */
-    static async createNode(layer: OsbLayer | null, name: string | null): Promise<Node3dInput>;
+    static async createNode(layer: OsbLayer | null, name: string | null): Promise<Node3d>;
     /**
      * Create an empty 3D group node for a scene with optional layer and name.
      *
@@ -320,7 +320,7 @@ export class Scene3d {
      *
      * @returns A new 3D node
      */
-    static async createNode(options: Node3dCreateOptions): Promise<Node3dInput>;
+    static async createNode(options: Node3dCreateOptions): Promise<Node3d>;
     /**
      * Create an empty 3D group node for a scene with optional layer and name.
      *
@@ -328,7 +328,7 @@ export class Scene3d {
      *
      * @returns A new 3D node
      */
-    static async createNode(optionsOrLayer?: Node3dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node3dInput> {
+    static async createNode(optionsOrLayer?: Node3dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node3d> {
         const options: Node3dCreateOptions = isNode3dCreateOptions(optionsOrLayer)
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Node3dCreateOptions);
@@ -342,7 +342,7 @@ export class Scene3d {
      *
      * @returns A new 3D triangle node
      */
-    static async createTriangle(texturePath: string): Promise<Node3dInput>;
+    static async createTriangle(texturePath: string): Promise<Node3d>;
     /**
      * Create a 3D triangle node for a scene with a texture path and optional origin.
      *
@@ -351,7 +351,7 @@ export class Scene3d {
      *
      * @returns A new 3D triangle node
      */
-    static async createTriangle(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
+    static async createTriangle(texturePath: string, bitmapSize: number[] | null): Promise<Node3d>;
     /**
      * Create a 3D triangle node for a scene with a texture path and optional origin.
      *
@@ -361,7 +361,7 @@ export class Scene3d {
      *
      * @returns A new 3D triangle node
      */
-    static async createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3dInput>;
+    static async createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3d>;
     /**
      * Create a 3D triangle node for a scene with a texture path and optional origin.
      *
@@ -372,7 +372,7 @@ export class Scene3d {
      *
      * @returns A new 3D triangle node
      */
-    static async createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3dInput>;
+    static async createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3d>;
     /**
      * Create a 3D triangle node for a scene with a texture path and optional origin.
      *
@@ -380,7 +380,7 @@ export class Scene3d {
      *
      * @returns A new 3D triangle node
      */
-    static async createTriangle(options: Triangle3dCreateOptions): Promise<Node3dInput>;
+    static async createTriangle(options: Triangle3dCreateOptions): Promise<Node3d>;
     /**
      * Create a 3D triangle node for a scene with a texture path and optional origin.
      *
@@ -388,7 +388,7 @@ export class Scene3d {
      *
      * @returns A new 3D triangle node
      */
-    static async createTriangle(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3dInput> {
+    static async createTriangle(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3d> {
         const options: Triangle3dCreateOptions = isTriangle3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Triangle3dCreateOptions);
@@ -402,7 +402,7 @@ export class Scene3d {
      *
      * @returns Baked command spans
      */
-    static async generate(input: Scene3dInput): Promise<BakedStoryboard>;
+    static async generate(input: Scene3dModel): Promise<BakedStoryboard>;
     /**
      * Bake a 3D scene into a storyboard model with resolved command spans.
      *
@@ -418,7 +418,7 @@ export class Scene3d {
      *
      * @returns Baked command spans
      */
-    static async generate(optionsOrInput?: Scene3dGenerateOptions | Scene3dInput): Promise<BakedStoryboard> {
+    static async generate(optionsOrInput?: Scene3dGenerateOptions | Scene3dModel): Promise<BakedStoryboard> {
         const options: Scene3dGenerateOptions = isScene3dGenerateOptions(optionsOrInput)
             ? optionsOrInput
             : ({ input: optionsOrInput } as Scene3dGenerateOptions);
@@ -432,7 +432,7 @@ export class Scene3d {
      *
      * @returns The scene's keyframed span
      */
-    static async timeRange(scene: Scene3dInput): Promise<Scene3dTimeRangeResult>;
+    static async timeRange(scene: Scene3dModel): Promise<Scene3dTimeRangeResult>;
     /**
      * Return the 3D scene's keyframed time span.
      *
@@ -448,7 +448,7 @@ export class Scene3d {
      *
      * @returns The scene's keyframed span
      */
-    static async timeRange(optionsOrScene?: Scene3dTimeRangeOptions | Scene3dInput): Promise<Scene3dTimeRangeResult> {
+    static async timeRange(optionsOrScene?: Scene3dTimeRangeOptions | Scene3dModel): Promise<Scene3dTimeRangeResult> {
         const options: Scene3dTimeRangeOptions = isScene3dTimeRangeOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene } as Scene3dTimeRangeOptions);

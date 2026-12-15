@@ -43,11 +43,11 @@ int main() {
                 node_options.name = "root3d";
                 const osbtk::sdk::Json node3d = osbtk::osb_client::Node3d::create(node_options);
 
-                osbtk::osb_client::Node3dInput root;
+                osbtk::osb_client::Node3dModel root;
                 root.kind = "group";
                 root.layer = osbtk::sdk::OsbLayer::Foreground;
                 root.name = "root3d";
-                osbtk::osb_client::Node3dInput child;
+                osbtk::osb_client::Node3dModel child;
                 child.kind = "sprite";
                 child.sprite = "sb/3d.png";
                 child.origin = 4;
@@ -58,8 +58,8 @@ int main() {
                 add_child.child = child;
                 const osbtk::sdk::Json node3d_with_child = osbtk::osb_client::Node3d::add_child(add_child);
 
-                osbtk::osb_client::Node3dInput root_with_child = root;
-                root_with_child.children = std::vector<osbtk::osb_client::Node3dInput>{child};
+                osbtk::osb_client::Node3dModel root_with_child = root;
+                root_with_child.children = std::vector<osbtk::osb_client::Node3dModel>{child};
                 osbtk::osb_client::Node3dTimeRangeOptions range_options;
                 range_options.node = root_with_child;
                 const osbtk::sdk::Json node3d_range = osbtk::osb_client::Node3d::time_range(range_options);

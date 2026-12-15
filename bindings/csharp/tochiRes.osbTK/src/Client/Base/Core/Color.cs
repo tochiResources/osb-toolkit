@@ -433,7 +433,7 @@ public class Color
     /// <param name="Stops">The gradient stops.</param>
     /// <param name="T">The sample time.</param>
     /// <returns>The color sampled from the gradient at the requested time</returns>
-    public static Model.Color4 Gradient(List<Model.ColorStopInput> Stops, double T) =>
+    public static Model.Color4 Gradient(List<Model.ColorStop> Stops, double T) =>
         Gradient(new ColorGradientOptions { Stops = Stops, T = T });
 
     /// <summary>
@@ -443,7 +443,7 @@ public class Color
     /// <param name="T">The sample time.</param>
     /// <param name="Repeat">Whether the gradient repeats.</param>
     /// <returns>The color sampled from the gradient at the requested time</returns>
-    public static Model.Color4 Gradient(List<Model.ColorStopInput> Stops, double T, bool? Repeat) =>
+    public static Model.Color4 Gradient(List<Model.ColorStop> Stops, double T, bool? Repeat) =>
         Gradient(new ColorGradientOptions { Stops = Stops, T = T, Repeat = Repeat });
 
     /// <summary>
@@ -454,7 +454,7 @@ public class Color
     /// <param name="Repeat">Whether the gradient repeats.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color sampled from the gradient at the requested time</returns>
-    public static Model.Color4 Gradient(List<Model.ColorStopInput> Stops, double T, bool? Repeat, string Space) =>
+    public static Model.Color4 Gradient(List<Model.ColorStop> Stops, double T, bool? Repeat, string Space) =>
         Gradient(new ColorGradientOptions { Stops = Stops, T = T, Repeat = Repeat, Space = Space });
 
     /// <summary>
@@ -469,7 +469,7 @@ public class Color
     /// </summary>
     /// <param name="Stops">The gradient stops.</param>
     /// <returns>The color channel sampled from the gradient over the requested range</returns>
-    public static Model.Channel2d GradientChannel(List<Model.ColorStopInput> Stops) =>
+    public static Model.Channel2d GradientChannel(List<Model.ColorStop> Stops) =>
         GradientChannel(new ColorGradientChannelOptions { Stops = Stops });
 
     /// <summary>
@@ -478,7 +478,7 @@ public class Color
     /// <param name="Stops">The gradient stops.</param>
     /// <param name="Count">The sample count (default `16`).</param>
     /// <returns>The color channel sampled from the gradient over the requested range</returns>
-    public static Model.Channel2d GradientChannel(List<Model.ColorStopInput> Stops, int? Count) =>
+    public static Model.Channel2d GradientChannel(List<Model.ColorStop> Stops, int? Count) =>
         GradientChannel(new ColorGradientChannelOptions { Stops = Stops, Count = Count });
 
     /// <summary>
@@ -488,7 +488,7 @@ public class Color
     /// <param name="Count">The sample count (default `16`).</param>
     /// <param name="End">The range end.</param>
     /// <returns>The color channel sampled from the gradient over the requested range</returns>
-    public static Model.Channel2d GradientChannel(List<Model.ColorStopInput> Stops, int? Count, double? End) =>
+    public static Model.Channel2d GradientChannel(List<Model.ColorStop> Stops, int? Count, double? End) =>
         GradientChannel(new ColorGradientChannelOptions { Stops = Stops, Count = Count, End = End });
 
     /// <summary>
@@ -499,7 +499,7 @@ public class Color
     /// <param name="End">The range end.</param>
     /// <param name="Repeat">Whether the gradient repeats.</param>
     /// <returns>The color channel sampled from the gradient over the requested range</returns>
-    public static Model.Channel2d GradientChannel(List<Model.ColorStopInput> Stops, int? Count, double? End, bool? Repeat) =>
+    public static Model.Channel2d GradientChannel(List<Model.ColorStop> Stops, int? Count, double? End, bool? Repeat) =>
         GradientChannel(new ColorGradientChannelOptions { Stops = Stops, Count = Count, End = End, Repeat = Repeat });
 
     /// <summary>
@@ -511,7 +511,7 @@ public class Color
     /// <param name="Repeat">Whether the gradient repeats.</param>
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <returns>The color channel sampled from the gradient over the requested range</returns>
-    public static Model.Channel2d GradientChannel(List<Model.ColorStopInput> Stops, int? Count, double? End, bool? Repeat, string Space) =>
+    public static Model.Channel2d GradientChannel(List<Model.ColorStop> Stops, int? Count, double? End, bool? Repeat, string Space) =>
         GradientChannel(new ColorGradientChannelOptions { Stops = Stops, Count = Count, End = End, Repeat = Repeat, Space = Space });
 
     /// <summary>
@@ -524,7 +524,7 @@ public class Color
     /// <param name="Space">The color space (default `rgb`).</param>
     /// <param name="Start">The range start.</param>
     /// <returns>The color channel sampled from the gradient over the requested range</returns>
-    public static Model.Channel2d GradientChannel(List<Model.ColorStopInput> Stops, int? Count, double? End, bool? Repeat, string Space, double? Start) =>
+    public static Model.Channel2d GradientChannel(List<Model.ColorStop> Stops, int? Count, double? End, bool? Repeat, string Space, double? Start) =>
         GradientChannel(new ColorGradientChannelOptions { Stops = Stops, Count = Count, End = End, Repeat = Repeat, Space = Space, Start = Start });
 
     /// <summary>

@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **scene** | [**Scene2dInput**](Scene2dInput.md) | The scene to inspect. | [default to null] |
+| **scene** | [**Scene2d**](Scene2d.md) | The scene to inspect. | [default to null] |
 
 
 

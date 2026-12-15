@@ -197,7 +197,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Mapset">The mapset to assign.</param>
     /// <returns>The updated timeline context information</returns>
-    public Model.TimelineContextInfo AssignMapset(Model.MapsetInput Mapset) =>
+    public Model.TimelineContextInfo AssignMapset(Model.Mapset Mapset) =>
         this.AssignMapset(new GeneratorAssignMapsetOptions { Mapset = Mapset });
 
     /// <summary>
@@ -206,7 +206,7 @@ public abstract class Generator : IDisposable
     /// <param name="Mapset">The mapset to assign.</param>
     /// <param name="Select">Whether to activate the mapset (default `true`).</param>
     /// <returns>The updated timeline context information</returns>
-    public Model.TimelineContextInfo AssignMapset(Model.MapsetInput Mapset, bool? Select) =>
+    public Model.TimelineContextInfo AssignMapset(Model.Mapset Mapset, bool? Select) =>
         this.AssignMapset(new GeneratorAssignMapsetOptions { Mapset = Mapset, Select = Select });
 
     /// <summary>
@@ -216,7 +216,7 @@ public abstract class Generator : IDisposable
     /// <param name="Select">Whether to activate the mapset (default `true`).</param>
     /// <param name="Timeline">The target timeline index (defaults to the active timeline).</param>
     /// <returns>The updated timeline context information</returns>
-    public Model.TimelineContextInfo AssignMapset(Model.MapsetInput Mapset, bool? Select, int? Timeline) =>
+    public Model.TimelineContextInfo AssignMapset(Model.Mapset Mapset, bool? Select, int? Timeline) =>
         this.AssignMapset(new GeneratorAssignMapsetOptions { Mapset = Mapset, Select = Select, Timeline = Timeline });
 
     /// <summary>
@@ -481,7 +481,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="TexturePath">The line texture path.</param>
     /// <returns>A new 3D line node</returns>
-    public Model.Node3dInput CreateLine(string TexturePath) =>
+    public Model.Node3d CreateLine(string TexturePath) =>
         this.CreateLine(new Line3dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
@@ -490,7 +490,7 @@ public abstract class Generator : IDisposable
     /// <param name="TexturePath">The line texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <returns>A new 3D line node</returns>
-    public Model.Node3dInput CreateLine(string TexturePath, List<double> BitmapSize) =>
+    public Model.Node3d CreateLine(string TexturePath, List<double> BitmapSize) =>
         this.CreateLine(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
@@ -500,7 +500,7 @@ public abstract class Generator : IDisposable
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <param name="Name">An optional line node name for generator lookups.</param>
     /// <returns>A new 3D line node</returns>
-    public Model.Node3dInput CreateLine(string TexturePath, List<double> BitmapSize, string Name) =>
+    public Model.Node3d CreateLine(string TexturePath, List<double> BitmapSize, string Name) =>
         this.CreateLine(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name });
 
     /// <summary>
@@ -511,7 +511,7 @@ public abstract class Generator : IDisposable
     /// <param name="Name">An optional line node name for generator lookups.</param>
     /// <param name="Origin">The line anchor origin id (`0..8`).</param>
     /// <returns>A new 3D line node</returns>
-    public Model.Node3dInput CreateLine(string TexturePath, List<double> BitmapSize, string Name, int? Origin) =>
+    public Model.Node3d CreateLine(string TexturePath, List<double> BitmapSize, string Name, int? Origin) =>
         this.CreateLine(new Line3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name, Origin = Origin });
 
     /// <summary>
@@ -519,13 +519,13 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create a 3D line node referencing a line texture with optional origin and bitmap size.</param>
     /// <returns>A new 3D line node</returns>
-    public Model.Node3dInput CreateLine(Line3dCreateOptions options) => api.CreateLine(new Model.Line3dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath));
+    public Model.Node3d CreateLine(Line3dCreateOptions options) => api.CreateLine(new Model.Line3dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath));
 
     /// <summary>
     /// Create a 3D mesh node referencing a mesh texture and optional bitmap size.
     /// </summary>
     /// <returns>A new 3D mesh node</returns>
-    public Model.Node3dInput CreateMesh() =>
+    public Model.Node3d CreateMesh() =>
         this.CreateMesh(new Mesh3dCreateOptions {  });
 
     /// <summary>
@@ -533,7 +533,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Name">A label for debugging.</param>
     /// <returns>A new 3D mesh node</returns>
-    public Model.Node3dInput CreateMesh(string Name) =>
+    public Model.Node3d CreateMesh(string Name) =>
         this.CreateMesh(new Mesh3dCreateOptions { Name = Name });
 
     /// <summary>
@@ -541,7 +541,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create a 3D mesh node with optional name, texture, origin and bitmap size.</param>
     /// <returns>A new 3D mesh node</returns>
-    public Model.Node3dInput CreateMesh(Mesh3dCreateOptions options) => api.CreateMesh(new Model.Mesh3dCreateRequest(options.Name));
+    public Model.Node3d CreateMesh(Mesh3dCreateOptions options) => api.CreateMesh(new Model.Mesh3dCreateRequest(options.Name));
 
     /// <summary>
     /// Create a 2D or 3D scene node value of the requested dimension.
@@ -582,7 +582,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Kind">The dimension of the empty scene.</param>
     /// <returns>An empty scene value</returns>
-    public Model.SceneInput CreateScene(Model.SceneKind Kind) =>
+    public Model.Scene CreateScene(Model.SceneKind Kind) =>
         this.CreateScene(new SceneCreateOptions { Kind = Kind });
 
     /// <summary>
@@ -591,7 +591,7 @@ public abstract class Generator : IDisposable
     /// <param name="Kind">The dimension of the empty scene.</param>
     /// <param name="Index">An optional scene selection index.</param>
     /// <returns>An empty scene value</returns>
-    public Model.SceneInput CreateScene(Model.SceneKind Kind, int? Index) =>
+    public Model.Scene CreateScene(Model.SceneKind Kind, int? Index) =>
         this.CreateScene(new SceneCreateOptions { Kind = Kind, Index = Index });
 
     /// <summary>
@@ -601,7 +601,7 @@ public abstract class Generator : IDisposable
     /// <param name="Index">An optional scene selection index.</param>
     /// <param name="Name">An optional scene name for generator lookups.</param>
     /// <returns>An empty scene value</returns>
-    public Model.SceneInput CreateScene(Model.SceneKind Kind, int? Index, string Name) =>
+    public Model.Scene CreateScene(Model.SceneKind Kind, int? Index, string Name) =>
         this.CreateScene(new SceneCreateOptions { Kind = Kind, Index = Index, Name = Name });
 
     /// <summary>
@@ -609,7 +609,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">A `Generator.createScene` request: the scene dimension and optional metadata.</param>
     /// <returns>An empty scene value</returns>
-    public Model.SceneInput CreateScene(SceneCreateOptions options) => api.CreateScene(new Model.SceneCreateRequest(options.Index, options.Kind, options.Name));
+    public Model.Scene CreateScene(SceneCreateOptions options) => api.CreateScene(new Model.SceneCreateRequest(options.Index, options.Kind, options.Name));
 
     /// <summary>
     /// Create a 2D or 3D sprite node value of the requested dimension.
@@ -677,7 +677,7 @@ public abstract class Generator : IDisposable
     /// Create a timeline context and append it to the runtime's world when one exists.
     /// </summary>
     /// <returns>The new timeline context</returns>
-    public Model.TimelineContextInput CreateTimeline() =>
+    public Model.TimelineContext CreateTimeline() =>
         this.CreateTimeline(new GeneratorTimelineCreateOptions {  });
 
     /// <summary>
@@ -685,7 +685,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">The timeline's selection index.</param>
     /// <returns>The new timeline context</returns>
-    public Model.TimelineContextInput CreateTimeline(int? Index) =>
+    public Model.TimelineContext CreateTimeline(int? Index) =>
         this.CreateTimeline(new GeneratorTimelineCreateOptions { Index = Index });
 
     /// <summary>
@@ -694,7 +694,7 @@ public abstract class Generator : IDisposable
     /// <param name="Index">The timeline's selection index.</param>
     /// <param name="Name">An optional label for the timeline.</param>
     /// <returns>The new timeline context</returns>
-    public Model.TimelineContextInput CreateTimeline(int? Index, string Name) =>
+    public Model.TimelineContext CreateTimeline(int? Index, string Name) =>
         this.CreateTimeline(new GeneratorTimelineCreateOptions { Index = Index, Name = Name });
 
     /// <summary>
@@ -702,14 +702,14 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Wire request for `Generator.createTimeline` with its payload fields.</param>
     /// <returns>The new timeline context</returns>
-    public Model.TimelineContextInput CreateTimeline(GeneratorTimelineCreateOptions options) => api.CreateTimeline(new Model.GeneratorTimelineCreateRequest(options.Index, options.Name));
+    public Model.TimelineContext CreateTimeline(GeneratorTimelineCreateOptions options) => api.CreateTimeline(new Model.GeneratorTimelineCreateRequest(options.Index, options.Name));
 
     /// <summary>
     /// Create a 3D triangle node referencing a triangle texture.
     /// </summary>
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <returns>A new 3D triangle node</returns>
-    public Model.Node3dInput CreateTriangle(string TexturePath) =>
+    public Model.Node3d CreateTriangle(string TexturePath) =>
         this.CreateTriangle(new Triangle3dCreateOptions { TexturePath = TexturePath });
 
     /// <summary>
@@ -718,7 +718,7 @@ public abstract class Generator : IDisposable
     /// <param name="TexturePath">The triangle texture path.</param>
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <returns>A new 3D triangle node</returns>
-    public Model.Node3dInput CreateTriangle(string TexturePath, List<double> BitmapSize) =>
+    public Model.Node3d CreateTriangle(string TexturePath, List<double> BitmapSize) =>
         this.CreateTriangle(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize });
 
     /// <summary>
@@ -728,7 +728,7 @@ public abstract class Generator : IDisposable
     /// <param name="BitmapSize">The texture size used for scale conversion.</param>
     /// <param name="Name">An optional triangle node name for generator lookups.</param>
     /// <returns>A new 3D triangle node</returns>
-    public Model.Node3dInput CreateTriangle(string TexturePath, List<double> BitmapSize, string Name) =>
+    public Model.Node3d CreateTriangle(string TexturePath, List<double> BitmapSize, string Name) =>
         this.CreateTriangle(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name });
 
     /// <summary>
@@ -739,7 +739,7 @@ public abstract class Generator : IDisposable
     /// <param name="Name">An optional triangle node name for generator lookups.</param>
     /// <param name="Origin">The triangle anchor origin id (`0..8`).</param>
     /// <returns>A new 3D triangle node</returns>
-    public Model.Node3dInput CreateTriangle(string TexturePath, List<double> BitmapSize, string Name, int? Origin) =>
+    public Model.Node3d CreateTriangle(string TexturePath, List<double> BitmapSize, string Name, int? Origin) =>
         this.CreateTriangle(new Triangle3dCreateOptions { TexturePath = TexturePath, BitmapSize = BitmapSize, Name = Name, Origin = Origin });
 
     /// <summary>
@@ -747,13 +747,13 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create a 3D triangle node with optional texture, origin and bitmap size.</param>
     /// <returns>A new 3D triangle node</returns>
-    public Model.Node3dInput CreateTriangle(Triangle3dCreateOptions options) => api.CreateTriangle(new Model.Triangle3dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath));
+    public Model.Node3d CreateTriangle(Triangle3dCreateOptions options) => api.CreateTriangle(new Model.Triangle3dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath));
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
     /// </summary>
     /// <returns>The created world value</returns>
-    public Model.WorldInput CreateWorld() =>
+    public Model.World CreateWorld() =>
         this.CreateWorld(new WorldCreateOptions {  });
 
     /// <summary>
@@ -761,7 +761,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <returns>The created world value</returns>
-    public Model.WorldInput CreateWorld(Model.SceneKind? Kind) =>
+    public Model.World CreateWorld(Model.SceneKind? Kind) =>
         this.CreateWorld(new WorldCreateOptions { Kind = Kind });
 
     /// <summary>
@@ -770,7 +770,7 @@ public abstract class Generator : IDisposable
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
     /// <returns>The created world value</returns>
-    public Model.WorldInput CreateWorld(Model.SceneKind? Kind, string Name) =>
+    public Model.World CreateWorld(Model.SceneKind? Kind, string Name) =>
         this.CreateWorld(new WorldCreateOptions { Kind = Kind, Name = Name });
 
     /// <summary>
@@ -780,7 +780,7 @@ public abstract class Generator : IDisposable
     /// <param name="Name">An optional label for the world.</param>
     /// <param name="Space">The world space configuration.</param>
     /// <returns>The created world value</returns>
-    public Model.WorldInput CreateWorld(Model.SceneKind? Kind, string Name, Model.WorldSpaceInput Space) =>
+    public Model.World CreateWorld(Model.SceneKind? Kind, string Name, Model.WorldSpace Space) =>
         this.CreateWorld(new WorldCreateOptions { Kind = Kind, Name = Name, Space = Space });
 
     /// <summary>
@@ -788,7 +788,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Wire request for `World.create` / `Generator.createWorld` with its payload fields.</param>
     /// <returns>The created world value</returns>
-    public Model.WorldInput CreateWorld(WorldCreateOptions options) => api.CreateWorld(new Model.WorldCreateRequest(options.Kind, options.Name, options.Space));
+    public Model.World CreateWorld(WorldCreateOptions options) => api.CreateWorld(new Model.WorldCreateRequest(options.Kind, options.Name, options.Space));
 
     /// <summary>
     /// Build and return the storyboard model authored through the generator runtime.
@@ -801,7 +801,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Scene">The 2D or 3D scene.</param>
     /// <returns>The baked storyboard model</returns>
-    public Model.Storyboard GenerateScene(Model.SceneInput Scene) =>
+    public Model.Storyboard GenerateScene(Model.Scene Scene) =>
         this.GenerateScene(new SceneGenerateOptions { Scene = Scene });
 
     /// <summary>
@@ -1060,14 +1060,14 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">The object index to look up.</param>
     /// <returns>The matching line node</returns>
-    public Model.Node3dInput GetLine(int Index) => api.GetLine(new Model.GeneratorObjectRequest { Index = Index });
+    public Model.Node3d GetLine(int Index) => api.GetLine(new Model.GeneratorObjectRequest { Index = Index });
 
     /// <summary>
     /// Find a created or scene-contained line node by index or name.
     /// </summary>
     /// <param name="Name">The object name to look up.</param>
     /// <returns>The matching line node</returns>
-    public Model.Node3dInput GetLine(string Name) => api.GetLine(new Model.GeneratorObjectRequest { Name = Name });
+    public Model.Node3d GetLine(string Name) => api.GetLine(new Model.GeneratorObjectRequest { Name = Name });
 
     /// <summary>
     /// Read image dimensions from a path relative to the mapset root.
@@ -1089,14 +1089,14 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">The object index to look up.</param>
     /// <returns>The matching mesh node</returns>
-    public Model.Node3dInput GetMesh(int Index) => api.GetMesh(new Model.GeneratorObjectRequest { Index = Index });
+    public Model.Node3d GetMesh(int Index) => api.GetMesh(new Model.GeneratorObjectRequest { Index = Index });
 
     /// <summary>
     /// Find a created or scene-contained mesh node by index or name.
     /// </summary>
     /// <param name="Name">The object name to look up.</param>
     /// <returns>The matching mesh node</returns>
-    public Model.Node3dInput GetMesh(string Name) => api.GetMesh(new Model.GeneratorObjectRequest { Name = Name });
+    public Model.Node3d GetMesh(string Name) => api.GetMesh(new Model.GeneratorObjectRequest { Name = Name });
 
     /// <summary>
     /// Read image dimensions from a path relative to the project root.
@@ -1118,14 +1118,14 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">The object index to look up.</param>
     /// <returns>The matching scene value</returns>
-    public Model.SceneInput GetScene(int Index) => api.GetScene(new Model.GeneratorObjectRequest { Index = Index });
+    public Model.Scene GetScene(int Index) => api.GetScene(new Model.GeneratorObjectRequest { Index = Index });
 
     /// <summary>
     /// Find a generator scene by index or name.
     /// </summary>
     /// <param name="Name">The object name to look up.</param>
     /// <returns>The matching scene value</returns>
-    public Model.SceneInput GetScene(string Name) => api.GetScene(new Model.GeneratorObjectRequest { Name = Name });
+    public Model.Scene GetScene(string Name) => api.GetScene(new Model.GeneratorObjectRequest { Name = Name });
 
     /// <summary>
     /// Find a storyboard sprite by global index or name across all layers.
@@ -1154,14 +1154,14 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">The object index to look up.</param>
     /// <returns>The matching triangle node</returns>
-    public Model.Node3dInput GetTriangle(int Index) => api.GetTriangle(new Model.GeneratorObjectRequest { Index = Index });
+    public Model.Node3d GetTriangle(int Index) => api.GetTriangle(new Model.GeneratorObjectRequest { Index = Index });
 
     /// <summary>
     /// Find a created or scene-contained triangle node by index or name.
     /// </summary>
     /// <param name="Name">The object name to look up.</param>
     /// <returns>The matching triangle node</returns>
-    public Model.Node3dInput GetTriangle(string Name) => api.GetTriangle(new Model.GeneratorObjectRequest { Name = Name });
+    public Model.Node3d GetTriangle(string Name) => api.GetTriangle(new Model.GeneratorObjectRequest { Name = Name });
 
     /// <summary>
     /// Return the hit objects from the loaded beatmap.
@@ -1175,14 +1175,14 @@ public abstract class Generator : IDisposable
     /// <param name="Text">The text payload.</param>
     /// <returns>The sprite count after import</returns>
     public int ImportOsb(string Text) =>
-        this.ImportOsb(new TextOptions { Text = Text });
+        this.ImportOsb(new TextRequestOptions { Text = Text });
 
     /// <summary>
     /// Import .osb storyboard text into the active storyboard and return its sprite count.
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
     /// <returns>The sprite count after import</returns>
-    public int ImportOsb(TextOptions options) => api.ImportOsb(new Model.TextRequest(options.Text)).SpriteCount;
+    public int ImportOsb(TextRequestOptions options) => api.ImportOsb(new Model.TextRequest(options.Text)).SpriteCount;
 
     /// <summary>
     /// Return whether a path is registered as a generator dependency.
@@ -1220,14 +1220,14 @@ public abstract class Generator : IDisposable
     /// <param name="Text">The text payload.</param>
     /// <returns>A summary of the loaded beatmap</returns>
     public Model.LoadBeatmapResult LoadBeatmap(string Text) =>
-        this.LoadBeatmap(new TextOptions { Text = Text });
+        this.LoadBeatmap(new TextRequestOptions { Text = Text });
 
     /// <summary>
     /// Parse .osu text and make it the active beatmap.
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
     /// <returns>A summary of the loaded beatmap</returns>
-    public Model.LoadBeatmapResult LoadBeatmap(TextOptions options) => api.LoadBeatmap(new Model.TextRequest(options.Text));
+    public Model.LoadBeatmapResult LoadBeatmap(TextRequestOptions options) => api.LoadBeatmap(new Model.TextRequest(options.Text));
 
     /// <summary>
     /// Parse a .osu file and make it the active beatmap.
@@ -1264,13 +1264,13 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Text">The text payload.</param>
     public void Log(string Text) =>
-        this.Log(new TextOptions { Text = Text });
+        this.Log(new TextRequestOptions { Text = Text });
 
     /// <summary>
     /// Append a line to the generator log.
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
-    public void Log(TextOptions options)
+    public void Log(TextRequestOptions options)
     {
         api.Log(new Model.TextRequest(options.Text));
     }
@@ -1485,13 +1485,13 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Text">The text payload.</param>
     public void SetLog(string Text) =>
-        this.SetLog(new TextOptions { Text = Text });
+        this.SetLog(new TextRequestOptions { Text = Text });
 
     /// <summary>
     /// Replace the generator log text.
     /// </summary>
     /// <param name="options">A request carrying a block of text (an effect script, `.osu` or `.osb`).</param>
-    public void SetLog(TextOptions options)
+    public void SetLog(TextRequestOptions options)
     {
         api.SetLog(new Model.TextRequest(options.Text));
     }

@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **segments** | [**List**](EasingSegmentInput.md) | The piecewise remap segments. | [default to null] |
+| **segments** | [**List**](EasingSegment.md) | The piecewise remap segments. | [default to null] |
 | **t** | **Double** | The normalized time. | [default to null] |
 
 

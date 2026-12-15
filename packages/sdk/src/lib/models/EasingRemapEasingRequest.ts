@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { EasingSegmentInput } from './EasingSegmentInput';
+import type { EasingSegment } from './EasingSegment';
 import {
-    EasingSegmentInputFromJSON,
-    EasingSegmentInputFromJSONTyped,
-    EasingSegmentInputToJSON,
-    EasingSegmentInputToJSONTyped,
-} from './EasingSegmentInput';
+    EasingSegmentFromJSON,
+    EasingSegmentFromJSONTyped,
+    EasingSegmentToJSON,
+    EasingSegmentToJSONTyped,
+} from './EasingSegment';
 
 /**
  * Evaluate a piecewise easing remap defined by segments.
@@ -30,7 +30,7 @@ export interface EasingRemapEasingRequest {
     /**
      * The piecewise remap segments.
      */
-    segments: Array<EasingSegmentInput>;
+    segments: Array<EasingSegment>;
     /**
      * The normalized time.
      */
@@ -62,7 +62,7 @@ export function EasingRemapEasingRequestFromJSONTyped(json: any, ignoreDiscrimin
     }
     return {
         
-        'segments': ((json['segments'] as Array<any>).map(EasingSegmentInputFromJSON)),
+        'segments': ((json['segments'] as Array<any>).map(EasingSegmentFromJSON)),
         't': json['t'],
     };
 }
@@ -84,7 +84,7 @@ export function EasingRemapEasingRequestToJSONTyped(value?: EasingRemapEasingReq
 
     return {
         
-        'segments': ((value['segments'] as Array<any>).map(EasingSegmentInputToJSON)),
+        'segments': ((value['segments'] as Array<any>).map(EasingSegmentToJSON)),
         't': value['t'],
     };
 }

@@ -16,12 +16,12 @@ use serde::{Deserialize, Serialize};
 pub struct SceneGenerateRequest {
     /// The 2D or 3D scene.
     #[serde(rename = "scene")]
-    pub scene: Box<models::SceneInput>,
+    pub scene: Box<models::Scene>,
 }
 
 impl SceneGenerateRequest {
     /// A `Generator.generateScene` request: the scene to bake.
-    pub fn new(scene: models::SceneInput) -> SceneGenerateRequest {
+    pub fn new(scene: models::Scene) -> SceneGenerateRequest {
         SceneGenerateRequest {
             scene: Box::new(scene),
         }

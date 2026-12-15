@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="camera">The camera to add. (required).</param>
         /// <param name="world">The world to update. (required).</param>
-        public WorldAddCameraRequest(SceneCameraValue camera = default, WorldInput world = default)
+        public WorldAddCameraRequest(SceneCameraValue camera = default, World world = default)
         {
             // to ensure "camera" is required (not null)
             if (camera == null)
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The world to update.</value>
         [DataMember(Name = "world", IsRequired = true, EmitDefaultValue = true)]
-        public WorldInput World { get; set; }
+        public World World { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

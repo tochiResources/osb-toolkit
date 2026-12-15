@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **parseOptions** | [**ObjParseOptionsInput**](ObjParseOptionsInput.md) | Parsing/material options. | [optional] [default to null] |
+| **parseOptions** | [**ObjParseOptions**](ObjParseOptions.md) | Parsing/material options. | [optional] [default to null] |
 | **text** | **String** | The OBJ text. | [default to null] |
 
 

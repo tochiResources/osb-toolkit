@@ -3,8 +3,8 @@ import type { DiagnosticsAPI } from '../../../api/DiagnosticsAPI';
 import type { Beatmap } from '../../../models/Beatmap';
 import type { DiagnosticReport } from '../../../models/DiagnosticReport';
 import type { Storyboard } from '../../../models/Storyboard';
-import type { DiagnoseBeatmapOptions, DiagnoseStoryboardOptions, TextOptions } from '../../options';
-import { isDiagnoseBeatmapOptions, isDiagnoseStoryboardOptions, isTextOptions } from '../../options';
+import type { DiagnoseBeatmapOptions, DiagnoseStoryboardOptions, TextRequestOptions } from '../../options';
+import { isDiagnoseBeatmapOptions, isDiagnoseStoryboardOptions, isTextRequestOptions } from '../../options';
 
 /**
  * The stateless osbClient `Diagnostics` base client.
@@ -65,7 +65,7 @@ export class Diagnostics {
      *
      * @returns Diagnostics for an `.osb` storyboard
      */
-    static async diagnoseOsb(options: TextOptions): Promise<DiagnosticReport>;
+    static async diagnoseOsb(options: TextRequestOptions): Promise<DiagnosticReport>;
     /**
      * Diagnose .osb storyboard text for parse and authoring issues.
      *
@@ -73,10 +73,10 @@ export class Diagnostics {
      *
      * @returns Diagnostics for an `.osb` storyboard
      */
-    static async diagnoseOsb(optionsOrText?: TextOptions | string): Promise<DiagnosticReport> {
-        const options: TextOptions = isTextOptions(optionsOrText)
+    static async diagnoseOsb(optionsOrText?: TextRequestOptions | string): Promise<DiagnosticReport> {
+        const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
             ? optionsOrText
-            : ({ text: optionsOrText } as TextOptions);
+            : ({ text: optionsOrText } as TextRequestOptions);
         return this.api.diagnoseOsb(options);
     }
 
@@ -95,7 +95,7 @@ export class Diagnostics {
      *
      * @returns Diagnostics for an `.osu` beatmap
      */
-    static async diagnoseOsu(options: TextOptions): Promise<DiagnosticReport>;
+    static async diagnoseOsu(options: TextRequestOptions): Promise<DiagnosticReport>;
     /**
      * Diagnose .osu beatmap text for timing and structure issues.
      *
@@ -103,10 +103,10 @@ export class Diagnostics {
      *
      * @returns Diagnostics for an `.osu` beatmap
      */
-    static async diagnoseOsu(optionsOrText?: TextOptions | string): Promise<DiagnosticReport> {
-        const options: TextOptions = isTextOptions(optionsOrText)
+    static async diagnoseOsu(optionsOrText?: TextRequestOptions | string): Promise<DiagnosticReport> {
+        const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
             ? optionsOrText
-            : ({ text: optionsOrText } as TextOptions);
+            : ({ text: optionsOrText } as TextRequestOptions);
         return this.api.diagnoseOsu(options);
     }
 

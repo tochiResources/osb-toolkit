@@ -3,7 +3,7 @@
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example value_clients_2d
 
-use osb_sdk::models::{Node2dInput, OsbLayer, OsbOrigin, Sprite2dInput};
+use osb_sdk::models::{Node2d, OsbLayer, OsbOrigin, Sprite2d};
 use osb_sdk::osb_client::{
     Client, Line2dCreateOptions, Mesh2dCreateOptions, Scene2dAddChildOptions,
     Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions,
@@ -14,8 +14,8 @@ use serde_json::json;
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let _client = Client::new();
 
-    let sprite = Node2dInput {
-        sprite: Some(Some(Box::new(Sprite2dInput {
+    let sprite = Node2d {
+        sprite: Some(Some(Box::new(Sprite2d {
             texture_path: "sb/dot.png".to_string(),
             origin: OsbOrigin::Centre,
             ..Default::default()
@@ -52,7 +52,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     })?;
     let mut scene = osb_sdk::osb_client::Scene2d::add_child(Scene2dAddChildOptions {
         child: sprite,
-        scene: osb_sdk::models::Scene2dInput {
+        scene: osb_sdk::models::Scene2d {
             root: Some(Box::new(root)),
             ..Default::default()
         },

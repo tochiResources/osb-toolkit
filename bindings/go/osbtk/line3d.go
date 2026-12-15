@@ -32,7 +32,7 @@ func (r Line3dAPICreateRequest) Line3dCreateRequest(line3dCreateRequest Line3dCr
 	return r
 }
 
-func (r Line3dAPICreateRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r Line3dAPICreateRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.createExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *Line3dService) Create(ctx context.Context) Line3dAPICreateRequest {
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *Line3dService) createExecute(r Line3dAPICreateRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *Line3dService) createExecute(r Line3dAPICreateRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line3dService.Create")
@@ -143,7 +143,7 @@ func (r Line3dAPICreateExRequest) Line3dExCreateRequest(line3dExCreateRequest Li
 	return r
 }
 
-func (r Line3dAPICreateExRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r Line3dAPICreateExRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.createExExecute(r)
 }
 
@@ -164,13 +164,13 @@ func (a *Line3dService) CreateEx(ctx context.Context) Line3dAPICreateExRequest {
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *Line3dService) createExExecute(r Line3dAPICreateExRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *Line3dService) createExExecute(r Line3dAPICreateExRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line3dService.CreateEx")

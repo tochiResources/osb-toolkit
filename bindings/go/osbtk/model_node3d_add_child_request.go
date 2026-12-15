@@ -22,9 +22,9 @@ var _ MappedNullable = &Node3dAddChildRequest{}
 // Node3dAddChildRequest Append a child node to a 3D group node and return the updated node.
 type Node3dAddChildRequest struct {
 	// The child to append.
-	Child Node3dInput `json:"child"`
+	Child Node3d `json:"child"`
 	// The node to update.
-	Node Node3dInput `json:"node"`
+	Node Node3d `json:"node"`
 }
 
 type _Node3dAddChildRequest Node3dAddChildRequest
@@ -33,7 +33,7 @@ type _Node3dAddChildRequest Node3dAddChildRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewNode3dAddChildRequest(child Node3dInput, node Node3dInput) *Node3dAddChildRequest {
+func NewNode3dAddChildRequest(child Node3d, node Node3d) *Node3dAddChildRequest {
 	this := Node3dAddChildRequest{}
 	this.Child = child
 	this.Node = node
@@ -49,9 +49,9 @@ func NewNode3dAddChildRequestWithDefaults() *Node3dAddChildRequest {
 }
 
 // GetChild returns the Child field value
-func (o *Node3dAddChildRequest) GetChild() Node3dInput {
+func (o *Node3dAddChildRequest) GetChild() Node3d {
 	if o == nil {
-		var ret Node3dInput
+		var ret Node3d
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *Node3dAddChildRequest) GetChild() Node3dInput {
 
 // GetChildOk returns a tuple with the Child field value
 // and a boolean to check if the value has been set.
-func (o *Node3dAddChildRequest) GetChildOk() (*Node3dInput, bool) {
+func (o *Node3dAddChildRequest) GetChildOk() (*Node3d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,14 +68,14 @@ func (o *Node3dAddChildRequest) GetChildOk() (*Node3dInput, bool) {
 }
 
 // SetChild sets field value
-func (o *Node3dAddChildRequest) SetChild(v Node3dInput) {
+func (o *Node3dAddChildRequest) SetChild(v Node3d) {
 	o.Child = v
 }
 
 // GetNode returns the Node field value
-func (o *Node3dAddChildRequest) GetNode() Node3dInput {
+func (o *Node3dAddChildRequest) GetNode() Node3d {
 	if o == nil {
-		var ret Node3dInput
+		var ret Node3d
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *Node3dAddChildRequest) GetNode() Node3dInput {
 
 // GetNodeOk returns a tuple with the Node field value
 // and a boolean to check if the value has been set.
-func (o *Node3dAddChildRequest) GetNodeOk() (*Node3dInput, bool) {
+func (o *Node3dAddChildRequest) GetNodeOk() (*Node3d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *Node3dAddChildRequest) GetNodeOk() (*Node3dInput, bool) {
 }
 
 // SetNode sets field value
-func (o *Node3dAddChildRequest) SetNode(v Node3dInput) {
+func (o *Node3dAddChildRequest) SetNode(v Node3d) {
 	o.Node = v
 }
 

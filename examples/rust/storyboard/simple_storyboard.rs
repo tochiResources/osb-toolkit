@@ -11,9 +11,9 @@ mod helpers;
 
 use helpers::{create_temp_root, v2, OSU};
 use osb_sdk::models::{
-    Easing, OptimizeOptionsInput, OsbLoopType, OsbOrigin, SampleHandle, ScalarResult,
+    Easing, OptimizeOptions, OsbLoopType, OsbOrigin, SampleHandle, ScalarResult,
 };
-use osb_sdk::osb_client::{Client as OsbClient, OptimizeStoryboardOptions, TextOptions};
+use osb_sdk::osb_client::{Client as OsbClient, OptimizeStoryboardOptions, TextRequestOptions};
 use osb_sdk::{diagnostics, io, run, Error, Generate, Generator};
 
 struct SimpleStoryboard;
@@ -145,17 +145,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Lossless `.osb` export from the live model, then diagnose and parse it.
     let exported = osb_sdk::osb_client::Optimize::optimize_storyboard(OptimizeStoryboardOptions {
             storyboard,
-            options: OptimizeOptionsInput::default(),
+            options: OptimizeOptions::default(),
             export_settings: None,
         })?;
     let report = diagnostics::diagnose_osb(&exported.osb)?;
-    let parsed = osb_sdk::osb_client::Parsing::parse_osb(TextOptions {
+    let parsed = osb_sdk::osb_client::Parsing::parse_osb(TextRequestOptions {
         text: exported.osb.clone(),
     })?;
 
     // Round-trip `.osu` text through the parser/exporter, and load it into the
     // live generator context.
-    let beatmap = osb_sdk::osb_client::Parsing::parse_osu(TextOptions {
+    let beatmap = osb_sdk::osb_client::Parsing::parse_osu(TextRequestOptions {
         text: OSU.to_string(),
     })?;
     let loaded = generator.sb().load_beatmap(OSU)?;

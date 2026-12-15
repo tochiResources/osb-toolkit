@@ -27,8 +27,8 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
+import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Node3dAddChildRequest;
-import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.Object3dRotationFlipRequest;
 import moe.tochi.osbtk.model.Object3dState;
 import moe.tochi.osbtk.model.Object3dStateRequest;
@@ -151,7 +151,7 @@ public class Object3dAPI {
      * Append a child to a 3D object node and return the updated node.
      * Append a child to a 3D object node and return the updated node.
      * @param node3dAddChildRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -160,8 +160,8 @@ public class Object3dAPI {
         <tr><td> 200 </td><td> The updated 3D node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput addChild(@javax.annotation.Nonnull Node3dAddChildRequest node3dAddChildRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _addChildWithHttpInfo(node3dAddChildRequest);
+    public Node3d addChild(@javax.annotation.Nonnull Node3dAddChildRequest node3dAddChildRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _addChildWithHttpInfo(node3dAddChildRequest);
         return localVarResp.getData();
     }
 
@@ -169,7 +169,7 @@ public class Object3dAPI {
      * Append a child to a 3D object node and return the updated node.
      * Append a child to a 3D object node and return the updated node.
      * @param node3dAddChildRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -178,9 +178,9 @@ public class Object3dAPI {
         <tr><td> 200 </td><td> The updated 3D node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _addChildWithHttpInfo(@javax.annotation.Nonnull Node3dAddChildRequest node3dAddChildRequest) throws ApiException {
+    protected ApiResponse<Node3d> _addChildWithHttpInfo(@javax.annotation.Nonnull Node3dAddChildRequest node3dAddChildRequest) throws ApiException {
         okhttp3.Call localVarCall = addChildValidateBeforeCall(node3dAddChildRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -198,10 +198,10 @@ public class Object3dAPI {
         <tr><td> 200 </td><td> The updated 3D node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Node3dAddChildRequest node3dAddChildRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Node3dAddChildRequest node3dAddChildRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addChildValidateBeforeCall(node3dAddChildRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -278,7 +278,7 @@ public class Object3dAPI {
      * Parse a glTF binary or text mesh into a 3D mesh node.
      * Parse a glTF binary or text mesh into a 3D mesh node.
      * @param parseBytesRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -287,8 +287,8 @@ public class Object3dAPI {
         <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput parseGltf(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _parseGltfWithHttpInfo(parseBytesRequest);
+    public Node3d parseGltf(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _parseGltfWithHttpInfo(parseBytesRequest);
         return localVarResp.getData();
     }
 
@@ -296,7 +296,7 @@ public class Object3dAPI {
      * Parse a glTF binary or text mesh into a 3D mesh node.
      * Parse a glTF binary or text mesh into a 3D mesh node.
      * @param parseBytesRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -305,9 +305,9 @@ public class Object3dAPI {
         <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _parseGltfWithHttpInfo(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest) throws ApiException {
+    protected ApiResponse<Node3d> _parseGltfWithHttpInfo(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest) throws ApiException {
         okhttp3.Call localVarCall = parseGltfValidateBeforeCall(parseBytesRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -325,10 +325,10 @@ public class Object3dAPI {
         <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call parseGltfAsync(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call parseGltfAsync(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = parseGltfValidateBeforeCall(parseBytesRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -405,7 +405,7 @@ public class Object3dAPI {
      * Parse Wavefront OBJ text into a 3D mesh node.
      * Parse Wavefront OBJ text into a 3D mesh node.
      * @param parseObjRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -414,8 +414,8 @@ public class Object3dAPI {
         <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput parseObj(@javax.annotation.Nonnull ParseObjRequest parseObjRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _parseObjWithHttpInfo(parseObjRequest);
+    public Node3d parseObj(@javax.annotation.Nonnull ParseObjRequest parseObjRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _parseObjWithHttpInfo(parseObjRequest);
         return localVarResp.getData();
     }
 
@@ -423,7 +423,7 @@ public class Object3dAPI {
      * Parse Wavefront OBJ text into a 3D mesh node.
      * Parse Wavefront OBJ text into a 3D mesh node.
      * @param parseObjRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -432,9 +432,9 @@ public class Object3dAPI {
         <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _parseObjWithHttpInfo(@javax.annotation.Nonnull ParseObjRequest parseObjRequest) throws ApiException {
+    protected ApiResponse<Node3d> _parseObjWithHttpInfo(@javax.annotation.Nonnull ParseObjRequest parseObjRequest) throws ApiException {
         okhttp3.Call localVarCall = parseObjValidateBeforeCall(parseObjRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -452,10 +452,10 @@ public class Object3dAPI {
         <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call parseObjAsync(@javax.annotation.Nonnull ParseObjRequest parseObjRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call parseObjAsync(@javax.annotation.Nonnull ParseObjRequest parseObjRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = parseObjValidateBeforeCall(parseObjRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -532,7 +532,7 @@ public class Object3dAPI {
      * Parse binary or text STL mesh data into a 3D mesh node.
      * Parse binary or text STL mesh data into a 3D mesh node.
      * @param parseBytesRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -541,8 +541,8 @@ public class Object3dAPI {
         <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput parseStl(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _parseStlWithHttpInfo(parseBytesRequest);
+    public Node3d parseStl(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _parseStlWithHttpInfo(parseBytesRequest);
         return localVarResp.getData();
     }
 
@@ -550,7 +550,7 @@ public class Object3dAPI {
      * Parse binary or text STL mesh data into a 3D mesh node.
      * Parse binary or text STL mesh data into a 3D mesh node.
      * @param parseBytesRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -559,9 +559,9 @@ public class Object3dAPI {
         <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _parseStlWithHttpInfo(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest) throws ApiException {
+    protected ApiResponse<Node3d> _parseStlWithHttpInfo(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest) throws ApiException {
         okhttp3.Call localVarCall = parseStlValidateBeforeCall(parseBytesRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -579,10 +579,10 @@ public class Object3dAPI {
         <tr><td> 200 </td><td> The parsed mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call parseStlAsync(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call parseStlAsync(@javax.annotation.Nonnull ParseBytesRequest parseBytesRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = parseStlValidateBeforeCall(parseBytesRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

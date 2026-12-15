@@ -6,7 +6,7 @@ import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Line2dAPI;
 import moe.tochi.osbtk.model.Line2dCreateRequest;
-import moe.tochi.osbtk.model.Node2dInput;
+import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.OsbOrigin;
 import moe.tochi.osbtk.client.Line2dCreateOptions;
 import java.util.List;
@@ -40,7 +40,7 @@ public class Line2d {
      *
      * @return A new 2D line node
      */
-    public static moe.tochi.osbtk.model.Node2dInput create(String texturePath) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d create(String texturePath) throws ApiException {
         return create(Line2dCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -52,7 +52,7 @@ public class Line2d {
      *
      * @return A new 2D line node
      */
-    public static moe.tochi.osbtk.model.Node2dInput create(String texturePath, List<Double> bitmapSize) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d create(String texturePath, List<Double> bitmapSize) throws ApiException {
         return create(Line2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
     }
 
@@ -65,7 +65,7 @@ public class Line2d {
      *
      * @return A new 2D line node
      */
-    public static moe.tochi.osbtk.model.Node2dInput create(String texturePath, List<Double> bitmapSize, OsbOrigin origin) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d create(String texturePath, List<Double> bitmapSize, OsbOrigin origin) throws ApiException {
         return create(Line2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
     }
 
@@ -76,7 +76,7 @@ public class Line2d {
      *
      * @return A new 2D line node
      */
-    public static moe.tochi.osbtk.model.Node2dInput create(Line2dCreateOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2d create(Line2dCreateOptions options) throws ApiException {
         return api().create(new Line2dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .origin(options.origin)

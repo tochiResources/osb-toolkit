@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 from ....api.object3d_api import Object3dAPI
+from ....models.node3d import Node3d
 from ....models.node3d_add_child_request import Node3dAddChildRequest
-from ....models.node3d_input import Node3dInput
-from ....models.obj_parse_options_input import ObjParseOptionsInput
+from ....models.obj_parse_options import ObjParseOptions
 from ....models.object3d_rotation_flip_request import Object3dRotationFlipRequest
 from ....models.object3d_state import Object3dState
 from ....models.object3d_state_request import Object3dStateRequest
@@ -29,7 +29,7 @@ class Object3d:
 
     @overload
     @classmethod
-    def add_child(cls, child: Node3dInput, node: Node3dInput) -> Node3dInput:
+    def add_child(cls, child: Node3d, node: Node3d) -> Node3d:
         """Append a child to a 3D object node and return the updated node.
 
         Args:
@@ -43,7 +43,7 @@ class Object3d:
 
     @overload
     @classmethod
-    def add_child(cls, options: Node3dAddChildOptions) -> Node3dInput:
+    def add_child(cls, options: Node3dAddChildOptions) -> Node3d:
         """Append a child to a 3D object node and return the updated node.
 
         Args:
@@ -55,7 +55,7 @@ class Object3d:
         ...
 
     @classmethod
-    def add_child(cls, *args: object, **kwargs: object) -> Node3dInput:
+    def add_child(cls, *args: object, **kwargs: object) -> Node3d:
         """Append a child to a 3D object node and return the updated node.
 
         Returns:
@@ -66,7 +66,7 @@ class Object3d:
 
     @overload
     @classmethod
-    def parse_gltf(cls, bytes: List[int]) -> Node3dInput:
+    def parse_gltf(cls, bytes: List[int]) -> Node3d:
         """Parse a glTF binary or text mesh into a 3D mesh node.
 
         Args:
@@ -79,7 +79,7 @@ class Object3d:
 
     @overload
     @classmethod
-    def parse_gltf(cls, bytes: List[int], parseOptions: Optional[ObjParseOptionsInput]) -> Node3dInput:
+    def parse_gltf(cls, bytes: List[int], parseOptions: Optional[ObjParseOptions]) -> Node3d:
         """Parse a glTF binary or text mesh into a 3D mesh node.
 
         Args:
@@ -93,7 +93,7 @@ class Object3d:
 
     @overload
     @classmethod
-    def parse_gltf(cls, options: ParseBytesOptions) -> Node3dInput:
+    def parse_gltf(cls, options: ParseBytesOptions) -> Node3d:
         """Parse a glTF binary or text mesh into a 3D mesh node.
 
         Args:
@@ -105,7 +105,7 @@ class Object3d:
         ...
 
     @classmethod
-    def parse_gltf(cls, *args: object, **kwargs: object) -> Node3dInput:
+    def parse_gltf(cls, *args: object, **kwargs: object) -> Node3d:
         """Parse a glTF binary or text mesh into a 3D mesh node.
 
         Returns:
@@ -116,7 +116,7 @@ class Object3d:
 
     @overload
     @classmethod
-    def parse_obj(cls, text: str) -> Node3dInput:
+    def parse_obj(cls, text: str) -> Node3d:
         """Parse Wavefront OBJ text into a 3D mesh node.
 
         Args:
@@ -129,7 +129,7 @@ class Object3d:
 
     @overload
     @classmethod
-    def parse_obj(cls, text: str, parseOptions: Optional[ObjParseOptionsInput]) -> Node3dInput:
+    def parse_obj(cls, text: str, parseOptions: Optional[ObjParseOptions]) -> Node3d:
         """Parse Wavefront OBJ text into a 3D mesh node.
 
         Args:
@@ -143,7 +143,7 @@ class Object3d:
 
     @overload
     @classmethod
-    def parse_obj(cls, options: ParseObjOptions) -> Node3dInput:
+    def parse_obj(cls, options: ParseObjOptions) -> Node3d:
         """Parse Wavefront OBJ text into a 3D mesh node.
 
         Args:
@@ -155,7 +155,7 @@ class Object3d:
         ...
 
     @classmethod
-    def parse_obj(cls, *args: object, **kwargs: object) -> Node3dInput:
+    def parse_obj(cls, *args: object, **kwargs: object) -> Node3d:
         """Parse Wavefront OBJ text into a 3D mesh node.
 
         Returns:
@@ -166,7 +166,7 @@ class Object3d:
 
     @overload
     @classmethod
-    def parse_stl(cls, bytes: List[int]) -> Node3dInput:
+    def parse_stl(cls, bytes: List[int]) -> Node3d:
         """Parse binary or text STL mesh data into a 3D mesh node.
 
         Args:
@@ -179,7 +179,7 @@ class Object3d:
 
     @overload
     @classmethod
-    def parse_stl(cls, bytes: List[int], parseOptions: Optional[ObjParseOptionsInput]) -> Node3dInput:
+    def parse_stl(cls, bytes: List[int], parseOptions: Optional[ObjParseOptions]) -> Node3d:
         """Parse binary or text STL mesh data into a 3D mesh node.
 
         Args:
@@ -193,7 +193,7 @@ class Object3d:
 
     @overload
     @classmethod
-    def parse_stl(cls, options: ParseBytesOptions) -> Node3dInput:
+    def parse_stl(cls, options: ParseBytesOptions) -> Node3d:
         """Parse binary or text STL mesh data into a 3D mesh node.
 
         Args:
@@ -205,7 +205,7 @@ class Object3d:
         ...
 
     @classmethod
-    def parse_stl(cls, *args: object, **kwargs: object) -> Node3dInput:
+    def parse_stl(cls, *args: object, **kwargs: object) -> Node3d:
         """Parse binary or text STL mesh data into a 3D mesh node.
 
         Returns:
@@ -266,7 +266,7 @@ class Object3d:
 
     @overload
     @classmethod
-    def state_at(cls, node: Node3dInput, time: float) -> Object3dState:
+    def state_at(cls, node: Node3d, time: float) -> Object3dState:
         """Sample a 3D object node's world transform, opacity and depth state at a time.
 
         Args:

@@ -1,6 +1,6 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.ObjParseOptionsInput;
+import moe.tochi.osbtk.model.ObjParseOptions;
 import java.util.List;
 
 /**
@@ -10,7 +10,7 @@ public final class ParseObjOptions {
     /**
      * Parsing/material options.
      */
-    public final ObjParseOptionsInput parseOptions;
+    public final ObjParseOptions parseOptions;
     /**
      * The OBJ text.
      */
@@ -34,13 +34,13 @@ public final class ParseObjOptions {
      * Builder for {@link ParseObjOptions}.
      */
     public static final class Builder {
-        private ObjParseOptionsInput parseOptions;
+        private ObjParseOptions parseOptions;
         private String text;
 
         /**
          * Parsing/material options.
          */
-        public Builder parseOptions(ObjParseOptionsInput value) {
+        public Builder parseOptions(ObjParseOptions value) {
             this.parseOptions = value;
             return this;
         }

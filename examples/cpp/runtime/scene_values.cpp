@@ -45,15 +45,15 @@ int main() {
                 const osbtk::sdk::Json world = generator.create_world(world_options);
 
                 osbtk::osb_client::SceneGenerateOptions generated_options;
-                osbtk::osb_client::Scene2dInput scene_input;
-                osbtk::osb_client::Node2dInput root;
+                osbtk::osb_client::Scene2dModel scene_input;
+                osbtk::osb_client::Node2dModel root;
                 root.name = "root";
-                osbtk::osb_client::Sprite2dInput sprite_input;
+                osbtk::osb_client::Sprite2d sprite_input;
                 sprite_input.texture_path = "sb/dot.png";
                 sprite_input.origin = osbtk::sdk::OsbOrigin::Centre;
-                osbtk::osb_client::Node2dInput child;
+                osbtk::osb_client::Node2dModel child;
                 child.sprite = sprite_input;
-                root.children = std::vector<osbtk::osb_client::Node2dInput>{child};
+                root.children = std::vector<osbtk::osb_client::Node2dModel>{child};
                 scene_input.root = root;
                 generated_options.scene.scene2d = scene_input;
                 const osbtk::sdk::Json generated_scene = generator.generate_scene(generated_options);

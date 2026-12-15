@@ -46,7 +46,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="bitmapSize">The source bitmap size. (required).</param>
         /// <param name="context">The projected sprite context. (required).</param>
         /// <param name="projection">The subdivision strategy. (required).</param>
-        public SubdivisionRequest(List<double> anchor = default, Vector2 bitmapSize = default, ProjectionContextInput context = default, SpriteProjectionInput projection = default)
+        public SubdivisionRequest(List<double> anchor = default, Vector2 bitmapSize = default, ProjectionContext context = default, SpriteProjection projection = default)
         {
             // to ensure "anchor" is required (not null)
             if (anchor == null)
@@ -93,14 +93,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The projected sprite context.</value>
         [DataMember(Name = "context", IsRequired = true, EmitDefaultValue = true)]
-        public ProjectionContextInput Context { get; set; }
+        public ProjectionContext Context { get; set; }
 
         /// <summary>
         /// The subdivision strategy.
         /// </summary>
         /// <value>The subdivision strategy.</value>
         [DataMember(Name = "projection", IsRequired = true, EmitDefaultValue = true)]
-        public SpriteProjectionInput Projection { get; set; }
+        public SpriteProjection Projection { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

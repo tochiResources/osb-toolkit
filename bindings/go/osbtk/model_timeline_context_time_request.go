@@ -24,7 +24,7 @@ type TimelineContextTimeRequest struct {
 	// The time in milliseconds used for the BPM sample (default `0`).
 	Time NullableFloat64 `json:"time,omitempty"`
 	// The timeline to inspect.
-	Timeline TimelineContextInput `json:"timeline"`
+	Timeline TimelineContext `json:"timeline"`
 }
 
 type _TimelineContextTimeRequest TimelineContextTimeRequest
@@ -33,7 +33,7 @@ type _TimelineContextTimeRequest TimelineContextTimeRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTimelineContextTimeRequest(timeline TimelineContextInput) *TimelineContextTimeRequest {
+func NewTimelineContextTimeRequest(timeline TimelineContext) *TimelineContextTimeRequest {
 	this := TimelineContextTimeRequest{}
 	this.Timeline = timeline
 	return &this
@@ -91,9 +91,9 @@ func (o *TimelineContextTimeRequest) UnsetTime() {
 }
 
 // GetTimeline returns the Timeline field value
-func (o *TimelineContextTimeRequest) GetTimeline() TimelineContextInput {
+func (o *TimelineContextTimeRequest) GetTimeline() TimelineContext {
 	if o == nil {
-		var ret TimelineContextInput
+		var ret TimelineContext
 		return ret
 	}
 
@@ -102,7 +102,7 @@ func (o *TimelineContextTimeRequest) GetTimeline() TimelineContextInput {
 
 // GetTimelineOk returns a tuple with the Timeline field value
 // and a boolean to check if the value has been set.
-func (o *TimelineContextTimeRequest) GetTimelineOk() (*TimelineContextInput, bool) {
+func (o *TimelineContextTimeRequest) GetTimelineOk() (*TimelineContext, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -110,7 +110,7 @@ func (o *TimelineContextTimeRequest) GetTimelineOk() (*TimelineContextInput, boo
 }
 
 // SetTimeline sets field value
-func (o *TimelineContextTimeRequest) SetTimeline(v TimelineContextInput) {
+func (o *TimelineContextTimeRequest) SetTimeline(v TimelineContext) {
 	o.Timeline = v
 }
 

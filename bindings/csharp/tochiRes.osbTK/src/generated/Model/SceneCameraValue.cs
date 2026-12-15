@@ -39,7 +39,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="camera2d">A 2D camera..</param>
         /// <param name="camera3d">A 3D camera..</param>
-        public SceneCameraValue(Camera2dInput camera2d = default, Camera3dInput camera3d = default)
+        public SceneCameraValue(Camera2d camera2d = default, Camera3d camera3d = default)
         {
             this.Camera2d = camera2d;
             this.Camera3d = camera3d;
@@ -50,14 +50,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>A 2D camera.</value>
         [DataMember(Name = "camera2d", EmitDefaultValue = true)]
-        public Camera2dInput Camera2d { get; set; }
+        public Camera2d Camera2d { get; set; }
 
         /// <summary>
         /// A 3D camera.
         /// </summary>
         /// <value>A 3D camera.</value>
         [DataMember(Name = "camera3d", EmitDefaultValue = true)]
-        public Camera3dInput Camera3d { get; set; }
+        public Camera3d Camera3d { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

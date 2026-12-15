@@ -21,8 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.ExportSettingsInput;
-import moe.tochi.osbtk.model.OptimizeOptionsInput;
+import moe.tochi.osbtk.model.ExportSettings;
+import moe.tochi.osbtk.model.OptimizeOptions;
 import moe.tochi.osbtk.model.Storyboard;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -58,12 +58,12 @@ public class OptimizeStoryboardRequest {
   public static final String SERIALIZED_NAME_EXPORT_SETTINGS = "exportSettings";
   @SerializedName(SERIALIZED_NAME_EXPORT_SETTINGS)
   @javax.annotation.Nullable
-  private ExportSettingsInput exportSettings;
+  private ExportSettings exportSettings;
 
   public static final String SERIALIZED_NAME_OPTIONS = "options";
   @SerializedName(SERIALIZED_NAME_OPTIONS)
   @javax.annotation.Nonnull
-  private OptimizeOptionsInput options;
+  private OptimizeOptions options;
 
   public static final String SERIALIZED_NAME_STORYBOARD = "storyboard";
   @SerializedName(SERIALIZED_NAME_STORYBOARD)
@@ -73,7 +73,7 @@ public class OptimizeStoryboardRequest {
   public OptimizeStoryboardRequest() {
   }
 
-  public OptimizeStoryboardRequest exportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+  public OptimizeStoryboardRequest exportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
     this.exportSettings = exportSettings;
     return this;
   }
@@ -83,16 +83,16 @@ public class OptimizeStoryboardRequest {
    * @return exportSettings
    */
   @javax.annotation.Nullable
-  public ExportSettingsInput getExportSettings() {
+  public ExportSettings getExportSettings() {
     return exportSettings;
   }
 
-  public void setExportSettings(@javax.annotation.Nullable ExportSettingsInput exportSettings) {
+  public void setExportSettings(@javax.annotation.Nullable ExportSettings exportSettings) {
     this.exportSettings = exportSettings;
   }
 
 
-  public OptimizeStoryboardRequest options(@javax.annotation.Nonnull OptimizeOptionsInput options) {
+  public OptimizeStoryboardRequest options(@javax.annotation.Nonnull OptimizeOptions options) {
     this.options = options;
     return this;
   }
@@ -102,11 +102,11 @@ public class OptimizeStoryboardRequest {
    * @return options
    */
   @javax.annotation.Nonnull
-  public OptimizeOptionsInput getOptions() {
+  public OptimizeOptions getOptions() {
     return options;
   }
 
-  public void setOptions(@javax.annotation.Nonnull OptimizeOptionsInput options) {
+  public void setOptions(@javax.annotation.Nonnull OptimizeOptions options) {
     this.options = options;
   }
 
@@ -222,10 +222,10 @@ public class OptimizeStoryboardRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `exportSettings`
       if (jsonObj.get("exportSettings") != null && !jsonObj.get("exportSettings").isJsonNull()) {
-        ExportSettingsInput.validateJsonElement(jsonObj.get("exportSettings"));
+        ExportSettings.validateJsonElement(jsonObj.get("exportSettings"));
       }
       // validate the required field `options`
-      OptimizeOptionsInput.validateJsonElement(jsonObj.get("options"));
+      OptimizeOptions.validateJsonElement(jsonObj.get("options"));
       // validate the required field `storyboard`
       Storyboard.validateJsonElement(jsonObj.get("storyboard"));
   }

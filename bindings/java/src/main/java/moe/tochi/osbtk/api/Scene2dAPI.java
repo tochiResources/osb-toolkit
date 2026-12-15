@@ -28,15 +28,15 @@ import java.io.IOException;
 
 
 import moe.tochi.osbtk.model.ActiveItemResult;
-import moe.tochi.osbtk.model.Camera2dInput;
-import moe.tochi.osbtk.model.Node2dInput;
+import moe.tochi.osbtk.model.Camera2d;
+import moe.tochi.osbtk.model.Node2d;
+import moe.tochi.osbtk.model.Scene2d;
 import moe.tochi.osbtk.model.Scene2dActiveCameraRequest;
 import moe.tochi.osbtk.model.Scene2dAddCameraRequest;
 import moe.tochi.osbtk.model.Scene2dAddChildRequest;
 import moe.tochi.osbtk.model.Scene2dAddTimelineRequest;
 import moe.tochi.osbtk.model.Scene2dCreateNodeRequest;
 import moe.tochi.osbtk.model.Scene2dGenerateRequest;
-import moe.tochi.osbtk.model.Scene2dInput;
 import moe.tochi.osbtk.model.Scene2dTimeRangeRequest;
 import moe.tochi.osbtk.model.Scene2dTimeRangeResult;
 import moe.tochi.osbtk.model.Storyboard;
@@ -284,7 +284,7 @@ public class Scene2dAPI {
      * Add a 2D camera node to a scene and return the updated scene.
      * Add a 2D camera node to a scene and return the updated scene.
      * @param scene2dAddCameraRequest  (required)
-     * @return Scene2dInput
+     * @return Scene2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -293,8 +293,8 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> The scene with the camera added </td><td>  -  </td></tr>
      </table>
      */
-    public Scene2dInput addCamera(@javax.annotation.Nonnull Scene2dAddCameraRequest scene2dAddCameraRequest) throws ApiException {
-        ApiResponse<Scene2dInput> localVarResp = _addCameraWithHttpInfo(scene2dAddCameraRequest);
+    public Scene2d addCamera(@javax.annotation.Nonnull Scene2dAddCameraRequest scene2dAddCameraRequest) throws ApiException {
+        ApiResponse<Scene2d> localVarResp = _addCameraWithHttpInfo(scene2dAddCameraRequest);
         return localVarResp.getData();
     }
 
@@ -302,7 +302,7 @@ public class Scene2dAPI {
      * Add a 2D camera node to a scene and return the updated scene.
      * Add a 2D camera node to a scene and return the updated scene.
      * @param scene2dAddCameraRequest  (required)
-     * @return ApiResponse&lt;Scene2dInput&gt;
+     * @return ApiResponse&lt;Scene2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -311,9 +311,9 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> The scene with the camera added </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Scene2dInput> _addCameraWithHttpInfo(@javax.annotation.Nonnull Scene2dAddCameraRequest scene2dAddCameraRequest) throws ApiException {
+    protected ApiResponse<Scene2d> _addCameraWithHttpInfo(@javax.annotation.Nonnull Scene2dAddCameraRequest scene2dAddCameraRequest) throws ApiException {
         okhttp3.Call localVarCall = addCameraValidateBeforeCall(scene2dAddCameraRequest, null);
-        Type localVarReturnType = new TypeToken<Scene2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -331,10 +331,10 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> The scene with the camera added </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addCameraAsync(@javax.annotation.Nonnull Scene2dAddCameraRequest scene2dAddCameraRequest, final ApiCallback<Scene2dInput> _callback) throws ApiException {
+    public okhttp3.Call addCameraAsync(@javax.annotation.Nonnull Scene2dAddCameraRequest scene2dAddCameraRequest, final ApiCallback<Scene2d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addCameraValidateBeforeCall(scene2dAddCameraRequest, _callback);
-        Type localVarReturnType = new TypeToken<Scene2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -411,7 +411,7 @@ public class Scene2dAPI {
      * Append a child node to a 2D scene and return the updated scene.
      * Append a child node to a 2D scene and return the updated scene.
      * @param scene2dAddChildRequest  (required)
-     * @return Scene2dInput
+     * @return Scene2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -420,8 +420,8 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
      </table>
      */
-    public Scene2dInput addChild(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest) throws ApiException {
-        ApiResponse<Scene2dInput> localVarResp = _addChildWithHttpInfo(scene2dAddChildRequest);
+    public Scene2d addChild(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest) throws ApiException {
+        ApiResponse<Scene2d> localVarResp = _addChildWithHttpInfo(scene2dAddChildRequest);
         return localVarResp.getData();
     }
 
@@ -429,7 +429,7 @@ public class Scene2dAPI {
      * Append a child node to a 2D scene and return the updated scene.
      * Append a child node to a 2D scene and return the updated scene.
      * @param scene2dAddChildRequest  (required)
-     * @return ApiResponse&lt;Scene2dInput&gt;
+     * @return ApiResponse&lt;Scene2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -438,9 +438,9 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Scene2dInput> _addChildWithHttpInfo(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest) throws ApiException {
+    protected ApiResponse<Scene2d> _addChildWithHttpInfo(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest) throws ApiException {
         okhttp3.Call localVarCall = addChildValidateBeforeCall(scene2dAddChildRequest, null);
-        Type localVarReturnType = new TypeToken<Scene2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -458,10 +458,10 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> The updated scene </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest, final ApiCallback<Scene2dInput> _callback) throws ApiException {
+    public okhttp3.Call addChildAsync(@javax.annotation.Nonnull Scene2dAddChildRequest scene2dAddChildRequest, final ApiCallback<Scene2d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addChildValidateBeforeCall(scene2dAddChildRequest, _callback);
-        Type localVarReturnType = new TypeToken<Scene2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -538,7 +538,7 @@ public class Scene2dAPI {
      * Add a timeline context to a 2D scene and return the updated scene.
      * Add a timeline context to a 2D scene and return the updated scene.
      * @param scene2dAddTimelineRequest  (required)
-     * @return Scene2dInput
+     * @return Scene2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -547,8 +547,8 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> The scene with the timeline added </td><td>  -  </td></tr>
      </table>
      */
-    public Scene2dInput addTimeline(@javax.annotation.Nonnull Scene2dAddTimelineRequest scene2dAddTimelineRequest) throws ApiException {
-        ApiResponse<Scene2dInput> localVarResp = _addTimelineWithHttpInfo(scene2dAddTimelineRequest);
+    public Scene2d addTimeline(@javax.annotation.Nonnull Scene2dAddTimelineRequest scene2dAddTimelineRequest) throws ApiException {
+        ApiResponse<Scene2d> localVarResp = _addTimelineWithHttpInfo(scene2dAddTimelineRequest);
         return localVarResp.getData();
     }
 
@@ -556,7 +556,7 @@ public class Scene2dAPI {
      * Add a timeline context to a 2D scene and return the updated scene.
      * Add a timeline context to a 2D scene and return the updated scene.
      * @param scene2dAddTimelineRequest  (required)
-     * @return ApiResponse&lt;Scene2dInput&gt;
+     * @return ApiResponse&lt;Scene2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -565,9 +565,9 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> The scene with the timeline added </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Scene2dInput> _addTimelineWithHttpInfo(@javax.annotation.Nonnull Scene2dAddTimelineRequest scene2dAddTimelineRequest) throws ApiException {
+    protected ApiResponse<Scene2d> _addTimelineWithHttpInfo(@javax.annotation.Nonnull Scene2dAddTimelineRequest scene2dAddTimelineRequest) throws ApiException {
         okhttp3.Call localVarCall = addTimelineValidateBeforeCall(scene2dAddTimelineRequest, null);
-        Type localVarReturnType = new TypeToken<Scene2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -585,10 +585,10 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> The scene with the timeline added </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addTimelineAsync(@javax.annotation.Nonnull Scene2dAddTimelineRequest scene2dAddTimelineRequest, final ApiCallback<Scene2dInput> _callback) throws ApiException {
+    public okhttp3.Call addTimelineAsync(@javax.annotation.Nonnull Scene2dAddTimelineRequest scene2dAddTimelineRequest, final ApiCallback<Scene2d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addTimelineValidateBeforeCall(scene2dAddTimelineRequest, _callback);
-        Type localVarReturnType = new TypeToken<Scene2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Scene2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -657,7 +657,7 @@ public class Scene2dAPI {
     /**
      * Create an empty 2D camera value for a 2D scene.
      * Create an empty 2D camera value for a 2D scene.
-     * @return Camera2dInput
+     * @return Camera2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -666,15 +666,15 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> A new 2D camera value </td><td>  -  </td></tr>
      </table>
      */
-    public Camera2dInput createCamera() throws ApiException {
-        ApiResponse<Camera2dInput> localVarResp = _createCameraWithHttpInfo();
+    public Camera2d createCamera() throws ApiException {
+        ApiResponse<Camera2d> localVarResp = _createCameraWithHttpInfo();
         return localVarResp.getData();
     }
 
     /**
      * Create an empty 2D camera value for a 2D scene.
      * Create an empty 2D camera value for a 2D scene.
-     * @return ApiResponse&lt;Camera2dInput&gt;
+     * @return ApiResponse&lt;Camera2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -683,9 +683,9 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> A new 2D camera value </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Camera2dInput> _createCameraWithHttpInfo() throws ApiException {
+    protected ApiResponse<Camera2d> _createCameraWithHttpInfo() throws ApiException {
         okhttp3.Call localVarCall = createCameraValidateBeforeCall(null);
-        Type localVarReturnType = new TypeToken<Camera2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Camera2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -702,10 +702,10 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> A new 2D camera value </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createCameraAsync(final ApiCallback<Camera2dInput> _callback) throws ApiException {
+    public okhttp3.Call createCameraAsync(final ApiCallback<Camera2d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createCameraValidateBeforeCall(_callback);
-        Type localVarReturnType = new TypeToken<Camera2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Camera2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -782,7 +782,7 @@ public class Scene2dAPI {
      * Create a 2D group node for a scene with an optional layer and name.
      * Create a 2D group node for a scene with an optional layer and name.
      * @param scene2dCreateNodeRequest  (required)
-     * @return Node2dInput
+     * @return Node2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -791,8 +791,8 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> A new group node </td><td>  -  </td></tr>
      </table>
      */
-    public Node2dInput createNode(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest) throws ApiException {
-        ApiResponse<Node2dInput> localVarResp = _createNodeWithHttpInfo(scene2dCreateNodeRequest);
+    public Node2d createNode(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _createNodeWithHttpInfo(scene2dCreateNodeRequest);
         return localVarResp.getData();
     }
 
@@ -800,7 +800,7 @@ public class Scene2dAPI {
      * Create a 2D group node for a scene with an optional layer and name.
      * Create a 2D group node for a scene with an optional layer and name.
      * @param scene2dCreateNodeRequest  (required)
-     * @return ApiResponse&lt;Node2dInput&gt;
+     * @return ApiResponse&lt;Node2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -809,9 +809,9 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> A new group node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node2dInput> _createNodeWithHttpInfo(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest) throws ApiException {
+    protected ApiResponse<Node2d> _createNodeWithHttpInfo(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest) throws ApiException {
         okhttp3.Call localVarCall = createNodeValidateBeforeCall(scene2dCreateNodeRequest, null);
-        Type localVarReturnType = new TypeToken<Node2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -829,10 +829,10 @@ public class Scene2dAPI {
         <tr><td> 200 </td><td> A new group node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createNodeAsync(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest, final ApiCallback<Node2dInput> _callback) throws ApiException {
+    public okhttp3.Call createNodeAsync(@javax.annotation.Nonnull Scene2dCreateNodeRequest scene2dCreateNodeRequest, final ApiCallback<Node2d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createNodeValidateBeforeCall(scene2dCreateNodeRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

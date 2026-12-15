@@ -1,14 +1,14 @@
 //! The 3D scene value operations: factories, child insertion and time range.
 //! `Scene3d.generate` itself lives in `bake.rs` (the existing bake).
 
-/// Bakes a `Scene3dInput` JSON value, embedding any nested `scene2d` subtrees
+/// Bakes a `Scene3d` JSON value, embedding any nested `scene2d` subtrees
 /// and selecting the active camera (the active-command camera with the largest
 /// index, falling back to the largest-index camera or the legacy camera).
 pub fn generate_scene3d(value: &Value) -> String {
     let Some(input_value) = value.get("input") else {
         return error_json("Scene3d.generate requires `input`");
     };
-    let scene: Scene3dInput = match serde_json::from_value(input_value.clone()) {
+    let scene: Scene3d = match serde_json::from_value(input_value.clone()) {
         Ok(scene) => scene,
         Err(error) => return error_json(&error.to_string()),
     };
@@ -59,7 +59,7 @@ pub(crate) fn attach_scene2d(
 
 use serde_json::{json, Value};
 
-use osb_api::storyboarding3d::Scene3dInput;
+use osb_api::storyboarding3d::Scene3d;
 use osb_runtime::storyboarding::Scene2dOptions;
 use osb_runtime::storyboarding3d::{build_scene_with_camera, Bake3dInput, NodeInput, World3d};
 

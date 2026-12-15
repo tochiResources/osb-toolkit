@@ -56,12 +56,12 @@ pub struct ColorGradientChannelRequest {
     pub start: Option<Option<f64>>,
     /// The gradient stops.
     #[serde(rename = "stops")]
-    pub stops: Vec<models::ColorStopInput>,
+    pub stops: Vec<models::ColorStop>,
 }
 
 impl ColorGradientChannelRequest {
     /// Build a color keyframe channel by sampling a gradient across a time range.
-    pub fn new(stops: Vec<models::ColorStopInput>) -> ColorGradientChannelRequest {
+    pub fn new(stops: Vec<models::ColorStop>) -> ColorGradientChannelRequest {
         ColorGradientChannelRequest {
             count: None,
             end: None,

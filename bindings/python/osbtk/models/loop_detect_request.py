@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
-from osbtk.models.loop_sample_input import LoopSampleInput
+from osbtk.models.loop_sample import LoopSample
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class LoopDetectRequest(BaseModel):
     """ # noqa: E501
     max_period: Union[StrictFloat, StrictInt] = Field(description="Maximum candidate period.", alias="maxPeriod")
     min_period: Union[StrictFloat, StrictInt] = Field(description="Minimum candidate period.", alias="minPeriod")
-    samples: List[LoopSampleInput] = Field(description="The sampled signal.")
+    samples: List[LoopSample] = Field(description="The sampled signal.")
     tolerance: Union[StrictFloat, StrictInt] = Field(description="Maximum allowed mismatch.")
     __properties: ClassVar[List[str]] = ["maxPeriod", "minPeriod", "samples", "tolerance"]
 
@@ -93,7 +93,7 @@ class LoopDetectRequest(BaseModel):
         _obj = cls.model_validate({
             "maxPeriod": obj.get("maxPeriod"),
             "minPeriod": obj.get("minPeriod"),
-            "samples": [LoopSampleInput.from_dict(_item) for _item in obj["samples"]] if obj.get("samples") is not None else None,
+            "samples": [LoopSample.from_dict(_item) for _item in obj["samples"]] if obj.get("samples") is not None else None,
             "tolerance": obj.get("tolerance")
         })
         return _obj

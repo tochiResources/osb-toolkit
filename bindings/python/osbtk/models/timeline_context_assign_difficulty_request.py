@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
 from osbtk.models.beatmap import Beatmap
-from osbtk.models.timeline_context_input import TimelineContextInput
+from osbtk.models.timeline_context import TimelineContext
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -32,7 +32,7 @@ class TimelineContextAssignDifficultyRequest(BaseModel):
     beatmap: Beatmap = Field(description="The `.osu` beatmap to assign as a difficulty.")
     mapset: Optional[StrictStr] = Field(default=None, description="The target mapset name (defaults to the active mapset).")
     select: Optional[StrictBool] = Field(default=None, description="Whether to select the newly assigned difficulty (default `true`).")
-    timeline: TimelineContextInput = Field(description="The timeline to update.")
+    timeline: TimelineContext = Field(description="The timeline to update.")
     __properties: ClassVar[List[str]] = ["beatmap", "mapset", "select", "timeline"]
 
     model_config = ConfigDict(
@@ -105,7 +105,7 @@ class TimelineContextAssignDifficultyRequest(BaseModel):
             "beatmap": Beatmap.from_dict(obj["beatmap"]) if obj.get("beatmap") is not None else None,
             "mapset": obj.get("mapset"),
             "select": obj.get("select"),
-            "timeline": TimelineContextInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
+            "timeline": TimelineContext.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
         })
         return _obj
 

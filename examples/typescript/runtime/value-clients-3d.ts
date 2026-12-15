@@ -7,7 +7,7 @@ import {
   GeneratorClient,
   Line3d,
   Mesh3d,
-  Node3d,
+  Node3dClient,
   Object3d,
   OsbLayer,
   SceneKind,
@@ -39,7 +39,7 @@ async function main(): Promise<void> {
   });
   const mesh3d = await Mesh3d.create({ name: 'mesh' });
 
-  const node3dClient = Node3d;
+  const node3dClient = Node3dClient;
   const node3d = await node3dClient.create({ name: 'root3d', layer: OsbLayer.Foreground });
   const node3dWithChild = await node3dClient.addChild({ child: sprite3d, node: node3d });
   const node3dRange = await node3dClient.timeRange({ node: node3dWithChild });

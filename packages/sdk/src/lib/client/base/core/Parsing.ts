@@ -6,8 +6,8 @@ import type { OszManifest } from '../../../models/OszManifest';
 import type { ParseOsbResult } from '../../../models/ParseOsbResult';
 import type { PointListResult } from '../../../models/PointListResult';
 import type { Vector2 } from '../../../models/Vector2';
-import type { ExportOsuOptions, OszExportOptions, OszImportOptions, PathOptions, SimplifyOptions, TextOptions } from '../../options';
-import { isExportOsuOptions, isOszExportOptions, isOszImportOptions, isPathOptions, isSimplifyOptions, isTextOptions } from '../../options';
+import type { ExportOsuOptions, OszExportOptions, OszImportOptions, PathOptions, SimplifyOptions, TextRequestOptions } from '../../options';
+import { isExportOsuOptions, isOszExportOptions, isOszImportOptions, isPathOptions, isSimplifyOptions, isTextRequestOptions } from '../../options';
 
 /**
  * The stateless osbClient `Parsing` base client.
@@ -130,7 +130,7 @@ export class Parsing {
      *
      * @returns The storyboard summary
      */
-    static async parseOsb(options: TextOptions): Promise<ParseOsbResult>;
+    static async parseOsb(options: TextRequestOptions): Promise<ParseOsbResult>;
     /**
      * Parse .osb storyboard text into a sprite-count summary.
      *
@@ -138,10 +138,10 @@ export class Parsing {
      *
      * @returns The storyboard summary
      */
-    static async parseOsb(optionsOrText?: TextOptions | string): Promise<ParseOsbResult> {
-        const options: TextOptions = isTextOptions(optionsOrText)
+    static async parseOsb(optionsOrText?: TextRequestOptions | string): Promise<ParseOsbResult> {
+        const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
             ? optionsOrText
-            : ({ text: optionsOrText } as TextOptions);
+            : ({ text: optionsOrText } as TextRequestOptions);
         return this.api.parseOsb(options);
     }
 
@@ -160,7 +160,7 @@ export class Parsing {
      *
      * @returns The parsed beatmap
      */
-    static async parseOsu(options: TextOptions): Promise<Beatmap>;
+    static async parseOsu(options: TextRequestOptions): Promise<Beatmap>;
     /**
      * Parse .osu beatmap text into the typed beatmap model.
      *
@@ -168,10 +168,10 @@ export class Parsing {
      *
      * @returns The parsed beatmap
      */
-    static async parseOsu(optionsOrText?: TextOptions | string): Promise<Beatmap> {
-        const options: TextOptions = isTextOptions(optionsOrText)
+    static async parseOsu(optionsOrText?: TextRequestOptions | string): Promise<Beatmap> {
+        const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
             ? optionsOrText
-            : ({ text: optionsOrText } as TextOptions);
+            : ({ text: optionsOrText } as TextRequestOptions);
         return this.api.parseOsu(options);
     }
 

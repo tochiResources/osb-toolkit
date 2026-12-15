@@ -54,7 +54,7 @@ func (c parsingBase) ImportOsz(ctx context.Context, options osbClient.OszImportO
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
 // returns: The storyboard summary
-func (c parsingBase) ParseOsb(ctx context.Context, options osbClient.TextOptions) (*osbtk.ParseOsbResult, *http.Response, error) {
+func (c parsingBase) ParseOsb(ctx context.Context, options osbClient.TextRequestOptions) (*osbtk.ParseOsbResult, *http.Response, error) {
 	body := osbtk.NewTextRequest(options.Text)
 	return c.api().ParseOsb(ctx).TextRequest(*body).Execute()
 }
@@ -65,7 +65,7 @@ func (c parsingBase) ParseOsb(ctx context.Context, options osbClient.TextOptions
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
 // returns: The parsed beatmap
-func (c parsingBase) ParseOsu(ctx context.Context, options osbClient.TextOptions) (*osbtk.Beatmap, *http.Response, error) {
+func (c parsingBase) ParseOsu(ctx context.Context, options osbClient.TextRequestOptions) (*osbtk.Beatmap, *http.Response, error) {
 	body := osbtk.NewTextRequest(options.Text)
 	return c.api().ParseOsu(ctx).TextRequest(*body).Execute()
 }

@@ -1,9 +1,9 @@
 from __future__ import annotations
 
 from ....api.node3d_api import Node3dAPI
+from ....models.node3d import Node3d
 from ....models.node3d_add_child_request import Node3dAddChildRequest
 from ....models.node3d_create_request import Node3dCreateRequest
-from ....models.node3d_input import Node3dInput
 from ....models.node3d_time_range_request import Node3dTimeRangeRequest
 from ....models.osb_layer import OsbLayer
 from ....models.time_range_result import TimeRangeResult
@@ -27,7 +27,7 @@ class Node3d:
 
     @overload
     @classmethod
-    def add_child(cls, child: Node3dInput, node: Node3dInput) -> Node3dInput:
+    def add_child(cls, child: Node3d, node: Node3d) -> Node3d:
         """Append a child node to a 3D group node and return the updated node.
 
         Args:
@@ -41,7 +41,7 @@ class Node3d:
 
     @overload
     @classmethod
-    def add_child(cls, options: Node3dAddChildOptions) -> Node3dInput:
+    def add_child(cls, options: Node3dAddChildOptions) -> Node3d:
         """Append a child node to a 3D group node and return the updated node.
 
         Args:
@@ -53,7 +53,7 @@ class Node3d:
         ...
 
     @classmethod
-    def add_child(cls, *args: object, **kwargs: object) -> Node3dInput:
+    def add_child(cls, *args: object, **kwargs: object) -> Node3d:
         """Append a child node to a 3D group node and return the updated node.
 
         Returns:
@@ -64,7 +64,7 @@ class Node3d:
 
     @overload
     @classmethod
-    def create(cls) -> Node3dInput:
+    def create(cls) -> Node3d:
         """Create an empty 3D group node with an optional name and layer.
 
         Returns:
@@ -74,7 +74,7 @@ class Node3d:
 
     @overload
     @classmethod
-    def create(cls, layer: Optional[OsbLayer]) -> Node3dInput:
+    def create(cls, layer: Optional[OsbLayer]) -> Node3d:
         """Create an empty 3D group node with an optional name and layer.
 
         Args:
@@ -87,7 +87,7 @@ class Node3d:
 
     @overload
     @classmethod
-    def create(cls, layer: Optional[OsbLayer], name: Optional[str]) -> Node3dInput:
+    def create(cls, layer: Optional[OsbLayer], name: Optional[str]) -> Node3d:
         """Create an empty 3D group node with an optional name and layer.
 
         Args:
@@ -101,7 +101,7 @@ class Node3d:
 
     @overload
     @classmethod
-    def create(cls, options: Node3dCreateOptions) -> Node3dInput:
+    def create(cls, options: Node3dCreateOptions) -> Node3d:
         """Create an empty 3D group node with an optional name and layer.
 
         Args:
@@ -113,7 +113,7 @@ class Node3d:
         ...
 
     @classmethod
-    def create(cls, *args: object, **kwargs: object) -> Node3dInput:
+    def create(cls, *args: object, **kwargs: object) -> Node3d:
         """Create an empty 3D group node with an optional name and layer.
 
         Returns:
@@ -124,7 +124,7 @@ class Node3d:
 
     @overload
     @classmethod
-    def time_range(cls, node: Node3dInput) -> TimeRangeResult:
+    def time_range(cls, node: Node3d) -> TimeRangeResult:
         """Return the 3D node subtree's keyframed time span.
 
         Args:

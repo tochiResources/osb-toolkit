@@ -2,9 +2,9 @@ from __future__ import annotations
 
 from ....api.orientation_api import OrientationAPI
 from ....models.orientation_resolve_request import OrientationResolveRequest
-from ....models.projection_context_input import ProjectionContextInput
+from ....models.projection_context import ProjectionContext
 from ....models.resolved_sprite_output import ResolvedSpriteOutput
-from ....models.sprite_orientation_input import SpriteOrientationInput
+from ....models.sprite_orientation import SpriteOrientation
 from ...options import OrientationResolveOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
@@ -25,7 +25,7 @@ class Orientation:
 
     @overload
     @classmethod
-    def resolve(cls, context: ProjectionContextInput, orientation: SpriteOrientationInput) -> ResolvedSpriteOutput:
+    def resolve(cls, context: ProjectionContext, orientation: SpriteOrientation) -> ResolvedSpriteOutput:
         """Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 
         Args:

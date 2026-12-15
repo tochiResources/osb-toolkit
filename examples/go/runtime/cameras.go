@@ -27,7 +27,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	var camera2dInput osbtk.Camera2dInput
+	var camera2dInput osbtk.Camera2d
 	camera2dInput.SetPosition(osbtk.Channel2d{Keys: []osbtk.Keyframe2d{{Time: 0, Value: []float64{0, 0}}}})
 	camera2dInput.SetZoom(osbtk.Channel2d{Keys: []osbtk.Keyframe2d{{Time: 0, Value: []float64{1, 1}}}})
 	camera2dInput.SetRotation(osbtk.Channel2d{Keys: []osbtk.Keyframe2d{{Time: 0, Value: []float64{0}}}})

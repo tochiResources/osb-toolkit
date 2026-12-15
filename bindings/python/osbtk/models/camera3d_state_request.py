@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Union
-from osbtk.models.camera3d_input import Camera3dInput
+from osbtk.models.camera3d import Camera3d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +28,7 @@ class Camera3dStateRequest(BaseModel):
     """
     A request to sample a 3D camera.
     """ # noqa: E501
-    camera: Camera3dInput = Field(description="The camera to sample.")
+    camera: Camera3d = Field(description="The camera to sample.")
     time: Union[StrictFloat, StrictInt] = Field(description="The sample time in milliseconds.")
     __properties: ClassVar[List[str]] = ["camera", "time"]
 
@@ -86,7 +86,7 @@ class Camera3dStateRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "camera": Camera3dInput.from_dict(obj["camera"]) if obj.get("camera") is not None else None,
+            "camera": Camera3d.from_dict(obj["camera"]) if obj.get("camera") is not None else None,
             "time": obj.get("time")
         })
         return _obj

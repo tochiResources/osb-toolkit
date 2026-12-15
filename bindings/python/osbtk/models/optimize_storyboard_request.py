@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from osbtk.models.export_settings_input import ExportSettingsInput
-from osbtk.models.optimize_options_input import OptimizeOptionsInput
+from osbtk.models.export_settings import ExportSettings
+from osbtk.models.optimize_options import OptimizeOptions
 from osbtk.models.storyboard import Storyboard
 from typing import Optional, Set
 from typing_extensions import Self
@@ -30,8 +30,8 @@ class OptimizeStoryboardRequest(BaseModel):
     """
     A live-model optimization/export request.
     """ # noqa: E501
-    export_settings: Optional[ExportSettingsInput] = Field(default=None, description="Optional writer/export settings for the optimized `.osb` text.", alias="exportSettings")
-    options: OptimizeOptionsInput = Field(description="The optimization options.")
+    export_settings: Optional[ExportSettings] = Field(default=None, description="Optional writer/export settings for the optimized `.osb` text.", alias="exportSettings")
+    options: OptimizeOptions = Field(description="The optimization options.")
     storyboard: Storyboard = Field(description="The storyboard model (`Generator.storyboard` shape).")
     __properties: ClassVar[List[str]] = ["exportSettings", "options", "storyboard"]
 
@@ -100,8 +100,8 @@ class OptimizeStoryboardRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "exportSettings": ExportSettingsInput.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
-            "options": OptimizeOptionsInput.from_dict(obj["options"]) if obj.get("options") is not None else None,
+            "exportSettings": ExportSettings.from_dict(obj["exportSettings"]) if obj.get("exportSettings") is not None else None,
+            "options": OptimizeOptions.from_dict(obj["options"]) if obj.get("options") is not None else None,
             "storyboard": Storyboard.from_dict(obj["storyboard"]) if obj.get("storyboard") is not None else None
         })
         return _obj

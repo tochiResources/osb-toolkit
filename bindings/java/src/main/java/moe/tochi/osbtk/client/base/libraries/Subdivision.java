@@ -5,8 +5,8 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.SubdivisionAPI;
-import moe.tochi.osbtk.model.ProjectionContextInput;
-import moe.tochi.osbtk.model.SpriteProjectionInput;
+import moe.tochi.osbtk.model.ProjectionContext;
+import moe.tochi.osbtk.model.SpriteProjection;
 import moe.tochi.osbtk.model.SubdivisionRequest;
 import moe.tochi.osbtk.model.SubdivisionResult;
 import moe.tochi.osbtk.model.Vector2;
@@ -45,7 +45,7 @@ public class Subdivision {
      *
      * @return The subdivision cells
      */
-    public static moe.tochi.osbtk.model.SubdivisionResult sprite(List<Double> anchor, Vector2 bitmapSize, ProjectionContextInput context, SpriteProjectionInput projection) throws ApiException {
+    public static moe.tochi.osbtk.model.SubdivisionResult sprite(List<Double> anchor, Vector2 bitmapSize, ProjectionContext context, SpriteProjection projection) throws ApiException {
         return sprite(SubdivisionOptions.builder().anchor(anchor).bitmapSize(bitmapSize).context(context).projection(projection).build());
     }
 

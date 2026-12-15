@@ -17,19 +17,19 @@ from osbtk import osb
 from osbtk.client.options import (
     ExportOsbOptions,
     ExportStoryboardOptions,
-    OptimizeOptions,
     OptimizeOsuOptions,
+    OptimizeRequestOptions,
     OptimizeStoryboardOptions,
 )
 from osbtk.models import (
-    ExportSettingsInput,
-    OptimizeOptionsInput,
+    ExportSettings,
+    OptimizeOptions,
     Storyboard,
 )
 
 
 def main() -> None:
-    optimize_options = OptimizeOptionsInput(
+    optimize_options = OptimizeOptions(
         deduplicate=True,
         remove_redundant=False,
         merge_adjacent=False,
@@ -40,26 +40,26 @@ def main() -> None:
         sort_sprites=False,
     )
     optimized_osb = osb.optimize.optimize_osb(
-        OptimizeOptions(text=OSB, options=optimize_options)
+        OptimizeRequestOptions(text=OSB, options=optimize_options)
     )
     optimized_osu = osb.optimize.optimize_osu(OptimizeOsuOptions(text=OSU))
     exported_osb = osb.optimize.export_osb(
         ExportOsbOptions(
             text=OSB,
-            exportSettings=ExportSettingsInput(numberPrecision=3),
+            exportSettings=ExportSettings(numberPrecision=3),
         )
     )
     exported_storyboard = osb.optimize.export_storyboard(
         ExportStoryboardOptions(
             storyboard=Storyboard(layers=[]),
-            exportSettings=ExportSettingsInput(useFloatForMove=True),
+            exportSettings=ExportSettings(useFloatForMove=True),
         )
     )
     optimized_storyboard = osb.optimize.optimize_storyboard(
         OptimizeStoryboardOptions(
             storyboard=Storyboard(layers=[]),
             options=optimize_options,
-            exportSettings=ExportSettingsInput(numberPrecision=3),
+            exportSettings=ExportSettings(numberPrecision=3),
         )
     )
 

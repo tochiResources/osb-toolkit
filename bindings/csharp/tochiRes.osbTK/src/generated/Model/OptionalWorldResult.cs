@@ -38,7 +38,7 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="OptionalWorldResult" /> class.
         /// </summary>
         /// <param name="world">The generator&#39;s world, if one was created..</param>
-        public OptionalWorldResult(WorldInput world = default)
+        public OptionalWorldResult(World world = default)
         {
             this.World = world;
         }
@@ -48,7 +48,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The generator&#39;s world, if one was created.</value>
         [DataMember(Name = "world", EmitDefaultValue = true)]
-        public WorldInput World { get; set; }
+        public World World { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

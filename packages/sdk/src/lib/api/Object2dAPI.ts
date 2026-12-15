@@ -14,15 +14,15 @@
 
 import * as runtime from '../runtime';
 import {
+    type Node2d,
+    Node2dFromJSON,
+    Node2dToJSON,
+} from '../models/Node2d';
+import {
     type Node2dAddChildRequest,
     Node2dAddChildRequestFromJSON,
     Node2dAddChildRequestToJSON,
 } from '../models/Node2dAddChildRequest';
-import {
-    type Node2dInput,
-    Node2dInputFromJSON,
-    Node2dInputToJSON,
-} from '../models/Node2dInput';
 import {
     type Object2dState,
     Object2dStateFromJSON,
@@ -86,18 +86,18 @@ export class Object2dAPI extends runtime.BaseAPI {
      * Append a child to a 2D object node and return the updated node.
      * Append a child to a 2D object node and return the updated node.
      */
-    protected async _addChildRaw(requestParameters: ApiObject2dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
+    protected async _addChildRaw(requestParameters: ApiObject2dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
     }
 
     /**
      * Append a child to a 2D object node and return the updated node.
      * Append a child to a 2D object node and return the updated node.
      */
-    async addChild(node2dAddChildRequest: Node2dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
+    async addChild(node2dAddChildRequest: Node2dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
         const response = await this._addChildRaw({ node2dAddChildRequest: node2dAddChildRequest }, initOverrides);
         return await response.value();
     }

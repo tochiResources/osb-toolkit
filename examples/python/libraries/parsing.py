@@ -27,7 +27,7 @@ from osbtk.client.options import (
     OszImportOptions,
     PathOptions,
     SimplifyOptions,
-    TextOptions,
+    TextRequestOptions,
 )
 from osbtk.models import Vector2
 
@@ -41,12 +41,12 @@ def main() -> None:
     osz_dir.mkdir(parents=True, exist_ok=True)
 
     try:
-        beatmap = osb.parsing.parse_osu(TextOptions(text=OSU))
+        beatmap = osb.parsing.parse_osu(TextRequestOptions(text=OSU))
         parsed_file = attempt(
             "Parsing.parseOsuFile",
             lambda: osb.parsing.parse_osu_file(PathOptions(path=str(osu_path))),
         )
-        parsed_osb = osb.parsing.parse_osb(TextOptions(text=OSB))
+        parsed_osb = osb.parsing.parse_osb(TextRequestOptions(text=OSB))
         simplified = osb.parsing.simplify(
             SimplifyOptions(
                 points=[

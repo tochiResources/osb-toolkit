@@ -6,10 +6,10 @@ use crate::models::{
     AtlasRequest, AtlasResult, BakedStoryboard, Beatmap, BoolResult, BooleanOperation, Box2,
     ContourListResult, CurveSpec, DiagnosticReport, Easing, EasingResult, EncodeVideoRequest,
     ExportOsuResult, ExtractFramesRequest, FftResult, FitResult, FrameResult, ImageInfo,
-    ImageOptions, MediaInfo, OptimizeOptionsInput, OptimizeOsuResult, OptimizeResult,
+    ImageOptions, MediaInfo, OptimizeOptions, OptimizeOsuResult, OptimizeResult,
     OptionalPointResult, OsbOrigin, OszManifest, ParseOsbResult, PointListResult,
-    RenderShapesRequest, ScalarResult, Scene2dInput, Scene3dInput, Storyboard,
-    StoryboardVideoRequest, Vector2, VersionResult,
+    RenderShapesRequest, ScalarResult, Scene2d, Scene3d, Storyboard, StoryboardVideoRequest,
+    Vector2, VersionResult,
 };
 
 /// The stateless SDK entry point: version, parsing, easing, FFT and the 3D bake.
@@ -89,19 +89,19 @@ impl Client {
     }
 
     /// Bakes a 3D scene into a 2D storyboard (`Scene3d.generate`).
-    pub fn generate_scene3d(scene: Scene3dInput) -> Result<BakedStoryboard, Error> {
+    pub fn generate_scene3d(scene: Scene3d) -> Result<BakedStoryboard, Error> {
         call(json!({ "op": "Scene3d.generate", "input": scene }))
     }
 
     /// Bakes a plain 2D scene into a storyboard (`Scene2d.generate`).
-    pub fn generate_scene2d(scene: Scene2dInput) -> Result<Storyboard, Error> {
+    pub fn generate_scene2d(scene: Scene2d) -> Result<Storyboard, Error> {
         call(json!({ "op": "Scene2d.generate", "input": scene }))
     }
 
     /// Creates an empty 3D node.
     pub fn scene3d_create_node(
         request: crate::models::Node3dCreateRequest,
-    ) -> Result<crate::models::Node3dInput, Error> {
+    ) -> Result<crate::models::Node3d, Error> {
         call(json!({
             "op": "Scene3d.createNode",
             "layer": request.layer,
@@ -112,7 +112,7 @@ impl Client {
     /// Appends a child node to a 3D scene's root list.
     pub fn scene3d_add_child(
         request: crate::models::Scene3dAddChildRequest,
-    ) -> Result<crate::models::Scene3dInput, Error> {
+    ) -> Result<crate::models::Scene3d, Error> {
         call(json!({
             "op": "Scene3d.addChild",
             "scene": request.scene,
@@ -130,7 +130,7 @@ impl Client {
     /// Creates an empty 2D group node.
     pub fn scene2d_create_node(
         request: crate::models::Scene2dCreateNodeRequest,
-    ) -> Result<crate::models::Node2dInput, Error> {
+    ) -> Result<crate::models::Node2d, Error> {
         call(json!({
             "op": "Scene2d.createNode",
             "name": request.name,
@@ -141,7 +141,7 @@ impl Client {
     /// Appends a child node to a 2D scene's root.
     pub fn scene2d_add_child(
         request: crate::models::Scene2dAddChildRequest,
-    ) -> Result<crate::models::Scene2dInput, Error> {
+    ) -> Result<crate::models::Scene2d, Error> {
         call(json!({
             "op": "Scene2d.addChild",
             "scene": request.scene,
@@ -159,7 +159,7 @@ impl Client {
     /// Creates a 2D line node.
     pub fn line2d_create(
         request: crate::models::Line2dCreateRequest,
-    ) -> Result<crate::models::Node2dInput, Error> {
+    ) -> Result<crate::models::Node2d, Error> {
         let mut value = json!({
             "op": "Line2d.create",
             "texturePath": request.texture_path,
@@ -176,7 +176,7 @@ impl Client {
     /// Creates a 2D triangle node.
     pub fn triangle2d_create(
         request: crate::models::Triangle2dCreateRequest,
-    ) -> Result<crate::models::Node2dInput, Error> {
+    ) -> Result<crate::models::Node2d, Error> {
         let mut value = json!({
             "op": "Triangle2d.create",
             "texturePath": request.texture_path,
@@ -193,7 +193,7 @@ impl Client {
     /// Creates a 2D mesh node.
     pub fn mesh2d_create(
         request: crate::models::Mesh2dCreateRequest,
-    ) -> Result<crate::models::Node2dInput, Error> {
+    ) -> Result<crate::models::Node2d, Error> {
         let mut value = json!({ "op": "Mesh2d.create" });
         if let Some(name) = request.name {
             value["name"] = json!(name);
@@ -365,10 +365,7 @@ impl Client {
     }
 
     /// Optimizes an `.osb` storyboard, returning the optimized text and stats.
-    pub fn optimize_osb(
-        text: &str,
-        options: OptimizeOptionsInput,
-    ) -> Result<OptimizeResult, Error> {
+    pub fn optimize_osb(text: &str, options: OptimizeOptions) -> Result<OptimizeResult, Error> {
         call(json!({ "op": "Optimize.optimizeOsb", "text": text, "options": options }))
     }
 
@@ -380,7 +377,7 @@ impl Client {
     /// Optimizes a live storyboard model and serializes it to `.osb` text.
     pub fn optimize_storyboard(
         storyboard: Storyboard,
-        options: OptimizeOptionsInput,
+        options: OptimizeOptions,
     ) -> Result<OptimizeResult, Error> {
         call(json!({
             "op": "Optimize.optimizeStoryboard",

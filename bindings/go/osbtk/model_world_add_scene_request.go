@@ -22,9 +22,9 @@ var _ MappedNullable = &WorldAddSceneRequest{}
 // WorldAddSceneRequest Wire request for `World.addScene` with its payload fields.
 type WorldAddSceneRequest struct {
 	// The scene to add.
-	Scene SceneInput `json:"scene"`
+	Scene Scene `json:"scene"`
 	// The world to update.
-	World WorldInput `json:"world"`
+	World World `json:"world"`
 }
 
 type _WorldAddSceneRequest WorldAddSceneRequest
@@ -33,7 +33,7 @@ type _WorldAddSceneRequest WorldAddSceneRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewWorldAddSceneRequest(scene SceneInput, world WorldInput) *WorldAddSceneRequest {
+func NewWorldAddSceneRequest(scene Scene, world World) *WorldAddSceneRequest {
 	this := WorldAddSceneRequest{}
 	this.Scene = scene
 	this.World = world
@@ -49,9 +49,9 @@ func NewWorldAddSceneRequestWithDefaults() *WorldAddSceneRequest {
 }
 
 // GetScene returns the Scene field value
-func (o *WorldAddSceneRequest) GetScene() SceneInput {
+func (o *WorldAddSceneRequest) GetScene() Scene {
 	if o == nil {
-		var ret SceneInput
+		var ret Scene
 		return ret
 	}
 
@@ -60,7 +60,7 @@ func (o *WorldAddSceneRequest) GetScene() SceneInput {
 
 // GetSceneOk returns a tuple with the Scene field value
 // and a boolean to check if the value has been set.
-func (o *WorldAddSceneRequest) GetSceneOk() (*SceneInput, bool) {
+func (o *WorldAddSceneRequest) GetSceneOk() (*Scene, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -68,14 +68,14 @@ func (o *WorldAddSceneRequest) GetSceneOk() (*SceneInput, bool) {
 }
 
 // SetScene sets field value
-func (o *WorldAddSceneRequest) SetScene(v SceneInput) {
+func (o *WorldAddSceneRequest) SetScene(v Scene) {
 	o.Scene = v
 }
 
 // GetWorld returns the World field value
-func (o *WorldAddSceneRequest) GetWorld() WorldInput {
+func (o *WorldAddSceneRequest) GetWorld() World {
 	if o == nil {
-		var ret WorldInput
+		var ret World
 		return ret
 	}
 
@@ -84,7 +84,7 @@ func (o *WorldAddSceneRequest) GetWorld() WorldInput {
 
 // GetWorldOk returns a tuple with the World field value
 // and a boolean to check if the value has been set.
-func (o *WorldAddSceneRequest) GetWorldOk() (*WorldInput, bool) {
+func (o *WorldAddSceneRequest) GetWorldOk() (*World, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -92,7 +92,7 @@ func (o *WorldAddSceneRequest) GetWorldOk() (*WorldInput, bool) {
 }
 
 // SetWorld sets field value
-func (o *WorldAddSceneRequest) SetWorld(v WorldInput) {
+func (o *WorldAddSceneRequest) SetWorld(v World) {
 	o.World = v
 }
 

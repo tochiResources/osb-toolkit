@@ -1,7 +1,7 @@
 package moe.tochi.osbtk.client;
 
-import moe.tochi.osbtk.model.ExportSettingsInput;
-import moe.tochi.osbtk.model.OptimizeOptionsInput;
+import moe.tochi.osbtk.model.ExportSettings;
+import moe.tochi.osbtk.model.OptimizeOptions;
 import moe.tochi.osbtk.model.Storyboard;
 import java.util.List;
 
@@ -12,11 +12,11 @@ public final class OptimizeStoryboardOptions {
     /**
      * Optional writer/export settings for the optimized `.osb` text.
      */
-    public final ExportSettingsInput exportSettings;
+    public final ExportSettings exportSettings;
     /**
      * The optimization options.
      */
-    public final OptimizeOptionsInput options;
+    public final OptimizeOptions options;
     /**
      * The storyboard model (`Generator.storyboard` shape).
      */
@@ -41,14 +41,14 @@ public final class OptimizeStoryboardOptions {
      * Builder for {@link OptimizeStoryboardOptions}.
      */
     public static final class Builder {
-        private ExportSettingsInput exportSettings;
-        private OptimizeOptionsInput options;
+        private ExportSettings exportSettings;
+        private OptimizeOptions options;
         private Storyboard storyboard;
 
         /**
          * Optional writer/export settings for the optimized `.osb` text.
          */
-        public Builder exportSettings(ExportSettingsInput value) {
+        public Builder exportSettings(ExportSettings value) {
             this.exportSettings = value;
             return this;
         }
@@ -56,7 +56,7 @@ public final class OptimizeStoryboardOptions {
         /**
          * The optimization options.
          */
-        public Builder options(OptimizeOptionsInput value) {
+        public Builder options(OptimizeOptions value) {
             this.options = value;
             return this;
         }

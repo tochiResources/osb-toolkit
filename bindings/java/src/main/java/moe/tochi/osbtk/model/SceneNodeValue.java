@@ -21,8 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.Node2dInput;
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Node2d;
+import moe.tochi.osbtk.model.Node3d;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -57,17 +57,17 @@ public class SceneNodeValue {
   public static final String SERIALIZED_NAME_NODE2D = "node2d";
   @SerializedName(SERIALIZED_NAME_NODE2D)
   @javax.annotation.Nullable
-  private Node2dInput node2d;
+  private Node2d node2d;
 
   public static final String SERIALIZED_NAME_NODE3D = "node3d";
   @SerializedName(SERIALIZED_NAME_NODE3D)
   @javax.annotation.Nullable
-  private Node3dInput node3d;
+  private Node3d node3d;
 
   public SceneNodeValue() {
   }
 
-  public SceneNodeValue node2d(@javax.annotation.Nullable Node2dInput node2d) {
+  public SceneNodeValue node2d(@javax.annotation.Nullable Node2d node2d) {
     this.node2d = node2d;
     return this;
   }
@@ -77,16 +77,16 @@ public class SceneNodeValue {
    * @return node2d
    */
   @javax.annotation.Nullable
-  public Node2dInput getNode2d() {
+  public Node2d getNode2d() {
     return node2d;
   }
 
-  public void setNode2d(@javax.annotation.Nullable Node2dInput node2d) {
+  public void setNode2d(@javax.annotation.Nullable Node2d node2d) {
     this.node2d = node2d;
   }
 
 
-  public SceneNodeValue node3d(@javax.annotation.Nullable Node3dInput node3d) {
+  public SceneNodeValue node3d(@javax.annotation.Nullable Node3d node3d) {
     this.node3d = node3d;
     return this;
   }
@@ -96,11 +96,11 @@ public class SceneNodeValue {
    * @return node3d
    */
   @javax.annotation.Nullable
-  public Node3dInput getNode3d() {
+  public Node3d getNode3d() {
     return node3d;
   }
 
-  public void setNode3d(@javax.annotation.Nullable Node3dInput node3d) {
+  public void setNode3d(@javax.annotation.Nullable Node3d node3d) {
     this.node3d = node3d;
   }
 
@@ -188,11 +188,11 @@ public class SceneNodeValue {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `node2d`
       if (jsonObj.get("node2d") != null && !jsonObj.get("node2d").isJsonNull()) {
-        Node2dInput.validateJsonElement(jsonObj.get("node2d"));
+        Node2d.validateJsonElement(jsonObj.get("node2d"));
       }
       // validate the optional field `node3d`
       if (jsonObj.get("node3d") != null && !jsonObj.get("node3d").isJsonNull()) {
-        Node3dInput.validateJsonElement(jsonObj.get("node3d"));
+        Node3d.validateJsonElement(jsonObj.get("node3d"));
       }
   }
 

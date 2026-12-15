@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ColorStopInput } from './ColorStopInput';
+import type { ColorStop } from './ColorStop';
 import {
-    ColorStopInputFromJSON,
-    ColorStopInputFromJSONTyped,
-    ColorStopInputToJSON,
-    ColorStopInputToJSONTyped,
-} from './ColorStopInput';
+    ColorStopFromJSON,
+    ColorStopFromJSONTyped,
+    ColorStopToJSON,
+    ColorStopToJSONTyped,
+} from './ColorStop';
 
 /**
  * Build a color keyframe channel by sampling a gradient across a time range.
@@ -50,7 +50,7 @@ export interface ColorGradientChannelRequest {
     /**
      * The gradient stops.
      */
-    stops: Array<ColorStopInput>;
+    stops: Array<ColorStop>;
 }
 
 /**
@@ -82,7 +82,7 @@ export function ColorGradientChannelRequestFromJSONTyped(json: any, ignoreDiscri
         'repeat': json['repeat'] === undefined ? undefined : json['repeat'] === null ? null : json['repeat'],
         'space': json['space'] === undefined ? undefined : json['space'] === null ? null : json['space'],
         'start': json['start'] === undefined ? undefined : json['start'] === null ? null : json['start'],
-        'stops': ((json['stops'] as Array<any>).map(ColorStopInputFromJSON)),
+        'stops': ((json['stops'] as Array<any>).map(ColorStopFromJSON)),
     };
 }
 
@@ -108,7 +108,7 @@ export function ColorGradientChannelRequestToJSONTyped(value?: ColorGradientChan
         'repeat': value['repeat'],
         'space': value['space'],
         'start': value['start'],
-        'stops': ((value['stops'] as Array<any>).map(ColorStopInputToJSON)),
+        'stops': ((value['stops'] as Array<any>).map(ColorStopToJSON)),
     };
 }
 

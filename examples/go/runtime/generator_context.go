@@ -48,17 +48,17 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		if _, err := sb.Log(ctx, options.TextOptions{Text: "runtime example"}); err != nil {
+		if _, err := sb.Log(ctx, options.TextRequestOptions{Text: "runtime example"}); err != nil {
 			panic(err)
 		}
-		if _, err := sb.Log(ctx, options.TextOptions{Text: "second line"}); err != nil {
+		if _, err := sb.Log(ctx, options.TextRequestOptions{Text: "second line"}); err != nil {
 			panic(err)
 		}
 		logText, _, err := sb.LogText(ctx)
 		if err != nil {
 			panic(err)
 		}
-		if _, err := sb.SetLog(ctx, options.TextOptions{Text: "reset"}); err != nil {
+		if _, err := sb.SetLog(ctx, options.TextRequestOptions{Text: "reset"}); err != nil {
 			panic(err)
 		}
 		if _, err := sb.AddDependency(ctx, options.PathOptions{Path: "dep.txt"}); err != nil {

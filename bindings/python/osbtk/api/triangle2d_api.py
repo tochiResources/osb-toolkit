@@ -15,7 +15,7 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
-from osbtk.models.node2d_input import Node2dInput
+from osbtk.models.node2d import Node2d
 from osbtk.models.triangle2d_create_request import Triangle2dCreateRequest
 
 from osbtk.api_client import ApiClient, RequestSerialized
@@ -52,7 +52,7 @@ class Triangle2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node2dInput:
+    ) -> Node2d:
         """Create a 2D triangle node with optional texture, origin and bitmap size.
 
         Create a 2D triangle node with optional texture, origin and bitmap size.
@@ -90,7 +90,7 @@ class Triangle2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -119,7 +119,7 @@ class Triangle2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node2dInput]:
+    ) -> ApiResponse[Node2d]:
         """Create a 2D triangle node with optional texture, origin and bitmap size.
 
         Create a 2D triangle node with optional texture, origin and bitmap size.
@@ -157,7 +157,7 @@ class Triangle2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -224,7 +224,7 @@ class Triangle2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,

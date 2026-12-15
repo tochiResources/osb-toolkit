@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../runtime';
 import type { Camera3dAPI } from '../../../api/Camera3dAPI';
-import type { Camera3dInput } from '../../../models/Camera3dInput';
+import type { Camera3d as Camera3dModel } from '../../../models/Camera3d';
 import type { Camera3dKind } from '../../../models/Camera3dKind';
 import type { Camera3dState } from '../../../models/Camera3dState';
 import type { Matrix4 } from '../../../models/Matrix4';
@@ -28,7 +28,7 @@ export class Camera3d {
      *
      * @returns A new 3D camera value
      */
-    static async create(): Promise<Camera3dInput>;
+    static async create(): Promise<Camera3dModel>;
     /**
      * Create an empty 3D camera value of the requested kind.
      *
@@ -36,7 +36,7 @@ export class Camera3d {
      *
      * @returns A new 3D camera value
      */
-    static async create(kind: Camera3dKind | null): Promise<Camera3dInput>;
+    static async create(kind: Camera3dKind | null): Promise<Camera3dModel>;
     /**
      * Create an empty 3D camera value of the requested kind.
      *
@@ -44,7 +44,7 @@ export class Camera3d {
      *
      * @returns A new 3D camera value
      */
-    static async create(options: Camera3dCreateOptions): Promise<Camera3dInput>;
+    static async create(options: Camera3dCreateOptions): Promise<Camera3dModel>;
     /**
      * Create an empty 3D camera value of the requested kind.
      *
@@ -52,7 +52,7 @@ export class Camera3d {
      *
      * @returns A new 3D camera value
      */
-    static async create(optionsOrKind?: Camera3dCreateOptions | Camera3dKind | null): Promise<Camera3dInput> {
+    static async create(optionsOrKind?: Camera3dCreateOptions | Camera3dKind | null): Promise<Camera3dModel> {
         const options: Camera3dCreateOptions = isCamera3dCreateOptions(optionsOrKind)
             ? optionsOrKind
             : ({ kind: optionsOrKind } as Camera3dCreateOptions);
@@ -129,7 +129,7 @@ export class Camera3d {
      *
      * @returns The sampled 3D camera
      */
-    static async stateAt(camera: Camera3dInput, time: number): Promise<Camera3dState>;
+    static async stateAt(camera: Camera3dModel, time: number): Promise<Camera3dState>;
     /**
      * Sample a 3D camera's projection and view state at a time.
      *
@@ -145,7 +145,7 @@ export class Camera3d {
      *
      * @returns The sampled 3D camera
      */
-    static async stateAt(optionsOrCamera?: Camera3dStateOptions | Camera3dInput, time?: number): Promise<Camera3dState> {
+    static async stateAt(optionsOrCamera?: Camera3dStateOptions | Camera3dModel, time?: number): Promise<Camera3dState> {
         const options: Camera3dStateOptions = isCamera3dStateOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, time: time } as Camera3dStateOptions);

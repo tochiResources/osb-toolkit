@@ -16,12 +16,12 @@ use serde::{Deserialize, Serialize};
 pub struct Scene3dGenerateRequest {
     /// The 3D scene.
     #[serde(rename = "input")]
-    pub input: Box<models::Scene3dInput>,
+    pub input: Box<models::Scene3d>,
 }
 
 impl Scene3dGenerateRequest {
     /// A `Scene3d.generate` request: a plain 3D scene.
-    pub fn new(input: models::Scene3dInput) -> Scene3dGenerateRequest {
+    pub fn new(input: models::Scene3d) -> Scene3dGenerateRequest {
         Scene3dGenerateRequest {
             input: Box::new(input),
         }

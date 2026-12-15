@@ -8,7 +8,7 @@ use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
 
 use crate::math::{Color4, Matrix4, Vector2, Vector3};
-use crate::storyboarding3d::Node3dInput;
+use crate::storyboarding3d::Node3d;
 
 /// The source up-axis for mesh parsing.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema, Default)]
@@ -24,7 +24,7 @@ pub enum UpAxis {
 /// Fine-grained mesh parsing/material options.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct ObjParseOptionsInput {
+pub struct ObjParseOptions {
     /// Uniform vertex scale.
     #[serde(default)]
     pub scale: Option<f64>,
@@ -50,7 +50,7 @@ pub struct ParseObjRequest {
     pub text: String,
     /// Parsing/material options.
     #[serde(default)]
-    pub parse_options: ObjParseOptionsInput,
+    pub parse_options: ObjParseOptions,
 }
 
 /// A binary STL/GLB parsing request.
@@ -61,11 +61,11 @@ pub struct ParseBytesRequest {
     pub bytes: Vec<u8>,
     /// Parsing/material options.
     #[serde(default)]
-    pub parse_options: ObjParseOptionsInput,
+    pub parse_options: ObjParseOptions,
 }
 
 /// The parsed mesh as a 3D mesh node ready to add to a scene.
-pub type ParsedMeshResult = Node3dInput;
+pub type ParsedMeshResult = Node3d;
 
 /// The sampled camera values needed by the orientation/subdivision algorithms.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
@@ -98,7 +98,7 @@ pub struct Camera3dState {
 /// The projected sprite context used by subdivision and orientation.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct ProjectionContextInput {
+pub struct ProjectionContext {
     /// The world-view-projection matrix for the sprite's local space.
     pub wvp: Matrix4,
     /// The sampled camera.
@@ -116,7 +116,7 @@ pub struct ProjectionContextInput {
 /// A sprite subdivision strategy.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(tag = "mode", rename_all = "camelCase")]
-pub enum SpriteProjectionInput {
+pub enum SpriteProjection {
     /// One affine sprite.
     Affine,
     /// One-dimensional strips.
@@ -153,10 +153,10 @@ fn one_f64() -> f64 {
     1.0
 }
 
-/// The legacy screen-orientation axis for [`SpriteOrientationInput`].
+/// The legacy screen-orientation axis for [`SpriteOrientation`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub enum LegacyAxisInput {
+pub enum LegacyAxis {
     /// No screen-axis lock.
     Fixed,
     /// Anchor on the projected local X axis.
@@ -166,10 +166,10 @@ pub enum LegacyAxisInput {
     UnitY,
 }
 
-/// The billboard orientation taxonomy for [`SpriteOrientationInput`].
+/// The billboard orientation taxonomy for [`SpriteOrientation`].
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub enum BillboardKindInput {
+pub enum BillboardKind {
     /// Always parallel to the screen.
     #[default]
     ScreenAligned,
@@ -186,7 +186,7 @@ pub enum BillboardKindInput {
 /// The axis used by the free decomposition orientation mode.
 #[derive(Debug, Clone, Copy, PartialEq, Eq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub enum AxisAnchorInput {
+pub enum AxisAnchor {
     /// Pick the longer projected axis.
     #[default]
     Auto,
@@ -199,7 +199,7 @@ pub enum AxisAnchorInput {
 /// Auto-flip controls for the auto-flip orientation mode.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct AutoFlipSettingsInput {
+pub struct AutoFlipSettings {
     /// Whether automatic sign flipping is enabled.
     #[serde(default = "default_true")]
     pub enabled: bool,
@@ -208,9 +208,9 @@ pub struct AutoFlipSettingsInput {
     pub threshold: f64,
 }
 
-impl Default for AutoFlipSettingsInput {
+impl Default for AutoFlipSettings {
     fn default() -> Self {
-        AutoFlipSettingsInput {
+        AutoFlipSettings {
             enabled: true,
             threshold: 1.0,
         }
@@ -224,27 +224,27 @@ fn default_true() -> bool {
 /// A sprite screen-orientation algorithm.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(tag = "mode", rename_all = "camelCase")]
-pub enum SpriteOrientationInput {
+pub enum SpriteOrientation {
     /// Legacy single-axis orientation with unsigned scale.
     Legacy {
         /// The anchor axis.
         #[serde(default)]
-        axis: LegacyAxisInput,
+        axis: LegacyAxis,
     },
     /// Signed scale with foreshortening and automatic sign flip.
     AutoFlip {
         /// The anchor axis.
         #[serde(default)]
-        axis: LegacyAxisInput,
+        axis: LegacyAxis,
         /// Auto-flip settings.
         #[serde(default)]
-        auto_flip: AutoFlipSettingsInput,
+        auto_flip: AutoFlipSettings,
     },
     /// Signed QR/Gram-Schmidt decomposition.
     Free {
         /// The anchor axis.
         #[serde(default)]
-        anchor: AxisAnchorInput,
+        anchor: AxisAnchor,
         /// Whether to apply the origin correction.
         #[serde(default)]
         origin_correction: bool,
@@ -255,7 +255,7 @@ pub enum SpriteOrientationInput {
     Billboard {
         /// The billboard mode.
         #[serde(default)]
-        kind: BillboardKindInput,
+        kind: BillboardKind,
     },
     /// Free orientation with an automatic adaptive mesh upgrade.
     Hybrid {
@@ -266,10 +266,10 @@ pub enum SpriteOrientationInput {
     },
 }
 
-impl Default for SpriteOrientationInput {
+impl Default for SpriteOrientation {
     fn default() -> Self {
-        SpriteOrientationInput::Legacy {
-            axis: LegacyAxisInput::UnitX,
+        SpriteOrientation::Legacy {
+            axis: LegacyAxis::UnitX,
         }
     }
 }
@@ -279,9 +279,9 @@ impl Default for SpriteOrientationInput {
 #[serde(rename_all = "camelCase")]
 pub struct OrientationResolveRequest {
     /// The orientation algorithm.
-    pub orientation: SpriteOrientationInput,
+    pub orientation: SpriteOrientation,
     /// The projected sprite context.
-    pub context: ProjectionContextInput,
+    pub context: ProjectionContext,
 }
 
 /// The resolved affine rotation/scale for a sprite orientation.
@@ -297,7 +297,7 @@ pub struct ResolvedSpriteOutput {
 /// One sampled signal point used by loop detection.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct LoopSampleInput {
+pub struct LoopSample {
     /// Sample time.
     pub time: f64,
     /// Sampled value.
@@ -309,7 +309,7 @@ pub struct LoopSampleInput {
 #[serde(rename_all = "camelCase")]
 pub struct LoopDetectRequest {
     /// The sampled signal.
-    pub samples: Vec<LoopSampleInput>,
+    pub samples: Vec<LoopSample>,
     /// Minimum candidate period.
     pub min_period: f64,
     /// Maximum candidate period.
@@ -344,11 +344,11 @@ pub struct LoopDetectResult {
 #[serde(rename_all = "camelCase")]
 pub struct SubdivisionRequest {
     /// The projected sprite context.
-    pub context: ProjectionContextInput,
+    pub context: ProjectionContext,
     /// The sprite anchor in local `0..1` space.
     pub anchor: [f64; 2],
     /// The subdivision strategy.
-    pub projection: SpriteProjectionInput,
+    pub projection: SpriteProjection,
     /// The source bitmap size.
     pub bitmap_size: Vector2,
 }
@@ -390,7 +390,7 @@ pub struct SubdivisionResult {
 #[serde(rename_all = "camelCase")]
 pub struct SpriteGenerateRequest {
     /// The projected sprite context.
-    pub context: ProjectionContextInput,
+    pub context: ProjectionContext,
     /// The source sprite path.
     pub source_path: String,
     /// The output directory.
@@ -398,7 +398,7 @@ pub struct SpriteGenerateRequest {
     /// The sprite anchor in local `0..1` space.
     pub anchor: [f64; 2],
     /// The subdivision strategy.
-    pub projection: SpriteProjectionInput,
+    pub projection: SpriteProjection,
     /// The source bitmap size.
     pub bitmap_size: Vector2,
 }
@@ -438,7 +438,7 @@ pub struct SpriteManifestResult {
 /// One glyph in a bitmap atlas.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct GlyphInput {
+pub struct Glyph {
     /// The glyph sprite path.
     pub sprite: String,
     /// The horizontal advance.
@@ -461,19 +461,19 @@ pub struct GlyphInput {
 /// A bitmap glyph atlas keyed by character.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct GlyphAtlasInput {
+pub struct GlyphAtlas {
     /// The line height.
     #[serde(default)]
     pub line_height: f64,
     /// The glyphs keyed by character.
     #[serde(default)]
-    pub glyphs: BTreeMap<String, GlyphInput>,
+    pub glyphs: BTreeMap<String, Glyph>,
 }
 
 /// Text layout options.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
-pub struct TextOptionsInput {
+pub struct TextOptions {
     /// The glyph scale.
     #[serde(default)]
     pub size: Option<f64>,
@@ -501,10 +501,10 @@ pub struct TextLayoutRequest {
     /// The text.
     pub text: String,
     /// The glyph atlas.
-    pub atlas: GlyphAtlasInput,
+    pub atlas: GlyphAtlas,
     /// The layout options.
     #[serde(default)]
-    pub layout_options: TextOptionsInput,
+    pub layout_options: TextOptions,
 }
 
 /// One laid-out glyph.

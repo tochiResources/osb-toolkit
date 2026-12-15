@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.Map;
 
 import moe.tochi.osbtk.api.EasingAPI;
-import moe.tochi.osbtk.model.EasingSegmentInput;
+import moe.tochi.osbtk.model.EasingSegment;
 import moe.tochi.osbtk.client.EasingAmplifyBezierOptions;
 import moe.tochi.osbtk.client.EasingAmplifyEasingOptions;
 import moe.tochi.osbtk.client.EasingBezierValueOptions;
@@ -94,13 +94,13 @@ public final class Easing {
                                         EasingRemapEasingOptions.builder()
                                                 .segments(
                                                         List.of(
-                                                                new EasingSegmentInput()
+                                                                new EasingSegment()
                                                                         .start(0.0)
                                                                         .end(0.5)
                                                                         .from(0.0)
                                                                         .to(0.5)
                                                                         .easing(inQuad),
-                                                                new EasingSegmentInput()
+                                                                new EasingSegment()
                                                                         .start(0.5)
                                                                         .end(1.0)
                                                                         .from(0.5)

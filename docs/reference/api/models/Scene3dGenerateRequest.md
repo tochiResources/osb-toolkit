@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **input** | [**Scene3dInput**](Scene3dInput.md) | The 3D scene. | [default to null] |
+| **input** | [**Scene3d**](Scene3d.md) | The 3D scene. | [default to null] |
 
 
 

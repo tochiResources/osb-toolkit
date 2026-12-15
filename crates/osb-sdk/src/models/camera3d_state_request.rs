@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct Camera3dStateRequest {
     /// The camera to sample.
     #[serde(rename = "camera")]
-    pub camera: Box<models::Camera3dInput>,
+    pub camera: Box<models::Camera3d>,
     /// The sample time in milliseconds.
     #[serde(rename = "time")]
     pub time: f64,
@@ -24,7 +24,7 @@ pub struct Camera3dStateRequest {
 
 impl Camera3dStateRequest {
     /// A request to sample a 3D camera.
-    pub fn new(camera: models::Camera3dInput, time: f64) -> Camera3dStateRequest {
+    pub fn new(camera: models::Camera3d, time: f64) -> Camera3dStateRequest {
         Camera3dStateRequest {
             camera: Box::new(camera),
             time,

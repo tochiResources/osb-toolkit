@@ -27,12 +27,12 @@ from osbtk.client.options import (
     WorldCreateOptions,
 )
 from osbtk.models import (
-    Node2dInput,
+    Node2d,
     OsbOrigin,
-    Scene2dInput,
-    SceneInput,
+    Scene2d,
+    Scene,
     SceneKind,
-    Sprite2dInput,
+    Sprite2d,
 )
 
 
@@ -63,13 +63,13 @@ def main() -> None:
     world = generator.create_world(WorldCreateOptions(kind=SceneKind.SCENE3D))
     generated_scene = generator.generate_scene(
         SceneGenerateOptions(
-            scene=SceneInput(
-                scene2d=Scene2dInput(
-                    root=Node2dInput(
+            scene=Scene(
+                scene2d=Scene2d(
+                    root=Node2d(
                         name="root",
                         children=[
-                            Node2dInput(
-                                sprite=Sprite2dInput(
+                            Node2d(
+                                sprite=Sprite2d(
                                     texture_path="sb/dot.png",
                                     origin=OsbOrigin.CENTRE,
                                 )

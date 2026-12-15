@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.scene2d_input import Scene2dInput
+from osbtk.models.scene2d import Scene2d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,7 +28,7 @@ class Scene2dTimeRangeRequest(BaseModel):
     """
     A `Scene2d.timeRange` request: read a scene's keyframed span.
     """ # noqa: E501
-    scene: Scene2dInput = Field(description="The scene to inspect.")
+    scene: Scene2d = Field(description="The scene to inspect.")
     __properties: ClassVar[List[str]] = ["scene"]
 
     model_config = ConfigDict(
@@ -85,7 +85,7 @@ class Scene2dTimeRangeRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "scene": Scene2dInput.from_dict(obj["scene"]) if obj.get("scene") is not None else None
+            "scene": Scene2d.from_dict(obj["scene"]) if obj.get("scene") is not None else None
         })
         return _obj
 

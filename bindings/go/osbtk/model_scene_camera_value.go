@@ -20,9 +20,9 @@ var _ MappedNullable = &SceneCameraValue{}
 // SceneCameraValue A 2D-or-3D camera value returned by the common generator factories.
 type SceneCameraValue struct {
 	// A 2D camera.
-	Camera2d NullableCamera2dInput `json:"camera2d,omitempty"`
+	Camera2d NullableCamera2d `json:"camera2d,omitempty"`
 	// A 3D camera.
-	Camera3d NullableCamera3dInput `json:"camera3d,omitempty"`
+	Camera3d NullableCamera3d `json:"camera3d,omitempty"`
 }
 
 // NewSceneCameraValue instantiates a new SceneCameraValue object
@@ -43,9 +43,9 @@ func NewSceneCameraValueWithDefaults() *SceneCameraValue {
 }
 
 // GetCamera2d returns the Camera2d field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SceneCameraValue) GetCamera2d() Camera2dInput {
+func (o *SceneCameraValue) GetCamera2d() Camera2d {
 	if o == nil || IsNil(o.Camera2d.Get()) {
-		var ret Camera2dInput
+		var ret Camera2d
 		return ret
 	}
 	return *o.Camera2d.Get()
@@ -54,7 +54,7 @@ func (o *SceneCameraValue) GetCamera2d() Camera2dInput {
 // GetCamera2dOk returns a tuple with the Camera2d field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SceneCameraValue) GetCamera2dOk() (*Camera2dInput, bool) {
+func (o *SceneCameraValue) GetCamera2dOk() (*Camera2d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -70,8 +70,8 @@ func (o *SceneCameraValue) HasCamera2d() bool {
 	return false
 }
 
-// SetCamera2d gets a reference to the given NullableCamera2dInput and assigns it to the Camera2d field.
-func (o *SceneCameraValue) SetCamera2d(v Camera2dInput) {
+// SetCamera2d gets a reference to the given NullableCamera2d and assigns it to the Camera2d field.
+func (o *SceneCameraValue) SetCamera2d(v Camera2d) {
 	o.Camera2d.Set(&v)
 }
 
@@ -86,9 +86,9 @@ func (o *SceneCameraValue) UnsetCamera2d() {
 }
 
 // GetCamera3d returns the Camera3d field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *SceneCameraValue) GetCamera3d() Camera3dInput {
+func (o *SceneCameraValue) GetCamera3d() Camera3d {
 	if o == nil || IsNil(o.Camera3d.Get()) {
-		var ret Camera3dInput
+		var ret Camera3d
 		return ret
 	}
 	return *o.Camera3d.Get()
@@ -97,7 +97,7 @@ func (o *SceneCameraValue) GetCamera3d() Camera3dInput {
 // GetCamera3dOk returns a tuple with the Camera3d field value if set, nil otherwise
 // and a boolean to check if the value has been set.
 // NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *SceneCameraValue) GetCamera3dOk() (*Camera3dInput, bool) {
+func (o *SceneCameraValue) GetCamera3dOk() (*Camera3d, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -113,8 +113,8 @@ func (o *SceneCameraValue) HasCamera3d() bool {
 	return false
 }
 
-// SetCamera3d gets a reference to the given NullableCamera3dInput and assigns it to the Camera3d field.
-func (o *SceneCameraValue) SetCamera3d(v Camera3dInput) {
+// SetCamera3d gets a reference to the given NullableCamera3d and assigns it to the Camera3d field.
+func (o *SceneCameraValue) SetCamera3d(v Camera3d) {
 	o.Camera3d.Set(&v)
 }
 

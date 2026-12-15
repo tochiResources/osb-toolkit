@@ -21,7 +21,7 @@ func (c node2dBase) api() *osbtk.Node2dService {
 // options: Append a child node to a 2D group node and return the updated node.
 //
 // returns: The updated 2D node
-func (c node2dBase) AddChild(ctx context.Context, options osbClient.Node2dAddChildOptions) (*osbtk.Node2dInput, *http.Response, error) {
+func (c node2dBase) AddChild(ctx context.Context, options osbClient.Node2dAddChildOptions) (*osbtk.Node2d, *http.Response, error) {
 	body := osbtk.NewNode2dAddChildRequest(options.Child, options.Node)
 	return c.api().AddChild(ctx).Node2dAddChildRequest(*body).Execute()
 }
@@ -32,7 +32,7 @@ func (c node2dBase) AddChild(ctx context.Context, options osbClient.Node2dAddChi
 // options: Create an empty 2D group node with an optional name and layer.
 //
 // returns: An empty 2D group node
-func (c node2dBase) Create(ctx context.Context, options osbClient.Node2dCreateOptions) (*osbtk.Node2dInput, *http.Response, error) {
+func (c node2dBase) Create(ctx context.Context, options osbClient.Node2dCreateOptions) (*osbtk.Node2d, *http.Response, error) {
 	body := osbtk.NewNode2dCreateRequest()
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)

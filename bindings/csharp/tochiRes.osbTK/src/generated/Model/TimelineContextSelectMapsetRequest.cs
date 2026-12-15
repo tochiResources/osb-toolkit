@@ -44,7 +44,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="name">The mapset name to activate. (required).</param>
         /// <param name="timeline">The timeline to update. (required).</param>
-        public TimelineContextSelectMapsetRequest(string name = default, TimelineContextInput timeline = default)
+        public TimelineContextSelectMapsetRequest(string name = default, TimelineContext timeline = default)
         {
             // to ensure "name" is required (not null)
             if (name == null)
@@ -72,7 +72,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The timeline to update.</value>
         [DataMember(Name = "timeline", IsRequired = true, EmitDefaultValue = true)]
-        public TimelineContextInput Timeline { get; set; }
+        public TimelineContext Timeline { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

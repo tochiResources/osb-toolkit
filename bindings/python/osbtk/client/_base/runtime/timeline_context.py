@@ -2,17 +2,17 @@ from __future__ import annotations
 
 from ....api.timeline_context_api import TimelineContextAPI
 from ....models.beatmap import Beatmap
-from ....models.mapset_input import MapsetInput
+from ....models.mapset import Mapset
 from ....models.optional_beatmap_result import OptionalBeatmapResult
+from ....models.scene import Scene
 from ....models.scene_camera_value import SceneCameraValue
-from ....models.scene_input import SceneInput
+from ....models.timeline_context import TimelineContext
 from ....models.timeline_context_add_camera_request import TimelineContextAddCameraRequest
 from ....models.timeline_context_add_scene_request import TimelineContextAddSceneRequest
 from ....models.timeline_context_assign_difficulty_request import TimelineContextAssignDifficultyRequest
 from ....models.timeline_context_assign_mapset_request import TimelineContextAssignMapsetRequest
 from ....models.timeline_context_create_request import TimelineContextCreateRequest
 from ....models.timeline_context_info import TimelineContextInfo
-from ....models.timeline_context_input import TimelineContextInput
 from ....models.timeline_context_request import TimelineContextRequest
 from ....models.timeline_context_select_difficulty_request import TimelineContextSelectDifficultyRequest
 from ....models.timeline_context_select_mapset_request import TimelineContextSelectMapsetRequest
@@ -37,7 +37,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def active_beatmap(cls, timeline: TimelineContextInput) -> OptionalBeatmapResult:
+    def active_beatmap(cls, timeline: TimelineContext) -> OptionalBeatmapResult:
         """Return the active .osu beatmap selected by a timeline's mapset and difficulty context.
 
         Args:
@@ -73,7 +73,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def add_camera(cls, camera: SceneCameraValue, timeline: TimelineContextInput) -> TimelineContextInput:
+    def add_camera(cls, camera: SceneCameraValue, timeline: TimelineContext) -> TimelineContext:
         """Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
 
         Args:
@@ -87,7 +87,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def add_camera(cls, options: TimelineContextAddCameraOptions) -> TimelineContextInput:
+    def add_camera(cls, options: TimelineContextAddCameraOptions) -> TimelineContext:
         """Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
 
         Args:
@@ -99,7 +99,7 @@ class TimelineContext:
         ...
 
     @classmethod
-    def add_camera(cls, *args: object, **kwargs: object) -> TimelineContextInput:
+    def add_camera(cls, *args: object, **kwargs: object) -> TimelineContext:
         """Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
 
         Returns:
@@ -110,7 +110,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def add_scene(cls, scene: SceneInput, timeline: TimelineContextInput) -> TimelineContextInput:
+    def add_scene(cls, scene: Scene, timeline: TimelineContext) -> TimelineContext:
         """Add a scene to a timeline context; scenes may belong to worlds and timelines.
 
         Args:
@@ -124,7 +124,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def add_scene(cls, options: TimelineContextAddSceneOptions) -> TimelineContextInput:
+    def add_scene(cls, options: TimelineContextAddSceneOptions) -> TimelineContext:
         """Add a scene to a timeline context; scenes may belong to worlds and timelines.
 
         Args:
@@ -136,7 +136,7 @@ class TimelineContext:
         ...
 
     @classmethod
-    def add_scene(cls, *args: object, **kwargs: object) -> TimelineContextInput:
+    def add_scene(cls, *args: object, **kwargs: object) -> TimelineContext:
         """Add a scene to a timeline context; scenes may belong to worlds and timelines.
 
         Returns:
@@ -147,7 +147,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def assign_difficulty(cls, beatmap: Beatmap, timeline: TimelineContextInput) -> TimelineContextInput:
+    def assign_difficulty(cls, beatmap: Beatmap, timeline: TimelineContext) -> TimelineContext:
         """Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
 
         Args:
@@ -161,7 +161,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def assign_difficulty(cls, beatmap: Beatmap, timeline: TimelineContextInput, mapset: Optional[str]) -> TimelineContextInput:
+    def assign_difficulty(cls, beatmap: Beatmap, timeline: TimelineContext, mapset: Optional[str]) -> TimelineContext:
         """Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
 
         Args:
@@ -176,7 +176,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def assign_difficulty(cls, beatmap: Beatmap, timeline: TimelineContextInput, mapset: Optional[str], select: Optional[bool]) -> TimelineContextInput:
+    def assign_difficulty(cls, beatmap: Beatmap, timeline: TimelineContext, mapset: Optional[str], select: Optional[bool]) -> TimelineContext:
         """Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
 
         Args:
@@ -192,7 +192,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def assign_difficulty(cls, options: TimelineContextAssignDifficultyOptions) -> TimelineContextInput:
+    def assign_difficulty(cls, options: TimelineContextAssignDifficultyOptions) -> TimelineContext:
         """Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
 
         Args:
@@ -204,7 +204,7 @@ class TimelineContext:
         ...
 
     @classmethod
-    def assign_difficulty(cls, *args: object, **kwargs: object) -> TimelineContextInput:
+    def assign_difficulty(cls, *args: object, **kwargs: object) -> TimelineContext:
         """Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
 
         Returns:
@@ -215,7 +215,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def assign_mapset(cls, mapset: MapsetInput, timeline: TimelineContextInput) -> TimelineContextInput:
+    def assign_mapset(cls, mapset: Mapset, timeline: TimelineContext) -> TimelineContext:
         """Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
 
         Args:
@@ -229,7 +229,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def assign_mapset(cls, mapset: MapsetInput, timeline: TimelineContextInput, select: Optional[bool]) -> TimelineContextInput:
+    def assign_mapset(cls, mapset: Mapset, timeline: TimelineContext, select: Optional[bool]) -> TimelineContext:
         """Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
 
         Args:
@@ -244,7 +244,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def assign_mapset(cls, options: TimelineContextAssignMapsetOptions) -> TimelineContextInput:
+    def assign_mapset(cls, options: TimelineContextAssignMapsetOptions) -> TimelineContext:
         """Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
 
         Args:
@@ -256,7 +256,7 @@ class TimelineContext:
         ...
 
     @classmethod
-    def assign_mapset(cls, *args: object, **kwargs: object) -> TimelineContextInput:
+    def assign_mapset(cls, *args: object, **kwargs: object) -> TimelineContext:
         """Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
 
         Returns:
@@ -267,7 +267,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def context_info(cls, timeline: TimelineContextInput) -> TimelineContextInfo:
+    def context_info(cls, timeline: TimelineContext) -> TimelineContextInfo:
         """Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
 
         Args:
@@ -280,7 +280,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def context_info(cls, timeline: TimelineContextInput, time: Optional[float]) -> TimelineContextInfo:
+    def context_info(cls, timeline: TimelineContext, time: Optional[float]) -> TimelineContextInfo:
         """Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
 
         Args:
@@ -317,7 +317,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def create(cls) -> TimelineContextInput:
+    def create(cls) -> TimelineContext:
         """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
 
         Returns:
@@ -327,7 +327,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def create(cls, endTime: Optional[float]) -> TimelineContextInput:
+    def create(cls, endTime: Optional[float]) -> TimelineContext:
         """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
 
         Args:
@@ -340,7 +340,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def create(cls, endTime: Optional[float], index: Optional[int]) -> TimelineContextInput:
+    def create(cls, endTime: Optional[float], index: Optional[int]) -> TimelineContext:
         """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
 
         Args:
@@ -354,7 +354,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def create(cls, endTime: Optional[float], index: Optional[int], name: Optional[str]) -> TimelineContextInput:
+    def create(cls, endTime: Optional[float], index: Optional[int], name: Optional[str]) -> TimelineContext:
         """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
 
         Args:
@@ -369,7 +369,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def create(cls, endTime: Optional[float], index: Optional[int], name: Optional[str], startTime: Optional[float]) -> TimelineContextInput:
+    def create(cls, endTime: Optional[float], index: Optional[int], name: Optional[str], startTime: Optional[float]) -> TimelineContext:
         """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
 
         Args:
@@ -385,7 +385,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def create(cls, options: TimelineContextCreateOptions) -> TimelineContextInput:
+    def create(cls, options: TimelineContextCreateOptions) -> TimelineContext:
         """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
 
         Args:
@@ -397,7 +397,7 @@ class TimelineContext:
         ...
 
     @classmethod
-    def create(cls, *args: object, **kwargs: object) -> TimelineContextInput:
+    def create(cls, *args: object, **kwargs: object) -> TimelineContext:
         """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
 
         Returns:
@@ -408,7 +408,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def select_difficulty(cls, difficulty: str, timeline: TimelineContextInput) -> TimelineContextInput:
+    def select_difficulty(cls, difficulty: str, timeline: TimelineContext) -> TimelineContext:
         """Switch a timeline's active .osu difficulty by name.
 
         Args:
@@ -422,7 +422,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def select_difficulty(cls, difficulty: str, timeline: TimelineContextInput, mapset: Optional[str]) -> TimelineContextInput:
+    def select_difficulty(cls, difficulty: str, timeline: TimelineContext, mapset: Optional[str]) -> TimelineContext:
         """Switch a timeline's active .osu difficulty by name.
 
         Args:
@@ -437,7 +437,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def select_difficulty(cls, options: TimelineContextSelectDifficultyOptions) -> TimelineContextInput:
+    def select_difficulty(cls, options: TimelineContextSelectDifficultyOptions) -> TimelineContext:
         """Switch a timeline's active .osu difficulty by name.
 
         Args:
@@ -449,7 +449,7 @@ class TimelineContext:
         ...
 
     @classmethod
-    def select_difficulty(cls, *args: object, **kwargs: object) -> TimelineContextInput:
+    def select_difficulty(cls, *args: object, **kwargs: object) -> TimelineContext:
         """Switch a timeline's active .osu difficulty by name.
 
         Returns:
@@ -460,7 +460,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def select_mapset(cls, name: str, timeline: TimelineContextInput) -> TimelineContextInput:
+    def select_mapset(cls, name: str, timeline: TimelineContext) -> TimelineContext:
         """Switch a timeline's active mapset by name.
 
         Args:
@@ -474,7 +474,7 @@ class TimelineContext:
 
     @overload
     @classmethod
-    def select_mapset(cls, options: TimelineContextSelectMapsetOptions) -> TimelineContextInput:
+    def select_mapset(cls, options: TimelineContextSelectMapsetOptions) -> TimelineContext:
         """Switch a timeline's active mapset by name.
 
         Args:
@@ -486,7 +486,7 @@ class TimelineContext:
         ...
 
     @classmethod
-    def select_mapset(cls, *args: object, **kwargs: object) -> TimelineContextInput:
+    def select_mapset(cls, *args: object, **kwargs: object) -> TimelineContext:
         """Switch a timeline's active mapset by name.
 
         Returns:

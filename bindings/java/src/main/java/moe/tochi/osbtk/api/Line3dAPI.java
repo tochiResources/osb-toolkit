@@ -29,7 +29,7 @@ import java.io.IOException;
 
 import moe.tochi.osbtk.model.Line3dCreateRequest;
 import moe.tochi.osbtk.model.Line3dExCreateRequest;
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Node3d;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -147,7 +147,7 @@ public class Line3dAPI {
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      * @param line3dCreateRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -156,8 +156,8 @@ public class Line3dAPI {
         <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput create(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _createWithHttpInfo(line3dCreateRequest);
+    public Node3d create(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _createWithHttpInfo(line3dCreateRequest);
         return localVarResp.getData();
     }
 
@@ -165,7 +165,7 @@ public class Line3dAPI {
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      * Create a 3D line node referencing a line texture with optional origin and bitmap size.
      * @param line3dCreateRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -174,9 +174,9 @@ public class Line3dAPI {
         <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _createWithHttpInfo(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
+    protected ApiResponse<Node3d> _createWithHttpInfo(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createValidateBeforeCall(line3dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -194,10 +194,10 @@ public class Line3dAPI {
         <tr><td> 200 </td><td> A new 3D line node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAsync(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call createAsync(@javax.annotation.Nonnull Line3dCreateRequest line3dCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createValidateBeforeCall(line3dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -274,7 +274,7 @@ public class Line3dAPI {
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      * @param line3dExCreateRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -283,8 +283,8 @@ public class Line3dAPI {
         <tr><td> 200 </td><td> A new extended 3D line node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput createEx(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _createExWithHttpInfo(line3dExCreateRequest);
+    public Node3d createEx(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _createExWithHttpInfo(line3dExCreateRequest);
         return localVarResp.getData();
     }
 
@@ -292,7 +292,7 @@ public class Line3dAPI {
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      * Create an extended 3D line node with separate cap, edge and thickness settings.
      * @param line3dExCreateRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -301,9 +301,9 @@ public class Line3dAPI {
         <tr><td> 200 </td><td> A new extended 3D line node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _createExWithHttpInfo(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest) throws ApiException {
+    protected ApiResponse<Node3d> _createExWithHttpInfo(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createExValidateBeforeCall(line3dExCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -321,10 +321,10 @@ public class Line3dAPI {
         <tr><td> 200 </td><td> A new extended 3D line node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createExAsync(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call createExAsync(@javax.annotation.Nonnull Line3dExCreateRequest line3dExCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createExValidateBeforeCall(line3dExCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

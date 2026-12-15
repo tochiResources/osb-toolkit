@@ -3,23 +3,23 @@ from __future__ import annotations
 from ....api.scene3d_api import Scene3dAPI
 from ....models.active_item_result import ActiveItemResult
 from ....models.baked_storyboard import BakedStoryboard
+from ....models.camera3d import Camera3d
 from ....models.camera3d_create_request import Camera3dCreateRequest
-from ....models.camera3d_input import Camera3dInput
 from ....models.camera3d_kind import Camera3dKind
 from ....models.line3d_create_request import Line3dCreateRequest
 from ....models.mesh3d_create_request import Mesh3dCreateRequest
+from ....models.node3d import Node3d
 from ....models.node3d_create_request import Node3dCreateRequest
-from ....models.node3d_input import Node3dInput
 from ....models.osb_layer import OsbLayer
+from ....models.scene3d import Scene3d
 from ....models.scene3d_active_camera_request import Scene3dActiveCameraRequest
 from ....models.scene3d_add_camera_request import Scene3dAddCameraRequest
 from ....models.scene3d_add_child_request import Scene3dAddChildRequest
 from ....models.scene3d_add_timeline_request import Scene3dAddTimelineRequest
 from ....models.scene3d_generate_request import Scene3dGenerateRequest
-from ....models.scene3d_input import Scene3dInput
 from ....models.scene3d_time_range_request import Scene3dTimeRangeRequest
 from ....models.scene3d_time_range_result import Scene3dTimeRangeResult
-from ....models.timeline_context_input import TimelineContextInput
+from ....models.timeline_context import TimelineContext
 from ....models.triangle3d_create_request import Triangle3dCreateRequest
 from ...options import Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dActiveCameraOptions, Scene3dAddCameraOptions, Scene3dAddChildOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Triangle3dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
@@ -41,7 +41,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def active_camera(cls, scene: Scene3dInput) -> ActiveItemResult:
+    def active_camera(cls, scene: Scene3d) -> ActiveItemResult:
         """Select a 3D scene's active camera: the active-command camera with the largest index.
 
         Args:
@@ -54,7 +54,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def active_camera(cls, scene: Scene3dInput, time: Optional[float]) -> ActiveItemResult:
+    def active_camera(cls, scene: Scene3d, time: Optional[float]) -> ActiveItemResult:
         """Select a 3D scene's active camera: the active-command camera with the largest index.
 
         Args:
@@ -91,7 +91,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def add_camera(cls, camera: Camera3dInput, scene: Scene3dInput) -> Scene3dInput:
+    def add_camera(cls, camera: Camera3d, scene: Scene3d) -> Scene3d:
         """Add a 3D camera node to a scene and return the updated scene.
 
         Args:
@@ -105,7 +105,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def add_camera(cls, options: Scene3dAddCameraOptions) -> Scene3dInput:
+    def add_camera(cls, options: Scene3dAddCameraOptions) -> Scene3d:
         """Add a 3D camera node to a scene and return the updated scene.
 
         Args:
@@ -117,7 +117,7 @@ class Scene3d:
         ...
 
     @classmethod
-    def add_camera(cls, *args: object, **kwargs: object) -> Scene3dInput:
+    def add_camera(cls, *args: object, **kwargs: object) -> Scene3d:
         """Add a 3D camera node to a scene and return the updated scene.
 
         Returns:
@@ -128,7 +128,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def add_child(cls, child: Node3dInput, scene: Scene3dInput) -> Scene3dInput:
+    def add_child(cls, child: Node3d, scene: Scene3d) -> Scene3d:
         """Append a child node to a 3D scene and return the updated scene.
 
         Args:
@@ -142,7 +142,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def add_child(cls, options: Scene3dAddChildOptions) -> Scene3dInput:
+    def add_child(cls, options: Scene3dAddChildOptions) -> Scene3d:
         """Append a child node to a 3D scene and return the updated scene.
 
         Args:
@@ -154,7 +154,7 @@ class Scene3d:
         ...
 
     @classmethod
-    def add_child(cls, *args: object, **kwargs: object) -> Scene3dInput:
+    def add_child(cls, *args: object, **kwargs: object) -> Scene3d:
         """Append a child node to a 3D scene and return the updated scene.
 
         Returns:
@@ -165,7 +165,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def add_timeline(cls, scene: Scene3dInput, timeline: TimelineContextInput) -> Scene3dInput:
+    def add_timeline(cls, scene: Scene3d, timeline: TimelineContext) -> Scene3d:
         """Add a timeline context to a 3D scene and return the updated scene.
 
         Args:
@@ -179,7 +179,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def add_timeline(cls, options: Scene3dAddTimelineOptions) -> Scene3dInput:
+    def add_timeline(cls, options: Scene3dAddTimelineOptions) -> Scene3d:
         """Add a timeline context to a 3D scene and return the updated scene.
 
         Args:
@@ -191,7 +191,7 @@ class Scene3d:
         ...
 
     @classmethod
-    def add_timeline(cls, *args: object, **kwargs: object) -> Scene3dInput:
+    def add_timeline(cls, *args: object, **kwargs: object) -> Scene3d:
         """Add a timeline context to a 3D scene and return the updated scene.
 
         Returns:
@@ -202,7 +202,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_camera(cls) -> Camera3dInput:
+    def create_camera(cls) -> Camera3d:
         """Create an empty 3D camera value of the requested kind.
 
         Returns:
@@ -212,7 +212,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_camera(cls, kind: Optional[Camera3dKind]) -> Camera3dInput:
+    def create_camera(cls, kind: Optional[Camera3dKind]) -> Camera3d:
         """Create an empty 3D camera value of the requested kind.
 
         Args:
@@ -225,7 +225,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_camera(cls, options: Camera3dCreateOptions) -> Camera3dInput:
+    def create_camera(cls, options: Camera3dCreateOptions) -> Camera3d:
         """Create an empty 3D camera value of the requested kind.
 
         Args:
@@ -237,7 +237,7 @@ class Scene3d:
         ...
 
     @classmethod
-    def create_camera(cls, *args: object, **kwargs: object) -> Camera3dInput:
+    def create_camera(cls, *args: object, **kwargs: object) -> Camera3d:
         """Create an empty 3D camera value of the requested kind.
 
         Returns:
@@ -248,7 +248,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_line(cls, texturePath: str) -> Node3dInput:
+    def create_line(cls, texturePath: str) -> Node3d:
         """Create a 3D line node for a scene with optional thickness and bitmap size.
 
         Args:
@@ -261,7 +261,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_line(cls, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
+    def create_line(cls, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3d:
         """Create a 3D line node for a scene with optional thickness and bitmap size.
 
         Args:
@@ -275,7 +275,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_line(cls, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3dInput:
+    def create_line(cls, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3d:
         """Create a 3D line node for a scene with optional thickness and bitmap size.
 
         Args:
@@ -290,7 +290,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_line(cls, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3dInput:
+    def create_line(cls, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3d:
         """Create a 3D line node for a scene with optional thickness and bitmap size.
 
         Args:
@@ -306,7 +306,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_line(cls, options: Line3dCreateOptions) -> Node3dInput:
+    def create_line(cls, options: Line3dCreateOptions) -> Node3d:
         """Create a 3D line node for a scene with optional thickness and bitmap size.
 
         Args:
@@ -318,7 +318,7 @@ class Scene3d:
         ...
 
     @classmethod
-    def create_line(cls, *args: object, **kwargs: object) -> Node3dInput:
+    def create_line(cls, *args: object, **kwargs: object) -> Node3d:
         """Create a 3D line node for a scene with optional thickness and bitmap size.
 
         Returns:
@@ -329,7 +329,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_mesh(cls) -> Node3dInput:
+    def create_mesh(cls) -> Node3d:
         """Create a 3D mesh node for a scene with optional texture and bitmap size.
 
         Returns:
@@ -339,7 +339,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_mesh(cls, name: Optional[str]) -> Node3dInput:
+    def create_mesh(cls, name: Optional[str]) -> Node3d:
         """Create a 3D mesh node for a scene with optional texture and bitmap size.
 
         Args:
@@ -352,7 +352,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_mesh(cls, options: Mesh3dCreateOptions) -> Node3dInput:
+    def create_mesh(cls, options: Mesh3dCreateOptions) -> Node3d:
         """Create a 3D mesh node for a scene with optional texture and bitmap size.
 
         Args:
@@ -364,7 +364,7 @@ class Scene3d:
         ...
 
     @classmethod
-    def create_mesh(cls, *args: object, **kwargs: object) -> Node3dInput:
+    def create_mesh(cls, *args: object, **kwargs: object) -> Node3d:
         """Create a 3D mesh node for a scene with optional texture and bitmap size.
 
         Returns:
@@ -375,7 +375,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_node(cls) -> Node3dInput:
+    def create_node(cls) -> Node3d:
         """Create an empty 3D group node for a scene with optional layer and name.
 
         Returns:
@@ -385,7 +385,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_node(cls, layer: Optional[OsbLayer]) -> Node3dInput:
+    def create_node(cls, layer: Optional[OsbLayer]) -> Node3d:
         """Create an empty 3D group node for a scene with optional layer and name.
 
         Args:
@@ -398,7 +398,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_node(cls, layer: Optional[OsbLayer], name: Optional[str]) -> Node3dInput:
+    def create_node(cls, layer: Optional[OsbLayer], name: Optional[str]) -> Node3d:
         """Create an empty 3D group node for a scene with optional layer and name.
 
         Args:
@@ -412,7 +412,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_node(cls, options: Node3dCreateOptions) -> Node3dInput:
+    def create_node(cls, options: Node3dCreateOptions) -> Node3d:
         """Create an empty 3D group node for a scene with optional layer and name.
 
         Args:
@@ -424,7 +424,7 @@ class Scene3d:
         ...
 
     @classmethod
-    def create_node(cls, *args: object, **kwargs: object) -> Node3dInput:
+    def create_node(cls, *args: object, **kwargs: object) -> Node3d:
         """Create an empty 3D group node for a scene with optional layer and name.
 
         Returns:
@@ -435,7 +435,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_triangle(cls, texturePath: str) -> Node3dInput:
+    def create_triangle(cls, texturePath: str) -> Node3d:
         """Create a 3D triangle node for a scene with a texture path and optional origin.
 
         Args:
@@ -448,7 +448,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_triangle(cls, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
+    def create_triangle(cls, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3d:
         """Create a 3D triangle node for a scene with a texture path and optional origin.
 
         Args:
@@ -462,7 +462,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_triangle(cls, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3dInput:
+    def create_triangle(cls, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3d:
         """Create a 3D triangle node for a scene with a texture path and optional origin.
 
         Args:
@@ -477,7 +477,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_triangle(cls, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3dInput:
+    def create_triangle(cls, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3d:
         """Create a 3D triangle node for a scene with a texture path and optional origin.
 
         Args:
@@ -493,7 +493,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def create_triangle(cls, options: Triangle3dCreateOptions) -> Node3dInput:
+    def create_triangle(cls, options: Triangle3dCreateOptions) -> Node3d:
         """Create a 3D triangle node for a scene with a texture path and optional origin.
 
         Args:
@@ -505,7 +505,7 @@ class Scene3d:
         ...
 
     @classmethod
-    def create_triangle(cls, *args: object, **kwargs: object) -> Node3dInput:
+    def create_triangle(cls, *args: object, **kwargs: object) -> Node3d:
         """Create a 3D triangle node for a scene with a texture path and optional origin.
 
         Returns:
@@ -516,7 +516,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def generate(cls, input: Scene3dInput) -> BakedStoryboard:
+    def generate(cls, input: Scene3d) -> BakedStoryboard:
         """Bake a 3D scene into a storyboard model with resolved command spans.
 
         Args:
@@ -552,7 +552,7 @@ class Scene3d:
 
     @overload
     @classmethod
-    def time_range(cls, scene: Scene3dInput) -> Scene3dTimeRangeResult:
+    def time_range(cls, scene: Scene3d) -> Scene3dTimeRangeResult:
         """Return the 3D scene's keyframed time span.
 
         Args:

@@ -35,7 +35,7 @@ func (c scene3dBase) ActiveCamera(ctx context.Context, options osbClient.Scene3d
 // options: Wire request for `Scene3d.addCamera` with its payload fields.
 //
 // returns: The scene with the camera added
-func (c scene3dBase) AddCamera(ctx context.Context, options osbClient.Scene3dAddCameraOptions) (*osbtk.Scene3dInput, *http.Response, error) {
+func (c scene3dBase) AddCamera(ctx context.Context, options osbClient.Scene3dAddCameraOptions) (*osbtk.Scene3d, *http.Response, error) {
 	body := osbtk.NewScene3dAddCameraRequest(options.Camera, options.Scene)
 	return c.api().AddCamera(ctx).Scene3dAddCameraRequest(*body).Execute()
 }
@@ -46,7 +46,7 @@ func (c scene3dBase) AddCamera(ctx context.Context, options osbClient.Scene3dAdd
 // options: A `Scene3d.addChild` request: append a node to a scene's root list.
 //
 // returns: The updated scene
-func (c scene3dBase) AddChild(ctx context.Context, options osbClient.Scene3dAddChildOptions) (*osbtk.Scene3dInput, *http.Response, error) {
+func (c scene3dBase) AddChild(ctx context.Context, options osbClient.Scene3dAddChildOptions) (*osbtk.Scene3d, *http.Response, error) {
 	body := osbtk.NewScene3dAddChildRequest(options.Child, options.Scene)
 	return c.api().AddChild(ctx).Scene3dAddChildRequest(*body).Execute()
 }
@@ -57,7 +57,7 @@ func (c scene3dBase) AddChild(ctx context.Context, options osbClient.Scene3dAddC
 // options: Wire request for `Scene3d.addTimeline` with its payload fields.
 //
 // returns: The scene with the timeline added
-func (c scene3dBase) AddTimeline(ctx context.Context, options osbClient.Scene3dAddTimelineOptions) (*osbtk.Scene3dInput, *http.Response, error) {
+func (c scene3dBase) AddTimeline(ctx context.Context, options osbClient.Scene3dAddTimelineOptions) (*osbtk.Scene3d, *http.Response, error) {
 	body := osbtk.NewScene3dAddTimelineRequest(options.Scene, options.Timeline)
 	return c.api().AddTimeline(ctx).Scene3dAddTimelineRequest(*body).Execute()
 }
@@ -68,7 +68,7 @@ func (c scene3dBase) AddTimeline(ctx context.Context, options osbClient.Scene3dA
 // options: Create an empty 3D camera value of the requested kind.
 //
 // returns: A new 3D camera value
-func (c scene3dBase) CreateCamera(ctx context.Context, options osbClient.Camera3dCreateOptions) (*osbtk.Camera3dInput, *http.Response, error) {
+func (c scene3dBase) CreateCamera(ctx context.Context, options osbClient.Camera3dCreateOptions) (*osbtk.Camera3d, *http.Response, error) {
 	body := osbtk.NewCamera3dCreateRequest()
 	if options.Kind != nil {
 		body.SetKind(*options.Kind)
@@ -82,7 +82,7 @@ func (c scene3dBase) CreateCamera(ctx context.Context, options osbClient.Camera3
 // options: Create a 3D line node referencing a line texture with optional origin and bitmap size.
 //
 // returns: A new 3D line node
-func (c scene3dBase) CreateLine(ctx context.Context, options osbClient.Line3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c scene3dBase) CreateLine(ctx context.Context, options osbClient.Line3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewLine3dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
@@ -102,7 +102,7 @@ func (c scene3dBase) CreateLine(ctx context.Context, options osbClient.Line3dCre
 // options: Create a 3D mesh node with optional name, texture, origin and bitmap size.
 //
 // returns: A new 3D mesh node
-func (c scene3dBase) CreateMesh(ctx context.Context, options osbClient.Mesh3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c scene3dBase) CreateMesh(ctx context.Context, options osbClient.Mesh3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewMesh3dCreateRequest()
 	if options.Name != nil {
 		body.SetName(*options.Name)
@@ -116,7 +116,7 @@ func (c scene3dBase) CreateMesh(ctx context.Context, options osbClient.Mesh3dCre
 // options: A `Node3d.create` request: an empty group node.
 //
 // returns: A new 3D node
-func (c scene3dBase) CreateNode(ctx context.Context, options osbClient.Node3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c scene3dBase) CreateNode(ctx context.Context, options osbClient.Node3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewNode3dCreateRequest()
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -133,7 +133,7 @@ func (c scene3dBase) CreateNode(ctx context.Context, options osbClient.Node3dCre
 // options: Create a 3D triangle node with optional texture, origin and bitmap size.
 //
 // returns: A new 3D triangle node
-func (c scene3dBase) CreateTriangle(ctx context.Context, options osbClient.Triangle3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c scene3dBase) CreateTriangle(ctx context.Context, options osbClient.Triangle3dCreateOptions) (*osbtk.Node3d, *http.Response, error) {
 	body := osbtk.NewTriangle3dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)

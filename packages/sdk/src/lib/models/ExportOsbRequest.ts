@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ExportSettingsInput } from './ExportSettingsInput';
+import type { ExportSettings } from './ExportSettings';
 import {
-    ExportSettingsInputFromJSON,
-    ExportSettingsInputFromJSONTyped,
-    ExportSettingsInputToJSON,
-    ExportSettingsInputToJSONTyped,
-} from './ExportSettingsInput';
+    ExportSettingsFromJSON,
+    ExportSettingsFromJSONTyped,
+    ExportSettingsToJSON,
+    ExportSettingsToJSONTyped,
+} from './ExportSettings';
 
 /**
  * A direct `.osb` export request from raw text.
@@ -30,7 +30,7 @@ export interface ExportOsbRequest {
     /**
      * Optional writer/export settings.
      */
-    exportSettings?: ExportSettingsInput | null;
+    exportSettings?: ExportSettings | null;
     /**
      * The `.osb` storyboard text to re-export.
      */
@@ -61,7 +61,7 @@ export function ExportOsbRequestFromJSONTyped(json: any, ignoreDiscriminator: bo
     }
     return {
         
-        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsInputFromJSON(json['exportSettings']),
+        'exportSettings': json['exportSettings'] === undefined ? undefined : json['exportSettings'] === null ? null : ExportSettingsFromJSON(json['exportSettings']),
         'text': json['text'],
     };
 }
@@ -83,7 +83,7 @@ export function ExportOsbRequestToJSONTyped(value?: ExportOsbRequest | null, ign
 
     return {
         
-        'exportSettings': ExportSettingsInputToJSON(value['exportSettings']),
+        'exportSettings': ExportSettingsToJSON(value['exportSettings']),
         'text': value['text'],
     };
 }

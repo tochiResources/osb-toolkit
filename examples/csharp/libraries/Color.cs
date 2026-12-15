@@ -15,7 +15,7 @@ public static class Color
     public static void Main()
     {
         Channel2d channel = ExampleHelpers.ColorChannel();
-        List<ColorStopInput> stops =
+        List<ColorStop> stops =
         [
             new(offset: 0, color: new Color4(a: 1, b: 0, g: 0, r: 0)),
             new(offset: 1, color: new Color4(a: 1, b: 1, g: 1, r: 1)),

@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **world** | [**WorldInput**](WorldInput.md) | The world to inspect. | [default to null] |
+| **world** | [**World**](World.md) | The world to inspect. | [default to null] |
 
 
 

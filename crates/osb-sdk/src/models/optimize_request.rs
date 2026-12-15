@@ -21,10 +21,10 @@ pub struct OptimizeRequest {
         with = "::serde_with::rust::double_option",
         skip_serializing_if = "Option::is_none"
     )]
-    pub export_settings: Option<Option<Box<models::ExportSettingsInput>>>,
+    pub export_settings: Option<Option<Box<models::ExportSettings>>>,
     /// The optimization options.
     #[serde(rename = "options")]
-    pub options: Box<models::OptimizeOptionsInput>,
+    pub options: Box<models::OptimizeOptions>,
     /// The `.osb` storyboard text.
     #[serde(rename = "text")]
     pub text: String,
@@ -32,7 +32,7 @@ pub struct OptimizeRequest {
 
 impl OptimizeRequest {
     /// An `.osb` optimization request.
-    pub fn new(options: models::OptimizeOptionsInput, text: String) -> OptimizeRequest {
+    pub fn new(options: models::OptimizeOptions, text: String) -> OptimizeRequest {
         OptimizeRequest {
             export_settings: None,
             options: Box::new(options),

@@ -22,7 +22,7 @@ var _ MappedNullable = &SceneGenerateRequest{}
 // SceneGenerateRequest A `Generator.generateScene` request: the scene to bake.
 type SceneGenerateRequest struct {
 	// The 2D or 3D scene.
-	Scene SceneInput `json:"scene"`
+	Scene Scene `json:"scene"`
 }
 
 type _SceneGenerateRequest SceneGenerateRequest
@@ -31,7 +31,7 @@ type _SceneGenerateRequest SceneGenerateRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewSceneGenerateRequest(scene SceneInput) *SceneGenerateRequest {
+func NewSceneGenerateRequest(scene Scene) *SceneGenerateRequest {
 	this := SceneGenerateRequest{}
 	this.Scene = scene
 	return &this
@@ -46,9 +46,9 @@ func NewSceneGenerateRequestWithDefaults() *SceneGenerateRequest {
 }
 
 // GetScene returns the Scene field value
-func (o *SceneGenerateRequest) GetScene() SceneInput {
+func (o *SceneGenerateRequest) GetScene() Scene {
 	if o == nil {
-		var ret SceneInput
+		var ret Scene
 		return ret
 	}
 
@@ -57,7 +57,7 @@ func (o *SceneGenerateRequest) GetScene() SceneInput {
 
 // GetSceneOk returns a tuple with the Scene field value
 // and a boolean to check if the value has been set.
-func (o *SceneGenerateRequest) GetSceneOk() (*SceneInput, bool) {
+func (o *SceneGenerateRequest) GetSceneOk() (*Scene, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -65,7 +65,7 @@ func (o *SceneGenerateRequest) GetSceneOk() (*SceneInput, bool) {
 }
 
 // SetScene sets field value
-func (o *SceneGenerateRequest) SetScene(v SceneInput) {
+func (o *SceneGenerateRequest) SetScene(v Scene) {
 	o.Scene = v
 }
 

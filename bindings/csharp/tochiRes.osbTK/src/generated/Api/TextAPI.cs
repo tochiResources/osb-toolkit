@@ -57,8 +57,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
-        /// <returns>Node3dInput</returns>
-        Node3dInput Plane(TextLayoutRequest textLayoutRequest);
+        /// <returns>Node3d</returns>
+        Node3d Plane(TextLayoutRequest textLayoutRequest);
 
         /// <summary>
         /// Create a 3D text node ready to add to a scene from laid-out glyphs.
@@ -68,7 +68,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
+        /// <returns>ApiResponse of Node3d</returns>
         #endregion Synchronous Operations
     }
 
@@ -109,8 +109,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        System.Threading.Tasks.Task<Node3dInput> PlaneAsync(TextLayoutRequest textLayoutRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node3d</returns>
+        System.Threading.Tasks.Task<Node3d> PlaneAsync(TextLayoutRequest textLayoutRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a 3D text node ready to add to a scene from laid-out glyphs.
@@ -121,7 +121,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
+        /// <returns>Task of ApiResponse (Node3d)</returns>
         #endregion Asynchronous Operations
     }
 
@@ -457,10 +457,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
-        /// <returns>Node3dInput</returns>
-        public Node3dInput Plane(TextLayoutRequest textLayoutRequest)
+        /// <returns>Node3d</returns>
+        public Node3d Plane(TextLayoutRequest textLayoutRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = _PlaneWithHttpInfo(textLayoutRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = _PlaneWithHttpInfo(textLayoutRequest);
             return localVarResponse.Data;
         }
 
@@ -469,8 +469,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
-        /// <returns>ApiResponse of Node3dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node3dInput> _PlaneWithHttpInfo(TextLayoutRequest textLayoutRequest)
+        /// <returns>ApiResponse of Node3d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node3d> _PlaneWithHttpInfo(TextLayoutRequest textLayoutRequest)
         {
             // verify the required parameter 'textLayoutRequest' is set
             if (textLayoutRequest == null)
@@ -497,7 +497,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node3dInput>("/bridge/Text.plane", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node3d>("/bridge/Text.plane", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -514,10 +514,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node3dInput</returns>
-        public async System.Threading.Tasks.Task<Node3dInput> PlaneAsync(TextLayoutRequest textLayoutRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node3d</returns>
+        public async System.Threading.Tasks.Task<Node3d> PlaneAsync(TextLayoutRequest textLayoutRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node3dInput> localVarResponse = await _PlaneWithHttpInfoAsync(textLayoutRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node3d> localVarResponse = await _PlaneWithHttpInfoAsync(textLayoutRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -527,8 +527,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="textLayoutRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node3dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3dInput>> _PlaneWithHttpInfoAsync(TextLayoutRequest textLayoutRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node3d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node3d>> _PlaneWithHttpInfoAsync(TextLayoutRequest textLayoutRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'textLayoutRequest' is set
             if (textLayoutRequest == null)
@@ -558,7 +558,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3dInput>("/bridge/Text.plane", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node3d>("/bridge/Text.plane", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

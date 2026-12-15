@@ -22,7 +22,7 @@ var _ MappedNullable = &ParseObjRequest{}
 // ParseObjRequest A text-based OBJ parsing request.
 type ParseObjRequest struct {
 	// Parsing/material options.
-	ParseOptions *ObjParseOptionsInput `json:"parseOptions,omitempty"`
+	ParseOptions *ObjParseOptions `json:"parseOptions,omitempty"`
 	// The OBJ text.
 	Text string `json:"text"`
 }
@@ -48,9 +48,9 @@ func NewParseObjRequestWithDefaults() *ParseObjRequest {
 }
 
 // GetParseOptions returns the ParseOptions field value if set, zero value otherwise.
-func (o *ParseObjRequest) GetParseOptions() ObjParseOptionsInput {
+func (o *ParseObjRequest) GetParseOptions() ObjParseOptions {
 	if o == nil || IsNil(o.ParseOptions) {
-		var ret ObjParseOptionsInput
+		var ret ObjParseOptions
 		return ret
 	}
 	return *o.ParseOptions
@@ -58,7 +58,7 @@ func (o *ParseObjRequest) GetParseOptions() ObjParseOptionsInput {
 
 // GetParseOptionsOk returns a tuple with the ParseOptions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *ParseObjRequest) GetParseOptionsOk() (*ObjParseOptionsInput, bool) {
+func (o *ParseObjRequest) GetParseOptionsOk() (*ObjParseOptions, bool) {
 	if o == nil || IsNil(o.ParseOptions) {
 		return nil, false
 	}
@@ -74,8 +74,8 @@ func (o *ParseObjRequest) HasParseOptions() bool {
 	return false
 }
 
-// SetParseOptions gets a reference to the given ObjParseOptionsInput and assigns it to the ParseOptions field.
-func (o *ParseObjRequest) SetParseOptions(v ObjParseOptionsInput) {
+// SetParseOptions gets a reference to the given ObjParseOptions and assigns it to the ParseOptions field.
+func (o *ParseObjRequest) SetParseOptions(v ObjParseOptions) {
 	o.ParseOptions = &v
 }
 

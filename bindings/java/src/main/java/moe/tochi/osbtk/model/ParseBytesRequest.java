@@ -23,7 +23,7 @@ import java.io.IOException;
 import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
-import moe.tochi.osbtk.model.ObjParseOptionsInput;
+import moe.tochi.osbtk.model.ObjParseOptions;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -62,7 +62,7 @@ public class ParseBytesRequest {
   public static final String SERIALIZED_NAME_PARSE_OPTIONS = "parseOptions";
   @SerializedName(SERIALIZED_NAME_PARSE_OPTIONS)
   @javax.annotation.Nullable
-  private ObjParseOptionsInput parseOptions;
+  private ObjParseOptions parseOptions;
 
   public ParseBytesRequest() {
   }
@@ -94,7 +94,7 @@ public class ParseBytesRequest {
   }
 
 
-  public ParseBytesRequest parseOptions(@javax.annotation.Nullable ObjParseOptionsInput parseOptions) {
+  public ParseBytesRequest parseOptions(@javax.annotation.Nullable ObjParseOptions parseOptions) {
     this.parseOptions = parseOptions;
     return this;
   }
@@ -104,11 +104,11 @@ public class ParseBytesRequest {
    * @return parseOptions
    */
   @javax.annotation.Nullable
-  public ObjParseOptionsInput getParseOptions() {
+  public ObjParseOptions getParseOptions() {
     return parseOptions;
   }
 
-  public void setParseOptions(@javax.annotation.Nullable ObjParseOptionsInput parseOptions) {
+  public void setParseOptions(@javax.annotation.Nullable ObjParseOptions parseOptions) {
     this.parseOptions = parseOptions;
   }
 
@@ -198,7 +198,7 @@ public class ParseBytesRequest {
       }
       // validate the optional field `parseOptions`
       if (jsonObj.get("parseOptions") != null && !jsonObj.get("parseOptions").isJsonNull()) {
-        ObjParseOptionsInput.validateJsonElement(jsonObj.get("parseOptions"));
+        ObjParseOptions.validateJsonElement(jsonObj.get("parseOptions"));
       }
   }
 

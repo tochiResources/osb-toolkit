@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { SceneInput } from './SceneInput';
+import type { Scene } from './Scene';
 import {
-    SceneInputFromJSON,
-    SceneInputFromJSONTyped,
-    SceneInputToJSON,
-    SceneInputToJSONTyped,
-} from './SceneInput';
+    SceneFromJSON,
+    SceneFromJSONTyped,
+    SceneToJSON,
+    SceneToJSONTyped,
+} from './Scene';
 
 /**
  * A list of scenes stored in the generator runtime or a world.
@@ -34,7 +34,7 @@ export interface SceneListResult {
     /**
      * The scenes.
      */
-    scenes: Array<SceneInput>;
+    scenes: Array<Scene>;
 }
 
 /**
@@ -63,7 +63,7 @@ export function SceneListResultFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
         
         'count': json['count'],
-        'scenes': ((json['scenes'] as Array<any>).map(SceneInputFromJSON)),
+        'scenes': ((json['scenes'] as Array<any>).map(SceneFromJSON)),
     };
 }
 
@@ -85,7 +85,7 @@ export function SceneListResultToJSONTyped(value?: SceneListResult | null, ignor
     return {
         
         'count': value['count'],
-        'scenes': ((value['scenes'] as Array<any>).map(SceneInputToJSON)),
+        'scenes': ((value['scenes'] as Array<any>).map(SceneToJSON)),
     };
 }
 

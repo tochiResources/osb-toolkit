@@ -13,12 +13,12 @@ unwrapped into ordinary values.
 Create a 2D mesh node with optional texture, origin and bitmap size.
 
 ```ts
-static create(): Node2dInput
-static create(bitmapSize: number[] | null): Node2dInput
-static create(bitmapSize: number[] | null, name: string | null): Node2dInput
-static create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null): Node2dInput
-static create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null, texturePath: string | null): Node2dInput
-static create(options: Mesh2dCreateOptions): Node2dInput
+static create(): Node2d
+static create(bitmapSize: number[] | null): Node2d
+static create(bitmapSize: number[] | null, name: string | null): Node2d
+static create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null): Node2d
+static create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null, texturePath: string | null): Node2d
+static create(options: Mesh2dCreateOptions): Node2d
 ```
 
 **Options — `Mesh2dCreateOptions`**

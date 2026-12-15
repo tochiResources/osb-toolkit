@@ -22,9 +22,9 @@ var _ MappedNullable = &TextLayoutRequest{}
 // TextLayoutRequest A text layout/plane request.
 type TextLayoutRequest struct {
 	// The glyph atlas.
-	Atlas GlyphAtlasInput `json:"atlas"`
+	Atlas GlyphAtlas `json:"atlas"`
 	// The layout options.
-	LayoutOptions *TextOptionsInput `json:"layoutOptions,omitempty"`
+	LayoutOptions *TextOptions `json:"layoutOptions,omitempty"`
 	// The text.
 	Text string `json:"text"`
 }
@@ -35,7 +35,7 @@ type _TextLayoutRequest TextLayoutRequest
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTextLayoutRequest(atlas GlyphAtlasInput, text string) *TextLayoutRequest {
+func NewTextLayoutRequest(atlas GlyphAtlas, text string) *TextLayoutRequest {
 	this := TextLayoutRequest{}
 	this.Atlas = atlas
 	this.Text = text
@@ -51,9 +51,9 @@ func NewTextLayoutRequestWithDefaults() *TextLayoutRequest {
 }
 
 // GetAtlas returns the Atlas field value
-func (o *TextLayoutRequest) GetAtlas() GlyphAtlasInput {
+func (o *TextLayoutRequest) GetAtlas() GlyphAtlas {
 	if o == nil {
-		var ret GlyphAtlasInput
+		var ret GlyphAtlas
 		return ret
 	}
 
@@ -62,7 +62,7 @@ func (o *TextLayoutRequest) GetAtlas() GlyphAtlasInput {
 
 // GetAtlasOk returns a tuple with the Atlas field value
 // and a boolean to check if the value has been set.
-func (o *TextLayoutRequest) GetAtlasOk() (*GlyphAtlasInput, bool) {
+func (o *TextLayoutRequest) GetAtlasOk() (*GlyphAtlas, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -70,14 +70,14 @@ func (o *TextLayoutRequest) GetAtlasOk() (*GlyphAtlasInput, bool) {
 }
 
 // SetAtlas sets field value
-func (o *TextLayoutRequest) SetAtlas(v GlyphAtlasInput) {
+func (o *TextLayoutRequest) SetAtlas(v GlyphAtlas) {
 	o.Atlas = v
 }
 
 // GetLayoutOptions returns the LayoutOptions field value if set, zero value otherwise.
-func (o *TextLayoutRequest) GetLayoutOptions() TextOptionsInput {
+func (o *TextLayoutRequest) GetLayoutOptions() TextOptions {
 	if o == nil || IsNil(o.LayoutOptions) {
-		var ret TextOptionsInput
+		var ret TextOptions
 		return ret
 	}
 	return *o.LayoutOptions
@@ -85,7 +85,7 @@ func (o *TextLayoutRequest) GetLayoutOptions() TextOptionsInput {
 
 // GetLayoutOptionsOk returns a tuple with the LayoutOptions field value if set, nil otherwise
 // and a boolean to check if the value has been set.
-func (o *TextLayoutRequest) GetLayoutOptionsOk() (*TextOptionsInput, bool) {
+func (o *TextLayoutRequest) GetLayoutOptionsOk() (*TextOptions, bool) {
 	if o == nil || IsNil(o.LayoutOptions) {
 		return nil, false
 	}
@@ -101,8 +101,8 @@ func (o *TextLayoutRequest) HasLayoutOptions() bool {
 	return false
 }
 
-// SetLayoutOptions gets a reference to the given TextOptionsInput and assigns it to the LayoutOptions field.
-func (o *TextLayoutRequest) SetLayoutOptions(v TextOptionsInput) {
+// SetLayoutOptions gets a reference to the given TextOptions and assigns it to the LayoutOptions field.
+func (o *TextLayoutRequest) SetLayoutOptions(v TextOptions) {
 	o.LayoutOptions = &v
 }
 

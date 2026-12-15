@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **exportSettings** | [**ExportSettingsInput**](ExportSettingsInput.md) | Optional writer/export settings. | [optional] [default to null] |
+| **exportSettings** | [**ExportSettings**](ExportSettings.md) | Optional writer/export settings. | [optional] [default to null] |
 | **storyboard** | [**Storyboard**](Storyboard.md) | The storyboard model to export. | [default to null] |
 
 

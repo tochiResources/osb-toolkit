@@ -19,8 +19,8 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
-from osbtk.models.node3d_input import Node3dInput
-from osbtk.models.scene3d_input import Scene3dInput
+from osbtk.models.node3d import Node3d
+from osbtk.models.scene3d import Scene3d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,8 +29,8 @@ class Scene3dAddChildRequest(BaseModel):
     """
     A `Scene3d.addChild` request: append a node to a scene's root list.
     """ # noqa: E501
-    child: Node3dInput = Field(description="The node to append.")
-    scene: Scene3dInput = Field(description="The scene to update.")
+    child: Node3d = Field(description="The node to append.")
+    scene: Scene3d = Field(description="The scene to update.")
     __properties: ClassVar[List[str]] = ["child", "scene"]
 
     model_config = ConfigDict(
@@ -90,8 +90,8 @@ class Scene3dAddChildRequest(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "child": Node3dInput.from_dict(obj["child"]) if obj.get("child") is not None else None,
-            "scene": Scene3dInput.from_dict(obj["scene"]) if obj.get("scene") is not None else None
+            "child": Node3d.from_dict(obj["child"]) if obj.get("child") is not None else None,
+            "scene": Scene3d.from_dict(obj["scene"]) if obj.get("scene") is not None else None
         })
         return _obj
 

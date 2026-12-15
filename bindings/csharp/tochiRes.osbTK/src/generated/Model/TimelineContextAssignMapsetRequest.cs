@@ -45,7 +45,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="mapset">The mapset to assign (replaces a same-named mapset). (required).</param>
         /// <param name="select">Whether to select the newly assigned mapset (default &#x60;true&#x60;)..</param>
         /// <param name="timeline">The timeline to update. (required).</param>
-        public TimelineContextAssignMapsetRequest(MapsetInput mapset = default, bool? select = default, TimelineContextInput timeline = default)
+        public TimelineContextAssignMapsetRequest(Mapset mapset = default, bool? select = default, TimelineContext timeline = default)
         {
             // to ensure "mapset" is required (not null)
             if (mapset == null)
@@ -67,7 +67,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The mapset to assign (replaces a same-named mapset).</value>
         [DataMember(Name = "mapset", IsRequired = true, EmitDefaultValue = true)]
-        public MapsetInput Mapset { get; set; }
+        public Mapset Mapset { get; set; }
 
         /// <summary>
         /// Whether to select the newly assigned mapset (default &#x60;true&#x60;).
@@ -81,7 +81,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The timeline to update.</value>
         [DataMember(Name = "timeline", IsRequired = true, EmitDefaultValue = true)]
-        public TimelineContextInput Timeline { get; set; }
+        public TimelineContext Timeline { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object

@@ -22,7 +22,7 @@ import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
 import moe.tochi.osbtk.model.SceneKind;
-import moe.tochi.osbtk.model.WorldSpaceInput;
+import moe.tochi.osbtk.model.WorldSpace;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -67,7 +67,7 @@ public class WorldCreateRequest {
   public static final String SERIALIZED_NAME_SPACE = "space";
   @SerializedName(SERIALIZED_NAME_SPACE)
   @javax.annotation.Nullable
-  private WorldSpaceInput space;
+  private WorldSpace space;
 
   public WorldCreateRequest() {
   }
@@ -110,7 +110,7 @@ public class WorldCreateRequest {
   }
 
 
-  public WorldCreateRequest space(@javax.annotation.Nullable WorldSpaceInput space) {
+  public WorldCreateRequest space(@javax.annotation.Nullable WorldSpace space) {
     this.space = space;
     return this;
   }
@@ -120,11 +120,11 @@ public class WorldCreateRequest {
    * @return space
    */
   @javax.annotation.Nullable
-  public WorldSpaceInput getSpace() {
+  public WorldSpace getSpace() {
     return space;
   }
 
-  public void setSpace(@javax.annotation.Nullable WorldSpaceInput space) {
+  public void setSpace(@javax.annotation.Nullable WorldSpace space) {
     this.space = space;
   }
 
@@ -221,7 +221,7 @@ public class WorldCreateRequest {
       }
       // validate the optional field `space`
       if (jsonObj.get("space") != null && !jsonObj.get("space").isJsonNull()) {
-        WorldSpaceInput.validateJsonElement(jsonObj.get("space"));
+        WorldSpace.validateJsonElement(jsonObj.get("space"));
       }
   }
 

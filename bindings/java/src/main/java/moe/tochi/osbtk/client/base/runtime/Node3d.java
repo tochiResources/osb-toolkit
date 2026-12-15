@@ -7,7 +7,6 @@ import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Node3dAPI;
 import moe.tochi.osbtk.model.Node3dAddChildRequest;
 import moe.tochi.osbtk.model.Node3dCreateRequest;
-import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.Node3dTimeRangeRequest;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.TimeRangeResult;
@@ -46,7 +45,7 @@ public class Node3d {
      *
      * @return The updated 3D node
      */
-    public static moe.tochi.osbtk.model.Node3dInput addChild(Node3dInput child, Node3dInput node) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d addChild(moe.tochi.osbtk.model.Node3d child, moe.tochi.osbtk.model.Node3d node) throws ApiException {
         return addChild(Node3dAddChildOptions.builder().child(child).node(node).build());
     }
 
@@ -57,7 +56,7 @@ public class Node3d {
      *
      * @return The updated 3D node
      */
-    public static moe.tochi.osbtk.model.Node3dInput addChild(Node3dAddChildOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d addChild(Node3dAddChildOptions options) throws ApiException {
         return api().addChild(new Node3dAddChildRequest()
             .child(options.child)
             .node(options.node));
@@ -68,7 +67,7 @@ public class Node3d {
      *
      * @return An empty 3D group node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create() throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create() throws ApiException {
         return create(Node3dCreateOptions.builder().build());
     }
 
@@ -79,7 +78,7 @@ public class Node3d {
      *
      * @return An empty 3D group node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(OsbLayer layer) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(OsbLayer layer) throws ApiException {
         return create(Node3dCreateOptions.builder().layer(layer).build());
     }
 
@@ -91,7 +90,7 @@ public class Node3d {
      *
      * @return An empty 3D group node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(OsbLayer layer, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(OsbLayer layer, String name) throws ApiException {
         return create(Node3dCreateOptions.builder().layer(layer).name(name).build());
     }
 
@@ -102,7 +101,7 @@ public class Node3d {
      *
      * @return An empty 3D group node
      */
-    public static moe.tochi.osbtk.model.Node3dInput create(Node3dCreateOptions options) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3d create(Node3dCreateOptions options) throws ApiException {
         return api().create(new Node3dCreateRequest()
             .layer(options.layer)
             .name(options.name));
@@ -115,7 +114,7 @@ public class Node3d {
      *
      * @return The node's keyframed span
      */
-    public static moe.tochi.osbtk.model.TimeRangeResult timeRange(Node3dInput node) throws ApiException {
+    public static moe.tochi.osbtk.model.TimeRangeResult timeRange(moe.tochi.osbtk.model.Node3d node) throws ApiException {
         return timeRange(Node3dTimeRangeOptions.builder().node(node).build());
     }
 

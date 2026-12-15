@@ -34,6 +34,11 @@ import {
     TimeRangeResultToJSON,
 } from '../models/TimeRangeResult';
 import {
+    type World,
+    WorldFromJSON,
+    WorldToJSON,
+} from '../models/World';
+import {
     type WorldAddCameraRequest,
     WorldAddCameraRequestFromJSON,
     WorldAddCameraRequestToJSON,
@@ -68,11 +73,6 @@ import {
     WorldGenerateRequestFromJSON,
     WorldGenerateRequestToJSON,
 } from '../models/WorldGenerateRequest';
-import {
-    type WorldInput,
-    WorldInputFromJSON,
-    WorldInputToJSON,
-} from '../models/WorldInput';
 import {
     type WorldRequest,
     WorldRequestFromJSON,
@@ -358,18 +358,18 @@ export class WorldAPI extends runtime.BaseAPI {
      * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
      * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
      */
-    protected async _addCameraRaw(requestParameters: ApiWorldAPIAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WorldInput>> {
+    protected async _addCameraRaw(requestParameters: ApiWorldAPIAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
         const requestOptions = await this._addCameraRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => WorldFromJSON(jsonValue));
     }
 
     /**
      * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
      * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
      */
-    async addCamera(worldAddCameraRequest: WorldAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WorldInput> {
+    async addCamera(worldAddCameraRequest: WorldAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
         const response = await this._addCameraRaw({ worldAddCameraRequest: worldAddCameraRequest }, initOverrides);
         return await response.value();
     }
@@ -407,18 +407,18 @@ export class WorldAPI extends runtime.BaseAPI {
      * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
      * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
      */
-    protected async _addSceneRaw(requestParameters: ApiWorldAPIAddSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WorldInput>> {
+    protected async _addSceneRaw(requestParameters: ApiWorldAPIAddSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
         const requestOptions = await this._addSceneRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => WorldFromJSON(jsonValue));
     }
 
     /**
      * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
      * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
      */
-    async addScene(worldAddSceneRequest: WorldAddSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WorldInput> {
+    async addScene(worldAddSceneRequest: WorldAddSceneRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
         const response = await this._addSceneRaw({ worldAddSceneRequest: worldAddSceneRequest }, initOverrides);
         return await response.value();
     }
@@ -456,18 +456,18 @@ export class WorldAPI extends runtime.BaseAPI {
      * Add a timeline context to a world; timelines may only belong to worlds and scenes.
      * Add a timeline context to a world; timelines may only belong to worlds and scenes.
      */
-    protected async _addTimelineRaw(requestParameters: ApiWorldAPIAddTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WorldInput>> {
+    protected async _addTimelineRaw(requestParameters: ApiWorldAPIAddTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
         const requestOptions = await this._addTimelineRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => WorldFromJSON(jsonValue));
     }
 
     /**
      * Add a timeline context to a world; timelines may only belong to worlds and scenes.
      * Add a timeline context to a world; timelines may only belong to worlds and scenes.
      */
-    async addTimeline(worldAddTimelineRequest: WorldAddTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WorldInput> {
+    async addTimeline(worldAddTimelineRequest: WorldAddTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
         const response = await this._addTimelineRaw({ worldAddTimelineRequest: worldAddTimelineRequest }, initOverrides);
         return await response.value();
     }
@@ -505,18 +505,18 @@ export class WorldAPI extends runtime.BaseAPI {
      * Create an empty world value with its default 10x-50x scene-space configuration.
      * Create an empty world value with its default 10x-50x scene-space configuration.
      */
-    protected async _createRaw(requestParameters: ApiWorldAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WorldInput>> {
+    protected async _createRaw(requestParameters: ApiWorldAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => WorldInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => WorldFromJSON(jsonValue));
     }
 
     /**
      * Create an empty world value with its default 10x-50x scene-space configuration.
      * Create an empty world value with its default 10x-50x scene-space configuration.
      */
-    async create(worldCreateRequest: WorldCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WorldInput> {
+    async create(worldCreateRequest: WorldCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
         const response = await this._createRaw({ worldCreateRequest: worldCreateRequest }, initOverrides);
         return await response.value();
     }

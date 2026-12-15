@@ -17,11 +17,11 @@ from shared.helpers import CAMERA_CONTEXT, STATELESS
 from osbtk.api.orientation_api import OrientationAPI
 from osbtk.client import Orientation
 from osbtk.client.options import OrientationResolveOptions
-from osbtk.models import SpriteOrientationInput
+from osbtk.models import SpriteOrientation
 
 
 def main() -> None:
-    orientation_input = SpriteOrientationInput.from_json(
+    orientation_input = SpriteOrientation.from_json(
         json.dumps({"mode": "legacy", "axis": "unitX"})
     )
     orientation = Orientation

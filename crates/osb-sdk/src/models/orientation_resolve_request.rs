@@ -16,17 +16,17 @@ use serde::{Deserialize, Serialize};
 pub struct OrientationResolveRequest {
     /// The projected sprite context.
     #[serde(rename = "context")]
-    pub context: Box<models::ProjectionContextInput>,
+    pub context: Box<models::ProjectionContext>,
     /// The orientation algorithm.
     #[serde(rename = "orientation")]
-    pub orientation: Box<models::SpriteOrientationInput>,
+    pub orientation: Box<models::SpriteOrientation>,
 }
 
 impl OrientationResolveRequest {
     /// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
     pub fn new(
-        context: models::ProjectionContextInput,
-        orientation: models::SpriteOrientationInput,
+        context: models::ProjectionContext,
+        orientation: models::SpriteOrientation,
     ) -> OrientationResolveRequest {
         OrientationResolveRequest {
             context: Box::new(context),

@@ -35,7 +35,7 @@ pub struct HelperResult {
 /// A gradient stop input for color helpers.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct ColorStopInput {
+pub struct ColorStop {
     /// The stop offset in `0..=1`.
     pub offset: f64,
     /// The stop color.
@@ -45,7 +45,7 @@ pub struct ColorStopInput {
 /// A piecewise easing remap segment.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct EasingSegmentInput {
+pub struct EasingSegment {
     /// The segment start in normalized time.
     pub start: f64,
     /// The segment end in normalized time.
@@ -232,7 +232,7 @@ pub struct EasingStaggerEasingRequest {
 #[serde(rename_all = "camelCase")]
 pub struct EasingRemapEasingRequest {
     /// The piecewise remap segments.
-    pub segments: Vec<EasingSegmentInput>,
+    pub segments: Vec<EasingSegment>,
     /// The normalized time.
     pub t: f64,
 }
@@ -601,7 +601,7 @@ pub struct ColorApplyRequest {
 #[serde(rename_all = "camelCase")]
 pub struct ColorGradientRequest {
     /// The gradient stops.
-    pub stops: Vec<ColorStopInput>,
+    pub stops: Vec<ColorStop>,
     /// The sample time.
     pub t: f64,
     /// The color space (default `rgb`).
@@ -617,7 +617,7 @@ pub struct ColorGradientRequest {
 #[serde(rename_all = "camelCase")]
 pub struct ColorGradientChannelRequest {
     /// The gradient stops.
-    pub stops: Vec<ColorStopInput>,
+    pub stops: Vec<ColorStop>,
     /// The color space (default `rgb`).
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub space: Option<String>,

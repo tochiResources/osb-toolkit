@@ -45,7 +45,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="exportSettings">Optional writer/export settings for the optimized &#x60;.osb&#x60; text..</param>
         /// <param name="options">The optimization options. (required).</param>
         /// <param name="storyboard">The storyboard model (&#x60;Generator.storyboard&#x60; shape). (required).</param>
-        public OptimizeStoryboardRequest(ExportSettingsInput exportSettings = default, OptimizeOptionsInput options = default, Storyboard storyboard = default)
+        public OptimizeStoryboardRequest(ExportSettings exportSettings = default, OptimizeOptions options = default, Storyboard storyboard = default)
         {
             // to ensure "options" is required (not null)
             if (options == null)
@@ -67,14 +67,14 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>Optional writer/export settings for the optimized &#x60;.osb&#x60; text.</value>
         [DataMember(Name = "exportSettings", EmitDefaultValue = true)]
-        public ExportSettingsInput ExportSettings { get; set; }
+        public ExportSettings ExportSettings { get; set; }
 
         /// <summary>
         /// The optimization options.
         /// </summary>
         /// <value>The optimization options.</value>
         [DataMember(Name = "options", IsRequired = true, EmitDefaultValue = true)]
-        public OptimizeOptionsInput Options { get; set; }
+        public OptimizeOptions Options { get; set; }
 
         /// <summary>
         /// The storyboard model (&#x60;Generator.storyboard&#x60; shape).

@@ -365,7 +365,7 @@ func (r WorldAPIAddCameraRequest) WorldAddCameraRequest(worldAddCameraRequest Wo
 	return r
 }
 
-func (r WorldAPIAddCameraRequest) Execute() (*WorldInput, *http.Response, error) {
+func (r WorldAPIAddCameraRequest) Execute() (*World, *http.Response, error) {
 	return r.ApiService.addCameraExecute(r)
 }
 
@@ -386,13 +386,13 @@ func (a *WorldService) AddCamera(ctx context.Context) WorldAPIAddCameraRequest {
 
 // Execute executes the request
 //
-//	@return WorldInput
-func (a *WorldService) addCameraExecute(r WorldAPIAddCameraRequest) (*WorldInput, *http.Response, error) {
+//	@return World
+func (a *WorldService) addCameraExecute(r WorldAPIAddCameraRequest) (*World, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *WorldInput
+		localVarReturnValue *World
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorldService.AddCamera")
@@ -476,7 +476,7 @@ func (r WorldAPIAddSceneRequest) WorldAddSceneRequest(worldAddSceneRequest World
 	return r
 }
 
-func (r WorldAPIAddSceneRequest) Execute() (*WorldInput, *http.Response, error) {
+func (r WorldAPIAddSceneRequest) Execute() (*World, *http.Response, error) {
 	return r.ApiService.addSceneExecute(r)
 }
 
@@ -497,13 +497,13 @@ func (a *WorldService) AddScene(ctx context.Context) WorldAPIAddSceneRequest {
 
 // Execute executes the request
 //
-//	@return WorldInput
-func (a *WorldService) addSceneExecute(r WorldAPIAddSceneRequest) (*WorldInput, *http.Response, error) {
+//	@return World
+func (a *WorldService) addSceneExecute(r WorldAPIAddSceneRequest) (*World, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *WorldInput
+		localVarReturnValue *World
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorldService.AddScene")
@@ -587,7 +587,7 @@ func (r WorldAPIAddTimelineRequest) WorldAddTimelineRequest(worldAddTimelineRequ
 	return r
 }
 
-func (r WorldAPIAddTimelineRequest) Execute() (*WorldInput, *http.Response, error) {
+func (r WorldAPIAddTimelineRequest) Execute() (*World, *http.Response, error) {
 	return r.ApiService.addTimelineExecute(r)
 }
 
@@ -608,13 +608,13 @@ func (a *WorldService) AddTimeline(ctx context.Context) WorldAPIAddTimelineReque
 
 // Execute executes the request
 //
-//	@return WorldInput
-func (a *WorldService) addTimelineExecute(r WorldAPIAddTimelineRequest) (*WorldInput, *http.Response, error) {
+//	@return World
+func (a *WorldService) addTimelineExecute(r WorldAPIAddTimelineRequest) (*World, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *WorldInput
+		localVarReturnValue *World
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorldService.AddTimeline")
@@ -698,7 +698,7 @@ func (r WorldAPICreateRequest) WorldCreateRequest(worldCreateRequest WorldCreate
 	return r
 }
 
-func (r WorldAPICreateRequest) Execute() (*WorldInput, *http.Response, error) {
+func (r WorldAPICreateRequest) Execute() (*World, *http.Response, error) {
 	return r.ApiService.createExecute(r)
 }
 
@@ -719,13 +719,13 @@ func (a *WorldService) Create(ctx context.Context) WorldAPICreateRequest {
 
 // Execute executes the request
 //
-//	@return WorldInput
-func (a *WorldService) createExecute(r WorldAPICreateRequest) (*WorldInput, *http.Response, error) {
+//	@return World
+func (a *WorldService) createExecute(r WorldAPICreateRequest) (*World, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *WorldInput
+		localVarReturnValue *World
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "WorldService.Create")

@@ -32,7 +32,7 @@ func (r Mesh2dAPICreateRequest) Mesh2dCreateRequest(mesh2dCreateRequest Mesh2dCr
 	return r
 }
 
-func (r Mesh2dAPICreateRequest) Execute() (*Node2dInput, *http.Response, error) {
+func (r Mesh2dAPICreateRequest) Execute() (*Node2d, *http.Response, error) {
 	return r.ApiService.createExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *Mesh2dService) Create(ctx context.Context) Mesh2dAPICreateRequest {
 
 // Execute executes the request
 //
-//	@return Node2dInput
-func (a *Mesh2dService) createExecute(r Mesh2dAPICreateRequest) (*Node2dInput, *http.Response, error) {
+//	@return Node2d
+func (a *Mesh2dService) createExecute(r Mesh2dAPICreateRequest) (*Node2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node2dInput
+		localVarReturnValue *Node2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Mesh2dService.Create")

@@ -28,7 +28,7 @@ import java.io.IOException;
 
 
 import moe.tochi.osbtk.model.Mesh3dCreateRequest;
-import moe.tochi.osbtk.model.Node3dInput;
+import moe.tochi.osbtk.model.Node3d;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -146,7 +146,7 @@ public class Mesh3dAPI {
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      * @param mesh3dCreateRequest  (required)
-     * @return Node3dInput
+     * @return Node3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -155,8 +155,8 @@ public class Mesh3dAPI {
         <tr><td> 200 </td><td> A new 3D mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public Node3dInput create(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
-        ApiResponse<Node3dInput> localVarResp = _createWithHttpInfo(mesh3dCreateRequest);
+    public Node3d create(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
+        ApiResponse<Node3d> localVarResp = _createWithHttpInfo(mesh3dCreateRequest);
         return localVarResp.getData();
     }
 
@@ -164,7 +164,7 @@ public class Mesh3dAPI {
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      * @param mesh3dCreateRequest  (required)
-     * @return ApiResponse&lt;Node3dInput&gt;
+     * @return ApiResponse&lt;Node3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -173,9 +173,9 @@ public class Mesh3dAPI {
         <tr><td> 200 </td><td> A new 3D mesh node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node3dInput> _createWithHttpInfo(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
+    protected ApiResponse<Node3d> _createWithHttpInfo(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createValidateBeforeCall(mesh3dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -193,10 +193,10 @@ public class Mesh3dAPI {
         <tr><td> 200 </td><td> A new 3D mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAsync(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest, final ApiCallback<Node3dInput> _callback) throws ApiException {
+    public okhttp3.Call createAsync(@javax.annotation.Nonnull Mesh3dCreateRequest mesh3dCreateRequest, final ApiCallback<Node3d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createValidateBeforeCall(mesh3dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node3dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

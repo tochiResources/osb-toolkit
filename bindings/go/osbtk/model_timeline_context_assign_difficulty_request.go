@@ -28,7 +28,7 @@ type TimelineContextAssignDifficultyRequest struct {
 	// Whether to select the newly assigned difficulty (default `true`).
 	Select NullableBool `json:"select,omitempty"`
 	// The timeline to update.
-	Timeline TimelineContextInput `json:"timeline"`
+	Timeline TimelineContext `json:"timeline"`
 }
 
 type _TimelineContextAssignDifficultyRequest TimelineContextAssignDifficultyRequest
@@ -37,7 +37,7 @@ type _TimelineContextAssignDifficultyRequest TimelineContextAssignDifficultyRequ
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewTimelineContextAssignDifficultyRequest(beatmap Beatmap, timeline TimelineContextInput) *TimelineContextAssignDifficultyRequest {
+func NewTimelineContextAssignDifficultyRequest(beatmap Beatmap, timeline TimelineContext) *TimelineContextAssignDifficultyRequest {
 	this := TimelineContextAssignDifficultyRequest{}
 	this.Beatmap = beatmap
 	this.Timeline = timeline
@@ -163,9 +163,9 @@ func (o *TimelineContextAssignDifficultyRequest) UnsetSelect() {
 }
 
 // GetTimeline returns the Timeline field value
-func (o *TimelineContextAssignDifficultyRequest) GetTimeline() TimelineContextInput {
+func (o *TimelineContextAssignDifficultyRequest) GetTimeline() TimelineContext {
 	if o == nil {
-		var ret TimelineContextInput
+		var ret TimelineContext
 		return ret
 	}
 
@@ -174,7 +174,7 @@ func (o *TimelineContextAssignDifficultyRequest) GetTimeline() TimelineContextIn
 
 // GetTimelineOk returns a tuple with the Timeline field value
 // and a boolean to check if the value has been set.
-func (o *TimelineContextAssignDifficultyRequest) GetTimelineOk() (*TimelineContextInput, bool) {
+func (o *TimelineContextAssignDifficultyRequest) GetTimelineOk() (*TimelineContext, bool) {
 	if o == nil {
 		return nil, false
 	}
@@ -182,7 +182,7 @@ func (o *TimelineContextAssignDifficultyRequest) GetTimelineOk() (*TimelineConte
 }
 
 // SetTimeline sets field value
-func (o *TimelineContextAssignDifficultyRequest) SetTimeline(v TimelineContextInput) {
+func (o *TimelineContextAssignDifficultyRequest) SetTimeline(v TimelineContext) {
 	o.Timeline = v
 }
 

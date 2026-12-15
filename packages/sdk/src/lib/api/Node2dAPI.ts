@@ -14,6 +14,11 @@
 
 import * as runtime from '../runtime';
 import {
+    type Node2d,
+    Node2dFromJSON,
+    Node2dToJSON,
+} from '../models/Node2d';
+import {
     type Node2dAddChildRequest,
     Node2dAddChildRequestFromJSON,
     Node2dAddChildRequestToJSON,
@@ -23,11 +28,6 @@ import {
     Node2dCreateRequestFromJSON,
     Node2dCreateRequestToJSON,
 } from '../models/Node2dCreateRequest';
-import {
-    type Node2dInput,
-    Node2dInputFromJSON,
-    Node2dInputToJSON,
-} from '../models/Node2dInput';
 import {
     type Node2dTimeRangeRequest,
     Node2dTimeRangeRequestFromJSON,
@@ -98,18 +98,18 @@ export class Node2dAPI extends runtime.BaseAPI {
      * Append a child node to a 2D group node and return the updated node.
      * Append a child node to a 2D group node and return the updated node.
      */
-    protected async _addChildRaw(requestParameters: ApiNode2dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
+    protected async _addChildRaw(requestParameters: ApiNode2dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
     }
 
     /**
      * Append a child node to a 2D group node and return the updated node.
      * Append a child node to a 2D group node and return the updated node.
      */
-    async addChild(node2dAddChildRequest: Node2dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
+    async addChild(node2dAddChildRequest: Node2dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
         const response = await this._addChildRaw({ node2dAddChildRequest: node2dAddChildRequest }, initOverrides);
         return await response.value();
     }
@@ -147,18 +147,18 @@ export class Node2dAPI extends runtime.BaseAPI {
      * Create an empty 2D group node with an optional name and layer.
      * Create an empty 2D group node with an optional name and layer.
      */
-    protected async _createRaw(requestParameters: ApiNode2dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2dInput>> {
+    protected async _createRaw(requestParameters: ApiNode2dAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node2d>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node2dFromJSON(jsonValue));
     }
 
     /**
      * Create an empty 2D group node with an optional name and layer.
      * Create an empty 2D group node with an optional name and layer.
      */
-    async create(node2dCreateRequest: Node2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2dInput> {
+    async create(node2dCreateRequest: Node2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node2d> {
         const response = await this._createRaw({ node2dCreateRequest: node2dCreateRequest }, initOverrides);
         return await response.value();
     }

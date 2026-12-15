@@ -13,13 +13,13 @@
  */
 
 import { mapValues } from '../runtime';
-import type { ObjParseOptionsInput } from './ObjParseOptionsInput';
+import type { ObjParseOptions } from './ObjParseOptions';
 import {
-    ObjParseOptionsInputFromJSON,
-    ObjParseOptionsInputFromJSONTyped,
-    ObjParseOptionsInputToJSON,
-    ObjParseOptionsInputToJSONTyped,
-} from './ObjParseOptionsInput';
+    ObjParseOptionsFromJSON,
+    ObjParseOptionsFromJSONTyped,
+    ObjParseOptionsToJSON,
+    ObjParseOptionsToJSONTyped,
+} from './ObjParseOptions';
 
 /**
  * A binary STL/GLB parsing request.
@@ -34,7 +34,7 @@ export interface ParseBytesRequest {
     /**
      * Parsing/material options.
      */
-    parseOptions?: ObjParseOptionsInput;
+    parseOptions?: ObjParseOptions;
 }
 
 /**
@@ -62,7 +62,7 @@ export function ParseBytesRequestFromJSONTyped(json: any, ignoreDiscriminator: b
     return {
         
         'bytes': json['bytes'],
-        'parseOptions': json['parseOptions'] == null ? undefined : ObjParseOptionsInputFromJSON(json['parseOptions']),
+        'parseOptions': json['parseOptions'] == null ? undefined : ObjParseOptionsFromJSON(json['parseOptions']),
     };
 }
 
@@ -84,7 +84,7 @@ export function ParseBytesRequestToJSONTyped(value?: ParseBytesRequest | null, i
     return {
         
         'bytes': value['bytes'],
-        'parseOptions': ObjParseOptionsInputToJSON(value['parseOptions']),
+        'parseOptions': ObjParseOptionsToJSON(value['parseOptions']),
     };
 }
 

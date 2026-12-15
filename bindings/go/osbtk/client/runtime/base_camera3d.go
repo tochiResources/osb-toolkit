@@ -21,7 +21,7 @@ func (c camera3dBase) api() *osbtk.Camera3dService {
 // options: Create an empty 3D camera value of the requested kind.
 //
 // returns: A new 3D camera value
-func (c camera3dBase) Create(ctx context.Context, options osbClient.Camera3dCreateOptions) (*osbtk.Camera3dInput, *http.Response, error) {
+func (c camera3dBase) Create(ctx context.Context, options osbClient.Camera3dCreateOptions) (*osbtk.Camera3d, *http.Response, error) {
 	body := osbtk.NewCamera3dCreateRequest()
 	if options.Kind != nil {
 		body.SetKind(*options.Kind)

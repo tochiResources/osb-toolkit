@@ -5,7 +5,7 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **node** | [**Node2dInput**](Node2dInput.md) | The node to sample. | [default to null] |
+| **node** | [**Node2d**](Node2d.md) | The node to sample. | [default to null] |
 | **time** | **Double** | The sample time in milliseconds. | [default to null] |
 
 

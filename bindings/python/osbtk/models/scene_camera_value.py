@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List, Optional
-from osbtk.models.camera2d_input import Camera2dInput
+from osbtk.models.camera2d import Camera2d
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,8 +28,8 @@ class SceneCameraValue(BaseModel):
     """
     A 2D-or-3D camera value returned by the common generator factories.
     """ # noqa: E501
-    camera2d: Optional[Camera2dInput] = Field(default=None, description="A 2D camera.")
-    camera3d: Optional[Camera3dInput] = Field(default=None, description="A 3D camera.")
+    camera2d: Optional[Camera2d] = Field(default=None, description="A 2D camera.")
+    camera3d: Optional[Camera3d] = Field(default=None, description="A 3D camera.")
     __properties: ClassVar[List[str]] = ["camera2d", "camera3d"]
 
     model_config = ConfigDict(
@@ -99,12 +99,12 @@ class SceneCameraValue(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "camera2d": Camera2dInput.from_dict(obj["camera2d"]) if obj.get("camera2d") is not None else None,
-            "camera3d": Camera3dInput.from_dict(obj["camera3d"]) if obj.get("camera3d") is not None else None
+            "camera2d": Camera2d.from_dict(obj["camera2d"]) if obj.get("camera2d") is not None else None,
+            "camera3d": Camera3d.from_dict(obj["camera3d"]) if obj.get("camera3d") is not None else None
         })
         return _obj
 
-from osbtk.models.camera3d_input import Camera3dInput
+from osbtk.models.camera3d import Camera3d
 # TODO: Rewrite to not use raise_errors
 SceneCameraValue.model_rebuild(raise_errors=False)
 

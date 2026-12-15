@@ -14,15 +14,15 @@
 
 import * as runtime from '../runtime';
 import {
+    type Node3d,
+    Node3dFromJSON,
+    Node3dToJSON,
+} from '../models/Node3d';
+import {
     type Node3dAddChildRequest,
     Node3dAddChildRequestFromJSON,
     Node3dAddChildRequestToJSON,
 } from '../models/Node3dAddChildRequest';
-import {
-    type Node3dInput,
-    Node3dInputFromJSON,
-    Node3dInputToJSON,
-} from '../models/Node3dInput';
 import {
     type Object3dRotationFlipRequest,
     Object3dRotationFlipRequestFromJSON,
@@ -129,18 +129,18 @@ export class Object3dAPI extends runtime.BaseAPI {
      * Append a child to a 3D object node and return the updated node.
      * Append a child to a 3D object node and return the updated node.
      */
-    protected async _addChildRaw(requestParameters: ApiObject3dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _addChildRaw(requestParameters: ApiObject3dAPIAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._addChildRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Append a child to a 3D object node and return the updated node.
      * Append a child to a 3D object node and return the updated node.
      */
-    async addChild(node3dAddChildRequest: Node3dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async addChild(node3dAddChildRequest: Node3dAddChildRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._addChildRaw({ node3dAddChildRequest: node3dAddChildRequest }, initOverrides);
         return await response.value();
     }
@@ -178,18 +178,18 @@ export class Object3dAPI extends runtime.BaseAPI {
      * Parse a glTF binary or text mesh into a 3D mesh node.
      * Parse a glTF binary or text mesh into a 3D mesh node.
      */
-    protected async _parseGltfRaw(requestParameters: ApiObject3dAPIParseGltfRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _parseGltfRaw(requestParameters: ApiObject3dAPIParseGltfRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._parseGltfRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Parse a glTF binary or text mesh into a 3D mesh node.
      * Parse a glTF binary or text mesh into a 3D mesh node.
      */
-    async parseGltf(parseBytesRequest: ParseBytesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async parseGltf(parseBytesRequest: ParseBytesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._parseGltfRaw({ parseBytesRequest: parseBytesRequest }, initOverrides);
         return await response.value();
     }
@@ -227,18 +227,18 @@ export class Object3dAPI extends runtime.BaseAPI {
      * Parse Wavefront OBJ text into a 3D mesh node.
      * Parse Wavefront OBJ text into a 3D mesh node.
      */
-    protected async _parseObjRaw(requestParameters: ApiObject3dAPIParseObjOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _parseObjRaw(requestParameters: ApiObject3dAPIParseObjOperationRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._parseObjRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Parse Wavefront OBJ text into a 3D mesh node.
      * Parse Wavefront OBJ text into a 3D mesh node.
      */
-    async parseObj(parseObjRequest: ParseObjRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async parseObj(parseObjRequest: ParseObjRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._parseObjRaw({ parseObjRequest: parseObjRequest }, initOverrides);
         return await response.value();
     }
@@ -276,18 +276,18 @@ export class Object3dAPI extends runtime.BaseAPI {
      * Parse binary or text STL mesh data into a 3D mesh node.
      * Parse binary or text STL mesh data into a 3D mesh node.
      */
-    protected async _parseStlRaw(requestParameters: ApiObject3dAPIParseStlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3dInput>> {
+    protected async _parseStlRaw(requestParameters: ApiObject3dAPIParseStlRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Node3d>> {
         const requestOptions = await this._parseStlRequestOpts(requestParameters);
         const response = await this._request(requestOptions, initOverrides);
 
-        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dInputFromJSON(jsonValue));
+        return new runtime.JSONApiResponse(response, (jsonValue) => Node3dFromJSON(jsonValue));
     }
 
     /**
      * Parse binary or text STL mesh data into a 3D mesh node.
      * Parse binary or text STL mesh data into a 3D mesh node.
      */
-    async parseStl(parseBytesRequest: ParseBytesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3dInput> {
+    async parseStl(parseBytesRequest: ParseBytesRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Node3d> {
         const response = await this._parseStlRaw({ parseBytesRequest: parseBytesRequest }, initOverrides);
         return await response.value();
     }

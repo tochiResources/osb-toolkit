@@ -19,7 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from osbtk.models.timeline_context_input import TimelineContextInput
+from osbtk.models.timeline_context import TimelineContext
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -29,7 +29,7 @@ class TimelineContextTimeRequest(BaseModel):
     A timeline context info query at a time.
     """ # noqa: E501
     time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The time in milliseconds used for the BPM sample (default `0`).")
-    timeline: TimelineContextInput = Field(description="The timeline to inspect.")
+    timeline: TimelineContext = Field(description="The timeline to inspect.")
     __properties: ClassVar[List[str]] = ["time", "timeline"]
 
     model_config = ConfigDict(
@@ -92,7 +92,7 @@ class TimelineContextTimeRequest(BaseModel):
 
         _obj = cls.model_validate({
             "time": obj.get("time"),
-            "timeline": TimelineContextInput.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
+            "timeline": TimelineContext.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None
         })
         return _obj
 

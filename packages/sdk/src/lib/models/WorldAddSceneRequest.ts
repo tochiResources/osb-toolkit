@@ -13,20 +13,20 @@
  */
 
 import { mapValues } from '../runtime';
-import type { SceneInput } from './SceneInput';
+import type { Scene } from './Scene';
 import {
-    SceneInputFromJSON,
-    SceneInputFromJSONTyped,
-    SceneInputToJSON,
-    SceneInputToJSONTyped,
-} from './SceneInput';
-import type { WorldInput } from './WorldInput';
+    SceneFromJSON,
+    SceneFromJSONTyped,
+    SceneToJSON,
+    SceneToJSONTyped,
+} from './Scene';
+import type { World } from './World';
 import {
-    WorldInputFromJSON,
-    WorldInputFromJSONTyped,
-    WorldInputToJSON,
-    WorldInputToJSONTyped,
-} from './WorldInput';
+    WorldFromJSON,
+    WorldFromJSONTyped,
+    WorldToJSON,
+    WorldToJSONTyped,
+} from './World';
 
 /**
  * Wire request for `World.addScene` with its payload fields.
@@ -37,11 +37,11 @@ export interface WorldAddSceneRequest {
     /**
      * The scene to add.
      */
-    scene: SceneInput;
+    scene: Scene;
     /**
      * The world to update.
      */
-    world: WorldInput;
+    world: World;
 }
 
 /**
@@ -69,8 +69,8 @@ export function WorldAddSceneRequestFromJSONTyped(json: any, ignoreDiscriminator
     }
     return {
         
-        'scene': SceneInputFromJSON(json['scene']),
-        'world': WorldInputFromJSON(json['world']),
+        'scene': SceneFromJSON(json['scene']),
+        'world': WorldFromJSON(json['world']),
     };
 }
 
@@ -91,8 +91,8 @@ export function WorldAddSceneRequestToJSONTyped(value?: WorldAddSceneRequest | n
 
     return {
         
-        'scene': SceneInputToJSON(value['scene']),
-        'world': WorldInputToJSON(value['world']),
+        'scene': SceneToJSON(value['scene']),
+        'world': WorldToJSON(value['world']),
     };
 }
 

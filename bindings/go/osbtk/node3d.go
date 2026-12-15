@@ -32,7 +32,7 @@ func (r Node3dAPIAddChildRequest) Node3dAddChildRequest(node3dAddChildRequest No
 	return r
 }
 
-func (r Node3dAPIAddChildRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r Node3dAPIAddChildRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.addChildExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *Node3dService) AddChild(ctx context.Context) Node3dAPIAddChildRequest {
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *Node3dService) addChildExecute(r Node3dAPIAddChildRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *Node3dService) addChildExecute(r Node3dAPIAddChildRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Node3dService.AddChild")
@@ -143,7 +143,7 @@ func (r Node3dAPICreateRequest) Node3dCreateRequest(node3dCreateRequest Node3dCr
 	return r
 }
 
-func (r Node3dAPICreateRequest) Execute() (*Node3dInput, *http.Response, error) {
+func (r Node3dAPICreateRequest) Execute() (*Node3d, *http.Response, error) {
 	return r.ApiService.createExecute(r)
 }
 
@@ -164,13 +164,13 @@ func (a *Node3dService) Create(ctx context.Context) Node3dAPICreateRequest {
 
 // Execute executes the request
 //
-//	@return Node3dInput
-func (a *Node3dService) createExecute(r Node3dAPICreateRequest) (*Node3dInput, *http.Response, error) {
+//	@return Node3d
+func (a *Node3dService) createExecute(r Node3dAPICreateRequest) (*Node3d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node3dInput
+		localVarReturnValue *Node3d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Node3dService.Create")

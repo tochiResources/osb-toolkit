@@ -48,7 +48,7 @@ namespace tochiRes.osbTK.Model
         /// <param name="outDir">The output directory. (required).</param>
         /// <param name="projection">The subdivision strategy. (required).</param>
         /// <param name="sourcePath">The source sprite path. (required).</param>
-        public SpriteGenerateRequest(List<double> anchor = default, Vector2 bitmapSize = default, ProjectionContextInput context = default, string outDir = default, SpriteProjectionInput projection = default, string sourcePath = default)
+        public SpriteGenerateRequest(List<double> anchor = default, Vector2 bitmapSize = default, ProjectionContext context = default, string outDir = default, SpriteProjection projection = default, string sourcePath = default)
         {
             // to ensure "anchor" is required (not null)
             if (anchor == null)
@@ -107,7 +107,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The projected sprite context.</value>
         [DataMember(Name = "context", IsRequired = true, EmitDefaultValue = true)]
-        public ProjectionContextInput Context { get; set; }
+        public ProjectionContext Context { get; set; }
 
         /// <summary>
         /// The output directory.
@@ -121,7 +121,7 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <value>The subdivision strategy.</value>
         [DataMember(Name = "projection", IsRequired = true, EmitDefaultValue = true)]
-        public SpriteProjectionInput Projection { get; set; }
+        public SpriteProjection Projection { get; set; }
 
         /// <summary>
         /// The source sprite path.

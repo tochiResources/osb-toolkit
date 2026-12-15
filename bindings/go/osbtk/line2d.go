@@ -32,7 +32,7 @@ func (r Line2dAPICreateRequest) Line2dCreateRequest(line2dCreateRequest Line2dCr
 	return r
 }
 
-func (r Line2dAPICreateRequest) Execute() (*Node2dInput, *http.Response, error) {
+func (r Line2dAPICreateRequest) Execute() (*Node2d, *http.Response, error) {
 	return r.ApiService.createExecute(r)
 }
 
@@ -53,13 +53,13 @@ func (a *Line2dService) Create(ctx context.Context) Line2dAPICreateRequest {
 
 // Execute executes the request
 //
-//	@return Node2dInput
-func (a *Line2dService) createExecute(r Line2dAPICreateRequest) (*Node2dInput, *http.Response, error) {
+//	@return Node2d
+func (a *Line2dService) createExecute(r Line2dAPICreateRequest) (*Node2d, *http.Response, error) {
 	var (
 		localVarHTTPMethod  = http.MethodPost
 		localVarPostBody    interface{}
 		formFiles           []formFile
-		localVarReturnValue *Node2dInput
+		localVarReturnValue *Node2d
 	)
 
 	localBasePath, err := a.client.cfg.ServerURLWithContext(r.ctx, "Line2dService.Create")

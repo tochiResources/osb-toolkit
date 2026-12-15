@@ -32,7 +32,7 @@ func (c diagnosticsBase) DiagnoseBeatmap(ctx context.Context, options osbClient.
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
 // returns: Diagnostics for an `.osb` storyboard
-func (c diagnosticsBase) DiagnoseOsb(ctx context.Context, options osbClient.TextOptions) (*osbtk.DiagnosticReport, *http.Response, error) {
+func (c diagnosticsBase) DiagnoseOsb(ctx context.Context, options osbClient.TextRequestOptions) (*osbtk.DiagnosticReport, *http.Response, error) {
 	body := osbtk.NewTextRequest(options.Text)
 	return c.api().DiagnoseOsb(ctx).TextRequest(*body).Execute()
 }
@@ -43,7 +43,7 @@ func (c diagnosticsBase) DiagnoseOsb(ctx context.Context, options osbClient.Text
 // options: A request carrying a block of text (an effect script, `.osu` or `.osb`).
 //
 // returns: Diagnostics for an `.osu` beatmap
-func (c diagnosticsBase) DiagnoseOsu(ctx context.Context, options osbClient.TextOptions) (*osbtk.DiagnosticReport, *http.Response, error) {
+func (c diagnosticsBase) DiagnoseOsu(ctx context.Context, options osbClient.TextRequestOptions) (*osbtk.DiagnosticReport, *http.Response, error) {
 	body := osbtk.NewTextRequest(options.Text)
 	return c.api().DiagnoseOsu(ctx).TextRequest(*body).Execute()
 }

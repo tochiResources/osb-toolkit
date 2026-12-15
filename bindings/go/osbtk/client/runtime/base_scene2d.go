@@ -35,7 +35,7 @@ func (c scene2dBase) ActiveCamera(ctx context.Context, options osbClient.Scene2d
 // options: Wire request for `Scene2d.addCamera` with its payload fields.
 //
 // returns: The scene with the camera added
-func (c scene2dBase) AddCamera(ctx context.Context, options osbClient.Scene2dAddCameraOptions) (*osbtk.Scene2dInput, *http.Response, error) {
+func (c scene2dBase) AddCamera(ctx context.Context, options osbClient.Scene2dAddCameraOptions) (*osbtk.Scene2d, *http.Response, error) {
 	body := osbtk.NewScene2dAddCameraRequest(options.Camera, options.Scene)
 	return c.api().AddCamera(ctx).Scene2dAddCameraRequest(*body).Execute()
 }
@@ -46,7 +46,7 @@ func (c scene2dBase) AddCamera(ctx context.Context, options osbClient.Scene2dAdd
 // options: A `Scene2d.addChild` request: append a node to a scene's root.
 //
 // returns: The updated scene
-func (c scene2dBase) AddChild(ctx context.Context, options osbClient.Scene2dAddChildOptions) (*osbtk.Scene2dInput, *http.Response, error) {
+func (c scene2dBase) AddChild(ctx context.Context, options osbClient.Scene2dAddChildOptions) (*osbtk.Scene2d, *http.Response, error) {
 	body := osbtk.NewScene2dAddChildRequest(options.Child, options.Scene)
 	return c.api().AddChild(ctx).Scene2dAddChildRequest(*body).Execute()
 }
@@ -57,7 +57,7 @@ func (c scene2dBase) AddChild(ctx context.Context, options osbClient.Scene2dAddC
 // options: Wire request for `Scene2d.addTimeline` with its payload fields.
 //
 // returns: The scene with the timeline added
-func (c scene2dBase) AddTimeline(ctx context.Context, options osbClient.Scene2dAddTimelineOptions) (*osbtk.Scene2dInput, *http.Response, error) {
+func (c scene2dBase) AddTimeline(ctx context.Context, options osbClient.Scene2dAddTimelineOptions) (*osbtk.Scene2d, *http.Response, error) {
 	body := osbtk.NewScene2dAddTimelineRequest(options.Scene, options.Timeline)
 	return c.api().AddTimeline(ctx).Scene2dAddTimelineRequest(*body).Execute()
 }
@@ -67,7 +67,7 @@ func (c scene2dBase) AddTimeline(ctx context.Context, options osbClient.Scene2dA
 // ctx: The request context.
 //
 // returns: A new 2D camera value
-func (c scene2dBase) CreateCamera(ctx context.Context) (*osbtk.Camera2dInput, *http.Response, error) {
+func (c scene2dBase) CreateCamera(ctx context.Context) (*osbtk.Camera2d, *http.Response, error) {
 	return c.api().CreateCamera(ctx).Execute()
 }
 
@@ -77,7 +77,7 @@ func (c scene2dBase) CreateCamera(ctx context.Context) (*osbtk.Camera2dInput, *h
 // options: A `Scene2d.createNode` request: an empty group node.
 //
 // returns: A new group node
-func (c scene2dBase) CreateNode(ctx context.Context, options osbClient.Scene2dCreateNodeOptions) (*osbtk.Node2dInput, *http.Response, error) {
+func (c scene2dBase) CreateNode(ctx context.Context, options osbClient.Scene2dCreateNodeOptions) (*osbtk.Node2d, *http.Response, error) {
 	body := osbtk.NewScene2dCreateNodeRequest()
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)

@@ -15,9 +15,9 @@ from pydantic import validate_call, Field, StrictFloat, StrictStr, StrictInt
 from typing import Any, Dict, List, Optional, Tuple, Union
 from typing_extensions import Annotated
 
+from osbtk.models.node2d import Node2d
 from osbtk.models.node2d_add_child_request import Node2dAddChildRequest
 from osbtk.models.node2d_create_request import Node2dCreateRequest
-from osbtk.models.node2d_input import Node2dInput
 from osbtk.models.node2d_time_range_request import Node2dTimeRangeRequest
 from osbtk.models.time_range_result import TimeRangeResult
 
@@ -55,7 +55,7 @@ class Node2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node2dInput:
+    ) -> Node2d:
         """Append a child node to a 2D group node and return the updated node.
 
         Append a child node to a 2D group node and return the updated node.
@@ -93,7 +93,7 @@ class Node2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -122,7 +122,7 @@ class Node2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node2dInput]:
+    ) -> ApiResponse[Node2d]:
         """Append a child node to a 2D group node and return the updated node.
 
         Append a child node to a 2D group node and return the updated node.
@@ -160,7 +160,7 @@ class Node2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -227,7 +227,7 @@ class Node2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -328,7 +328,7 @@ class Node2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> Node2dInput:
+    ) -> Node2d:
         """Create an empty 2D group node with an optional name and layer.
 
         Create an empty 2D group node with an optional name and layer.
@@ -366,7 +366,7 @@ class Node2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -395,7 +395,7 @@ class Node2dAPI:
         _content_type: Optional[StrictStr] = None,
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
-    ) -> ApiResponse[Node2dInput]:
+    ) -> ApiResponse[Node2d]:
         """Create an empty 2D group node with an optional name and layer.
 
         Create an empty 2D group node with an optional name and layer.
@@ -433,7 +433,7 @@ class Node2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,
@@ -500,7 +500,7 @@ class Node2dAPI:
         )
 
         _response_types_map: Dict[str, Optional[str]] = {
-            '200': "Node2dInput",
+            '200': "Node2d",
         }
         response_data = self.api_client.call_api(
             *_param,

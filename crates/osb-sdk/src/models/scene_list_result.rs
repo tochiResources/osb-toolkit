@@ -19,12 +19,12 @@ pub struct SceneListResult {
     pub count: i32,
     /// The scenes.
     #[serde(rename = "scenes")]
-    pub scenes: Vec<models::SceneInput>,
+    pub scenes: Vec<models::Scene>,
 }
 
 impl SceneListResult {
     /// A list of scenes stored in the generator runtime or a world.
-    pub fn new(count: i32, scenes: Vec<models::SceneInput>) -> SceneListResult {
+    pub fn new(count: i32, scenes: Vec<models::Scene>) -> SceneListResult {
         SceneListResult { count, scenes }
     }
 }

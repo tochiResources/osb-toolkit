@@ -7,8 +7,8 @@
 
 use crate::error::Error;
 use crate::models::{
-    Beatmap, ControlPoint, FftResult, Handle, LayerHandle, Node3dInput, OsbLayer, OsbLoopType,
-    OsbOrigin, SceneCameraValue, SceneInput, Vector2,
+    Beatmap, ControlPoint, FftResult, Handle, LayerHandle, Node3d, OsbLayer, OsbLoopType,
+    OsbOrigin, Scene, SceneCameraValue, Vector2,
 };
 use crate::runtime::{IntoLayerLookup, Runtime};
 
@@ -116,13 +116,13 @@ impl Generator {
     }
 
     /// Finds a generated line node by index or name.
-    pub fn get_line<L: IntoObjectLookup>(&mut self, key: L) -> Result<Node3dInput, Error> {
+    pub fn get_line<L: IntoObjectLookup>(&mut self, key: L) -> Result<Node3d, Error> {
         self.sb
             .call(Self::object_request("getLine", key.into_object_lookup()))
     }
 
     /// Finds a generated triangle node by index or name.
-    pub fn get_triangle<L: IntoObjectLookup>(&mut self, key: L) -> Result<Node3dInput, Error> {
+    pub fn get_triangle<L: IntoObjectLookup>(&mut self, key: L) -> Result<Node3d, Error> {
         self.sb.call(Self::object_request(
             "getTriangle",
             key.into_object_lookup(),
@@ -130,13 +130,13 @@ impl Generator {
     }
 
     /// Finds a generated mesh node by index or name.
-    pub fn get_mesh<L: IntoObjectLookup>(&mut self, key: L) -> Result<Node3dInput, Error> {
+    pub fn get_mesh<L: IntoObjectLookup>(&mut self, key: L) -> Result<Node3d, Error> {
         self.sb
             .call(Self::object_request("getMesh", key.into_object_lookup()))
     }
 
     /// Finds a generator scene by index or name.
-    pub fn get_scene<L: IntoObjectLookup>(&mut self, key: L) -> Result<SceneInput, Error> {
+    pub fn get_scene<L: IntoObjectLookup>(&mut self, key: L) -> Result<Scene, Error> {
         self.sb
             .call(Self::object_request("getScene", key.into_object_lookup()))
     }

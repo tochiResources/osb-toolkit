@@ -20,7 +20,7 @@ import json
 from pydantic import BaseModel, ConfigDict, Field
 from typing import Any, ClassVar, Dict, List
 from typing_extensions import Annotated
-from osbtk.models.scene_input import SceneInput
+from osbtk.models.scene import Scene
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -30,7 +30,7 @@ class SceneListResult(BaseModel):
     A list of scenes stored in the generator runtime or a world.
     """ # noqa: E501
     count: Annotated[int, Field(strict=True, ge=0)] = Field(description="The scene count.")
-    scenes: List[SceneInput] = Field(description="The scenes.")
+    scenes: List[Scene] = Field(description="The scenes.")
     __properties: ClassVar[List[str]] = ["count", "scenes"]
 
     model_config = ConfigDict(
@@ -91,7 +91,7 @@ class SceneListResult(BaseModel):
 
         _obj = cls.model_validate({
             "count": obj.get("count"),
-            "scenes": [SceneInput.from_dict(_item) for _item in obj["scenes"]] if obj.get("scenes") is not None else None
+            "scenes": [Scene.from_dict(_item) for _item in obj["scenes"]] if obj.get("scenes") is not None else None
         })
         return _obj
 

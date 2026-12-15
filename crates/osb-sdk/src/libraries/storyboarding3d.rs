@@ -3,7 +3,7 @@
 //! helpers, so the 3D API is exposed alongside `Storyboarding`.
 
 use crate::error::Error;
-use crate::models::Scene3dInput;
+use crate::models::Scene3d;
 
 /// `.osu`/`.osb` parsing, re-exported from the storyboarding library.
 pub use super::storyboarding::{parse_osb, parse_osu};
@@ -21,6 +21,6 @@ pub mod helpers {
 }
 
 /// Bakes a 3D scene into a 2D storyboard (`Scene3d.generate`).
-pub fn generate_scene3d(scene: Scene3dInput) -> Result<crate::models::BakedStoryboard, Error> {
+pub fn generate_scene3d(scene: Scene3d) -> Result<crate::models::BakedStoryboard, Error> {
     crate::Client::generate_scene3d(scene)
 }

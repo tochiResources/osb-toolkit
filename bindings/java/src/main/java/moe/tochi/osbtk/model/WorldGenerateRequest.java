@@ -21,8 +21,8 @@ import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
 import java.util.Arrays;
-import moe.tochi.osbtk.model.BakeOptionsInput;
-import moe.tochi.osbtk.model.WorldInput;
+import moe.tochi.osbtk.model.BakeOptions;
+import moe.tochi.osbtk.model.World;
 
 import com.google.gson.Gson;
 import com.google.gson.GsonBuilder;
@@ -56,17 +56,17 @@ public class WorldGenerateRequest {
   public static final String SERIALIZED_NAME_OPTIONS = "options";
   @SerializedName(SERIALIZED_NAME_OPTIONS)
   @javax.annotation.Nullable
-  private BakeOptionsInput options;
+  private BakeOptions options;
 
   public static final String SERIALIZED_NAME_WORLD = "world";
   @SerializedName(SERIALIZED_NAME_WORLD)
   @javax.annotation.Nonnull
-  private WorldInput world;
+  private World world;
 
   public WorldGenerateRequest() {
   }
 
-  public WorldGenerateRequest options(@javax.annotation.Nullable BakeOptionsInput options) {
+  public WorldGenerateRequest options(@javax.annotation.Nullable BakeOptions options) {
     this.options = options;
     return this;
   }
@@ -76,16 +76,16 @@ public class WorldGenerateRequest {
    * @return options
    */
   @javax.annotation.Nullable
-  public BakeOptionsInput getOptions() {
+  public BakeOptions getOptions() {
     return options;
   }
 
-  public void setOptions(@javax.annotation.Nullable BakeOptionsInput options) {
+  public void setOptions(@javax.annotation.Nullable BakeOptions options) {
     this.options = options;
   }
 
 
-  public WorldGenerateRequest world(@javax.annotation.Nonnull WorldInput world) {
+  public WorldGenerateRequest world(@javax.annotation.Nonnull World world) {
     this.world = world;
     return this;
   }
@@ -95,11 +95,11 @@ public class WorldGenerateRequest {
    * @return world
    */
   @javax.annotation.Nonnull
-  public WorldInput getWorld() {
+  public World getWorld() {
     return world;
   }
 
-  public void setWorld(@javax.annotation.Nonnull WorldInput world) {
+  public void setWorld(@javax.annotation.Nonnull World world) {
     this.world = world;
   }
 
@@ -183,10 +183,10 @@ public class WorldGenerateRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       // validate the optional field `options`
       if (jsonObj.get("options") != null && !jsonObj.get("options").isJsonNull()) {
-        BakeOptionsInput.validateJsonElement(jsonObj.get("options"));
+        BakeOptions.validateJsonElement(jsonObj.get("options"));
       }
       // validate the required field `world`
-      WorldInput.validateJsonElement(jsonObj.get("world"));
+      World.validateJsonElement(jsonObj.get("world"));
   }
 
   public static class CustomTypeAdapterFactory implements TypeAdapterFactory {

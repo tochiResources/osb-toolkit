@@ -64,19 +64,18 @@ pub use model::{
     SpriteState, SpritesResult,
 };
 pub use object3d::{
-    AutoFlipSettingsInput, AxisAnchorInput, BillboardKindInput, Camera3dState,
-    GeneratedSpriteOutput, GlyphAtlasInput, GlyphInput, LegacyAxisInput, LoopDetectRequest,
-    LoopDetectResult, LoopDetectionOutput, LoopSampleInput, ObjParseOptionsInput,
-    OrientationResolveRequest, ParseBytesRequest, ParseObjRequest, ParsedMeshResult,
-    PlacedGlyphOutput, ProjectionContextInput, ResolvedSpriteOutput, SpriteGenerateRequest,
-    SpriteManifestResult, SpriteOrientationInput, SpriteProjectionInput, SubSpriteOutput,
-    SubdivisionRequest, SubdivisionResult, TextLayoutRequest, TextLayoutResult, TextOptionsInput,
-    UpAxis,
+    AutoFlipSettings, AxisAnchor, BillboardKind, Camera3dState, GeneratedSpriteOutput, Glyph,
+    GlyphAtlas, LegacyAxis, LoopDetectRequest, LoopDetectResult, LoopDetectionOutput, LoopSample,
+    ObjParseOptions, OrientationResolveRequest, ParseBytesRequest, ParseObjRequest,
+    ParsedMeshResult, PlacedGlyphOutput, ProjectionContext, ResolvedSpriteOutput,
+    SpriteGenerateRequest, SpriteManifestResult, SpriteOrientation, SpriteProjection,
+    SubSpriteOutput, SubdivisionRequest, SubdivisionResult, TextLayoutRequest, TextLayoutResult,
+    TextOptions, UpAxis,
 };
 pub use optimize::{
-    ExportOsbRequest, ExportSettingsInput, ExportStoryboardRequest, OptimizeOptionsInput,
-    OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest, OptimizeResult,
-    OptimizeStats, OptimizeStoryboardRequest,
+    ExportOsbRequest, ExportSettings, ExportStoryboardRequest, OptimizeOptions, OptimizeOsuRequest,
+    OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest, OptimizeResult, OptimizeStats,
+    OptimizeStoryboardRequest,
 };
 pub use osb_runtime::mapset::OszManifest;
 pub use request::{
@@ -113,8 +112,9 @@ pub use scene_ops::{
     Camera3dToScreenSpaceRequest, GeneratorGroupRequest, Line2dCreateRequest, Line3dCreateRequest,
     Line3dExCreateRequest, Mesh2dCreateRequest, Mesh3dCreateRequest, Node2dAddChildRequest,
     Node2dCreateRequest, Node2dTimeRangeRequest, Node3dAddChildRequest, Node3dCreateRequest,
-    Node3dTimeRangeRequest, Object3dRotationFlipRequest, SceneCreateRequest, SceneGenerateRequest,
-    SceneInput, SceneKind, TimeRangeResult, Triangle2dCreateRequest, Triangle3dCreateRequest,
+    Node3dTimeRangeRequest, Object3dRotationFlipRequest, Scene, SceneCreateRequest,
+    SceneGenerateRequest, SceneKind, TimeRangeResult, Triangle2dCreateRequest,
+    Triangle3dCreateRequest,
 };
 pub use storyboard::{
     CommandKindStats, CommandValue, ParameterValue, SpriteCommandStats, SpriteCommandsResult,
@@ -122,30 +122,29 @@ pub use storyboard::{
     StoryboardSample, StoryboardSprite, StoryboardTrigger,
 };
 pub use storyboarding2d::{
-    Camera2dInput, Channel2d, Keyframe2d, Line2dInput, Mesh2dInput, Node2dInput,
-    Scene2dAddChildRequest, Scene2dCreateNodeRequest, Scene2dGenerateRequest, Scene2dInput,
-    Scene2dTimeRangeRequest, Scene2dTimeRangeResult, Sprite2dInput, TimelineClipInput,
-    TimelineInput, TimelineKeyInput, Transform2dInput, TransformTimeline2dInput, Triangle2dInput,
+    Camera2d, Channel2d, Keyframe2d, Line2d, Mesh2d, Node2d, Scene2d, Scene2dAddChildRequest,
+    Scene2dCreateNodeRequest, Scene2dGenerateRequest, Scene2dTimeRangeRequest,
+    Scene2dTimeRangeResult, Sprite2d, Timeline, TimelineClip, TimelineKey, Transform2d,
+    TransformTimeline2d, Triangle2d,
 };
 pub use storyboarding3d::{
-    BakeOptionsInput, BakedCommand, BakedSprite, BakedStoryboard, BakedValue, Camera3dInput,
-    Camera3dKind, CommandKind, Keyframe1, Keyframe2, Keyframe3, Keyframe4, MeshFaceInput,
-    Node3dInput, Node3dKind, Scene3dAddChildRequest, Scene3dInput, Scene3dTimeRangeRequest,
-    Scene3dTimeRangeResult, SorterType, TransformTimeline3dInput,
+    BakeOptions, BakedCommand, BakedSprite, BakedStoryboard, BakedValue, Camera3d, Camera3dKind,
+    CommandKind, Keyframe1, Keyframe2, Keyframe3, Keyframe4, MeshFace, Node3d, Node3dKind, Scene3d,
+    Scene3dAddChildRequest, Scene3dTimeRangeRequest, Scene3dTimeRangeResult, SorterType,
+    TransformTimeline3d,
 };
 pub use world::{
     ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,
     GeneratorSelectDifficultyRequest, GeneratorSelectMapsetRequest, GeneratorTimelineCreateRequest,
-    GeneratorTimelineInfoRequest, GeneratorTimelineSelectRequest, LodSampleResult, MapsetInput,
+    GeneratorTimelineInfoRequest, GeneratorTimelineSelectRequest, LodSampleResult, Mapset,
     OptionalBeatmapResult, OptionalWorldResult, Scene2dActiveCameraRequest,
     Scene2dAddCameraRequest, Scene2dAddTimelineRequest, Scene3dActiveCameraRequest,
-    Scene3dAddCameraRequest, Scene3dAddTimelineRequest, SceneListResult,
+    Scene3dAddCameraRequest, Scene3dAddTimelineRequest, SceneListResult, TimelineContext,
     TimelineContextAddCameraRequest, TimelineContextAddSceneRequest,
     TimelineContextAssignDifficultyRequest, TimelineContextAssignMapsetRequest,
-    TimelineContextCreateRequest, TimelineContextInfo, TimelineContextInput,
-    TimelineContextRequest, TimelineContextSelectDifficultyRequest,
-    TimelineContextSelectMapsetRequest, TimelineContextTimeRequest, WorldAddCameraRequest,
-    WorldAddSceneRequest, WorldAddTimelineRequest, WorldCreateRequest, WorldDistanceRequest,
-    WorldDofResult, WorldGenerateRequest, WorldInput, WorldRequest, WorldSpaceInput,
-    WorldSpaceResult, WorldTimeRequest,
+    TimelineContextCreateRequest, TimelineContextInfo, TimelineContextRequest,
+    TimelineContextSelectDifficultyRequest, TimelineContextSelectMapsetRequest,
+    TimelineContextTimeRequest, World, WorldAddCameraRequest, WorldAddSceneRequest,
+    WorldAddTimelineRequest, WorldCreateRequest, WorldDistanceRequest, WorldDofResult,
+    WorldGenerateRequest, WorldRequest, WorldSpace, WorldSpaceResult, WorldTimeRequest,
 };

@@ -28,7 +28,7 @@ import java.io.IOException;
 
 
 import moe.tochi.osbtk.model.Mesh2dCreateRequest;
-import moe.tochi.osbtk.model.Node2dInput;
+import moe.tochi.osbtk.model.Node2d;
 
 import java.lang.reflect.Type;
 import java.util.ArrayList;
@@ -146,7 +146,7 @@ public class Mesh2dAPI {
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      * @param mesh2dCreateRequest  (required)
-     * @return Node2dInput
+     * @return Node2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -155,8 +155,8 @@ public class Mesh2dAPI {
         <tr><td> 200 </td><td> A new 2D mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public Node2dInput create(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest) throws ApiException {
-        ApiResponse<Node2dInput> localVarResp = _createWithHttpInfo(mesh2dCreateRequest);
+    public Node2d create(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest) throws ApiException {
+        ApiResponse<Node2d> localVarResp = _createWithHttpInfo(mesh2dCreateRequest);
         return localVarResp.getData();
     }
 
@@ -164,7 +164,7 @@ public class Mesh2dAPI {
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      * @param mesh2dCreateRequest  (required)
-     * @return ApiResponse&lt;Node2dInput&gt;
+     * @return ApiResponse&lt;Node2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -173,9 +173,9 @@ public class Mesh2dAPI {
         <tr><td> 200 </td><td> A new 2D mesh node </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<Node2dInput> _createWithHttpInfo(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest) throws ApiException {
+    protected ApiResponse<Node2d> _createWithHttpInfo(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createValidateBeforeCall(mesh2dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Node2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -193,10 +193,10 @@ public class Mesh2dAPI {
         <tr><td> 200 </td><td> A new 2D mesh node </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAsync(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest, final ApiCallback<Node2dInput> _callback) throws ApiException {
+    public okhttp3.Call createAsync(@javax.annotation.Nonnull Mesh2dCreateRequest mesh2dCreateRequest, final ApiCallback<Node2d> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createValidateBeforeCall(mesh2dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Node2dInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<Node2d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

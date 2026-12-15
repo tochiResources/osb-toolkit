@@ -16,7 +16,7 @@ use serde::{Deserialize, Serialize};
 pub struct Scene3dActiveCameraRequest {
     /// The scene to inspect.
     #[serde(rename = "scene")]
-    pub scene: Box<models::Scene3dInput>,
+    pub scene: Box<models::Scene3d>,
     /// The query time in milliseconds (any time when omitted).
     #[serde(
         rename = "time",
@@ -29,7 +29,7 @@ pub struct Scene3dActiveCameraRequest {
 
 impl Scene3dActiveCameraRequest {
     /// Wire request for `Scene3d.activeCamera` with its payload fields.
-    pub fn new(scene: models::Scene3dInput) -> Scene3dActiveCameraRequest {
+    pub fn new(scene: models::Scene3d) -> Scene3dActiveCameraRequest {
         Scene3dActiveCameraRequest {
             scene: Box::new(scene),
             time: None,

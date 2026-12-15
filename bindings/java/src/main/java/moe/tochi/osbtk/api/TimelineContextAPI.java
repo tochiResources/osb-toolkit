@@ -28,13 +28,13 @@ import java.io.IOException;
 
 
 import moe.tochi.osbtk.model.OptionalBeatmapResult;
+import moe.tochi.osbtk.model.TimelineContext;
 import moe.tochi.osbtk.model.TimelineContextAddCameraRequest;
 import moe.tochi.osbtk.model.TimelineContextAddSceneRequest;
 import moe.tochi.osbtk.model.TimelineContextAssignDifficultyRequest;
 import moe.tochi.osbtk.model.TimelineContextAssignMapsetRequest;
 import moe.tochi.osbtk.model.TimelineContextCreateRequest;
 import moe.tochi.osbtk.model.TimelineContextInfo;
-import moe.tochi.osbtk.model.TimelineContextInput;
 import moe.tochi.osbtk.model.TimelineContextRequest;
 import moe.tochi.osbtk.model.TimelineContextSelectDifficultyRequest;
 import moe.tochi.osbtk.model.TimelineContextSelectMapsetRequest;
@@ -283,7 +283,7 @@ public class TimelineContextAPI {
      * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
      * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
      * @param timelineContextAddCameraRequest  (required)
-     * @return TimelineContextInput
+     * @return TimelineContext
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -292,8 +292,8 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the camera added </td><td>  -  </td></tr>
      </table>
      */
-    public TimelineContextInput addCamera(@javax.annotation.Nonnull TimelineContextAddCameraRequest timelineContextAddCameraRequest) throws ApiException {
-        ApiResponse<TimelineContextInput> localVarResp = _addCameraWithHttpInfo(timelineContextAddCameraRequest);
+    public TimelineContext addCamera(@javax.annotation.Nonnull TimelineContextAddCameraRequest timelineContextAddCameraRequest) throws ApiException {
+        ApiResponse<TimelineContext> localVarResp = _addCameraWithHttpInfo(timelineContextAddCameraRequest);
         return localVarResp.getData();
     }
 
@@ -301,7 +301,7 @@ public class TimelineContextAPI {
      * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
      * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
      * @param timelineContextAddCameraRequest  (required)
-     * @return ApiResponse&lt;TimelineContextInput&gt;
+     * @return ApiResponse&lt;TimelineContext&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -310,9 +310,9 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the camera added </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<TimelineContextInput> _addCameraWithHttpInfo(@javax.annotation.Nonnull TimelineContextAddCameraRequest timelineContextAddCameraRequest) throws ApiException {
+    protected ApiResponse<TimelineContext> _addCameraWithHttpInfo(@javax.annotation.Nonnull TimelineContextAddCameraRequest timelineContextAddCameraRequest) throws ApiException {
         okhttp3.Call localVarCall = addCameraValidateBeforeCall(timelineContextAddCameraRequest, null);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -330,10 +330,10 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the camera added </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addCameraAsync(@javax.annotation.Nonnull TimelineContextAddCameraRequest timelineContextAddCameraRequest, final ApiCallback<TimelineContextInput> _callback) throws ApiException {
+    public okhttp3.Call addCameraAsync(@javax.annotation.Nonnull TimelineContextAddCameraRequest timelineContextAddCameraRequest, final ApiCallback<TimelineContext> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addCameraValidateBeforeCall(timelineContextAddCameraRequest, _callback);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -410,7 +410,7 @@ public class TimelineContextAPI {
      * Add a scene to a timeline context; scenes may belong to worlds and timelines.
      * Add a scene to a timeline context; scenes may belong to worlds and timelines.
      * @param timelineContextAddSceneRequest  (required)
-     * @return TimelineContextInput
+     * @return TimelineContext
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -419,8 +419,8 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the scene added </td><td>  -  </td></tr>
      </table>
      */
-    public TimelineContextInput addScene(@javax.annotation.Nonnull TimelineContextAddSceneRequest timelineContextAddSceneRequest) throws ApiException {
-        ApiResponse<TimelineContextInput> localVarResp = _addSceneWithHttpInfo(timelineContextAddSceneRequest);
+    public TimelineContext addScene(@javax.annotation.Nonnull TimelineContextAddSceneRequest timelineContextAddSceneRequest) throws ApiException {
+        ApiResponse<TimelineContext> localVarResp = _addSceneWithHttpInfo(timelineContextAddSceneRequest);
         return localVarResp.getData();
     }
 
@@ -428,7 +428,7 @@ public class TimelineContextAPI {
      * Add a scene to a timeline context; scenes may belong to worlds and timelines.
      * Add a scene to a timeline context; scenes may belong to worlds and timelines.
      * @param timelineContextAddSceneRequest  (required)
-     * @return ApiResponse&lt;TimelineContextInput&gt;
+     * @return ApiResponse&lt;TimelineContext&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -437,9 +437,9 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the scene added </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<TimelineContextInput> _addSceneWithHttpInfo(@javax.annotation.Nonnull TimelineContextAddSceneRequest timelineContextAddSceneRequest) throws ApiException {
+    protected ApiResponse<TimelineContext> _addSceneWithHttpInfo(@javax.annotation.Nonnull TimelineContextAddSceneRequest timelineContextAddSceneRequest) throws ApiException {
         okhttp3.Call localVarCall = addSceneValidateBeforeCall(timelineContextAddSceneRequest, null);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -457,10 +457,10 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the scene added </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call addSceneAsync(@javax.annotation.Nonnull TimelineContextAddSceneRequest timelineContextAddSceneRequest, final ApiCallback<TimelineContextInput> _callback) throws ApiException {
+    public okhttp3.Call addSceneAsync(@javax.annotation.Nonnull TimelineContextAddSceneRequest timelineContextAddSceneRequest, final ApiCallback<TimelineContext> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = addSceneValidateBeforeCall(timelineContextAddSceneRequest, _callback);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -537,7 +537,7 @@ public class TimelineContextAPI {
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      * @param timelineContextAssignDifficultyRequest  (required)
-     * @return TimelineContextInput
+     * @return TimelineContext
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -546,8 +546,8 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the difficulty assigned </td><td>  -  </td></tr>
      </table>
      */
-    public TimelineContextInput assignDifficulty(@javax.annotation.Nonnull TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest) throws ApiException {
-        ApiResponse<TimelineContextInput> localVarResp = _assignDifficultyWithHttpInfo(timelineContextAssignDifficultyRequest);
+    public TimelineContext assignDifficulty(@javax.annotation.Nonnull TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest) throws ApiException {
+        ApiResponse<TimelineContext> localVarResp = _assignDifficultyWithHttpInfo(timelineContextAssignDifficultyRequest);
         return localVarResp.getData();
     }
 
@@ -555,7 +555,7 @@ public class TimelineContextAPI {
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      * @param timelineContextAssignDifficultyRequest  (required)
-     * @return ApiResponse&lt;TimelineContextInput&gt;
+     * @return ApiResponse&lt;TimelineContext&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -564,9 +564,9 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the difficulty assigned </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<TimelineContextInput> _assignDifficultyWithHttpInfo(@javax.annotation.Nonnull TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest) throws ApiException {
+    protected ApiResponse<TimelineContext> _assignDifficultyWithHttpInfo(@javax.annotation.Nonnull TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest) throws ApiException {
         okhttp3.Call localVarCall = assignDifficultyValidateBeforeCall(timelineContextAssignDifficultyRequest, null);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -584,10 +584,10 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the difficulty assigned </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call assignDifficultyAsync(@javax.annotation.Nonnull TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest, final ApiCallback<TimelineContextInput> _callback) throws ApiException {
+    public okhttp3.Call assignDifficultyAsync(@javax.annotation.Nonnull TimelineContextAssignDifficultyRequest timelineContextAssignDifficultyRequest, final ApiCallback<TimelineContext> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = assignDifficultyValidateBeforeCall(timelineContextAssignDifficultyRequest, _callback);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -664,7 +664,7 @@ public class TimelineContextAPI {
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      * @param timelineContextAssignMapsetRequest  (required)
-     * @return TimelineContextInput
+     * @return TimelineContext
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -673,8 +673,8 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the mapset assigned </td><td>  -  </td></tr>
      </table>
      */
-    public TimelineContextInput assignMapset(@javax.annotation.Nonnull TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest) throws ApiException {
-        ApiResponse<TimelineContextInput> localVarResp = _assignMapsetWithHttpInfo(timelineContextAssignMapsetRequest);
+    public TimelineContext assignMapset(@javax.annotation.Nonnull TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest) throws ApiException {
+        ApiResponse<TimelineContext> localVarResp = _assignMapsetWithHttpInfo(timelineContextAssignMapsetRequest);
         return localVarResp.getData();
     }
 
@@ -682,7 +682,7 @@ public class TimelineContextAPI {
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      * @param timelineContextAssignMapsetRequest  (required)
-     * @return ApiResponse&lt;TimelineContextInput&gt;
+     * @return ApiResponse&lt;TimelineContext&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -691,9 +691,9 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the mapset assigned </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<TimelineContextInput> _assignMapsetWithHttpInfo(@javax.annotation.Nonnull TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest) throws ApiException {
+    protected ApiResponse<TimelineContext> _assignMapsetWithHttpInfo(@javax.annotation.Nonnull TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest) throws ApiException {
         okhttp3.Call localVarCall = assignMapsetValidateBeforeCall(timelineContextAssignMapsetRequest, null);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -711,10 +711,10 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the mapset assigned </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call assignMapsetAsync(@javax.annotation.Nonnull TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest, final ApiCallback<TimelineContextInput> _callback) throws ApiException {
+    public okhttp3.Call assignMapsetAsync(@javax.annotation.Nonnull TimelineContextAssignMapsetRequest timelineContextAssignMapsetRequest, final ApiCallback<TimelineContext> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = assignMapsetValidateBeforeCall(timelineContextAssignMapsetRequest, _callback);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -918,7 +918,7 @@ public class TimelineContextAPI {
      * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
      * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
      * @param timelineContextCreateRequest  (required)
-     * @return TimelineContextInput
+     * @return TimelineContext
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -927,8 +927,8 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The new timeline context </td><td>  -  </td></tr>
      </table>
      */
-    public TimelineContextInput create(@javax.annotation.Nonnull TimelineContextCreateRequest timelineContextCreateRequest) throws ApiException {
-        ApiResponse<TimelineContextInput> localVarResp = _createWithHttpInfo(timelineContextCreateRequest);
+    public TimelineContext create(@javax.annotation.Nonnull TimelineContextCreateRequest timelineContextCreateRequest) throws ApiException {
+        ApiResponse<TimelineContext> localVarResp = _createWithHttpInfo(timelineContextCreateRequest);
         return localVarResp.getData();
     }
 
@@ -936,7 +936,7 @@ public class TimelineContextAPI {
      * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
      * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
      * @param timelineContextCreateRequest  (required)
-     * @return ApiResponse&lt;TimelineContextInput&gt;
+     * @return ApiResponse&lt;TimelineContext&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -945,9 +945,9 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The new timeline context </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<TimelineContextInput> _createWithHttpInfo(@javax.annotation.Nonnull TimelineContextCreateRequest timelineContextCreateRequest) throws ApiException {
+    protected ApiResponse<TimelineContext> _createWithHttpInfo(@javax.annotation.Nonnull TimelineContextCreateRequest timelineContextCreateRequest) throws ApiException {
         okhttp3.Call localVarCall = createValidateBeforeCall(timelineContextCreateRequest, null);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -965,10 +965,10 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The new timeline context </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call createAsync(@javax.annotation.Nonnull TimelineContextCreateRequest timelineContextCreateRequest, final ApiCallback<TimelineContextInput> _callback) throws ApiException {
+    public okhttp3.Call createAsync(@javax.annotation.Nonnull TimelineContextCreateRequest timelineContextCreateRequest, final ApiCallback<TimelineContext> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = createValidateBeforeCall(timelineContextCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1045,7 +1045,7 @@ public class TimelineContextAPI {
      * Switch a timeline&#39;s active .osu difficulty by name.
      * Switch a timeline&#39;s active .osu difficulty by name.
      * @param timelineContextSelectDifficultyRequest  (required)
-     * @return TimelineContextInput
+     * @return TimelineContext
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1054,8 +1054,8 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the difficulty selected </td><td>  -  </td></tr>
      </table>
      */
-    public TimelineContextInput selectDifficulty(@javax.annotation.Nonnull TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest) throws ApiException {
-        ApiResponse<TimelineContextInput> localVarResp = _selectDifficultyWithHttpInfo(timelineContextSelectDifficultyRequest);
+    public TimelineContext selectDifficulty(@javax.annotation.Nonnull TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest) throws ApiException {
+        ApiResponse<TimelineContext> localVarResp = _selectDifficultyWithHttpInfo(timelineContextSelectDifficultyRequest);
         return localVarResp.getData();
     }
 
@@ -1063,7 +1063,7 @@ public class TimelineContextAPI {
      * Switch a timeline&#39;s active .osu difficulty by name.
      * Switch a timeline&#39;s active .osu difficulty by name.
      * @param timelineContextSelectDifficultyRequest  (required)
-     * @return ApiResponse&lt;TimelineContextInput&gt;
+     * @return ApiResponse&lt;TimelineContext&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1072,9 +1072,9 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the difficulty selected </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<TimelineContextInput> _selectDifficultyWithHttpInfo(@javax.annotation.Nonnull TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest) throws ApiException {
+    protected ApiResponse<TimelineContext> _selectDifficultyWithHttpInfo(@javax.annotation.Nonnull TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest) throws ApiException {
         okhttp3.Call localVarCall = selectDifficultyValidateBeforeCall(timelineContextSelectDifficultyRequest, null);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -1092,10 +1092,10 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the difficulty selected </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call selectDifficultyAsync(@javax.annotation.Nonnull TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest, final ApiCallback<TimelineContextInput> _callback) throws ApiException {
+    public okhttp3.Call selectDifficultyAsync(@javax.annotation.Nonnull TimelineContextSelectDifficultyRequest timelineContextSelectDifficultyRequest, final ApiCallback<TimelineContext> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = selectDifficultyValidateBeforeCall(timelineContextSelectDifficultyRequest, _callback);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1172,7 +1172,7 @@ public class TimelineContextAPI {
      * Switch a timeline&#39;s active mapset by name.
      * Switch a timeline&#39;s active mapset by name.
      * @param timelineContextSelectMapsetRequest  (required)
-     * @return TimelineContextInput
+     * @return TimelineContext
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1181,8 +1181,8 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the mapset selected </td><td>  -  </td></tr>
      </table>
      */
-    public TimelineContextInput selectMapset(@javax.annotation.Nonnull TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest) throws ApiException {
-        ApiResponse<TimelineContextInput> localVarResp = _selectMapsetWithHttpInfo(timelineContextSelectMapsetRequest);
+    public TimelineContext selectMapset(@javax.annotation.Nonnull TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest) throws ApiException {
+        ApiResponse<TimelineContext> localVarResp = _selectMapsetWithHttpInfo(timelineContextSelectMapsetRequest);
         return localVarResp.getData();
     }
 
@@ -1190,7 +1190,7 @@ public class TimelineContextAPI {
      * Switch a timeline&#39;s active mapset by name.
      * Switch a timeline&#39;s active mapset by name.
      * @param timelineContextSelectMapsetRequest  (required)
-     * @return ApiResponse&lt;TimelineContextInput&gt;
+     * @return ApiResponse&lt;TimelineContext&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
      <table border="1">
@@ -1199,9 +1199,9 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the mapset selected </td><td>  -  </td></tr>
      </table>
      */
-    protected ApiResponse<TimelineContextInput> _selectMapsetWithHttpInfo(@javax.annotation.Nonnull TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest) throws ApiException {
+    protected ApiResponse<TimelineContext> _selectMapsetWithHttpInfo(@javax.annotation.Nonnull TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest) throws ApiException {
         okhttp3.Call localVarCall = selectMapsetValidateBeforeCall(timelineContextSelectMapsetRequest, null);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         return localVarApiClient.execute(localVarCall, localVarReturnType);
     }
 
@@ -1219,10 +1219,10 @@ public class TimelineContextAPI {
         <tr><td> 200 </td><td> The timeline with the mapset selected </td><td>  -  </td></tr>
      </table>
      */
-    public okhttp3.Call selectMapsetAsync(@javax.annotation.Nonnull TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest, final ApiCallback<TimelineContextInput> _callback) throws ApiException {
+    public okhttp3.Call selectMapsetAsync(@javax.annotation.Nonnull TimelineContextSelectMapsetRequest timelineContextSelectMapsetRequest, final ApiCallback<TimelineContext> _callback) throws ApiException {
 
         okhttp3.Call localVarCall = selectMapsetValidateBeforeCall(timelineContextSelectMapsetRequest, _callback);
-        Type localVarReturnType = new TypeToken<TimelineContextInput>(){}.getType();
+        Type localVarReturnType = new TypeToken<TimelineContext>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }

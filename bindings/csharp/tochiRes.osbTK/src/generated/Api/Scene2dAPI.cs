@@ -57,8 +57,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddCameraRequest"></param>
-        /// <returns>Scene2dInput</returns>
-        Scene2dInput AddCamera(Scene2dAddCameraRequest scene2dAddCameraRequest);
+        /// <returns>Scene2d</returns>
+        Scene2d AddCamera(Scene2dAddCameraRequest scene2dAddCameraRequest);
 
         /// <summary>
         /// Add a 2D camera node to a scene and return the updated scene.
@@ -68,7 +68,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddCameraRequest"></param>
-        /// <returns>ApiResponse of Scene2dInput</returns>
+        /// <returns>ApiResponse of Scene2d</returns>
         /// <summary>
         /// Append a child node to a 2D scene and return the updated scene.
         /// </summary>
@@ -77,8 +77,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
-        /// <returns>Scene2dInput</returns>
-        Scene2dInput AddChild(Scene2dAddChildRequest scene2dAddChildRequest);
+        /// <returns>Scene2d</returns>
+        Scene2d AddChild(Scene2dAddChildRequest scene2dAddChildRequest);
 
         /// <summary>
         /// Append a child node to a 2D scene and return the updated scene.
@@ -88,7 +88,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
-        /// <returns>ApiResponse of Scene2dInput</returns>
+        /// <returns>ApiResponse of Scene2d</returns>
         /// <summary>
         /// Add a timeline context to a 2D scene and return the updated scene.
         /// </summary>
@@ -97,8 +97,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddTimelineRequest"></param>
-        /// <returns>Scene2dInput</returns>
-        Scene2dInput AddTimeline(Scene2dAddTimelineRequest scene2dAddTimelineRequest);
+        /// <returns>Scene2d</returns>
+        Scene2d AddTimeline(Scene2dAddTimelineRequest scene2dAddTimelineRequest);
 
         /// <summary>
         /// Add a timeline context to a 2D scene and return the updated scene.
@@ -108,7 +108,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddTimelineRequest"></param>
-        /// <returns>ApiResponse of Scene2dInput</returns>
+        /// <returns>ApiResponse of Scene2d</returns>
         /// <summary>
         /// Create an empty 2D camera value for a 2D scene.
         /// </summary>
@@ -116,8 +116,8 @@ namespace tochiRes.osbTK.Api
         /// Create an empty 2D camera value for a 2D scene.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>Camera2dInput</returns>
-        Camera2dInput CreateCamera();
+        /// <returns>Camera2d</returns>
+        Camera2d CreateCamera();
 
         /// <summary>
         /// Create an empty 2D camera value for a 2D scene.
@@ -126,7 +126,7 @@ namespace tochiRes.osbTK.Api
         /// Create an empty 2D camera value for a 2D scene.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>ApiResponse of Camera2dInput</returns>
+        /// <returns>ApiResponse of Camera2d</returns>
         /// <summary>
         /// Create a 2D group node for a scene with an optional layer and name.
         /// </summary>
@@ -135,8 +135,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
-        /// <returns>Node2dInput</returns>
-        Node2dInput CreateNode(Scene2dCreateNodeRequest scene2dCreateNodeRequest);
+        /// <returns>Node2d</returns>
+        Node2d CreateNode(Scene2dCreateNodeRequest scene2dCreateNodeRequest);
 
         /// <summary>
         /// Create a 2D group node for a scene with an optional layer and name.
@@ -146,7 +146,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
-        /// <returns>ApiResponse of Node2dInput</returns>
+        /// <returns>ApiResponse of Node2d</returns>
         /// <summary>
         /// Bake a 2D scene of animated nodes into a storyboard model.
         /// </summary>
@@ -227,8 +227,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddCameraRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Scene2dInput</returns>
-        System.Threading.Tasks.Task<Scene2dInput> AddCameraAsync(Scene2dAddCameraRequest scene2dAddCameraRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Scene2d</returns>
+        System.Threading.Tasks.Task<Scene2d> AddCameraAsync(Scene2dAddCameraRequest scene2dAddCameraRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a 2D camera node to a scene and return the updated scene.
@@ -239,7 +239,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddCameraRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Scene2dInput)</returns>
+        /// <returns>Task of ApiResponse (Scene2d)</returns>
         /// <summary>
         /// Append a child node to a 2D scene and return the updated scene.
         /// </summary>
@@ -249,8 +249,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Scene2dInput</returns>
-        System.Threading.Tasks.Task<Scene2dInput> AddChildAsync(Scene2dAddChildRequest scene2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Scene2d</returns>
+        System.Threading.Tasks.Task<Scene2d> AddChildAsync(Scene2dAddChildRequest scene2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Append a child node to a 2D scene and return the updated scene.
@@ -261,7 +261,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Scene2dInput)</returns>
+        /// <returns>Task of ApiResponse (Scene2d)</returns>
         /// <summary>
         /// Add a timeline context to a 2D scene and return the updated scene.
         /// </summary>
@@ -271,8 +271,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddTimelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Scene2dInput</returns>
-        System.Threading.Tasks.Task<Scene2dInput> AddTimelineAsync(Scene2dAddTimelineRequest scene2dAddTimelineRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Scene2d</returns>
+        System.Threading.Tasks.Task<Scene2d> AddTimelineAsync(Scene2dAddTimelineRequest scene2dAddTimelineRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Add a timeline context to a 2D scene and return the updated scene.
@@ -283,7 +283,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddTimelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Scene2dInput)</returns>
+        /// <returns>Task of ApiResponse (Scene2d)</returns>
         /// <summary>
         /// Create an empty 2D camera value for a 2D scene.
         /// </summary>
@@ -292,8 +292,8 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Camera2dInput</returns>
-        System.Threading.Tasks.Task<Camera2dInput> CreateCameraAsync(System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Camera2d</returns>
+        System.Threading.Tasks.Task<Camera2d> CreateCameraAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create an empty 2D camera value for a 2D scene.
@@ -303,7 +303,7 @@ namespace tochiRes.osbTK.Api
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Camera2dInput)</returns>
+        /// <returns>Task of ApiResponse (Camera2d)</returns>
         /// <summary>
         /// Create a 2D group node for a scene with an optional layer and name.
         /// </summary>
@@ -313,8 +313,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node2dInput</returns>
-        System.Threading.Tasks.Task<Node2dInput> CreateNodeAsync(Scene2dCreateNodeRequest scene2dCreateNodeRequest, System.Threading.CancellationToken cancellationToken = default);
+        /// <returns>Task of Node2d</returns>
+        System.Threading.Tasks.Task<Node2d> CreateNodeAsync(Scene2dCreateNodeRequest scene2dCreateNodeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
         /// Create a 2D group node for a scene with an optional layer and name.
@@ -325,7 +325,7 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node2dInput)</returns>
+        /// <returns>Task of ApiResponse (Node2d)</returns>
         /// <summary>
         /// Bake a 2D scene of animated nodes into a storyboard model.
         /// </summary>
@@ -705,10 +705,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddCameraRequest"></param>
-        /// <returns>Scene2dInput</returns>
-        public Scene2dInput AddCamera(Scene2dAddCameraRequest scene2dAddCameraRequest)
+        /// <returns>Scene2d</returns>
+        public Scene2d AddCamera(Scene2dAddCameraRequest scene2dAddCameraRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Scene2dInput> localVarResponse = _AddCameraWithHttpInfo(scene2dAddCameraRequest);
+            tochiRes.osbTK.Client.ApiResponse<Scene2d> localVarResponse = _AddCameraWithHttpInfo(scene2dAddCameraRequest);
             return localVarResponse.Data;
         }
 
@@ -717,8 +717,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddCameraRequest"></param>
-        /// <returns>ApiResponse of Scene2dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Scene2dInput> _AddCameraWithHttpInfo(Scene2dAddCameraRequest scene2dAddCameraRequest)
+        /// <returns>ApiResponse of Scene2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Scene2d> _AddCameraWithHttpInfo(Scene2dAddCameraRequest scene2dAddCameraRequest)
         {
             // verify the required parameter 'scene2dAddCameraRequest' is set
             if (scene2dAddCameraRequest == null)
@@ -745,7 +745,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Scene2dInput>("/bridge/Scene2d.addCamera", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Scene2d>("/bridge/Scene2d.addCamera", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -762,10 +762,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddCameraRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Scene2dInput</returns>
-        public async System.Threading.Tasks.Task<Scene2dInput> AddCameraAsync(Scene2dAddCameraRequest scene2dAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Scene2d</returns>
+        public async System.Threading.Tasks.Task<Scene2d> AddCameraAsync(Scene2dAddCameraRequest scene2dAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Scene2dInput> localVarResponse = await _AddCameraWithHttpInfoAsync(scene2dAddCameraRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Scene2d> localVarResponse = await _AddCameraWithHttpInfoAsync(scene2dAddCameraRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -775,8 +775,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddCameraRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Scene2dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene2dInput>> _AddCameraWithHttpInfoAsync(Scene2dAddCameraRequest scene2dAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Scene2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene2d>> _AddCameraWithHttpInfoAsync(Scene2dAddCameraRequest scene2dAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'scene2dAddCameraRequest' is set
             if (scene2dAddCameraRequest == null)
@@ -806,7 +806,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene2dInput>("/bridge/Scene2d.addCamera", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene2d>("/bridge/Scene2d.addCamera", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -822,10 +822,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
-        /// <returns>Scene2dInput</returns>
-        public Scene2dInput AddChild(Scene2dAddChildRequest scene2dAddChildRequest)
+        /// <returns>Scene2d</returns>
+        public Scene2d AddChild(Scene2dAddChildRequest scene2dAddChildRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Scene2dInput> localVarResponse = _AddChildWithHttpInfo(scene2dAddChildRequest);
+            tochiRes.osbTK.Client.ApiResponse<Scene2d> localVarResponse = _AddChildWithHttpInfo(scene2dAddChildRequest);
             return localVarResponse.Data;
         }
 
@@ -834,8 +834,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
-        /// <returns>ApiResponse of Scene2dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Scene2dInput> _AddChildWithHttpInfo(Scene2dAddChildRequest scene2dAddChildRequest)
+        /// <returns>ApiResponse of Scene2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Scene2d> _AddChildWithHttpInfo(Scene2dAddChildRequest scene2dAddChildRequest)
         {
             // verify the required parameter 'scene2dAddChildRequest' is set
             if (scene2dAddChildRequest == null)
@@ -862,7 +862,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Scene2dInput>("/bridge/Scene2d.addChild", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Scene2d>("/bridge/Scene2d.addChild", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -879,10 +879,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Scene2dInput</returns>
-        public async System.Threading.Tasks.Task<Scene2dInput> AddChildAsync(Scene2dAddChildRequest scene2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Scene2d</returns>
+        public async System.Threading.Tasks.Task<Scene2d> AddChildAsync(Scene2dAddChildRequest scene2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Scene2dInput> localVarResponse = await _AddChildWithHttpInfoAsync(scene2dAddChildRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Scene2d> localVarResponse = await _AddChildWithHttpInfoAsync(scene2dAddChildRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -892,8 +892,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddChildRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Scene2dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene2dInput>> _AddChildWithHttpInfoAsync(Scene2dAddChildRequest scene2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Scene2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene2d>> _AddChildWithHttpInfoAsync(Scene2dAddChildRequest scene2dAddChildRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'scene2dAddChildRequest' is set
             if (scene2dAddChildRequest == null)
@@ -923,7 +923,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene2dInput>("/bridge/Scene2d.addChild", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene2d>("/bridge/Scene2d.addChild", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -939,10 +939,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddTimelineRequest"></param>
-        /// <returns>Scene2dInput</returns>
-        public Scene2dInput AddTimeline(Scene2dAddTimelineRequest scene2dAddTimelineRequest)
+        /// <returns>Scene2d</returns>
+        public Scene2d AddTimeline(Scene2dAddTimelineRequest scene2dAddTimelineRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Scene2dInput> localVarResponse = _AddTimelineWithHttpInfo(scene2dAddTimelineRequest);
+            tochiRes.osbTK.Client.ApiResponse<Scene2d> localVarResponse = _AddTimelineWithHttpInfo(scene2dAddTimelineRequest);
             return localVarResponse.Data;
         }
 
@@ -951,8 +951,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddTimelineRequest"></param>
-        /// <returns>ApiResponse of Scene2dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Scene2dInput> _AddTimelineWithHttpInfo(Scene2dAddTimelineRequest scene2dAddTimelineRequest)
+        /// <returns>ApiResponse of Scene2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Scene2d> _AddTimelineWithHttpInfo(Scene2dAddTimelineRequest scene2dAddTimelineRequest)
         {
             // verify the required parameter 'scene2dAddTimelineRequest' is set
             if (scene2dAddTimelineRequest == null)
@@ -979,7 +979,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Scene2dInput>("/bridge/Scene2d.addTimeline", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Scene2d>("/bridge/Scene2d.addTimeline", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -996,10 +996,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddTimelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Scene2dInput</returns>
-        public async System.Threading.Tasks.Task<Scene2dInput> AddTimelineAsync(Scene2dAddTimelineRequest scene2dAddTimelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Scene2d</returns>
+        public async System.Threading.Tasks.Task<Scene2d> AddTimelineAsync(Scene2dAddTimelineRequest scene2dAddTimelineRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Scene2dInput> localVarResponse = await _AddTimelineWithHttpInfoAsync(scene2dAddTimelineRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Scene2d> localVarResponse = await _AddTimelineWithHttpInfoAsync(scene2dAddTimelineRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1009,8 +1009,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dAddTimelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Scene2dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene2dInput>> _AddTimelineWithHttpInfoAsync(Scene2dAddTimelineRequest scene2dAddTimelineRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Scene2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene2d>> _AddTimelineWithHttpInfoAsync(Scene2dAddTimelineRequest scene2dAddTimelineRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'scene2dAddTimelineRequest' is set
             if (scene2dAddTimelineRequest == null)
@@ -1040,7 +1040,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene2dInput>("/bridge/Scene2d.addTimeline", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene2d>("/bridge/Scene2d.addTimeline", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1055,10 +1055,10 @@ namespace tochiRes.osbTK.Api
         /// Create an empty 2D camera value for a 2D scene. Create an empty 2D camera value for a 2D scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>Camera2dInput</returns>
-        public Camera2dInput CreateCamera()
+        /// <returns>Camera2d</returns>
+        public Camera2d CreateCamera()
         {
-            tochiRes.osbTK.Client.ApiResponse<Camera2dInput> localVarResponse = _CreateCameraWithHttpInfo();
+            tochiRes.osbTK.Client.ApiResponse<Camera2d> localVarResponse = _CreateCameraWithHttpInfo();
             return localVarResponse.Data;
         }
 
@@ -1066,8 +1066,8 @@ namespace tochiRes.osbTK.Api
         /// Create an empty 2D camera value for a 2D scene. Create an empty 2D camera value for a 2D scene.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <returns>ApiResponse of Camera2dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Camera2dInput> _CreateCameraWithHttpInfo()
+        /// <returns>ApiResponse of Camera2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Camera2d> _CreateCameraWithHttpInfo()
         {
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
 
@@ -1088,7 +1088,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Camera2dInput>("/bridge/Scene2d.createCamera", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Camera2d>("/bridge/Scene2d.createCamera", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1104,10 +1104,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Camera2dInput</returns>
-        public async System.Threading.Tasks.Task<Camera2dInput> CreateCameraAsync(System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Camera2d</returns>
+        public async System.Threading.Tasks.Task<Camera2d> CreateCameraAsync(System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Camera2dInput> localVarResponse = await _CreateCameraWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Camera2d> localVarResponse = await _CreateCameraWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1116,8 +1116,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Camera2dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera2dInput>> _CreateCameraWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Camera2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera2d>> _CreateCameraWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
         {
 
             tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
@@ -1141,7 +1141,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera2dInput>("/bridge/Scene2d.createCamera", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera2d>("/bridge/Scene2d.createCamera", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {
@@ -1157,10 +1157,10 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
-        /// <returns>Node2dInput</returns>
-        public Node2dInput CreateNode(Scene2dCreateNodeRequest scene2dCreateNodeRequest)
+        /// <returns>Node2d</returns>
+        public Node2d CreateNode(Scene2dCreateNodeRequest scene2dCreateNodeRequest)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node2dInput> localVarResponse = _CreateNodeWithHttpInfo(scene2dCreateNodeRequest);
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = _CreateNodeWithHttpInfo(scene2dCreateNodeRequest);
             return localVarResponse.Data;
         }
 
@@ -1169,8 +1169,8 @@ namespace tochiRes.osbTK.Api
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
-        /// <returns>ApiResponse of Node2dInput</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Node2dInput> _CreateNodeWithHttpInfo(Scene2dCreateNodeRequest scene2dCreateNodeRequest)
+        /// <returns>ApiResponse of Node2d</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<Node2d> _CreateNodeWithHttpInfo(Scene2dCreateNodeRequest scene2dCreateNodeRequest)
         {
             // verify the required parameter 'scene2dCreateNodeRequest' is set
             if (scene2dCreateNodeRequest == null)
@@ -1197,7 +1197,7 @@ namespace tochiRes.osbTK.Api
 
 
             // make the HTTP request
-            var localVarResponse = this.Client.Post<Node2dInput>("/bridge/Scene2d.createNode", localVarRequestOptions, this.Configuration);
+            var localVarResponse = this.Client.Post<Node2d>("/bridge/Scene2d.createNode", localVarRequestOptions, this.Configuration);
 
             if (this.ExceptionFactory != null)
             {
@@ -1214,10 +1214,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Node2dInput</returns>
-        public async System.Threading.Tasks.Task<Node2dInput> CreateNodeAsync(Scene2dCreateNodeRequest scene2dCreateNodeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of Node2d</returns>
+        public async System.Threading.Tasks.Task<Node2d> CreateNodeAsync(Scene2dCreateNodeRequest scene2dCreateNodeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
-            tochiRes.osbTK.Client.ApiResponse<Node2dInput> localVarResponse = await _CreateNodeWithHttpInfoAsync(scene2dCreateNodeRequest, cancellationToken).ConfigureAwait(false);
+            tochiRes.osbTK.Client.ApiResponse<Node2d> localVarResponse = await _CreateNodeWithHttpInfoAsync(scene2dCreateNodeRequest, cancellationToken).ConfigureAwait(false);
             return localVarResponse.Data;
         }
 
@@ -1227,8 +1227,8 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene2dCreateNodeRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Node2dInput)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2dInput>> _CreateNodeWithHttpInfoAsync(Scene2dCreateNodeRequest scene2dCreateNodeRequest, System.Threading.CancellationToken cancellationToken = default)
+        /// <returns>Task of ApiResponse (Node2d)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Node2d>> _CreateNodeWithHttpInfoAsync(Scene2dCreateNodeRequest scene2dCreateNodeRequest, System.Threading.CancellationToken cancellationToken = default)
         {
             // verify the required parameter 'scene2dCreateNodeRequest' is set
             if (scene2dCreateNodeRequest == null)
@@ -1258,7 +1258,7 @@ namespace tochiRes.osbTK.Api
 
             // make the HTTP request
 
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2dInput>("/bridge/Scene2d.createNode", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+            var localVarResponse = await this.AsynchronousClient.PostAsync<Node2d>("/bridge/Scene2d.createNode", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
 
             if (this.ExceptionFactory != null)
             {

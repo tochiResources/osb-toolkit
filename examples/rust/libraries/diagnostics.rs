@@ -7,15 +7,15 @@
 mod helpers;
 
 use helpers::{OSB, OSU};
-use osb_sdk::osb_client::{Client, TextOptions};
+use osb_sdk::osb_client::{Client, TextRequestOptions};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let _client = Client::new();
-    let osu = osb_sdk::osb_client::Diagnostics::diagnose_osu(TextOptions {
+    let osu = osb_sdk::osb_client::Diagnostics::diagnose_osu(TextRequestOptions {
         text: OSU.to_string(),
     })?;
-    let osb = osb_sdk::osb_client::Diagnostics::diagnose_osb(TextOptions {
+    let osb = osb_sdk::osb_client::Diagnostics::diagnose_osb(TextRequestOptions {
         text: OSB.to_string(),
     })?;
 
