@@ -1,7 +1,7 @@
 # Rust SDK examples
 
 These examples use the public `osb-sdk` crate: the generated `osb_client`
-clients (`osb_sdk::osb_client::*`), the hand-written `Client`/`OsbRuntime`/`Generator`
+clients (`osb_sdk::osb_client::*`), the hand-written `Client`/`OsbRuntime`/`OsbGenerator`
 helpers, the library/helper modules and the re-exported `osb_sdk::io` surface.
 Examples are grouped by category folder, with each example in its own runnable
 file. Shared fixtures and host helpers live in

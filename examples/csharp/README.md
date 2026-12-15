@@ -142,6 +142,6 @@ aborting the example. Some operations are reported as unavailable:
   operation key (use the named `Color.Lighten`-style methods or
   `osb.Helpers` instead).
 - `Audio.getFftFrequency` on the stateless `osb.Audio` client is not exposed by
-  the stateless bridge; the runtime-bound `runtime.Audio` / `Generator`
+  the stateless bridge; the runtime-bound `runtime.Audio` / `OsbGenerator`
   variant works (see `GeneratorContext.cs`).
 - `Media.extractAudio` on a synthetic silent video has no audio stream.

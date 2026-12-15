@@ -23,7 +23,7 @@ pub mod osb_client;
 
 pub use client::Client;
 pub use error::Error;
-pub use generator::{run, Generate, Generator};
+pub use generator::{run, Generate, OsbGenerator};
 pub use libraries::{
     animations, audio, curve, diagnostics, image, image_gen, media, optimize, storyboarding,
     storyboarding3d,

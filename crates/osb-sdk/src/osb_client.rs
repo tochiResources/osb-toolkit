@@ -2,7 +2,7 @@
 //! `<X>Options` inputs, mirroring the generated osb_client clients in the other SDKs.
 //!
 //! The stateless classes wrap `crate::Client`; [`OsbRuntime`] owns a live
-//! [`crate::OsbRuntime`] and exposes the handle-bound `Generator`, `Layer`, `Group` and
+//! [`crate::OsbRuntime`] and exposes the handle-bound `OsbGenerator`, `Layer`, `Group` and
 //! `Sprite` clients.
 
 use serde_json::{json, Value};
@@ -1320,12 +1320,12 @@ impl<'a> Audio<'a> {
     }
 }
 
-/// The osb_client `Generator` client bound to a live runtime.
-pub struct Generator<'a> {
+/// The osb_client `OsbGenerator` client bound to a live runtime.
+pub struct OsbGenerator<'a> {
     sb: &'a mut crate::OsbRuntime,
 }
 
-impl<'a> Generator<'a> {
+impl<'a> OsbGenerator<'a> {
     /// Return the currently selected beatmap, or null when none is loaded.
     pub fn beatmap(&mut self) -> Result<Option<models::Beatmap>, Error> {
         self.sb.exec(json!({ "op": "Generator.beatmap" }))
@@ -1951,8 +1951,8 @@ impl OsbRuntime {
     }
 
     /// The osb_client generator client bound to this runtime.
-    pub fn generator(&mut self) -> Generator<'_> {
-        Generator {
+    pub fn generator(&mut self) -> OsbGenerator<'_> {
+        OsbGenerator {
             sb: &mut self.inner,
         }
     }

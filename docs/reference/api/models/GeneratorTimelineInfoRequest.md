@@ -1,4 +1,4 @@
-> osbClient SDK type: `GeneratorTimelineInfoOptions` ([`Generator`](../runtime/Generator.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `GeneratorTimelineInfoOptions` ([`OsbGenerator`](../runtime/OsbGenerator.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # GeneratorTimelineInfoRequest
 ## Properties

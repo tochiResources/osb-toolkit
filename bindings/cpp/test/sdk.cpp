@@ -209,9 +209,9 @@ int main() {
         return fail("media error not surfaced");
     }
 
-    class Pulse : public osbtk::sdk::Generator {
+    class Pulse : public osbtk::sdk::OsbGenerator {
     public:
-        using Generator::Generator;
+        using OsbGenerator::OsbGenerator;
         void generate() override { create_sprite("Foreground", "sb/dot.png"); }
     };
     Pulse effect(lib);

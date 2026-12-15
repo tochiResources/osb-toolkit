@@ -20,7 +20,7 @@ from osbtk.api.node2d_api import Node2dAPI
 from osbtk.api.object2d_api import Object2dAPI
 from osbtk.api.triangle2d_api import Triangle2dAPI
 from osbtk.client import (
-    Generator as GeneratorClient,
+    OsbGenerator as GeneratorClient,
     Line2d,
     Mesh2d,
     Node2d,

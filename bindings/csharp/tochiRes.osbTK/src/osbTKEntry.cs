@@ -92,8 +92,8 @@ public static partial class osb
     public static Client.Runtime.Mesh2d Mesh2d { get; } =
         new(new Mesh2dAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 
-    /// <summary>The generated OsbClient Generator client.</summary>
-    public static Client.Runtime.Generator GeneratorClient { get; } =
+    /// <summary>The generated OsbClient OsbGenerator client.</summary>
+    public static Client.Runtime.OsbGenerator GeneratorClient { get; } =
         new(new GeneratorAPI(StatelessTransport, StatelessTransport, DefaultConfiguration));
 
     /// <summary>The 2D object-value client.</summary>

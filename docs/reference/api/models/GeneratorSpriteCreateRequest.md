@@ -1,4 +1,4 @@
-> osbClient SDK type: `GeneratorSpriteCreateOptions` ([`Generator`](../runtime/Generator.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `GeneratorSpriteCreateOptions` ([`OsbGenerator`](../runtime/OsbGenerator.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # GeneratorSpriteCreateRequest
 ## Properties

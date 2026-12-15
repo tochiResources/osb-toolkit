@@ -10,7 +10,7 @@ import unittest
 from pathlib import Path
 from typing import Any
 
-from osbtk import Generator, OsbRuntime, StoryboardOptions, create_storyboard, osb
+from osbtk import OsbGenerator, OsbRuntime, StoryboardOptions, create_storyboard, osb
 from osbtk.api.easing_api import EasingAPI
 from osbtk.client import (
     Animation as OsbClientAnimation,
@@ -482,7 +482,7 @@ class SdkTests(unittest.TestCase):
             osb.media.info("does-not-exist.mp4")
 
     def test_runs_a_generator_backed_effect(self) -> None:
-        class Pulse(Generator):
+        class Pulse(OsbGenerator):
             def generate(self) -> None:
                 self.create_sprite("Foreground", "sb/dot.png", "Centre")
 
@@ -496,7 +496,7 @@ class SdkTests(unittest.TestCase):
     def test_authors_a_sprite_through_the_facade(self) -> None:
         captured = []
 
-        class Effect(Generator):
+        class Effect(OsbGenerator):
             def generate(self) -> None:
                 layer = self.get_layer("Foreground")
                 sprite = layer.create_sprite("sb/dot.png", "Centre")
@@ -518,7 +518,7 @@ class SdkTests(unittest.TestCase):
     def test_animates_and_samples_a_sprite_anchor(self) -> None:
         captured = []
 
-        class Effect(Generator):
+        class Effect(OsbGenerator):
             def generate(self) -> None:
                 layer = self.get_layer("Foreground")
                 sprite = layer.create_sprite("sb/dot.png", "Centre")
@@ -536,7 +536,7 @@ class SdkTests(unittest.TestCase):
     def test_reads_back_the_built_storyboard(self) -> None:
         captured = []
 
-        class Effect(Generator):
+        class Effect(OsbGenerator):
             def generate(self) -> None:
                 layer = self.get_layer("Foreground")
                 sprite = layer.create_sprite("sb/dot.png", "Centre")
@@ -563,7 +563,7 @@ class SdkTests(unittest.TestCase):
     def test_nests_groups_through_the_facade(self) -> None:
         captured = []
 
-        class Effect(Generator):
+        class Effect(OsbGenerator):
             def generate(self) -> None:
                 group = self.get_layer("Group")
                 group.create_sprite("sb/group.png", "Centre")
@@ -588,7 +588,7 @@ class SdkTests(unittest.TestCase):
     def test_applies_group_transforms_to_descendant_sprites(self) -> None:
         captured = []
 
-        class Effect(Generator):
+        class Effect(OsbGenerator):
             def generate(self) -> None:
                 foreground = self.get_layer("Foreground")
                 group = foreground.create_group()
@@ -827,7 +827,7 @@ class SdkTests(unittest.TestCase):
         self.assertAlmostEqual(anchor["z"], 42.0, 6)
 
     def test_exports_a_live_storyboard_model_and_round_trips(self) -> None:
-        class Rich(Generator):
+        class Rich(OsbGenerator):
             def generate(self) -> None:
                 layer = self.get_layer("Foreground")
                 dot = layer.create_sprite("sb/dot.png", "Centre", {"x": 320.0, "y": 240.0})

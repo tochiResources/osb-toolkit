@@ -54,8 +54,8 @@ type Client struct {
 	Camera3d *osbClientRuntime.Camera3d
 	// ControlPoint is the ControlPoint OsbClient.
 	ControlPoint *osbClientRuntime.ControlPoint
-	// Generator is the Generator OsbClient.
-	Generator *osbClientRuntime.Generator
+	// Generator is the OsbGenerator OsbClient.
+	Generator *osbClientRuntime.OsbGenerator
 	// Group is the Group OsbClient.
 	Group *osbClientRuntime.Group
 	// Helpers is the Helpers OsbClient.
@@ -136,7 +136,7 @@ func New() (*Client, error) {
 		Camera2d:        osbClientRuntime.NewCamera2d(api.Camera2dAPI),
 		Camera3d:        osbClientRuntime.NewCamera3d(api.Camera3dAPI),
 		ControlPoint:    osbClientRuntime.NewControlPoint(api.ControlPointAPI),
-		Generator:       osbClientRuntime.NewGenerator(api.GeneratorAPI),
+		Generator:       osbClientRuntime.NewOsbGenerator(api.GeneratorAPI),
 		Group:           osbClientRuntime.NewGroup(api.GroupAPI, api.SpriteAPI, 0),
 		Helpers:         osbClientRuntime.NewHelpers(api.HelpersAPI),
 		Line2d:          osbClientRuntime.NewLine2d(api.Line2dAPI),
@@ -208,8 +208,8 @@ type OsbRuntime struct {
 
 	// Audio is the runtime-bound Audio OsbClient.
 	Audio *osbClientRuntime.Audio
-	// Generator is the runtime-bound Generator OsbClient.
-	Generator *osbClientRuntime.Generator
+	// Generator is the runtime-bound OsbGenerator OsbClient.
+	Generator *osbClientRuntime.OsbGenerator
 
 	layers     *osbtk.LayerService
 	groups     *osbtk.GroupService
@@ -227,7 +227,7 @@ func NewOsbRuntime(width, height float64) (*OsbRuntime, error) {
 	return &OsbRuntime{
 		OsbRuntime: instance,
 		Audio:      osbClientRuntime.NewAudio(instance.Audio()),
-		Generator:  osbClientRuntime.NewGenerator(instance.Generator()),
+		Generator:  osbClientRuntime.NewOsbGenerator(instance.Generator()),
 		layers:     instance.Layer(),
 		groups:     instance.Group(),
 		sprites:    instance.Sprite(),

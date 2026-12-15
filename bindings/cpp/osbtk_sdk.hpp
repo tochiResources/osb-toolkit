@@ -2220,9 +2220,9 @@ private:
 
 /// A storyboard generator (the `StoryboardObjectGenerator` equivalent).
 /// Subclass it and override `generate`.
-class Generator {
+class OsbGenerator {
 public:
-    explicit Generator(const Library& library, double width = 640.0, double height = 480.0)
+    explicit OsbGenerator(const Library& library, double width = 640.0, double height = 480.0)
         : sb_(library, width, height) {}
 
     /// `CreateSprite`.
@@ -2269,7 +2269,7 @@ public:
     /// `Generate`: build the storyboard.
     virtual void generate() = 0;
 
-    virtual ~Generator() = default;
+    virtual ~OsbGenerator() = default;
 
 private:
     OsbRuntime sb_;

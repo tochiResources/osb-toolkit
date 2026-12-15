@@ -186,26 +186,26 @@ func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*OsbRu
 	return callback(instance)
 }
 
-// Generator is a storyboard generator (the StoryboardObjectGenerator
+// OsbGenerator is a storyboard generator (the StoryboardObjectGenerator
 // equivalent). Set Generate and call it, or use the helpers.
-type Generator struct {
+type OsbGenerator struct {
 	sb     *OsbRuntime
 	bridge bridgeFunc
 	// Generate builds the storyboard (`Generate`).
-	Generate func(*Generator)
+	Generate func(*OsbGenerator)
 }
 
-// NewGenerator creates a generator for a storyboard of the given resolution.
-func NewGenerator(width, height float64) (*Generator, error) {
+// NewOsbGenerator creates a generator for a storyboard of the given resolution.
+func NewOsbGenerator(width, height float64) (*OsbGenerator, error) {
 	instance, err := NewOsbRuntime(width, height)
 	if err != nil {
 		return nil, err
 	}
-	return &Generator{sb: instance, bridge: sbBridge(instance)}, nil
+	return &OsbGenerator{sb: instance, bridge: sbBridge(instance)}, nil
 }
 
 // GetLayer returns a layer that creates sprites/animations/samples (`GetLayer`).
-func (g *Generator) GetLayer(name string) (*Layer, error) {
+func (g *OsbGenerator) GetLayer(name string) (*Layer, error) {
 	response, err := g.bridge(map[string]any{"op": "Generator.layerHandle", "name": name})
 	if err != nil {
 		return nil, err
@@ -214,7 +214,7 @@ func (g *Generator) GetLayer(name string) (*Layer, error) {
 }
 
 // CreateSprite creates a sprite on a layer (`CreateSprite`).
-func (g *Generator) CreateSprite(layer, path string, origin OsbOrigin) (*Handle, error) {
+func (g *OsbGenerator) CreateSprite(layer, path string, origin OsbOrigin) (*Handle, error) {
 	request := CreateSpriteRequest{Path: path, Origin: origin}
 	request.SetLayer(layer)
 	handle, _, err := g.sb.Layer().CreateSprite(context.Background()).
@@ -224,7 +224,7 @@ func (g *Generator) CreateSprite(layer, path string, origin OsbOrigin) (*Handle,
 }
 
 // CreateAnimation creates an animation sprite (`CreateAnimation`).
-func (g *Generator) CreateAnimation(request CreateAnimationRequest) (*Handle, error) {
+func (g *OsbGenerator) CreateAnimation(request CreateAnimationRequest) (*Handle, error) {
 	handle, _, err := g.sb.Layer().CreateAnimation(context.Background()).
 		CreateAnimationRequest(request).
 		Execute()
@@ -232,7 +232,7 @@ func (g *Generator) CreateAnimation(request CreateAnimationRequest) (*Handle, er
 }
 
 // CreateSample adds a sound sample to a layer (`CreateSample`).
-func (g *Generator) CreateSample(layer, path string, time, volume float64) error {
+func (g *OsbGenerator) CreateSample(layer, path string, time, volume float64) error {
 	request := CreateSampleRequest{
 		Path:   path,
 		Time:   time,
@@ -246,13 +246,13 @@ func (g *Generator) CreateSample(layer, path string, time, volume float64) error
 }
 
 // GetBeatmap returns the loaded beatmap (`GetBeatmap`).
-func (g *Generator) GetBeatmap() (*Beatmap, error) {
+func (g *OsbGenerator) GetBeatmap() (*Beatmap, error) {
 	beatmap, _, err := g.sb.Generator().Beatmap(context.Background()).Execute()
 	return beatmap, err
 }
 
 // GetFft returns the FFT magnitudes of the loaded audio (`GetFft`).
-func (g *Generator) GetFft(time float64, magnitudes int32) (*FftResult, error) {
+func (g *OsbGenerator) GetFft(time float64, magnitudes int32) (*FftResult, error) {
 	result, _, err := g.sb.Audio().GetFft(context.Background()).
 		GetFftRequest(GetFftRequest{Time: time, Magnitudes: magnitudes}).
 		Execute()
@@ -260,7 +260,7 @@ func (g *Generator) GetFft(time float64, magnitudes int32) (*FftResult, error) {
 }
 
 // TimingPointAt returns the active red timing point (`GetTimingPointAt`).
-func (g *Generator) TimingPointAt(time float64) (*ControlPoint, error) {
+func (g *OsbGenerator) TimingPointAt(time float64) (*ControlPoint, error) {
 	point, _, err := g.sb.Generator().TimingPointAt(context.Background()).
 		TimeRequest(TimeRequest{Time: time}).
 		Execute()
@@ -268,7 +268,7 @@ func (g *Generator) TimingPointAt(time float64) (*ControlPoint, error) {
 }
 
 // SpriteCount returns the number of sprites on the storyboard.
-func (g *Generator) SpriteCount() (int32, error) {
+func (g *OsbGenerator) SpriteCount() (int32, error) {
 	result, _, err := g.sb.Generator().SpriteCount(context.Background()).Execute()
 	if err != nil {
 		return 0, err
@@ -277,18 +277,18 @@ func (g *Generator) SpriteCount() (int32, error) {
 }
 
 // Storyboard returns the built storyboard model (`storyboard`).
-func (g *Generator) Storyboard() (*Storyboard, error) {
+func (g *OsbGenerator) Storyboard() (*Storyboard, error) {
 	storyboard, _, err := g.sb.Generator().Storyboard(context.Background()).Execute()
 	return storyboard, err
 }
 
 // Close frees the underlying runtime.
-func (g *Generator) Close() {
+func (g *OsbGenerator) Close() {
 	g.sb.Close()
 }
 
 // RunGenerator runs a generator's Generate (effect entry point).
-func RunGenerator(g *Generator) {
+func RunGenerator(g *OsbGenerator) {
 	if g.Generate != nil {
 		g.Generate(g)
 	}

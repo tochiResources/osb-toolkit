@@ -4,7 +4,7 @@ export { Beatmap } from './Beatmap';
 export { Camera2d } from './Camera2d';
 export { Camera3d } from './Camera3d';
 export { ControlPoint } from './ControlPoint';
-export { Generator } from './Generator';
+export { OsbGenerator } from './OsbGenerator';
 export { Group } from './Group';
 export { Helpers } from './Helpers';
 export { Layer } from './Layer';

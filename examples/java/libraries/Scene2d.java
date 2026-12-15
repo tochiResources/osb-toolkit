@@ -32,7 +32,7 @@ public final class Scene2d {
                 new moe.tochi.osbtk.client.runtime.Scene2d(new Scene2dAPI(client));
         Node2dInput root = scene2d.createNode(OsbLayer.FOREGROUND, "root");
         var generator =
-                new moe.tochi.osbtk.client.runtime.Generator(new GeneratorAPI(client));
+                new moe.tochi.osbtk.client.runtime.OsbGenerator(new GeneratorAPI(client));
         Node2dInput sprite =
                 generator.createSprite(
                                 GeneratorSpriteCreateOptions.builder()

@@ -562,6 +562,8 @@ describe('generated osbClient TS/C# documentation', () => {
 });
 
 describe('generated osbClient client coverage', () => {
+  const clientClassName = (tag: string) => (tag === 'Generator' ? 'OsbGenerator' : tag);
+
   it('exposes every OpenAPI operation in both osbClient TS and C# clients', () => {
     const spec = JSON.parse(readFileSync(join(bindings, 'openapi/osbtk.openapi.json'), 'utf8'));
     const tsRoot = join(root, 'packages/sdk/src/lib/client');
@@ -583,8 +585,8 @@ describe('generated osbClient client coverage', () => {
       const separator = operation.operationId.indexOf('.');
       const tag = operation.operationId.slice(0, separator);
       const name = operation.operationId.slice(separator + 1);
-      const tsFile = tsByTag.get(tag);
-      const csFile = csByTag.get(tag);
+      const tsFile = tsByTag.get(clientClassName(tag));
+      const csFile = csByTag.get(clientClassName(tag));
       if (!tsFile) missing.push(`TS client missing tag ${tag} for ${operation.operationId}`);
       else {
         const tsSource = readFileSync(tsFile, 'utf8');
@@ -653,26 +655,26 @@ describe('generated osbClient client coverage', () => {
       const separator = operation.operationId.indexOf('.');
       const tag = operation.operationId.slice(0, separator);
       const name = operation.operationId.slice(separator + 1);
-      const pySource = pyByTag.get(tag);
+      const pySource = pyByTag.get(clientClassName(tag));
       if (!pySource) missing.push(`Python client missing tag ${tag} for ${operation.operationId}`);
       else if (!new RegExp(`\\bdef ${escapeRegExp(snakeCase(name))}\\s*\\(`).test(pySource)) {
         missing.push(`Python ${tag}.${name} missing from osbClient client`);
       }
-      const goSource = goByTag.get(tag);
+      const goSource = goByTag.get(clientClassName(tag));
       if (!goSource) missing.push(`Go client missing tag ${tag} for ${operation.operationId}`);
       else if (
         !new RegExp(`\\bfunc\\s+\\([^)]*\\)\\s+${escapeRegExp(pascal(name))}\\s*\\(`).test(goSource)
       ) {
         missing.push(`Go ${tag}.${name} missing from osbClient client`);
       }
-      const javaSource = javaByTag.get(tag);
+      const javaSource = javaByTag.get(clientClassName(tag));
       if (!javaSource) missing.push(`Java client missing tag ${tag} for ${operation.operationId}`);
       else if (
         !new RegExp(`\\bpublic\\b[^\\n]*\\b${escapeRegExp(name)}(?:Op)?\\s*\\(`).test(javaSource)
       ) {
         missing.push(`Java ${tag}.${name} missing from osbClient client`);
       }
-      const cppSource = cppByTag.get(tag);
+      const cppSource = cppByTag.get(clientClassName(tag));
       if (!cppSource) missing.push(`C++ client missing tag ${tag} for ${operation.operationId}`);
       else if (!new RegExp(`\\b${escapeRegExp(snakeCase(name))}_?\\s*\\(`).test(cppSource)) {
         missing.push(`C++ ${tag}.${name} missing from osbClient client`);

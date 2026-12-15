@@ -29,7 +29,7 @@ import {
 import {
   Audio,
   Diagnostics,
-  Generator as GeneratorClient,
+  OsbGenerator as GeneratorClient,
   Image,
   ImageGen,
   Line2d,
@@ -53,7 +53,7 @@ import { createHelpers, type Helpers } from './helpers';
 import { createIO, type IO } from './io';
 
 // The runtime SDK: the osbClient generated clients plus the conveniences OpenAPI
-// cannot express (the effect `Generator`/`OsbRuntime` lifetime scope, the typed
+// cannot express (the effect `OsbGenerator`/`OsbRuntime` lifetime scope, the typed
 // helper namespaces and the file-operations bridge). The osbClient clients are the
 // primary surface; the `interceptor` remains the only transport seam.
 export {
@@ -93,14 +93,14 @@ export {
   Sample,
   Triangle3d,
 } from '../lib/client/runtime';
-export { Generator as GeneratorClient, Helpers as HelpersClient } from '../lib/client';
+export { OsbGenerator as GeneratorClient, Helpers as HelpersClient } from '../lib/client';
 export * from '../lib/client/options';
 export * from '../lib/models';
 export type { FetchAPI } from '../lib/runtime';
 
 export {
   createStoryboard,
-  Generator,
+  OsbGenerator,
   OsbRuntime,
   run,
   type StoryboardCallback,
@@ -118,7 +118,7 @@ export interface Client {
   version(): string;
   /** The shared motion-graphics helper namespaces. */
   helpers: Helpers;
-  /** The generated osbClient Generator value/factory client. */
+  /** The generated osbClient OsbGenerator value/factory client. */
   generator: GeneratorClient;
   /** The audio library: FFT and the loaded audio. */
   audio: Audio;

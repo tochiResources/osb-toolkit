@@ -2,7 +2,7 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 
 import { root } from '../shared';
-import { optionFor, orderedProperties, readContract, sectionOf } from './shared';
+import { clientName, optionFor, orderedProperties, readContract, sectionOf } from './shared';
 import { tsPropertyType, tsResultType } from './typescript';
 
 /** Result wrappers the osbClient clients unwrap into ordinary values. */
@@ -52,7 +52,10 @@ function annotateModels(output: string, requests: Map<string, RequestUsage>): vo
     const usage = requests.get(name);
     if (usage) {
       const clients = usage.tags
-        .map(tag => `[\`${tag}\`](../${sectionOf(tag)}/${tag}.md)`)
+        .map(tag => {
+          const name = clientName(tag);
+          return `[\`${name}\`](../${sectionOf(tag)}/${name}.md)`;
+        })
         .join(', ');
       if (usage.properties === 0) {
         notes.push(
@@ -82,7 +85,10 @@ function annotateModels(output: string, requests: Map<string, RequestUsage>): vo
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([request, usage]) => {
       const clients = usage.tags
-        .map(tag => `[\`${tag}\`](../${sectionOf(tag)}/${tag}.md)`)
+        .map(tag => {
+          const name = clientName(tag);
+          return `[\`${name}\`](../${sectionOf(tag)}/${name}.md)`;
+        })
         .join(', ');
       const osbClientType = usage.properties > 0 ? `\`${usage.option}\`` : '—';
       return `| [\`${request}\`](./${request}.md) | ${osbClientType} | ${clients} |`;
@@ -132,7 +138,7 @@ struct per request and one client per tag.
 - Stateless tags (\`Core\`, \`Audio\`, \`Diagnostics\`, \`Helpers\`, \`Image\`,
   \`ImageGen\`, \`Media\`, \`Optimize\`, \`Scene3d\`) are fields on
   \`osb_client::Client\`.
-- The handle-bound \`Generator\`, \`Layer\`, \`Group\` and \`Sprite\` clients live behind
+- The handle-bound \`OsbGenerator\`, \`Layer\`, \`Group\` and \`Sprite\` clients live behind
   \`osb_client::OsbRuntime\`, which owns the hand-written \`OsbRuntime\`.
 - \`Audio::fft\` works without a runtime; \`OsbRuntime::audio()\` binds the same
   client to a runtime for \`get_fft\` and \`audio_duration\`.
@@ -232,12 +238,13 @@ export function emitOsbClientDocs(): void {
 
   for (const [tag, operations] of [...contract.operations].sort()) {
     const section = sectionOf(tag);
-    sections[section].push(tag);
+    const name = clientName(tag);
+    sections[section].push(name);
     mkdirSync(join(output, section), { recursive: true });
     const lines = [
-      `# ${tag}`,
+      `# ${name}`,
       '',
-      `The osbClient \`${tag}\` client. Its overloads take positional values from the`,
+      `The osbClient \`${name}\` client. Its overloads take positional values from the`,
       'smallest required arity upward, then the `<X>Options` form; results are',
       'unwrapped into ordinary values.',
       '',
@@ -287,17 +294,17 @@ export function emitOsbClientDocs(): void {
       }
     }
 
-    writeFileSync(join(output, section, `${tag}.md`), `${lines.join('\n').trimEnd()}\n`, 'utf8');
+    writeFileSync(join(output, section, `${name}.md`), `${lines.join('\n').trimEnd()}\n`, 'utf8');
   }
 
   if (existsSync(join(output, 'models'))) annotateModels(output, requests);
   writeFileSync(join(output, 'rust.md'), rustDoc, 'utf8');
   writeFileSync(join(output, 'cpp.md'), cppDoc, 'utf8');
 
-  const list = (names: string[]) =>
+  const list = (names: string[], section: 'runtime' | 'core' | 'libraries') =>
     names
       .sort()
-      .map(name => `- [${name}](./${sectionOf(name)}/${name}.md)`)
+      .map(name => `- [${name}](./${section}/${name}.md)`)
       .join('\n');
 
   writeFileSync(
@@ -318,15 +325,15 @@ export function emitOsbClientDocs(): void {
       '',
       '## Runtime',
       '',
-      list(sections.runtime),
+      list(sections.runtime, 'runtime'),
       '',
       '## Core',
       '',
-      list(sections.core),
+      list(sections.core, 'core'),
       '',
       '## Libraries',
       '',
-      list(sections.libraries),
+      list(sections.libraries, 'libraries'),
       '',
       '## osbClient mapping',
       '',

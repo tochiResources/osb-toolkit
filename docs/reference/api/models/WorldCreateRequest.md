@@ -1,4 +1,4 @@
-> osbClient SDK type: `WorldCreateOptions` ([`World`](../runtime/World.md), [`Generator`](../runtime/Generator.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `WorldCreateOptions` ([`World`](../runtime/World.md), [`OsbGenerator`](../runtime/OsbGenerator.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # WorldCreateRequest
 ## Properties

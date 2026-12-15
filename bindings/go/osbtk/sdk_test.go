@@ -198,7 +198,7 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 }
 
 func TestCubicBezierCommandEasings(t *testing.T) {
-	generator, err := NewGenerator(640, 480)
+	generator, err := NewOsbGenerator(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -238,7 +238,7 @@ func TestCubicBezierCommandEasings(t *testing.T) {
 }
 
 func TestGroups(t *testing.T) {
-	generator, err := NewGenerator(640, 480)
+	generator, err := NewOsbGenerator(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -394,13 +394,13 @@ func TestCurve(t *testing.T) {
 }
 
 func TestGenerator(t *testing.T) {
-	generator, err := NewGenerator(640, 480)
+	generator, err := NewOsbGenerator(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
 	defer generator.Close()
 
-	generator.Generate = func(g *Generator) {
+	generator.Generate = func(g *OsbGenerator) {
 		if _, err := g.CreateSprite("Foreground", "sb/dot.png", OSBORIGIN_CENTRE); err != nil {
 			t.Fatal(err)
 		}
@@ -417,7 +417,7 @@ func TestGenerator(t *testing.T) {
 }
 
 func TestReadsBackStoryboard(t *testing.T) {
-	generator, err := NewGenerator(640, 480)
+	generator, err := NewOsbGenerator(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}
@@ -475,7 +475,7 @@ func TestOriginVectorAndScreenBounds(t *testing.T) {
 }
 
 func TestSpriteFacade(t *testing.T) {
-	generator, err := NewGenerator(640, 480)
+	generator, err := NewOsbGenerator(640, 480)
 	if err != nil {
 		t.Fatal(err)
 	}

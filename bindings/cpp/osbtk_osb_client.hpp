@@ -10528,15 +10528,15 @@ private:
     sdk::Scene3d::Helpers impl_;
 };
 
-/// The osb_client `Generator` client bound to a live runtime.
-class Generator {
+/// The osb_client `OsbGenerator` client bound to a live runtime.
+class OsbGenerator {
 public:
     /// Binds the generator client to a stateless library and a live runtime.
-    explicit Generator(const Library& library, sdk::OsbRuntime& sb)
+    explicit OsbGenerator(const Library& library, sdk::OsbRuntime& sb)
         : library_(&library), sb_(&sb) {}
 
     /// Binds the generator client to a live runtime only.
-    explicit Generator(sdk::OsbRuntime& sb) : library_(nullptr), sb_(&sb) {}
+    explicit OsbGenerator(sdk::OsbRuntime& sb) : library_(nullptr), sb_(&sb) {}
 
     /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
     Json active_context(const GeneratorTimelineInfoOptions& options) {
@@ -11338,7 +11338,7 @@ public:
         : library_(&library), native_(library, width, height) {}
 
     /// The osb_client generator client bound to this runtime.
-    Generator generator() { return Generator(*library_, native_); }
+    OsbGenerator generator() { return OsbGenerator(*library_, native_); }
 
     /// The osb_client audio client bound to this runtime.
     Audio audio() { return Audio(*library_, native_); }

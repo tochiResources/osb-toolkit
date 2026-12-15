@@ -623,12 +623,12 @@ function emitOsbRuntimeClass(tag: string, operations: Operation[], contract: Con
     .map(op => rustOsbRuntimeMethod(tag, op, optionFor(contract, op)))
     .join('\n\n');
   if (tag === 'Generator') {
-    return `/// The osb_client \`Generator\` client bound to a live runtime.
-pub struct Generator<'a> {
+    return `/// The osb_client \`OsbGenerator\` client bound to a live runtime.
+pub struct OsbGenerator<'a> {
     sb: &'a mut crate::OsbRuntime,
 }
 
-impl<'a> Generator<'a> {
+impl<'a> OsbGenerator<'a> {
 ${methods}
 }`;
   }
@@ -733,7 +733,7 @@ export function emitRustOsbClient(): void {
 //! \`<X>Options\` inputs, mirroring the generated osb_client clients in the other SDKs.
 //!
 //! The stateless classes wrap \`crate::Client\`; [\`OsbRuntime\`] owns a live
-//! [\`crate::OsbRuntime\`] and exposes the handle-bound \`Generator\`, \`Layer\`, \`Group\` and
+//! [\`crate::OsbRuntime\`] and exposes the handle-bound \`OsbGenerator\`, \`Layer\`, \`Group\` and
 //! \`Sprite\` clients.
 
 use serde_json::{json, Value};
@@ -769,8 +769,8 @@ impl OsbRuntime {
     }
 
     /// The osb_client generator client bound to this runtime.
-    pub fn generator(&mut self) -> Generator<'_> {
-        Generator {
+    pub fn generator(&mut self) -> OsbGenerator<'_> {
+        OsbGenerator {
             sb: &mut self.inner,
         }
     }

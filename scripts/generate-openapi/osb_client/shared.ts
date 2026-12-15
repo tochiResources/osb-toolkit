@@ -228,6 +228,11 @@ export function pascal(name: string): string {
   return name.charAt(0).toUpperCase() + name.slice(1);
 }
 
+/** The public client class name for a contract tag. */
+export function clientName(tag: string): string {
+  return tag === 'Generator' ? 'OsbGenerator' : tag;
+}
+
 export function clear(dir: string, keep?: (file: string) => boolean): void {
   if (!dir) return;
   mkdirSync(dir, { recursive: true });

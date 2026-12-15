@@ -7,24 +7,24 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Generator` client.
+/// The OsbClient `OsbGenerator` client.
 /// </summary>
-public sealed class Generator
+public sealed class OsbGenerator
 {
     private readonly GeneratorAPI api;
 
     /// <summary>
-    /// Creates a new `Generator` client.
+    /// Creates a new `OsbGenerator` client.
     /// </summary>
-    public Generator(GeneratorAPI api)
+    public OsbGenerator(GeneratorAPI api)
     {
         this.api = api;
     }
 
     /// <summary>
-    /// Returns whether `value` is a `Generator` instance.
+    /// Returns whether `value` is a `OsbGenerator` instance.
     /// </summary>
-    public static bool InstanceOf(object value) => value is Generator;
+    public static bool InstanceOf(object value) => value is OsbGenerator;
 
     /// <summary>
     /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.

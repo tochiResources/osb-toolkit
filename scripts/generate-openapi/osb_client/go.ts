@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { targets } from '../shared';
 import {
   allRequestProperties,
+  clientName,
   osbClientResultInfo,
   clear,
   isBindingProperty,
@@ -381,6 +382,7 @@ function emitGo(contract: Contract): void {
   clear(dir);
   emitGoOptions(dir, contract);
   for (const [tag, operations] of [...contract.operations].sort()) {
+    const className = clientName(tag);
     const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
     const isSample = tag === 'Sample';
@@ -471,7 +473,7 @@ function emitGo(contract: Contract): void {
               : []),
         ];
         const doc = goMethodDoc(tag, op, option, docParams);
-        return `${doc}func (c *${tag}) ${name}(${args}) ${signature} {\n\t${statements.join('\n\t')}\n}`;
+        return `${doc}func (c *${className}) ${name}(${args}) ${signature} {\n\t${statements.join('\n\t')}\n}`;
       })
       .join('\n\n');
     const member = isLayer
@@ -480,15 +482,15 @@ function emitGo(contract: Contract): void {
         ? `// Sample is the handle-bound OsbClient.\ntype Sample struct {\n\tapi    *osbtk.SampleService\n\tlayer  int32\n\tsample int32\n}\n\n// NewSample creates a sample client, optionally bound to a layer/sample handle pair.\nfunc NewSample(api *osbtk.SampleService, handles ...int32) *Sample {\n\tvalue := &Sample{api: api}\n\tif len(handles) >= 2 {\n\t\tvalue.layer = handles[0]\n\t\tvalue.sample = handles[1]\n\t}\n\treturn value\n}`
         : isBound
           ? `// ${tag} is the handle-bound OsbClient.\ntype ${tag} struct {\n\tapi    *osbtk.${tag}Service\n\tlayer  int32\n\tsprite int32\n}\n\n// New${tag} creates a ${tag} client bound to a layer/sprite handle pair.\nfunc New${tag}(api *osbtk.${tag}Service, layer int32, sprite int32) *${tag} {\n\treturn &${tag}{api: api, layer: layer, sprite: sprite}\n}`
-          : `// ${tag} is the OsbClient high-level client.\ntype ${tag} struct {\n\tapi *osbtk.${tag}Service\n}\n\n// New${tag} creates a ${tag} OsbClient.\nfunc New${tag}(api *osbtk.${tag}Service) *${tag} {\n\treturn &${tag}{api: api}\n}`;
+          : `// ${className} is the OsbClient high-level client.\ntype ${className} struct {\n\tapi *osbtk.${tag}Service\n}\n\n// New${className} creates a ${className} OsbClient.\nfunc New${className}(api *osbtk.${tag}Service) *${className} {\n\treturn &${className}{api: api}\n}`;
     const optionsImport = usesOptions
       ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n'
       : '';
     const fmtImport = tag === 'Helpers' ? '\t"fmt"\n' : '';
     const extraMethods = tag === 'Helpers' ? `\n\n${goTypedHelpers()}` : '';
-    const text = `package ${section}\n\nimport (\n\t"context"\n\t"net/http"\n${fmtImport}\n${optionsImport}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n${member}\n\n// Is${tag} reports whether \`value\` is a \`*${tag}\` client.
-func Is${tag}(value any) bool {\n\t_, ok := value.(*${tag})\n\treturn ok\n}\n\n${methods}${extraMethods}\n`;
-    writeFileSync(join(outDir, `client_${snake(tag)}.go`), text, 'utf8');
+    const text = `package ${section}\n\nimport (\n\t"context"\n\t"net/http"\n${fmtImport}\n${optionsImport}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n${member}\n\n// Is${className} reports whether \`value\` is a \`*${className}\` client.
+func Is${className}(value any) bool {\n\t_, ok := value.(*${className})\n\treturn ok\n}\n\n${methods}${extraMethods}\n`;
+    writeFileSync(join(outDir, `client_${snake(className)}.go`), text, 'utf8');
   }
 }
 
@@ -560,7 +562,10 @@ function emitGoClientkit(contract: Contract): void {
     fields.push('');
   }
   for (const tag of runtime)
-    fields.push(`\t// ${tag} is the ${tag} OsbClient.`, `\t${tag} *osbClientRuntime.${tag}`);
+    fields.push(
+      `\t// ${tag} is the ${clientName(tag)} OsbClient.`,
+      `\t${tag} *osbClientRuntime.${clientName(tag)}`
+    );
   if (runtime.length > 0 && libraries.length > 0) fields.push('');
   for (const tag of libraries)
     fields.push(`\t// ${tag} is the ${tag} OsbClient.`, `\t${tag} *libraries.${tag}`);
@@ -576,7 +581,7 @@ function emitGoClientkit(contract: Contract): void {
     } else if (tag === 'Group') {
       inits.push('\t\tGroup: osbClientRuntime.NewGroup(api.GroupAPI, api.SpriteAPI, 0),');
     } else {
-      inits.push(`\t\t${tag}: osbClientRuntime.New${tag}(api.${tag}API),`);
+      inits.push(`\t\t${tag}: osbClientRuntime.New${clientName(tag)}(api.${tag}API),`);
     }
   }
   for (const tag of libraries) inits.push(`\t\t${tag}: libraries.New${tag}(api.${tag}API),`);
@@ -664,7 +669,7 @@ type OsbRuntime struct {
 	// OsbRuntime is the underlying native runtime.
 	*osbtk.OsbRuntime
 
-${live.map(tag => `\t// ${tag} is the runtime-bound ${tag} OsbClient.\n\t${tag} *osbClientRuntime.${tag}`).join('\n')}
+${live.map(tag => `\t// ${tag} is the runtime-bound ${clientName(tag)} OsbClient.\n\t${tag} *osbClientRuntime.${clientName(tag)}`).join('\n')}
 
 	layers     *osbtk.LayerService
 	groups     *osbtk.GroupService
@@ -681,7 +686,7 @@ func NewOsbRuntime(width, height float64) (*OsbRuntime, error) {
 	}
 	return &OsbRuntime{
 		OsbRuntime: instance,
-${live.map(tag => `\t\t${tag}: osbClientRuntime.New${tag}(instance.${tag}()),`).join('\n')}
+${live.map(tag => `\t\t${tag}: osbClientRuntime.New${clientName(tag)}(instance.${tag}()),`).join('\n')}
 		layers:     instance.Layer(),
 		groups:     instance.Group(),
 		sprites:    instance.Sprite(),

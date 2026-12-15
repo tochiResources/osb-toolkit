@@ -1466,15 +1466,15 @@ public final class osb {
      * A storyboard generator (the {@code StoryboardObjectGenerator} equivalent).
      * Subclass it and override {@link #generate()}.
      */
-    public abstract static class Generator {
+    public abstract static class OsbGenerator {
         /** The live storyboard runtime. */
         public final OsbRuntime sb;
 
-        protected Generator() {
+        protected OsbGenerator() {
             this(640.0, 480.0);
         }
 
-        protected Generator(double width, double height) {
+        protected OsbGenerator(double width, double height) {
             this.sb = new OsbRuntime(width, height);
         }
 

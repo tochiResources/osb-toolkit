@@ -20,7 +20,7 @@ public final class OsbRuntime implements AutoCloseable {
 
     private final Cleaner.Cleanable cleanable;
     private final MemorySegment handle;
-    private final moe.tochi.osbtk.client.runtime.Generator generator;
+    private final moe.tochi.osbtk.client.runtime.OsbGenerator generator;
     private final LayerAPI layer;
     private final SpriteAPI sprite;
     private final moe.tochi.osbtk.client.runtime.Audio audio;
@@ -42,14 +42,14 @@ public final class OsbRuntime implements AutoCloseable {
                         .build();
         ApiClient apiClient = new ApiClient(httpClient);
         apiClient.setBasePath("http://osbtk.invalid");
-        this.generator = new moe.tochi.osbtk.client.runtime.Generator(new GeneratorAPI(apiClient));
+        this.generator = new moe.tochi.osbtk.client.runtime.OsbGenerator(new GeneratorAPI(apiClient));
         this.layer = new LayerAPI(apiClient);
         this.sprite = new SpriteAPI(apiClient);
         this.audio = new moe.tochi.osbtk.client.runtime.Audio(new AudioAPI(apiClient));
     }
 
     /** The OsbClient generator client bound to this runtime. */
-    public moe.tochi.osbtk.client.runtime.Generator generator() {
+    public moe.tochi.osbtk.client.runtime.OsbGenerator generator() {
         return generator;
     }
 

@@ -40,7 +40,7 @@ public static partial class osb
         public class OsbRuntime : IDisposable
         {
             private readonly NativeOsbRuntime _native;
-            private readonly Client.Runtime.Generator _generator;
+            private readonly Client.Runtime.OsbGenerator _generator;
             private readonly Client.Runtime.Audio _audio;
             private readonly LayerApi _layer;
             private readonly SpriteApi _sprite;
@@ -53,7 +53,7 @@ public static partial class osb
             {
                 _native = new NativeOsbRuntime(width, height);
                 var transport = new osbTKTransport(_native);
-                _generator = new Client.Runtime.Generator(
+                _generator = new Client.Runtime.OsbGenerator(
                     new GeneratorApi(transport, transport, DefaultConfiguration)
                 );
                 _audio = new Client.Runtime.Audio(
@@ -69,7 +69,7 @@ public static partial class osb
             public Client.Runtime.Audio Audio => _audio;
 
             /// <summary>The OsbClient generator/client context bound to this runtime.</summary>
-            public Client.Runtime.Generator Generator => _generator;
+            public Client.Runtime.OsbGenerator Generator => _generator;
 
             /// <summary>The number of sprites on the storyboard.</summary>
             public int SpriteCount => _generator.SpriteCount();

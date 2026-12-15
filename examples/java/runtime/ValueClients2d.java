@@ -31,7 +31,7 @@ public final class ValueClients2d {
     public static void main(String[] args) throws Exception {
         ApiClient client = Examples.statelessClient();
 
-        var generator = new moe.tochi.osbtk.client.runtime.Generator(new GeneratorAPI(client));
+        var generator = new moe.tochi.osbtk.client.runtime.OsbGenerator(new GeneratorAPI(client));
         Node2dInput sprite2d =
                 generator.createSprite(
                                 GeneratorSpriteCreateOptions.builder()

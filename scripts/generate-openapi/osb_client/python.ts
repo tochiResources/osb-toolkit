@@ -3,6 +3,7 @@ import { join } from 'node:path';
 
 import { targets } from '../shared';
 import {
+  clientName,
   osbClientResultInfo,
   clear,
   operationSummary,
@@ -368,6 +369,7 @@ function emitPython(contract: Contract): void {
   emitPythonOptions(dir, contract);
   const sections: Record<string, string[]> = { runtime: [], core: [], libraries: [] };
   for (const [tag, operations] of [...contract.operations].sort()) {
+    const className = clientName(tag);
     const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
     const isAnimation = tag === 'Animation';
@@ -527,9 +529,9 @@ function emitPython(contract: Contract): void {
             ? `    def __init__(self, api: ${tag}API, layer: int, sprite: int) -> None:\n        """Binds this client to a layer/sprite handle pair."""\n        self._api = api\n        self._layer = layer\n        self._sprite = sprite`
             : `    def __init__(self, api: ${tag}API) -> None:\n        """Binds this client to its generated API client."""\n        self._api = api`;
     const inheritance = isAnimation ? '(Sprite)' : '';
-    const text = `${imports.join('\n')}\n\n\nclass ${tag}${inheritance}:\n    """The osb_client \`${tag}\` client."""\n\n${constructor}\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${tag}\` client."""\n        return isinstance(value, ${tag})\n\n${methods}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : tag === 'Group' ? `\n\n${pythonGroupExtras()}` : ''}\n`;
-    writeFileSync(join(outDir, `${snake(tag)}.py`), text, 'utf8');
-    sections[section].push(tag);
+    const text = `${imports.join('\n')}\n\n\nclass ${className}${inheritance}:\n    """The osb_client \`${className}\` client."""\n\n${constructor}\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${className}\` client."""\n        return isinstance(value, ${className})\n\n${methods}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : tag === 'Group' ? `\n\n${pythonGroupExtras()}` : ''}\n`;
+    writeFileSync(join(outDir, `${snake(className)}.py`), text, 'utf8');
+    sections[section].push(className);
   }
   for (const [section, tags] of Object.entries(sections)) {
     writeFileSync(

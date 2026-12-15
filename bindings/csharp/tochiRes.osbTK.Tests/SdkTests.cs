@@ -781,7 +781,7 @@ public class SdkTests
         Assert.Equal(1, effect.SpriteCount);
     }
 
-    private sealed class Pulse : Generator
+    private sealed class Pulse : OsbGenerator
     {
         public override void Generate()
         {

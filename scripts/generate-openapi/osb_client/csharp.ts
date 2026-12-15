@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { targets } from '../shared';
 import {
   allRequestProperties,
+  clientName,
   osbClientResultInfo,
   clear,
   isBindingProperty,
@@ -315,6 +316,7 @@ function emitCSharp(contract: Contract): void {
   clear(dir);
   emitCSharpOptions(dir, contract);
   for (const [tag, operations] of [...contract.operations].sort()) {
+    const className = clientName(tag);
     const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
     const isSample = tag === 'Sample';
@@ -423,8 +425,8 @@ function emitCSharp(contract: Contract): void {
         return [...overloads, `${doc}${text}`].join('\n\n');
       })
       .join('\n\n');
-    const ctorDoc = `    /// <summary>\n    /// Creates a new \`${tag}\` client.\n    /// </summary>\n`;
-    const instanceDoc = `    /// <summary>\n    /// Returns whether \`value\` is a \`${tag}\` instance.\n    /// </summary>\n`;
+    const ctorDoc = `    /// <summary>\n    /// Creates a new \`${className}\` client.\n    /// </summary>\n`;
+    const instanceDoc = `    /// <summary>\n    /// Returns whether \`value\` is a \`${className}\` instance.\n    /// </summary>\n`;
     const member = isLayer
       ? `    private readonly ${tag}API api;\n    private readonly SpriteAPI sprites;\n    private readonly AnimationAPI animations;\n    private readonly SampleAPI samples;\n    private readonly int handle;\n\n${ctorDoc}    public ${tag}(${tag}API api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle)\n    {\n        this.api = api;\n        this.sprites = sprites;\n        this.animations = animations;\n        this.samples = samples;\n        this.handle = handle;\n    }`
       : tag === 'Animation'
@@ -433,11 +435,11 @@ function emitCSharp(contract: Contract): void {
           ? `    private readonly SampleAPI api;\n    private readonly int layer;\n    private readonly int sample;\n\n${ctorDoc}    public Sample(SampleAPI api, int layer = 0, int sample = 0)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
           : bound
             ? `    private readonly ${tag}API api;\n    /// <summary>\n    /// The bound layer handle.\n    /// </summary>\n    protected readonly int layer;\n    /// <summary>\n    /// The bound sprite handle.\n    /// </summary>\n    protected readonly int sprite;\n\n${ctorDoc}    public ${tag}(${tag}API api, int layer, int sprite)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
-            : `    private readonly ${tag}API api;\n\n${ctorDoc}    public ${tag}(${tag}API api)\n    {\n        this.api = api;\n    }`;
+            : `    private readonly ${tag}API api;\n\n${ctorDoc}    public ${className}(${tag}API api)\n    {\n        this.api = api;\n    }`;
     const modifiers = tag === 'Sprite' || tag === 'Animation' ? '' : ' sealed';
     const inheritance = tag === 'Animation' ? ' : Sprite' : '';
-    const text = `#nullable disable\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client.${pascal(section)};\n\n${xml(`The OsbClient \`${tag}\` client.`, '')}public${modifiers} class ${tag}${inheritance}\n{\n${member}\n\n${instanceDoc}    ${tag === 'Animation' ? 'new ' : ''}public static bool InstanceOf(object value) => value is ${tag};\n\n${methods}${tag === 'Sprite' ? `\n\n${csharpSpriteExtras()}` : tag === 'Group' ? `\n\n${csharpGroupExtras()}` : ''}\n}\n`;
-    writeFileSync(join(outDir, `${tag}.cs`), text, 'utf8');
+    const text = `#nullable disable\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n\nnamespace tochiRes.osbTK.Client.${pascal(section)};\n\n${xml(`The OsbClient \`${className}\` client.`, '')}public${modifiers} class ${className}${inheritance}\n{\n${member}\n\n${instanceDoc}    ${tag === 'Animation' ? 'new ' : ''}public static bool InstanceOf(object value) => value is ${className};\n\n${methods}${tag === 'Sprite' ? `\n\n${csharpSpriteExtras()}` : tag === 'Group' ? `\n\n${csharpGroupExtras()}` : ''}\n}\n`;
+    writeFileSync(join(outDir, `${className}.cs`), text, 'utf8');
   }
 }
 

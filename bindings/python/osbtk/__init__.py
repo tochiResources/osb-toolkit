@@ -39,7 +39,7 @@ from osbtk.client import (
     Core,
     Curve,
     Diagnostics,
-    Generator as GeneratorClient,
+    OsbGenerator as GeneratorClient,
     Image,
     ImageGen,
     Line2d,
@@ -62,7 +62,7 @@ __all__ = [
     "OsbRuntime",
     "StoryboardOptions",
     "create_storyboard",
-    "Generator",
+    "OsbGenerator",
     "Group",
     "Layer",
     "Sprite",
@@ -214,7 +214,7 @@ def create_storyboard(
     return result
 
 
-class Generator:
+class OsbGenerator:
     """A storyboard generator (the ``StoryboardObjectGenerator`` equivalent).
     Subclass it and override ``generate()``."""
 
@@ -287,7 +287,7 @@ class Generator:
         raise NotImplementedError
 
 
-def run(effect: Generator) -> Generator:
+def run(effect: OsbGenerator) -> OsbGenerator:
     """Runs an effect's ``generate()`` against a fresh generator."""
     effect.generate()
     return effect

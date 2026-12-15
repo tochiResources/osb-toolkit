@@ -82,7 +82,7 @@ int main() {
     }
 
     osbtk::osb_client::OsbRuntime sb(lib);
-    osbtk::osb_client::Generator generator = sb.generator();
+    osbtk::osb_client::OsbGenerator generator = sb.generator();
     if (generator.sprite_count() != 0) {
         return fail("client runtime initial sprite count");
     }

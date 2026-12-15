@@ -491,7 +491,7 @@ directly (shown as `—`).
 | [`ApplyEasingRequest`](./ApplyEasingRequest.md) | `ApplyEasingOptions` | [`Core`](../core/Core.md) |
 | [`ArcRequest`](./ArcRequest.md) | `ArcOptions` | [`Curve`](../core/Curve.md) |
 | [`AtlasRequest`](./AtlasRequest.md) | `AtlasOptions` | [`ImageGen`](../libraries/ImageGen.md) |
-| [`BeatmapNameRequest`](./BeatmapNameRequest.md) | `BeatmapNameOptions` | [`Generator`](../runtime/Generator.md) |
+| [`BeatmapNameRequest`](./BeatmapNameRequest.md) | `BeatmapNameOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`BeatmapTimeRequest`](./BeatmapTimeRequest.md) | `BeatmapTimeOptions` | [`Beatmap`](../runtime/Beatmap.md) |
 | [`BeatmapValueRequest`](./BeatmapValueRequest.md) | `BeatmapValueOptions` | [`Beatmap`](../runtime/Beatmap.md) |
 | [`BooleanRequest`](./BooleanRequest.md) | `BooleanOptions` | [`Curve`](../core/Curve.md) |
@@ -584,22 +584,22 @@ directly (shown as `—`).
 | [`ExportStoryboardRequest`](./ExportStoryboardRequest.md) | `ExportStoryboardOptions` | [`Optimize`](../libraries/Optimize.md) |
 | [`ExtractAudioRequest`](./ExtractAudioRequest.md) | `ExtractAudioOptions` | [`Media`](../libraries/Media.md) |
 | [`ExtractFramesRequest`](./ExtractFramesRequest.md) | `ExtractFramesOptions` | [`Media`](../libraries/Media.md) |
-| [`FftFrequencyRequest`](./FftFrequencyRequest.md) | `FftFrequencyOptions` | [`Audio`](../runtime/Audio.md), [`Generator`](../runtime/Generator.md) |
+| [`FftFrequencyRequest`](./FftFrequencyRequest.md) | `FftFrequencyOptions` | [`Audio`](../runtime/Audio.md), [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`FftRequest`](./FftRequest.md) | `FftOptions` | [`Audio`](../runtime/Audio.md) |
 | [`FitRequest`](./FitRequest.md) | `FitOptions` | [`Curve`](../core/Curve.md) |
-| [`GeneratorAssignDifficultyRequest`](./GeneratorAssignDifficultyRequest.md) | `GeneratorAssignDifficultyOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GeneratorAssignMapsetRequest`](./GeneratorAssignMapsetRequest.md) | `GeneratorAssignMapsetOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GeneratorCameraCreateRequest`](./GeneratorCameraCreateRequest.md) | `GeneratorCameraCreateOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GeneratorContextRequest`](./GeneratorContextRequest.md) | `GeneratorContextOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GeneratorGroupRequest`](./GeneratorGroupRequest.md) | `GeneratorGroupOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GeneratorNodeCreateRequest`](./GeneratorNodeCreateRequest.md) | `GeneratorNodeCreateOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GeneratorSelectDifficultyRequest`](./GeneratorSelectDifficultyRequest.md) | `GeneratorSelectDifficultyOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GeneratorSelectMapsetRequest`](./GeneratorSelectMapsetRequest.md) | `GeneratorSelectMapsetOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GeneratorSpriteCreateRequest`](./GeneratorSpriteCreateRequest.md) | `GeneratorSpriteCreateOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GeneratorTimelineCreateRequest`](./GeneratorTimelineCreateRequest.md) | `GeneratorTimelineCreateOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GeneratorTimelineInfoRequest`](./GeneratorTimelineInfoRequest.md) | `GeneratorTimelineInfoOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GeneratorTimelineSelectRequest`](./GeneratorTimelineSelectRequest.md) | `GeneratorTimelineSelectOptions` | [`Generator`](../runtime/Generator.md) |
-| [`GetFftRequest`](./GetFftRequest.md) | `GetFftOptions` | [`Audio`](../runtime/Audio.md), [`Generator`](../runtime/Generator.md) |
+| [`GeneratorAssignDifficultyRequest`](./GeneratorAssignDifficultyRequest.md) | `GeneratorAssignDifficultyOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`GeneratorAssignMapsetRequest`](./GeneratorAssignMapsetRequest.md) | `GeneratorAssignMapsetOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`GeneratorCameraCreateRequest`](./GeneratorCameraCreateRequest.md) | `GeneratorCameraCreateOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`GeneratorContextRequest`](./GeneratorContextRequest.md) | `GeneratorContextOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`GeneratorGroupRequest`](./GeneratorGroupRequest.md) | `GeneratorGroupOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`GeneratorNodeCreateRequest`](./GeneratorNodeCreateRequest.md) | `GeneratorNodeCreateOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`GeneratorSelectDifficultyRequest`](./GeneratorSelectDifficultyRequest.md) | `GeneratorSelectDifficultyOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`GeneratorSelectMapsetRequest`](./GeneratorSelectMapsetRequest.md) | `GeneratorSelectMapsetOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`GeneratorSpriteCreateRequest`](./GeneratorSpriteCreateRequest.md) | `GeneratorSpriteCreateOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`GeneratorTimelineCreateRequest`](./GeneratorTimelineCreateRequest.md) | `GeneratorTimelineCreateOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`GeneratorTimelineInfoRequest`](./GeneratorTimelineInfoRequest.md) | `GeneratorTimelineInfoOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`GeneratorTimelineSelectRequest`](./GeneratorTimelineSelectRequest.md) | `GeneratorTimelineSelectOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`GetFftRequest`](./GetFftRequest.md) | `GetFftOptions` | [`Audio`](../runtime/Audio.md), [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`GetOriginVectorRequest`](./GetOriginVectorRequest.md) | `GetOriginVectorOptions` | [`Core`](../core/Core.md) |
 | [`GroupAddIndexRequest`](./GroupAddIndexRequest.md) | `GroupAddIndexOptions` | [`Group`](../runtime/Group.md), [`Layer`](../runtime/Layer.md) |
 | [`GroupBoundsRequest`](./GroupBoundsRequest.md) | `GroupBoundsOptions` | [`Group`](../runtime/Group.md) |
@@ -632,15 +632,15 @@ directly (shown as `—`).
 | [`KeyframeSimplifyKeyframesRequest`](./KeyframeSimplifyKeyframesRequest.md) | `KeyframeSimplifyKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
 | [`KeyframeSmoothKeyframesRequest`](./KeyframeSmoothKeyframesRequest.md) | `KeyframeSmoothKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
 | [`KeyframeStaggerRequest`](./KeyframeStaggerRequest.md) | `KeyframeStaggerOptions` | [`Keyframe`](../core/Keyframe.md) |
-| [`LayerHandleRequest`](./LayerHandleRequest.md) | `LayerHandleOptions` | [`Generator`](../runtime/Generator.md) |
+| [`LayerHandleRequest`](./LayerHandleRequest.md) | `LayerHandleOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`Line2dCreateRequest`](./Line2dCreateRequest.md) | `Line2dCreateOptions` | [`Line2d`](../runtime/Line2d.md) |
-| [`Line3dCreateRequest`](./Line3dCreateRequest.md) | `Line3dCreateOptions` | [`Line3d`](../runtime/Line3d.md), [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
+| [`Line3dCreateRequest`](./Line3dCreateRequest.md) | `Line3dCreateOptions` | [`Line3d`](../runtime/Line3d.md), [`Scene3d`](../runtime/Scene3d.md), [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`Line3dExCreateRequest`](./Line3dExCreateRequest.md) | `Line3dExCreateOptions` | [`Line3d`](../runtime/Line3d.md) |
 | [`LineIntersectRequest`](./LineIntersectRequest.md) | `LineIntersectOptions` | [`Curve`](../core/Curve.md) |
 | [`LoopDetectRequest`](./LoopDetectRequest.md) | `LoopDetectOptions` | [`Loop`](../libraries/Loop.md) |
 | [`MathRequest`](./MathRequest.md) | `MathOptions` | [`Core`](../core/Core.md) |
 | [`Mesh2dCreateRequest`](./Mesh2dCreateRequest.md) | `Mesh2dCreateOptions` | [`Mesh2d`](../runtime/Mesh2d.md) |
-| [`Mesh3dCreateRequest`](./Mesh3dCreateRequest.md) | `Mesh3dCreateOptions` | [`Mesh3d`](../runtime/Mesh3d.md), [`Scene3d`](../runtime/Scene3d.md), [`Generator`](../runtime/Generator.md) |
+| [`Mesh3dCreateRequest`](./Mesh3dCreateRequest.md) | `Mesh3dCreateOptions` | [`Mesh3d`](../runtime/Mesh3d.md), [`Scene3d`](../runtime/Scene3d.md), [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`Node2dAddChildRequest`](./Node2dAddChildRequest.md) | `Node2dAddChildOptions` | [`Node2d`](../runtime/Node2d.md), [`Object2d`](../runtime/Object2d.md) |
 | [`Node2dCreateRequest`](./Node2dCreateRequest.md) | `Node2dCreateOptions` | [`Node2d`](../runtime/Node2d.md) |
 | [`Node2dTimeRangeRequest`](./Node2dTimeRangeRequest.md) | `Node2dTimeRangeOptions` | [`Node2d`](../runtime/Node2d.md) |
@@ -662,10 +662,10 @@ directly (shown as `—`).
 | [`OszImportRequest`](./OszImportRequest.md) | `OszImportOptions` | [`Parsing`](../core/Parsing.md) |
 | [`ParseBytesRequest`](./ParseBytesRequest.md) | `ParseBytesOptions` | [`Object3d`](../runtime/Object3d.md) |
 | [`ParseObjRequest`](./ParseObjRequest.md) | `ParseObjOptions` | [`Object3d`](../runtime/Object3d.md) |
-| [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
-| [`RandomIntRequest`](./RandomIntRequest.md) | `RandomIntOptions` | [`Generator`](../runtime/Generator.md) |
-| [`RandomRequest`](./RandomRequest.md) | `RandomOptions` | [`Generator`](../runtime/Generator.md) |
-| [`RandomSeedRequest`](./RandomSeedRequest.md) | `RandomSeedOptions` | [`Generator`](../runtime/Generator.md) |
+| [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md), [`Parsing`](../core/Parsing.md), [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`RandomIntRequest`](./RandomIntRequest.md) | `RandomIntOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`RandomRequest`](./RandomRequest.md) | `RandomOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`RandomSeedRequest`](./RandomSeedRequest.md) | `RandomSeedOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`RenderShapesRequest`](./RenderShapesRequest.md) | `RenderShapesOptions` | [`ImageGen`](../libraries/ImageGen.md) |
 | [`SampleExcludeRequest`](./SampleExcludeRequest.md) | `SampleExcludeOptions` | [`Sample`](../runtime/Sample.md) |
 | [`SampleHandleRequest`](./SampleHandleRequest.md) | — | [`Sample`](../runtime/Sample.md) |
@@ -683,8 +683,8 @@ directly (shown as `—`).
 | [`Scene3dAddTimelineRequest`](./Scene3dAddTimelineRequest.md) | `Scene3dAddTimelineOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`Scene3dGenerateRequest`](./Scene3dGenerateRequest.md) | `Scene3dGenerateOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`Scene3dTimeRangeRequest`](./Scene3dTimeRangeRequest.md) | `Scene3dTimeRangeOptions` | [`Scene3d`](../runtime/Scene3d.md) |
-| [`SceneCreateRequest`](./SceneCreateRequest.md) | `SceneCreateOptions` | [`Generator`](../runtime/Generator.md) |
-| [`SceneGenerateRequest`](./SceneGenerateRequest.md) | `SceneGenerateOptions` | [`Generator`](../runtime/Generator.md) |
+| [`SceneCreateRequest`](./SceneCreateRequest.md) | `SceneCreateOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
+| [`SceneGenerateRequest`](./SceneGenerateRequest.md) | `SceneGenerateOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`SimplifyRequest`](./SimplifyRequest.md) | `SimplifyOptions` | [`Parsing`](../core/Parsing.md) |
 | [`SpriteBoundsRequest`](./SpriteBoundsRequest.md) | `SpriteBoundsOptions` | [`Sprite`](../runtime/Sprite.md) |
 | [`SpriteClearCommandsRequest`](./SpriteClearCommandsRequest.md) | `SpriteClearCommandsOptions` | [`Sprite`](../runtime/Sprite.md) |
@@ -701,7 +701,7 @@ directly (shown as `—`).
 | [`StrokeRequest`](./StrokeRequest.md) | `StrokeOptions` | [`Curve`](../core/Curve.md) |
 | [`SubdivisionRequest`](./SubdivisionRequest.md) | `SubdivisionOptions` | [`Subdivision`](../libraries/Subdivision.md) |
 | [`TextLayoutRequest`](./TextLayoutRequest.md) | `TextLayoutOptions` | [`Text`](../libraries/Text.md) |
-| [`TextRequest`](./TextRequest.md) | `TextOptions` | [`Diagnostics`](../libraries/Diagnostics.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
+| [`TextRequest`](./TextRequest.md) | `TextOptions` | [`Diagnostics`](../libraries/Diagnostics.md), [`Parsing`](../core/Parsing.md), [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`TimelineAddRequest`](./TimelineAddRequest.md) | `TimelineAddOptions` | [`Timeline`](../core/Timeline.md) |
 | [`TimelineAllClipsRequest`](./TimelineAllClipsRequest.md) | `TimelineAllClipsOptions` | [`Timeline`](../core/Timeline.md) |
 | [`TimelineChildCountRequest`](./TimelineChildCountRequest.md) | `TimelineChildCountOptions` | [`Timeline`](../core/Timeline.md) |
@@ -727,15 +727,15 @@ directly (shown as `—`).
 | [`TimelineSliceRequest`](./TimelineSliceRequest.md) | `TimelineSliceOptions` | [`Timeline`](../core/Timeline.md) |
 | [`TimelineStaggerRequest`](./TimelineStaggerRequest.md) | `TimelineStaggerOptions` | [`Timeline`](../core/Timeline.md) |
 | [`TimelineTimeRangeRequest`](./TimelineTimeRangeRequest.md) | `TimelineTimeRangeOptions` | [`Timeline`](../core/Timeline.md) |
-| [`TimeRequest`](./TimeRequest.md) | `TimeOptions` | [`Generator`](../runtime/Generator.md) |
+| [`TimeRequest`](./TimeRequest.md) | `TimeOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`TimingTickRequest`](./TimingTickRequest.md) | `TimingTickOptions` | [`Beatmap`](../runtime/Beatmap.md) |
-| [`TimingTickSpanRequest`](./TimingTickSpanRequest.md) | `TimingTickSpanOptions` | [`Generator`](../runtime/Generator.md) |
+| [`TimingTickSpanRequest`](./TimingTickSpanRequest.md) | `TimingTickSpanOptions` | [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`Triangle2dCreateRequest`](./Triangle2dCreateRequest.md) | `Triangle2dCreateOptions` | [`Triangle2d`](../runtime/Triangle2d.md) |
-| [`Triangle3dCreateRequest`](./Triangle3dCreateRequest.md) | `Triangle3dCreateOptions` | [`Scene3d`](../runtime/Scene3d.md), [`Triangle3d`](../runtime/Triangle3d.md), [`Generator`](../runtime/Generator.md) |
+| [`Triangle3dCreateRequest`](./Triangle3dCreateRequest.md) | `Triangle3dCreateOptions` | [`Scene3d`](../runtime/Scene3d.md), [`Triangle3d`](../runtime/Triangle3d.md), [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`WorldAddCameraRequest`](./WorldAddCameraRequest.md) | `WorldAddCameraOptions` | [`World`](../runtime/World.md) |
 | [`WorldAddSceneRequest`](./WorldAddSceneRequest.md) | `WorldAddSceneOptions` | [`World`](../runtime/World.md) |
 | [`WorldAddTimelineRequest`](./WorldAddTimelineRequest.md) | `WorldAddTimelineOptions` | [`World`](../runtime/World.md) |
-| [`WorldCreateRequest`](./WorldCreateRequest.md) | `WorldCreateOptions` | [`World`](../runtime/World.md), [`Generator`](../runtime/Generator.md) |
+| [`WorldCreateRequest`](./WorldCreateRequest.md) | `WorldCreateOptions` | [`World`](../runtime/World.md), [`OsbGenerator`](../runtime/OsbGenerator.md) |
 | [`WorldDistanceRequest`](./WorldDistanceRequest.md) | `WorldDistanceOptions` | [`World`](../runtime/World.md) |
 | [`WorldGenerateRequest`](./WorldGenerateRequest.md) | `WorldGenerateOptions` | [`World`](../runtime/World.md) |
 | [`WorldRequest`](./WorldRequest.md) | `WorldOptions` | [`World`](../runtime/World.md) |

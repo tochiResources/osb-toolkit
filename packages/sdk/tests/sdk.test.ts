@@ -24,7 +24,7 @@ import {
   CurveKind,
   CubicBezierEasing,
   Easing,
-  Generator,
+  OsbGenerator,
   Layer as OsbClientLayer,
   Line3d,
   Object3d,
@@ -678,7 +678,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('exports a rich authored storyboard through optimizeStoryboard and round-trips', async () => {
-    class Rich extends Generator {
+    class Rich extends OsbGenerator {
       async generate(): Promise<void> {
         const background = await this.getLayer('Background');
         const bg = await background.createSprite('sb/bg.png', OsbOrigin.Centre, {
@@ -939,7 +939,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('runs a generator-backed effect', async () => {
-    class Pulse extends Generator {
+    class Pulse extends OsbGenerator {
       async generate(): Promise<void> {
         await this.createSprite('Foreground', 'sb/dot.png', OsbOrigin.Centre);
       }
@@ -954,7 +954,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('reads back the built storyboard', async () => {
-    class Effect extends Generator {
+    class Effect extends OsbGenerator {
       async generate(): Promise<void> {
         const layer = await this.getLayer('Foreground');
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
@@ -974,7 +974,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('authors a sprite through the layer/sprite facade', async () => {
-    class Effect extends Generator {
+    class Effect extends OsbGenerator {
       async generate(): Promise<void> {
         const layer = await this.getLayer('Foreground');
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
@@ -996,7 +996,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('animates and samples a sprite anchor', async () => {
-    class Effect extends Generator {
+    class Effect extends OsbGenerator {
       async generate(): Promise<void> {
         const layer = await this.getLayer('Foreground');
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
@@ -1015,7 +1015,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('nests groups through the object facade', async () => {
-    class Effect extends Generator {
+    class Effect extends OsbGenerator {
       async generate(): Promise<void> {
         const group = await this.getLayer('Group');
         await group.createSprite('sb/group.png', OsbOrigin.Centre);
@@ -1041,7 +1041,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('applies group transforms to descendant sprites', async () => {
-    class Effect extends Generator {
+    class Effect extends OsbGenerator {
       async generate(): Promise<void> {
         const foreground = await this.getLayer('Foreground');
         const group = await foreground.createGroup();

@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { targets } from '../shared';
 import {
   allRequestProperties,
+  clientName,
   osbClientResultInfo,
   clear,
   isBindingProperty,
@@ -400,6 +401,7 @@ function emitJava(contract: Contract): void {
   clear(dir);
   emitJavaOptions(dir, contract);
   for (const [tag, operations] of [...contract.operations].sort()) {
+    const className = clientName(tag);
     const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
     const isSample = tag === 'Sample';
@@ -546,9 +548,9 @@ function emitJava(contract: Contract): void {
         ? `    private final SampleAPI api;\n    private final int layer;\n    private final int sample;\n\n    /**\n     * Creates an unbound sample client.\n     *\n     * @param api the sample API\n     */\n    public Sample(SampleAPI api) {\n        this(api, 0, 0);\n    }\n\n    /**\n     * Creates a sample client bound to a layer/sample handle pair.\n     *\n     * @param api the sample API\n     * @param layer the layer handle\n     * @param sample the sample handle\n     */\n    public Sample(SampleAPI api, int layer, int sample) {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
         : bound
           ? `    private final ${tag}API api;\n    private final int layer;\n    private final int sprite;\n\n    /**\n     * Creates a ${tag} client bound to a layer/sprite handle pair.\n     *\n     * @param api the ${tag} API\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     */\n    public ${tag}(${tag}API api, int layer, int sprite) {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
-          : `    private final ${tag}API api;\n\n    /**\n     * Creates a ${tag} OsbClient.\n     *\n     * @param api the ${tag} API\n     */\n    public ${tag}(${tag}API api) {\n        this.api = api;\n    }`;
-    const text = `package moe.tochi.osbtk.client.${section};\n\n${imports.join('\n')}\nimport java.util.List;\n\n${javaDoc(`The OsbClient \`${tag}\` client.`)}public final class ${tag} {\n${member}\n\n    /**\n     * Whether \`value\` is a \`${tag}\` client.\n     *\n     * @param value the value to test\n     * @return true when the value is a \`${tag}\` client\n     */\n    public static boolean instanceOf(Object value) {\n        return value instanceof ${tag};\n    }\n\n${methods}${tag === 'Sprite' ? `\n\n${javaSpriteExtras()}` : tag === 'Group' ? `\n\n${javaGroupExtras()}` : ''}\n}\n`;
-    writeFileSync(join(outDir, `${tag}.java`), text, 'utf8');
+          : `    private final ${tag}API api;\n\n    /**\n     * Creates a ${className} OsbClient.\n     *\n     * @param api the ${tag} API\n     */\n    public ${className}(${tag}API api) {\n        this.api = api;\n    }`;
+    const text = `package moe.tochi.osbtk.client.${section};\n\n${imports.join('\n')}\nimport java.util.List;\n\n${javaDoc(`The OsbClient \`${className}\` client.`)}public final class ${className} {\n${member}\n\n    /**\n     * Whether \`value\` is a \`${className}\` client.\n     *\n     * @param value the value to test\n     * @return true when the value is a \`${className}\` client\n     */\n    public static boolean instanceOf(Object value) {\n        return value instanceof ${className};\n    }\n\n${methods}${tag === 'Sprite' ? `\n\n${javaSpriteExtras()}` : tag === 'Group' ? `\n\n${javaGroupExtras()}` : ''}\n}\n`;
+    writeFileSync(join(outDir, `${className}.java`), text, 'utf8');
   }
 }
 

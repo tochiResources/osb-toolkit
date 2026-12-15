@@ -3,6 +3,7 @@ import { join } from 'node:path';
 
 import { targets } from '../shared';
 import {
+  clientName,
   osbClientResultInfo,
   clear,
   jsdoc,
@@ -517,6 +518,7 @@ function emitTypeScript(contract: Contract): void {
   emitTypeScriptOptions(dir, contract);
   const sections: Record<string, string[]> = { runtime: [], core: [], libraries: [] };
   for (const [tag, operations] of [...contract.operations].sort()) {
+    const className = clientName(tag);
     const section = sectionOf(tag);
     const outDir = join(dir, section);
     mkdirSync(outDir, { recursive: true });
@@ -617,11 +619,11 @@ function emitTypeScript(contract: Contract): void {
             ? `    constructor(\n        private readonly api: ${tag}API,\n        protected readonly layer: number,\n        protected readonly sprite: number\n    ) {}`
             : `    constructor(private readonly api: ${tag}API) {}`;
     const inheritance = tag === 'Animation' ? ' extends Sprite' : '';
-    const constructorDoc = jsdoc(`Creates a new \`${tag}\` client.`, '    ');
-    const instanceDoc = jsdoc(`Returns whether \`value\` is a \`${tag}\` instance.`, '    ');
-    const text = `${imports.join('\n')}\n\n${jsdoc(`The osbClient \`${tag}\` client.`)}export class ${tag}${inheritance} {\n${constructorDoc}${constructor}\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${tag} {\n        return value instanceof ${tag};\n    }\n\n${methods}${extras}\n}\n`;
-    writeFileSync(join(outDir, `${tag}.ts`), text, 'utf8');
-    sections[section].push(tag);
+    const constructorDoc = jsdoc(`Creates a new \`${className}\` client.`, '    ');
+    const instanceDoc = jsdoc(`Returns whether \`value\` is a \`${className}\` instance.`, '    ');
+    const text = `${imports.join('\n')}\n\n${jsdoc(`The osbClient \`${className}\` client.`)}export class ${className}${inheritance} {\n${constructorDoc}${constructor}\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${className} {\n        return value instanceof ${className};\n    }\n\n${methods}${extras}\n}\n`;
+    writeFileSync(join(outDir, `${className}.ts`), text, 'utf8');
+    sections[section].push(className);
   }
   for (const [section, tags] of Object.entries(sections)) {
     writeFileSync(

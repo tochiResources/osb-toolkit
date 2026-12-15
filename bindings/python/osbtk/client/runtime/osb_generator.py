@@ -67,8 +67,8 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Generator:
-    """The osb_client `Generator` client."""
+class OsbGenerator:
+    """The osb_client `OsbGenerator` client."""
 
     def __init__(self, api: GeneratorAPI) -> None:
         """Binds this client to its generated API client."""
@@ -76,8 +76,8 @@ class Generator:
 
     @staticmethod
     def instance_of(value: object) -> bool:
-        """Whether `value` is a `Generator` client."""
-        return isinstance(value, Generator)
+        """Whether `value` is a `OsbGenerator` client."""
+        return isinstance(value, OsbGenerator)
 
     @overload
     def active_context(self) -> TimelineContextInfo:

@@ -931,7 +931,7 @@ function indent(text: string, spaces: number): string {
 }
 
 function cppClassName(tag: string): string {
-  return tag;
+  return tag === 'Generator' ? 'OsbGenerator' : tag;
 }
 
 function cppFieldName(tag: string): string {
@@ -1623,10 +1623,11 @@ function cppRuntimeMethod(tag: string, op: Operation, option: OptionModel | unde
 }
 
 function emitRuntimeClass(tag: string, operations: Operation[], contract: Contract): string {
+  const className = cppClassName(tag);
   const methods = operations
     .map(op => cppRuntimeMethod(tag, op, optionFor(contract, op)))
     .join('\n\n');
-  const doc = `/// The osb_client \`${tag}\` client bound to a live runtime.\n`;
+  const doc = `/// The osb_client \`${className}\` client bound to a live runtime.\n`;
   let constructor: string;
   let members: string;
   let inheritance = '';
@@ -1634,7 +1635,7 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
   switch (tag) {
     case 'Generator':
       constructor =
-        '    /// Binds the generator client to a stateless library and a live runtime.\n    explicit Generator(const Library& library, sdk::OsbRuntime& sb)\n        : library_(&library), sb_(&sb) {}\n\n    /// Binds the generator client to a live runtime only.\n    explicit Generator(sdk::OsbRuntime& sb) : library_(nullptr), sb_(&sb) {}';
+        '    /// Binds the generator client to a stateless library and a live runtime.\n    explicit OsbGenerator(const Library& library, sdk::OsbRuntime& sb)\n        : library_(&library), sb_(&sb) {}\n\n    /// Binds the generator client to a live runtime only.\n    explicit OsbGenerator(sdk::OsbRuntime& sb) : library_(nullptr), sb_(&sb) {}';
       members = '    const Library* library_ = nullptr;\n    sdk::OsbRuntime* sb_;';
       break;
     case 'Sprite':
@@ -1672,7 +1673,7 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
       break;
   }
   const memberSection = members ? `\n\n${access}\n${members}` : '';
-  return `${doc}class ${tag}${inheritance} {\npublic:\n${constructor}\n\n${methods}${memberSection}\n};`;
+  return `${doc}class ${className}${inheritance} {\npublic:\n${constructor}\n\n${methods}${memberSection}\n};`;
 }
 
 function emitRuntime(): string {
@@ -1684,7 +1685,7 @@ public:
         : library_(&library), native_(library, width, height) {}
 
     /// The osb_client generator client bound to this runtime.
-    Generator generator() { return Generator(*library_, native_); }
+    OsbGenerator generator() { return OsbGenerator(*library_, native_); }
 
     /// The osb_client audio client bound to this runtime.
     Audio audio() { return Audio(*library_, native_); }

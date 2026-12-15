@@ -89,7 +89,7 @@ python -m compileall -q examples/python
   no `libraries/io.py` mirror. Examples stage and remove temporary files through
   standard-library `pathlib`/`tempfile` helpers in `shared/helpers.py`.
 - Some generated clients are not attached to the `osb` singleton on the Python
-  SDK (`Generator`, `Loop`, `Orientation`, `Subdivision`, `Procedural`, `Text`,
+  SDK (`OsbGenerator`, `Loop`, `Orientation`, `Subdivision`, `Procedural`, `Text`,
   camera and 3D value clients). Those examples build the generated client with
   the exported `STATELESS` client binding and its `*API` class.
 - `Color.apply` and `Color.applyChannel` hit the same flattened `op` key

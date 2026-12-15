@@ -1,6 +1,6 @@
 # Authoring and `.osb` round-trips
 
-The SDKs expose one class tree: `Generator`/`Layer`/`Sprite` for the live
+The SDKs expose one class tree: `OsbGenerator`/`Layer`/`Sprite` for the live
 storyboard, `Scene2d`/`Scene3d` for scene values, `Parsing` for `.osu`/`.osb`
 input, `Optimize` for `.osb` transformation/export, and `Core` for the
 non-runtime surface.

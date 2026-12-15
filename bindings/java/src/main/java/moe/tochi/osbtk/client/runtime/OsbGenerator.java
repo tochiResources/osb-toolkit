@@ -95,28 +95,28 @@ import moe.tochi.osbtk.client.WorldCreateOptions;
 import java.util.List;
 
 /**
- * The OsbClient `Generator` client.
+ * The OsbClient `OsbGenerator` client.
  */
-public final class Generator {
+public final class OsbGenerator {
     private final GeneratorAPI api;
 
     /**
-     * Creates a Generator OsbClient.
+     * Creates a OsbGenerator OsbClient.
      *
      * @param api the Generator API
      */
-    public Generator(GeneratorAPI api) {
+    public OsbGenerator(GeneratorAPI api) {
         this.api = api;
     }
 
     /**
-     * Whether `value` is a `Generator` client.
+     * Whether `value` is a `OsbGenerator` client.
      *
      * @param value the value to test
-     * @return true when the value is a `Generator` client
+     * @return true when the value is a `OsbGenerator` client
      */
     public static boolean instanceOf(Object value) {
-        return value instanceof Generator;
+        return value instanceof OsbGenerator;
     }
 
     /**

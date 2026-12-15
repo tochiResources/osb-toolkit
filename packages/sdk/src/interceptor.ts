@@ -52,7 +52,7 @@ export function nativeFetch(): FetchAPI {
 
 /**
  * A `FetchAPI` over a live runtime handle's bridge (`osbtk_runtime_exec`): the
- * storyboard runtime surface (`Generator`/`Layer`/`Sprite` and the loaded audio).
+ * storyboard runtime surface (`OsbGenerator`/`Layer`/`Sprite` and the loaded audio).
  */
 export function runtimeFetch(handle: { exec(request: unknown): unknown }): FetchAPI {
   return bridgeFetch(request => handle.exec(request));

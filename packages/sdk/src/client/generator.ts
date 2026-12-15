@@ -20,7 +20,7 @@ import {
   Animation,
   Audio,
   type CreateAnimationOptions,
-  Generator as GeneratorClient,
+  OsbGenerator as GeneratorClient,
   Layer,
   Sample,
   Sprite,
@@ -180,7 +180,7 @@ export async function createStoryboard<T>(
  * Subclass it, override `generate()` and drive the storyboard through the
  * effect-script API.
  */
-export abstract class Generator {
+export abstract class OsbGenerator {
   /** The live storyboard runtime. */
   readonly sb: OsbRuntime;
 
@@ -252,7 +252,7 @@ export abstract class Generator {
 }
 
 /** Runs an effect's `generate()` against a fresh generator. */
-export async function run(effect: Generator): Promise<Generator> {
+export async function run(effect: OsbGenerator): Promise<OsbGenerator> {
   await effect.generate();
   return effect;
 }

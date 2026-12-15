@@ -6,7 +6,7 @@ struct per request and one client per tag.
 - Stateless tags (`Core`, `Audio`, `Diagnostics`, `Helpers`, `Image`,
   `ImageGen`, `Media`, `Optimize`, `Scene3d`) are fields on
   `osb_client::Client`.
-- The handle-bound `Generator`, `Layer`, `Group` and `Sprite` clients live behind
+- The handle-bound `OsbGenerator`, `Layer`, `Group` and `Sprite` clients live behind
   `osb_client::OsbRuntime`, which owns the hand-written `OsbRuntime`.
 - `Audio::fft` works without a runtime; `OsbRuntime::audio()` binds the same
   client to a runtime for `get_fft` and `audio_duration`.

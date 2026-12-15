@@ -21,7 +21,7 @@ from osbtk.api.node3d_api import Node3dAPI
 from osbtk.api.object3d_api import Object3dAPI
 from osbtk.api.triangle3d_api import Triangle3dAPI
 from osbtk.client import (
-    Generator as GeneratorClient,
+    OsbGenerator as GeneratorClient,
     Line3d,
     Mesh3d,
     Node3d,
