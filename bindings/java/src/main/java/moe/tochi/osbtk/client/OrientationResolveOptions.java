@@ -22,24 +22,43 @@ public final class OrientationResolveOptions {
         this.orientation = builder.orientation;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link OrientationResolveOptions}.
+     */
     public static final class Builder {
         private ProjectionContextInput context;
         private SpriteOrientationInput orientation;
 
+        /**
+         * The projected sprite context.
+         */
         public Builder context(ProjectionContextInput value) {
             this.context = value;
             return this;
         }
 
+        /**
+         * The orientation algorithm.
+         */
         public Builder orientation(SpriteOrientationInput value) {
             this.orientation = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public OrientationResolveOptions build() {
             java.util.Objects.requireNonNull(context, "context");
             java.util.Objects.requireNonNull(orientation, "orientation");

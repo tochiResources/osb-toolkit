@@ -21,24 +21,43 @@ public final class Camera3dLinearizeZOptions {
         this.z = builder.z;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link Camera3dLinearizeZOptions}.
+     */
     public static final class Builder {
         private Camera3dState camera;
         private Double z;
 
+        /**
+         * The sampled camera state.
+         */
         public Builder camera(Camera3dState value) {
             this.camera = value;
             return this;
         }
 
+        /**
+         * The normalized device depth.
+         */
         public Builder z(Double value) {
             this.z = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public Camera3dLinearizeZOptions build() {
             java.util.Objects.requireNonNull(camera, "camera");
             java.util.Objects.requireNonNull(z, "z");

@@ -16,10 +16,21 @@ import java.util.List;
 public final class Image {
     private final ImageAPI api;
 
+    /**
+     * Creates a Image clean client.
+     *
+     * @param api the Image API
+     */
     public Image(ImageAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Image` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Image` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Image;
     }

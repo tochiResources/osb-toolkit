@@ -31,36 +31,61 @@ public final class LineIntersectOptions {
         this.b2 = builder.b2;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link LineIntersectOptions}.
+     */
     public static final class Builder {
         private Vector2 a1;
         private Vector2 a2;
         private Vector2 b1;
         private Vector2 b2;
 
+        /**
+         * The first segment's start.
+         */
         public Builder a1(Vector2 value) {
             this.a1 = value;
             return this;
         }
 
+        /**
+         * The first segment's end.
+         */
         public Builder a2(Vector2 value) {
             this.a2 = value;
             return this;
         }
 
+        /**
+         * The second segment's start.
+         */
         public Builder b1(Vector2 value) {
             this.b1 = value;
             return this;
         }
 
+        /**
+         * The second segment's end.
+         */
         public Builder b2(Vector2 value) {
             this.b2 = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public LineIntersectOptions build() {
             java.util.Objects.requireNonNull(a1, "a1");
             java.util.Objects.requireNonNull(a2, "a2");

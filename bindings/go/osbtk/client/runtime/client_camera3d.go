@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Camera3d is the clean high-level client.
@@ -13,10 +13,12 @@ type Camera3d struct {
 	api *osbtk.Camera3dService
 }
 
+// NewCamera3d creates a Camera3d clean client.
 func NewCamera3d(api *osbtk.Camera3dService) *Camera3d {
 	return &Camera3d{api: api}
 }
 
+// IsCamera3d reports whether `value` is a `*Camera3d` client.
 func IsCamera3d(value any) bool {
 	_, ok := value.(*Camera3d)
 	return ok

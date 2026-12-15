@@ -17,12 +17,25 @@ public final class Animation {
     private final int layer;
     private final int sprite;
 
+    /**
+     * Creates a Animation client bound to a layer/sprite handle pair.
+     *
+     * @param api the Animation API
+     * @param layer the layer handle
+     * @param sprite the sprite handle
+     */
     public Animation(AnimationAPI api, int layer, int sprite) {
         this.api = api;
         this.layer = layer;
         this.sprite = sprite;
     }
 
+    /**
+     * Whether `value` is a `Animation` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Animation` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Animation;
     }

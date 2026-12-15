@@ -66,10 +66,18 @@ public final class CommandOptions {
         this.startValue = builder.startValue;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link CommandOptions}.
+     */
     public static final class Builder {
         private List<Double> cubicBezier;
         private Easing easing;
@@ -82,56 +90,93 @@ public final class CommandOptions {
         private Double startTime;
         private CommandValue startValue;
 
+        /**
+         * An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+         */
         public Builder cubicBezier(List<Double> value) {
             this.cubicBezier = value;
             return this;
         }
 
+        /**
+         * The easing function.
+         */
         public Builder easing(Easing value) {
             this.easing = value;
             return this;
         }
 
+        /**
+         * The end value (scalar, point or color).
+         */
         public Builder end(Object value) {
             this.end = value;
             return this;
         }
 
+        /**
+         * The command end time in milliseconds.
+         */
         public Builder endTime(Double value) {
             this.endTime = value;
             return this;
         }
 
+        /**
+         * The `endValue` value.
+         */
         public Builder endValue(CommandValue value) {
             this.endValue = value;
             return this;
         }
 
+        /**
+         * The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
+         * `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
+         * `flipV`, `additive`).
+         */
         public Builder kind(String value) {
             this.kind = value;
             return this;
         }
 
+        /**
+         * The `parameter` value.
+         */
         public Builder parameter(ParameterType value) {
             this.parameter = value;
             return this;
         }
 
+        /**
+         * The start value (scalar, point or color).
+         */
         public Builder start(Object value) {
             this.start = value;
             return this;
         }
 
+        /**
+         * The command start time in milliseconds.
+         */
         public Builder startTime(Double value) {
             this.startTime = value;
             return this;
         }
 
+        /**
+         * The `startValue` value.
+         */
         public Builder startValue(CommandValue value) {
             this.startValue = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public CommandOptions build() {
             java.util.Objects.requireNonNull(easing, "easing");
             java.util.Objects.requireNonNull(endTime, "endTime");

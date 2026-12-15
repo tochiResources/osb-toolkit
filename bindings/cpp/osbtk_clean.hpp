@@ -203,7 +203,9 @@ struct ControlPointModel {
     /// The default sample volume (`0..=100`).
     double volume = 0.0;
 
+    /// Default constructor.
     ControlPointModel() = default;
+    /// Converts from the hand-written SDK control point.
     ControlPointModel(const sdk::ControlPoint& source) {
         beat_duration = source.beat_duration;
         bpm = source.bpm;
@@ -257,7 +259,9 @@ struct BeatmapModel {
     /// The difficulty name.
     std::string version = "";
 
+    /// Default constructor.
     BeatmapModel() = default;
+    /// Converts from the hand-written SDK beatmap model.
     BeatmapModel(const sdk::Beatmap& source) {
         approach_rate = source.approach_rate;
         artist = source.artist;
@@ -5486,6 +5490,7 @@ inline std::string request_json(const TextOptions& value) {
 /// The clean non-runtime `Core` client: version, parsers, easing and math.
 class Core {
 public:
+    /// Binds the client to a stateless library.
     explicit Core(const Library& library) : library_(&library), impl_(library) {}
 
     /// The eased value
@@ -5538,6 +5543,7 @@ private:
 /// The clean `Curve` client.
 class Curve {
 public:
+    /// Binds the client to a stateless library.
     explicit Curve(const Library& library) : library_(&library), impl_(library) {}
 
     /// Points along a circular arc
@@ -5628,6 +5634,7 @@ private:
 /// The clean `Parsing` client.
 class Parsing {
 public:
+    /// Binds the client to a stateless library.
     explicit Parsing(const Library& library) : library_(&library), impl_(library), curve_(library) {}
 
     /// The serialized .osu text
@@ -5674,6 +5681,7 @@ private:
 /// The clean `Keyframe` client.
 class Keyframe {
 public:
+    /// Binds the client to a stateless library.
     explicit Keyframe(const Library& library) : library_(&library) {}
 
     /// The Keyframe.alignKeyframes helper result
@@ -5773,6 +5781,7 @@ private:
 /// The clean `Timeline` client.
 class Timeline {
 public:
+    /// Binds the client to a stateless library.
     explicit Timeline(const Library& library) : library_(&library) {}
 
     /// The Timeline.add helper result
@@ -5867,6 +5876,7 @@ private:
 /// The clean `Color` client.
 class Color {
 public:
+    /// Binds the client to a stateless library.
     explicit Color(const Library& library) : library_(&library) {}
 
     /// The Color.adjustHue helper result
@@ -6036,6 +6046,7 @@ private:
 /// The clean `Command` client.
 class Command {
 public:
+    /// Binds the client to a stateless library.
     explicit Command(const Library& library) : library_(&library) {}
 
     /// The Command.alignCommands helper result
@@ -6135,6 +6146,7 @@ private:
 /// The clean `Origin` client.
 class Origin {
 public:
+    /// Binds the client to a stateless library.
     explicit Origin(const Library& library) : library_(&library) {}
 
     /// The origin helper result
@@ -6169,6 +6181,7 @@ private:
 /// The clean `Easing` client.
 class Easing {
 public:
+    /// Binds the client to a stateless library.
     explicit Easing(const Library& library) : library_(&library) {}
 
     /// The Easing.amplifyBezier helper result
@@ -6253,7 +6266,9 @@ private:
 /// The clean `Audio` client.
 class Audio {
 public:
+    /// Binds the client to a stateless library.
     explicit Audio(const Library& library) : library_(&library) {}
+    /// Binds the client to a stateless library and a live runtime.
     Audio(const Library& library, sdk::Runtime& runtime) : library_(&library), runtime_(&runtime) {}
 
     /// The loaded audio duration
@@ -6297,6 +6312,7 @@ private:
 /// The clean `Beatmap` client.
 class Beatmap {
 public:
+    /// Binds the client to a stateless library.
     explicit Beatmap(const Library& library) : library_(&library) {}
 
     /// The beat duration at the time
@@ -6361,6 +6377,7 @@ private:
 /// The clean `Camera2d` client.
 class Camera2d {
 public:
+    /// Binds the client to a stateless library.
     explicit Camera2d(const Library& library) : library_(&library) {}
 
     /// A new 2D camera value
@@ -6380,6 +6397,7 @@ private:
 /// The clean `Camera3d` client.
 class Camera3d {
 public:
+    /// Binds the client to a stateless library.
     explicit Camera3d(const Library& library) : library_(&library) {}
 
     /// A new 3D camera value
@@ -6414,6 +6432,7 @@ private:
 /// The clean `ControlPoint` client.
 class ControlPoint {
 public:
+    /// Binds the client to a stateless library.
     explicit ControlPoint(const Library& library) : library_(&library) {}
 
     /// The BPM for the control point
@@ -6433,6 +6452,7 @@ private:
 /// The clean `Diagnostics` client.
 class Diagnostics {
 public:
+    /// Binds the client to a stateless library.
     explicit Diagnostics(const Library& library) : library_(&library), impl_(library) {}
 
     /// Diagnostics for the beatmap model
@@ -6463,6 +6483,7 @@ private:
 /// The clean `Optimize` client.
 class Optimize {
 public:
+    /// Binds the client to a stateless library.
     explicit Optimize(const Library& library) : library_(&library), impl_(library) {}
 
     /// The exported `.osb` text
@@ -6507,6 +6528,7 @@ private:
 /// The clean `Image` client.
 class Image {
 public:
+    /// Binds the client to a stateless library.
     explicit Image(const Library& library) : library_(&library), impl_(library) {}
 
     /// The image's metadata
@@ -6527,6 +6549,7 @@ private:
 /// The clean `ImageGen` client.
 class ImageGen {
 public:
+    /// Binds the client to a stateless library.
     explicit ImageGen(const Library& library) : library_(&library), impl_(library) {}
 
     /// The packed atlas
@@ -6547,6 +6570,7 @@ private:
 /// The clean `Media` client.
 class Media {
 public:
+    /// Binds the client to a stateless library.
     explicit Media(const Library& library) : library_(&library), impl_(library) {}
 
     /// The encoded video's metadata
@@ -6582,6 +6606,7 @@ private:
 /// The clean `Loop` client.
 class Loop {
 public:
+    /// Binds the client to a stateless library.
     explicit Loop(const Library& library) : library_(&library) {}
 
     /// The detected loop period, if any
@@ -6596,6 +6621,7 @@ private:
 /// The clean `Orientation` client.
 class Orientation {
 public:
+    /// Binds the client to a stateless library.
     explicit Orientation(const Library& library) : library_(&library) {}
 
     /// The resolved screen rotation and scale
@@ -6610,6 +6636,7 @@ private:
 /// The clean `Procedural` client.
 class Procedural {
 public:
+    /// Binds the client to a stateless library.
     explicit Procedural(const Library& library) : library_(&library) {}
 
     /// The generated sprite manifest
@@ -6624,6 +6651,7 @@ private:
 /// The clean `Subdivision` client.
 class Subdivision {
 public:
+    /// Binds the client to a stateless library.
     explicit Subdivision(const Library& library) : library_(&library) {}
 
     /// The subdivision cells
@@ -6638,6 +6666,7 @@ private:
 /// The clean `Text` client.
 class Text {
 public:
+    /// Binds the client to a stateless library.
     explicit Text(const Library& library) : library_(&library) {}
 
     /// The laid-out glyphs
@@ -6657,6 +6686,7 @@ private:
 /// The clean `Scene2d` client.
 class Scene2d {
 public:
+    /// Binds the client to a stateless library.
     explicit Scene2d(const Library& library) : library_(&library) {}
 
     /// The updated scene
@@ -6696,6 +6726,7 @@ private:
 /// The clean `Scene3d` client.
 class Scene3d {
 public:
+    /// Binds the client to a stateless library.
     explicit Scene3d(const Library& library) : library_(&library) {}
 
     /// The updated scene
@@ -6750,6 +6781,7 @@ private:
 /// The clean `Line2d` client.
 class Line2d {
 public:
+    /// Binds the client to a stateless library.
     explicit Line2d(const Library& library) : library_(&library) {}
 
     /// A new 2D line node
@@ -6764,6 +6796,7 @@ private:
 /// The clean `Line3d` client.
 class Line3d {
 public:
+    /// Binds the client to a stateless library.
     explicit Line3d(const Library& library) : library_(&library) {}
 
     /// A new 3D line node
@@ -6783,6 +6816,7 @@ private:
 /// The clean `Mesh2d` client.
 class Mesh2d {
 public:
+    /// Binds the client to a stateless library.
     explicit Mesh2d(const Library& library) : library_(&library) {}
 
     /// A new 2D mesh node
@@ -6797,6 +6831,7 @@ private:
 /// The clean `Mesh3d` client.
 class Mesh3d {
 public:
+    /// Binds the client to a stateless library.
     explicit Mesh3d(const Library& library) : library_(&library) {}
 
     /// A new 3D mesh node
@@ -6811,6 +6846,7 @@ private:
 /// The clean `Node2d` client.
 class Node2d {
 public:
+    /// Binds the client to a stateless library.
     explicit Node2d(const Library& library) : library_(&library) {}
 
     /// The updated 2D node
@@ -6835,6 +6871,7 @@ private:
 /// The clean `Node3d` client.
 class Node3d {
 public:
+    /// Binds the client to a stateless library.
     explicit Node3d(const Library& library) : library_(&library) {}
 
     /// The updated 3D node
@@ -6859,6 +6896,7 @@ private:
 /// The clean `Object2d` client.
 class Object2d {
 public:
+    /// Binds the client to a stateless library.
     explicit Object2d(const Library& library) : library_(&library) {}
 
     /// The updated 2D node
@@ -6878,6 +6916,7 @@ private:
 /// The clean `Object3d` client.
 class Object3d {
 public:
+    /// Binds the client to a stateless library.
     explicit Object3d(const Library& library) : library_(&library) {}
 
     /// The updated 3D node
@@ -6917,6 +6956,7 @@ private:
 /// The clean `Sprite2d` client.
 class Sprite2d {
 public:
+    /// Binds the client to a stateless library.
     explicit Sprite2d(const Library& library) : library_(&library) {}
 
     /// A new 2D sprite node
@@ -6931,6 +6971,7 @@ private:
 /// The clean `Sprite3d` client.
 class Sprite3d {
 public:
+    /// Binds the client to a stateless library.
     explicit Sprite3d(const Library& library) : library_(&library) {}
 
     /// A new 3D sprite node
@@ -6945,6 +6986,7 @@ private:
 /// The clean `Triangle2d` client.
 class Triangle2d {
 public:
+    /// Binds the client to a stateless library.
     explicit Triangle2d(const Library& library) : library_(&library) {}
 
     /// A new 2D triangle node
@@ -6959,6 +7001,7 @@ private:
 /// The clean `Triangle3d` client.
 class Triangle3d {
 public:
+    /// Binds the client to a stateless library.
     explicit Triangle3d(const Library& library) : library_(&library) {}
 
     /// A new 3D triangle node
@@ -6973,6 +7016,7 @@ private:
 /// The clean `Helpers` client.
 class Helpers {
 public:
+    /// Binds the client to a stateless library.
     explicit Helpers(const Library& library) : library_(&library), impl_(library) {}
 
     /// The shared motion-graphics helper's result
@@ -7002,9 +7046,11 @@ private:
 /// The clean `Generator` client bound to a live runtime.
 class Generator {
 public:
+    /// Binds the generator client to a stateless library and a live runtime.
     explicit Generator(const Library& library, sdk::Runtime& runtime)
         : library_(&library), runtime_(&runtime) {}
 
+    /// Binds the generator client to a live runtime only.
     explicit Generator(sdk::Runtime& runtime) : library_(nullptr), runtime_(&runtime) {}
 
     /// Acknowledged
@@ -7285,10 +7331,13 @@ private:
 /// The clean `Sprite` client bound to a live runtime.
 class Sprite {
 public:
+    /// Binds the sprite client to a runtime and a layer/sprite handle pair.
     Sprite(sdk::Runtime& runtime, int layer, int sprite)
         : runtime_(&runtime), layer_(layer), sprite_(sprite) {}
 
+    /// The layer handle index.
     int layer() const { return layer_; }
+    /// The sprite handle index.
     int sprite() const { return sprite_; }
 
     /// Whether any commands were cleared
@@ -7395,6 +7444,7 @@ protected:
 /// The clean `Animation` client bound to a live runtime.
 class Animation : public Sprite {
 public:
+    /// Inherits the sprite constructors.
     using Sprite::Sprite;
 
     /// The animation's effective end time in milliseconds
@@ -7426,10 +7476,13 @@ public:
 /// The clean `Sample` client bound to a live runtime.
 class Sample {
 public:
+    /// Binds the sample client to a runtime and a layer/sample handle pair.
     Sample(sdk::Runtime& runtime, int layer = 0, int sample = 0)
         : runtime_(&runtime), layer_(layer), sample_(sample) {}
 
+    /// The layer handle index.
     int layer() const { return layer_; }
+    /// The sample handle index.
     int sample() const { return sample_; }
 
     /// The new sample handle
@@ -7463,6 +7516,7 @@ private:
 /// The clean `Layer` client bound to a live runtime.
 class Layer {
 public:
+    /// Binds the layer client to a runtime and a layer handle.
     Layer(sdk::Runtime& runtime, int handle) : runtime_(&runtime), handle_(handle) {}
 
     /// Acknowledged
@@ -7577,25 +7631,33 @@ private:
 /// A live storyboard runtime: the clean entry point for the handle-bound clients.
 class Runtime {
 public:
+    /// Creates a live runtime with the given storyboard resolution.
     explicit Runtime(const Library& library, double width = 640.0, double height = 480.0)
         : library_(&library), native_(library, width, height) {}
 
+    /// The clean generator client bound to this runtime.
     Generator generator() { return Generator(*library_, native_); }
 
+    /// The clean audio client bound to this runtime.
     Audio audio() { return Audio(*library_, native_); }
 
+    /// Resolves (creating on first use) a layer by name.
     Layer layer(const std::string& name) {
         int handle = static_cast<int>(native_.exec("Generator.layerHandle",
             "{\"name\":" + sdk::detail::quote(name) + "}").at("layer").number());
         return Layer(native_, handle);
     }
 
+    /// Binds an existing layer/sprite handle pair.
     Sprite sprite(int layer, int sprite) { return Sprite(native_, layer, sprite); }
 
+    /// Binds an existing layer/sprite handle pair as an animation client.
     Animation animation(int layer, int sprite) { return Animation(native_, layer, sprite); }
 
+    /// Binds an existing layer/sample handle pair.
     Sample sample(int layer, int sample) { return Sample(native_, layer, sample); }
 
+    /// The underlying hand-written runtime.
     sdk::Runtime& native() { return native_; }
 
 private:
@@ -7606,6 +7668,7 @@ private:
 /// The composed stateless clean client.
 class Client {
 public:
+    /// Binds every stateless clean client to a shared library.
     explicit Client(const Library& library)
         : core(library),
           curve(library),
@@ -7647,44 +7710,83 @@ public:
           triangle3d(library),
           helpers(library) {}
 
+    /// The clean `Core` client.
     Core core;
+    /// The clean `Curve` client.
     Curve curve;
+    /// The clean `Parsing` client.
     Parsing parsing;
+    /// The clean `Keyframe` client.
     Keyframe keyframe;
+    /// The clean `Timeline` client.
     Timeline timeline;
+    /// The clean `Color` client.
     Color color;
+    /// The clean `Command` client.
     Command command;
+    /// The clean `Origin` client.
     Origin origin;
+    /// The clean `Easing` client.
     Easing easing;
+    /// The clean `Audio` client.
     Audio audio;
+    /// The clean `Beatmap` client.
     Beatmap beatmap;
+    /// The clean `Camera2d` client.
     Camera2d camera2d;
+    /// The clean `Camera3d` client.
     Camera3d camera3d;
+    /// The clean `ControlPoint` client.
     ControlPoint control_point;
+    /// The clean `Diagnostics` client.
     Diagnostics diagnostics;
+    /// The clean `Optimize` client.
     Optimize optimize;
+    /// The clean `Image` client.
     Image image;
+    /// The clean `ImageGen` client.
     ImageGen image_gen;
+    /// The clean `Media` client.
     Media media;
+    /// The clean `Loop` client.
     Loop loop;
+    /// The clean `Orientation` client.
     Orientation orientation;
+    /// The clean `Procedural` client.
     Procedural procedural;
+    /// The clean `Subdivision` client.
     Subdivision subdivision;
+    /// The clean `Text` client.
     Text text;
+    /// The clean `Scene2d` client.
     Scene2d scene2d;
+    /// The clean `Scene3d` client.
     Scene3d scene3d;
+    /// The clean `Line2d` client.
     Line2d line2d;
+    /// The clean `Line3d` client.
     Line3d line3d;
+    /// The clean `Mesh2d` client.
     Mesh2d mesh2d;
+    /// The clean `Mesh3d` client.
     Mesh3d mesh3d;
+    /// The clean `Node2d` client.
     Node2d node2d;
+    /// The clean `Node3d` client.
     Node3d node3d;
+    /// The clean `Object2d` client.
     Object2d object2d;
+    /// The clean `Object3d` client.
     Object3d object3d;
+    /// The clean `Sprite2d` client.
     Sprite2d sprite2d;
+    /// The clean `Sprite3d` client.
     Sprite3d sprite3d;
+    /// The clean `Triangle2d` client.
     Triangle2d triangle2d;
+    /// The clean `Triangle3d` client.
     Triangle3d triangle3d;
+    /// The clean `Helpers` client.
     Helpers helpers;
 };
 

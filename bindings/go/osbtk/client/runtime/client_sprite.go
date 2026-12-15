@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Sprite is the handle-bound clean client.
@@ -15,10 +15,12 @@ type Sprite struct {
 	sprite int32
 }
 
+// NewSprite creates a Sprite client bound to a layer/sprite handle pair.
 func NewSprite(api *osbtk.SpriteService, layer int32, sprite int32) *Sprite {
 	return &Sprite{api: api, layer: layer, sprite: sprite}
 }
 
+// IsSprite reports whether `value` is a `*Sprite` client.
 func IsSprite(value any) bool {
 	_, ok := value.(*Sprite)
 	return ok

@@ -26,10 +26,21 @@ import java.util.List;
 public final class Camera3d {
     private final Camera3dAPI api;
 
+    /**
+     * Creates a Camera3d clean client.
+     *
+     * @param api the Camera3d API
+     */
     public Camera3d(Camera3dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Camera3d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Camera3d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Camera3d;
     }

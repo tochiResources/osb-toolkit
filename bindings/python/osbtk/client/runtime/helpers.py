@@ -11,10 +11,12 @@ class Helpers:
     """The clean `Helpers` client."""
 
     def __init__(self, api: HelpersAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Helpers` client."""
         return isinstance(value, Helpers)
 
     @overload

@@ -27,10 +27,21 @@ import java.util.List;
 public final class Scene2d {
     private final Scene2dAPI api;
 
+    /**
+     * Creates a Scene2d clean client.
+     *
+     * @param api the Scene2d API
+     */
     public Scene2d(Scene2dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Scene2d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Scene2d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Scene2d;
     }

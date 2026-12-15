@@ -30,36 +30,61 @@ public final class CreateSampleOptions {
         this.volume = builder.volume;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link CreateSampleOptions}.
+     */
     public static final class Builder {
         private String layer;
         private String path;
         private Double time;
         private Double volume;
 
+        /**
+         * The target layer name (omitted when `layerHandle` is set).
+         */
         public Builder layer(String value) {
             this.layer = value;
             return this;
         }
 
+        /**
+         * The sample path (relative to the mapset).
+         */
         public Builder path(String value) {
             this.path = value;
             return this;
         }
 
+        /**
+         * The sample time in milliseconds.
+         */
         public Builder time(Double value) {
             this.time = value;
             return this;
         }
 
+        /**
+         * The sample volume (`0..=100`).
+         */
         public Builder volume(Double value) {
             this.volume = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public CreateSampleOptions build() {
             java.util.Objects.requireNonNull(path, "path");
             java.util.Objects.requireNonNull(time, "time");

@@ -28,30 +28,52 @@ public final class OptimizeStoryboardOptions {
         this.storyboard = builder.storyboard;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link OptimizeStoryboardOptions}.
+     */
     public static final class Builder {
         private ExportSettingsInput exportSettings;
         private OptimizeOptionsInput options;
         private Storyboard storyboard;
 
+        /**
+         * The `exportSettings` value.
+         */
         public Builder exportSettings(ExportSettingsInput value) {
             this.exportSettings = value;
             return this;
         }
 
+        /**
+         * The optimization options.
+         */
         public Builder options(OptimizeOptionsInput value) {
             this.options = value;
             return this;
         }
 
+        /**
+         * The storyboard model (`Generator.storyboard` shape).
+         */
         public Builder storyboard(Storyboard value) {
             this.storyboard = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public OptimizeStoryboardOptions build() {
             java.util.Objects.requireNonNull(options, "options");
             java.util.Objects.requireNonNull(storyboard, "storyboard");

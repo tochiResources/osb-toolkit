@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Audio is the clean high-level client.
@@ -13,10 +13,12 @@ type Audio struct {
 	api *osbtk.AudioService
 }
 
+// NewAudio creates a Audio clean client.
 func NewAudio(api *osbtk.AudioService) *Audio {
 	return &Audio{api: api}
 }
 
+// IsAudio reports whether `value` is a `*Audio` client.
 func IsAudio(value any) bool {
 	_, ok := value.(*Audio)
 	return ok

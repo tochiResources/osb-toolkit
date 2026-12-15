@@ -14,10 +14,21 @@ import java.util.List;
 public final class Mesh2d {
     private final Mesh2dAPI api;
 
+    /**
+     * Creates a Mesh2d clean client.
+     *
+     * @param api the Mesh2d API
+     */
     public Mesh2d(Mesh2dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Mesh2d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Mesh2d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Mesh2d;
     }

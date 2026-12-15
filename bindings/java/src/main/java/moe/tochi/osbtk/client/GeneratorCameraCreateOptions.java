@@ -22,24 +22,43 @@ public final class GeneratorCameraCreateOptions {
         this.kind = builder.kind;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link GeneratorCameraCreateOptions}.
+     */
     public static final class Builder {
         private SceneKind dimension;
         private Camera3dKind kind;
 
+        /**
+         * The scene dimension.
+         */
         public Builder dimension(SceneKind value) {
             this.dimension = value;
             return this;
         }
 
+        /**
+         * The `kind` value.
+         */
         public Builder kind(Camera3dKind value) {
             this.kind = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public GeneratorCameraCreateOptions build() {
             java.util.Objects.requireNonNull(dimension, "dimension");
             return new GeneratorCameraCreateOptions(this);

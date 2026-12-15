@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Media is the clean high-level client.
@@ -13,10 +13,12 @@ type Media struct {
 	api *osbtk.MediaService
 }
 
+// NewMedia creates a Media clean client.
 func NewMedia(api *osbtk.MediaService) *Media {
 	return &Media{api: api}
 }
 
+// IsMedia reports whether `value` is a `*Media` client.
 func IsMedia(value any) bool {
 	_, ok := value.(*Media)
 	return ok

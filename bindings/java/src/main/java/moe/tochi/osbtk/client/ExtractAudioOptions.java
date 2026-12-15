@@ -20,24 +20,43 @@ public final class ExtractAudioOptions {
         this.output = builder.output;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link ExtractAudioOptions}.
+     */
     public static final class Builder {
         private String input;
         private String output;
 
+        /**
+         * The input media path.
+         */
         public Builder input(String value) {
             this.input = value;
             return this;
         }
 
+        /**
+         * The output audio path (its extension selects the format).
+         */
         public Builder output(String value) {
             this.output = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public ExtractAudioOptions build() {
             java.util.Objects.requireNonNull(input, "input");
             java.util.Objects.requireNonNull(output, "output");

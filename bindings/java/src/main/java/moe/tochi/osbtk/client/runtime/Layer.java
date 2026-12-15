@@ -41,10 +41,26 @@ public final class Layer {
     private final SampleAPI samples;
     private final int handle;
 
+    /**
+     * Creates a layer client bound to a layer handle.
+     *
+     * @param api the layer API
+     * @param sprites the sprite API
+     * @param handle the layer handle
+     */
     public Layer(LayerAPI api, SpriteAPI sprites, int handle) {
         this(api, sprites, new AnimationAPI(api.getApiClient()), new SampleAPI(api.getApiClient()), handle);
     }
 
+    /**
+     * Creates a layer client bound to a layer handle with explicit animation and sample APIs.
+     *
+     * @param api the layer API
+     * @param sprites the sprite API
+     * @param animations the animation API
+     * @param samples the sample API
+     * @param handle the layer handle
+     */
     public Layer(LayerAPI api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle) {
         this.api = api;
         this.sprites = sprites;
@@ -53,6 +69,12 @@ public final class Layer {
         this.handle = handle;
     }
 
+    /**
+     * Whether `value` is a `Layer` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Layer` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Layer;
     }

@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Generator is the clean high-level client.
@@ -13,10 +13,12 @@ type Generator struct {
 	api *osbtk.GeneratorService
 }
 
+// NewGenerator creates a Generator clean client.
 func NewGenerator(api *osbtk.GeneratorService) *Generator {
 	return &Generator{api: api}
 }
 
+// IsGenerator reports whether `value` is a `*Generator` client.
 func IsGenerator(value any) bool {
 	_, ok := value.(*Generator)
 	return ok

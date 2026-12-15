@@ -14,10 +14,12 @@ class Object2d:
     """The clean `Object2d` client."""
 
     def __init__(self, api: Object2dAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Object2d` client."""
         return isinstance(value, Object2d)
 
     @overload

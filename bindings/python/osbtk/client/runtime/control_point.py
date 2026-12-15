@@ -12,10 +12,12 @@ class ControlPoint:
     """The clean `ControlPoint` client."""
 
     def __init__(self, api: ControlPointAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `ControlPoint` client."""
         return isinstance(value, ControlPoint)
 
     @overload

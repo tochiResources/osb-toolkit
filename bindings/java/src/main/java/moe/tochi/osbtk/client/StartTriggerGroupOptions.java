@@ -30,36 +30,61 @@ public final class StartTriggerGroupOptions {
         this.startTime = builder.startTime;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link StartTriggerGroupOptions}.
+     */
     public static final class Builder {
         private Double endTime;
         private Integer group;
         private String name;
         private Double startTime;
 
+        /**
+         * The trigger end time in milliseconds.
+         */
         public Builder endTime(Double value) {
             this.endTime = value;
             return this;
         }
 
+        /**
+         * The trigger group index.
+         */
         public Builder group(Integer value) {
             this.group = value;
             return this;
         }
 
+        /**
+         * The trigger name (matches a hit object).
+         */
         public Builder name(String value) {
             this.name = value;
             return this;
         }
 
+        /**
+         * The trigger start time in milliseconds.
+         */
         public Builder startTime(Double value) {
             this.startTime = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public StartTriggerGroupOptions build() {
             java.util.Objects.requireNonNull(endTime, "endTime");
             java.util.Objects.requireNonNull(group, "group");

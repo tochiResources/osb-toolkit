@@ -78,10 +78,18 @@ public final class SpriteInitialStateOptions {
         this.texturePath = builder.texturePath;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link SpriteInitialStateOptions}.
+     */
     public static final class Builder {
         private Boolean additive;
         private Color4 color;
@@ -97,71 +105,115 @@ public final class SpriteInitialStateOptions {
         private Vector2 scale;
         private String texturePath;
 
+        /**
+         * The new initial additive flag.
+         */
         public Builder additive(Boolean value) {
             this.additive = value;
             return this;
         }
 
+        /**
+         * The `color` value.
+         */
         public Builder color(Color4 value) {
             this.color = value;
             return this;
         }
 
+        /**
+         * The new command split threshold.
+         */
         public Builder commandSplitThreshold(Double value) {
             this.commandSplitThreshold = value;
             return this;
         }
 
+        /**
+         * The new excluded flag.
+         */
         public Builder exclude(Boolean value) {
             this.exclude = value;
             return this;
         }
 
+        /**
+         * The new initial horizontal-flip flag.
+         */
         public Builder flipH(Boolean value) {
             this.flipH = value;
             return this;
         }
 
+        /**
+         * The new initial vertical-flip flag.
+         */
         public Builder flipV(Boolean value) {
             this.flipV = value;
             return this;
         }
 
+        /**
+         * The new sprite name.
+         */
         public Builder name(String value) {
             this.name = value;
             return this;
         }
 
+        /**
+         * The new initial opacity in `0..=1`.
+         */
         public Builder opacity(Double value) {
             this.opacity = value;
             return this;
         }
 
+        /**
+         * The `origin` value.
+         */
         public Builder origin(OsbOrigin value) {
             this.origin = value;
             return this;
         }
 
+        /**
+         * The `position` value.
+         */
         public Builder position(Vector2 value) {
             this.position = value;
             return this;
         }
 
+        /**
+         * The new initial rotation in radians.
+         */
         public Builder rotation(Double value) {
             this.rotation = value;
             return this;
         }
 
+        /**
+         * The `scale` value.
+         */
         public Builder scale(Vector2 value) {
             this.scale = value;
             return this;
         }
 
+        /**
+         * The new texture path.
+         */
         public Builder texturePath(String value) {
             this.texturePath = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public SpriteInitialStateOptions build() {
             return new SpriteInitialStateOptions(this);
         }

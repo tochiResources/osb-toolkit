@@ -12,10 +12,21 @@ import java.util.List;
 public final class ControlPoint {
     private final ControlPointAPI api;
 
+    /**
+     * Creates a ControlPoint clean client.
+     *
+     * @param api the ControlPoint API
+     */
     public ControlPoint(ControlPointAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `ControlPoint` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `ControlPoint` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof ControlPoint;
     }

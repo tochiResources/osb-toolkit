@@ -20,24 +20,43 @@ public final class RandomOptions {
         this.min = builder.min;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link RandomOptions}.
+     */
     public static final class Builder {
         private Double max;
         private Double min;
 
+        /**
+         * The exclusive upper bound.
+         */
         public Builder max(Double value) {
             this.max = value;
             return this;
         }
 
+        /**
+         * The inclusive lower bound.
+         */
         public Builder min(Double value) {
             this.min = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public RandomOptions build() {
             java.util.Objects.requireNonNull(max, "max");
             java.util.Objects.requireNonNull(min, "min");

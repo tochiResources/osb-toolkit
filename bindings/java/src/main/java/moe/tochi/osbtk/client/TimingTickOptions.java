@@ -31,36 +31,61 @@ public final class TimingTickOptions {
         this.startTime = builder.startTime;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link TimingTickOptions}.
+     */
     public static final class Builder {
         private Beatmap beatmap;
         private Double endTime;
         private Integer snapDivisor;
         private Double startTime;
 
+        /**
+         * The beatmap model.
+         */
         public Builder beatmap(Beatmap value) {
             this.beatmap = value;
             return this;
         }
 
+        /**
+         * The range end time in milliseconds.
+         */
         public Builder endTime(Double value) {
             this.endTime = value;
             return this;
         }
 
+        /**
+         * The subdivision count per beat (for example `4` for quarter beats).
+         */
         public Builder snapDivisor(Integer value) {
             this.snapDivisor = value;
             return this;
         }
 
+        /**
+         * The range start time in milliseconds.
+         */
         public Builder startTime(Double value) {
             this.startTime = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public TimingTickOptions build() {
             java.util.Objects.requireNonNull(beatmap, "beatmap");
             java.util.Objects.requireNonNull(endTime, "endTime");

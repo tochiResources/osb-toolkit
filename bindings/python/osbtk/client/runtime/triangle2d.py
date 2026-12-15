@@ -13,10 +13,12 @@ class Triangle2d:
     """The clean `Triangle2d` client."""
 
     def __init__(self, api: Triangle2dAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Triangle2d` client."""
         return isinstance(value, Triangle2d)
 
     @overload

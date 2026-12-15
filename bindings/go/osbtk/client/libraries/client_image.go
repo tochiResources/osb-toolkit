@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Image is the clean high-level client.
@@ -13,10 +13,12 @@ type Image struct {
 	api *osbtk.ImageService
 }
 
+// NewImage creates a Image clean client.
 func NewImage(api *osbtk.ImageService) *Image {
 	return &Image{api: api}
 }
 
+// IsImage reports whether `value` is a `*Image` client.
 func IsImage(value any) bool {
 	_, ok := value.(*Image)
 	return ok

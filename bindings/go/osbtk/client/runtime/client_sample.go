@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Sample is the handle-bound clean client.
@@ -15,6 +15,7 @@ type Sample struct {
 	sample int32
 }
 
+// NewSample creates a sample client, optionally bound to a layer/sample handle pair.
 func NewSample(api *osbtk.SampleService, handles ...int32) *Sample {
 	value := &Sample{api: api}
 	if len(handles) >= 2 {
@@ -24,6 +25,7 @@ func NewSample(api *osbtk.SampleService, handles ...int32) *Sample {
 	return value
 }
 
+// IsSample reports whether `value` is a `*Sample` client.
 func IsSample(value any) bool {
 	_, ok := value.(*Sample)
 	return ok

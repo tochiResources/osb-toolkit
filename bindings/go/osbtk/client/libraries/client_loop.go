@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Loop is the clean high-level client.
@@ -13,10 +13,12 @@ type Loop struct {
 	api *osbtk.LoopService
 }
 
+// NewLoop creates a Loop clean client.
 func NewLoop(api *osbtk.LoopService) *Loop {
 	return &Loop{api: api}
 }
 
+// IsLoop reports whether `value` is a `*Loop` client.
 func IsLoop(value any) bool {
 	_, ok := value.(*Loop)
 	return ok

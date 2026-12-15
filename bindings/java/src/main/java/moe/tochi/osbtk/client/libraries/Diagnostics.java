@@ -19,10 +19,21 @@ import java.util.List;
 public final class Diagnostics {
     private final DiagnosticsAPI api;
 
+    /**
+     * Creates a Diagnostics clean client.
+     *
+     * @param api the Diagnostics API
+     */
     public Diagnostics(DiagnosticsAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Diagnostics` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Diagnostics` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Diagnostics;
     }

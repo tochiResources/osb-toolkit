@@ -37,10 +37,18 @@ public final class GeneratorSpriteCreateOptions {
         this.texturePath = builder.texturePath;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link GeneratorSpriteCreateOptions}.
+     */
     public static final class Builder {
         private Boolean additive;
         private SceneKind dimension;
@@ -48,31 +56,51 @@ public final class GeneratorSpriteCreateOptions {
         private Integer origin3d;
         private String texturePath;
 
+        /**
+         * Whether the sprite composites additively.
+         */
         public Builder additive(Boolean value) {
             this.additive = value;
             return this;
         }
 
+        /**
+         * The scene dimension.
+         */
         public Builder dimension(SceneKind value) {
             this.dimension = value;
             return this;
         }
 
+        /**
+         * The `origin` value.
+         */
         public Builder origin(OsbOrigin value) {
             this.origin = value;
             return this;
         }
 
+        /**
+         * The 3D anchor origin id (used for `scene3d`).
+         */
         public Builder origin3d(Integer value) {
             this.origin3d = value;
             return this;
         }
 
+        /**
+         * The sprite texture path.
+         */
         public Builder texturePath(String value) {
             this.texturePath = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public GeneratorSpriteCreateOptions build() {
             java.util.Objects.requireNonNull(dimension, "dimension");
             java.util.Objects.requireNonNull(texturePath, "texturePath");

@@ -14,10 +14,21 @@ import java.util.List;
 public final class Line2d {
     private final Line2dAPI api;
 
+    /**
+     * Creates a Line2d clean client.
+     *
+     * @param api the Line2d API
+     */
     public Line2d(Line2dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Line2d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Line2d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Line2d;
     }

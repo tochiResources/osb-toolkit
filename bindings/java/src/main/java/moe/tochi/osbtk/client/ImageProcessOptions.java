@@ -26,30 +26,52 @@ public final class ImageProcessOptions {
         this.path = builder.path;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link ImageProcessOptions}.
+     */
     public static final class Builder {
         private ImageOptions options;
         private String output;
         private String path;
 
+        /**
+         * The processing options.
+         */
         public Builder options(ImageOptions value) {
             this.options = value;
             return this;
         }
 
+        /**
+         * The output file path (its extension selects the format).
+         */
         public Builder output(String value) {
             this.output = value;
             return this;
         }
 
+        /**
+         * The input file path.
+         */
         public Builder path(String value) {
             this.path = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public ImageProcessOptions build() {
             java.util.Objects.requireNonNull(options, "options");
             java.util.Objects.requireNonNull(output, "output");

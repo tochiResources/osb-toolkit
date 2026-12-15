@@ -16,18 +16,34 @@ public final class DiagnoseStoryboardOptions {
         this.storyboard = builder.storyboard;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link DiagnoseStoryboardOptions}.
+     */
     public static final class Builder {
         private Storyboard storyboard;
 
+        /**
+         * The storyboard model.
+         */
         public Builder storyboard(Storyboard value) {
             this.storyboard = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public DiagnoseStoryboardOptions build() {
             java.util.Objects.requireNonNull(storyboard, "storyboard");
             return new DiagnoseStoryboardOptions(this);

@@ -28,30 +28,52 @@ public final class Camera3dToScreenSpaceOptions {
         this.transform = builder.transform;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link Camera3dToScreenSpaceOptions}.
+     */
     public static final class Builder {
         private Camera3dState camera;
         private Vector3 point;
         private Matrix4 transform;
 
+        /**
+         * The sampled camera state.
+         */
         public Builder camera(Camera3dState value) {
             this.camera = value;
             return this;
         }
 
+        /**
+         * The world-space point to project.
+         */
         public Builder point(Vector3 value) {
             this.point = value;
             return this;
         }
 
+        /**
+         * The world-view-projection transform.
+         */
         public Builder transform(Matrix4 value) {
             this.transform = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public Camera3dToScreenSpaceOptions build() {
             java.util.Objects.requireNonNull(camera, "camera");
             java.util.Objects.requireNonNull(point, "point");

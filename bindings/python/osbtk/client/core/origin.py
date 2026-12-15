@@ -15,10 +15,12 @@ class Origin:
     """The clean `Origin` client."""
 
     def __init__(self, api: OriginAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Origin` client."""
         return isinstance(value, Origin)
 
     @overload

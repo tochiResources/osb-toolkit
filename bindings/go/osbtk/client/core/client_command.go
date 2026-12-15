@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Command is the clean high-level client.
@@ -13,10 +13,12 @@ type Command struct {
 	api *osbtk.CommandService
 }
 
+// NewCommand creates a Command clean client.
 func NewCommand(api *osbtk.CommandService) *Command {
 	return &Command{api: api}
 }
 
+// IsCommand reports whether `value` is a `*Command` client.
 func IsCommand(value any) bool {
 	_, ok := value.(*Command)
 	return ok

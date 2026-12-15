@@ -31,36 +31,61 @@ public final class EllipseOptions {
         this.radiusY = builder.radiusY;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link EllipseOptions}.
+     */
     public static final class Builder {
         private Vector2 center;
         private Integer count;
         private Double radiusX;
         private Double radiusY;
 
+        /**
+         * The ellipse centre.
+         */
         public Builder center(Vector2 value) {
             this.center = value;
             return this;
         }
 
+        /**
+         * The number of points (default `64`).
+         */
         public Builder count(Integer value) {
             this.count = value;
             return this;
         }
 
+        /**
+         * The horizontal radius.
+         */
         public Builder radiusX(Double value) {
             this.radiusX = value;
             return this;
         }
 
+        /**
+         * The vertical radius.
+         */
         public Builder radiusY(Double value) {
             this.radiusY = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public EllipseOptions build() {
             java.util.Objects.requireNonNull(center, "center");
             java.util.Objects.requireNonNull(radiusX, "radiusX");

@@ -16,18 +16,34 @@ public final class BeatmapValueOptions {
         this.beatmap = builder.beatmap;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link BeatmapValueOptions}.
+     */
     public static final class Builder {
         private Beatmap beatmap;
 
+        /**
+         * The beatmap model.
+         */
         public Builder beatmap(Beatmap value) {
             this.beatmap = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public BeatmapValueOptions build() {
             java.util.Objects.requireNonNull(beatmap, "beatmap");
             return new BeatmapValueOptions(this);

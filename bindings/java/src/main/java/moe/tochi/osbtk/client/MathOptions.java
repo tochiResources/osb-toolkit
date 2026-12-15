@@ -20,24 +20,43 @@ public final class MathOptions {
         this.name = builder.name;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link MathOptions}.
+     */
     public static final class Builder {
         private List<Object> args;
         private String name;
 
+        /**
+         * The positional arguments (numbers, vectors, matrices, quaternions, ...).
+         */
         public Builder args(List<Object> value) {
             this.args = value;
             return this;
         }
 
+        /**
+         * The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
+         */
         public Builder name(String value) {
             this.name = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public MathOptions build() {
             java.util.Objects.requireNonNull(name, "name");
             return new MathOptions(this);

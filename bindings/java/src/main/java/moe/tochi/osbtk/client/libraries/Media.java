@@ -22,10 +22,21 @@ import java.util.List;
 public final class Media {
     private final MediaAPI api;
 
+    /**
+     * Creates a Media clean client.
+     *
+     * @param api the Media API
+     */
     public Media(MediaAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Media` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Media` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Media;
     }

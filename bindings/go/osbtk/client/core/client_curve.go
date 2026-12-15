@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Curve is the clean high-level client.
@@ -13,10 +13,12 @@ type Curve struct {
 	api *osbtk.CurveService
 }
 
+// NewCurve creates a Curve clean client.
 func NewCurve(api *osbtk.CurveService) *Curve {
 	return &Curve{api: api}
 }
 
+// IsCurve reports whether `value` is a `*Curve` client.
 func IsCurve(value any) bool {
 	_, ok := value.(*Curve)
 	return ok

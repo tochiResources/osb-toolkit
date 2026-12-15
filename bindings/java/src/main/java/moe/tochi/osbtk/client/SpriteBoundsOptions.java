@@ -32,36 +32,61 @@ public final class SpriteBoundsOptions {
         this.time = builder.time;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link SpriteBoundsOptions}.
+     */
     public static final class Builder {
         private Box2 bounds;
         private Vector2 originOffset;
         private Vector2 size;
         private Double time;
 
+        /**
+         * The `bounds` value.
+         */
         public Builder bounds(Box2 value) {
             this.bounds = value;
             return this;
         }
 
+        /**
+         * The `originOffset` value.
+         */
         public Builder originOffset(Vector2 value) {
             this.originOffset = value;
             return this;
         }
 
+        /**
+         * The sprite's bitmap size in pixels.
+         */
         public Builder size(Vector2 value) {
             this.size = value;
             return this;
         }
 
+        /**
+         * The sample time in milliseconds.
+         */
         public Builder time(Double value) {
             this.time = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public SpriteBoundsOptions build() {
             java.util.Objects.requireNonNull(size, "size");
             java.util.Objects.requireNonNull(time, "time");

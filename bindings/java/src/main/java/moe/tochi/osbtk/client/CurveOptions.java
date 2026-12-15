@@ -16,18 +16,34 @@ public final class CurveOptions {
         this.curve = builder.curve;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link CurveOptions}.
+     */
     public static final class Builder {
         private CurveSpec curve;
 
+        /**
+         * The curve.
+         */
         public Builder curve(CurveSpec value) {
             this.curve = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public CurveOptions build() {
             java.util.Objects.requireNonNull(curve, "curve");
             return new CurveOptions(this);

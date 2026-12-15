@@ -27,30 +27,52 @@ public final class OptimizeOptions {
         this.text = builder.text;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link OptimizeOptions}.
+     */
     public static final class Builder {
         private ExportSettingsInput exportSettings;
         private OptimizeOptionsInput options;
         private String text;
 
+        /**
+         * The `exportSettings` value.
+         */
         public Builder exportSettings(ExportSettingsInput value) {
             this.exportSettings = value;
             return this;
         }
 
+        /**
+         * The optimization options.
+         */
         public Builder options(OptimizeOptionsInput value) {
             this.options = value;
             return this;
         }
 
+        /**
+         * The `.osb` storyboard text.
+         */
         public Builder text(String value) {
             this.text = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public OptimizeOptions build() {
             java.util.Objects.requireNonNull(options, "options");
             java.util.Objects.requireNonNull(text, "text");

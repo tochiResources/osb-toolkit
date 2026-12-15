@@ -16,10 +16,21 @@ import java.util.List;
 public final class Text {
     private final TextAPI api;
 
+    /**
+     * Creates a Text clean client.
+     *
+     * @param api the Text API
+     */
     public Text(TextAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Text` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Text` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Text;
     }

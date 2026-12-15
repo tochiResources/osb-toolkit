@@ -13,10 +13,21 @@ import java.util.List;
 public final class Sprite3d {
     private final Sprite3dAPI api;
 
+    /**
+     * Creates a Sprite3d clean client.
+     *
+     * @param api the Sprite3d API
+     */
     public Sprite3d(Sprite3dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Sprite3d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Sprite3d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Sprite3d;
     }

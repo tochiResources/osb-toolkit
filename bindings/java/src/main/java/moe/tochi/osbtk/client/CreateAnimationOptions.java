@@ -48,10 +48,18 @@ public final class CreateAnimationOptions {
         this.position = builder.position;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link CreateAnimationOptions}.
+     */
     public static final class Builder {
         private Double frameDelay;
         private Integer frames;
@@ -61,41 +69,67 @@ public final class CreateAnimationOptions {
         private String path;
         private Vector2 position;
 
+        /**
+         * Delay between frames, in milliseconds.
+         */
         public Builder frameDelay(Double value) {
             this.frameDelay = value;
             return this;
         }
 
+        /**
+         * The number of frames.
+         */
         public Builder frames(Integer value) {
             this.frames = value;
             return this;
         }
 
+        /**
+         * The target layer name (omitted when `layerHandle` is set).
+         */
         public Builder layer(String value) {
             this.layer = value;
             return this;
         }
 
+        /**
+         * How the animation loops.
+         */
         public Builder loopType(OsbLoopType value) {
             this.loopType = value;
             return this;
         }
 
+        /**
+         * The sprite anchor origin.
+         */
         public Builder origin(OsbOrigin value) {
             this.origin = value;
             return this;
         }
 
+        /**
+         * The texture path (relative to the mapset).
+         */
         public Builder path(String value) {
             this.path = value;
             return this;
         }
 
+        /**
+         * The initial position.
+         */
         public Builder position(Vector2 value) {
             this.position = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public CreateAnimationOptions build() {
             java.util.Objects.requireNonNull(frameDelay, "frameDelay");
             java.util.Objects.requireNonNull(frames, "frames");

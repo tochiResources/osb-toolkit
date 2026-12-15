@@ -32,36 +32,61 @@ public final class InScreenBoundsOptions {
         this.size = builder.size;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link InScreenBoundsOptions}.
+     */
     public static final class Builder {
         private Vector2 origin;
         private Vector2 position;
         private Double rotation;
         private Vector2 size;
 
+        /**
+         * The anchor offset (from `GetOriginVector`).
+         */
         public Builder origin(Vector2 value) {
             this.origin = value;
             return this;
         }
 
+        /**
+         * The sprite centre position.
+         */
         public Builder position(Vector2 value) {
             this.position = value;
             return this;
         }
 
+        /**
+         * The rotation in radians.
+         */
         public Builder rotation(Double value) {
             this.rotation = value;
             return this;
         }
 
+        /**
+         * The sprite size.
+         */
         public Builder size(Vector2 value) {
             this.size = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public InScreenBoundsOptions build() {
             java.util.Objects.requireNonNull(origin, "origin");
             java.util.Objects.requireNonNull(position, "position");

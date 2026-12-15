@@ -26,30 +26,52 @@ public final class StrokeOptions {
         this.width = builder.width;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link StrokeOptions}.
+     */
     public static final class Builder {
         private Boolean closed;
         private List<Vector2> points;
         private Double width;
 
+        /**
+         * Whether the centreline is closed (default `false`).
+         */
         public Builder closed(Boolean value) {
             this.closed = value;
             return this;
         }
 
+        /**
+         * The centreline points.
+         */
         public Builder points(List<Vector2> value) {
             this.points = value;
             return this;
         }
 
+        /**
+         * The total stroke width.
+         */
         public Builder width(Double value) {
             this.width = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public StrokeOptions build() {
             java.util.Objects.requireNonNull(points, "points");
             java.util.Objects.requireNonNull(width, "width");

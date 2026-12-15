@@ -100,10 +100,13 @@ function emitGoOptions(dir: string, contract: Contract): void {
             property: property.schema,
             required: property.required,
           });
-          return `${goDoc(property.description, '\t')}\t${pascal(property.name)} ${type.type}`;
+          return `${goDoc(
+            property.description ?? `The \`${property.name}\` value.`,
+            '\t'
+          )}\t${pascal(property.name)} ${type.type}`;
         })
         .join('\n');
-      return `${goDoc(option.description)}type ${option.name} struct {\n${fields}\n}`;
+      return `${goDoc(option.description ?? `A \`${option.name}\` request.`)}type ${option.name} struct {\n${fields}\n}`;
     })
     .join('\n\n');
   const text = `package options\n\nimport (\n\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n${structs}\n`;
@@ -439,18 +442,19 @@ function emitGo(contract: Contract): void {
       })
       .join('\n\n');
     const member = isLayer
-      ? `// Layer is the handle-bound clean layer client.\ntype Layer struct {\n\tapi        *osbtk.LayerService\n\tsprites    *osbtk.SpriteService\n\tanimations *osbtk.AnimationService\n\tsamples    *osbtk.SampleService\n\thandle     int32\n}\n\nfunc NewLayer(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32) *Layer {\n\treturn &Layer{api: api, sprites: sprites, handle: handle}\n}\n\nfunc NewLayerWithServices(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32, animations *osbtk.AnimationService, samples *osbtk.SampleService) *Layer {\n\treturn &Layer{api: api, sprites: sprites, animations: animations, samples: samples, handle: handle}\n}`
+      ? `// Layer is the handle-bound clean layer client.\ntype Layer struct {\n\tapi        *osbtk.LayerService\n\tsprites    *osbtk.SpriteService\n\tanimations *osbtk.AnimationService\n\tsamples    *osbtk.SampleService\n\thandle     int32\n}\n\n// NewLayer creates a layer client bound to the given handle.\nfunc NewLayer(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32) *Layer {\n\treturn &Layer{api: api, sprites: sprites, handle: handle}\n}\n\n// NewLayerWithServices creates a layer client bound to the given handle with animation and sample services.\nfunc NewLayerWithServices(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32, animations *osbtk.AnimationService, samples *osbtk.SampleService) *Layer {\n\treturn &Layer{api: api, sprites: sprites, animations: animations, samples: samples, handle: handle}\n}`
       : isSample
-        ? `// Sample is the handle-bound clean client.\ntype Sample struct {\n\tapi    *osbtk.SampleService\n\tlayer  int32\n\tsample int32\n}\n\nfunc NewSample(api *osbtk.SampleService, handles ...int32) *Sample {\n\tvalue := &Sample{api: api}\n\tif len(handles) >= 2 {\n\t\tvalue.layer = handles[0]\n\t\tvalue.sample = handles[1]\n\t}\n\treturn value\n}`
+        ? `// Sample is the handle-bound clean client.\ntype Sample struct {\n\tapi    *osbtk.SampleService\n\tlayer  int32\n\tsample int32\n}\n\n// NewSample creates a sample client, optionally bound to a layer/sample handle pair.\nfunc NewSample(api *osbtk.SampleService, handles ...int32) *Sample {\n\tvalue := &Sample{api: api}\n\tif len(handles) >= 2 {\n\t\tvalue.layer = handles[0]\n\t\tvalue.sample = handles[1]\n\t}\n\treturn value\n}`
         : isBound
-          ? `// ${tag} is the handle-bound clean client.\ntype ${tag} struct {\n\tapi    *osbtk.${tag}Service\n\tlayer  int32\n\tsprite int32\n}\n\nfunc New${tag}(api *osbtk.${tag}Service, layer int32, sprite int32) *${tag} {\n\treturn &${tag}{api: api, layer: layer, sprite: sprite}\n}`
-          : `// ${tag} is the clean high-level client.\ntype ${tag} struct {\n\tapi *osbtk.${tag}Service\n}\n\nfunc New${tag}(api *osbtk.${tag}Service) *${tag} {\n\treturn &${tag}{api: api}\n}`;
+          ? `// ${tag} is the handle-bound clean client.\ntype ${tag} struct {\n\tapi    *osbtk.${tag}Service\n\tlayer  int32\n\tsprite int32\n}\n\n// New${tag} creates a ${tag} client bound to a layer/sprite handle pair.\nfunc New${tag}(api *osbtk.${tag}Service, layer int32, sprite int32) *${tag} {\n\treturn &${tag}{api: api, layer: layer, sprite: sprite}\n}`
+          : `// ${tag} is the clean high-level client.\ntype ${tag} struct {\n\tapi *osbtk.${tag}Service\n}\n\n// New${tag} creates a ${tag} clean client.\nfunc New${tag}(api *osbtk.${tag}Service) *${tag} {\n\treturn &${tag}{api: api}\n}`;
     const optionsImport = usesOptions
       ? '\tclean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n'
       : '';
     const fmtImport = tag === 'Helpers' ? '\t"fmt"\n' : '';
     const extraMethods = tag === 'Helpers' ? `\n\n${goTypedHelpers()}` : '';
-    const text = `package ${section}\n\nimport (\n\t"context"\n\t"net/http"\n${fmtImport}\n${optionsImport}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n${member}\n\nfunc Is${tag}(value any) bool {\n\t_, ok := value.(*${tag})\n\treturn ok\n}\n\n${methods}${extraMethods}\n`;
+    const text = `package ${section}\n\nimport (\n\t"context"\n\t"net/http"\n${fmtImport}\n${optionsImport}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n${member}\n\n// Is${tag} reports whether \`value\` is a \`*${tag}\` client.
+func Is${tag}(value any) bool {\n\t_, ok := value.(*${tag})\n\treturn ok\n}\n\n${methods}${extraMethods}\n`;
     writeFileSync(join(outDir, `client_${snake(tag)}.go`), text, 'utf8');
   }
 }
@@ -506,15 +510,15 @@ function emitGoClientkit(contract: Contract): void {
       !coreTags.includes(tag) && !clientkitRuntime.has(tag) && tag !== 'Layer' && tag !== 'Sprite'
   );
 
-  const fields: string[] = ['\tAPI *osbtk.ClientAPI', ''];
+  const fields: string[] = ['\t// API is the low-level stateless bridge client.', '\tAPI *osbtk.ClientAPI', ''];
   if (coreTags.length > 0) {
-    if (hasCore) fields.push('\tCore *core.Core');
-    for (const tag of coreExtra) fields.push(`\t${tag} *core.${tag}`);
+    if (hasCore) fields.push('\t// Core is the Core clean client.', '\tCore *core.Core');
+    for (const tag of coreExtra) fields.push(`\t// ${tag} is the ${tag} clean client.`, `\t${tag} *core.${tag}`);
     fields.push('');
   }
-  for (const tag of runtime) fields.push(`\t${tag} *cleanruntime.${tag}`);
+  for (const tag of runtime) fields.push(`\t// ${tag} is the ${tag} clean client.`, `\t${tag} *cleanruntime.${tag}`);
   if (runtime.length > 0 && libraries.length > 0) fields.push('');
-  for (const tag of libraries) fields.push(`\t${tag} *libraries.${tag}`);
+  for (const tag of libraries) fields.push(`\t// ${tag} is the ${tag} clean client.`, `\t${tag} *libraries.${tag}`);
 
   const inits: string[] = ['\t\tAPI: api,'];
   if (coreTags.length > 0) {
@@ -577,9 +581,10 @@ ${inits.join('\n')}
 // Runtime is a live storyboard runtime with the clean generator/audio clients
 // and helpers that bind Layer/Sprite handles.
 type Runtime struct {
+	// Runtime is the underlying native runtime.
 	*osbtk.Runtime
 
-${live.map(tag => `\t${tag} *cleanruntime.${tag}`).join('\n')}
+${live.map(tag => `\t// ${tag} is the runtime-bound ${tag} clean client.\n\t${tag} *cleanruntime.${tag}`).join('\n')}
 
 	layers     *osbtk.LayerService
 	sprites    *osbtk.SpriteService

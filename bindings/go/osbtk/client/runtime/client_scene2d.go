@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Scene2d is the clean high-level client.
@@ -13,10 +13,12 @@ type Scene2d struct {
 	api *osbtk.Scene2dService
 }
 
+// NewScene2d creates a Scene2d clean client.
 func NewScene2d(api *osbtk.Scene2dService) *Scene2d {
 	return &Scene2d{api: api}
 }
 
+// IsScene2d reports whether `value` is a `*Scene2d` client.
 func IsScene2d(value any) bool {
 	_, ok := value.(*Scene2d)
 	return ok

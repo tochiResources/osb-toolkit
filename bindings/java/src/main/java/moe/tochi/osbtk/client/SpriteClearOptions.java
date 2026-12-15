@@ -25,30 +25,52 @@ public final class SpriteClearOptions {
         this.toTime = builder.toTime;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link SpriteClearOptions}.
+     */
     public static final class Builder {
         private Boolean cleanCut;
         private Double fromTime;
         private Double toTime;
 
+        /**
+         * Split/trim overlapping commands at the cut boundaries (default `true`).
+         */
         public Builder cleanCut(Boolean value) {
             this.cleanCut = value;
             return this;
         }
 
+        /**
+         * The range start in milliseconds (unbounded when omitted).
+         */
         public Builder fromTime(Double value) {
             this.fromTime = value;
             return this;
         }
 
+        /**
+         * The range end in milliseconds (unbounded when omitted).
+         */
         public Builder toTime(Double value) {
             this.toTime = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public SpriteClearOptions build() {
             return new SpriteClearOptions(this);
         }

@@ -21,24 +21,43 @@ public final class ParseObjOptions {
         this.text = builder.text;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link ParseObjOptions}.
+     */
     public static final class Builder {
         private ObjParseOptionsInput parseOptions;
         private String text;
 
+        /**
+         * Parsing/material options.
+         */
         public Builder parseOptions(ObjParseOptionsInput value) {
             this.parseOptions = value;
             return this;
         }
 
+        /**
+         * The OBJ text.
+         */
         public Builder text(String value) {
             this.text = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public ParseObjOptions build() {
             java.util.Objects.requireNonNull(text, "text");
             return new ParseObjOptions(this);

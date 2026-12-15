@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Easing is the clean high-level client.
@@ -13,10 +13,12 @@ type Easing struct {
 	api *osbtk.EasingService
 }
 
+// NewEasing creates a Easing clean client.
 func NewEasing(api *osbtk.EasingService) *Easing {
 	return &Easing{api: api}
 }
 
+// IsEasing reports whether `value` is a `*Easing` client.
 func IsEasing(value any) bool {
 	_, ok := value.(*Easing)
 	return ok

@@ -21,24 +21,43 @@ public final class ExportOsbOptions {
         this.text = builder.text;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link ExportOsbOptions}.
+     */
     public static final class Builder {
         private ExportSettingsInput exportSettings;
         private String text;
 
+        /**
+         * The `exportSettings` value.
+         */
         public Builder exportSettings(ExportSettingsInput value) {
             this.exportSettings = value;
             return this;
         }
 
+        /**
+         * The `.osb` storyboard text to re-export.
+         */
         public Builder text(String value) {
             this.text = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public ExportOsbOptions build() {
             java.util.Objects.requireNonNull(text, "text");
             return new ExportOsbOptions(this);

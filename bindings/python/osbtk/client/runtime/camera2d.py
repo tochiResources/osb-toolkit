@@ -13,10 +13,12 @@ class Camera2d:
     """The clean `Camera2d` client."""
 
     def __init__(self, api: Camera2dAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Camera2d` client."""
         return isinstance(value, Camera2d)
 
     def create(self) -> Camera2dInput:

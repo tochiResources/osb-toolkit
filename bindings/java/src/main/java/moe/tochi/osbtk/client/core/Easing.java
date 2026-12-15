@@ -15,10 +15,21 @@ import java.util.List;
 public final class Easing {
     private final EasingAPI api;
 
+    /**
+     * Creates a Easing clean client.
+     *
+     * @param api the Easing API
+     */
     public Easing(EasingAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Easing` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Easing` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Easing;
     }

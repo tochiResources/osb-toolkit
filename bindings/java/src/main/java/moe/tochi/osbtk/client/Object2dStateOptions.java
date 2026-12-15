@@ -21,24 +21,43 @@ public final class Object2dStateOptions {
         this.time = builder.time;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link Object2dStateOptions}.
+     */
     public static final class Builder {
         private Node2dInput node;
         private Double time;
 
+        /**
+         * The node to sample.
+         */
         public Builder node(Node2dInput value) {
             this.node = value;
             return this;
         }
 
+        /**
+         * The sample time in milliseconds.
+         */
         public Builder time(Double value) {
             this.time = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public Object2dStateOptions build() {
             java.util.Objects.requireNonNull(node, "node");
             java.util.Objects.requireNonNull(time, "time");

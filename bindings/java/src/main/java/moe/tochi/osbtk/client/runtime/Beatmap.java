@@ -24,10 +24,21 @@ import java.util.List;
 public final class Beatmap {
     private final BeatmapAPI api;
 
+    /**
+     * Creates a Beatmap clean client.
+     *
+     * @param api the Beatmap API
+     */
     public Beatmap(BeatmapAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Beatmap` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Beatmap` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Beatmap;
     }

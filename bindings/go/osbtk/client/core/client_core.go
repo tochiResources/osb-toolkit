@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Core is the clean high-level client.
@@ -13,10 +13,12 @@ type Core struct {
 	api *osbtk.CoreService
 }
 
+// NewCore creates a Core clean client.
 func NewCore(api *osbtk.CoreService) *Core {
 	return &Core{api: api}
 }
 
+// IsCore reports whether `value` is a `*Core` client.
 func IsCore(value any) bool {
 	_, ok := value.(*Core)
 	return ok

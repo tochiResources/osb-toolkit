@@ -31,6 +31,7 @@ class Layer:
     """The clean `Layer` client."""
 
     def __init__(self, api: LayerAPI, sprites: SpriteAPI, handle: int, animations: Optional[AnimationAPI] = None, samples: Optional[SampleAPI] = None) -> None:
+        """Binds this client to a layer handle."""
         self._api = api
         self._sprites = sprites
         self._handle = handle
@@ -39,6 +40,7 @@ class Layer:
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Layer` client."""
         return isinstance(value, Layer)
 
     @overload

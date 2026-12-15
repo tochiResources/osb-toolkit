@@ -12,10 +12,21 @@ import java.util.List;
 public final class Helpers {
     private final HelpersAPI api;
 
+    /**
+     * Creates a Helpers clean client.
+     *
+     * @param api the Helpers API
+     */
     public Helpers(HelpersAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Helpers` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Helpers` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Helpers;
     }

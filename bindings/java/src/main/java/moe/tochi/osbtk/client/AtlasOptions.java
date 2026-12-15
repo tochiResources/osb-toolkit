@@ -30,36 +30,61 @@ public final class AtlasOptions {
         this.paths = builder.paths;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link AtlasOptions}.
+     */
     public static final class Builder {
         private Integer maxWidth;
         private String output;
         private Integer padding;
         private List<String> paths;
 
+        /**
+         * The maximum atlas width in pixels.
+         */
         public Builder maxWidth(Integer value) {
             this.maxWidth = value;
             return this;
         }
 
+        /**
+         * The atlas output path.
+         */
         public Builder output(String value) {
             this.output = value;
             return this;
         }
 
+        /**
+         * The padding between frames in pixels (default `0`).
+         */
         public Builder padding(Integer value) {
             this.padding = value;
             return this;
         }
 
+        /**
+         * The frame image paths.
+         */
         public Builder paths(List<String> value) {
             this.paths = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public AtlasOptions build() {
             java.util.Objects.requireNonNull(maxWidth, "maxWidth");
             java.util.Objects.requireNonNull(output, "output");

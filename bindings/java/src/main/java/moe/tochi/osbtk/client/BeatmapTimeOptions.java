@@ -21,24 +21,43 @@ public final class BeatmapTimeOptions {
         this.time = builder.time;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link BeatmapTimeOptions}.
+     */
     public static final class Builder {
         private Beatmap beatmap;
         private Double time;
 
+        /**
+         * The beatmap value.
+         */
         public Builder beatmap(Beatmap value) {
             this.beatmap = value;
             return this;
         }
 
+        /**
+         * The query time in milliseconds.
+         */
         public Builder time(Double value) {
             this.time = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public BeatmapTimeOptions build() {
             java.util.Objects.requireNonNull(beatmap, "beatmap");
             java.util.Objects.requireNonNull(time, "time");

@@ -16,10 +16,12 @@ class Diagnostics:
     """The clean `Diagnostics` client."""
 
     def __init__(self, api: DiagnosticsAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Diagnostics` client."""
         return isinstance(value, Diagnostics)
 
     @overload

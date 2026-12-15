@@ -13,10 +13,12 @@ class Sprite2d:
     """The clean `Sprite2d` client."""
 
     def __init__(self, api: Sprite2dAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Sprite2d` client."""
         return isinstance(value, Sprite2d)
 
     @overload

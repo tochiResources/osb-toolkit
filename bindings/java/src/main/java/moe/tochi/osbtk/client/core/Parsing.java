@@ -28,10 +28,21 @@ import java.util.List;
 public final class Parsing {
     private final ParsingAPI api;
 
+    /**
+     * Creates a Parsing clean client.
+     *
+     * @param api the Parsing API
+     */
     public Parsing(ParsingAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Parsing` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Parsing` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Parsing;
     }

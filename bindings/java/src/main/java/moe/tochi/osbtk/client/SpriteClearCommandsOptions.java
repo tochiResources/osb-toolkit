@@ -31,36 +31,61 @@ public final class SpriteClearCommandsOptions {
         this.toTime = builder.toTime;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link SpriteClearCommandsOptions}.
+     */
     public static final class Builder {
         private Boolean cleanCut;
         private Double fromTime;
         private StoryboardCommandKind kind;
         private Double toTime;
 
+        /**
+         * Split/trim overlapping commands at the cut boundaries (default `true`).
+         */
         public Builder cleanCut(Boolean value) {
             this.cleanCut = value;
             return this;
         }
 
+        /**
+         * The range start in milliseconds (unbounded when omitted).
+         */
         public Builder fromTime(Double value) {
             this.fromTime = value;
             return this;
         }
 
+        /**
+         * The command kind to clear.
+         */
         public Builder kind(StoryboardCommandKind value) {
             this.kind = value;
             return this;
         }
 
+        /**
+         * The range end in milliseconds (unbounded when omitted).
+         */
         public Builder toTime(Double value) {
             this.toTime = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public SpriteClearCommandsOptions build() {
             java.util.Objects.requireNonNull(kind, "kind");
             return new SpriteClearCommandsOptions(this);

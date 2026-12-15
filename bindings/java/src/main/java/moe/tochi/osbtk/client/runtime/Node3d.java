@@ -19,10 +19,21 @@ import java.util.List;
 public final class Node3d {
     private final Node3dAPI api;
 
+    /**
+     * Creates a Node3d clean client.
+     *
+     * @param api the Node3d API
+     */
     public Node3d(Node3dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Node3d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Node3d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Node3d;
     }

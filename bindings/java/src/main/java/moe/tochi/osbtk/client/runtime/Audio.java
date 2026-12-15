@@ -18,10 +18,21 @@ import java.util.List;
 public final class Audio {
     private final AudioAPI api;
 
+    /**
+     * Creates a Audio clean client.
+     *
+     * @param api the Audio API
+     */
     public Audio(AudioAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Audio` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Audio` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Audio;
     }

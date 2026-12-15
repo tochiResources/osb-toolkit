@@ -20,24 +20,43 @@ public final class OszImportOptions {
         this.path = builder.path;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link OszImportOptions}.
+     */
     public static final class Builder {
         private String outputDir;
         private String path;
 
+        /**
+         * The directory to extract into.
+         */
         public Builder outputDir(String value) {
             this.outputDir = value;
             return this;
         }
 
+        /**
+         * The `.osz` path.
+         */
         public Builder path(String value) {
             this.path = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public OszImportOptions build() {
             java.util.Objects.requireNonNull(outputDir, "outputDir");
             java.util.Objects.requireNonNull(path, "path");

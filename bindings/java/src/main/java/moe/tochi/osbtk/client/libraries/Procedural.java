@@ -16,10 +16,21 @@ import java.util.List;
 public final class Procedural {
     private final ProceduralAPI api;
 
+    /**
+     * Creates a Procedural clean client.
+     *
+     * @param api the Procedural API
+     */
     public Procedural(ProceduralAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Procedural` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Procedural` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Procedural;
     }

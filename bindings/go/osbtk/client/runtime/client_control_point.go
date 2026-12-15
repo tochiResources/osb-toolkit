@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // ControlPoint is the clean high-level client.
@@ -13,10 +13,12 @@ type ControlPoint struct {
 	api *osbtk.ControlPointService
 }
 
+// NewControlPoint creates a ControlPoint clean client.
 func NewControlPoint(api *osbtk.ControlPointService) *ControlPoint {
 	return &ControlPoint{api: api}
 }
 
+// IsControlPoint reports whether `value` is a `*ControlPoint` client.
 func IsControlPoint(value any) bool {
 	_, ok := value.(*ControlPoint)
 	return ok

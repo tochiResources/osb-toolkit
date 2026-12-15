@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Orientation is the clean high-level client.
@@ -13,10 +13,12 @@ type Orientation struct {
 	api *osbtk.OrientationService
 }
 
+// NewOrientation creates a Orientation clean client.
 func NewOrientation(api *osbtk.OrientationService) *Orientation {
 	return &Orientation{api: api}
 }
 
+// IsOrientation reports whether `value` is a `*Orientation` client.
 func IsOrientation(value any) bool {
 	_, ok := value.(*Orientation)
 	return ok

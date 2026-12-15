@@ -14,10 +14,21 @@ import java.util.List;
 public final class Camera2d {
     private final Camera2dAPI api;
 
+    /**
+     * Creates a Camera2d clean client.
+     *
+     * @param api the Camera2d API
+     */
     public Camera2d(Camera2dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Camera2d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Camera2d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Camera2d;
     }

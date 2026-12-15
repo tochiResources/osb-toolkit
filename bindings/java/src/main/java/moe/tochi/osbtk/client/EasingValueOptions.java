@@ -26,30 +26,52 @@ public final class EasingValueOptions {
         this.t = builder.t;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link EasingValueOptions}.
+     */
     public static final class Builder {
         private List<Double> cubicBezier;
         private Easing easing;
         private Double t;
 
+        /**
+         * A CSS-style cubic-bezier's control points `[x1, y1, x2, y2]`.
+         */
         public Builder cubicBezier(List<Double> value) {
             this.cubicBezier = value;
             return this;
         }
 
+        /**
+         * The `easing` value.
+         */
         public Builder easing(Easing value) {
             this.easing = value;
             return this;
         }
 
+        /**
+         * The normalized time in `0.0..=1.0`.
+         */
         public Builder t(Double value) {
             this.t = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public EasingValueOptions build() {
             java.util.Objects.requireNonNull(t, "t");
             return new EasingValueOptions(this);

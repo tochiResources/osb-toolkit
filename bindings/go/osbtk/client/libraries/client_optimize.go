@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Optimize is the clean high-level client.
@@ -13,10 +13,12 @@ type Optimize struct {
 	api *osbtk.OptimizeService
 }
 
+// NewOptimize creates a Optimize clean client.
 func NewOptimize(api *osbtk.OptimizeService) *Optimize {
 	return &Optimize{api: api}
 }
 
+// IsOptimize reports whether `value` is a `*Optimize` client.
 func IsOptimize(value any) bool {
 	_, ok := value.(*Optimize)
 	return ok

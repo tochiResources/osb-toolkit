@@ -16,18 +16,34 @@ public final class SampleWriteOsbOptions {
         this.exportSettings = builder.exportSettings;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link SampleWriteOsbOptions}.
+     */
     public static final class Builder {
         private ExportSettingsInput exportSettings;
 
+        /**
+         * The `exportSettings` value.
+         */
         public Builder exportSettings(ExportSettingsInput value) {
             this.exportSettings = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public SampleWriteOsbOptions build() {
             return new SampleWriteOsbOptions(this);
         }

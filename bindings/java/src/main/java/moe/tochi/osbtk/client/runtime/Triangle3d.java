@@ -13,10 +13,21 @@ import java.util.List;
 public final class Triangle3d {
     private final Triangle3dAPI api;
 
+    /**
+     * Creates a Triangle3d clean client.
+     *
+     * @param api the Triangle3d API
+     */
     public Triangle3d(Triangle3dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Triangle3d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Triangle3d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Triangle3d;
     }

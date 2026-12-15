@@ -28,10 +28,12 @@ class Curve:
     """The clean `Curve` client."""
 
     def __init__(self, api: CurveAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Curve` client."""
         return isinstance(value, Curve)
 
     @overload

@@ -20,52 +20,95 @@ import (
 
 // Client is the stateless SDK surface: the core and library clean clients.
 type Client struct {
+	// API is the low-level stateless bridge client.
 	API *osbtk.ClientAPI
 
-	Core     *core.Core
-	Color    *core.Color
-	Command  *core.Command
-	Curve    *core.Curve
-	Easing   *core.Easing
+	// Core is the Core clean client.
+	Core *core.Core
+	// Color is the Color clean client.
+	Color *core.Color
+	// Command is the Command clean client.
+	Command *core.Command
+	// Curve is the Curve clean client.
+	Curve *core.Curve
+	// Easing is the Easing clean client.
+	Easing *core.Easing
+	// Keyframe is the Keyframe clean client.
 	Keyframe *core.Keyframe
-	Origin   *core.Origin
-	Parsing  *core.Parsing
+	// Origin is the Origin clean client.
+	Origin *core.Origin
+	// Parsing is the Parsing clean client.
+	Parsing *core.Parsing
+	// Timeline is the Timeline clean client.
 	Timeline *core.Timeline
 
-	Animation    *cleanruntime.Animation
-	Audio        *cleanruntime.Audio
-	Beatmap      *cleanruntime.Beatmap
-	Camera2d     *cleanruntime.Camera2d
-	Camera3d     *cleanruntime.Camera3d
+	// Animation is the Animation clean client.
+	Animation *cleanruntime.Animation
+	// Audio is the Audio clean client.
+	Audio *cleanruntime.Audio
+	// Beatmap is the Beatmap clean client.
+	Beatmap *cleanruntime.Beatmap
+	// Camera2d is the Camera2d clean client.
+	Camera2d *cleanruntime.Camera2d
+	// Camera3d is the Camera3d clean client.
+	Camera3d *cleanruntime.Camera3d
+	// ControlPoint is the ControlPoint clean client.
 	ControlPoint *cleanruntime.ControlPoint
-	Generator    *cleanruntime.Generator
-	Helpers      *cleanruntime.Helpers
-	Line2d       *cleanruntime.Line2d
-	Line3d       *cleanruntime.Line3d
-	Mesh2d       *cleanruntime.Mesh2d
-	Mesh3d       *cleanruntime.Mesh3d
-	Node2d       *cleanruntime.Node2d
-	Node3d       *cleanruntime.Node3d
-	Object2d     *cleanruntime.Object2d
-	Object3d     *cleanruntime.Object3d
-	Sample       *cleanruntime.Sample
-	Scene2d      *cleanruntime.Scene2d
-	Scene3d      *cleanruntime.Scene3d
-	Sprite2d     *cleanruntime.Sprite2d
-	Sprite3d     *cleanruntime.Sprite3d
-	Triangle2d   *cleanruntime.Triangle2d
-	Triangle3d   *cleanruntime.Triangle3d
+	// Generator is the Generator clean client.
+	Generator *cleanruntime.Generator
+	// Helpers is the Helpers clean client.
+	Helpers *cleanruntime.Helpers
+	// Line2d is the Line2d clean client.
+	Line2d *cleanruntime.Line2d
+	// Line3d is the Line3d clean client.
+	Line3d *cleanruntime.Line3d
+	// Mesh2d is the Mesh2d clean client.
+	Mesh2d *cleanruntime.Mesh2d
+	// Mesh3d is the Mesh3d clean client.
+	Mesh3d *cleanruntime.Mesh3d
+	// Node2d is the Node2d clean client.
+	Node2d *cleanruntime.Node2d
+	// Node3d is the Node3d clean client.
+	Node3d *cleanruntime.Node3d
+	// Object2d is the Object2d clean client.
+	Object2d *cleanruntime.Object2d
+	// Object3d is the Object3d clean client.
+	Object3d *cleanruntime.Object3d
+	// Sample is the Sample clean client.
+	Sample *cleanruntime.Sample
+	// Scene2d is the Scene2d clean client.
+	Scene2d *cleanruntime.Scene2d
+	// Scene3d is the Scene3d clean client.
+	Scene3d *cleanruntime.Scene3d
+	// Sprite2d is the Sprite2d clean client.
+	Sprite2d *cleanruntime.Sprite2d
+	// Sprite3d is the Sprite3d clean client.
+	Sprite3d *cleanruntime.Sprite3d
+	// Triangle2d is the Triangle2d clean client.
+	Triangle2d *cleanruntime.Triangle2d
+	// Triangle3d is the Triangle3d clean client.
+	Triangle3d *cleanruntime.Triangle3d
 
+	// Diagnostics is the Diagnostics clean client.
 	Diagnostics *libraries.Diagnostics
-	Image       *libraries.Image
-	ImageGen    *libraries.ImageGen
-	Loop        *libraries.Loop
-	Media       *libraries.Media
-	Optimize    *libraries.Optimize
+	// Image is the Image clean client.
+	Image *libraries.Image
+	// ImageGen is the ImageGen clean client.
+	ImageGen *libraries.ImageGen
+	// Loop is the Loop clean client.
+	Loop *libraries.Loop
+	// Media is the Media clean client.
+	Media *libraries.Media
+	// Optimize is the Optimize clean client.
+	Optimize *libraries.Optimize
+	// Orientation is the Orientation clean client.
 	Orientation *libraries.Orientation
-	Procedural  *libraries.Procedural
+	// Procedural is the Procedural clean client.
+	Procedural *libraries.Procedural
+	// Subdivision is the Subdivision clean client.
 	Subdivision *libraries.Subdivision
-	Text        *libraries.Text
+	// Text is the Text clean client.
+	Text *libraries.Text
 }
 
 // New builds the stateless client over the native bridge.
@@ -75,58 +118,61 @@ func New() (*Client, error) {
 		return nil, err
 	}
 	return &Client{
-		API:          api,
-		Core:         core.NewCore(api.CoreAPI),
-		Color:        core.NewColor(api.ColorAPI),
-		Command:      core.NewCommand(api.CommandAPI),
-		Curve:        core.NewCurve(api.CurveAPI),
-		Easing:       core.NewEasing(api.EasingAPI),
-		Keyframe:     core.NewKeyframe(api.KeyframeAPI),
-		Origin:       core.NewOrigin(api.OriginAPI),
-		Parsing:      core.NewParsing(api.ParsingAPI),
-		Timeline:     core.NewTimeline(api.TimelineAPI),
-		Animation:    cleanruntime.NewAnimation(api.AnimationAPI, 0, 0),
-		Audio:        cleanruntime.NewAudio(api.AudioAPI),
-		Beatmap:      cleanruntime.NewBeatmap(api.BeatmapAPI),
-		Camera2d:     cleanruntime.NewCamera2d(api.Camera2dAPI),
-		Camera3d:     cleanruntime.NewCamera3d(api.Camera3dAPI),
+		API: api,
+		Core: core.NewCore(api.CoreAPI),
+		Color: core.NewColor(api.ColorAPI),
+		Command: core.NewCommand(api.CommandAPI),
+		Curve: core.NewCurve(api.CurveAPI),
+		Easing: core.NewEasing(api.EasingAPI),
+		Keyframe: core.NewKeyframe(api.KeyframeAPI),
+		Origin: core.NewOrigin(api.OriginAPI),
+		Parsing: core.NewParsing(api.ParsingAPI),
+		Timeline: core.NewTimeline(api.TimelineAPI),
+		Animation: cleanruntime.NewAnimation(api.AnimationAPI, 0, 0),
+		Audio: cleanruntime.NewAudio(api.AudioAPI),
+		Beatmap: cleanruntime.NewBeatmap(api.BeatmapAPI),
+		Camera2d: cleanruntime.NewCamera2d(api.Camera2dAPI),
+		Camera3d: cleanruntime.NewCamera3d(api.Camera3dAPI),
 		ControlPoint: cleanruntime.NewControlPoint(api.ControlPointAPI),
-		Generator:    cleanruntime.NewGenerator(api.GeneratorAPI),
-		Helpers:      cleanruntime.NewHelpers(api.HelpersAPI),
-		Line2d:       cleanruntime.NewLine2d(api.Line2dAPI),
-		Line3d:       cleanruntime.NewLine3d(api.Line3dAPI),
-		Mesh2d:       cleanruntime.NewMesh2d(api.Mesh2dAPI),
-		Mesh3d:       cleanruntime.NewMesh3d(api.Mesh3dAPI),
-		Node2d:       cleanruntime.NewNode2d(api.Node2dAPI),
-		Node3d:       cleanruntime.NewNode3d(api.Node3dAPI),
-		Object2d:     cleanruntime.NewObject2d(api.Object2dAPI),
-		Object3d:     cleanruntime.NewObject3d(api.Object3dAPI),
-		Sample:       cleanruntime.NewSample(api.SampleAPI),
-		Scene2d:      cleanruntime.NewScene2d(api.Scene2dAPI),
-		Scene3d:      cleanruntime.NewScene3d(api.Scene3dAPI),
-		Sprite2d:     cleanruntime.NewSprite2d(api.Sprite2dAPI),
-		Sprite3d:     cleanruntime.NewSprite3d(api.Sprite3dAPI),
-		Triangle2d:   cleanruntime.NewTriangle2d(api.Triangle2dAPI),
-		Triangle3d:   cleanruntime.NewTriangle3d(api.Triangle3dAPI),
-		Diagnostics:  libraries.NewDiagnostics(api.DiagnosticsAPI),
-		Image:        libraries.NewImage(api.ImageAPI),
-		ImageGen:     libraries.NewImageGen(api.ImageGenAPI),
-		Loop:         libraries.NewLoop(api.LoopAPI),
-		Media:        libraries.NewMedia(api.MediaAPI),
-		Optimize:     libraries.NewOptimize(api.OptimizeAPI),
-		Orientation:  libraries.NewOrientation(api.OrientationAPI),
-		Procedural:   libraries.NewProcedural(api.ProceduralAPI),
-		Subdivision:  libraries.NewSubdivision(api.SubdivisionAPI),
-		Text:         libraries.NewText(api.TextAPI),
+		Generator: cleanruntime.NewGenerator(api.GeneratorAPI),
+		Helpers: cleanruntime.NewHelpers(api.HelpersAPI),
+		Line2d: cleanruntime.NewLine2d(api.Line2dAPI),
+		Line3d: cleanruntime.NewLine3d(api.Line3dAPI),
+		Mesh2d: cleanruntime.NewMesh2d(api.Mesh2dAPI),
+		Mesh3d: cleanruntime.NewMesh3d(api.Mesh3dAPI),
+		Node2d: cleanruntime.NewNode2d(api.Node2dAPI),
+		Node3d: cleanruntime.NewNode3d(api.Node3dAPI),
+		Object2d: cleanruntime.NewObject2d(api.Object2dAPI),
+		Object3d: cleanruntime.NewObject3d(api.Object3dAPI),
+		Sample: cleanruntime.NewSample(api.SampleAPI),
+		Scene2d: cleanruntime.NewScene2d(api.Scene2dAPI),
+		Scene3d: cleanruntime.NewScene3d(api.Scene3dAPI),
+		Sprite2d: cleanruntime.NewSprite2d(api.Sprite2dAPI),
+		Sprite3d: cleanruntime.NewSprite3d(api.Sprite3dAPI),
+		Triangle2d: cleanruntime.NewTriangle2d(api.Triangle2dAPI),
+		Triangle3d: cleanruntime.NewTriangle3d(api.Triangle3dAPI),
+		Diagnostics: libraries.NewDiagnostics(api.DiagnosticsAPI),
+		Image: libraries.NewImage(api.ImageAPI),
+		ImageGen: libraries.NewImageGen(api.ImageGenAPI),
+		Loop: libraries.NewLoop(api.LoopAPI),
+		Media: libraries.NewMedia(api.MediaAPI),
+		Optimize: libraries.NewOptimize(api.OptimizeAPI),
+		Orientation: libraries.NewOrientation(api.OrientationAPI),
+		Procedural: libraries.NewProcedural(api.ProceduralAPI),
+		Subdivision: libraries.NewSubdivision(api.SubdivisionAPI),
+		Text: libraries.NewText(api.TextAPI),
 	}, nil
 }
 
 // Runtime is a live storyboard runtime with the clean generator/audio clients
 // and helpers that bind Layer/Sprite handles.
 type Runtime struct {
+	// Runtime is the underlying native runtime.
 	*osbtk.Runtime
 
-	Audio     *cleanruntime.Audio
+	// Audio is the runtime-bound Audio clean client.
+	Audio *cleanruntime.Audio
+	// Generator is the runtime-bound Generator clean client.
 	Generator *cleanruntime.Generator
 
 	layers     *osbtk.LayerService
@@ -142,9 +188,9 @@ func NewRuntime(width, height float64) (*Runtime, error) {
 		return nil, err
 	}
 	return &Runtime{
-		Runtime:    instance,
-		Audio:      cleanruntime.NewAudio(instance.Audio()),
-		Generator:  cleanruntime.NewGenerator(instance.Generator()),
+		Runtime: instance,
+		Audio: cleanruntime.NewAudio(instance.Audio()),
+		Generator: cleanruntime.NewGenerator(instance.Generator()),
 		layers:     instance.Layer(),
 		sprites:    instance.Sprite(),
 		animations: instance.Animation(),

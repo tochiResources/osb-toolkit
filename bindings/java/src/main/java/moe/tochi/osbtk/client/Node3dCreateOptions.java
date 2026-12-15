@@ -21,24 +21,43 @@ public final class Node3dCreateOptions {
         this.name = builder.name;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link Node3dCreateOptions}.
+     */
     public static final class Builder {
         private OsbLayer layer;
         private String name;
 
+        /**
+         * The `layer` value.
+         */
         public Builder layer(OsbLayer value) {
             this.layer = value;
             return this;
         }
 
+        /**
+         * A label for debugging.
+         */
         public Builder name(String value) {
             this.name = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public Node3dCreateOptions build() {
             return new Node3dCreateOptions(this);
         }

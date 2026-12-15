@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Object2d is the clean high-level client.
@@ -13,10 +13,12 @@ type Object2d struct {
 	api *osbtk.Object2dService
 }
 
+// NewObject2d creates a Object2d clean client.
 func NewObject2d(api *osbtk.Object2dService) *Object2d {
 	return &Object2d{api: api}
 }
 
+// IsObject2d reports whether `value` is a `*Object2d` client.
 func IsObject2d(value any) bool {
 	_, ok := value.(*Object2d)
 	return ok

@@ -14,10 +14,21 @@ import java.util.List;
 public final class Timeline {
     private final TimelineAPI api;
 
+    /**
+     * Creates a Timeline clean client.
+     *
+     * @param api the Timeline API
+     */
     public Timeline(TimelineAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Timeline` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Timeline` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Timeline;
     }

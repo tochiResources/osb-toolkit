@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Mesh2d is the clean high-level client.
@@ -13,10 +13,12 @@ type Mesh2d struct {
 	api *osbtk.Mesh2dService
 }
 
+// NewMesh2d creates a Mesh2d clean client.
 func NewMesh2d(api *osbtk.Mesh2dService) *Mesh2d {
 	return &Mesh2d{api: api}
 }
 
+// IsMesh2d reports whether `value` is a `*Mesh2d` client.
 func IsMesh2d(value any) bool {
 	_, ok := value.(*Mesh2d)
 	return ok

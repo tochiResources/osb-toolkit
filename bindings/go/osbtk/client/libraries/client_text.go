@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Text is the clean high-level client.
@@ -13,10 +13,12 @@ type Text struct {
 	api *osbtk.TextService
 }
 
+// NewText creates a Text clean client.
 func NewText(api *osbtk.TextService) *Text {
 	return &Text{api: api}
 }
 
+// IsText reports whether `value` is a `*Text` client.
 func IsText(value any) bool {
 	_, ok := value.(*Text)
 	return ok

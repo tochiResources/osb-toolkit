@@ -22,16 +22,34 @@ public final class Sample {
     private final int layer;
     private final int sample;
 
+    /**
+     * Creates an unbound sample client.
+     *
+     * @param api the sample API
+     */
     public Sample(SampleAPI api) {
         this(api, 0, 0);
     }
 
+    /**
+     * Creates a sample client bound to a layer/sample handle pair.
+     *
+     * @param api the sample API
+     * @param layer the layer handle
+     * @param sample the sample handle
+     */
     public Sample(SampleAPI api, int layer, int sample) {
         this.api = api;
         this.layer = layer;
         this.sample = sample;
     }
 
+    /**
+     * Whether `value` is a `Sample` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Sample` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Sample;
     }

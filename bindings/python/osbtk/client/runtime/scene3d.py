@@ -26,10 +26,12 @@ class Scene3d:
     """The clean `Scene3d` client."""
 
     def __init__(self, api: Scene3dAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Scene3d` client."""
         return isinstance(value, Scene3d)
 
     @overload

@@ -16,10 +16,21 @@ import java.util.List;
 public final class Object2d {
     private final Object2dAPI api;
 
+    /**
+     * Creates a Object2d clean client.
+     *
+     * @param api the Object2d API
+     */
     public Object2d(Object2dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Object2d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Object2d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Object2d;
     }

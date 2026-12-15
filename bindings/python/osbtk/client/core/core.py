@@ -19,10 +19,12 @@ class Core:
     """The clean `Core` client."""
 
     def __init__(self, api: CoreAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Core` client."""
         return isinstance(value, Core)
 
     @overload

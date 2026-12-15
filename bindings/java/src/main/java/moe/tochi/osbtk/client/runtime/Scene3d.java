@@ -35,10 +35,21 @@ import java.util.List;
 public final class Scene3d {
     private final Scene3dAPI api;
 
+    /**
+     * Creates a Scene3d clean client.
+     *
+     * @param api the Scene3d API
+     */
     public Scene3d(Scene3dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Scene3d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Scene3d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Scene3d;
     }

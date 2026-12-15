@@ -14,10 +14,21 @@ import java.util.List;
 public final class Triangle2d {
     private final Triangle2dAPI api;
 
+    /**
+     * Creates a Triangle2d clean client.
+     *
+     * @param api the Triangle2d API
+     */
     public Triangle2d(Triangle2dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Triangle2d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Triangle2d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Triangle2d;
     }

@@ -15,10 +15,12 @@ class Procedural:
     """The clean `Procedural` client."""
 
     def __init__(self, api: ProceduralAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Procedural` client."""
         return isinstance(value, Procedural)
 
     @overload

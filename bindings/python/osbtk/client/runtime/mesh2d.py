@@ -13,10 +13,12 @@ class Mesh2d:
     """The clean `Mesh2d` client."""
 
     def __init__(self, api: Mesh2dAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Mesh2d` client."""
         return isinstance(value, Mesh2d)
 
     @overload

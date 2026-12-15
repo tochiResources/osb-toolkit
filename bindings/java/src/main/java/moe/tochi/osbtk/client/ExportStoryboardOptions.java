@@ -22,24 +22,43 @@ public final class ExportStoryboardOptions {
         this.storyboard = builder.storyboard;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link ExportStoryboardOptions}.
+     */
     public static final class Builder {
         private ExportSettingsInput exportSettings;
         private Storyboard storyboard;
 
+        /**
+         * The `exportSettings` value.
+         */
         public Builder exportSettings(ExportSettingsInput value) {
             this.exportSettings = value;
             return this;
         }
 
+        /**
+         * The storyboard model to export.
+         */
         public Builder storyboard(Storyboard value) {
             this.storyboard = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public ExportStoryboardOptions build() {
             java.util.Objects.requireNonNull(storyboard, "storyboard");
             return new ExportStoryboardOptions(this);

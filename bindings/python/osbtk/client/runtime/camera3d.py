@@ -21,10 +21,12 @@ class Camera3d:
     """The clean `Camera3d` client."""
 
     def __init__(self, api: Camera3dAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Camera3d` client."""
         return isinstance(value, Camera3d)
 
     @overload

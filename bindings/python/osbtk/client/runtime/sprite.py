@@ -36,12 +36,14 @@ class Sprite:
     """The clean `Sprite` client."""
 
     def __init__(self, api: SpriteAPI, layer: int, sprite: int) -> None:
+        """Binds this client to a layer/sprite handle pair."""
         self._api = api
         self._layer = layer
         self._sprite = sprite
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Sprite` client."""
         return isinstance(value, Sprite)
 
     @overload
@@ -947,6 +949,7 @@ class Sprite:
         return self._api.write_osb(SpriteWriteOsbRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value
 
     def move_x(self, *args: object) -> None:
+        """Adds a `moveX` command to the sprite."""
         if isinstance(args[0], Easing):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
@@ -958,6 +961,7 @@ class Sprite:
         self.command(CommandOptions(kind="moveX", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def move_y(self, *args: object) -> None:
+        """Adds a `moveY` command to the sprite."""
         if isinstance(args[0], Easing):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
@@ -969,6 +973,7 @@ class Sprite:
         self.command(CommandOptions(kind="moveY", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def scale(self, *args: object) -> None:
+        """Adds a `scale` command to the sprite."""
         if isinstance(args[0], Easing):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
@@ -980,6 +985,7 @@ class Sprite:
         self.command(CommandOptions(kind="scale", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def rotate(self, *args: object) -> None:
+        """Adds a `rotate` command to the sprite."""
         if isinstance(args[0], Easing):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
@@ -991,6 +997,7 @@ class Sprite:
         self.command(CommandOptions(kind="rotate", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def fade(self, *args: object) -> None:
+        """Adds a `fade` command to the sprite."""
         if isinstance(args[0], Easing):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
@@ -1002,6 +1009,7 @@ class Sprite:
         self.command(CommandOptions(kind="fade", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def move(self, *args: object) -> None:
+        """Adds a `move` command to the sprite."""
         if isinstance(args[0], Easing):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
@@ -1013,6 +1021,7 @@ class Sprite:
         self.command(CommandOptions(kind="move", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def scale_vec(self, *args: object) -> None:
+        """Adds a `scaleVec` command to the sprite."""
         if isinstance(args[0], Easing):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
@@ -1024,6 +1033,7 @@ class Sprite:
         self.command(CommandOptions(kind="scaleVec", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def anchor(self, *args: object) -> None:
+        """Adds a `anchor` command to the sprite."""
         if isinstance(args[0], Easing):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
@@ -1035,6 +1045,7 @@ class Sprite:
         self.command(CommandOptions(kind="anchor", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def color(self, *args: object) -> None:
+        """Adds a `color` command to the sprite."""
         if isinstance(args[0], Easing):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
@@ -1046,6 +1057,7 @@ class Sprite:
         self.command(CommandOptions(kind="color", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def color_hsb(self, *args: object) -> None:
+        """Adds a `colorHsb` command to the sprite."""
         if isinstance(args[0], Easing):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
@@ -1057,6 +1069,7 @@ class Sprite:
         self.command(CommandOptions(kind="colorHsb", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))
 
     def additive(self, start_time: float, end_time: Optional[float] = None) -> None:
+        """Adds a `ADDITIVE` parameter command to the sprite."""
         self.command(
             CommandOptions(
                 kind="parameter",
@@ -1070,6 +1083,7 @@ class Sprite:
         )
 
     def flip_h(self, start_time: float, end_time: Optional[float] = None) -> None:
+        """Adds a `FLIPHORIZONTAL` parameter command to the sprite."""
         self.command(
             CommandOptions(
                 kind="parameter",
@@ -1083,6 +1097,7 @@ class Sprite:
         )
 
     def flip_v(self, start_time: float, end_time: Optional[float] = None) -> None:
+        """Adds a `FLIPVERTICAL` parameter command to the sprite."""
         self.command(
             CommandOptions(
                 kind="parameter",
@@ -1096,4 +1111,5 @@ class Sprite:
         )
 
     def parameter(self, easing: Easing, start_time: float, end_time: float, parameter: ParameterType) -> None:
+        """Adds a `parameter` command to the sprite."""
         self.command(CommandOptions(kind="parameter", easing=easing, startTime=start_time, endTime=end_time, start=1, end=1, parameter=parameter))

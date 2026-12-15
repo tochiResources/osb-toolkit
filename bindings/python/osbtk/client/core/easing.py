@@ -14,10 +14,12 @@ class Easing:
     """The clean `Easing` client."""
 
     def __init__(self, api: EasingAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Easing` client."""
         return isinstance(value, Easing)
 
     @overload

@@ -21,24 +21,43 @@ public final class CurveOffsetOptions {
         this.distance = builder.distance;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link CurveOffsetOptions}.
+     */
     public static final class Builder {
         private CurveSpec curve;
         private Double distance;
 
+        /**
+         * The curve.
+         */
         public Builder curve(CurveSpec value) {
             this.curve = value;
             return this;
         }
 
+        /**
+         * The signed offset along the curve's local normal.
+         */
         public Builder distance(Double value) {
             this.distance = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public CurveOffsetOptions build() {
             java.util.Objects.requireNonNull(curve, "curve");
             java.util.Objects.requireNonNull(distance, "distance");

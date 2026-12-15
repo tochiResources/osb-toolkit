@@ -16,18 +16,34 @@ public final class Camera3dCreateOptions {
         this.kind = builder.kind;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link Camera3dCreateOptions}.
+     */
     public static final class Builder {
         private Camera3dKind kind;
 
+        /**
+         * The `kind` value.
+         */
         public Builder kind(Camera3dKind value) {
             this.kind = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public Camera3dCreateOptions build() {
             return new Camera3dCreateOptions(this);
         }

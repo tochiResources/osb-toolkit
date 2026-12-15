@@ -22,24 +22,43 @@ public final class CurveDistanceOptions {
         this.point = builder.point;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link CurveDistanceOptions}.
+     */
     public static final class Builder {
         private CurveSpec curve;
         private Vector2 point;
 
+        /**
+         * The curve.
+         */
         public Builder curve(CurveSpec value) {
             this.curve = value;
             return this;
         }
 
+        /**
+         * The query point.
+         */
         public Builder point(Vector2 value) {
             this.point = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public CurveDistanceOptions build() {
             java.util.Objects.requireNonNull(curve, "curve");
             java.util.Objects.requireNonNull(point, "point");

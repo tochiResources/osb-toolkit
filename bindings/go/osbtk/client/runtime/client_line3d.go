@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Line3d is the clean high-level client.
@@ -13,10 +13,12 @@ type Line3d struct {
 	api *osbtk.Line3dService
 }
 
+// NewLine3d creates a Line3d clean client.
 func NewLine3d(api *osbtk.Line3dService) *Line3d {
 	return &Line3d{api: api}
 }
 
+// IsLine3d reports whether `value` is a `*Line3d` client.
 func IsLine3d(value any) bool {
 	_, ok := value.(*Line3d)
 	return ok

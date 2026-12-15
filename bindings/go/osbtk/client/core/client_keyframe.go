@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Keyframe is the clean high-level client.
@@ -13,10 +13,12 @@ type Keyframe struct {
 	api *osbtk.KeyframeService
 }
 
+// NewKeyframe creates a Keyframe clean client.
 func NewKeyframe(api *osbtk.KeyframeService) *Keyframe {
 	return &Keyframe{api: api}
 }
 
+// IsKeyframe reports whether `value` is a `*Keyframe` client.
 func IsKeyframe(value any) bool {
 	_, ok := value.(*Keyframe)
 	return ok

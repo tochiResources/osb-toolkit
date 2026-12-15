@@ -43,10 +43,18 @@ public final class SpriteGenerateOptions {
         this.sourcePath = builder.sourcePath;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link SpriteGenerateOptions}.
+     */
     public static final class Builder {
         private List<Double> anchor;
         private Vector2 bitmapSize;
@@ -55,36 +63,59 @@ public final class SpriteGenerateOptions {
         private SpriteProjectionInput projection;
         private String sourcePath;
 
+        /**
+         * The sprite anchor in local `0..1` space.
+         */
         public Builder anchor(List<Double> value) {
             this.anchor = value;
             return this;
         }
 
+        /**
+         * The source bitmap size.
+         */
         public Builder bitmapSize(Vector2 value) {
             this.bitmapSize = value;
             return this;
         }
 
+        /**
+         * The projected sprite context.
+         */
         public Builder context(ProjectionContextInput value) {
             this.context = value;
             return this;
         }
 
+        /**
+         * The output directory.
+         */
         public Builder outDir(String value) {
             this.outDir = value;
             return this;
         }
 
+        /**
+         * The subdivision strategy.
+         */
         public Builder projection(SpriteProjectionInput value) {
             this.projection = value;
             return this;
         }
 
+        /**
+         * The source sprite path.
+         */
         public Builder sourcePath(String value) {
             this.sourcePath = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public SpriteGenerateOptions build() {
             java.util.Objects.requireNonNull(anchor, "anchor");
             java.util.Objects.requireNonNull(bitmapSize, "bitmapSize");

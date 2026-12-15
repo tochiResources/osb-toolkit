@@ -40,10 +40,18 @@ public final class EncodeVideoOptions {
         this.pixelFormat = builder.pixelFormat;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link EncodeVideoOptions}.
+     */
     public static final class Builder {
         private String codec;
         private Integer crf;
@@ -52,36 +60,59 @@ public final class EncodeVideoOptions {
         private String output;
         private String pixelFormat;
 
+        /**
+         * The video codec (default `libx264`).
+         */
         public Builder codec(String value) {
             this.codec = value;
             return this;
         }
 
+        /**
+         * The constant-rate-factor quality (`0`-`51`; lower is better).
+         */
         public Builder crf(Integer value) {
             this.crf = value;
             return this;
         }
 
+        /**
+         * The frame rate.
+         */
         public Builder fps(Double value) {
             this.fps = value;
             return this;
         }
 
+        /**
+         * The input filename pattern (e.g. `frames/frame_%04d.png`).
+         */
         public Builder inputPattern(String value) {
             this.inputPattern = value;
             return this;
         }
 
+        /**
+         * The output video path.
+         */
         public Builder output(String value) {
             this.output = value;
             return this;
         }
 
+        /**
+         * The output pixel format (default `yuv420p`).
+         */
         public Builder pixelFormat(String value) {
             this.pixelFormat = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public EncodeVideoOptions build() {
             java.util.Objects.requireNonNull(fps, "fps");
             java.util.Objects.requireNonNull(inputPattern, "inputPattern");

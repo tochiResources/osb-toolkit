@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // ImageGen is the clean high-level client.
@@ -13,10 +13,12 @@ type ImageGen struct {
 	api *osbtk.ImageGenService
 }
 
+// NewImageGen creates a ImageGen clean client.
 func NewImageGen(api *osbtk.ImageGenService) *ImageGen {
 	return &ImageGen{api: api}
 }
 
+// IsImageGen reports whether `value` is a `*ImageGen` client.
 func IsImageGen(value any) bool {
 	_, ok := value.(*ImageGen)
 	return ok

@@ -21,24 +21,43 @@ public final class SimplifyOptions {
         this.tolerance = builder.tolerance;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link SimplifyOptions}.
+     */
     public static final class Builder {
         private List<Vector2> points;
         private Double tolerance;
 
+        /**
+         * The polyline to simplify.
+         */
         public Builder points(List<Vector2> value) {
             this.points = value;
             return this;
         }
 
+        /**
+         * The maximum deviation to allow.
+         */
         public Builder tolerance(Double value) {
             this.tolerance = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public SimplifyOptions build() {
             java.util.Objects.requireNonNull(points, "points");
             java.util.Objects.requireNonNull(tolerance, "tolerance");

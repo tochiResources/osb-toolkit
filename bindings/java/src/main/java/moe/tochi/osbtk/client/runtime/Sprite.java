@@ -51,12 +51,25 @@ public final class Sprite {
     private final int layer;
     private final int sprite;
 
+    /**
+     * Creates a Sprite client bound to a layer/sprite handle pair.
+     *
+     * @param api the Sprite API
+     * @param layer the layer handle
+     * @param sprite the sprite handle
+     */
     public Sprite(SpriteAPI api, int layer, int sprite) {
         this.api = api;
         this.layer = layer;
         this.sprite = sprite;
     }
 
+    /**
+     * Whether `value` is a `Sprite` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Sprite` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Sprite;
     }
@@ -856,150 +869,187 @@ public final class Sprite {
             .sprite(this.sprite)).getValue();
     }
 
+    /** Adds a `moveX` command using an easing and a value range. */
     public void moveX(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
         command("moveX", startTime, endTime, easing, start, end);
     }
 
+    /** Adds a `moveX` command with linear easing. */
     public void moveX(Double startTime, Double endTime, Double start, Double end) throws ApiException {
         moveX(Easing.NONE, startTime, endTime, start, end);
     }
 
+    /** Sets `moveX` at a single time. */
     public void moveX(Double time, Double value) throws ApiException {
         moveX(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `moveY` command using an easing and a value range. */
     public void moveY(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
         command("moveY", startTime, endTime, easing, start, end);
     }
 
+    /** Adds a `moveY` command with linear easing. */
     public void moveY(Double startTime, Double endTime, Double start, Double end) throws ApiException {
         moveY(Easing.NONE, startTime, endTime, start, end);
     }
 
+    /** Sets `moveY` at a single time. */
     public void moveY(Double time, Double value) throws ApiException {
         moveY(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `scale` command using an easing and a value range. */
     public void scale(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
         command("scale", startTime, endTime, easing, start, end);
     }
 
+    /** Adds a `scale` command with linear easing. */
     public void scale(Double startTime, Double endTime, Double start, Double end) throws ApiException {
         scale(Easing.NONE, startTime, endTime, start, end);
     }
 
+    /** Sets `scale` at a single time. */
     public void scale(Double time, Double value) throws ApiException {
         scale(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `rotate` command using an easing and a value range. */
     public void rotate(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
         command("rotate", startTime, endTime, easing, start, end);
     }
 
+    /** Adds a `rotate` command with linear easing. */
     public void rotate(Double startTime, Double endTime, Double start, Double end) throws ApiException {
         rotate(Easing.NONE, startTime, endTime, start, end);
     }
 
+    /** Sets `rotate` at a single time. */
     public void rotate(Double time, Double value) throws ApiException {
         rotate(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `fade` command using an easing and a value range. */
     public void fade(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
         command("fade", startTime, endTime, easing, start, end);
     }
 
+    /** Adds a `fade` command with linear easing. */
     public void fade(Double startTime, Double endTime, Double start, Double end) throws ApiException {
         fade(Easing.NONE, startTime, endTime, start, end);
     }
 
+    /** Sets `fade` at a single time. */
     public void fade(Double time, Double value) throws ApiException {
         fade(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `move` command using an easing and a vector range. */
     public void move(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
         command("move", startTime, endTime, easing, start, end);
     }
 
+    /** Adds a `move` command with linear easing. */
     public void move(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
         move(Easing.NONE, startTime, endTime, start, end);
     }
 
+    /** Sets `move` at a single time. */
     public void move(Double time, Vector2 value) throws ApiException {
         move(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `scaleVec` command using an easing and a vector range. */
     public void scaleVec(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
         command("scaleVec", startTime, endTime, easing, start, end);
     }
 
+    /** Adds a `scaleVec` command with linear easing. */
     public void scaleVec(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
         scaleVec(Easing.NONE, startTime, endTime, start, end);
     }
 
+    /** Sets `scaleVec` at a single time. */
     public void scaleVec(Double time, Vector2 value) throws ApiException {
         scaleVec(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `anchor` command using an easing and a vector range. */
     public void anchor(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
         command("anchor", startTime, endTime, easing, start, end);
     }
 
+    /** Adds a `anchor` command with linear easing. */
     public void anchor(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
         anchor(Easing.NONE, startTime, endTime, start, end);
     }
 
+    /** Sets `anchor` at a single time. */
     public void anchor(Double time, Vector2 value) throws ApiException {
         anchor(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `color` command using an easing and a color range. */
     public void color(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
         command("color", startTime, endTime, easing, start, end);
     }
 
+    /** Adds a `color` command with linear easing. */
     public void color(Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
         color(Easing.NONE, startTime, endTime, start, end);
     }
 
+    /** Sets `color` at a single time. */
     public void color(Double time, Color4 value) throws ApiException {
         color(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `colorHsb` command using an easing and a color range. */
     public void colorHsb(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
         command("colorHsb", startTime, endTime, easing, start, end);
     }
 
+    /** Adds a `colorHsb` command with linear easing. */
     public void colorHsb(Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
         colorHsb(Easing.NONE, startTime, endTime, start, end);
     }
 
+    /** Sets `colorHsb` at a single time. */
     public void colorHsb(Double time, Color4 value) throws ApiException {
         colorHsb(Easing.NONE, time, time, value, value);
     }
 
+    /** Adds a `ADDITIVE` parameter command. */
     public void additive(Double startTime, Double endTime) throws ApiException {
         command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.ADDITIVE);
     }
 
+    /** Sets the `ADDITIVE` parameter at a single time. */
     public void additive(Double time) throws ApiException {
         additive(time, time);
     }
 
+    /** Adds a `FLIP_HORIZONTAL` parameter command. */
     public void flipH(Double startTime, Double endTime) throws ApiException {
         command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.FLIP_HORIZONTAL);
     }
 
+    /** Sets the `FLIP_HORIZONTAL` parameter at a single time. */
     public void flipH(Double time) throws ApiException {
         flipH(time, time);
     }
 
+    /** Adds a `FLIP_VERTICAL` parameter command. */
     public void flipV(Double startTime, Double endTime) throws ApiException {
         command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.FLIP_VERTICAL);
     }
 
+    /** Sets the `FLIP_VERTICAL` parameter at a single time. */
     public void flipV(Double time) throws ApiException {
         flipV(time, time);
     }
 
+    /** Adds a `parameter` command with an explicit parameter kind. */
     public void parameter(Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
         command("parameter", startTime, endTime, easing, 1, 1, parameter);
     }

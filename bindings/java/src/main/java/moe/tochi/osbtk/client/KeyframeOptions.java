@@ -188,10 +188,18 @@ public final class KeyframeOptions {
         this.window = builder.window;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link KeyframeOptions}.
+     */
     public static final class Builder {
         private Double amount;
         private Double amplitude;
@@ -229,181 +237,291 @@ public final class KeyframeOptions {
         private Double value;
         private Integer window;
 
+        /**
+         * The merge/blend amount.
+         */
         public Builder amount(Double value) {
             this.amount = value;
             return this;
         }
 
+        /**
+         * The pulse amplitude.
+         */
         public Builder amplitude(Double value) {
             this.amplitude = value;
             return this;
         }
 
+        /**
+         * The channel axis (`x`, `y` or `z`).
+         */
         public Builder axis(String value) {
             this.axis = value;
             return this;
         }
 
+        /**
+         * The pulse base value.
+         */
         public Builder base(Double value) {
             this.base = value;
             return this;
         }
 
+        /**
+         * The alignment beat duration.
+         */
         public Builder beat(Double value) {
             this.beat = value;
             return this;
         }
 
+        /**
+         * A keyframe channel (`{ keys: [{ time, value: [...] }] }`).
+         */
         public Builder channel(Object value) {
             this.channel = value;
             return this;
         }
 
+        /**
+         * A command list to transform through its keyframe channel.
+         */
         public Builder commands(List<StoryboardCommand> value) {
             this.commands = value;
             return this;
         }
 
+        /**
+         * The repeat/resample/scatter count.
+         */
         public Builder count(Integer value) {
             this.count = value;
             return this;
         }
 
+        /**
+         * The simplification decimal precision.
+         */
         public Builder decimals(Integer value) {
             this.decimals = value;
             return this;
         }
 
+        /**
+         * The offset delta.
+         */
         public Builder delta(Double value) {
             this.delta = value;
             return this;
         }
 
+        /**
+         * A delta channel for offsetKeyframes.
+         */
         public Builder deltaChannel(Object value) {
             this.deltaChannel = value;
             return this;
         }
 
+        /**
+         * The pulse duration.
+         */
         public Builder duration(Double value) {
             this.duration = value;
             return this;
         }
 
+        /**
+         * The `easing` value.
+         */
         public Builder easing(Easing value) {
             this.easing = value;
             return this;
         }
 
+        /**
+         * The range end time.
+         */
         public Builder end(Double value) {
             this.end = value;
             return this;
         }
 
+        /**
+         * The scaling factor.
+         */
         public Builder factor(Double value) {
             this.factor = value;
             return this;
         }
 
+        /**
+         * The pulse frequency.
+         */
         public Builder frequency(Double value) {
             this.frequency = value;
             return this;
         }
 
+        /**
+         * The stagger index.
+         */
         public Builder index(Integer value) {
             this.index = value;
             return this;
         }
 
+        /**
+         * The `kind` value.
+         */
         public Builder kind(StoryboardCommandKind value) {
             this.kind = value;
             return this;
         }
 
+        /**
+         * The maximum randomization value (number or vec3 array depending on op).
+         */
         public Builder max(Object value) {
             this.max = value;
             return this;
         }
 
+        /**
+         * The minimum randomization value (number or vec3 array depending on op).
+         */
         public Builder min(Object value) {
             this.min = value;
             return this;
         }
 
+        /**
+         * The flatten mode (`mean`, `first`, `last` or `value`).
+         */
         public Builder mode(String value) {
             this.mode = value;
             return this;
         }
 
+        /**
+         * The alignment offset.
+         */
         public Builder offset(Double value) {
             this.offset = value;
             return this;
         }
 
+        /**
+         * A second channel for mergeKeyframes.
+         */
         public Builder other(Object value) {
             this.other = value;
             return this;
         }
 
+        /**
+         * The pulse phase.
+         */
         public Builder phase(Double value) {
             this.phase = value;
             return this;
         }
 
+        /**
+         * Whether repeats ping-pong.
+         */
         public Builder pingPong(Boolean value) {
             this.pingPong = value;
             return this;
         }
 
+        /**
+         * The mirror pivot value.
+         */
         public Builder pivot(Double value) {
             this.pivot = value;
             return this;
         }
 
+        /**
+         * The easing sample count.
+         */
         public Builder samples(Integer value) {
             this.samples = value;
             return this;
         }
 
+        /**
+         * The deterministic randomization seed.
+         */
         public Builder seed(Long value) {
             this.seed = value;
             return this;
         }
 
+        /**
+         * The scatter spread.
+         */
         public Builder spread(Double value) {
             this.spread = value;
             return this;
         }
 
+        /**
+         * The range start time.
+         */
         public Builder start(Double value) {
             this.start = value;
             return this;
         }
 
+        /**
+         * The time/randomization step.
+         */
         public Builder step(Double value) {
             this.step = value;
             return this;
         }
 
+        /**
+         * The alignment subdivision.
+         */
         public Builder subdivision(Integer value) {
             this.subdivision = value;
             return this;
         }
 
+        /**
+         * The simplification tolerance.
+         */
         public Builder tolerance(Double value) {
             this.tolerance = value;
             return this;
         }
 
+        /**
+         * The flatten value when `mode` is `value`.
+         */
         public Builder value(Double value) {
             this.value = value;
             return this;
         }
 
+        /**
+         * The smoothing window size.
+         */
         public Builder window(Integer value) {
             this.window = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public KeyframeOptions build() {
             return new KeyframeOptions(this);
         }

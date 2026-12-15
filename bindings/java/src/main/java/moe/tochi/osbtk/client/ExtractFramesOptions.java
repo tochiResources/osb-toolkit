@@ -55,10 +55,18 @@ public final class ExtractFramesOptions {
         this.width = builder.width;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link ExtractFramesOptions}.
+     */
     public static final class Builder {
         private Integer count;
         private Double end;
@@ -70,51 +78,83 @@ public final class ExtractFramesOptions {
         private Double start;
         private Integer width;
 
+        /**
+         * The maximum number of frames to extract.
+         */
         public Builder count(Integer value) {
             this.count = value;
             return this;
         }
 
+        /**
+         * The end time in seconds (exclusive).
+         */
         public Builder end(Double value) {
             this.end = value;
             return this;
         }
 
+        /**
+         * The sampling rate (frames per second); defaults to the source rate.
+         */
         public Builder fps(Double value) {
             this.fps = value;
             return this;
         }
 
+        /**
+         * Scale frames to this height.
+         */
         public Builder height(Integer value) {
             this.height = value;
             return this;
         }
 
+        /**
+         * The input media path.
+         */
         public Builder input(String value) {
             this.input = value;
             return this;
         }
 
+        /**
+         * The directory to write frames into.
+         */
         public Builder outputDir(String value) {
             this.outputDir = value;
             return this;
         }
 
+        /**
+         * The output pixel format (default `png` for frames).
+         */
         public Builder pixelFormat(String value) {
             this.pixelFormat = value;
             return this;
         }
 
+        /**
+         * The start time in seconds.
+         */
         public Builder start(Double value) {
             this.start = value;
             return this;
         }
 
+        /**
+         * Scale frames to this width.
+         */
         public Builder width(Integer value) {
             this.width = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public ExtractFramesOptions build() {
             java.util.Objects.requireNonNull(input, "input");
             java.util.Objects.requireNonNull(outputDir, "outputDir");

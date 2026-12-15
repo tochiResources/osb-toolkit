@@ -16,18 +16,34 @@ public final class SceneCreateOptions {
         this.kind = builder.kind;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link SceneCreateOptions}.
+     */
     public static final class Builder {
         private SceneKind kind;
 
+        /**
+         * The dimension of the empty scene.
+         */
         public Builder kind(SceneKind value) {
             this.kind = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public SceneCreateOptions build() {
             java.util.Objects.requireNonNull(kind, "kind");
             return new SceneCreateOptions(this);

@@ -33,36 +33,61 @@ public final class SubdivisionOptions {
         this.projection = builder.projection;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link SubdivisionOptions}.
+     */
     public static final class Builder {
         private List<Double> anchor;
         private Vector2 bitmapSize;
         private ProjectionContextInput context;
         private SpriteProjectionInput projection;
 
+        /**
+         * The sprite anchor in local `0..1` space.
+         */
         public Builder anchor(List<Double> value) {
             this.anchor = value;
             return this;
         }
 
+        /**
+         * The source bitmap size.
+         */
         public Builder bitmapSize(Vector2 value) {
             this.bitmapSize = value;
             return this;
         }
 
+        /**
+         * The projected sprite context.
+         */
         public Builder context(ProjectionContextInput value) {
             this.context = value;
             return this;
         }
 
+        /**
+         * The subdivision strategy.
+         */
         public Builder projection(SpriteProjectionInput value) {
             this.projection = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public SubdivisionOptions build() {
             java.util.Objects.requireNonNull(anchor, "anchor");
             java.util.Objects.requireNonNull(bitmapSize, "bitmapSize");

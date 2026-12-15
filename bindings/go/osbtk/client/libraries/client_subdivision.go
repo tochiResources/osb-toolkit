@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Subdivision is the clean high-level client.
@@ -13,10 +13,12 @@ type Subdivision struct {
 	api *osbtk.SubdivisionService
 }
 
+// NewSubdivision creates a Subdivision clean client.
 func NewSubdivision(api *osbtk.SubdivisionService) *Subdivision {
 	return &Subdivision{api: api}
 }
 
+// IsSubdivision reports whether `value` is a `*Subdivision` client.
 func IsSubdivision(value any) bool {
 	_, ok := value.(*Subdivision)
 	return ok

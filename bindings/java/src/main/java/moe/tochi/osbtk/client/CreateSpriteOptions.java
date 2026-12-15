@@ -32,36 +32,61 @@ public final class CreateSpriteOptions {
         this.position = builder.position;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link CreateSpriteOptions}.
+     */
     public static final class Builder {
         private String layer;
         private OsbOrigin origin;
         private String path;
         private Vector2 position;
 
+        /**
+         * The target layer name (omitted when `layerHandle` is set).
+         */
         public Builder layer(String value) {
             this.layer = value;
             return this;
         }
 
+        /**
+         * The sprite anchor origin.
+         */
         public Builder origin(OsbOrigin value) {
             this.origin = value;
             return this;
         }
 
+        /**
+         * The texture path (relative to the mapset).
+         */
         public Builder path(String value) {
             this.path = value;
             return this;
         }
 
+        /**
+         * The `position` value.
+         */
         public Builder position(Vector2 value) {
             this.position = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public CreateSpriteOptions build() {
             java.util.Objects.requireNonNull(origin, "origin");
             java.util.Objects.requireNonNull(path, "path");

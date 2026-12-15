@@ -61,10 +61,18 @@ public final class FftOptions {
         this.time = builder.time;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link FftOptions}.
+     */
     public static final class Builder {
         private Double cutoff;
         private Easing easing;
@@ -77,56 +85,91 @@ public final class FftOptions {
         private Double stretch;
         private Double time;
 
+        /**
+         * A normalization cut-off fraction in `0..=1`.
+         */
         public Builder cutoff(Double value) {
             this.cutoff = value;
             return this;
         }
 
+        /**
+         * The `easing` value.
+         */
         public Builder easing(Easing value) {
             this.easing = value;
             return this;
         }
 
+        /**
+         * Number of raw FFT floating-point values (default 1024).
+         */
         public Builder floatingPointValues(Integer value) {
             this.floatingPointValues = value;
             return this;
         }
 
+        /**
+         * A frequency cut-off in hertz.
+         */
         public Builder frequencyCutoff(Double value) {
             this.frequencyCutoff = value;
             return this;
         }
 
+        /**
+         * Output length multiplier (source default 10 for advanced sampling).
+         */
         public Builder lengthMultiplier(Integer value) {
             this.lengthMultiplier = value;
             return this;
         }
 
+        /**
+         * Number of frequency bins.
+         */
         public Builder magnitudes(Integer value) {
             this.magnitudes = value;
             return this;
         }
 
+        /**
+         * Path to the audio file.
+         */
         public Builder path(String value) {
             this.path = value;
             return this;
         }
 
+        /**
+         * Whether to duplicate each bin into separate channel values.
+         */
         public Builder splitChannels(Boolean value) {
             this.splitChannels = value;
             return this;
         }
 
+        /**
+         * Spectrum stretch factor (1.0 by default).
+         */
         public Builder stretch(Double value) {
             this.stretch = value;
             return this;
         }
 
+        /**
+         * Sample time in milliseconds.
+         */
         public Builder time(Double value) {
             this.time = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public FftOptions build() {
             java.util.Objects.requireNonNull(path, "path");
             return new FftOptions(this);

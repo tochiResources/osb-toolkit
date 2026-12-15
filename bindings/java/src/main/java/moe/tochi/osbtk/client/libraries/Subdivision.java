@@ -16,10 +16,21 @@ import java.util.List;
 public final class Subdivision {
     private final SubdivisionAPI api;
 
+    /**
+     * Creates a Subdivision clean client.
+     *
+     * @param api the Subdivision API
+     */
     public Subdivision(SubdivisionAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Subdivision` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Subdivision` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Subdivision;
     }

@@ -15,10 +15,21 @@ import java.util.List;
 public final class Orientation {
     private final OrientationAPI api;
 
+    /**
+     * Creates a Orientation clean client.
+     *
+     * @param api the Orientation API
+     */
     public Orientation(OrientationAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Orientation` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Orientation` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Orientation;
     }

@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Parsing is the clean high-level client.
@@ -13,10 +13,12 @@ type Parsing struct {
 	api *osbtk.ParsingService
 }
 
+// NewParsing creates a Parsing clean client.
 func NewParsing(api *osbtk.ParsingService) *Parsing {
 	return &Parsing{api: api}
 }
 
+// IsParsing reports whether `value` is a `*Parsing` client.
 func IsParsing(value any) bool {
 	_, ok := value.(*Parsing)
 	return ok

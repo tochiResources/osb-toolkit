@@ -16,18 +16,34 @@ public final class Scene3dTimeRangeOptions {
         this.scene = builder.scene;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link Scene3dTimeRangeOptions}.
+     */
     public static final class Builder {
         private Scene3dInput scene;
 
+        /**
+         * The scene to inspect.
+         */
         public Builder scene(Scene3dInput value) {
             this.scene = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public Scene3dTimeRangeOptions build() {
             java.util.Objects.requireNonNull(scene, "scene");
             return new Scene3dTimeRangeOptions(this);

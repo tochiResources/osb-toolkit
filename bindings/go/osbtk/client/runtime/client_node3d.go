@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Node3d is the clean high-level client.
@@ -13,10 +13,12 @@ type Node3d struct {
 	api *osbtk.Node3dService
 }
 
+// NewNode3d creates a Node3d clean client.
 func NewNode3d(api *osbtk.Node3dService) *Node3d {
 	return &Node3d{api: api}
 }
 
+// IsNode3d reports whether `value` is a `*Node3d` client.
 func IsNode3d(value any) bool {
 	_, ok := value.(*Node3d)
 	return ok

@@ -22,10 +22,12 @@ class Parsing:
     """The clean `Parsing` client."""
 
     def __init__(self, api: ParsingAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Parsing` client."""
         return isinstance(value, Parsing)
 
     @overload

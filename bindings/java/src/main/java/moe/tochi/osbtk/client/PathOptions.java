@@ -15,18 +15,34 @@ public final class PathOptions {
         this.path = builder.path;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link PathOptions}.
+     */
     public static final class Builder {
         private String path;
 
+        /**
+         * The input file path.
+         */
         public Builder path(String value) {
             this.path = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public PathOptions build() {
             java.util.Objects.requireNonNull(path, "path");
             return new PathOptions(this);

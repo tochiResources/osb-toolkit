@@ -21,24 +21,43 @@ public final class Node2dAddChildOptions {
         this.node = builder.node;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link Node2dAddChildOptions}.
+     */
     public static final class Builder {
         private Node2dInput child;
         private Node2dInput node;
 
+        /**
+         * The child to append.
+         */
         public Builder child(Node2dInput value) {
             this.child = value;
             return this;
         }
 
+        /**
+         * The node to update.
+         */
         public Builder node(Node2dInput value) {
             this.node = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public Node2dAddChildOptions build() {
             java.util.Objects.requireNonNull(child, "child");
             java.util.Objects.requireNonNull(node, "node");

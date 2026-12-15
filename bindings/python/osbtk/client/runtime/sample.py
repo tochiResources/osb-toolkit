@@ -16,12 +16,14 @@ class Sample:
     """The clean `Sample` client."""
 
     def __init__(self, api: SampleAPI, layer: int = 0, sample: int = 0) -> None:
+        """Binds this client to a sample handle."""
         self._api = api
         self._layer = layer
         self._sample = sample
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Sample` client."""
         return isinstance(value, Sample)
 
     @overload

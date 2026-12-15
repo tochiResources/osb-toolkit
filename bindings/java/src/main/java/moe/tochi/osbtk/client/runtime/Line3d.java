@@ -15,10 +15,21 @@ import java.util.List;
 public final class Line3d {
     private final Line3dAPI api;
 
+    /**
+     * Creates a Line3d clean client.
+     *
+     * @param api the Line3d API
+     */
     public Line3d(Line3dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Line3d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Line3d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Line3d;
     }

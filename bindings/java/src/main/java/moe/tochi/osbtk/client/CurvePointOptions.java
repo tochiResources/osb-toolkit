@@ -26,30 +26,52 @@ public final class CurvePointOptions {
         this.t = builder.t;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link CurvePointOptions}.
+     */
     public static final class Builder {
         private Boolean byArcLength;
         private CurveSpec curve;
         private Double t;
 
+        /**
+         * Sample by arc length instead of the raw parameter (default `false`).
+         */
         public Builder byArcLength(Boolean value) {
             this.byArcLength = value;
             return this;
         }
 
+        /**
+         * The curve.
+         */
         public Builder curve(CurveSpec value) {
             this.curve = value;
             return this;
         }
 
+        /**
+         * The position in `0.0..=1.0`.
+         */
         public Builder t(Double value) {
             this.t = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public CurvePointOptions build() {
             java.util.Objects.requireNonNull(curve, "curve");
             java.util.Objects.requireNonNull(t, "t");

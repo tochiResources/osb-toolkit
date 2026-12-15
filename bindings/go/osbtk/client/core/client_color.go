@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Color is the clean high-level client.
@@ -13,10 +13,12 @@ type Color struct {
 	api *osbtk.ColorService
 }
 
+// NewColor creates a Color clean client.
 func NewColor(api *osbtk.ColorService) *Color {
 	return &Color{api: api}
 }
 
+// IsColor reports whether `value` is a `*Color` client.
 func IsColor(value any) bool {
 	_, ok := value.(*Color)
 	return ok

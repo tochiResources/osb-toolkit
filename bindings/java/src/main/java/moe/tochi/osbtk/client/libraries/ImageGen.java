@@ -18,10 +18,21 @@ import java.util.List;
 public final class ImageGen {
     private final ImageGenAPI api;
 
+    /**
+     * Creates a ImageGen clean client.
+     *
+     * @param api the ImageGen API
+     */
     public ImageGen(ImageGenAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `ImageGen` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `ImageGen` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof ImageGen;
     }

@@ -25,10 +25,21 @@ import java.util.List;
 public final class Optimize {
     private final OptimizeAPI api;
 
+    /**
+     * Creates a Optimize clean client.
+     *
+     * @param api the Optimize API
+     */
     public Optimize(OptimizeAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Optimize` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Optimize` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Optimize;
     }

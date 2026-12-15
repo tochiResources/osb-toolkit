@@ -15,18 +15,34 @@ public final class OptimizeOsuOptions {
         this.text = builder.text;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link OptimizeOsuOptions}.
+     */
     public static final class Builder {
         private String text;
 
+        /**
+         * The `.osu` beatmap text.
+         */
         public Builder text(String value) {
             this.text = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public OptimizeOsuOptions build() {
             java.util.Objects.requireNonNull(text, "text");
             return new OptimizeOsuOptions(this);

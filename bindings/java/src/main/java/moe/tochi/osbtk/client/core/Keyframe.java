@@ -17,10 +17,21 @@ import java.util.List;
 public final class Keyframe {
     private final KeyframeAPI api;
 
+    /**
+     * Creates a Keyframe clean client.
+     *
+     * @param api the Keyframe API
+     */
     public Keyframe(KeyframeAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Keyframe` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Keyframe` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Keyframe;
     }

@@ -156,13 +156,16 @@ function emitPythonOptions(dir: string, contract: Contract): void {
             property: property.schema,
             required: property.required,
           });
-          const doc = pythonDoc(property.description, '    ');
+          const doc = pythonDoc(
+            property.description ?? `The \`${property.name}\` value.`,
+            '    '
+          );
           const identifier = pythonIdentifier(property.name);
           const declaration = `    ${identifier}: ${type}${property.required ? '' : ' = None'}`;
-          return doc ? `${doc}\n${declaration}` : declaration;
+          return `${doc}\n${declaration}`;
         })
         .join('\n');
-      const title = option.description ? `    """${option.description}"""\n` : '';
+      const title = `    """${option.description ?? `A \`${option.name}\` request.`}"""\n`;
       return `@dataclass\nclass ${option.name}:\n${title}${properties}`;
     })
     .join('\n\n');
@@ -238,6 +241,7 @@ function pythonRequest(tag: string, source: string, options: boolean): string {
 /** The typed command helpers on the clean `Sprite` client (the three shapes). */
 function pythonSpriteExtras(): string {
   const scalar = (name: string, kind: string) => `    def ${name}(self, *args: object) -> None:
+        """Adds a \`${kind}\` command to the sprite."""
         if isinstance(args[0], Easing):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
@@ -248,6 +252,7 @@ function pythonSpriteExtras(): string {
             start_time, end_time, start, end = args[0], args[0], args[1], args[1]
         self.command(CommandOptions(kind="${kind}", easing=easing, startTime=start_time, endTime=end_time, start=start, end=end))`;
   const vector = (name: string, kind: string) => `    def ${name}(self, *args: object) -> None:
+        """Adds a \`${kind}\` command to the sprite."""
         if isinstance(args[0], Easing):
             easing, start_time, end_time, start, end = args
         elif len(args) == 4:
@@ -261,6 +266,7 @@ function pythonSpriteExtras(): string {
     name: string,
     parameter: string
   ) => `    def ${name}(self, start_time: float, end_time: Optional[float] = None) -> None:
+        """Adds a \`${parameter}\` parameter command to the sprite."""
         self.command(
             CommandOptions(
                 kind="parameter",
@@ -287,6 +293,7 @@ function pythonSpriteExtras(): string {
     parameter('flip_h', 'FLIPHORIZONTAL'),
     parameter('flip_v', 'FLIPVERTICAL'),
     `    def parameter(self, easing: Easing, start_time: float, end_time: float, parameter: ParameterType) -> None:
+        """Adds a \`parameter\` command to the sprite."""
         self.command(CommandOptions(kind="parameter", easing=easing, startTime=start_time, endTime=end_time, start=1, end=1, parameter=parameter))`,
   ].join('\n\n');
 }
@@ -431,16 +438,16 @@ function emitPython(contract: Contract): void {
       })
       .join('\n\n');
     const constructor = isLayer
-      ? '    def __init__(self, api: LayerAPI, sprites: SpriteAPI, handle: int, animations: Optional[AnimationAPI] = None, samples: Optional[SampleAPI] = None) -> None:\n        self._api = api\n        self._sprites = sprites\n        self._handle = handle\n        self._animations = animations if animations is not None else AnimationAPI(api.api_client)\n        self._samples = samples if samples is not None else SampleAPI(api.api_client)'
+      ? '    def __init__(self, api: LayerAPI, sprites: SpriteAPI, handle: int, animations: Optional[AnimationAPI] = None, samples: Optional[SampleAPI] = None) -> None:\n        """Binds this client to a layer handle."""\n        self._api = api\n        self._sprites = sprites\n        self._handle = handle\n        self._animations = animations if animations is not None else AnimationAPI(api.api_client)\n        self._samples = samples if samples is not None else SampleAPI(api.api_client)'
       : isAnimation
-        ? `    def __init__(self, api: AnimationAPI, sprites: SpriteAPI, layer: int, sprite: int) -> None:\n        super().__init__(sprites, layer, sprite)\n        self._animation_api = api`
+        ? `    def __init__(self, api: AnimationAPI, sprites: SpriteAPI, layer: int, sprite: int) -> None:\n        """Binds this client to an animation handle."""\n        super().__init__(sprites, layer, sprite)\n        self._animation_api = api`
         : isSample
-          ? `    def __init__(self, api: SampleAPI, layer: int = 0, sample: int = 0) -> None:\n        self._api = api\n        self._layer = layer\n        self._sample = sample`
+          ? `    def __init__(self, api: SampleAPI, layer: int = 0, sample: int = 0) -> None:\n        """Binds this client to a sample handle."""\n        self._api = api\n        self._layer = layer\n        self._sample = sample`
           : bound
-            ? `    def __init__(self, api: ${tag}API, layer: int, sprite: int) -> None:\n        self._api = api\n        self._layer = layer\n        self._sprite = sprite`
-            : `    def __init__(self, api: ${tag}API) -> None:\n        self._api = api`;
+            ? `    def __init__(self, api: ${tag}API, layer: int, sprite: int) -> None:\n        """Binds this client to a layer/sprite handle pair."""\n        self._api = api\n        self._layer = layer\n        self._sprite = sprite`
+            : `    def __init__(self, api: ${tag}API) -> None:\n        """Binds this client to its generated API client."""\n        self._api = api`;
     const inheritance = isAnimation ? '(Sprite)' : '';
-    const text = `${imports.join('\n')}\n\n\nclass ${tag}${inheritance}:\n    """The clean \`${tag}\` client."""\n\n${constructor}\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        return isinstance(value, ${tag})\n\n${methods}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : ''}\n`;
+    const text = `${imports.join('\n')}\n\n\nclass ${tag}${inheritance}:\n    """The clean \`${tag}\` client."""\n\n${constructor}\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${tag}\` client."""\n        return isinstance(value, ${tag})\n\n${methods}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : ''}\n`;
     writeFileSync(join(outDir, `${snake(tag)}.py`), text, 'utf8');
     sections[section].push(tag);
   }

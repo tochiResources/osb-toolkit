@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Origin is the clean high-level client.
@@ -13,10 +13,12 @@ type Origin struct {
 	api *osbtk.OriginService
 }
 
+// NewOrigin creates a Origin clean client.
 func NewOrigin(api *osbtk.OriginService) *Origin {
 	return &Origin{api: api}
 }
 
+// IsOrigin reports whether `value` is a `*Origin` client.
 func IsOrigin(value any) bool {
 	_, ok := value.(*Origin)
 	return ok

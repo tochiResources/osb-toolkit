@@ -14,10 +14,21 @@ import java.util.List;
 public final class Loop {
     private final LoopAPI api;
 
+    /**
+     * Creates a Loop clean client.
+     *
+     * @param api the Loop API
+     */
     public Loop(LoopAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Loop` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Loop` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Loop;
     }

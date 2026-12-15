@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Camera2d is the clean high-level client.
@@ -13,10 +13,12 @@ type Camera2d struct {
 	api *osbtk.Camera2dService
 }
 
+// NewCamera2d creates a Camera2d clean client.
 func NewCamera2d(api *osbtk.Camera2dService) *Camera2d {
 	return &Camera2d{api: api}
 }
 
+// IsCamera2d reports whether `value` is a `*Camera2d` client.
 func IsCamera2d(value any) bool {
 	_, ok := value.(*Camera2d)
 	return ok

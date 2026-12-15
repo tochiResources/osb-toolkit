@@ -20,24 +20,43 @@ public final class FftFrequencyOptions {
         this.path = builder.path;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link FftFrequencyOptions}.
+     */
     public static final class Builder {
         private Double customFrequency;
         private String path;
 
+        /**
+         * A positive custom frequency override in hertz.
+         */
         public Builder customFrequency(Double value) {
             this.customFrequency = value;
             return this;
         }
 
+        /**
+         * Optional audio path (relative to the mapset root) to inspect.
+         */
         public Builder path(String value) {
             this.path = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public FftFrequencyOptions build() {
             return new FftFrequencyOptions(this);
         }

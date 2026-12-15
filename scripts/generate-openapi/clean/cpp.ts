@@ -757,7 +757,7 @@ function emitModelStruct(name: string, contract: Contract): string {
   const schema = contract.schemas[name] ?? {};
   const fields = schemaFields(name, contract)
     .map(field => {
-      const doc = field.doc ? `    /// ${oneLine(field.doc)}\n` : '';
+      const doc = `    /// ${oneLine(field.doc ?? `The \`${field.name}\` value.`)}\n`;
       let fallback = typedDefault(field);
       if (!field.optional && field.type === 'std::string') {
         const enumDefault = stringEnumDefault(contract, schema.properties?.[field.key]);
@@ -774,9 +774,9 @@ function emitModelStruct(name: string, contract: Contract): string {
     : `/// A \`${name}\` value.\n`;
   let extra = '';
   if (name === 'ControlPoint') {
-    extra = `\n\n    ControlPointModel() = default;\n    ControlPointModel(const sdk::ControlPoint& source) {\n        beat_duration = source.beat_duration;\n        bpm = source.bpm;\n        time = source.time;\n        timing_change = source.timing_change;\n    }`;
+    extra = `\n\n    /// Default constructor.\n    ControlPointModel() = default;\n    /// Converts from the hand-written SDK control point.\n    ControlPointModel(const sdk::ControlPoint& source) {\n        beat_duration = source.beat_duration;\n        bpm = source.bpm;\n        time = source.time;\n        timing_change = source.timing_change;\n    }`;
   } else if (name === 'Beatmap') {
-    extra = `\n\n    BeatmapModel() = default;\n    BeatmapModel(const sdk::Beatmap& source) {\n        approach_rate = source.approach_rate;\n        artist = source.artist;\n        audio_filename = source.audio_filename;\n        circle_size = source.circle_size;\n        title = source.title;\n        version = source.version;\n        for (const sdk::ControlPoint& point : source.timing_points) timing_points.emplace_back(point);\n        for (const sdk::HitObject& source_object : source.hit_objects) {\n            HitObject object;\n            object.start_time = source_object.start_time;\n            object.end_time = source_object.end_time;\n            object.x = source_object.x;\n            object.y = source_object.y;\n            switch (source_object.kind) {\n                case sdk::HitObjectKind::Slider: object.kind = "Slider"; break;\n                case sdk::HitObjectKind::Spinner: object.kind = "Spinner"; break;\n                case sdk::HitObjectKind::Hold: object.kind = "Hold"; break;\n                default: object.kind = "Circle"; break;\n            }\n            hit_objects.push_back(object);\n        }\n    }`;
+    extra = `\n\n    /// Default constructor.\n    BeatmapModel() = default;\n    /// Converts from the hand-written SDK beatmap model.\n    BeatmapModel(const sdk::Beatmap& source) {\n        approach_rate = source.approach_rate;\n        artist = source.artist;\n        audio_filename = source.audio_filename;\n        circle_size = source.circle_size;\n        title = source.title;\n        version = source.version;\n        for (const sdk::ControlPoint& point : source.timing_points) timing_points.emplace_back(point);\n        for (const sdk::HitObject& source_object : source.hit_objects) {\n            HitObject object;\n            object.start_time = source_object.start_time;\n            object.end_time = source_object.end_time;\n            object.x = source_object.x;\n            object.y = source_object.y;\n            switch (source_object.kind) {\n                case sdk::HitObjectKind::Slider: object.kind = "Slider"; break;\n                case sdk::HitObjectKind::Spinner: object.kind = "Spinner"; break;\n                case sdk::HitObjectKind::Hold: object.kind = "Hold"; break;\n                default: object.kind = "Circle"; break;\n            }\n            hit_objects.push_back(object);\n        }\n    }`;
   }
   return `${doc}struct ${cppModelName(name)} {\n${fields}${extra}\n};`;
 }
@@ -912,7 +912,7 @@ function emitOptions(
     : cppFields(option.source, contract);
   const text = fields
     .map(field => {
-      const doc = field.doc ? `    /// ${oneLine(field.doc)}\n` : '';
+      const doc = `    /// ${oneLine(field.doc ?? `The \`${field.name}\` value.`)}\n`;
       const value = field.default ? ` = ${field.default}` : '';
       return `${doc}    ${field.type} ${cppIdentifier(field.name)}${value};`;
     })
@@ -1249,25 +1249,25 @@ function cppRuntimeBody(tag: string, op: Operation): string {
 function cppConstructor(tag: string): string {
   switch (tag) {
     case 'Core':
-      return '    explicit Core(const Library& library) : library_(&library), impl_(library) {}';
+      return '    /// Binds the client to a stateless library.\n    explicit Core(const Library& library) : library_(&library), impl_(library) {}';
     case 'Parsing':
-      return '    explicit Parsing(const Library& library) : library_(&library), impl_(library), curve_(library) {}';
+      return '    /// Binds the client to a stateless library.\n    explicit Parsing(const Library& library) : library_(&library), impl_(library), curve_(library) {}';
     case 'Audio':
       return [
-        '    explicit Audio(const Library& library) : library_(&library) {}',
-        '    Audio(const Library& library, sdk::Runtime& runtime) : library_(&library), runtime_(&runtime) {}',
+        '    /// Binds the client to a stateless library.\n    explicit Audio(const Library& library) : library_(&library) {}',
+        '    /// Binds the client to a stateless library and a live runtime.\n    Audio(const Library& library, sdk::Runtime& runtime) : library_(&library), runtime_(&runtime) {}',
       ].join('\n');
     case 'Helpers':
-      return '    explicit Helpers(const Library& library) : library_(&library), impl_(library) {}';
+      return '    /// Binds the client to a stateless library.\n    explicit Helpers(const Library& library) : library_(&library), impl_(library) {}';
     case 'Scene2d':
-      return '    explicit Scene2d(const Library& library) : library_(&library) {}';
+      return '    /// Binds the client to a stateless library.\n    explicit Scene2d(const Library& library) : library_(&library) {}';
     case 'Scene3d':
-      return '    explicit Scene3d(const Library& library) : library_(&library) {}';
+      return '    /// Binds the client to a stateless library.\n    explicit Scene3d(const Library& library) : library_(&library) {}';
     default:
       if (cppLegacyCleanTags.has(tag)) {
-        return `    explicit ${cppClassName(tag)}(const Library& library) : library_(&library), impl_(library) {}`;
+        return `    /// Binds the client to a stateless library.\n    explicit ${cppClassName(tag)}(const Library& library) : library_(&library), impl_(library) {}`;
       }
-      return `    explicit ${cppClassName(tag)}(const Library& library) : library_(&library) {}`;
+      return `    /// Binds the client to a stateless library.\n    explicit ${cppClassName(tag)}(const Library& library) : library_(&library) {}`;
   }
 }
 
@@ -1453,28 +1453,28 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
   switch (tag) {
     case 'Generator':
       constructor =
-        '    explicit Generator(const Library& library, sdk::Runtime& runtime)\n        : library_(&library), runtime_(&runtime) {}\n\n    explicit Generator(sdk::Runtime& runtime) : library_(nullptr), runtime_(&runtime) {}';
+        '    /// Binds the generator client to a stateless library and a live runtime.\n    explicit Generator(const Library& library, sdk::Runtime& runtime)\n        : library_(&library), runtime_(&runtime) {}\n\n    /// Binds the generator client to a live runtime only.\n    explicit Generator(sdk::Runtime& runtime) : library_(nullptr), runtime_(&runtime) {}';
       members = '    const Library* library_ = nullptr;\n    sdk::Runtime* runtime_;';
       break;
     case 'Sprite':
       constructor =
-        '    Sprite(sdk::Runtime& runtime, int layer, int sprite)\n        : runtime_(&runtime), layer_(layer), sprite_(sprite) {}\n\n    int layer() const { return layer_; }\n    int sprite() const { return sprite_; }';
+        '    /// Binds the sprite client to a runtime and a layer/sprite handle pair.\n    Sprite(sdk::Runtime& runtime, int layer, int sprite)\n        : runtime_(&runtime), layer_(layer), sprite_(sprite) {}\n\n    /// The layer handle index.\n    int layer() const { return layer_; }\n    /// The sprite handle index.\n    int sprite() const { return sprite_; }';
       members = '    sdk::Runtime* runtime_;\n    int layer_;\n    int sprite_;';
       access = 'protected:';
       break;
     case 'Animation':
       inheritance = ' : public Sprite';
-      constructor = '    using Sprite::Sprite;';
+      constructor = '    /// Inherits the sprite constructors.\n    using Sprite::Sprite;';
       members = '';
       break;
     case 'Sample':
       constructor =
-        '    Sample(sdk::Runtime& runtime, int layer = 0, int sample = 0)\n        : runtime_(&runtime), layer_(layer), sample_(sample) {}\n\n    int layer() const { return layer_; }\n    int sample() const { return sample_; }';
+        '    /// Binds the sample client to a runtime and a layer/sample handle pair.\n    Sample(sdk::Runtime& runtime, int layer = 0, int sample = 0)\n        : runtime_(&runtime), layer_(layer), sample_(sample) {}\n\n    /// The layer handle index.\n    int layer() const { return layer_; }\n    /// The sample handle index.\n    int sample() const { return sample_; }';
       members = '    sdk::Runtime* runtime_;\n    int layer_;\n    int sample_;';
       break;
     default:
       constructor =
-        '    Layer(sdk::Runtime& runtime, int handle) : runtime_(&runtime), handle_(handle) {}';
+        '    /// Binds the layer client to a runtime and a layer handle.\n    Layer(sdk::Runtime& runtime, int handle) : runtime_(&runtime), handle_(handle) {}';
       members = '    sdk::Runtime* runtime_;\n    int handle_;';
       break;
   }
@@ -1486,25 +1486,33 @@ function emitRuntime(): string {
   return `/// A live storyboard runtime: the clean entry point for the handle-bound clients.
 class Runtime {
 public:
+    /// Creates a live runtime with the given storyboard resolution.
     explicit Runtime(const Library& library, double width = 640.0, double height = 480.0)
         : library_(&library), native_(library, width, height) {}
 
+    /// The clean generator client bound to this runtime.
     Generator generator() { return Generator(*library_, native_); }
 
+    /// The clean audio client bound to this runtime.
     Audio audio() { return Audio(*library_, native_); }
 
+    /// Resolves (creating on first use) a layer by name.
     Layer layer(const std::string& name) {
         int handle = static_cast<int>(native_.exec("Generator.layerHandle",
             "{\\"name\\":" + sdk::detail::quote(name) + "}").at("layer").number());
         return Layer(native_, handle);
     }
 
+    /// Binds an existing layer/sprite handle pair.
     Sprite sprite(int layer, int sprite) { return Sprite(native_, layer, sprite); }
 
+    /// Binds an existing layer/sprite handle pair as an animation client.
     Animation animation(int layer, int sprite) { return Animation(native_, layer, sprite); }
 
+    /// Binds an existing layer/sample handle pair.
     Sample sample(int layer, int sample) { return Sample(native_, layer, sample); }
 
+    /// The underlying hand-written runtime.
     sdk::Runtime& native() { return native_; }
 
 private:
@@ -1603,7 +1611,10 @@ export function emitCppClean(): void {
     .map((tag, index) => `${index === 0 ? '' : '          '}${cppFieldName(tag)}(library)`)
     .join(',\n');
   const members = cppCleanTags
-    .map(tag => `    ${cppClassName(tag)} ${cppFieldName(tag)};`)
+    .map(
+      tag =>
+        `    /// The clean \`${tag}\` client.\n    ${cppClassName(tag)} ${cppFieldName(tag)};`
+    )
     .join('\n');
 
   const text = `// <auto-generated/>
@@ -1725,6 +1736,7 @@ ${emitRuntime()}
 /// The composed stateless clean client.
 class Client {
 public:
+    /// Binds every stateless clean client to a shared library.
     explicit Client(const Library& library)
         : ${composition} {}
 

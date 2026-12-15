@@ -17,10 +17,21 @@ import java.util.List;
 public final class Origin {
     private final OriginAPI api;
 
+    /**
+     * Creates a Origin clean client.
+     *
+     * @param api the Origin API
+     */
     public Origin(OriginAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Origin` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Origin` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Origin;
     }

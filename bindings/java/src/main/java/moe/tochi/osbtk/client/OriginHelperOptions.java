@@ -53,10 +53,18 @@ public final class OriginHelperOptions {
         this.width = builder.width;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link OriginHelperOptions}.
+     */
     public static final class Builder {
         private Vector3 anchor;
         private Double height;
@@ -67,46 +75,75 @@ public final class OriginHelperOptions {
         private Vector2 size;
         private Double width;
 
+        /**
+         * The `anchor` value.
+         */
         public Builder anchor(Vector3 value) {
             this.anchor = value;
             return this;
         }
 
+        /**
+         * The image height.
+         */
         public Builder height(Double value) {
             this.height = value;
             return this;
         }
 
+        /**
+         * The `origin` value.
+         */
         public Builder origin(OsbOrigin value) {
             this.origin = value;
             return this;
         }
 
+        /**
+         * The `originOffset` value.
+         */
         public Builder originOffset(Vector2 value) {
             this.originOffset = value;
             return this;
         }
 
+        /**
+         * The `position` value.
+         */
         public Builder position(Vector2 value) {
             this.position = value;
             return this;
         }
 
+        /**
+         * The rotation in radians for inScreenBounds.
+         */
         public Builder rotation(Double value) {
             this.rotation = value;
             return this;
         }
 
+        /**
+         * The `size` value.
+         */
         public Builder size(Vector2 value) {
             this.size = value;
             return this;
         }
 
+        /**
+         * The image width.
+         */
         public Builder width(Double value) {
             this.width = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public OriginHelperOptions build() {
             return new OriginHelperOptions(this);
         }

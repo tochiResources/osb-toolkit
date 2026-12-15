@@ -55,10 +55,12 @@ class Generator:
     """The clean `Generator` client."""
 
     def __init__(self, api: GeneratorAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Generator` client."""
         return isinstance(value, Generator)
 
     @overload

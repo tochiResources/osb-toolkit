@@ -122,10 +122,18 @@ public final class ColorOptions {
         this.weight = builder.weight;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link ColorOptions}.
+     */
     public static final class Builder {
         private Double alpha;
         private Double amount;
@@ -150,116 +158,187 @@ public final class ColorOptions {
         private Object value;
         private Double weight;
 
+        /**
+         * The target alpha.
+         */
         public Builder alpha(Double value) {
             this.alpha = value;
             return this;
         }
 
+        /**
+         * The operation amount/weight.
+         */
         public Builder amount(Double value) {
             this.amount = value;
             return this;
         }
 
+        /**
+         * A color keyframe channel.
+         */
         public Builder channel(Object value) {
             this.channel = value;
             return this;
         }
 
+        /**
+         * The `color` value.
+         */
         public Builder color(Color4 value) {
             this.color = value;
             return this;
         }
 
+        /**
+         * The component index for setComponent.
+         */
         public Builder component(Integer value) {
             this.component = value;
             return this;
         }
 
+        /**
+         * The gradient channel sample count.
+         */
         public Builder count(Integer value) {
             this.count = value;
             return this;
         }
 
+        /**
+         * The hue rotation in degrees.
+         */
         public Builder degrees(Double value) {
             this.degrees = value;
             return this;
         }
 
+        /**
+         * A vec4 delta for offset/offsetChannel/randomize.
+         */
         public Builder delta(Object value) {
             this.delta = value;
             return this;
         }
 
+        /**
+         * The gradient channel range end.
+         */
         public Builder end(Double value) {
             this.end = value;
             return this;
         }
 
+        /**
+         * A vec4 factor for scale/scaleChannel.
+         */
         public Builder factor(Object value) {
             this.factor = value;
             return this;
         }
 
+        /**
+         * The maximum vec4 for randomize.
+         */
         public Builder max(Object value) {
             this.max = value;
             return this;
         }
 
+        /**
+         * The minimum vec4 for randomize.
+         */
         public Builder min(Object value) {
             this.min = value;
             return this;
         }
 
+        /**
+         * The named color operation for `apply`/`applyChannel`.
+         */
         public Builder op(String value) {
             this.op = value;
             return this;
         }
 
+        /**
+         * The `other` value.
+         */
         public Builder other(Color4 value) {
             this.other = value;
             return this;
         }
 
+        /**
+         * Whether gradients repeat.
+         */
         public Builder repeat(Boolean value) {
             this.repeat = value;
             return this;
         }
 
+        /**
+         * The randomization seed.
+         */
         public Builder seed(Long value) {
             this.seed = value;
             return this;
         }
 
+        /**
+         * The color space (`rgb`, `hsl`, `hsv`, `oklab`).
+         */
         public Builder space(String value) {
             this.space = value;
             return this;
         }
 
+        /**
+         * The gradient channel range start.
+         */
         public Builder start(Double value) {
             this.start = value;
             return this;
         }
 
+        /**
+         * Gradient stops.
+         */
         public Builder stops(List<ColorStopInput> value) {
             this.stops = value;
             return this;
         }
 
+        /**
+         * The gradient sample time.
+         */
         public Builder t(Double value) {
             this.t = value;
             return this;
         }
 
+        /**
+         * A numeric value (setComponent/fromSpace vector).
+         */
         public Builder value(Object value) {
             this.value = value;
             return this;
         }
 
+        /**
+         * The mixing/tint weight.
+         */
         public Builder weight(Double value) {
             this.weight = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public ColorOptions build() {
             return new ColorOptions(this);
         }

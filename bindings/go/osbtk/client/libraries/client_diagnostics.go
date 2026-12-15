@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Diagnostics is the clean high-level client.
@@ -13,10 +13,12 @@ type Diagnostics struct {
 	api *osbtk.DiagnosticsService
 }
 
+// NewDiagnostics creates a Diagnostics clean client.
 func NewDiagnostics(api *osbtk.DiagnosticsService) *Diagnostics {
 	return &Diagnostics{api: api}
 }
 
+// IsDiagnostics reports whether `value` is a `*Diagnostics` client.
 func IsDiagnostics(value any) bool {
 	_, ok := value.(*Diagnostics)
 	return ok

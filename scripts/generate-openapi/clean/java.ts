@@ -150,7 +150,10 @@ function emitJavaOptions(dir: string, contract: Contract): void {
           property: property.schema,
           required: property.required,
         });
-        return `${javaDoc(property.description, '    ')}    public final ${type} ${property.name};`;
+        return `${javaDoc(
+          property.description ?? `The \`${property.name}\` value.`,
+          '    '
+        )}    public final ${type} ${property.name};`;
       })
       .join('\n');
     const assignments = option.properties
@@ -173,7 +176,10 @@ function emitJavaOptions(dir: string, contract: Contract): void {
           property: property.schema,
           required: property.required,
         });
-        return `        public Builder ${property.name}(${type} value) {\n            this.${property.name} = value;\n            return this;\n        }`;
+        return `${javaDoc(
+          property.description ?? `The \`${property.name}\` value.`,
+          '        '
+        )}        public Builder ${property.name}(${type} value) {\n            this.${property.name} = value;\n            return this;\n        }`;
       })
       .join('\n\n');
     const required = option.properties
@@ -183,7 +189,9 @@ function emitJavaOptions(dir: string, contract: Contract): void {
           `            java.util.Objects.requireNonNull(${property.name}, "${property.name}");`
       )
       .join('\n');
-    const text = `package moe.tochi.osbtk.client;\n\n${imports.join('\n')}\n\n${javaDoc(option.description)}public final class ${option.name} {\n${fields}\n\n    private ${option.name}(Builder builder) {\n${assignments}\n    }\n\n    public static Builder builder() {\n        return new Builder();\n    }\n\n    public static final class Builder {\n${builderFields}\n\n${builderSetters}\n\n        public ${option.name} build() {\n${required ? `${required}\n` : ''}            return new ${option.name}(this);\n        }\n    }\n}\n`;
+    const text = `package moe.tochi.osbtk.client;\n\n${imports.join('\n')}\n\n${javaDoc(
+      option.description ?? `A \`${option.name}\` request.`
+    )}public final class ${option.name} {\n${fields}\n\n    private ${option.name}(Builder builder) {\n${assignments}\n    }\n\n    /**\n     * Creates a new builder for these options.\n     *\n     * @return a new builder\n     */\n    public static Builder builder() {\n        return new Builder();\n    }\n\n    /**\n     * Builder for {@link ${option.name}}.\n     */\n    public static final class Builder {\n${builderFields}\n\n${builderSetters}\n\n        /**\n         * Builds the options.\n         *\n         * @return the built options\n         */\n        public ${option.name} build() {\n${required ? `${required}\n` : ''}            return new ${option.name}(this);\n        }\n    }\n}\n`;
     writeFileSync(join(dir, `${option.name}.java`), text, 'utf8');
   }
 }
@@ -250,55 +258,67 @@ function javaSpriteExtras(): string {
   const scalar = (
     name: string,
     kind: string
-  ) => `    public void ${name}(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
+  ) => `${doc(`Adds a \`${kind}\` command using an easing and a value range.`)}
+    public void ${name}(Easing easing, Double startTime, Double endTime, Double start, Double end) throws ApiException {
         command("${kind}", startTime, endTime, easing, start, end);
     }
 
+${doc(`Adds a \`${kind}\` command with linear easing.`)}
     public void ${name}(Double startTime, Double endTime, Double start, Double end) throws ApiException {
         ${name}(Easing.NONE, startTime, endTime, start, end);
     }
 
+${doc(`Sets \`${kind}\` at a single time.`)}
     public void ${name}(Double time, Double value) throws ApiException {
         ${name}(Easing.NONE, time, time, value, value);
     }`;
   const vector = (
     name: string,
     kind: string
-  ) => `    public void ${name}(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
+  ) => `${doc(`Adds a \`${kind}\` command using an easing and a vector range.`)}
+    public void ${name}(Easing easing, Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
         command("${kind}", startTime, endTime, easing, start, end);
     }
 
+${doc(`Adds a \`${kind}\` command with linear easing.`)}
     public void ${name}(Double startTime, Double endTime, Vector2 start, Vector2 end) throws ApiException {
         ${name}(Easing.NONE, startTime, endTime, start, end);
     }
 
+${doc(`Sets \`${kind}\` at a single time.`)}
     public void ${name}(Double time, Vector2 value) throws ApiException {
         ${name}(Easing.NONE, time, time, value, value);
     }`;
   const color = (
     name: string,
     kind: string
-  ) => `    public void ${name}(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
+  ) => `${doc(`Adds a \`${kind}\` command using an easing and a color range.`)}
+    public void ${name}(Easing easing, Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
         command("${kind}", startTime, endTime, easing, start, end);
     }
 
+${doc(`Adds a \`${kind}\` command with linear easing.`)}
     public void ${name}(Double startTime, Double endTime, Color4 start, Color4 end) throws ApiException {
         ${name}(Easing.NONE, startTime, endTime, start, end);
     }
 
+${doc(`Sets \`${kind}\` at a single time.`)}
     public void ${name}(Double time, Color4 value) throws ApiException {
         ${name}(Easing.NONE, time, time, value, value);
     }`;
   const parameter = (
     name: string,
     parameter: string
-  ) => `    public void ${name}(Double startTime, Double endTime) throws ApiException {
+  ) => `${doc(`Adds a \`${parameter}\` parameter command.`)}
+    public void ${name}(Double startTime, Double endTime) throws ApiException {
         command("parameter", startTime, endTime, Easing.NONE, 1, 1, ParameterType.${parameter});
     }
 
+${doc(`Sets the \`${parameter}\` parameter at a single time.`)}
     public void ${name}(Double time) throws ApiException {
         ${name}(time, time);
     }`;
+  const doc = (summary: string) => `    /** ${summary} */`;
   return [
     scalar('moveX', 'moveX'),
     scalar('moveY', 'moveY'),
@@ -313,7 +333,8 @@ function javaSpriteExtras(): string {
     parameter('additive', 'ADDITIVE'),
     parameter('flipH', 'FLIP_HORIZONTAL'),
     parameter('flipV', 'FLIP_VERTICAL'),
-    `    public void parameter(Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
+    `${doc('Adds a `parameter` command with an explicit parameter kind.')}
+    public void parameter(Easing easing, Double startTime, Double endTime, ParameterType parameter) throws ApiException {
         command("parameter", startTime, endTime, easing, 1, 1, parameter);
     }`,
   ].join('\n\n');
@@ -458,13 +479,13 @@ function emitJava(contract: Contract): void {
       })
       .join('\n\n');
     const member = isLayer
-      ? `    private final LayerAPI api;\n    private final SpriteAPI sprites;\n    private final AnimationAPI animations;\n    private final SampleAPI samples;\n    private final int handle;\n\n    public Layer(LayerAPI api, SpriteAPI sprites, int handle) {\n        this(api, sprites, new AnimationAPI(api.getApiClient()), new SampleAPI(api.getApiClient()), handle);\n    }\n\n    public Layer(LayerAPI api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle) {\n        this.api = api;\n        this.sprites = sprites;\n        this.animations = animations;\n        this.samples = samples;\n        this.handle = handle;\n    }`
+      ? `    private final LayerAPI api;\n    private final SpriteAPI sprites;\n    private final AnimationAPI animations;\n    private final SampleAPI samples;\n    private final int handle;\n\n    /**\n     * Creates a layer client bound to a layer handle.\n     *\n     * @param api the layer API\n     * @param sprites the sprite API\n     * @param handle the layer handle\n     */\n    public Layer(LayerAPI api, SpriteAPI sprites, int handle) {\n        this(api, sprites, new AnimationAPI(api.getApiClient()), new SampleAPI(api.getApiClient()), handle);\n    }\n\n    /**\n     * Creates a layer client bound to a layer handle with explicit animation and sample APIs.\n     *\n     * @param api the layer API\n     * @param sprites the sprite API\n     * @param animations the animation API\n     * @param samples the sample API\n     * @param handle the layer handle\n     */\n    public Layer(LayerAPI api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle) {\n        this.api = api;\n        this.sprites = sprites;\n        this.animations = animations;\n        this.samples = samples;\n        this.handle = handle;\n    }`
       : isSample
-        ? `    private final SampleAPI api;\n    private final int layer;\n    private final int sample;\n\n    public Sample(SampleAPI api) {\n        this(api, 0, 0);\n    }\n\n    public Sample(SampleAPI api, int layer, int sample) {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
+        ? `    private final SampleAPI api;\n    private final int layer;\n    private final int sample;\n\n    /**\n     * Creates an unbound sample client.\n     *\n     * @param api the sample API\n     */\n    public Sample(SampleAPI api) {\n        this(api, 0, 0);\n    }\n\n    /**\n     * Creates a sample client bound to a layer/sample handle pair.\n     *\n     * @param api the sample API\n     * @param layer the layer handle\n     * @param sample the sample handle\n     */\n    public Sample(SampleAPI api, int layer, int sample) {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
         : bound
-          ? `    private final ${tag}API api;\n    private final int layer;\n    private final int sprite;\n\n    public ${tag}(${tag}API api, int layer, int sprite) {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
-          : `    private final ${tag}API api;\n\n    public ${tag}(${tag}API api) {\n        this.api = api;\n    }`;
-    const text = `package moe.tochi.osbtk.client.${section};\n\n${imports.join('\n')}\nimport java.util.List;\n\n${javaDoc(`The clean \`${tag}\` client.`)}public final class ${tag} {\n${member}\n\n    public static boolean instanceOf(Object value) {\n        return value instanceof ${tag};\n    }\n\n${methods}${tag === 'Sprite' ? `\n\n${javaSpriteExtras()}` : ''}\n}\n`;
+          ? `    private final ${tag}API api;\n    private final int layer;\n    private final int sprite;\n\n    /**\n     * Creates a ${tag} client bound to a layer/sprite handle pair.\n     *\n     * @param api the ${tag} API\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     */\n    public ${tag}(${tag}API api, int layer, int sprite) {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
+          : `    private final ${tag}API api;\n\n    /**\n     * Creates a ${tag} clean client.\n     *\n     * @param api the ${tag} API\n     */\n    public ${tag}(${tag}API api) {\n        this.api = api;\n    }`;
+    const text = `package moe.tochi.osbtk.client.${section};\n\n${imports.join('\n')}\nimport java.util.List;\n\n${javaDoc(`The clean \`${tag}\` client.`)}public final class ${tag} {\n${member}\n\n    /**\n     * Whether \`value\` is a \`${tag}\` client.\n     *\n     * @param value the value to test\n     * @return true when the value is a \`${tag}\` client\n     */\n    public static boolean instanceOf(Object value) {\n        return value instanceof ${tag};\n    }\n\n${methods}${tag === 'Sprite' ? `\n\n${javaSpriteExtras()}` : ''}\n}\n`;
     writeFileSync(join(outDir, `${tag}.java`), text, 'utf8');
   }
 }

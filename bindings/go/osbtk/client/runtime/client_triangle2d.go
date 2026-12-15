@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Triangle2d is the clean high-level client.
@@ -13,10 +13,12 @@ type Triangle2d struct {
 	api *osbtk.Triangle2dService
 }
 
+// NewTriangle2d creates a Triangle2d clean client.
 func NewTriangle2d(api *osbtk.Triangle2dService) *Triangle2d {
 	return &Triangle2d{api: api}
 }
 
+// IsTriangle2d reports whether `value` is a `*Triangle2d` client.
 func IsTriangle2d(value any) bool {
 	_, ok := value.(*Triangle2d)
 	return ok

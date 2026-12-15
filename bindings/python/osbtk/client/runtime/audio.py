@@ -15,10 +15,12 @@ class Audio:
     """The clean `Audio` client."""
 
     def __init__(self, api: AudioAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Audio` client."""
         return isinstance(value, Audio)
 
     def audio_duration(self) -> float:

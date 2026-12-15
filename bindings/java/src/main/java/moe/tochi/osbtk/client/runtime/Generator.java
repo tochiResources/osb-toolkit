@@ -76,10 +76,21 @@ import java.util.List;
 public final class Generator {
     private final GeneratorAPI api;
 
+    /**
+     * Creates a Generator clean client.
+     *
+     * @param api the Generator API
+     */
     public Generator(GeneratorAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Generator` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Generator` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Generator;
     }

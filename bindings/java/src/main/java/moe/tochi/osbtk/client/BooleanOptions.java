@@ -27,30 +27,52 @@ public final class BooleanOptions {
         this.subject = builder.subject;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link BooleanOptions}.
+     */
     public static final class Builder {
         private List<Vector2> clip;
         private BooleanOperation operation;
         private List<Vector2> subject;
 
+        /**
+         * The clip polygon.
+         */
         public Builder clip(List<Vector2> value) {
             this.clip = value;
             return this;
         }
 
+        /**
+         * The operation to apply.
+         */
         public Builder operation(BooleanOperation value) {
             this.operation = value;
             return this;
         }
 
+        /**
+         * The subject polygon.
+         */
         public Builder subject(List<Vector2> value) {
             this.subject = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public BooleanOptions build() {
             java.util.Objects.requireNonNull(clip, "clip");
             java.util.Objects.requireNonNull(operation, "operation");

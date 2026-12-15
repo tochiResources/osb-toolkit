@@ -2,11 +2,11 @@ package runtime
 
 import (
 	"context"
-	"fmt"
 	"net/http"
+	"fmt"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Helpers is the clean high-level client.
@@ -14,10 +14,12 @@ type Helpers struct {
 	api *osbtk.HelpersService
 }
 
+// NewHelpers creates a Helpers clean client.
 func NewHelpers(api *osbtk.HelpersService) *Helpers {
 	return &Helpers{api: api}
 }
 
+// IsHelpers reports whether `value` is a `*Helpers` client.
 func IsHelpers(value any) bool {
 	_, ok := value.(*Helpers)
 	return ok

@@ -24,10 +24,21 @@ import java.util.List;
 public final class Core {
     private final CoreAPI api;
 
+    /**
+     * Creates a Core clean client.
+     *
+     * @param api the Core API
+     */
     public Core(CoreAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Core` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Core` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Core;
     }

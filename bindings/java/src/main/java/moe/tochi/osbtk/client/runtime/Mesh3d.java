@@ -13,10 +13,21 @@ import java.util.List;
 public final class Mesh3d {
     private final Mesh3dAPI api;
 
+    /**
+     * Creates a Mesh3d clean client.
+     *
+     * @param api the Mesh3d API
+     */
     public Mesh3d(Mesh3dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Mesh3d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Mesh3d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Mesh3d;
     }

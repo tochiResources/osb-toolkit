@@ -15,18 +15,34 @@ public final class BeatmapNameOptions {
         this.name = builder.name;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link BeatmapNameOptions}.
+     */
     public static final class Builder {
         private String name;
 
+        /**
+         * The beatmap difficulty name (`version`).
+         */
         public Builder name(String value) {
             this.name = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public BeatmapNameOptions build() {
             java.util.Objects.requireNonNull(name, "name");
             return new BeatmapNameOptions(this);

@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Timeline is the clean high-level client.
@@ -13,10 +13,12 @@ type Timeline struct {
 	api *osbtk.TimelineService
 }
 
+// NewTimeline creates a Timeline clean client.
 func NewTimeline(api *osbtk.TimelineService) *Timeline {
 	return &Timeline{api: api}
 }
 
+// IsTimeline reports whether `value` is a `*Timeline` client.
 func IsTimeline(value any) bool {
 	_, ok := value.(*Timeline)
 	return ok

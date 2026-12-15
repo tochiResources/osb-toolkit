@@ -14,10 +14,21 @@ import java.util.List;
 public final class Sprite2d {
     private final Sprite2dAPI api;
 
+    /**
+     * Creates a Sprite2d clean client.
+     *
+     * @param api the Sprite2d API
+     */
     public Sprite2d(Sprite2dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Sprite2d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Sprite2d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Sprite2d;
     }

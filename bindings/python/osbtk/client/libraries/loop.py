@@ -13,10 +13,12 @@ class Loop:
     """The clean `Loop` client."""
 
     def __init__(self, api: LoopAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Loop` client."""
         return isinstance(value, Loop)
 
     @overload

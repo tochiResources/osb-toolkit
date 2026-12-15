@@ -12,10 +12,12 @@ class Timeline:
     """The clean `Timeline` client."""
 
     def __init__(self, api: TimelineAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Timeline` client."""
         return isinstance(value, Timeline)
 
     @overload

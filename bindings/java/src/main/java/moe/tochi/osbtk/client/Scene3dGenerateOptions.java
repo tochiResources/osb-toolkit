@@ -16,18 +16,34 @@ public final class Scene3dGenerateOptions {
         this.input = builder.input;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link Scene3dGenerateOptions}.
+     */
     public static final class Builder {
         private Scene3dInput input;
 
+        /**
+         * The 3D scene.
+         */
         public Builder input(Scene3dInput value) {
             this.input = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public Scene3dGenerateOptions build() {
             java.util.Objects.requireNonNull(input, "input");
             return new Scene3dGenerateOptions(this);

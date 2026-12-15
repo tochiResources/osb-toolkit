@@ -16,10 +16,21 @@ import java.util.List;
 public final class Color {
     private final ColorAPI api;
 
+    /**
+     * Creates a Color clean client.
+     *
+     * @param api the Color API
+     */
     public Color(ColorAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Color` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Color` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Color;
     }

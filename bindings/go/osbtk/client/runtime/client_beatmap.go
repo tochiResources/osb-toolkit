@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Beatmap is the clean high-level client.
@@ -13,10 +13,12 @@ type Beatmap struct {
 	api *osbtk.BeatmapService
 }
 
+// NewBeatmap creates a Beatmap clean client.
 func NewBeatmap(api *osbtk.BeatmapService) *Beatmap {
 	return &Beatmap{api: api}
 }
 
+// IsBeatmap reports whether `value` is a `*Beatmap` client.
 func IsBeatmap(value any) bool {
 	_, ok := value.(*Beatmap)
 	return ok

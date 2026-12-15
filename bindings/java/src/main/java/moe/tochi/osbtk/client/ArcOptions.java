@@ -36,10 +36,18 @@ public final class ArcOptions {
         this.sweepAngle = builder.sweepAngle;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link ArcOptions}.
+     */
     public static final class Builder {
         private Vector2 center;
         private Integer count;
@@ -47,31 +55,51 @@ public final class ArcOptions {
         private Double startAngle;
         private Double sweepAngle;
 
+        /**
+         * The arc centre.
+         */
         public Builder center(Vector2 value) {
             this.center = value;
             return this;
         }
 
+        /**
+         * The number of points (default `64`).
+         */
         public Builder count(Integer value) {
             this.count = value;
             return this;
         }
 
+        /**
+         * The radius.
+         */
         public Builder radius(Double value) {
             this.radius = value;
             return this;
         }
 
+        /**
+         * The start angle in degrees.
+         */
         public Builder startAngle(Double value) {
             this.startAngle = value;
             return this;
         }
 
+        /**
+         * The sweep angle in degrees.
+         */
         public Builder sweepAngle(Double value) {
             this.sweepAngle = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public ArcOptions build() {
             java.util.Objects.requireNonNull(center, "center");
             java.util.Objects.requireNonNull(radius, "radius");

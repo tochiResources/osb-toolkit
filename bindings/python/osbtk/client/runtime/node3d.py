@@ -16,10 +16,12 @@ class Node3d:
     """The clean `Node3d` client."""
 
     def __init__(self, api: Node3dAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Node3d` client."""
         return isinstance(value, Node3d)
 
     @overload

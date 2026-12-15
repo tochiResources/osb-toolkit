@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Sprite3d is the clean high-level client.
@@ -13,10 +13,12 @@ type Sprite3d struct {
 	api *osbtk.Sprite3dService
 }
 
+// NewSprite3d creates a Sprite3d clean client.
 func NewSprite3d(api *osbtk.Sprite3dService) *Sprite3d {
 	return &Sprite3d{api: api}
 }
 
+// IsSprite3d reports whether `value` is a `*Sprite3d` client.
 func IsSprite3d(value any) bool {
 	_, ok := value.(*Sprite3d)
 	return ok

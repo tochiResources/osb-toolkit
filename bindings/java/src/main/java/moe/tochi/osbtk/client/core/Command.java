@@ -17,10 +17,21 @@ import java.util.List;
 public final class Command {
     private final CommandAPI api;
 
+    /**
+     * Creates a Command clean client.
+     *
+     * @param api the Command API
+     */
     public Command(CommandAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Command` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Command` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Command;
     }

@@ -23,10 +23,21 @@ import java.util.List;
 public final class Object3d {
     private final Object3dAPI api;
 
+    /**
+     * Creates a Object3d clean client.
+     *
+     * @param api the Object3d API
+     */
     public Object3d(Object3dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Object3d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Object3d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Object3d;
     }

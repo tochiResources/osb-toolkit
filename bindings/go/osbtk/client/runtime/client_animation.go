@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
 // Animation is the handle-bound clean client.
@@ -15,10 +15,12 @@ type Animation struct {
 	sprite int32
 }
 
+// NewAnimation creates a Animation client bound to a layer/sprite handle pair.
 func NewAnimation(api *osbtk.AnimationService, layer int32, sprite int32) *Animation {
 	return &Animation{api: api, layer: layer, sprite: sprite}
 }
 
+// IsAnimation reports whether `value` is a `*Animation` client.
 func IsAnimation(value any) bool {
 	_, ok := value.(*Animation)
 	return ok

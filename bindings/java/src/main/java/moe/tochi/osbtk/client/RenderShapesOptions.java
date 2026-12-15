@@ -42,10 +42,18 @@ public final class RenderShapesOptions {
         this.width = builder.width;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link RenderShapesOptions}.
+     */
     public static final class Builder {
         private RgbaColor background;
         private Integer height;
@@ -54,36 +62,59 @@ public final class RenderShapesOptions {
         private Integer supersample;
         private Integer width;
 
+        /**
+         * The `background` value.
+         */
         public Builder background(RgbaColor value) {
             this.background = value;
             return this;
         }
 
+        /**
+         * The canvas height in pixels.
+         */
         public Builder height(Integer value) {
             this.height = value;
             return this;
         }
 
+        /**
+         * The output file path (its extension selects the format).
+         */
         public Builder output(String value) {
             this.output = value;
             return this;
         }
 
+        /**
+         * The shapes to draw, in order.
+         */
         public Builder shapes(List<Shape> value) {
             this.shapes = value;
             return this;
         }
 
+        /**
+         * Render at `n`x and downsample for anti-aliasing (default `1`).
+         */
         public Builder supersample(Integer value) {
             this.supersample = value;
             return this;
         }
 
+        /**
+         * The canvas width in pixels.
+         */
         public Builder width(Integer value) {
             this.width = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public RenderShapesOptions build() {
             java.util.Objects.requireNonNull(height, "height");
             java.util.Objects.requireNonNull(output, "output");

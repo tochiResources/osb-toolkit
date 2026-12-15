@@ -148,10 +148,18 @@ public final class CommandHelperOptions {
         this.y2 = builder.y2;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link CommandHelperOptions}.
+     */
     public static final class Builder {
         private Double anchor;
         private Double at;
@@ -181,141 +189,227 @@ public final class CommandHelperOptions {
         private Double y1;
         private Double y2;
 
+        /**
+         * The scaling anchor time.
+         */
         public Builder anchor(Double value) {
             this.anchor = value;
             return this;
         }
 
+        /**
+         * The split time.
+         */
         public Builder at(Double value) {
             this.at = value;
             return this;
         }
 
+        /**
+         * The alignment beat duration.
+         */
         public Builder beat(Double value) {
             this.beat = value;
             return this;
         }
 
+        /**
+         * The input commands.
+         */
         public Builder commands(List<StoryboardCommand> value) {
             this.commands = value;
             return this;
         }
 
+        /**
+         * The duplication count.
+         */
         public Builder count(Integer value) {
             this.count = value;
             return this;
         }
 
+        /**
+         * The shift delta.
+         */
         public Builder delta(Double value) {
             this.delta = value;
             return this;
         }
 
+        /**
+         * The `easing` value.
+         */
         public Builder easing(Easing value) {
             this.easing = value;
             return this;
         }
 
+        /**
+         * The range end time.
+         */
         public Builder end(Double value) {
             this.end = value;
             return this;
         }
 
+        /**
+         * The scaling factor.
+         */
         public Builder factor(Double value) {
             this.factor = value;
             return this;
         }
 
+        /**
+         * The `kind` value.
+         */
         public Builder kind(StoryboardCommandKind value) {
             this.kind = value;
             return this;
         }
 
+        /**
+         * The randomization maximum.
+         */
         public Builder max(Double value) {
             this.max = value;
             return this;
         }
 
+        /**
+         * The randomization minimum.
+         */
         public Builder min(Double value) {
             this.min = value;
             return this;
         }
 
+        /**
+         * The flatten mode.
+         */
         public Builder mode(String value) {
             this.mode = value;
             return this;
         }
 
+        /**
+         * The duplication time offset.
+         */
         public Builder offset(Double value) {
             this.offset = value;
             return this;
         }
 
+        /**
+         * The easing sample count.
+         */
         public Builder samples(Integer value) {
             this.samples = value;
             return this;
         }
 
+        /**
+         * The randomization seed.
+         */
         public Builder seed(Long value) {
             this.seed = value;
             return this;
         }
 
+        /**
+         * The range start time.
+         */
         public Builder start(Double value) {
             this.start = value;
             return this;
         }
 
+        /**
+         * The alignment subdivision.
+         */
         public Builder subdivision(Integer value) {
             this.subdivision = value;
             return this;
         }
 
+        /**
+         * The quantize time step.
+         */
         public Builder timeStep(Double value) {
             this.timeStep = value;
             return this;
         }
 
+        /**
+         * The merge tolerance.
+         */
         public Builder tolerance(Double value) {
             this.tolerance = value;
             return this;
         }
 
+        /**
+         * The value offset for mapCommands.
+         */
         public Builder valueOffset(Double value) {
             this.valueOffset = value;
             return this;
         }
 
+        /**
+         * The value scale for mapCommands.
+         */
         public Builder valueScale(Double value) {
             this.valueScale = value;
             return this;
         }
 
+        /**
+         * The alignment/quantize value step.
+         */
         public Builder valueStep(Double value) {
             this.valueStep = value;
             return this;
         }
 
+        /**
+         * The cubic-bezier x1 control point.
+         */
         public Builder x1(Double value) {
             this.x1 = value;
             return this;
         }
 
+        /**
+         * The cubic-bezier x2 control point.
+         */
         public Builder x2(Double value) {
             this.x2 = value;
             return this;
         }
 
+        /**
+         * The cubic-bezier y1 control point.
+         */
         public Builder y1(Double value) {
             this.y1 = value;
             return this;
         }
 
+        /**
+         * The cubic-bezier y2 control point.
+         */
         public Builder y2(Double value) {
             this.y2 = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public CommandHelperOptions build() {
             java.util.Objects.requireNonNull(commands, "commands");
             return new CommandHelperOptions(this);

@@ -14,10 +14,12 @@ class Orientation:
     """The clean `Orientation` client."""
 
     def __init__(self, api: OrientationAPI) -> None:
+        """Binds this client to its generated API client."""
         self._api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Orientation` client."""
         return isinstance(value, Orientation)
 
     @overload

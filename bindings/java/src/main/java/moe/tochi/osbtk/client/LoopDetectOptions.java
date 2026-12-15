@@ -31,36 +31,61 @@ public final class LoopDetectOptions {
         this.tolerance = builder.tolerance;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link LoopDetectOptions}.
+     */
     public static final class Builder {
         private Double maxPeriod;
         private Double minPeriod;
         private List<LoopSampleInput> samples;
         private Double tolerance;
 
+        /**
+         * Maximum candidate period.
+         */
         public Builder maxPeriod(Double value) {
             this.maxPeriod = value;
             return this;
         }
 
+        /**
+         * Minimum candidate period.
+         */
         public Builder minPeriod(Double value) {
             this.minPeriod = value;
             return this;
         }
 
+        /**
+         * The sampled signal.
+         */
         public Builder samples(List<LoopSampleInput> value) {
             this.samples = value;
             return this;
         }
 
+        /**
+         * Maximum allowed mismatch.
+         */
         public Builder tolerance(Double value) {
             this.tolerance = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public LoopDetectOptions build() {
             java.util.Objects.requireNonNull(maxPeriod, "maxPeriod");
             java.util.Objects.requireNonNull(minPeriod, "minPeriod");

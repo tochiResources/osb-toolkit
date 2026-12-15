@@ -21,24 +21,43 @@ public final class Object3dRotationFlipOptions {
         this.state = builder.state;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link Object3dRotationFlipOptions}.
+     */
     public static final class Builder {
         private Boolean flip;
         private Object3dState state;
 
+        /**
+         * Whether to negate the rotation.
+         */
         public Builder flip(Boolean value) {
             this.flip = value;
             return this;
         }
 
+        /**
+         * The state to update.
+         */
         public Builder state(Object3dState value) {
             this.state = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public Object3dRotationFlipOptions build() {
             java.util.Objects.requireNonNull(state, "state");
             return new Object3dRotationFlipOptions(this);

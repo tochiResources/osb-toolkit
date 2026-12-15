@@ -19,10 +19,21 @@ import java.util.List;
 public final class Node2d {
     private final Node2dAPI api;
 
+    /**
+     * Creates a Node2d clean client.
+     *
+     * @param api the Node2d API
+     */
     public Node2d(Node2dAPI api) {
         this.api = api;
     }
 
+    /**
+     * Whether `value` is a `Node2d` client.
+     *
+     * @param value the value to test
+     * @return true when the value is a `Node2d` client
+     */
     public static boolean instanceOf(Object value) {
         return value instanceof Node2d;
     }

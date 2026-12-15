@@ -16,11 +16,13 @@ class Animation(Sprite):
     """The clean `Animation` client."""
 
     def __init__(self, api: AnimationAPI, sprites: SpriteAPI, layer: int, sprite: int) -> None:
+        """Binds this client to an animation handle."""
         super().__init__(sprites, layer, sprite)
         self._animation_api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
+        """Whether `value` is a `Animation` client."""
         return isinstance(value, Animation)
 
     def end_time(self) -> float:

@@ -22,24 +22,43 @@ public final class Scene2dAddChildOptions {
         this.scene = builder.scene;
     }
 
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
     public static Builder builder() {
         return new Builder();
     }
 
+    /**
+     * Builder for {@link Scene2dAddChildOptions}.
+     */
     public static final class Builder {
         private Node2dInput child;
         private Scene2dInput scene;
 
+        /**
+         * The node to append.
+         */
         public Builder child(Node2dInput value) {
             this.child = value;
             return this;
         }
 
+        /**
+         * The scene to update.
+         */
         public Builder scene(Scene2dInput value) {
             this.scene = value;
             return this;
         }
 
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
         public Scene2dAddChildOptions build() {
             java.util.Objects.requireNonNull(child, "child");
             java.util.Objects.requireNonNull(scene, "scene");
