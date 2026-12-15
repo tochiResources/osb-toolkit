@@ -43,9 +43,6 @@ impl Runtime {
     pub fn exec(&mut self, request_json: &str) -> String {
         runtime_exec(&mut self.inner, request_json)
     }
-
-    /// Releases the runtime. Consumes the handle so it cannot be used again.
-    pub fn dispose(self) {}
 }
 
 // -- File operations (osb-io / osb-io-wasm) --------------------------------

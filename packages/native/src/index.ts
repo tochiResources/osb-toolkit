@@ -221,6 +221,6 @@ export class Runtime implements Disposable {
       return;
     }
     this.disposed = true;
-    this.inner.dispose();
+    this.inner.free();
   }
 }
