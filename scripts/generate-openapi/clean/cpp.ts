@@ -18,6 +18,49 @@ const cppCleanTags = [
   'Core',
   'Curve',
   'Parsing',
+  'Keyframe',
+  'Timeline',
+  'Color',
+  'Command',
+  'Origin',
+  'Easing',
+  'Audio',
+  'Beatmap',
+  'Camera2d',
+  'Camera3d',
+  'ControlPoint',
+  'Diagnostics',
+  'Optimize',
+  'Image',
+  'ImageGen',
+  'Media',
+  'Loop',
+  'Orientation',
+  'Procedural',
+  'Subdivision',
+  'Text',
+  'Scene2d',
+  'Scene3d',
+  'Line2d',
+  'Line3d',
+  'Mesh2d',
+  'Mesh3d',
+  'Node2d',
+  'Node3d',
+  'Object2d',
+  'Object3d',
+  'Sprite2d',
+  'Sprite3d',
+  'Triangle2d',
+  'Triangle3d',
+  'Helpers',
+] as const;
+
+/** The tags whose original hand-written C++ clean clients wrapped `osbtk_sdk.hpp`. */
+const cppLegacyCleanTags = new Set([
+  'Core',
+  'Curve',
+  'Parsing',
   'Audio',
   'Diagnostics',
   'Optimize',
@@ -27,10 +70,10 @@ const cppCleanTags = [
   'Scene2d',
   'Scene3d',
   'Helpers',
-] as const;
+]);
 
 /** The handle-bound runtime tags; their clients are bound to a `Runtime`. */
-const cppRuntimeTags = ['Generator', 'Layer', 'Sprite'] as const;
+const cppRuntimeTags = ['Generator', 'Layer', 'Sprite', 'Animation', 'Sample'] as const;
 
 /** The C++ member order inside each `<X>Options` struct. */
 const fieldOrder: Record<string, string[]> = {
@@ -380,7 +423,53 @@ const typedOrder: Record<string, string[]> = {
 /** Models the hand-written C++ SDK already provides. */
 const sdkModels = new Set(['Vector2', 'Vector3', 'Vector4', 'Color4']);
 
-type TypedKind = 'string' | 'int' | 'double' | 'bool' | 'model' | 'vector' | 'raw';
+/** C++ keywords that cannot be used as method/field identifiers. */
+const CPC_RESERVED = new Set([
+  'alignas', 'alignof', 'and', 'and_eq', 'asm', 'auto', 'bitand', 'bitor', 'bool', 'break',
+  'case', 'catch', 'char', 'char8_t', 'char16_t', 'char32_t', 'class', 'compl', 'concept',
+  'const', 'consteval', 'constexpr', 'constinit', 'const_cast', 'continue', 'co_await',
+  'co_return', 'co_yield', 'decltype', 'default', 'delete', 'do', 'double', 'dynamic_cast',
+  'else', 'enum', 'explicit', 'export', 'extern', 'false', 'float', 'for', 'friend', 'goto',
+  'if', 'inline', 'int', 'long', 'mutable', 'namespace', 'new', 'noexcept', 'not', 'not_eq',
+  'nullptr', 'operator', 'or', 'or_eq', 'private', 'protected', 'public', 'register',
+  'reinterpret_cast', 'requires', 'return', 'short', 'signed', 'sizeof', 'static',
+  'static_assert', 'static_cast', 'struct', 'switch', 'template', 'this', 'thread_local',
+  'throw', 'true', 'try', 'typedef', 'typeid', 'typename', 'union', 'unsigned', 'using',
+  'virtual', 'void', 'volatile', 'wchar_t', 'while', 'xor', 'xor_eq',
+]);
+
+function cppIdentifier(name: string): string {
+  return CPC_RESERVED.has(name) ? `${name}_` : name;
+}
+
+/** Generated model names that collide with clean client class names. */
+const cppModelAliases = new Map([
+  ['Beatmap', 'BeatmapModel'],
+  ['ControlPoint', 'ControlPointModel'],
+]);
+
+function cppModelName(name: string): string {
+  return cppModelAliases.get(name) ?? name;
+}
+
+/** Enums the hand-written C++ SDK already provides together with `to_string`. */
+const sdkEnums = new Set([
+  'OsbOrigin',
+  'OsbLoopType',
+  'OsbLayer',
+  'CurveKind',
+  'BooleanOperation',
+]);
+
+type TypedKind =
+  | 'string'
+  | 'int'
+  | 'double'
+  | 'bool'
+  | 'enum'
+  | 'model'
+  | 'vector'
+  | 'raw';
 
 interface TypedType {
   base: string;
@@ -403,10 +492,11 @@ function typedType(schema: any, contract: Contract): TypedType {
   const inner = schema?.oneOf?.find((part: any) => part.type !== 'null') ?? schema ?? {};
   if (inner.$ref) {
     const name = refName(inner)!;
+    if (sdkEnums.has(name)) return { base: `sdk::${name}`, kind: 'enum', model: name };
     if (sdkModels.has(name)) return { base: `sdk::${name}`, kind: 'model', model: name };
     const target = contract.schemas[name];
     if (target && target.type !== 'object') return { base: 'std::string', kind: 'string' };
-    return { base: name, kind: 'model', model: name };
+    return { base: cppModelName(name), kind: 'model', model: name };
   }
   const types = Array.isArray(inner.type)
     ? inner.type.filter((type: string) => type !== 'null')
@@ -482,6 +572,7 @@ function typedDefault(field: TypedField): string {
       return '0.0';
     case 'bool':
       return 'false';
+    case 'enum':
     case 'vector':
     case 'model':
       return '{}';
@@ -500,6 +591,8 @@ function encodeValue(value: TypedType, expression: string): string {
       return `sdk::detail::number(${expression})`;
     case 'bool':
       return `(${expression} ? "true" : "false")`;
+    case 'enum':
+      return `sdk::detail::quote(sdk::to_string(${expression}))`;
     case 'model':
       return value.model === 'Vector2' ? `detail::vec(${expression})` : `json(${expression})`;
     case 'vector':
@@ -521,13 +614,89 @@ function emitSerializer(name: string, fields: TypedField[], fn = 'json'): string
     '    };',
   ];
   for (const field of fields) {
+    const name = cppIdentifier(field.name);
     const expression = field.optional
-      ? encodeValue(field.value, `*value.${field.name}`)
-      : encodeValue(field.value, `value.${field.name}`);
+      ? encodeValue(field.value, `*value.${name}`)
+      : encodeValue(field.value, `value.${name}`);
     if (field.optional) {
-      lines.push(`    if (value.${field.name}) add("${field.key}", ${expression});`);
+      lines.push(`    if (value.${name}) add("${field.key}", ${expression});`);
     } else {
       lines.push(`    add("${field.key}", ${expression});`);
+    }
+  }
+  lines.push('    body += "}";', '    return body;', '}');
+  return lines.join('\n');
+}
+
+function snakeToCamel(name: string): string {
+  return name.replace(/_([a-z0-9])/g, (_, char: string) => char.toUpperCase());
+}
+
+function legacyFieldKey(option: OptionModel, fieldName: string): { key: string; required: boolean } {
+  const base = fieldName.replace(/_json$/, '');
+  const property = option.properties.find(candidate => snake(candidate.name) === base);
+  return {
+    key: property?.name ?? snakeToCamel(base),
+    required: property?.required ?? true,
+  };
+}
+
+function encodeLegacyValue(type: string, expression: string, raw: boolean): string {
+  if (type.startsWith('std::optional<') && type.endsWith('>')) {
+    return encodeLegacyValue(type.slice('std::optional<'.length, -1), `*${expression}`, raw);
+  }
+  if (type === 'std::string') {
+    return raw ? expression : `sdk::detail::quote(${expression})`;
+  }
+  if (type === 'int') return `std::to_string(${expression})`;
+  if (type === 'double') return `sdk::detail::number(${expression})`;
+  if (type === 'bool') return `(${expression} ? "true" : "false")`;
+  if (type === 'sdk::Vector2') return `detail::vec(${expression})`;
+  if (type === 'sdk::CurveSpec') return `detail::curve_spec(${expression})`;
+  if (type === 'sdk::Box2') return `detail::box2(${expression})`;
+  if (
+    type === 'sdk::OsbOrigin' ||
+    type === 'sdk::OsbLoopType' ||
+    type === 'sdk::OsbLayer' ||
+    type === 'sdk::CurveKind' ||
+    type === 'sdk::BooleanOperation'
+  ) {
+    return `sdk::detail::quote(sdk::to_string(${expression}))`;
+  }
+  if (type.startsWith('std::vector<') && type.endsWith('>')) {
+    const item = type.slice('std::vector<'.length, -1);
+    return `detail::array_json(${expression}, [](const ${item}& item) { return ${encodeLegacyValue(
+      item,
+      'item',
+      false
+    )}; })`;
+  }
+  throw new Error(`clean (cpp): cannot serialize legacy field type ${type}`);
+}
+
+function emitLegacySerializer(option: OptionModel, fields: CppField[]): string {
+  const lines = [
+    `inline std::string request_json(const ${option.name}& value) {`,
+    '    std::string body = "{";',
+    '    bool first = true;',
+    '    const auto add = [&](const char* key, const std::string& encoded) {',
+    '        if (!first) body += ",";',
+    '        first = false;',
+    '        body += "\\"" + std::string(key) + "\\":" + encoded;',
+    '    };',
+  ];
+  for (const field of fields) {
+    const { key, required } = legacyFieldKey(option, field.name);
+    const name = cppIdentifier(field.name);
+    const optional = field.type.startsWith('std::optional<');
+    const raw = field.name.endsWith('_json') || field.name === 'input_json';
+    const expression = encodeLegacyValue(field.type, `value.${name}`, raw);
+    if (optional) {
+      lines.push(`    if (value.${name}) add("${key}", ${expression});`);
+    } else if (!required && field.type === 'std::string') {
+      lines.push(`    if (!value.${name}.empty()) add("${key}", ${expression});`);
+    } else {
+      lines.push(`    add("${key}", ${expression});`);
     }
   }
   lines.push('    body += "}";', '    return body;', '}');
@@ -575,19 +744,41 @@ function collectModels(contract: Contract, options: OptionModel[]): string[] {
   return order;
 }
 
+function stringEnumDefault(contract: Contract, property: any): string | undefined {
+  const inner = property?.oneOf?.find((part: any) => part.type !== 'null') ?? property;
+  const name = refName(inner);
+  const target = name ? contract.schemas[name] : inner;
+  if (!target || target.type !== 'string' || !Array.isArray(target.enum)) return undefined;
+  const value = target.enum.includes('None') ? 'None' : target.enum[0];
+  return JSON.stringify(value);
+}
+
 function emitModelStruct(name: string, contract: Contract): string {
   const schema = contract.schemas[name] ?? {};
   const fields = schemaFields(name, contract)
     .map(field => {
       const doc = field.doc ? `    /// ${oneLine(field.doc)}\n` : '';
-      const value = typedDefault(field) ? ` = ${typedDefault(field)}` : '';
-      return `${doc}    ${field.type} ${field.name}${value};`;
+      let fallback = typedDefault(field);
+      if (!field.optional && field.type === 'std::string') {
+        const enumDefault = stringEnumDefault(contract, schema.properties?.[field.key]);
+        if (enumDefault !== undefined) fallback = enumDefault;
+      }
+      if (name === 'ControlPoint' && field.name === 'sample_set') fallback = '"None"';
+      if (name === 'ControlPoint' && field.name === 'speed_multiplier') fallback = '1.0';
+      const value = fallback ? ` = ${fallback}` : '';
+      return `${doc}    ${field.type} ${cppIdentifier(field.name)}${value};`;
     })
     .join('\n');
   const doc = schema.description
     ? `/// ${oneLine(schema.description)}\n`
     : `/// A \`${name}\` value.\n`;
-  return `${doc}struct ${name} {\n${fields}\n};`;
+  let extra = '';
+  if (name === 'ControlPoint') {
+    extra = `\n\n    ControlPointModel() = default;\n    ControlPointModel(const sdk::ControlPoint& source) {\n        beat_duration = source.beat_duration;\n        bpm = source.bpm;\n        time = source.time;\n        timing_change = source.timing_change;\n    }`;
+  } else if (name === 'Beatmap') {
+    extra = `\n\n    BeatmapModel() = default;\n    BeatmapModel(const sdk::Beatmap& source) {\n        approach_rate = source.approach_rate;\n        artist = source.artist;\n        audio_filename = source.audio_filename;\n        circle_size = source.circle_size;\n        title = source.title;\n        version = source.version;\n        for (const sdk::ControlPoint& point : source.timing_points) timing_points.emplace_back(point);\n        for (const sdk::HitObject& source_object : source.hit_objects) {\n            HitObject object;\n            object.start_time = source_object.start_time;\n            object.end_time = source_object.end_time;\n            object.x = source_object.x;\n            object.y = source_object.y;\n            switch (source_object.kind) {\n                case sdk::HitObjectKind::Slider: object.kind = "Slider"; break;\n                case sdk::HitObjectKind::Spinner: object.kind = "Spinner"; break;\n                case sdk::HitObjectKind::Hold: object.kind = "Hold"; break;\n                default: object.kind = "Circle"; break;\n            }\n            hit_objects.push_back(object);\n        }\n    }`;
+  }
+  return `${doc}struct ${cppModelName(name)} {\n${fields}${extra}\n};`;
 }
 
 function oneLine(text: string): string {
@@ -607,8 +798,7 @@ function cppClassName(tag: string): string {
 }
 
 function cppFieldName(tag: string): string {
-  if (tag === 'ImageGen') return 'image_gen';
-  return tag.toLowerCase();
+  return snake(tag);
 }
 
 function cppType(property: OptionProperty): string {
@@ -699,20 +889,32 @@ function cppFields(source: string, contract: Contract): CppField[] {
   });
 }
 
-function emitOptions(option: OptionModel, contract: Contract): string {
-  const fields = typedSources.has(option.source)
-    ? typedFields(option, contract).map(field => ({
-        name: field.name,
-        type: field.type,
-        default: typedDefault(field),
-        doc: field.doc,
-      }))
+function emitOptions(
+  option: OptionModel,
+  contract: Contract,
+  useTypedSources: Set<string>
+): string {
+  const schema = contract.schemas[option.source] ?? {};
+  const fields = useTypedSources.has(option.source)
+    ? typedFields(option, contract).map(field => {
+        let fallback = typedDefault(field);
+        if (!field.optional && field.type === 'std::string') {
+          const enumDefault = stringEnumDefault(contract, schema.properties?.[field.key]);
+          if (enumDefault !== undefined) fallback = enumDefault;
+        }
+        return {
+          name: field.name,
+          type: field.type,
+          default: fallback,
+          doc: field.doc,
+        };
+      })
     : cppFields(option.source, contract);
   const text = fields
     .map(field => {
       const doc = field.doc ? `    /// ${oneLine(field.doc)}\n` : '';
       const value = field.default ? ` = ${field.default}` : '';
-      return `${doc}    ${field.type} ${field.name}${value};`;
+      return `${doc}    ${field.type} ${cppIdentifier(field.name)}${value};`;
     })
     .join('\n');
   const doc = option.description
@@ -726,10 +928,11 @@ function cppResultType(tag: string, op: Operation): string {
   const info = cleanResultInfo(tag, op);
   switch (info.kind) {
     case 'sprite':
-    case 'animation':
       return 'Sprite';
+    case 'animation':
+      return 'Animation';
     case 'sample':
-      return 'void';
+      return 'Sample';
     case 'layerObject':
       return 'Layer';
     case 'void':
@@ -969,8 +1172,8 @@ function cppRuntimeBody(tag: string, op: Operation): string {
         'if (!options.layer.empty()) body += ",\\"layer\\":" + sdk::detail::quote(options.layer);',
         'body += "}";',
         'sdk::Json handle = runtime_->exec("Layer.createAnimation", body);',
-        'return Sprite(*runtime_, static_cast<int>(handle.at("layer").number()),',
-        '              static_cast<int>(handle.at("sprite").number()));',
+        'return Animation(*runtime_, static_cast<int>(handle.at("layer").number()),',
+        '                 static_cast<int>(handle.at("sprite").number()));',
       ].join('\n');
     case 'Layer.createSample':
       return [
@@ -980,7 +1183,9 @@ function cppRuntimeBody(tag: string, op: Operation): string {
         '    + ",\\"volume\\":" + sdk::detail::number(options.volume);',
         'if (!options.layer.empty()) body += ",\\"layer\\":" + sdk::detail::quote(options.layer);',
         'body += "}";',
-        'runtime_->exec("Layer.createSample", body);',
+        'sdk::Json handle = runtime_->exec("Layer.createSample", body);',
+        'return Sample(*runtime_, static_cast<int>(handle.at("layer").number()),',
+        '              static_cast<int>(handle.at("sample").number()));',
       ].join('\n');
     case 'Layer.createSegment':
       return [
@@ -1046,7 +1251,7 @@ function cppConstructor(tag: string): string {
     case 'Core':
       return '    explicit Core(const Library& library) : library_(&library), impl_(library) {}';
     case 'Parsing':
-      return '    explicit Parsing(const Library& library) : impl_(library), curve_(library) {}';
+      return '    explicit Parsing(const Library& library) : library_(&library), impl_(library), curve_(library) {}';
     case 'Audio':
       return [
         '    explicit Audio(const Library& library) : library_(&library) {}',
@@ -1059,7 +1264,10 @@ function cppConstructor(tag: string): string {
     case 'Scene3d':
       return '    explicit Scene3d(const Library& library) : library_(&library) {}';
     default:
-      return `    explicit ${cppClassName(tag)}(const Library& library) : impl_(library) {}`;
+      if (cppLegacyCleanTags.has(tag)) {
+        return `    explicit ${cppClassName(tag)}(const Library& library) : library_(&library), impl_(library) {}`;
+      }
+      return `    explicit ${cppClassName(tag)}(const Library& library) : library_(&library) {}`;
   }
 }
 
@@ -1068,26 +1276,100 @@ function cppPrivateMembers(tag: string): string {
     case 'Core':
       return '    const Library* library_;\n    sdk::Client impl_;';
     case 'Parsing':
-      return '    sdk::Storyboarding impl_;\n    sdk::Curve curve_;';
+      return '    const Library* library_;\n    sdk::Storyboarding impl_;\n    sdk::Curve curve_;';
     case 'Audio':
       return '    const Library* library_;\n    sdk::Runtime* runtime_ = nullptr;';
     case 'Helpers':
       return '    const Library* library_;\n    sdk::Scene3d::Helpers impl_;';
     case 'ImageGen':
-      return '    sdk::ImageGen impl_;';
+      return '    const Library* library_;\n    sdk::ImageGen impl_;';
     case 'Scene2d':
       return '    const Library* library_;';
     case 'Scene3d':
       return '    const Library* library_;';
     default:
-      return `    sdk::${tag} impl_;`;
+      if (cppLegacyCleanTags.has(tag)) return `    const Library* library_;\n    sdk::${tag} impl_;`;
+      return '    const Library* library_;';
   }
+}
+
+function genericResult(tag: string, op: Operation, callExpression: string): string {
+  const result = cppResultType(tag, op);
+  if (result === 'void') return `${callExpression};`;
+  if (result === 'sdk::Beatmap') return `return sdk::parse_beatmap_json(${callExpression});`;
+  if (result === 'sdk::SpriteState') return `return sdk::parse_state(${callExpression});`;
+  if (result === 'sdk::Box2') return `return detail::parse_box2(${callExpression});`;
+  if (result === 'sdk::Vector2') return `return sdk::parse_vec2(${callExpression});`;
+  if (result === 'sdk::PointList') return `return detail::parse_points(${callExpression});`;
+  if (result === 'std::string') return `return ${callExpression}.at("value").string();`;
+  const info = cleanResultInfo(tag, op);
+  const property = info.property ?? 'value';
+  switch (info.kind) {
+    case 'bool':
+      return `return ${callExpression}.at("${property}").boolean();`;
+    case 'int':
+    case 'layer':
+      return `return static_cast<int>(${callExpression}.at("${property}").number());`;
+    case 'float':
+      return `return ${callExpression}.at("${property}").number();`;
+    case 'string':
+      return `return ${callExpression}.at("${property}").string();`;
+    case 'unknown':
+    case 'point':
+      return `return ${callExpression}.at("${property}");`;
+    default:
+      return `return ${callExpression};`;
+  }
+}
+
+function genericOptionBody(option: OptionModel | undefined): string {
+  return (option?.properties.length ?? 0) > 0 ? 'request_json(options)' : '"{}"';
+}
+
+function genericCleanBody(tag: string, op: Operation, option: OptionModel | undefined): string {
+  const callExpression = tag === 'Audio' && (op.name === 'audioDuration' || op.name === 'getFft' || op.name === 'getFftFrequency')
+    ? `detail::call_runtime(runtime_, "${tag}.${op.name}", ${genericOptionBody(option)})`
+    : `detail::call(*library_, "${tag}.${op.name}", ${genericOptionBody(option)})`;
+  return genericResult(tag, op, callExpression);
+}
+
+function genericRuntimeBody(tag: string, op: Operation, option: OptionModel | undefined): string {
+  if (tag === 'Generator' && ['createScene', 'createWorld', 'generateScene', 'createNode', 'createSprite', 'createCamera', 'createLine', 'createTriangle', 'createMesh'].includes(op.name)) {
+    const callExpression = `detail::call_library(library_, "${tag}.${op.name}", ${genericOptionBody(option)})`;
+    return genericResult(tag, op, callExpression);
+  }
+  let base = '"{}"';
+  if (tag === 'Sprite' || tag === 'Animation') {
+    base = '"{\\"layer\\":" + std::to_string(layer_) + ",\\"sprite\\":" + std::to_string(sprite_) + "}"';
+  } else if (tag === 'Layer') {
+    base = '"{\\"layer\\":" + std::to_string(handle_) + "}"';
+  } else if (tag === 'Sample' && op.name !== 'create') {
+    base = '"{\\"layer\\":" + std::to_string(layer_) + ",\\"sample\\":" + std::to_string(sample_) + "}"';
+  }
+  const body =
+    (option?.properties.length ?? 0) > 0
+      ? `detail::merge_json(${base}, request_json(options))`
+      : base;
+  const callExpression = `runtime_->exec("${tag}.${op.name}", ${body})`;
+  if (tag === 'Sample' && op.name === 'create') {
+    return [
+      `sdk::Json handle = ${callExpression};`,
+      'return Sample(*runtime_, static_cast<int>(handle.at("layer").number()),',
+      '              static_cast<int>(handle.at("sample").number()));',
+    ].join('\n');
+  }
+  return genericResult(tag, op, callExpression);
 }
 
 function cppMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
   const result = cppResultType(tag, op);
-  const name = snake(op.name);
-  const body = cppBody(tag, op);
+  const name = cppIdentifier(snake(op.name));
+  let body: string;
+  try {
+    body = cppBody(tag, op);
+  } catch {
+    body = genericCleanBody(tag, op, option);
+  }
   const doc = op.description
     ? `${op.description
         .split('\n')
@@ -1103,7 +1385,6 @@ function cppMethod(tag: string, op: Operation, option: OptionModel | undefined):
 function emitClass(tag: string, operations: Operation[], contract: Contract): string {
   const className = cppClassName(tag);
   const methods = operations
-    .filter(op => isCppCleanOp(tag, op))
     .map(op => cppMethod(tag, op, optionFor(contract, op)))
     .join('\n\n');
   const doc =
@@ -1138,8 +1419,13 @@ function isCppRuntimeOp(tag: string, op: Operation): boolean {
 
 function cppRuntimeMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
   const result = cppResultType(tag, op);
-  const name = snake(op.name);
-  const body = cppRuntimeBody(tag, op);
+  const name = cppIdentifier(snake(op.name));
+  let body: string;
+  try {
+    body = cppRuntimeBody(tag, op);
+  } catch {
+    body = genericRuntimeBody(tag, op, option);
+  }
   const doc = op.description
     ? `${op.description
         .split('\n')
@@ -1157,21 +1443,34 @@ function cppRuntimeMethod(tag: string, op: Operation, option: OptionModel | unde
 
 function emitRuntimeClass(tag: string, operations: Operation[], contract: Contract): string {
   const methods = operations
-    .filter(op => isCppRuntimeOp(tag, op))
     .map(op => cppRuntimeMethod(tag, op, optionFor(contract, op)))
     .join('\n\n');
   const doc = `/// The clean \`${tag}\` client bound to a live runtime.\n`;
   let constructor: string;
   let members: string;
+  let inheritance = '';
+  let access = 'private:';
   switch (tag) {
     case 'Generator':
-      constructor = '    explicit Generator(sdk::Runtime& runtime) : runtime_(&runtime) {}';
-      members = '    sdk::Runtime* runtime_;';
+      constructor =
+        '    explicit Generator(const Library& library, sdk::Runtime& runtime)\n        : library_(&library), runtime_(&runtime) {}\n\n    explicit Generator(sdk::Runtime& runtime) : library_(nullptr), runtime_(&runtime) {}';
+      members = '    const Library* library_ = nullptr;\n    sdk::Runtime* runtime_;';
       break;
     case 'Sprite':
       constructor =
         '    Sprite(sdk::Runtime& runtime, int layer, int sprite)\n        : runtime_(&runtime), layer_(layer), sprite_(sprite) {}\n\n    int layer() const { return layer_; }\n    int sprite() const { return sprite_; }';
       members = '    sdk::Runtime* runtime_;\n    int layer_;\n    int sprite_;';
+      access = 'protected:';
+      break;
+    case 'Animation':
+      inheritance = ' : public Sprite';
+      constructor = '    using Sprite::Sprite;';
+      members = '';
+      break;
+    case 'Sample':
+      constructor =
+        '    Sample(sdk::Runtime& runtime, int layer = 0, int sample = 0)\n        : runtime_(&runtime), layer_(layer), sample_(sample) {}\n\n    int layer() const { return layer_; }\n    int sample() const { return sample_; }';
+      members = '    sdk::Runtime* runtime_;\n    int layer_;\n    int sample_;';
       break;
     default:
       constructor =
@@ -1179,7 +1478,8 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
       members = '    sdk::Runtime* runtime_;\n    int handle_;';
       break;
   }
-  return `${doc}class ${tag} {\npublic:\n${constructor}\n\n${methods}\n\nprivate:\n${members}\n};`;
+  const memberSection = members ? `\n\n${access}\n${members}` : '';
+  return `${doc}class ${tag}${inheritance} {\npublic:\n${constructor}\n\n${methods}${memberSection}\n};`;
 }
 
 function emitRuntime(): string {
@@ -1189,7 +1489,7 @@ public:
     explicit Runtime(const Library& library, double width = 640.0, double height = 480.0)
         : library_(&library), native_(library, width, height) {}
 
-    Generator generator() { return Generator(native_); }
+    Generator generator() { return Generator(*library_, native_); }
 
     Audio audio() { return Audio(*library_, native_); }
 
@@ -1200,6 +1500,10 @@ public:
     }
 
     Sprite sprite(int layer, int sprite) { return Sprite(native_, layer, sprite); }
+
+    Animation animation(int layer, int sprite) { return Animation(native_, layer, sprite); }
+
+    Sample sample(int layer, int sample) { return Sample(native_, layer, sample); }
 
     sdk::Runtime& native() { return native_; }
 
@@ -1214,18 +1518,41 @@ export function emitCppClean(): void {
   const contract = readContract();
   const options = new Map<string, OptionModel>();
   for (const tag of [...cppCleanTags, ...cppRuntimeTags]) {
-    const supported = (cppRuntimeTags as readonly string[]).includes(tag)
-      ? isCppRuntimeOp
-      : isCppCleanOp;
     for (const op of contract.operations.get(tag) ?? []) {
-      if (!supported(tag, op)) continue;
       const option = optionFor(contract, op);
       if (option && option.properties.length > 0) options.set(option.name, option);
     }
   }
 
+  const legacySources = new Set<string>();
+  const genericLegacySources = new Set<string>();
+  for (const [tag, operations] of contract.operations) {
+    const runtimeTag = (cppRuntimeTags as readonly string[]).includes(tag);
+    for (const op of operations) {
+      let legacy = true;
+      try {
+        if (runtimeTag) cppRuntimeBody(tag, op);
+        else cppBody(tag, op);
+      } catch {
+        legacy = false;
+      }
+      const option = optionFor(contract, op);
+      if (!option) continue;
+      if (legacy) legacySources.add(option.source);
+      else if (option.properties.length > 0) genericLegacySources.add(option.source);
+    }
+  }
+
+  const useTypedSources = new Set(typedSources);
+  for (const option of options.values()) {
+    if (!legacySources.has(option.source)) useTypedSources.add(option.source);
+  }
+
   const optionList = [...options.values()].sort((a, b) => a.name.localeCompare(b.name));
-  const typedOptions = optionList.filter(option => typedSources.has(option.source));
+  const typedOptions = optionList.filter(option => useTypedSources.has(option.source));
+  const legacySerializerOptions = optionList.filter(
+    option => !useTypedSources.has(option.source) && genericLegacySources.has(option.source)
+  );
   const modelNames = collectModels(contract, typedOptions);
   const modelFields = new Map(modelNames.map(name => [name, schemaFields(name, contract)]));
 
@@ -1242,25 +1569,32 @@ export function emitCppClean(): void {
   }
 
   const modelText = modelNames.map(name => emitModelStruct(name, contract)).join('\n\n');
-  const optionText = optionList.map(option => emitOptions(option, contract)).join('\n\n');
+  const optionText = optionList
+    .map(option => emitOptions(option, contract, useTypedSources))
+    .join('\n\n');
   const serializerDecls = [
-    ...modelNames.map(name => `inline std::string json(const ${name}& value);`),
+    ...modelNames.map(name => `inline std::string json(const ${cppModelName(name)}& value);`),
     ...[...vectorItems.values()].map(
       item => `inline std::string json(const std::vector<${item.base}>& value);`
     ),
   ].join('\n');
   const serializerText = [
     'inline std::string json(const sdk::Color4& value) {\n        return "{\\"r\\":" + sdk::detail::number(value.r) + ",\\"g\\":" + sdk::detail::number(value.g) + ",\\"b\\":" + sdk::detail::number(value.b) + ",\\"a\\":" + sdk::detail::number(value.a) + "}";\n    }',
-    ...modelNames.map(name => emitSerializer(name, modelFields.get(name)!)),
+    'inline std::string json(const sdk::Vector3& value) {\n        return "{\\"x\\":" + sdk::detail::number(value.x) + ",\\"y\\":" + sdk::detail::number(value.y) + ",\\"z\\":" + sdk::detail::number(value.z) + "}";\n    }',
+    'inline std::string json(const sdk::Vector4& value) {\n        return "{\\"x\\":" + sdk::detail::number(value.x) + ",\\"y\\":" + sdk::detail::number(value.y) + ",\\"z\\":" + sdk::detail::number(value.z) + ",\\"w\\":" + sdk::detail::number(value.w) + "}";\n    }',
+    ...modelNames.map(name => emitSerializer(cppModelName(name), modelFields.get(name)!)),
     ...[...vectorItems.values()].map(item => emitVectorSerializer(item)),
     ...typedOptions.map(option =>
       emitSerializer(option.name, typedFields(option, contract), 'request_json')
+    ),
+    ...legacySerializerOptions.map(option =>
+      emitLegacySerializer(option, cppFields(option.source, contract))
     ),
   ].join('\n\n');
 
   const classText = [
     ...cppCleanTags.map(tag => emitClass(tag, contract.operations.get(tag) ?? [], contract)),
-    ...['Generator', 'Sprite', 'Layer'].map(tag =>
+    ...['Generator', 'Sprite', 'Animation', 'Sample', 'Layer'].map(tag =>
       emitRuntimeClass(tag, contract.operations.get(tag) ?? [], contract)
     ),
   ].join('\n\n');
@@ -1316,6 +1650,62 @@ inline Json call(const Library& library, const std::string& op, const std::strin
         throw std::runtime_error("osbtk: " + error->string());
     }
     return json;
+}
+
+inline Json call_library(const Library* library, const std::string& op, const std::string& body) {
+    if (library == nullptr) {
+        throw std::runtime_error("osbtk: this operation needs a stateless library");
+    }
+    return call(*library, op, body);
+}
+
+inline Json call_runtime(sdk::Runtime* runtime, const std::string& op, const std::string& body) {
+    if (runtime == nullptr) {
+        throw std::runtime_error("osbtk: this operation needs a runtime");
+    }
+    return runtime->exec(op, body);
+}
+
+inline std::string merge_json(const std::string& base, const std::string& extra) {
+    if (extra.empty() || extra == "{}") return base;
+    if (base.empty() || base == "{}") return extra;
+    return base.substr(0, base.size() - 1) + "," + extra.substr(1);
+}
+
+inline std::string curve_spec(const sdk::CurveSpec& curve) {
+    std::string body = "{\\"kind\\":" + sdk::detail::quote(sdk::to_string(curve.kind)) + ",\\"points\\":[";
+    for (std::size_t index = 0; index < curve.points.size(); ++index) {
+        if (index != 0) body += ",";
+        body += vec(curve.points[index]);
+    }
+    body += "]";
+    if (!curve.weights.empty()) {
+        body += ",\\"weights\\":[";
+        for (std::size_t index = 0; index < curve.weights.size(); ++index) {
+            if (index != 0) body += ",";
+            body += sdk::detail::number(curve.weights[index]);
+        }
+        body += "]";
+    }
+    if (curve.degree >= 0) body += ",\\"degree\\":" + std::to_string(curve.degree);
+    body += "}";
+    return body;
+}
+
+inline std::string box2(const sdk::Box2& value) {
+    return "{\\"min\\":" + vec(value.min) + ",\\"max\\":" + vec(value.max) + "}";
+}
+
+inline sdk::Box2 parse_box2(const Json& value) {
+    return sdk::Box2{sdk::parse_vec2(value.at("min")), sdk::parse_vec2(value.at("max"))};
+}
+
+inline sdk::PointList parse_points(const Json& value) {
+    sdk::PointList list;
+    if (const Json* points = value.find("points"); points != nullptr && points->is_array()) {
+        for (const Json& point : points->array()) list.points.push_back(sdk::parse_vec2(point));
+    }
+    return list;
 }
 
 } // namespace detail

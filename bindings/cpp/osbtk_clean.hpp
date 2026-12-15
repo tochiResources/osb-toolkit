@@ -44,6 +44,62 @@ inline Json call(const Library& library, const std::string& op, const std::strin
     return json;
 }
 
+inline Json call_library(const Library* library, const std::string& op, const std::string& body) {
+    if (library == nullptr) {
+        throw std::runtime_error("osbtk: this operation needs a stateless library");
+    }
+    return call(*library, op, body);
+}
+
+inline Json call_runtime(sdk::Runtime* runtime, const std::string& op, const std::string& body) {
+    if (runtime == nullptr) {
+        throw std::runtime_error("osbtk: this operation needs a runtime");
+    }
+    return runtime->exec(op, body);
+}
+
+inline std::string merge_json(const std::string& base, const std::string& extra) {
+    if (extra.empty() || extra == "{}") return base;
+    if (base.empty() || base == "{}") return extra;
+    return base.substr(0, base.size() - 1) + "," + extra.substr(1);
+}
+
+inline std::string curve_spec(const sdk::CurveSpec& curve) {
+    std::string body = "{\"kind\":" + sdk::detail::quote(sdk::to_string(curve.kind)) + ",\"points\":[";
+    for (std::size_t index = 0; index < curve.points.size(); ++index) {
+        if (index != 0) body += ",";
+        body += vec(curve.points[index]);
+    }
+    body += "]";
+    if (!curve.weights.empty()) {
+        body += ",\"weights\":[";
+        for (std::size_t index = 0; index < curve.weights.size(); ++index) {
+            if (index != 0) body += ",";
+            body += sdk::detail::number(curve.weights[index]);
+        }
+        body += "]";
+    }
+    if (curve.degree >= 0) body += ",\"degree\":" + std::to_string(curve.degree);
+    body += "}";
+    return body;
+}
+
+inline std::string box2(const sdk::Box2& value) {
+    return "{\"min\":" + vec(value.min) + ",\"max\":" + vec(value.max) + "}";
+}
+
+inline sdk::Box2 parse_box2(const Json& value) {
+    return sdk::Box2{sdk::parse_vec2(value.at("min")), sdk::parse_vec2(value.at("max"))};
+}
+
+inline sdk::PointList parse_points(const Json& value) {
+    sdk::PointList list;
+    if (const Json* points = value.find("points"); points != nullptr && points->is_array()) {
+        for (const Json& point : points->array()) list.points.push_back(sdk::parse_vec2(point));
+    }
+    return list;
+}
+
 } // namespace detail
 
 /// A break interval from the `.osu` `[Events]` section.
@@ -79,7 +135,7 @@ struct HitObject {
     /// The raw osu! hit-sound bitfield.
     int additions = 0;
     /// The sample set used by the object's hitsound additions.
-    std::string additions_sample_set = "";
+    std::string additions_sample_set = "None";
     /// The combo color assigned to the object.
     sdk::Color4 color = {};
     /// The combo color index.
@@ -97,13 +153,13 @@ struct HitObject {
     /// The raw osu! object-type/flags bitfield.
     int flags = 0;
     /// The object kind.
-    std::string kind = "";
+    std::string kind = "Circle";
     /// Whether the object starts a new combo.
     bool new_combo = false;
     /// The optional custom sample filename.
     std::string sample_path = "";
     /// The sample set used by the object.
-    std::string sample_set = "";
+    std::string sample_set = "None";
     /// The `slider` value.
     std::optional<SliderData> slider;
     /// The stacking height used for visual offsets.
@@ -121,7 +177,7 @@ struct HitObject {
 };
 
 /// A timing or difficulty control point.
-struct ControlPoint {
+struct ControlPointModel {
     /// Beat duration in milliseconds (only meaningful on red lines).
     double beat_duration = 0.0;
     /// Beats per measure (`meter`).
@@ -137,19 +193,27 @@ struct ControlPoint {
     /// Whether the first bar line is omitted.
     bool omit_first_bar_line = false;
     /// The sample set for hit objects under this point.
-    std::string sample_set = "";
+    std::string sample_set = "None";
     /// Slider velocity multiplier (`1.0` on red lines).
-    double speed_multiplier = 0.0;
+    double speed_multiplier = 1.0;
     /// The point's start time in milliseconds.
     double time = 0.0;
     /// Whether this is a red (uninherited) line.
     bool timing_change = false;
     /// The default sample volume (`0..=100`).
     double volume = 0.0;
+
+    ControlPointModel() = default;
+    ControlPointModel(const sdk::ControlPoint& source) {
+        beat_duration = source.beat_duration;
+        bpm = source.bpm;
+        time = source.time;
+        timing_change = source.timing_change;
+    }
 };
 
 /// A parsed beatmap: metadata, difficulty, control points and hit objects.
-struct Beatmap {
+struct BeatmapModel {
     /// Approach rate.
     double approach_rate = 0.0;
     /// The map artist.
@@ -187,11 +251,318 @@ struct Beatmap {
     /// Stack leniency.
     double stack_leniency = 0.0;
     /// The map's control points.
-    std::vector<ControlPoint> timing_points = {};
+    std::vector<ControlPointModel> timing_points = {};
     /// The map title.
     std::string title = "";
     /// The difficulty name.
     std::string version = "";
+
+    BeatmapModel() = default;
+    BeatmapModel(const sdk::Beatmap& source) {
+        approach_rate = source.approach_rate;
+        artist = source.artist;
+        audio_filename = source.audio_filename;
+        circle_size = source.circle_size;
+        title = source.title;
+        version = source.version;
+        for (const sdk::ControlPoint& point : source.timing_points) timing_points.emplace_back(point);
+        for (const sdk::HitObject& source_object : source.hit_objects) {
+            HitObject object;
+            object.start_time = source_object.start_time;
+            object.end_time = source_object.end_time;
+            object.x = source_object.x;
+            object.y = source_object.y;
+            switch (source_object.kind) {
+                case sdk::HitObjectKind::Slider: object.kind = "Slider"; break;
+                case sdk::HitObjectKind::Spinner: object.kind = "Spinner"; break;
+                case sdk::HitObjectKind::Hold: object.kind = "Hold"; break;
+                default: object.kind = "Circle"; break;
+            }
+            hit_objects.push_back(object);
+        }
+    }
+};
+
+/// A keyframe with a scalar, vector or color value.
+struct Keyframe2d {
+    /// The `easing` value.
+    std::optional<std::string> easing;
+    /// The keyframe time in milliseconds.
+    double time = 0.0;
+    /// The value components (`[x, y]`, `[x, y, z]`, a color, ...).
+    std::vector<double> value = {};
+};
+
+/// A keyframed channel.
+struct Channel2d {
+    /// The keyframes, ordered by time.
+    std::vector<Keyframe2d> keys = {};
+};
+
+/// A 2D camera: pan, zoom, roll and anchor channels.
+struct Camera2dInput {
+    /// The `anchor` value.
+    std::optional<Channel2d> anchor;
+    /// The `position` value.
+    std::optional<Channel2d> position;
+    /// The `rotation` value.
+    std::optional<Channel2d> rotation;
+    /// The `zoom` value.
+    std::optional<Channel2d> zoom;
+};
+
+/// A 4x4 matrix, column-major (OpenGL convention): element `m[col * 4 + row]`.
+struct Matrix4 {
+    /// The 16 column-major elements.
+    std::vector<double> m = {};
+};
+
+/// The sampled camera values needed by the orientation/subdivision algorithms.
+struct Camera3dState {
+    /// The camera aspect ratio.
+    double aspect_ratio = 0.0;
+    /// DOF focus.
+    double dof_focus = 0.0;
+    /// DOF max blur.
+    double dof_max_blur = 0.0;
+    /// DOF range.
+    double dof_range = 0.0;
+    /// Far clip.
+    double far_clip = 0.0;
+    /// Far fade.
+    double far_fade = 0.0;
+    /// The focus distance.
+    double focus_distance = 0.0;
+    /// Near clip.
+    double near_clip = 0.0;
+    /// Near fade.
+    double near_fade = 0.0;
+    /// Screen pixels per world unit.
+    double resolution_scale = 0.0;
+    /// The camera view-projection matrix.
+    Matrix4 view_projection = {};
+};
+
+/// A keyframed scalar.
+struct Keyframe1 {
+    /// The keyframe time in milliseconds.
+    double time = 0.0;
+    /// The value.
+    double value = 0.0;
+};
+
+/// A keyframed 3D value.
+struct Keyframe3 {
+    /// The keyframe time in milliseconds.
+    double time = 0.0;
+    /// The value `[x, y, z]`.
+    std::vector<double> value = {};
+};
+
+/// A keyframed 3D camera (perspective or orthographic).
+struct Camera3dInput {
+    /// Depth-of-field focus keyframes.
+    std::optional<std::vector<Keyframe1>> dof_focus;
+    /// Depth-of-field max-blur keyframes.
+    std::optional<std::vector<Keyframe1>> dof_max_blur;
+    /// Depth-of-field range keyframes.
+    std::optional<std::vector<Keyframe1>> dof_range;
+    /// Far-clip keyframes.
+    std::optional<std::vector<Keyframe1>> far_clip;
+    /// Far-fade keyframes.
+    std::optional<std::vector<Keyframe1>> far_fade;
+    /// Horizontal FOV keyframes (degrees).
+    std::optional<std::vector<Keyframe1>> horizontal_fov;
+    /// The `kind` value.
+    std::optional<std::string> kind;
+    /// Near-clip keyframes.
+    std::optional<std::vector<Keyframe1>> near_clip;
+    /// Near-fade keyframes.
+    std::optional<std::vector<Keyframe1>> near_fade;
+    /// Camera position keyframes.
+    std::optional<std::vector<Keyframe3>> position;
+    /// The output resolution `[width, height]`.
+    std::optional<std::vector<double>> resolution;
+    /// Camera roll keyframes (radians).
+    std::optional<std::vector<Keyframe1>> roll;
+    /// Camera target keyframes.
+    std::optional<std::vector<Keyframe3>> target;
+    /// Camera up-vector keyframes.
+    std::optional<std::vector<Keyframe3>> up;
+    /// Vertical FOV keyframes (degrees).
+    std::optional<std::vector<Keyframe1>> vertical_fov;
+    /// Orthographic view-height keyframes in world units.
+    std::optional<std::vector<Keyframe1>> view_height;
+};
+
+/// A gradient stop input for color helpers.
+struct ColorStopInput {
+    /// The stop color.
+    sdk::Color4 color = {};
+    /// The stop offset in `0..=1`.
+    double offset = 0.0;
+};
+
+/// A single time-based command on a sprite timeline.
+struct StoryboardCommand {
+    /// An optional CSS-style cubic-bezier custom easing `[x1, y1, x2, y2]`.
+    std::optional<std::vector<double>> cubic_bezier;
+    /// The easing function.
+    std::string easing = "None";
+    /// The end value.
+    std::string end = "";
+    /// The end time in milliseconds.
+    double end_time = 0.0;
+    /// The command kind.
+    std::string kind = "move";
+    /// The start value.
+    std::string start = "";
+    /// The start time in milliseconds.
+    double start_time = 0.0;
+};
+
+/// A sound sample on a layer.
+struct StoryboardSample {
+    /// Whether the sample is excluded from output.
+    bool exclude = false;
+    /// The sample path (relative to the mapset).
+    std::string path = "";
+    /// The sample time in milliseconds.
+    double time = 0.0;
+    /// The sample volume (`0..=100`).
+    double volume = 0.0;
+};
+
+/// Frame-cycling metadata for an animation sprite.
+struct AnimationMeta {
+    /// Delay between frames, in milliseconds.
+    double frame_delay = 0.0;
+    /// Number of frames in the animation.
+    int frames = 0;
+    /// How the animation loops.
+    sdk::OsbLoopType loop_type = {};
+};
+
+/// A loop group on a sprite.
+struct StoryboardLoop {
+    /// The commands inside the loop.
+    std::vector<StoryboardCommand> commands = {};
+    /// The number of iterations.
+    int count = 0;
+    /// The loop end time in milliseconds.
+    double end_time = 0.0;
+    /// How the loop repeats.
+    sdk::OsbLoopType loop_type = {};
+    /// The loop start time in milliseconds.
+    double start_time = 0.0;
+};
+
+/// A trigger group on a sprite.
+struct StoryboardTrigger {
+    /// The commands inside the trigger.
+    std::vector<StoryboardCommand> commands = {};
+    /// The trigger end time in milliseconds.
+    double end_time = 0.0;
+    /// The trigger group index.
+    int group = 0;
+    /// The trigger name (matches a hit object).
+    std::string name = "";
+    /// The trigger start time in milliseconds.
+    double start_time = 0.0;
+};
+
+/// A sprite with its full command surface.
+struct StoryboardSprite {
+    /// Whether the sprite starts additive.
+    bool additive = false;
+    /// The initial origin offset in texture pixels.
+    sdk::Vector2 anchor = {};
+    /// The `animation` value.
+    std::optional<AnimationMeta> animation;
+    /// The initial color.
+    sdk::Color4 color = {};
+    /// The command split threshold for `.osb` export (`0` disables splitting).
+    double command_split_threshold = 0.0;
+    /// The sprite's top-level commands.
+    std::vector<StoryboardCommand> commands = {};
+    /// Whether the sprite is excluded from output (`DiscardSprite`).
+    bool exclude = false;
+    /// Whether the sprite starts horizontally flipped.
+    bool flip_h = false;
+    /// Whether the sprite starts vertically flipped.
+    bool flip_v = false;
+    /// The sprite's loop groups.
+    std::vector<StoryboardLoop> loops = {};
+    /// The sprite's name (authoring metadata; empty by default).
+    std::string name = "";
+    /// The initial opacity.
+    double opacity = 0.0;
+    /// The sprite anchor origin.
+    sdk::OsbOrigin origin = {};
+    /// The initial position.
+    sdk::Vector2 position = {};
+    /// The initial rotation in radians.
+    double rotation = 0.0;
+    /// The initial scale.
+    sdk::Vector2 scale = {};
+    /// The sprite's texture path (relative to the mapset).
+    std::string texture_path = "";
+    /// The sprite's trigger groups.
+    std::vector<StoryboardTrigger> triggers = {};
+};
+
+/// A layer/segment with its sprites and samples.
+struct StoryboardLayer {
+    /// The layer/segment identifier (`""` for an anonymous segment).
+    std::string identifier = "";
+    /// The osu! layer this segment belongs to.
+    sdk::OsbLayer osb_layer = {};
+    /// Whether the segment's children are emitted in reverse order.
+    bool reverse_depth = false;
+    /// The layer's sound samples.
+    std::vector<StoryboardSample> samples = {};
+    /// The layer's sprites, in creation order.
+    std::vector<StoryboardSprite> sprites = {};
+};
+
+/// The whole storyboard, in draw order.
+struct Storyboard {
+    /// The layers/segments in draw order.
+    std::vector<StoryboardLayer> layers = {};
+};
+
+/// A piecewise easing remap segment.
+struct EasingSegmentInput {
+    /// The `easing` value.
+    std::optional<std::string> easing;
+    /// The segment end in normalized time.
+    double end = 0.0;
+    /// The output value at start.
+    double from = 0.0;
+    /// The segment start in normalized time.
+    double start = 0.0;
+    /// The output value at end.
+    double to = 0.0;
+};
+
+/// Writer/export controls for `.osb` text output.
+struct ExportSettingsInput {
+    /// Optional number format pattern (`F2` or `0.###`-style).
+    std::optional<std::string> number_format;
+    /// Maximum decimal places for formatted numbers.
+    std::optional<int> number_precision;
+    /// Split sprites whose command count exceeds `commandSplitThreshold` (default `true`).
+    std::optional<bool> optimise_sprites;
+    /// Emit move coordinates as floats (`false` rounds them to integers).
+    std::optional<bool> use_float_for_move;
+    /// Emit command/sample times as floats (`false` truncates to whole ms).
+    std::optional<bool> use_float_for_time;
+};
+
+/// A stable handle to a layer in a runtime's storyboard.
+struct LayerHandle {
+    /// The layer index.
+    int layer = 0;
 };
 
 /// An 8-bit RGBA colour.
@@ -269,7 +640,7 @@ struct ImagePattern {
     /// The pattern colour.
     ImageColor color = {};
     /// The pattern kind.
-    std::string kind = "";
+    std::string kind = "checker";
     /// The pattern opacity in `0.0..=1.0`.
     double opacity = 0.0;
     /// The cell size in pixels.
@@ -334,6 +705,386 @@ struct ImageOptions {
     std::optional<double> threshold;
 };
 
+/// One sampled signal point used by loop detection.
+struct LoopSampleInput {
+    /// Sample time.
+    double time = 0.0;
+    /// Sampled value.
+    double value = 0.0;
+};
+
+/// A line/capsule leaf inside a 2D scene.
+struct Line2dInput {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The `end` value.
+    std::optional<Channel2d> end;
+    /// The texture anchor origin.
+    sdk::OsbOrigin origin = {};
+    /// The `start` value.
+    std::optional<Channel2d> start;
+    /// The line texture path (relative to the mapset).
+    std::string texture_path = "";
+    /// The `thickness` value.
+    std::optional<Channel2d> thickness;
+};
+
+/// One face in a plain mesh input.
+struct MeshFaceInput {
+    /// The triangle/quad vertex indices.
+    std::optional<std::vector<int>> indices;
+    /// The material name (mapped by the node's `materials`).
+    std::optional<std::string> material;
+};
+
+/// An indexed mesh leaf inside a 2D scene.
+struct Mesh2dInput {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The mesh faces.
+    std::optional<std::vector<MeshFaceInput>> faces;
+    /// Material name -> sprite path.
+    std::optional<std::string> materials;
+    /// The texture anchor origin.
+    sdk::OsbOrigin origin = {};
+    /// The default texture path (used when a face has no material).
+    std::optional<std::string> texture_path;
+    /// The mesh vertices.
+    std::optional<std::vector<sdk::Vector2>> vertices;
+};
+
+/// A sprite leaf inside a 2D scene.
+struct Sprite2dInput {
+    /// Whether the sprite composites additively.
+    std::optional<bool> additive;
+    /// The sprite's command list.
+    std::optional<std::vector<StoryboardCommand>> commands;
+    /// The sprite anchor origin.
+    sdk::OsbOrigin origin = {};
+    /// The texture path (relative to the mapset).
+    std::string texture_path = "";
+};
+
+/// A timeline keyframe: a time, a value vector and an optional easing id.
+struct TimelineKeyInput {
+    /// The easing id applied from this key.
+    std::optional<int> easing;
+    /// The key time in milliseconds.
+    double time = 0.0;
+    /// The key value (1-4 components depending on the channel).
+    std::optional<std::vector<double>> value;
+};
+
+/// A timeline clip: a channel placed at `start` (key times are clip-relative).
+struct TimelineClipInput {
+    /// The clip's keys.
+    std::optional<std::vector<TimelineKeyInput>> keys;
+    /// The clip start time in milliseconds.
+    std::optional<double> start;
+};
+
+/// A timeline: clips plus nested groups sharing the same time coordinate.
+struct TimelineInput {
+    /// Nested timelines.
+    std::optional<std::vector<TimelineInput>> children;
+    /// The timeline clips.
+    std::optional<std::vector<TimelineClipInput>> clips;
+};
+
+/// A 2D node's per-field transform timeline.
+struct TransformTimeline2dInput {
+    /// Anchor offset over time.
+    std::optional<TimelineInput> anchor;
+    /// Colour multiplier over time.
+    std::optional<TimelineInput> color;
+    /// Opacity multiplier over time.
+    std::optional<TimelineInput> opacity;
+    /// Position offset over time.
+    std::optional<TimelineInput> position;
+    /// Additional rotation over time.
+    std::optional<TimelineInput> rotation;
+    /// Additional scale over time.
+    std::optional<TimelineInput> scale;
+};
+
+/// A node's static transform channels.
+struct Transform2dInput {
+    /// The `anchor` value.
+    std::optional<Channel2d> anchor;
+    /// The `color` value.
+    std::optional<Channel2d> color;
+    /// The `opacity` value.
+    std::optional<Channel2d> opacity;
+    /// The `position` value.
+    std::optional<Channel2d> position;
+    /// The `rotation` value.
+    std::optional<Channel2d> rotation;
+    /// The `scale` value.
+    std::optional<Channel2d> scale;
+};
+
+/// A filled triangle leaf inside a 2D scene.
+struct Triangle2dInput {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The texture anchor origin.
+    sdk::OsbOrigin origin = {};
+    /// The three triangle points in local coordinates.
+    std::optional<std::vector<Channel2d>> points;
+    /// The triangle texture path (relative to the mapset).
+    std::string texture_path = "";
+};
+
+/// A node in a plain 2D scene tree.
+struct Node2dInput {
+    /// Child nodes.
+    std::optional<std::vector<Node2dInput>> children;
+    /// Whether children inherit this node's tint.
+    std::optional<bool> inherits_color;
+    /// Whether children inherit this node's opacity.
+    std::optional<bool> inherits_opacity;
+    /// Whether children inherit this node's transform.
+    std::optional<bool> inherits_transform;
+    /// The `layer` value.
+    std::optional<sdk::OsbLayer> layer;
+    /// The `line` value.
+    std::optional<Line2dInput> line;
+    /// The `mesh` value.
+    std::optional<Mesh2dInput> mesh;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The `sprite` value.
+    std::optional<Sprite2dInput> sprite;
+    /// The `timeline` value.
+    std::optional<TransformTimeline2dInput> timeline;
+    /// The `transform` value.
+    std::optional<Transform2dInput> transform;
+    /// The `triangle` value.
+    std::optional<Triangle2dInput> triangle;
+};
+
+/// A keyframed RGBA colour.
+struct Keyframe4 {
+    /// The keyframe time in milliseconds.
+    double time = 0.0;
+    /// The value `[r, g, b, a]`.
+    std::vector<double> value = {};
+};
+
+/// A plain 2D scene: a node tree, a camera and a time range.
+struct Scene2dInput {
+    /// The `camera` value.
+    std::optional<Camera2dInput> camera;
+    /// The bake end time in milliseconds.
+    std::optional<double> end_time;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The root node.
+    std::optional<Node2dInput> root;
+    /// The bake start time in milliseconds.
+    std::optional<double> start_time;
+};
+
+/// A keyframed 2D value.
+struct Keyframe2 {
+    /// The keyframe time in milliseconds.
+    double time = 0.0;
+    /// The value `[x, y]`.
+    std::vector<double> value = {};
+};
+
+/// A 3D node's per-field transform timeline.
+struct TransformTimeline3dInput {
+    /// Colour multiplier over time.
+    std::optional<TimelineInput> color;
+    /// Opacity multiplier over time.
+    std::optional<TimelineInput> opacity;
+    /// Pivot offset over time.
+    std::optional<TimelineInput> pivot;
+    /// Position offset over time.
+    std::optional<TimelineInput> position;
+    /// Additional rotation over time.
+    std::optional<TimelineInput> rotation;
+    /// Additional quaternion rotation over time (4 components `[x, y, z, w]`).
+    std::optional<TimelineInput> rotation_quaternion;
+    /// Additional per-axis X rotation over time (overrides `rotation.x`).
+    std::optional<TimelineInput> rotation_x;
+    /// Additional per-axis Y rotation over time (overrides `rotation.y`).
+    std::optional<TimelineInput> rotation_y;
+    /// Additional per-axis Z rotation over time (overrides `rotation.z`).
+    std::optional<TimelineInput> rotation_z;
+    /// Additional scale over time.
+    std::optional<TimelineInput> scale;
+    /// Depth offset over time.
+    std::optional<TimelineInput> z_depth;
+};
+
+/// An object node in a plain 3D scene tree. A sprite-only node (`sprite` plus optional sprite fields) remains the compatibility shape. Set `kind` or the corresponding primitive fields to build a group, line, triangle or mesh.
+struct Node3dInput {
+    /// Whether the sprite composites additively.
+    std::optional<bool> additive;
+    /// The sprite bitmap size used for primitive scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// Cap overlap distance for Line3dEx.
+    std::optional<double> cap_overlap;
+    /// Optional Line3dEx cap sprite path.
+    std::optional<std::string> cap_sprite;
+    /// Child nodes.
+    std::optional<std::vector<Node3dInput>> children;
+    /// Whether this object's children inherit its osu! layer.
+    std::optional<bool> children_inherit_layer;
+    /// Tint colour keyframes.
+    std::optional<std::vector<Keyframe4>> color;
+    /// Whether this object draws below its parent sprite.
+    std::optional<bool> draw_below_parent;
+    /// Minimum visible edge height for Line3dEx.
+    std::optional<double> edge_overlap;
+    /// Optional Line3dEx edge sprite path.
+    std::optional<std::string> edge_sprite;
+    /// Whether the Line3dEx end cap is enabled.
+    std::optional<bool> enable_end_cap;
+    /// Whether the Line3dEx start cap is enabled.
+    std::optional<bool> enable_start_cap;
+    /// The line end point.
+    std::optional<std::vector<Keyframe3>> end;
+    /// Line3dEx thickness multiplier near the end.
+    std::optional<std::vector<Keyframe1>> end_thickness;
+    /// Mesh faces.
+    std::optional<std::vector<MeshFaceInput>> faces;
+    /// Delay between animation frames, in milliseconds.
+    std::optional<double> frame_delay;
+    /// Animation frame paths (empty = a still sprite).
+    std::optional<std::vector<std::string>> frames;
+    /// Whether this node carries 3D content.
+    std::optional<bool> has3d;
+    /// The node's sort key used by index sorters.
+    std::optional<double> index;
+    /// Whether the node inherits its parent's tint.
+    std::optional<bool> inherits_color;
+    /// Whether the node inherits its parent's opacity.
+    std::optional<bool> inherits_opacity;
+    /// Whether the node inherits its parent's rotation.
+    std::optional<bool> inherits_rotation;
+    /// Whether the node inherits its parent's depth.
+    std::optional<bool> inherits_z_depth;
+    /// Whether this node is a camera (not itself drawn).
+    std::optional<bool> is_camera;
+    /// Whether this node is a scene root (not itself drawn).
+    std::optional<bool> is_scene;
+    /// The `kind` value.
+    std::optional<std::string> kind;
+    /// The `layer` value.
+    std::optional<sdk::OsbLayer> layer;
+    /// Material name -> sprite path.
+    std::optional<std::string> materials;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// Opacity keyframes.
+    std::optional<std::vector<Keyframe1>> opacity;
+    /// Whether Line3dEx caps rotate with the line direction.
+    std::optional<bool> oriented_caps;
+    /// The sprite anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The local pivot rotation/scale act about.
+    std::optional<std::vector<Keyframe3>> pivot;
+    /// The triangle points `[p0, p1, p2]`.
+    std::optional<std::vector<std::vector<Keyframe3>>> points;
+    /// World position keyframes.
+    std::optional<std::vector<Keyframe3>> position;
+    /// Euler rotation keyframes in radians.
+    std::optional<std::vector<Keyframe3>> rotation;
+    /// The legacy orientation axis (`fixed`, `unitX`, `unitY`).
+    std::optional<std::string> rotation_mode;
+    /// Quaternion rotation keyframes `[x, y, z, w]` (replaces Euler rotation when non-empty).
+    std::optional<std::vector<Keyframe4>> rotation_quaternion;
+    /// Independent X-axis rotation keyframes in radians (overrides `rotation.x`).
+    std::optional<std::vector<Keyframe1>> rotation_x;
+    /// Independent Y-axis rotation keyframes in radians (overrides `rotation.y`).
+    std::optional<std::vector<Keyframe1>> rotation_y;
+    /// Independent Z-axis rotation keyframes in radians (overrides `rotation.z`).
+    std::optional<std::vector<Keyframe1>> rotation_z;
+    /// World scale keyframes.
+    std::optional<std::vector<Keyframe3>> scale;
+    /// The `scene2d` value.
+    std::optional<Scene2dInput> scene2d;
+    /// The `sorter` value.
+    std::optional<std::string> sorter;
+    /// The sprite texture path (required for a sprite, optional otherwise).
+    std::optional<std::string> sprite;
+    /// Per-sprite rotation keyframes (radians).
+    std::optional<std::vector<Keyframe1>> sprite_rotation;
+    /// Per-sprite scale keyframes.
+    std::optional<std::vector<Keyframe2>> sprite_scale;
+    /// The line start point.
+    std::optional<std::vector<Keyframe3>> start;
+    /// Line3dEx thickness multiplier near the start.
+    std::optional<std::vector<Keyframe1>> start_thickness;
+    /// The line thickness.
+    std::optional<std::vector<Keyframe1>> thickness;
+    /// The `timeline` value.
+    std::optional<TransformTimeline3dInput> timeline;
+    /// Whether distance fade applies to the node's sprite leaves.
+    std::optional<bool> use_distance_fade;
+    /// Mesh vertices.
+    std::optional<std::vector<sdk::Vector3>> vertices;
+    /// Whether this node was authored as 3D (used by sorter strategies).
+    std::optional<bool> was3d;
+    /// Whether this object belongs to a composition group.
+    std::optional<bool> within_composition;
+    /// Painter's-algorithm depth keyframes.
+    std::optional<std::vector<Keyframe1>> z_depth;
+};
+
+/// A sampled 3D object state.
+struct Object3dState {
+    /// The inherited tint.
+    sdk::Color4 color = {};
+    /// The world-transform determinant (negative means mirrored).
+    double determinant = 0.0;
+    /// The inherited opacity.
+    double opacity = 0.0;
+    /// Accumulated Euler rotation sampled one frame earlier (`time - 33.3`).
+    sdk::Vector3 rotation_before = {};
+    /// Accumulated Euler rotation in radians.
+    sdk::Vector3 rotation_xyz = {};
+    /// The sample time in milliseconds.
+    double time = 0.0;
+    /// The accumulated world transform.
+    Matrix4 world_transform = {};
+    /// Accumulated painter's-algorithm depth.
+    double z_depth = 0.0;
+};
+
+/// The projected sprite context used by subdivision and orientation.
+struct ProjectionContextInput {
+    /// The sampled camera.
+    Camera3dState camera = {};
+    /// The node's Euler rotation in radians.
+    sdk::Vector3 rotation_xyz = {};
+    /// The sprite's own scale.
+    sdk::Vector2 sprite_scale = {};
+    /// The projected `w` at the sprite origin.
+    double w = 0.0;
+    /// The node's world scale.
+    sdk::Vector3 world_scale = {};
+    /// The world-view-projection matrix for the sprite's local space.
+    Matrix4 wvp = {};
+};
+
+/// Fine-grained mesh parsing/material options.
+struct ObjParseOptionsInput {
+    /// The sprite bitmap size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// Material name -> sprite path.
+    std::optional<std::string> materials;
+    /// Uniform vertex scale.
+    std::optional<double> scale;
+    /// The sprite path used by untextured faces.
+    std::optional<std::string> sprite_path;
+    /// The `upAxis` value.
+    std::optional<std::string> up_axis;
+};
+
 /// An 8-bit RGBA colour.
 struct RgbaColor {
     /// Alpha channel.
@@ -361,7 +1112,7 @@ struct PatternFill {
     /// The pattern colour.
     RgbaColor color = {};
     /// The pattern kind.
-    std::string kind = "";
+    std::string kind = "Checker";
     /// The pattern opacity in `0.0..=1.0`.
     double opacity = 0.0;
     /// The cell size in pixels.
@@ -371,7 +1122,7 @@ struct PatternFill {
 /// A shape to draw.
 struct Shape {
     /// The `booleanOperation` value.
-    std::optional<std::string> boolean_operation;
+    std::optional<sdk::BooleanOperation> boolean_operation;
     /// The `cap` value.
     std::optional<std::string> cap;
     /// The centre (rect/rounded-rect/ellipse/circle/text).
@@ -381,7 +1132,7 @@ struct Shape {
     /// The corner radius for a rounded rectangle.
     std::optional<double> corner_radius;
     /// The `curveKind` value.
-    std::optional<std::string> curve_kind;
+    std::optional<sdk::CurveKind> curve_kind;
     /// A dash pattern as `[dash, gap]` lengths.
     std::optional<std::vector<double>> dash;
     /// The `fill` value.
@@ -393,7 +1144,7 @@ struct Shape {
     /// The `join` value.
     std::optional<std::string> join;
     /// The shape kind.
-    std::string kind = "";
+    std::string kind = "Rect";
     /// Explicit points (line endpoints, polygon/path vertices).
     std::optional<std::vector<sdk::Vector2>> points;
     /// The size (width and height; a circle's diameter is `size.x`).
@@ -404,6 +1155,82 @@ struct Shape {
     std::optional<double> stroke_width;
     /// The text payload for a `Text` shape.
     std::optional<std::string> text;
+};
+
+/// Bake options.
+struct BakeOptionsInput {
+    /// Use adaptive time sampling (default).
+    std::optional<bool> adaptive_sampling;
+    /// Adaptive-sampling pixel tolerance.
+    std::optional<double> adaptive_tolerance_px;
+    /// Decimal places in the output.
+    std::optional<int> decimals;
+    /// Number of depth buckets.
+    std::optional<int> depth_buckets;
+    /// Sort sprites by depth.
+    std::optional<bool> depth_sort;
+    /// Bake end time.
+    std::optional<double> end_time;
+    /// Bake with multiple threads.
+    std::optional<bool> multithreaded;
+    /// Bake start time.
+    std::optional<double> start_time;
+    /// Fixed time step (when adaptive sampling is off).
+    std::optional<double> time_step;
+    /// 1D simplification tolerance.
+    std::optional<double> tolerance1d;
+    /// 2D simplification tolerance.
+    std::optional<double> tolerance2d;
+};
+
+/// A plain 3D scene: nodes, a camera and bake options.
+struct Scene3dInput {
+    /// The camera.
+    std::optional<Camera3dInput> camera;
+    /// The root nodes.
+    std::vector<Node3dInput> nodes = {};
+    /// The bake options.
+    std::optional<BakeOptionsInput> options;
+};
+
+/// A 2D-or-3D scene value. Exactly one field is expected.
+struct SceneInput {
+    /// The `scene2d` value.
+    std::optional<Scene2dInput> scene2d;
+    /// The `scene3d` value.
+    std::optional<Scene3dInput> scene3d;
+};
+
+/// An axis-aligned 2D bounding box.
+struct Box2 {
+    /// The maximum corner.
+    sdk::Vector2 max = {};
+    /// The minimum corner.
+    sdk::Vector2 min = {};
+};
+
+/// A bitmap glyph atlas keyed by character.
+struct GlyphAtlasInput {
+    /// The glyphs keyed by character.
+    std::optional<std::string> glyphs;
+    /// The line height.
+    std::optional<double> line_height;
+};
+
+/// Text layout options.
+struct TextOptionsInput {
+    /// The `color` value.
+    std::optional<sdk::Color4> color;
+    /// The fallback advance.
+    std::optional<double> fallback_advance;
+    /// Line-height multiplier.
+    std::optional<double> line_spacing;
+    /// The glyph origin id (`0..8`).
+    std::optional<int> origin;
+    /// The glyph scale.
+    std::optional<double> size;
+    /// Extra tracking.
+    std::optional<double> tracking;
 };
 
 /// An easing evaluation request.
@@ -440,6 +1267,26 @@ struct AtlasOptions {
     std::optional<int> padding;
 };
 
+/// A request naming a beatmap difficulty.
+struct BeatmapNameOptions {
+    /// The beatmap difficulty name (`version`).
+    std::string name = "";
+};
+
+/// A `Beatmap.*` value query.
+struct BeatmapTimeOptions {
+    /// The beatmap value.
+    BeatmapModel beatmap = {};
+    /// The query time in milliseconds.
+    double time = 0.0;
+};
+
+/// A value request carrying a beatmap.
+struct BeatmapValueOptions {
+    /// The beatmap model.
+    BeatmapModel beatmap = {};
+};
+
 /// A polygon boolean request.
 struct BooleanOptions {
     /// The clip polygon.
@@ -448,6 +1295,160 @@ struct BooleanOptions {
     sdk::BooleanOperation operation = {};
     /// The subject polygon.
     std::vector<sdk::Vector2> subject = {};
+};
+
+/// A request to sample a 2D camera.
+struct Camera2dStateOptions {
+    /// The camera to sample.
+    Camera2dInput camera = {};
+    /// The sample time in milliseconds.
+    double time = 0.0;
+};
+
+/// A `Camera3d.create` request.
+struct Camera3dCreateOptions {
+    /// The `kind` value.
+    std::optional<std::string> kind;
+};
+
+/// A `Camera3d.linearizeZ` request.
+struct Camera3dLinearizeZOptions {
+    /// The sampled camera state.
+    Camera3dState camera = {};
+    /// The normalized device depth.
+    double z = 0.0;
+};
+
+/// A `Camera3d.opacityAt` request.
+struct Camera3dOpacityAtOptions {
+    /// The sampled camera state.
+    Camera3dState camera = {};
+    /// The projected `w` distance.
+    double distance = 0.0;
+};
+
+/// A request to sample a 3D camera.
+struct Camera3dStateOptions {
+    /// The camera to sample.
+    Camera3dInput camera = {};
+    /// The sample time in milliseconds.
+    double time = 0.0;
+};
+
+/// A `Camera3d.toScreenSpace` request.
+struct Camera3dToScreenSpaceOptions {
+    /// The sampled camera state.
+    Camera3dState camera = {};
+    /// The world-space point to project.
+    sdk::Vector3 point = {};
+    /// The world-view-projection transform.
+    Matrix4 transform = {};
+};
+
+/// A color helper's typed input.
+struct ColorOptions {
+    /// The target alpha.
+    std::optional<double> alpha;
+    /// The operation amount/weight.
+    std::optional<double> amount;
+    /// A color keyframe channel.
+    std::optional<std::string> channel;
+    /// The `color` value.
+    std::optional<sdk::Color4> color;
+    /// The component index for setComponent.
+    std::optional<int> component;
+    /// The gradient channel sample count.
+    std::optional<int> count;
+    /// The hue rotation in degrees.
+    std::optional<double> degrees;
+    /// A vec4 delta for offset/offsetChannel/randomize.
+    std::optional<std::string> delta;
+    /// The gradient channel range end.
+    std::optional<double> end;
+    /// A vec4 factor for scale/scaleChannel.
+    std::optional<std::string> factor;
+    /// The maximum vec4 for randomize.
+    std::optional<std::string> max;
+    /// The minimum vec4 for randomize.
+    std::optional<std::string> min;
+    /// The named color operation for `apply`/`applyChannel`.
+    std::optional<std::string> op;
+    /// The `other` value.
+    std::optional<sdk::Color4> other;
+    /// Whether gradients repeat.
+    std::optional<bool> repeat;
+    /// The randomization seed.
+    std::optional<int> seed;
+    /// The color space (`rgb`, `hsl`, `hsv`, `oklab`).
+    std::optional<std::string> space;
+    /// The gradient channel range start.
+    std::optional<double> start;
+    /// Gradient stops.
+    std::optional<std::vector<ColorStopInput>> stops;
+    /// The gradient sample time.
+    std::optional<double> t;
+    /// A numeric value (setComponent/fromSpace vector).
+    std::optional<std::string> value;
+    /// The mixing/tint weight.
+    std::optional<double> weight;
+};
+
+/// A 2D command helper's typed input.
+struct CommandHelperOptions {
+    /// The scaling anchor time.
+    std::optional<double> anchor;
+    /// The split time.
+    std::optional<double> at;
+    /// The alignment beat duration.
+    std::optional<double> beat;
+    /// The input commands.
+    std::vector<StoryboardCommand> commands = {};
+    /// The duplication count.
+    std::optional<int> count;
+    /// The shift delta.
+    std::optional<double> delta;
+    /// The `easing` value.
+    std::optional<std::string> easing;
+    /// The range end time.
+    std::optional<double> end;
+    /// The scaling factor.
+    std::optional<double> factor;
+    /// The `kind` value.
+    std::optional<std::string> kind;
+    /// The randomization maximum.
+    std::optional<double> max;
+    /// The randomization minimum.
+    std::optional<double> min;
+    /// The flatten mode.
+    std::optional<std::string> mode;
+    /// The duplication time offset.
+    std::optional<double> offset;
+    /// The easing sample count.
+    std::optional<int> samples;
+    /// The randomization seed.
+    std::optional<int> seed;
+    /// The range start time.
+    std::optional<double> start;
+    /// The alignment subdivision.
+    std::optional<int> subdivision;
+    /// The quantize time step.
+    std::optional<double> time_step;
+    /// The merge tolerance.
+    std::optional<double> tolerance;
+    /// The value offset for mapCommands.
+    std::optional<double> value_offset;
+    /// The value scale for mapCommands.
+    std::optional<double> value_scale;
+    /// The alignment/quantize value step.
+    std::optional<double> value_step;
+    /// The cubic-bezier x1 control point.
+    std::optional<double> x1;
+    /// The cubic-bezier x2 control point.
+    std::optional<double> x2;
+    /// The cubic-bezier y1 control point.
+    std::optional<double> y1;
+    /// The cubic-bezier y2 control point.
+    std::optional<double> y2;
 };
 
 /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
@@ -466,6 +1467,12 @@ struct CommandOptions {
     std::string end_json = "";
     /// The parameter kind for a `parameter` command.
     std::string parameter = "";
+};
+
+/// A `ControlPoint.*` value query.
+struct ControlPointValueOptions {
+    /// The control point value.
+    ControlPointModel control_point = {};
 };
 
 /// Create an animation sprite.
@@ -552,6 +1559,68 @@ struct CurveSampleOptions {
     bool by_arc_length = false;
 };
 
+/// A diagnostics request for the beatmap model.
+struct DiagnoseBeatmapOptions {
+    /// The beatmap model.
+    BeatmapModel beatmap = {};
+};
+
+/// A diagnostics request for the storyboard model.
+struct DiagnoseStoryboardOptions {
+    /// The storyboard model.
+    Storyboard storyboard = {};
+};
+
+/// A `Beatmap.difficultyRange` request.
+struct DifficultyRangeOptions {
+    /// The difficulty setting value in `0..=10`.
+    double difficulty = 0.0;
+    /// The output value at difficulty `10`.
+    double max = 0.0;
+    /// The output value at difficulty `5`.
+    double mid = 0.0;
+    /// The output value at difficulty `0`.
+    double min = 0.0;
+};
+
+/// An easing helper's typed input.
+struct EasingHelperOptions {
+    /// The `a` value.
+    std::optional<std::string> a;
+    /// The amplification amount.
+    std::optional<double> amount;
+    /// The `b` value.
+    std::optional<std::string> b;
+    /// The repeat/sample count.
+    std::optional<int> count;
+    /// The `easing` value.
+    std::optional<std::string> easing;
+    /// The remap range start.
+    std::optional<double> from;
+    /// The stagger index.
+    std::optional<int> index;
+    /// The `inner` value.
+    std::optional<std::string> inner;
+    /// The `outer` value.
+    std::optional<std::string> outer;
+    /// The piecewise remap segments.
+    std::optional<std::vector<EasingSegmentInput>> segments;
+    /// The stagger step.
+    std::optional<double> step;
+    /// The normalized time.
+    std::optional<double> t;
+    /// The remap range end.
+    std::optional<double> to;
+    /// The cubic-bezier x1 control point.
+    std::optional<double> x1;
+    /// The cubic-bezier x2 control point.
+    std::optional<double> x2;
+    /// The cubic-bezier y1 control point.
+    std::optional<double> y1;
+    /// The cubic-bezier y2 control point.
+    std::optional<double> y2;
+};
+
 /// A named-or-custom easing evaluation request.
 struct EasingValueOptions {
     /// The normalized time in `0.0..=1.0`.
@@ -590,10 +1659,26 @@ struct EncodeVideoOptions {
     std::optional<std::string> pixel_format;
 };
 
+/// A direct `.osb` export request from raw text.
+struct ExportOsbOptions {
+    /// The `exportSettings` value.
+    std::optional<ExportSettingsInput> export_settings;
+    /// The `.osb` storyboard text to re-export.
+    std::string text = "";
+};
+
 /// A request to export a beatmap as `.osu` text.
 struct ExportOsuOptions {
     /// The beatmap to serialize.
-    Beatmap beatmap = {};
+    BeatmapModel beatmap = {};
+};
+
+/// A direct `.osb` export request from a storyboard model.
+struct ExportStoryboardOptions {
+    /// The `exportSettings` value.
+    std::optional<ExportSettingsInput> export_settings;
+    /// The storyboard model to export.
+    Storyboard storyboard = {};
 };
 
 /// An audio-extraction request (media -> audio file).
@@ -626,6 +1711,14 @@ struct ExtractFramesOptions {
     std::optional<std::string> pixel_format;
 };
 
+/// Query the FFT frequency for an audio path or custom override.
+struct FftFrequencyOptions {
+    /// A positive custom frequency override in hertz.
+    std::optional<double> custom_frequency;
+    /// Optional audio path (relative to the mapset root) to inspect.
+    std::optional<std::string> path;
+};
+
 /// An FFT request against a `.wav` file.
 struct FftOptions {
     /// Path to the audio file.
@@ -642,6 +1735,62 @@ struct FitOptions {
     std::vector<sdk::Vector2> points = {};
     /// The maximum allowed deviation.
     double tolerance = 0.0;
+};
+
+/// A `Generator.createCamera` request.
+struct GeneratorCameraCreateOptions {
+    /// The scene dimension.
+    std::string dimension = "scene2d";
+    /// The `kind` value.
+    std::optional<std::string> kind;
+};
+
+/// Configure generator context paths and metadata.
+struct GeneratorContextOptions {
+    /// The script base identifier.
+    std::optional<std::string> base_name;
+    /// The mapset root directory.
+    std::optional<std::string> mapset_path;
+    /// Whether the effect is marked multithreaded.
+    std::optional<bool> multithreaded;
+    /// The script name.
+    std::optional<std::string> name;
+    /// The project root directory.
+    std::optional<std::string> project_path;
+    /// Optionally reseed the deterministic RNG.
+    std::optional<int> random_seed;
+    /// The storyboard folder name.
+    std::optional<std::string> storyboard_folder;
+};
+
+/// A `Generator.createNode` request.
+struct GeneratorNodeCreateOptions {
+    /// The scene dimension.
+    std::string dimension = "scene2d";
+    /// The `layer` value.
+    std::optional<sdk::OsbLayer> layer;
+    /// A label for debugging.
+    std::optional<std::string> name;
+};
+
+/// A `Generator.createSegment` request.
+struct GeneratorSegmentOptions {
+    /// The parent layer handle.
+    LayerHandle parent = {};
+};
+
+/// A `Generator.createSprite` request.
+struct GeneratorSpriteCreateOptions {
+    /// Whether the sprite composites additively.
+    std::optional<bool> additive;
+    /// The scene dimension.
+    std::string dimension = "scene2d";
+    /// The `origin` value.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The 3D anchor origin id (used for `scene3d`).
+    std::optional<int> origin3d;
+    /// The sprite texture path.
+    std::string texture_path = "";
 };
 
 /// An FFT request against the runtime's loaded audio.
@@ -696,10 +1845,132 @@ struct InScreenBoundsOptions {
     sdk::Vector2 origin = {};
 };
 
+/// A keyframe helper's typed input (channel/command transforms and constructors).
+struct KeyframeOptions {
+    /// The merge/blend amount.
+    std::optional<double> amount;
+    /// The pulse amplitude.
+    std::optional<double> amplitude;
+    /// The channel axis (`x`, `y` or `z`).
+    std::optional<std::string> axis;
+    /// The pulse base value.
+    std::optional<double> base;
+    /// The alignment beat duration.
+    std::optional<double> beat;
+    /// A keyframe channel (`{ keys: [{ time, value: [...] }] }`).
+    std::optional<std::string> channel;
+    /// A command list to transform through its keyframe channel.
+    std::optional<std::vector<StoryboardCommand>> commands;
+    /// The repeat/resample/scatter count.
+    std::optional<int> count;
+    /// The simplification decimal precision.
+    std::optional<int> decimals;
+    /// The offset delta.
+    std::optional<double> delta;
+    /// A delta channel for offsetKeyframes.
+    std::optional<std::string> delta_channel;
+    /// The pulse duration.
+    std::optional<double> duration;
+    /// The `easing` value.
+    std::optional<std::string> easing;
+    /// The range end time.
+    std::optional<double> end;
+    /// The scaling factor.
+    std::optional<double> factor;
+    /// The pulse frequency.
+    std::optional<double> frequency;
+    /// The stagger index.
+    std::optional<int> index;
+    /// The `kind` value.
+    std::optional<std::string> kind;
+    /// The maximum randomization value (number or vec3 array depending on op).
+    std::optional<std::string> max;
+    /// The minimum randomization value (number or vec3 array depending on op).
+    std::optional<std::string> min;
+    /// The flatten mode (`mean`, `first`, `last` or `value`).
+    std::optional<std::string> mode;
+    /// The alignment offset.
+    std::optional<double> offset;
+    /// A second channel for mergeKeyframes.
+    std::optional<std::string> other;
+    /// The pulse phase.
+    std::optional<double> phase;
+    /// Whether repeats ping-pong.
+    std::optional<bool> ping_pong;
+    /// The mirror pivot value.
+    std::optional<double> pivot;
+    /// The easing sample count.
+    std::optional<int> samples;
+    /// The deterministic randomization seed.
+    std::optional<int> seed;
+    /// The scatter spread.
+    std::optional<double> spread;
+    /// The range start time.
+    std::optional<double> start;
+    /// The time/randomization step.
+    std::optional<double> step;
+    /// The alignment subdivision.
+    std::optional<int> subdivision;
+    /// The simplification tolerance.
+    std::optional<double> tolerance;
+    /// The flatten value when `mode` is `value`.
+    std::optional<double> value;
+    /// The smoothing window size.
+    std::optional<int> window;
+};
+
 /// Resolve (or create) a layer by name.
 struct LayerHandleOptions {
     /// The layer name.
     std::string name = "";
+};
+
+/// A `Line2d.create` request.
+struct Line2dCreateOptions {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The `origin` value.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The line texture path.
+    std::string texture_path = "";
+};
+
+/// A `Line3d.create` request.
+struct Line3dCreateOptions {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The line anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The line texture path.
+    std::string texture_path = "";
+};
+
+/// A `Line3d.createEx` request (extended line with separate start/end thickness).
+struct Line3dExCreateOptions {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// Cap overlap distance.
+    std::optional<double> cap_overlap;
+    /// Optional cap texture path.
+    std::optional<std::string> cap_sprite;
+    /// Minimum visible edge height.
+    std::optional<double> edge_overlap;
+    /// Optional edge texture path.
+    std::optional<std::string> edge_sprite;
+    /// Whether the end cap is enabled.
+    std::optional<bool> enable_end_cap;
+    /// Whether the start cap is enabled.
+    std::optional<bool> enable_start_cap;
+    /// Initial end thickness multiplier.
+    std::optional<double> end_thickness;
+    /// Whether caps rotate with the line direction.
+    std::optional<bool> oriented_caps;
+    /// The line anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// Initial start thickness multiplier.
+    std::optional<double> start_thickness;
+    /// The body texture path.
+    std::string texture_path = "";
 };
 
 /// A line-segment intersection request.
@@ -714,12 +1985,110 @@ struct LineIntersectOptions {
     sdk::Vector2 b2 = {};
 };
 
+/// A `Loop.detect` request.
+struct LoopDetectOptions {
+    /// Maximum candidate period.
+    double max_period = 0.0;
+    /// Minimum candidate period.
+    double min_period = 0.0;
+    /// The sampled signal.
+    std::vector<LoopSampleInput> samples = {};
+    /// Maximum allowed mismatch.
+    double tolerance = 0.0;
+};
+
+/// A stateless math operation: a function name plus its positional arguments.
+struct MathOptions {
+    /// The positional arguments (numbers, vectors, matrices, quaternions, ...).
+    std::optional<std::vector<std::string>> args;
+    /// The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
+    std::string name = "";
+};
+
+/// A `Mesh2d.create` request.
+struct Mesh2dCreateOptions {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// A label for debugging.
+    std::optional<std::string> name;
+    /// The `origin` value.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The default texture path.
+    std::optional<std::string> texture_path;
+};
+
+/// A `Mesh3d.create` request.
+struct Mesh3dCreateOptions {
+    /// A label for debugging.
+    std::optional<std::string> name;
+};
+
+/// A `Node2d.addChild` request.
+struct Node2dAddChildOptions {
+    /// The child to append.
+    Node2dInput child = {};
+    /// The node to update.
+    Node2dInput node = {};
+};
+
+/// A `Node2d.create` request.
+struct Node2dCreateOptions {
+    /// The `layer` value.
+    std::optional<sdk::OsbLayer> layer;
+    /// A label for debugging.
+    std::optional<std::string> name;
+};
+
+/// A `Node2d.timeRange` request.
+struct Node2dTimeRangeOptions {
+    /// The node to inspect.
+    Node2dInput node = {};
+};
+
+/// A `Node3d.addChild` request.
+struct Node3dAddChildOptions {
+    /// The child to append.
+    Node3dInput child = {};
+    /// The node to update.
+    Node3dInput node = {};
+};
+
 /// A `Node3d.create` request: an empty group node.
 struct Node3dCreateOptions {
     /// The `layer` value.
     sdk::OsbLayer layer = {};
     /// A label for debugging.
     std::string name = "";
+};
+
+/// A `Node3d.timeRange` request.
+struct Node3dTimeRangeOptions {
+    /// The node to inspect.
+    Node3dInput node = {};
+};
+
+/// A request to sample a 2D node.
+struct Object2dStateOptions {
+    /// The node to sample.
+    Node2dInput node = {};
+    /// The sample time in milliseconds.
+    double time = 0.0;
+};
+
+/// An `Object3d.rotationFlip` request: optionally negates a state's rotation.
+struct Object3dRotationFlipOptions {
+    /// Whether to negate the rotation.
+    std::optional<bool> flip;
+    /// The state to update.
+    Object3dState state = {};
+};
+
+/// A request to sample a 3D node.
+struct Object3dStateOptions {
+    /// The node to sample.
+    Node3dInput node = {};
+    /// The sample time in milliseconds.
+    double time = 0.0;
 };
 
 /// An `.osb` optimization request.
@@ -758,6 +2127,34 @@ struct OptimizeStoryboardOptions {
     std::string options_json = "{}";
 };
 
+/// An `Orientation.resolve` request.
+struct OrientationResolveOptions {
+    /// The projected sprite context.
+    ProjectionContextInput context = {};
+    /// The orientation algorithm.
+    std::string orientation = "";
+};
+
+/// An origin helper's typed input.
+struct OriginHelperOptions {
+    /// The `anchor` value.
+    std::optional<sdk::Vector3> anchor;
+    /// The image height.
+    std::optional<double> height;
+    /// The `origin` value.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The `originOffset` value.
+    std::optional<sdk::Vector2> origin_offset;
+    /// The `position` value.
+    std::optional<sdk::Vector2> position;
+    /// The rotation in radians for inScreenBounds.
+    std::optional<double> rotation;
+    /// The `size` value.
+    std::optional<sdk::Vector2> size;
+    /// The image width.
+    std::optional<double> width;
+};
+
 /// An `.osz` export request.
 struct OszExportOptions {
     /// The output `.osz` path.
@@ -774,10 +2171,34 @@ struct OszImportOptions {
     std::string output_dir = "";
 };
 
+/// A binary STL/GLB parsing request.
+struct ParseBytesOptions {
+    /// The file bytes.
+    std::vector<int> bytes = {};
+    /// Parsing/material options.
+    std::optional<ObjParseOptionsInput> parse_options;
+};
+
+/// A text-based OBJ parsing request.
+struct ParseObjOptions {
+    /// Parsing/material options.
+    std::optional<ObjParseOptionsInput> parse_options;
+    /// The OBJ text.
+    std::string text = "";
+};
+
 /// A request carrying a single file path.
 struct PathOptions {
     /// The input file path.
     std::string path = "";
+};
+
+/// An integer random request (`min..max` with an exclusive upper bound).
+struct RandomIntOptions {
+    /// The exclusive upper bound.
+    int max = 0;
+    /// The inclusive lower bound.
+    int min = 0;
 };
 
 /// A deterministic random request.
@@ -786,6 +2207,12 @@ struct RandomOptions {
     double max = 0.0;
     /// The inclusive lower bound.
     double min = 0.0;
+};
+
+/// Set the deterministic RNG seed.
+struct RandomSeedOptions {
+    /// The new RNG seed.
+    int seed = 0;
 };
 
 /// A shape-rendering request: a canvas, a background and a shape list.
@@ -802,6 +2229,18 @@ struct RenderShapesOptions {
     std::optional<RgbaColor> background;
     /// Render at `n`x and downsample for anti-aliasing (default `1`).
     std::optional<int> supersample;
+};
+
+/// Set a sample's excluded flag.
+struct SampleExcludeOptions {
+    /// Whether the sample is excluded from output.
+    bool exclude = false;
+};
+
+/// Write one sample to its `.osb` text line with writer settings.
+struct SampleWriteOsbOptions {
+    /// The `exportSettings` value.
+    std::optional<ExportSettingsInput> export_settings;
 };
 
 /// A `Scene2d.addChild` request: append a node to a scene's root.
@@ -872,6 +2311,18 @@ struct Scene3dTimeRangeOptions {
     std::string scene_json = "{}";
 };
 
+/// A `Generator.createScene` request: the scene dimension.
+struct SceneCreateOptions {
+    /// The dimension of the empty scene.
+    std::string kind = "scene2d";
+};
+
+/// A `Generator.generateScene` request: the scene to bake.
+struct SceneGenerateOptions {
+    /// The 2D or 3D scene.
+    SceneInput scene = {};
+};
+
 /// Record a depth index on a segment.
 struct SegmentAddIndexOptions {
     /// The depth index.
@@ -898,10 +2349,118 @@ struct SimplifyOptions {
     double tolerance = 0.0;
 };
 
+/// A `Sprite3d.create` request.
+struct Sprite3dCreateOptions {
+    /// Whether the sprite composites additively.
+    std::optional<bool> additive;
+    /// The sprite anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The sprite texture path.
+    std::string texture_path = "";
+};
+
+/// An instance screen-bounds query.
+struct SpriteBoundsOptions {
+    /// The `bounds` value.
+    std::optional<Box2> bounds;
+    /// The `originOffset` value.
+    std::optional<sdk::Vector2> origin_offset;
+    /// The sprite's bitmap size in pixels.
+    sdk::Vector2 size = {};
+    /// The sample time in milliseconds.
+    double time = 0.0;
+};
+
+/// Clear commands of one kind on a sprite, optionally within a time range.
+struct SpriteClearCommandsOptions {
+    /// Split/trim overlapping commands at the cut boundaries (default `true`).
+    std::optional<bool> clean_cut;
+    /// The range start in milliseconds (unbounded when omitted).
+    std::optional<double> from_time;
+    /// The command kind to clear.
+    std::string kind = "move";
+    /// The range end in milliseconds (unbounded when omitted).
+    std::optional<double> to_time;
+};
+
+/// Clear all commands on a sprite, optionally within a time range.
+struct SpriteClearOptions {
+    /// Split/trim overlapping commands at the cut boundaries (default `true`).
+    std::optional<bool> clean_cut;
+    /// The range start in milliseconds (unbounded when omitted).
+    std::optional<double> from_time;
+    /// The range end in milliseconds (unbounded when omitted).
+    std::optional<double> to_time;
+};
+
+/// Set a sprite's excluded flag.
+struct SpriteExcludeOptions {
+    /// Whether the sprite is excluded from output.
+    bool exclude = false;
+};
+
+/// A `Procedural.generate` request.
+struct SpriteGenerateOptions {
+    /// The sprite anchor in local `0..1` space.
+    std::vector<double> anchor = {};
+    /// The source bitmap size.
+    sdk::Vector2 bitmap_size = {};
+    /// The projected sprite context.
+    ProjectionContextInput context = {};
+    /// The output directory.
+    std::string out_dir = "";
+    /// The subdivision strategy.
+    std::string projection = "";
+    /// The source sprite path.
+    std::string source_path = "";
+};
+
+/// Update a sprite's initial state, name or exclusion flag.
+struct SpriteInitialStateOptions {
+    /// The new initial additive flag.
+    std::optional<bool> additive;
+    /// The `color` value.
+    std::optional<sdk::Color4> color;
+    /// The new command split threshold.
+    std::optional<double> command_split_threshold;
+    /// The new excluded flag.
+    std::optional<bool> exclude;
+    /// The new initial horizontal-flip flag.
+    std::optional<bool> flip_h;
+    /// The new initial vertical-flip flag.
+    std::optional<bool> flip_v;
+    /// The new sprite name.
+    std::optional<std::string> name;
+    /// The new initial opacity in `0..=1`.
+    std::optional<double> opacity;
+    /// The `origin` value.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The `position` value.
+    std::optional<sdk::Vector2> position;
+    /// The new initial rotation in radians.
+    std::optional<double> rotation;
+    /// The `scale` value.
+    std::optional<sdk::Vector2> scale;
+    /// The new texture path.
+    std::optional<std::string> texture_path;
+};
+
+/// Set a sprite's name.
+struct SpriteNameOptions {
+    /// The new sprite name.
+    std::string name = "";
+};
+
 /// A sprite handle pair plus a sample time.
 struct SpriteTimeOptions {
     /// The sample time in milliseconds.
     double time = 0.0;
+};
+
+/// Write one sprite to its `.osb` text form with writer settings.
+struct SpriteWriteOsbOptions {
+    /// The `exportSettings` value.
+    std::optional<ExportSettingsInput> export_settings;
 };
 
 /// Start a loop group.
@@ -964,10 +2523,60 @@ struct StrokeOptions {
     double width = 0.0;
 };
 
+/// A `Subdivision.sprite` request.
+struct SubdivisionOptions {
+    /// The sprite anchor in local `0..1` space.
+    std::vector<double> anchor = {};
+    /// The source bitmap size.
+    sdk::Vector2 bitmap_size = {};
+    /// The projected sprite context.
+    ProjectionContextInput context = {};
+    /// The subdivision strategy.
+    std::string projection = "";
+};
+
+/// A text layout/plane request.
+struct TextLayoutOptions {
+    /// The glyph atlas.
+    GlyphAtlasInput atlas = {};
+    /// The layout options.
+    std::optional<TextOptionsInput> layout_options;
+    /// The text.
+    std::string text = "";
+};
+
 /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
 struct TextOptions {
     /// The text payload.
     std::string text = "";
+};
+
+/// A timeline helper's typed input.
+struct TimelineOptions {
+    /// The scaling anchor time.
+    std::optional<double> anchor;
+    /// A channel to add as a clip.
+    std::optional<std::string> channel;
+    /// A child timeline to group.
+    std::optional<std::string> child;
+    /// The repeat count.
+    std::optional<int> count;
+    /// The shift delta.
+    std::optional<double> delta;
+    /// The range end time.
+    std::optional<double> end;
+    /// The scaling factor.
+    std::optional<double> factor;
+    /// Another timeline for merge.
+    std::optional<std::string> other;
+    /// Whether repeats ping-pong.
+    std::optional<bool> ping_pong;
+    /// The range start time.
+    std::optional<double> start;
+    /// The stagger step.
+    std::optional<double> step;
+    /// The timeline model (`{ clips, children }`).
+    std::optional<std::string> timeline;
 };
 
 /// A time query.
@@ -976,11 +2585,73 @@ struct TimeOptions {
     double time = 0.0;
 };
 
+/// A stateless `Beatmap.timingTicks` request.
+struct TimingTickOptions {
+    /// The beatmap model.
+    BeatmapModel beatmap = {};
+    /// The range end time in milliseconds.
+    double end_time = 0.0;
+    /// The subdivision count per beat (for example `4` for quarter beats).
+    int snap_divisor = 0;
+    /// The range start time in milliseconds.
+    double start_time = 0.0;
+};
+
+/// A runtime `Generator.timingTicks` request against the active beatmap.
+struct TimingTickSpanOptions {
+    /// The range end time in milliseconds.
+    double end_time = 0.0;
+    /// The subdivision count per beat (for example `4` for quarter beats).
+    int snap_divisor = 0;
+    /// The range start time in milliseconds.
+    double start_time = 0.0;
+};
+
+/// A `Triangle2d.create` request.
+struct Triangle2dCreateOptions {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The `origin` value.
+    std::optional<sdk::OsbOrigin> origin;
+    /// The triangle texture path.
+    std::string texture_path = "";
+};
+
+/// A `Triangle3d.create` request.
+struct Triangle3dCreateOptions {
+    /// The texture size used for scale conversion.
+    std::optional<std::vector<double>> bitmap_size;
+    /// The triangle anchor origin id (`0..8`).
+    std::optional<int> origin;
+    /// The triangle texture path.
+    std::string texture_path = "";
+};
+
 inline std::string json(const BeatmapBreak& value);
 inline std::string json(const SliderData& value);
 inline std::string json(const HitObject& value);
-inline std::string json(const ControlPoint& value);
-inline std::string json(const Beatmap& value);
+inline std::string json(const ControlPointModel& value);
+inline std::string json(const BeatmapModel& value);
+inline std::string json(const Keyframe2d& value);
+inline std::string json(const Channel2d& value);
+inline std::string json(const Camera2dInput& value);
+inline std::string json(const Matrix4& value);
+inline std::string json(const Camera3dState& value);
+inline std::string json(const Keyframe1& value);
+inline std::string json(const Keyframe3& value);
+inline std::string json(const Camera3dInput& value);
+inline std::string json(const ColorStopInput& value);
+inline std::string json(const StoryboardCommand& value);
+inline std::string json(const StoryboardSample& value);
+inline std::string json(const AnimationMeta& value);
+inline std::string json(const StoryboardLoop& value);
+inline std::string json(const StoryboardTrigger& value);
+inline std::string json(const StoryboardSprite& value);
+inline std::string json(const StoryboardLayer& value);
+inline std::string json(const Storyboard& value);
+inline std::string json(const EasingSegmentInput& value);
+inline std::string json(const ExportSettingsInput& value);
+inline std::string json(const LayerHandle& value);
 inline std::string json(const ImageColor& value);
 inline std::string json(const ImageBevel& value);
 inline std::string json(const ImageCrop& value);
@@ -990,21 +2661,79 @@ inline std::string json(const ImageGradientMap& value);
 inline std::string json(const ImageOutline& value);
 inline std::string json(const ImagePattern& value);
 inline std::string json(const ImageOptions& value);
+inline std::string json(const LoopSampleInput& value);
+inline std::string json(const Line2dInput& value);
+inline std::string json(const MeshFaceInput& value);
+inline std::string json(const Mesh2dInput& value);
+inline std::string json(const Sprite2dInput& value);
+inline std::string json(const TimelineKeyInput& value);
+inline std::string json(const TimelineClipInput& value);
+inline std::string json(const TimelineInput& value);
+inline std::string json(const TransformTimeline2dInput& value);
+inline std::string json(const Transform2dInput& value);
+inline std::string json(const Triangle2dInput& value);
+inline std::string json(const Node2dInput& value);
+inline std::string json(const Keyframe4& value);
+inline std::string json(const Scene2dInput& value);
+inline std::string json(const Keyframe2& value);
+inline std::string json(const TransformTimeline3dInput& value);
+inline std::string json(const Node3dInput& value);
+inline std::string json(const Object3dState& value);
+inline std::string json(const ProjectionContextInput& value);
+inline std::string json(const ObjParseOptionsInput& value);
 inline std::string json(const RgbaColor& value);
 inline std::string json(const LinearGradient& value);
 inline std::string json(const PatternFill& value);
 inline std::string json(const Shape& value);
+inline std::string json(const BakeOptionsInput& value);
+inline std::string json(const Scene3dInput& value);
+inline std::string json(const SceneInput& value);
+inline std::string json(const Box2& value);
+inline std::string json(const GlyphAtlasInput& value);
+inline std::string json(const TextOptionsInput& value);
 inline std::string json(const std::vector<sdk::Vector2>& value);
 inline std::string json(const std::vector<double>& value);
 inline std::string json(const std::vector<BeatmapBreak>& value);
 inline std::string json(const std::vector<sdk::Color4>& value);
 inline std::string json(const std::vector<HitObject>& value);
-inline std::string json(const std::vector<ControlPoint>& value);
+inline std::string json(const std::vector<ControlPointModel>& value);
+inline std::string json(const std::vector<Keyframe2d>& value);
+inline std::string json(const std::vector<Keyframe1>& value);
+inline std::string json(const std::vector<Keyframe3>& value);
+inline std::string json(const std::vector<StoryboardCommand>& value);
+inline std::string json(const std::vector<StoryboardLoop>& value);
+inline std::string json(const std::vector<StoryboardTrigger>& value);
+inline std::string json(const std::vector<StoryboardSample>& value);
+inline std::string json(const std::vector<StoryboardSprite>& value);
+inline std::string json(const std::vector<StoryboardLayer>& value);
+inline std::string json(const std::vector<int>& value);
+inline std::string json(const std::vector<MeshFaceInput>& value);
+inline std::string json(const std::vector<TimelineKeyInput>& value);
+inline std::string json(const std::vector<TimelineInput>& value);
+inline std::string json(const std::vector<TimelineClipInput>& value);
+inline std::string json(const std::vector<Channel2d>& value);
+inline std::string json(const std::vector<Node2dInput>& value);
+inline std::string json(const std::vector<Node3dInput>& value);
+inline std::string json(const std::vector<Keyframe4>& value);
 inline std::string json(const std::vector<std::string>& value);
+inline std::string json(const std::vector<std::vector<Keyframe3>>& value);
+inline std::string json(const std::vector<Keyframe2>& value);
+inline std::string json(const std::vector<sdk::Vector3>& value);
+inline std::string json(const std::vector<ColorStopInput>& value);
+inline std::string json(const std::vector<EasingSegmentInput>& value);
+inline std::string json(const std::vector<LoopSampleInput>& value);
 inline std::string json(const std::vector<Shape>& value);
 
 inline std::string json(const sdk::Color4& value) {
         return "{\"r\":" + sdk::detail::number(value.r) + ",\"g\":" + sdk::detail::number(value.g) + ",\"b\":" + sdk::detail::number(value.b) + ",\"a\":" + sdk::detail::number(value.a) + "}";
+    }
+
+inline std::string json(const sdk::Vector3& value) {
+        return "{\"x\":" + sdk::detail::number(value.x) + ",\"y\":" + sdk::detail::number(value.y) + ",\"z\":" + sdk::detail::number(value.z) + "}";
+    }
+
+inline std::string json(const sdk::Vector4& value) {
+        return "{\"x\":" + sdk::detail::number(value.x) + ",\"y\":" + sdk::detail::number(value.y) + ",\"z\":" + sdk::detail::number(value.z) + ",\"w\":" + sdk::detail::number(value.w) + "}";
     }
 
 inline std::string json(const BeatmapBreak& value) {
@@ -1074,7 +2803,7 @@ inline std::string json(const HitObject& value) {
     return body;
 }
 
-inline std::string json(const ControlPoint& value) {
+inline std::string json(const ControlPointModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -1098,7 +2827,7 @@ inline std::string json(const ControlPoint& value) {
     return body;
 }
 
-inline std::string json(const Beatmap& value) {
+inline std::string json(const BeatmapModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -1127,6 +2856,347 @@ inline std::string json(const Beatmap& value) {
     add("timingPoints", json(value.timing_points));
     add("title", sdk::detail::quote(value.title));
     add("version", sdk::detail::quote(value.version));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Keyframe2d& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    add("time", sdk::detail::number(value.time));
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Channel2d& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("keys", json(value.keys));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Camera2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.anchor) add("anchor", json(*value.anchor));
+    if (value.position) add("position", json(*value.position));
+    if (value.rotation) add("rotation", json(*value.rotation));
+    if (value.zoom) add("zoom", json(*value.zoom));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Matrix4& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("m", json(value.m));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Camera3dState& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("aspectRatio", sdk::detail::number(value.aspect_ratio));
+    add("dofFocus", sdk::detail::number(value.dof_focus));
+    add("dofMaxBlur", sdk::detail::number(value.dof_max_blur));
+    add("dofRange", sdk::detail::number(value.dof_range));
+    add("farClip", sdk::detail::number(value.far_clip));
+    add("farFade", sdk::detail::number(value.far_fade));
+    add("focusDistance", sdk::detail::number(value.focus_distance));
+    add("nearClip", sdk::detail::number(value.near_clip));
+    add("nearFade", sdk::detail::number(value.near_fade));
+    add("resolutionScale", sdk::detail::number(value.resolution_scale));
+    add("viewProjection", json(value.view_projection));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Keyframe1& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Keyframe3& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Camera3dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.dof_focus) add("dofFocus", json(*value.dof_focus));
+    if (value.dof_max_blur) add("dofMaxBlur", json(*value.dof_max_blur));
+    if (value.dof_range) add("dofRange", json(*value.dof_range));
+    if (value.far_clip) add("farClip", json(*value.far_clip));
+    if (value.far_fade) add("farFade", json(*value.far_fade));
+    if (value.horizontal_fov) add("horizontalFov", json(*value.horizontal_fov));
+    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    if (value.near_clip) add("nearClip", json(*value.near_clip));
+    if (value.near_fade) add("nearFade", json(*value.near_fade));
+    if (value.position) add("position", json(*value.position));
+    if (value.resolution) add("resolution", json(*value.resolution));
+    if (value.roll) add("roll", json(*value.roll));
+    if (value.target) add("target", json(*value.target));
+    if (value.up) add("up", json(*value.up));
+    if (value.vertical_fov) add("verticalFov", json(*value.vertical_fov));
+    if (value.view_height) add("viewHeight", json(*value.view_height));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ColorStopInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("offset", sdk::detail::number(value.offset));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const StoryboardCommand& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.cubic_bezier) add("cubicBezier", json(*value.cubic_bezier));
+    add("easing", sdk::detail::quote(value.easing));
+    add("end", sdk::detail::quote(value.end));
+    add("endTime", sdk::detail::number(value.end_time));
+    add("kind", sdk::detail::quote(value.kind));
+    add("start", sdk::detail::quote(value.start));
+    add("startTime", sdk::detail::number(value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const StoryboardSample& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("exclude", (value.exclude ? "true" : "false"));
+    add("path", sdk::detail::quote(value.path));
+    add("time", sdk::detail::number(value.time));
+    add("volume", sdk::detail::number(value.volume));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const AnimationMeta& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("frameDelay", sdk::detail::number(value.frame_delay));
+    add("frames", std::to_string(value.frames));
+    add("loopType", sdk::detail::quote(sdk::to_string(value.loop_type)));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const StoryboardLoop& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("commands", json(value.commands));
+    add("count", std::to_string(value.count));
+    add("endTime", sdk::detail::number(value.end_time));
+    add("loopType", sdk::detail::quote(sdk::to_string(value.loop_type)));
+    add("startTime", sdk::detail::number(value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const StoryboardTrigger& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("commands", json(value.commands));
+    add("endTime", sdk::detail::number(value.end_time));
+    add("group", std::to_string(value.group));
+    add("name", sdk::detail::quote(value.name));
+    add("startTime", sdk::detail::number(value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const StoryboardSprite& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("additive", (value.additive ? "true" : "false"));
+    add("anchor", detail::vec(value.anchor));
+    if (value.animation) add("animation", json(*value.animation));
+    add("color", json(value.color));
+    add("commandSplitThreshold", sdk::detail::number(value.command_split_threshold));
+    add("commands", json(value.commands));
+    add("exclude", (value.exclude ? "true" : "false"));
+    add("flipH", (value.flip_h ? "true" : "false"));
+    add("flipV", (value.flip_v ? "true" : "false"));
+    add("loops", json(value.loops));
+    add("name", sdk::detail::quote(value.name));
+    add("opacity", sdk::detail::number(value.opacity));
+    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
+    add("position", detail::vec(value.position));
+    add("rotation", sdk::detail::number(value.rotation));
+    add("scale", detail::vec(value.scale));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    add("triggers", json(value.triggers));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const StoryboardLayer& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("identifier", sdk::detail::quote(value.identifier));
+    add("osbLayer", sdk::detail::quote(sdk::to_string(value.osb_layer)));
+    add("reverseDepth", (value.reverse_depth ? "true" : "false"));
+    add("samples", json(value.samples));
+    add("sprites", json(value.sprites));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Storyboard& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("layers", json(value.layers));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const EasingSegmentInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    add("end", sdk::detail::number(value.end));
+    add("from", sdk::detail::number(value.from));
+    add("start", sdk::detail::number(value.start));
+    add("to", sdk::detail::number(value.to));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ExportSettingsInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.number_format) add("numberFormat", sdk::detail::quote(*value.number_format));
+    if (value.number_precision) add("numberPrecision", std::to_string(*value.number_precision));
+    if (value.optimise_sprites) add("optimiseSprites", (*value.optimise_sprites ? "true" : "false"));
+    if (value.use_float_for_move) add("useFloatForMove", (*value.use_float_for_move ? "true" : "false"));
+    if (value.use_float_for_time) add("useFloatForTime", (*value.use_float_for_time ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const LayerHandle& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("layer", std::to_string(value.layer));
     body += "}";
     return body;
 }
@@ -1291,6 +3361,396 @@ inline std::string json(const ImageOptions& value) {
     return body;
 }
 
+inline std::string json(const LoopSampleInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
+    add("value", sdk::detail::number(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Line2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.end) add("end", json(*value.end));
+    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
+    if (value.start) add("start", json(*value.start));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    if (value.thickness) add("thickness", json(*value.thickness));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const MeshFaceInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.indices) add("indices", json(*value.indices));
+    if (value.material) add("material", sdk::detail::quote(*value.material));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Mesh2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.faces) add("faces", json(*value.faces));
+    if (value.materials) add("materials", *value.materials);
+    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
+    if (value.texture_path) add("texturePath", sdk::detail::quote(*value.texture_path));
+    if (value.vertices) add("vertices", json(*value.vertices));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Sprite2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
+    if (value.commands) add("commands", json(*value.commands));
+    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const TimelineKeyInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.easing) add("easing", std::to_string(*value.easing));
+    add("time", sdk::detail::number(value.time));
+    if (value.value) add("value", json(*value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const TimelineClipInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.keys) add("keys", json(*value.keys));
+    if (value.start) add("start", sdk::detail::number(*value.start));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const TimelineInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.children) add("children", json(*value.children));
+    if (value.clips) add("clips", json(*value.clips));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const TransformTimeline2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.anchor) add("anchor", json(*value.anchor));
+    if (value.color) add("color", json(*value.color));
+    if (value.opacity) add("opacity", json(*value.opacity));
+    if (value.position) add("position", json(*value.position));
+    if (value.rotation) add("rotation", json(*value.rotation));
+    if (value.scale) add("scale", json(*value.scale));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Transform2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.anchor) add("anchor", json(*value.anchor));
+    if (value.color) add("color", json(*value.color));
+    if (value.opacity) add("opacity", json(*value.opacity));
+    if (value.position) add("position", json(*value.position));
+    if (value.rotation) add("rotation", json(*value.rotation));
+    if (value.scale) add("scale", json(*value.scale));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Triangle2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
+    if (value.points) add("points", json(*value.points));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Node2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.children) add("children", json(*value.children));
+    if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
+    if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
+    if (value.inherits_transform) add("inheritsTransform", (*value.inherits_transform ? "true" : "false"));
+    if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
+    if (value.line) add("line", json(*value.line));
+    if (value.mesh) add("mesh", json(*value.mesh));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.sprite) add("sprite", json(*value.sprite));
+    if (value.timeline) add("timeline", json(*value.timeline));
+    if (value.transform) add("transform", json(*value.transform));
+    if (value.triangle) add("triangle", json(*value.triangle));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Keyframe4& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Scene2dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.camera) add("camera", json(*value.camera));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.root) add("root", json(*value.root));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Keyframe2& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
+    add("value", json(value.value));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const TransformTimeline3dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.color) add("color", json(*value.color));
+    if (value.opacity) add("opacity", json(*value.opacity));
+    if (value.pivot) add("pivot", json(*value.pivot));
+    if (value.position) add("position", json(*value.position));
+    if (value.rotation) add("rotation", json(*value.rotation));
+    if (value.rotation_quaternion) add("rotationQuaternion", json(*value.rotation_quaternion));
+    if (value.rotation_x) add("rotationX", json(*value.rotation_x));
+    if (value.rotation_y) add("rotationY", json(*value.rotation_y));
+    if (value.rotation_z) add("rotationZ", json(*value.rotation_z));
+    if (value.scale) add("scale", json(*value.scale));
+    if (value.z_depth) add("zDepth", json(*value.z_depth));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Node3dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.cap_overlap) add("capOverlap", sdk::detail::number(*value.cap_overlap));
+    if (value.cap_sprite) add("capSprite", sdk::detail::quote(*value.cap_sprite));
+    if (value.children) add("children", json(*value.children));
+    if (value.children_inherit_layer) add("childrenInheritLayer", (*value.children_inherit_layer ? "true" : "false"));
+    if (value.color) add("color", json(*value.color));
+    if (value.draw_below_parent) add("drawBelowParent", (*value.draw_below_parent ? "true" : "false"));
+    if (value.edge_overlap) add("edgeOverlap", sdk::detail::number(*value.edge_overlap));
+    if (value.edge_sprite) add("edgeSprite", sdk::detail::quote(*value.edge_sprite));
+    if (value.enable_end_cap) add("enableEndCap", (*value.enable_end_cap ? "true" : "false"));
+    if (value.enable_start_cap) add("enableStartCap", (*value.enable_start_cap ? "true" : "false"));
+    if (value.end) add("end", json(*value.end));
+    if (value.end_thickness) add("endThickness", json(*value.end_thickness));
+    if (value.faces) add("faces", json(*value.faces));
+    if (value.frame_delay) add("frameDelay", sdk::detail::number(*value.frame_delay));
+    if (value.frames) add("frames", json(*value.frames));
+    if (value.has3d) add("has3d", (*value.has3d ? "true" : "false"));
+    if (value.index) add("index", sdk::detail::number(*value.index));
+    if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
+    if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
+    if (value.inherits_rotation) add("inheritsRotation", (*value.inherits_rotation ? "true" : "false"));
+    if (value.inherits_z_depth) add("inheritsZDepth", (*value.inherits_z_depth ? "true" : "false"));
+    if (value.is_camera) add("isCamera", (*value.is_camera ? "true" : "false"));
+    if (value.is_scene) add("isScene", (*value.is_scene ? "true" : "false"));
+    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
+    if (value.materials) add("materials", *value.materials);
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.opacity) add("opacity", json(*value.opacity));
+    if (value.oriented_caps) add("orientedCaps", (*value.oriented_caps ? "true" : "false"));
+    if (value.origin) add("origin", std::to_string(*value.origin));
+    if (value.pivot) add("pivot", json(*value.pivot));
+    if (value.points) add("points", json(*value.points));
+    if (value.position) add("position", json(*value.position));
+    if (value.rotation) add("rotation", json(*value.rotation));
+    if (value.rotation_mode) add("rotationMode", sdk::detail::quote(*value.rotation_mode));
+    if (value.rotation_quaternion) add("rotationQuaternion", json(*value.rotation_quaternion));
+    if (value.rotation_x) add("rotationX", json(*value.rotation_x));
+    if (value.rotation_y) add("rotationY", json(*value.rotation_y));
+    if (value.rotation_z) add("rotationZ", json(*value.rotation_z));
+    if (value.scale) add("scale", json(*value.scale));
+    if (value.scene2d) add("scene2d", json(*value.scene2d));
+    if (value.sorter) add("sorter", sdk::detail::quote(*value.sorter));
+    if (value.sprite) add("sprite", sdk::detail::quote(*value.sprite));
+    if (value.sprite_rotation) add("spriteRotation", json(*value.sprite_rotation));
+    if (value.sprite_scale) add("spriteScale", json(*value.sprite_scale));
+    if (value.start) add("start", json(*value.start));
+    if (value.start_thickness) add("startThickness", json(*value.start_thickness));
+    if (value.thickness) add("thickness", json(*value.thickness));
+    if (value.timeline) add("timeline", json(*value.timeline));
+    if (value.use_distance_fade) add("useDistanceFade", (*value.use_distance_fade ? "true" : "false"));
+    if (value.vertices) add("vertices", json(*value.vertices));
+    if (value.was3d) add("was3d", (*value.was3d ? "true" : "false"));
+    if (value.within_composition) add("withinComposition", (*value.within_composition ? "true" : "false"));
+    if (value.z_depth) add("zDepth", json(*value.z_depth));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Object3dState& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("color", json(value.color));
+    add("determinant", sdk::detail::number(value.determinant));
+    add("opacity", sdk::detail::number(value.opacity));
+    add("rotationBefore", json(value.rotation_before));
+    add("rotationXyz", json(value.rotation_xyz));
+    add("time", sdk::detail::number(value.time));
+    add("worldTransform", json(value.world_transform));
+    add("zDepth", sdk::detail::number(value.z_depth));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ProjectionContextInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("camera", json(value.camera));
+    add("rotationXyz", json(value.rotation_xyz));
+    add("spriteScale", detail::vec(value.sprite_scale));
+    add("w", sdk::detail::number(value.w));
+    add("worldScale", json(value.world_scale));
+    add("wvp", json(value.wvp));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const ObjParseOptionsInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.materials) add("materials", *value.materials);
+    if (value.scale) add("scale", sdk::detail::number(*value.scale));
+    if (value.sprite_path) add("spritePath", sdk::detail::quote(*value.sprite_path));
+    if (value.up_axis) add("upAxis", sdk::detail::quote(*value.up_axis));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const RgbaColor& value) {
     std::string body = "{";
     bool first = true;
@@ -1346,12 +3806,12 @@ inline std::string json(const Shape& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
-    if (value.boolean_operation) add("booleanOperation", sdk::detail::quote(*value.boolean_operation));
+    if (value.boolean_operation) add("booleanOperation", sdk::detail::quote(sdk::to_string(*value.boolean_operation)));
     if (value.cap) add("cap", sdk::detail::quote(*value.cap));
     add("center", detail::vec(value.center));
     if (value.clip) add("clip", json(*value.clip));
     if (value.corner_radius) add("cornerRadius", sdk::detail::number(*value.corner_radius));
-    if (value.curve_kind) add("curveKind", sdk::detail::quote(*value.curve_kind));
+    if (value.curve_kind) add("curveKind", sdk::detail::quote(sdk::to_string(*value.curve_kind)));
     if (value.dash) add("dash", json(*value.dash));
     if (value.fill) add("fill", json(*value.fill));
     if (value.fill_gradient) add("fillGradient", json(*value.fill_gradient));
@@ -1363,6 +3823,104 @@ inline std::string json(const Shape& value) {
     if (value.stroke) add("stroke", json(*value.stroke));
     if (value.stroke_width) add("strokeWidth", sdk::detail::number(*value.stroke_width));
     if (value.text) add("text", sdk::detail::quote(*value.text));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const BakeOptionsInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.adaptive_sampling) add("adaptiveSampling", (*value.adaptive_sampling ? "true" : "false"));
+    if (value.adaptive_tolerance_px) add("adaptiveTolerancePx", sdk::detail::number(*value.adaptive_tolerance_px));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.depth_buckets) add("depthBuckets", std::to_string(*value.depth_buckets));
+    if (value.depth_sort) add("depthSort", (*value.depth_sort ? "true" : "false"));
+    if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
+    if (value.multithreaded) add("multithreaded", (*value.multithreaded ? "true" : "false"));
+    if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance1d) add("tolerance1d", sdk::detail::number(*value.tolerance1d));
+    if (value.tolerance2d) add("tolerance2d", sdk::detail::number(*value.tolerance2d));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Scene3dInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.camera) add("camera", json(*value.camera));
+    add("nodes", json(value.nodes));
+    if (value.options) add("options", json(*value.options));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const SceneInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.scene2d) add("scene2d", json(*value.scene2d));
+    if (value.scene3d) add("scene3d", json(*value.scene3d));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const Box2& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("max", detail::vec(value.max));
+    add("min", detail::vec(value.min));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const GlyphAtlasInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.glyphs) add("glyphs", *value.glyphs);
+    if (value.line_height) add("lineHeight", sdk::detail::number(*value.line_height));
+    body += "}";
+    return body;
+}
+
+inline std::string json(const TextOptionsInput& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.color) add("color", json(*value.color));
+    if (value.fallback_advance) add("fallbackAdvance", sdk::detail::number(*value.fallback_advance));
+    if (value.line_spacing) add("lineSpacing", sdk::detail::number(*value.line_spacing));
+    if (value.origin) add("origin", std::to_string(*value.origin));
+    if (value.size) add("size", sdk::detail::number(*value.size));
+    if (value.tracking) add("tracking", sdk::detail::number(*value.tracking));
     body += "}";
     return body;
 }
@@ -1397,8 +3955,116 @@ inline std::string json(const std::vector<HitObject>& value) {
     });
 }
 
-inline std::string json(const std::vector<ControlPoint>& value) {
-    return detail::array_json(value, [](const ControlPoint& item) {
+inline std::string json(const std::vector<ControlPointModel>& value) {
+    return detail::array_json(value, [](const ControlPointModel& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<Keyframe2d>& value) {
+    return detail::array_json(value, [](const Keyframe2d& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<Keyframe1>& value) {
+    return detail::array_json(value, [](const Keyframe1& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<Keyframe3>& value) {
+    return detail::array_json(value, [](const Keyframe3& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardCommand>& value) {
+    return detail::array_json(value, [](const StoryboardCommand& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardLoop>& value) {
+    return detail::array_json(value, [](const StoryboardLoop& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardTrigger>& value) {
+    return detail::array_json(value, [](const StoryboardTrigger& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardSample>& value) {
+    return detail::array_json(value, [](const StoryboardSample& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardSprite>& value) {
+    return detail::array_json(value, [](const StoryboardSprite& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<StoryboardLayer>& value) {
+    return detail::array_json(value, [](const StoryboardLayer& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<int>& value) {
+    return detail::array_json(value, [](const int& item) {
+        return std::to_string(item);
+    });
+}
+
+inline std::string json(const std::vector<MeshFaceInput>& value) {
+    return detail::array_json(value, [](const MeshFaceInput& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<TimelineKeyInput>& value) {
+    return detail::array_json(value, [](const TimelineKeyInput& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<TimelineInput>& value) {
+    return detail::array_json(value, [](const TimelineInput& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<TimelineClipInput>& value) {
+    return detail::array_json(value, [](const TimelineClipInput& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<Channel2d>& value) {
+    return detail::array_json(value, [](const Channel2d& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<Node2dInput>& value) {
+    return detail::array_json(value, [](const Node2dInput& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<Node3dInput>& value) {
+    return detail::array_json(value, [](const Node3dInput& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<Keyframe4>& value) {
+    return detail::array_json(value, [](const Keyframe4& item) {
         return json(item);
     });
 }
@@ -1406,6 +4072,42 @@ inline std::string json(const std::vector<ControlPoint>& value) {
 inline std::string json(const std::vector<std::string>& value) {
     return detail::array_json(value, [](const std::string& item) {
         return sdk::detail::quote(item);
+    });
+}
+
+inline std::string json(const std::vector<std::vector<Keyframe3>>& value) {
+    return detail::array_json(value, [](const std::vector<Keyframe3>& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<Keyframe2>& value) {
+    return detail::array_json(value, [](const Keyframe2& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<sdk::Vector3>& value) {
+    return detail::array_json(value, [](const sdk::Vector3& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<ColorStopInput>& value) {
+    return detail::array_json(value, [](const ColorStopInput& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<EasingSegmentInput>& value) {
+    return detail::array_json(value, [](const EasingSegmentInput& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<LoopSampleInput>& value) {
+    return detail::array_json(value, [](const LoopSampleInput& item) {
+        return json(item);
     });
 }
 
@@ -1431,6 +4133,287 @@ inline std::string request_json(const AtlasOptions& value) {
     return body;
 }
 
+inline std::string request_json(const BeatmapNameOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("name", sdk::detail::quote(value.name));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const BeatmapTimeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("beatmap", json(value.beatmap));
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const BeatmapValueOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("beatmap", json(value.beatmap));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Camera2dStateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("camera", json(value.camera));
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Camera3dCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Camera3dLinearizeZOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("camera", json(value.camera));
+    add("z", sdk::detail::number(value.z));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Camera3dOpacityAtOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("camera", json(value.camera));
+    add("distance", sdk::detail::number(value.distance));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Camera3dStateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("camera", json(value.camera));
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Camera3dToScreenSpaceOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("camera", json(value.camera));
+    add("point", json(value.point));
+    add("transform", json(value.transform));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ColorOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.alpha) add("alpha", sdk::detail::number(*value.alpha));
+    if (value.amount) add("amount", sdk::detail::number(*value.amount));
+    if (value.channel) add("channel", *value.channel);
+    if (value.color) add("color", json(*value.color));
+    if (value.component) add("component", std::to_string(*value.component));
+    if (value.count) add("count", std::to_string(*value.count));
+    if (value.degrees) add("degrees", sdk::detail::number(*value.degrees));
+    if (value.delta) add("delta", *value.delta);
+    if (value.end) add("end", sdk::detail::number(*value.end));
+    if (value.factor) add("factor", *value.factor);
+    if (value.max) add("max", *value.max);
+    if (value.min) add("min", *value.min);
+    if (value.op) add("op", sdk::detail::quote(*value.op));
+    if (value.other) add("other", json(*value.other));
+    if (value.repeat) add("repeat", (*value.repeat ? "true" : "false"));
+    if (value.seed) add("seed", std::to_string(*value.seed));
+    if (value.space) add("space", sdk::detail::quote(*value.space));
+    if (value.start) add("start", sdk::detail::number(*value.start));
+    if (value.stops) add("stops", json(*value.stops));
+    if (value.t) add("t", sdk::detail::number(*value.t));
+    if (value.value) add("value", *value.value);
+    if (value.weight) add("weight", sdk::detail::number(*value.weight));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const CommandHelperOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.anchor) add("anchor", sdk::detail::number(*value.anchor));
+    if (value.at) add("at", sdk::detail::number(*value.at));
+    if (value.beat) add("beat", sdk::detail::number(*value.beat));
+    add("commands", json(value.commands));
+    if (value.count) add("count", std::to_string(*value.count));
+    if (value.delta) add("delta", sdk::detail::number(*value.delta));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", sdk::detail::number(*value.end));
+    if (value.factor) add("factor", sdk::detail::number(*value.factor));
+    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    if (value.max) add("max", sdk::detail::number(*value.max));
+    if (value.min) add("min", sdk::detail::number(*value.min));
+    if (value.mode) add("mode", sdk::detail::quote(*value.mode));
+    if (value.offset) add("offset", sdk::detail::number(*value.offset));
+    if (value.samples) add("samples", std::to_string(*value.samples));
+    if (value.seed) add("seed", std::to_string(*value.seed));
+    if (value.start) add("start", sdk::detail::number(*value.start));
+    if (value.subdivision) add("subdivision", std::to_string(*value.subdivision));
+    if (value.time_step) add("timeStep", sdk::detail::number(*value.time_step));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    if (value.value_offset) add("valueOffset", sdk::detail::number(*value.value_offset));
+    if (value.value_scale) add("valueScale", sdk::detail::number(*value.value_scale));
+    if (value.value_step) add("valueStep", sdk::detail::number(*value.value_step));
+    if (value.x1) add("x1", sdk::detail::number(*value.x1));
+    if (value.x2) add("x2", sdk::detail::number(*value.x2));
+    if (value.y1) add("y1", sdk::detail::number(*value.y1));
+    if (value.y2) add("y2", sdk::detail::number(*value.y2));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ControlPointValueOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("controlPoint", json(value.control_point));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const DiagnoseBeatmapOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("beatmap", json(value.beatmap));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const DiagnoseStoryboardOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("storyboard", json(value.storyboard));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const DifficultyRangeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("difficulty", sdk::detail::number(value.difficulty));
+    add("max", sdk::detail::number(value.max));
+    add("mid", sdk::detail::number(value.mid));
+    add("min", sdk::detail::number(value.min));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const EasingHelperOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.a) add("a", sdk::detail::quote(*value.a));
+    if (value.amount) add("amount", sdk::detail::number(*value.amount));
+    if (value.b) add("b", sdk::detail::quote(*value.b));
+    if (value.count) add("count", std::to_string(*value.count));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.from) add("from", sdk::detail::number(*value.from));
+    if (value.index) add("index", std::to_string(*value.index));
+    if (value.inner) add("inner", sdk::detail::quote(*value.inner));
+    if (value.outer) add("outer", sdk::detail::quote(*value.outer));
+    if (value.segments) add("segments", json(*value.segments));
+    if (value.step) add("step", sdk::detail::number(*value.step));
+    if (value.t) add("t", sdk::detail::number(*value.t));
+    if (value.to) add("to", sdk::detail::number(*value.to));
+    if (value.x1) add("x1", sdk::detail::number(*value.x1));
+    if (value.x2) add("x2", sdk::detail::number(*value.x2));
+    if (value.y1) add("y1", sdk::detail::number(*value.y1));
+    if (value.y2) add("y2", sdk::detail::number(*value.y2));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const EncodeVideoOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -1449,6 +4432,20 @@ inline std::string request_json(const EncodeVideoOptions& value) {
     return body;
 }
 
+inline std::string request_json(const ExportOsbOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.export_settings) add("exportSettings", json(*value.export_settings));
+    add("text", sdk::detail::quote(value.text));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const ExportOsuOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -1458,6 +4455,20 @@ inline std::string request_json(const ExportOsuOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     add("beatmap", json(value.beatmap));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ExportStoryboardOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.export_settings) add("exportSettings", json(*value.export_settings));
+    add("storyboard", json(value.storyboard));
     body += "}";
     return body;
 }
@@ -1483,6 +4494,98 @@ inline std::string request_json(const ExtractFramesOptions& value) {
     return body;
 }
 
+inline std::string request_json(const FftFrequencyOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.custom_frequency) add("customFrequency", sdk::detail::number(*value.custom_frequency));
+    if (value.path) add("path", sdk::detail::quote(*value.path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GeneratorCameraCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("dimension", sdk::detail::quote(value.dimension));
+    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GeneratorContextOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.base_name) add("baseName", sdk::detail::quote(*value.base_name));
+    if (value.mapset_path) add("mapsetPath", sdk::detail::quote(*value.mapset_path));
+    if (value.multithreaded) add("multithreaded", (*value.multithreaded ? "true" : "false"));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.project_path) add("projectPath", sdk::detail::quote(*value.project_path));
+    if (value.random_seed) add("randomSeed", std::to_string(*value.random_seed));
+    if (value.storyboard_folder) add("storyboardFolder", sdk::detail::quote(*value.storyboard_folder));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GeneratorNodeCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("dimension", sdk::detail::quote(value.dimension));
+    if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GeneratorSegmentOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("parent", json(value.parent));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GeneratorSpriteCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
+    add("dimension", sdk::detail::quote(value.dimension));
+    if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
+    if (value.origin3d) add("origin3d", std::to_string(*value.origin3d));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const ImageProcessOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -1494,6 +4597,310 @@ inline std::string request_json(const ImageProcessOptions& value) {
     add("path", sdk::detail::quote(value.path));
     add("output", sdk::detail::quote(value.output));
     add("options", json(value.options));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const KeyframeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.amount) add("amount", sdk::detail::number(*value.amount));
+    if (value.amplitude) add("amplitude", sdk::detail::number(*value.amplitude));
+    if (value.axis) add("axis", sdk::detail::quote(*value.axis));
+    if (value.base) add("base", sdk::detail::number(*value.base));
+    if (value.beat) add("beat", sdk::detail::number(*value.beat));
+    if (value.channel) add("channel", *value.channel);
+    if (value.commands) add("commands", json(*value.commands));
+    if (value.count) add("count", std::to_string(*value.count));
+    if (value.decimals) add("decimals", std::to_string(*value.decimals));
+    if (value.delta) add("delta", sdk::detail::number(*value.delta));
+    if (value.delta_channel) add("deltaChannel", *value.delta_channel);
+    if (value.duration) add("duration", sdk::detail::number(*value.duration));
+    if (value.easing) add("easing", sdk::detail::quote(*value.easing));
+    if (value.end) add("end", sdk::detail::number(*value.end));
+    if (value.factor) add("factor", sdk::detail::number(*value.factor));
+    if (value.frequency) add("frequency", sdk::detail::number(*value.frequency));
+    if (value.index) add("index", std::to_string(*value.index));
+    if (value.kind) add("kind", sdk::detail::quote(*value.kind));
+    if (value.max) add("max", *value.max);
+    if (value.min) add("min", *value.min);
+    if (value.mode) add("mode", sdk::detail::quote(*value.mode));
+    if (value.offset) add("offset", sdk::detail::number(*value.offset));
+    if (value.other) add("other", *value.other);
+    if (value.phase) add("phase", sdk::detail::number(*value.phase));
+    if (value.ping_pong) add("pingPong", (*value.ping_pong ? "true" : "false"));
+    if (value.pivot) add("pivot", sdk::detail::number(*value.pivot));
+    if (value.samples) add("samples", std::to_string(*value.samples));
+    if (value.seed) add("seed", std::to_string(*value.seed));
+    if (value.spread) add("spread", sdk::detail::number(*value.spread));
+    if (value.start) add("start", sdk::detail::number(*value.start));
+    if (value.step) add("step", sdk::detail::number(*value.step));
+    if (value.subdivision) add("subdivision", std::to_string(*value.subdivision));
+    if (value.tolerance) add("tolerance", sdk::detail::number(*value.tolerance));
+    if (value.value) add("value", sdk::detail::number(*value.value));
+    if (value.window) add("window", std::to_string(*value.window));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Line2dCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Line3dCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.origin) add("origin", std::to_string(*value.origin));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Line3dExCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.cap_overlap) add("capOverlap", sdk::detail::number(*value.cap_overlap));
+    if (value.cap_sprite) add("capSprite", sdk::detail::quote(*value.cap_sprite));
+    if (value.edge_overlap) add("edgeOverlap", sdk::detail::number(*value.edge_overlap));
+    if (value.edge_sprite) add("edgeSprite", sdk::detail::quote(*value.edge_sprite));
+    if (value.enable_end_cap) add("enableEndCap", (*value.enable_end_cap ? "true" : "false"));
+    if (value.enable_start_cap) add("enableStartCap", (*value.enable_start_cap ? "true" : "false"));
+    if (value.end_thickness) add("endThickness", sdk::detail::number(*value.end_thickness));
+    if (value.oriented_caps) add("orientedCaps", (*value.oriented_caps ? "true" : "false"));
+    if (value.origin) add("origin", std::to_string(*value.origin));
+    if (value.start_thickness) add("startThickness", sdk::detail::number(*value.start_thickness));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const LoopDetectOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("maxPeriod", sdk::detail::number(value.max_period));
+    add("minPeriod", sdk::detail::number(value.min_period));
+    add("samples", json(value.samples));
+    add("tolerance", sdk::detail::number(value.tolerance));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const MathOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.args) add("args", json(*value.args));
+    add("name", sdk::detail::quote(value.name));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Mesh2dCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
+    if (value.texture_path) add("texturePath", sdk::detail::quote(*value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Mesh3dCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node2dAddChildOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("child", json(value.child));
+    add("node", json(value.node));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node2dCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.layer) add("layer", sdk::detail::quote(sdk::to_string(*value.layer)));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node2dTimeRangeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("node", json(value.node));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node3dAddChildOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("child", json(value.child));
+    add("node", json(value.node));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node3dTimeRangeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("node", json(value.node));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object2dStateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("node", json(value.node));
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object3dRotationFlipOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.flip) add("flip", (*value.flip ? "true" : "false"));
+    add("state", json(value.state));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Object3dStateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("node", json(value.node));
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const OrientationResolveOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("context", json(value.context));
+    add("orientation", sdk::detail::quote(value.orientation));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const OriginHelperOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.anchor) add("anchor", json(*value.anchor));
+    if (value.height) add("height", sdk::detail::number(*value.height));
+    if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
+    if (value.origin_offset) add("originOffset", detail::vec(*value.origin_offset));
+    if (value.position) add("position", detail::vec(*value.position));
+    if (value.rotation) add("rotation", sdk::detail::number(*value.rotation));
+    if (value.size) add("size", detail::vec(*value.size));
+    if (value.width) add("width", sdk::detail::number(*value.width));
     body += "}";
     return body;
 }
@@ -1526,6 +4933,61 @@ inline std::string request_json(const OszImportOptions& value) {
     return body;
 }
 
+inline std::string request_json(const ParseBytesOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("bytes", json(value.bytes));
+    if (value.parse_options) add("parseOptions", json(*value.parse_options));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const ParseObjOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.parse_options) add("parseOptions", json(*value.parse_options));
+    add("text", sdk::detail::quote(value.text));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const RandomIntOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("max", std::to_string(value.max));
+    add("min", std::to_string(value.min));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const RandomSeedOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("seed", std::to_string(value.seed));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const RenderShapesOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -1540,6 +5002,202 @@ inline std::string request_json(const RenderShapesOptions& value) {
     add("shapes", json(value.shapes));
     if (value.background) add("background", json(*value.background));
     if (value.supersample) add("supersample", std::to_string(*value.supersample));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SampleExcludeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("exclude", (value.exclude ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SampleWriteOsbOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.export_settings) add("exportSettings", json(*value.export_settings));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SceneCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("kind", sdk::detail::quote(value.kind));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SceneGenerateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("scene", json(value.scene));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Sprite3dCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
+    if (value.origin) add("origin", std::to_string(*value.origin));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SpriteBoundsOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bounds) add("bounds", json(*value.bounds));
+    if (value.origin_offset) add("originOffset", detail::vec(*value.origin_offset));
+    add("size", detail::vec(value.size));
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SpriteClearCommandsOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.clean_cut) add("cleanCut", (*value.clean_cut ? "true" : "false"));
+    if (value.from_time) add("fromTime", sdk::detail::number(*value.from_time));
+    add("kind", sdk::detail::quote(value.kind));
+    if (value.to_time) add("toTime", sdk::detail::number(*value.to_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SpriteClearOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.clean_cut) add("cleanCut", (*value.clean_cut ? "true" : "false"));
+    if (value.from_time) add("fromTime", sdk::detail::number(*value.from_time));
+    if (value.to_time) add("toTime", sdk::detail::number(*value.to_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SpriteExcludeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("exclude", (value.exclude ? "true" : "false"));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SpriteGenerateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("anchor", json(value.anchor));
+    add("bitmapSize", detail::vec(value.bitmap_size));
+    add("context", json(value.context));
+    add("outDir", sdk::detail::quote(value.out_dir));
+    add("projection", sdk::detail::quote(value.projection));
+    add("sourcePath", sdk::detail::quote(value.source_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SpriteInitialStateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.additive) add("additive", (*value.additive ? "true" : "false"));
+    if (value.color) add("color", json(*value.color));
+    if (value.command_split_threshold) add("commandSplitThreshold", sdk::detail::number(*value.command_split_threshold));
+    if (value.exclude) add("exclude", (*value.exclude ? "true" : "false"));
+    if (value.flip_h) add("flipH", (*value.flip_h ? "true" : "false"));
+    if (value.flip_v) add("flipV", (*value.flip_v ? "true" : "false"));
+    if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.opacity) add("opacity", sdk::detail::number(*value.opacity));
+    if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
+    if (value.position) add("position", detail::vec(*value.position));
+    if (value.rotation) add("rotation", sdk::detail::number(*value.rotation));
+    if (value.scale) add("scale", detail::vec(*value.scale));
+    if (value.texture_path) add("texturePath", sdk::detail::quote(*value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SpriteNameOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("name", sdk::detail::quote(value.name));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SpriteWriteOsbOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.export_settings) add("exportSettings", json(*value.export_settings));
     body += "}";
     return body;
 }
@@ -1565,6 +5223,262 @@ inline std::string request_json(const StoryboardVideoOptions& value) {
     if (value.end) add("end", sdk::detail::number(*value.end));
     if (value.pixel_format) add("pixelFormat", sdk::detail::quote(*value.pixel_format));
     if (value.crf) add("crf", std::to_string(*value.crf));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SubdivisionOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("anchor", json(value.anchor));
+    add("bitmapSize", detail::vec(value.bitmap_size));
+    add("context", json(value.context));
+    add("projection", sdk::detail::quote(value.projection));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TextLayoutOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("atlas", json(value.atlas));
+    if (value.layout_options) add("layoutOptions", json(*value.layout_options));
+    add("text", sdk::detail::quote(value.text));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TimelineOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.anchor) add("anchor", sdk::detail::number(*value.anchor));
+    if (value.channel) add("channel", *value.channel);
+    if (value.child) add("child", *value.child);
+    if (value.count) add("count", std::to_string(*value.count));
+    if (value.delta) add("delta", sdk::detail::number(*value.delta));
+    if (value.end) add("end", sdk::detail::number(*value.end));
+    if (value.factor) add("factor", sdk::detail::number(*value.factor));
+    if (value.other) add("other", *value.other);
+    if (value.ping_pong) add("pingPong", (*value.ping_pong ? "true" : "false"));
+    if (value.start) add("start", sdk::detail::number(*value.start));
+    if (value.step) add("step", sdk::detail::number(*value.step));
+    if (value.timeline) add("timeline", *value.timeline);
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TimingTickOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("beatmap", json(value.beatmap));
+    add("endTime", sdk::detail::number(value.end_time));
+    add("snapDivisor", std::to_string(value.snap_divisor));
+    add("startTime", sdk::detail::number(value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TimingTickSpanOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("endTime", sdk::detail::number(value.end_time));
+    add("snapDivisor", std::to_string(value.snap_divisor));
+    add("startTime", sdk::detail::number(value.start_time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Triangle2dCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.origin) add("origin", sdk::detail::quote(sdk::to_string(*value.origin)));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Triangle3dCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.bitmap_size) add("bitmapSize", json(*value.bitmap_size));
+    if (value.origin) add("origin", std::to_string(*value.origin));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const CreateSampleOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("path", sdk::detail::quote(value.path));
+    add("time", sdk::detail::number(value.time));
+    add("volume", sdk::detail::number(value.volume));
+    if (!value.layer.empty()) add("layer", sdk::detail::quote(value.layer));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const CurveOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("curve", detail::curve_spec(value.curve));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const GetFftOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
+    add("magnitudes", std::to_string(value.magnitudes));
+    add("cutoff", sdk::detail::number(value.cutoff));
+    if (!value.easing.empty()) add("easing", sdk::detail::quote(value.easing));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const HelperOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("name", sdk::detail::quote(value.name));
+    if (!value.input_json.empty()) add("input", value.input_json);
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const LayerHandleOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("name", sdk::detail::quote(value.name));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Node3dCreateOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("layer", sdk::detail::quote(sdk::to_string(value.layer)));
+    if (!value.name.empty()) add("name", sdk::detail::quote(value.name));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const PathOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("path", sdk::detail::quote(value.path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const Scene2dCreateSpriteOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("additive", (value.additive ? "true" : "false"));
+    add("origin", sdk::detail::quote(sdk::to_string(value.origin)));
+    add("texturePath", sdk::detail::quote(value.texture_path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const SpriteTimeOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("time", sdk::detail::number(value.time));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const TextOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("text", sdk::detail::quote(value.text));
     body += "}";
     return body;
 }
@@ -1606,6 +5520,11 @@ public:
         return impl_.in_screen_bounds(options.position, options.size, options.rotation, options.origin);
     }
 
+    /// The stateless math result
+    Json math(const MathOptions& options) const {
+        return detail::call(*library_, "Core.math", request_json(options));
+    }
+
     /// The runtime version
     std::string version() const {
         return impl_.version();
@@ -1619,7 +5538,7 @@ private:
 /// The clean `Curve` client.
 class Curve {
 public:
-    explicit Curve(const Library& library) : impl_(library) {}
+    explicit Curve(const Library& library) : library_(&library), impl_(library) {}
 
     /// Points along a circular arc
     sdk::PointList arc(const ArcOptions& options) const {
@@ -1654,6 +5573,11 @@ public:
     /// The fitted cubic Bézier segments
     Json fit(const FitOptions& options) const {
         return impl_.fit(options.points, options.tolerance);
+    }
+
+    /// The flattened polyline
+    sdk::PointList flatten(const CurveOptions& options) const {
+        return detail::parse_points(detail::call(*library_, "Curve.flatten", request_json(options)));
     }
 
     /// The curve's arc length
@@ -1697,13 +5621,14 @@ public:
     }
 
 private:
+    const Library* library_;
     sdk::Curve impl_;
 };
 
 /// The clean `Parsing` client.
 class Parsing {
 public:
-    explicit Parsing(const Library& library) : impl_(library), curve_(library) {}
+    explicit Parsing(const Library& library) : library_(&library), impl_(library), curve_(library) {}
 
     /// The serialized .osu text
     Json export_osu(const ExportOsuOptions& options) const {
@@ -1730,14 +5655,599 @@ public:
         return impl_.parse_beatmap(options.text);
     }
 
+    /// The parsed beatmap
+    sdk::Beatmap parse_osu_file(const PathOptions& options) const {
+        return sdk::parse_beatmap_json(detail::call(*library_, "Parsing.parseOsuFile", request_json(options)));
+    }
+
     /// The simplified polyline
     sdk::PointList simplify(const SimplifyOptions& options) const {
         return curve_.simplify(options.points, options.tolerance);
     }
 
 private:
+    const Library* library_;
     sdk::Storyboarding impl_;
     sdk::Curve curve_;
+};
+
+/// The clean `Keyframe` client.
+class Keyframe {
+public:
+    explicit Keyframe(const Library& library) : library_(&library) {}
+
+    /// The Keyframe.alignKeyframes helper result
+    Json align_keyframes(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.alignKeyframes", request_json(options)).at("value");
+    }
+
+    /// The keyframe helper result
+    Json call(const HelperOptions& options) const {
+        return detail::call(*library_, "Keyframe.call", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.easeKeyframes helper result
+    Json ease_keyframes(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.easeKeyframes", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.flatten helper result
+    Json flatten(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.flatten", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.loopKeyframes helper result
+    Json loop_keyframes(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.loopKeyframes", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.mergeKeyframes helper result
+    Json merge_keyframes(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.mergeKeyframes", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.mirror helper result
+    Json mirror(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.mirror", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.offsetKeyframes helper result
+    Json offset_keyframes(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.offsetKeyframes", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.pulse helper result
+    Json pulse(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.pulse", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.randomize helper result
+    Json randomize(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.randomize", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.repeatKeyframes helper result
+    Json repeat_keyframes(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.repeatKeyframes", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.resampleKeyframes helper result
+    Json resample_keyframes(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.resampleKeyframes", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.reverseKeyframes helper result
+    Json reverse_keyframes(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.reverseKeyframes", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.scaleKeyframes helper result
+    Json scale_keyframes(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.scaleKeyframes", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.scatter helper result
+    Json scatter(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.scatter", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.simplifyKeyframes helper result
+    Json simplify_keyframes(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.simplifyKeyframes", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.smoothKeyframes helper result
+    Json smooth_keyframes(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.smoothKeyframes", request_json(options)).at("value");
+    }
+
+    /// The Keyframe.stagger helper result
+    Json stagger(const KeyframeOptions& options) const {
+        return detail::call(*library_, "Keyframe.stagger", request_json(options)).at("value");
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Timeline` client.
+class Timeline {
+public:
+    explicit Timeline(const Library& library) : library_(&library) {}
+
+    /// The Timeline.add helper result
+    Json add(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.add", request_json(options)).at("value");
+    }
+
+    /// The Timeline.allClips helper result
+    Json all_clips(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.allClips", request_json(options)).at("value");
+    }
+
+    /// The timeline helper result
+    Json call(const HelperOptions& options) const {
+        return detail::call(*library_, "Timeline.call", request_json(options)).at("value");
+    }
+
+    /// The Timeline.childCount helper result
+    Json child_count(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.childCount", request_json(options)).at("value");
+    }
+
+    /// The Timeline.clipCount helper result
+    Json clip_count(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.clipCount", request_json(options)).at("value");
+    }
+
+    /// The Timeline.duration helper result
+    Json duration(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.duration", request_json(options)).at("value");
+    }
+
+    /// The Timeline.flush helper result
+    Json flush(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.flush", request_json(options)).at("value");
+    }
+
+    /// The Timeline.group helper result
+    Json group(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.group", request_json(options)).at("value");
+    }
+
+    /// The Timeline.merge helper result
+    Json merge(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.merge", request_json(options)).at("value");
+    }
+
+    /// The Timeline.new helper result
+    Json new_(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.new", request_json(options)).at("value");
+    }
+
+    /// The Timeline.repeat helper result
+    Json repeat(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.repeat", request_json(options)).at("value");
+    }
+
+    /// The Timeline.reverse helper result
+    Json reverse(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.reverse", request_json(options)).at("value");
+    }
+
+    /// The Timeline.scale helper result
+    Json scale(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.scale", request_json(options)).at("value");
+    }
+
+    /// The Timeline.shift helper result
+    Json shift(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.shift", request_json(options)).at("value");
+    }
+
+    /// The Timeline.slice helper result
+    Json slice(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.slice", request_json(options)).at("value");
+    }
+
+    /// The Timeline.stagger helper result
+    Json stagger(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.stagger", request_json(options)).at("value");
+    }
+
+    /// The Timeline.timeRange helper result
+    Json time_range(const TimelineOptions& options) const {
+        return detail::call(*library_, "Timeline.timeRange", request_json(options)).at("value");
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Color` client.
+class Color {
+public:
+    explicit Color(const Library& library) : library_(&library) {}
+
+    /// The Color.adjustHue helper result
+    Json adjust_hue(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.adjustHue", request_json(options)).at("value");
+    }
+
+    /// The Color.apply helper result
+    Json apply(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.apply", request_json(options)).at("value");
+    }
+
+    /// The Color.applyChannel helper result
+    Json apply_channel(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.applyChannel", request_json(options)).at("value");
+    }
+
+    /// The color helper result
+    Json call(const HelperOptions& options) const {
+        return detail::call(*library_, "Color.call", request_json(options)).at("value");
+    }
+
+    /// The Color.complement helper result
+    Json complement(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.complement", request_json(options)).at("value");
+    }
+
+    /// The Color.darken helper result
+    Json darken(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.darken", request_json(options)).at("value");
+    }
+
+    /// The Color.desaturate helper result
+    Json desaturate(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.desaturate", request_json(options)).at("value");
+    }
+
+    /// The Color.fade helper result
+    Json fade(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.fade", request_json(options)).at("value");
+    }
+
+    /// The Color.fadeIn helper result
+    Json fade_in(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.fadeIn", request_json(options)).at("value");
+    }
+
+    /// The Color.fadeOut helper result
+    Json fade_out(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.fadeOut", request_json(options)).at("value");
+    }
+
+    /// The Color.fromSpace helper result
+    Json from_space(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.fromSpace", request_json(options)).at("value");
+    }
+
+    /// The Color.gradient helper result
+    Json gradient(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.gradient", request_json(options)).at("value");
+    }
+
+    /// The Color.gradientChannel helper result
+    Json gradient_channel(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.gradientChannel", request_json(options)).at("value");
+    }
+
+    /// The Color.grayscale helper result
+    Json grayscale(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.grayscale", request_json(options)).at("value");
+    }
+
+    /// The Color.invert helper result
+    Json invert(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.invert", request_json(options)).at("value");
+    }
+
+    /// The Color.lighten helper result
+    Json lighten(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.lighten", request_json(options)).at("value");
+    }
+
+    /// The Color.mix helper result
+    Json mix(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.mix", request_json(options)).at("value");
+    }
+
+    /// The Color.offset helper result
+    Json offset(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.offset", request_json(options)).at("value");
+    }
+
+    /// The Color.offsetChannel helper result
+    Json offset_channel(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.offsetChannel", request_json(options)).at("value");
+    }
+
+    /// The Color.opacify helper result
+    Json opacify(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.opacify", request_json(options)).at("value");
+    }
+
+    /// The Color.randomize helper result
+    Json randomize(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.randomize", request_json(options)).at("value");
+    }
+
+    /// The Color.randomizeChannel helper result
+    Json randomize_channel(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.randomizeChannel", request_json(options)).at("value");
+    }
+
+    /// The Color.rotateHue helper result
+    Json rotate_hue(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.rotateHue", request_json(options)).at("value");
+    }
+
+    /// The Color.saturate helper result
+    Json saturate(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.saturate", request_json(options)).at("value");
+    }
+
+    /// The Color.scale helper result
+    Json scale(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.scale", request_json(options)).at("value");
+    }
+
+    /// The Color.scaleChannel helper result
+    Json scale_channel(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.scaleChannel", request_json(options)).at("value");
+    }
+
+    /// The Color.setComponent helper result
+    Json set_component(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.setComponent", request_json(options)).at("value");
+    }
+
+    /// The Color.shade helper result
+    Json shade(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.shade", request_json(options)).at("value");
+    }
+
+    /// The Color.tint helper result
+    Json tint(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.tint", request_json(options)).at("value");
+    }
+
+    /// The Color.toSpace helper result
+    Json to_space(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.toSpace", request_json(options)).at("value");
+    }
+
+    /// The Color.transparentize helper result
+    Json transparentize(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.transparentize", request_json(options)).at("value");
+    }
+
+    /// The Color.withAlpha helper result
+    Json with_alpha(const ColorOptions& options) const {
+        return detail::call(*library_, "Color.withAlpha", request_json(options)).at("value");
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Command` client.
+class Command {
+public:
+    explicit Command(const Library& library) : library_(&library) {}
+
+    /// The Command.alignCommands helper result
+    Json align_commands(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.alignCommands", request_json(options)).at("value");
+    }
+
+    /// The Command.applyBezier helper result
+    Json apply_bezier(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.applyBezier", request_json(options)).at("value");
+    }
+
+    /// The Command.applyEasing helper result
+    Json apply_easing(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.applyEasing", request_json(options)).at("value");
+    }
+
+    /// The command helper result
+    Json call(const HelperOptions& options) const {
+        return detail::call(*library_, "Command.call", request_json(options)).at("value");
+    }
+
+    /// The Command.duplicateCommands helper result
+    Json duplicate_commands(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.duplicateCommands", request_json(options)).at("value");
+    }
+
+    /// The Command.filterCommands helper result
+    Json filter_commands(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.filterCommands", request_json(options)).at("value");
+    }
+
+    /// The Command.flattenCommands helper result
+    Json flatten_commands(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.flattenCommands", request_json(options)).at("value");
+    }
+
+    /// The Command.mapCommands helper result
+    Json map_commands(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.mapCommands", request_json(options)).at("value");
+    }
+
+    /// The Command.mergeCommands helper result
+    Json merge_commands(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.mergeCommands", request_json(options)).at("value");
+    }
+
+    /// The Command.quantizeCommands helper result
+    Json quantize_commands(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.quantizeCommands", request_json(options)).at("value");
+    }
+
+    /// The Command.randomizeCommands helper result
+    Json randomize_commands(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.randomizeCommands", request_json(options)).at("value");
+    }
+
+    /// The Command.removeCommands helper result
+    Json remove_commands(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.removeCommands", request_json(options)).at("value");
+    }
+
+    /// The Command.reverseCommands helper result
+    Json reverse_commands(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.reverseCommands", request_json(options)).at("value");
+    }
+
+    /// The Command.scaleCommands helper result
+    Json scale_commands(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.scaleCommands", request_json(options)).at("value");
+    }
+
+    /// The Command.selectCommands helper result
+    Json select_commands(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.selectCommands", request_json(options)).at("value");
+    }
+
+    /// The Command.setEasing helper result
+    Json set_easing(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.setEasing", request_json(options)).at("value");
+    }
+
+    /// The Command.shiftCommands helper result
+    Json shift_commands(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.shiftCommands", request_json(options)).at("value");
+    }
+
+    /// The Command.splitCommands helper result
+    Json split_commands(const CommandHelperOptions& options) const {
+        return detail::call(*library_, "Command.splitCommands", request_json(options)).at("value");
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Origin` client.
+class Origin {
+public:
+    explicit Origin(const Library& library) : library_(&library) {}
+
+    /// The origin helper result
+    Json call(const HelperOptions& options) const {
+        return detail::call(*library_, "Origin.call", request_json(options)).at("value");
+    }
+
+    /// The Origin.getOriginVector helper result
+    Json get_origin_vector(const OriginHelperOptions& options) const {
+        return detail::call(*library_, "Origin.getOriginVector", request_json(options)).at("value");
+    }
+
+    /// The Origin.inScreenBounds helper result
+    Json in_screen_bounds(const OriginHelperOptions& options) const {
+        return detail::call(*library_, "Origin.inScreenBounds", request_json(options)).at("value");
+    }
+
+    /// The Origin.resolveAnchor helper result
+    Json resolve_anchor(const OriginHelperOptions& options) const {
+        return detail::call(*library_, "Origin.resolveAnchor", request_json(options)).at("value");
+    }
+
+    /// The Origin.resolveAnchor3d helper result
+    Json resolve_anchor3d(const OriginHelperOptions& options) const {
+        return detail::call(*library_, "Origin.resolveAnchor3d", request_json(options)).at("value");
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Easing` client.
+class Easing {
+public:
+    explicit Easing(const Library& library) : library_(&library) {}
+
+    /// The Easing.amplifyBezier helper result
+    Json amplify_bezier(const EasingHelperOptions& options) const {
+        return detail::call(*library_, "Easing.amplifyBezier", request_json(options)).at("value");
+    }
+
+    /// The Easing.amplifyEasing helper result
+    Json amplify_easing(const EasingHelperOptions& options) const {
+        return detail::call(*library_, "Easing.amplifyEasing", request_json(options)).at("value");
+    }
+
+    /// The Easing.bezierValue helper result
+    Json bezier_value(const EasingHelperOptions& options) const {
+        return detail::call(*library_, "Easing.bezierValue", request_json(options)).at("value");
+    }
+
+    /// The Easing.blendEasing helper result
+    Json blend_easing(const EasingHelperOptions& options) const {
+        return detail::call(*library_, "Easing.blendEasing", request_json(options)).at("value");
+    }
+
+    /// The easing helper result
+    Json call(const HelperOptions& options) const {
+        return detail::call(*library_, "Easing.call", request_json(options)).at("value");
+    }
+
+    /// The Easing.composeEasing helper result
+    Json compose_easing(const EasingHelperOptions& options) const {
+        return detail::call(*library_, "Easing.composeEasing", request_json(options)).at("value");
+    }
+
+    /// The Easing.mirrorEasing helper result
+    Json mirror_easing(const EasingHelperOptions& options) const {
+        return detail::call(*library_, "Easing.mirrorEasing", request_json(options)).at("value");
+    }
+
+    /// The Easing.pingPongEasing helper result
+    Json ping_pong_easing(const EasingHelperOptions& options) const {
+        return detail::call(*library_, "Easing.pingPongEasing", request_json(options)).at("value");
+    }
+
+    /// The Easing.remapEasing helper result
+    Json remap_easing(const EasingHelperOptions& options) const {
+        return detail::call(*library_, "Easing.remapEasing", request_json(options)).at("value");
+    }
+
+    /// The Easing.repeatEasing helper result
+    Json repeat_easing(const EasingHelperOptions& options) const {
+        return detail::call(*library_, "Easing.repeatEasing", request_json(options)).at("value");
+    }
+
+    /// The Easing.reverseEasing helper result
+    Json reverse_easing(const EasingHelperOptions& options) const {
+        return detail::call(*library_, "Easing.reverseEasing", request_json(options)).at("value");
+    }
+
+    /// The Easing.sampleBezier helper result
+    Json sample_bezier(const EasingHelperOptions& options) const {
+        return detail::call(*library_, "Easing.sampleBezier", request_json(options)).at("value");
+    }
+
+    /// The Easing.sampleEasing helper result
+    Json sample_easing(const EasingHelperOptions& options) const {
+        return detail::call(*library_, "Easing.sampleEasing", request_json(options)).at("value");
+    }
+
+    /// The Easing.staggerEasing helper result
+    Json stagger_easing(const EasingHelperOptions& options) const {
+        return detail::call(*library_, "Easing.staggerEasing", request_json(options)).at("value");
+    }
+
+    /// The Easing.stretchEasing helper result
+    Json stretch_easing(const EasingHelperOptions& options) const {
+        return detail::call(*library_, "Easing.stretchEasing", request_json(options)).at("value");
+    }
+
+private:
+    const Library* library_;
 };
 
 /// The clean `Audio` client.
@@ -1774,15 +6284,161 @@ public:
         return runtime_->exec("Audio.getFft", body);
     }
 
+    /// The FFT frequency in hertz
+    double get_fft_frequency(const FftFrequencyOptions& options) const {
+        return detail::call_runtime(runtime_, "Audio.getFftFrequency", request_json(options)).at("value").number();
+    }
+
 private:
     const Library* library_;
     sdk::Runtime* runtime_ = nullptr;
 };
 
+/// The clean `Beatmap` client.
+class Beatmap {
+public:
+    explicit Beatmap(const Library& library) : library_(&library) {}
+
+    /// The beat duration at the time
+    double beat_duration_at(const BeatmapTimeOptions& options) const {
+        return detail::call(*library_, "Beatmap.beatDurationAt", request_json(options)).at("value").number();
+    }
+
+    /// The BPM at the time
+    double bpm_at(const BeatmapTimeOptions& options) const {
+        return detail::call(*library_, "Beatmap.bpmAt", request_json(options)).at("value").number();
+    }
+
+    /// The active control point, if any
+    Json control_point_at(const BeatmapTimeOptions& options) const {
+        return detail::call(*library_, "Beatmap.controlPointAt", request_json(options));
+    }
+
+    /// The beatmap's control points
+    Json control_points(const BeatmapValueOptions& options) const {
+        return detail::call(*library_, "Beatmap.controlPoints", request_json(options));
+    }
+
+    /// The scaled difficulty value
+    double difficulty_range(const DifficultyRangeOptions& options) const {
+        return detail::call(*library_, "Beatmap.difficultyRange", request_json(options)).at("value").number();
+    }
+
+    /// The number of hit objects
+    double hit_object_count(const BeatmapValueOptions& options) const {
+        return detail::call(*library_, "Beatmap.hitObjectCount", request_json(options)).at("value").number();
+    }
+
+    /// The beatmap's hit objects
+    Json hit_objects(const BeatmapValueOptions& options) const {
+        return detail::call(*library_, "Beatmap.hitObjects", request_json(options));
+    }
+
+    /// The beatmap model
+    sdk::Beatmap info(const BeatmapValueOptions& options) const {
+        return sdk::parse_beatmap_json(detail::call(*library_, "Beatmap.info", request_json(options)));
+    }
+
+    /// The active red timing point
+    Json timing_point_at(const BeatmapTimeOptions& options) const {
+        return detail::call(*library_, "Beatmap.timingPointAt", request_json(options));
+    }
+
+    /// The beatmap's red timing points
+    Json timing_points(const BeatmapValueOptions& options) const {
+        return detail::call(*library_, "Beatmap.timingPoints", request_json(options));
+    }
+
+    /// The timing ticks in the requested range
+    Json timing_ticks(const TimingTickOptions& options) const {
+        return detail::call(*library_, "Beatmap.timingTicks", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Camera2d` client.
+class Camera2d {
+public:
+    explicit Camera2d(const Library& library) : library_(&library) {}
+
+    /// A new 2D camera value
+    Json create() const {
+        return detail::call(*library_, "Camera2d.create", "{}");
+    }
+
+    /// The sampled 2D camera
+    Json state_at(const Camera2dStateOptions& options) const {
+        return detail::call(*library_, "Camera2d.stateAt", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Camera3d` client.
+class Camera3d {
+public:
+    explicit Camera3d(const Library& library) : library_(&library) {}
+
+    /// A new 3D camera value
+    Json create(const Camera3dCreateOptions& options) const {
+        return detail::call(*library_, "Camera3d.create", request_json(options));
+    }
+
+    /// The linearized depth
+    double linearize_z(const Camera3dLinearizeZOptions& options) const {
+        return detail::call(*library_, "Camera3d.linearizeZ", request_json(options)).at("value").number();
+    }
+
+    /// The distance fade opacity
+    double opacity_at(const Camera3dOpacityAtOptions& options) const {
+        return detail::call(*library_, "Camera3d.opacityAt", request_json(options)).at("value").number();
+    }
+
+    /// The sampled 3D camera
+    Json state_at(const Camera3dStateOptions& options) const {
+        return detail::call(*library_, "Camera3d.stateAt", request_json(options));
+    }
+
+    /// The projected screen-space point `(x, y, depth, w)`
+    Json to_screen_space(const Camera3dToScreenSpaceOptions& options) const {
+        return detail::call(*library_, "Camera3d.toScreenSpace", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `ControlPoint` client.
+class ControlPoint {
+public:
+    explicit ControlPoint(const Library& library) : library_(&library) {}
+
+    /// The BPM for the control point
+    double bpm(const ControlPointValueOptions& options) const {
+        return detail::call(*library_, "ControlPoint.bpm", request_json(options)).at("value").number();
+    }
+
+    /// Whether the control point is inherited
+    bool is_inherited(const ControlPointValueOptions& options) const {
+        return detail::call(*library_, "ControlPoint.isInherited", request_json(options)).at("value").boolean();
+    }
+
+private:
+    const Library* library_;
+};
+
 /// The clean `Diagnostics` client.
 class Diagnostics {
 public:
-    explicit Diagnostics(const Library& library) : impl_(library) {}
+    explicit Diagnostics(const Library& library) : library_(&library), impl_(library) {}
+
+    /// Diagnostics for the beatmap model
+    Json diagnose_beatmap(const DiagnoseBeatmapOptions& options) const {
+        return detail::call(*library_, "Diagnostics.diagnoseBeatmap", request_json(options));
+    }
 
     /// Diagnostics for an `.osb` storyboard
     Json diagnose_osb(const TextOptions& options) const {
@@ -1794,14 +6450,30 @@ public:
         return impl_.diagnose_osu(options.text);
     }
 
+    /// Diagnostics for the storyboard model
+    Json diagnose_storyboard(const DiagnoseStoryboardOptions& options) const {
+        return detail::call(*library_, "Diagnostics.diagnoseStoryboard", request_json(options));
+    }
+
 private:
+    const Library* library_;
     sdk::Diagnostics impl_;
 };
 
 /// The clean `Optimize` client.
 class Optimize {
 public:
-    explicit Optimize(const Library& library) : impl_(library) {}
+    explicit Optimize(const Library& library) : library_(&library), impl_(library) {}
+
+    /// The exported `.osb` text
+    std::string export_osb(const ExportOsbOptions& options) const {
+        return detail::call(*library_, "Optimize.exportOsb", request_json(options)).at("value").string();
+    }
+
+    /// The exported `.osb` text
+    std::string export_storyboard(const ExportStoryboardOptions& options) const {
+        return detail::call(*library_, "Optimize.exportStoryboard", request_json(options)).at("value").string();
+    }
 
     /// The optimized `.osb` text and stats
     Json optimize_osb(const OptimizeOptions& options) const {
@@ -1828,13 +6500,14 @@ public:
     }
 
 private:
+    const Library* library_;
     sdk::Optimize impl_;
 };
 
 /// The clean `Image` client.
 class Image {
 public:
-    explicit Image(const Library& library) : impl_(library) {}
+    explicit Image(const Library& library) : library_(&library), impl_(library) {}
 
     /// The image's metadata
     Json info(const PathOptions& options) const {
@@ -1847,13 +6520,14 @@ public:
     }
 
 private:
+    const Library* library_;
     sdk::Image impl_;
 };
 
 /// The clean `ImageGen` client.
 class ImageGen {
 public:
-    explicit ImageGen(const Library& library) : impl_(library) {}
+    explicit ImageGen(const Library& library) : library_(&library), impl_(library) {}
 
     /// The packed atlas
     Json pack_atlas(const AtlasOptions& options) const {
@@ -1866,13 +6540,14 @@ public:
     }
 
 private:
+    const Library* library_;
     sdk::ImageGen impl_;
 };
 
 /// The clean `Media` client.
 class Media {
 public:
-    explicit Media(const Library& library) : impl_(library) {}
+    explicit Media(const Library& library) : library_(&library), impl_(library) {}
 
     /// The encoded video's metadata
     Json encode_video(const EncodeVideoOptions& options) const {
@@ -1900,7 +6575,83 @@ public:
     }
 
 private:
+    const Library* library_;
     sdk::Media impl_;
+};
+
+/// The clean `Loop` client.
+class Loop {
+public:
+    explicit Loop(const Library& library) : library_(&library) {}
+
+    /// The detected loop period, if any
+    Json detect(const LoopDetectOptions& options) const {
+        return detail::call(*library_, "Loop.detect", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Orientation` client.
+class Orientation {
+public:
+    explicit Orientation(const Library& library) : library_(&library) {}
+
+    /// The resolved screen rotation and scale
+    Json resolve(const OrientationResolveOptions& options) const {
+        return detail::call(*library_, "Orientation.resolve", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Procedural` client.
+class Procedural {
+public:
+    explicit Procedural(const Library& library) : library_(&library) {}
+
+    /// The generated sprite manifest
+    Json generate(const SpriteGenerateOptions& options) const {
+        return detail::call(*library_, "Procedural.generate", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Subdivision` client.
+class Subdivision {
+public:
+    explicit Subdivision(const Library& library) : library_(&library) {}
+
+    /// The subdivision cells
+    Json sprite(const SubdivisionOptions& options) const {
+        return detail::call(*library_, "Subdivision.sprite", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Text` client.
+class Text {
+public:
+    explicit Text(const Library& library) : library_(&library) {}
+
+    /// The laid-out glyphs
+    Json layout(const TextLayoutOptions& options) const {
+        return detail::call(*library_, "Text.layout", request_json(options));
+    }
+
+    /// A text node ready for a scene
+    Json plane(const TextLayoutOptions& options) const {
+        return detail::call(*library_, "Text.plane", request_json(options));
+    }
+
+private:
+    const Library* library_;
 };
 
 /// The clean `Scene2d` client.
@@ -1911,6 +6662,11 @@ public:
     /// The updated scene
     Json add_child(const Scene2dAddChildOptions& options) const {
         return detail::call(*library_, "Scene2d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
+    }
+
+    /// A new 2D camera value
+    Json create_camera() const {
+        return detail::call(*library_, "Scene2d.createCamera", "{}");
     }
 
     /// A new group node
@@ -1947,6 +6703,21 @@ public:
         return detail::call(*library_, "Scene3d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
     }
 
+    /// A new 3D camera value
+    Json create_camera(const Camera3dCreateOptions& options) const {
+        return detail::call(*library_, "Scene3d.createCamera", request_json(options));
+    }
+
+    /// A new 3D line node
+    Json create_line(const Line3dCreateOptions& options) const {
+        return detail::call(*library_, "Scene3d.createLine", request_json(options));
+    }
+
+    /// A new 3D mesh node
+    Json create_mesh(const Mesh3dCreateOptions& options) const {
+        return detail::call(*library_, "Scene3d.createMesh", request_json(options));
+    }
+
     /// A new 3D node
     Json create_node(const Node3dCreateOptions& options) const {
         return detail::call(*library_, "Scene3d.createNode", "{}");
@@ -1957,6 +6728,11 @@ public:
         return detail::call(*library_, "Scene3d.createSprite", "{\"texturePath\":" + sdk::detail::quote(options.texture_path) + ",\"origin\":" + std::to_string(options.origin) + ",\"additive\":" + (options.additive ? "true" : "false") + "}");
     }
 
+    /// A new 3D triangle node
+    Json create_triangle(const Triangle3dCreateOptions& options) const {
+        return detail::call(*library_, "Scene3d.createTriangle", request_json(options));
+    }
+
     /// Baked command spans
     Json generate(const Scene3dGenerateOptions& options) const {
         return detail::call(*library_, "Scene3d.generate", "{\"input\":" + options.input_json + "}");
@@ -1965,6 +6741,229 @@ public:
     /// The scene's keyframed span
     Json time_range(const Scene3dTimeRangeOptions& options) const {
         return detail::call(*library_, "Scene3d.timeRange", "{\"scene\":" + options.scene_json + "}");
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Line2d` client.
+class Line2d {
+public:
+    explicit Line2d(const Library& library) : library_(&library) {}
+
+    /// A new 2D line node
+    Json create(const Line2dCreateOptions& options) const {
+        return detail::call(*library_, "Line2d.create", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Line3d` client.
+class Line3d {
+public:
+    explicit Line3d(const Library& library) : library_(&library) {}
+
+    /// A new 3D line node
+    Json create(const Line3dCreateOptions& options) const {
+        return detail::call(*library_, "Line3d.create", request_json(options));
+    }
+
+    /// A new extended 3D line node
+    Json create_ex(const Line3dExCreateOptions& options) const {
+        return detail::call(*library_, "Line3d.createEx", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Mesh2d` client.
+class Mesh2d {
+public:
+    explicit Mesh2d(const Library& library) : library_(&library) {}
+
+    /// A new 2D mesh node
+    Json create(const Mesh2dCreateOptions& options) const {
+        return detail::call(*library_, "Mesh2d.create", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Mesh3d` client.
+class Mesh3d {
+public:
+    explicit Mesh3d(const Library& library) : library_(&library) {}
+
+    /// A new 3D mesh node
+    Json create(const Mesh3dCreateOptions& options) const {
+        return detail::call(*library_, "Mesh3d.create", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Node2d` client.
+class Node2d {
+public:
+    explicit Node2d(const Library& library) : library_(&library) {}
+
+    /// The updated 2D node
+    Json add_child(const Node2dAddChildOptions& options) const {
+        return detail::call(*library_, "Node2d.addChild", request_json(options));
+    }
+
+    /// An empty 2D group node
+    Json create(const Node2dCreateOptions& options) const {
+        return detail::call(*library_, "Node2d.create", request_json(options));
+    }
+
+    /// The node's keyframed span
+    Json time_range(const Node2dTimeRangeOptions& options) const {
+        return detail::call(*library_, "Node2d.timeRange", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Node3d` client.
+class Node3d {
+public:
+    explicit Node3d(const Library& library) : library_(&library) {}
+
+    /// The updated 3D node
+    Json add_child(const Node3dAddChildOptions& options) const {
+        return detail::call(*library_, "Node3d.addChild", request_json(options));
+    }
+
+    /// An empty 3D group node
+    Json create(const Node3dCreateOptions& options) const {
+        return detail::call(*library_, "Node3d.create", request_json(options));
+    }
+
+    /// The node's keyframed span
+    Json time_range(const Node3dTimeRangeOptions& options) const {
+        return detail::call(*library_, "Node3d.timeRange", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Object2d` client.
+class Object2d {
+public:
+    explicit Object2d(const Library& library) : library_(&library) {}
+
+    /// The updated 2D node
+    Json add_child(const Node2dAddChildOptions& options) const {
+        return detail::call(*library_, "Object2d.addChild", request_json(options));
+    }
+
+    /// The sampled 2D object state
+    Json state_at(const Object2dStateOptions& options) const {
+        return detail::call(*library_, "Object2d.stateAt", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Object3d` client.
+class Object3d {
+public:
+    explicit Object3d(const Library& library) : library_(&library) {}
+
+    /// The updated 3D node
+    Json add_child(const Node3dAddChildOptions& options) const {
+        return detail::call(*library_, "Object3d.addChild", request_json(options));
+    }
+
+    /// The parsed mesh node
+    Json parse_gltf(const ParseBytesOptions& options) const {
+        return detail::call(*library_, "Object3d.parseGltf", request_json(options));
+    }
+
+    /// The parsed mesh node
+    Json parse_obj(const ParseObjOptions& options) const {
+        return detail::call(*library_, "Object3d.parseObj", request_json(options));
+    }
+
+    /// The parsed mesh node
+    Json parse_stl(const ParseBytesOptions& options) const {
+        return detail::call(*library_, "Object3d.parseStl", request_json(options));
+    }
+
+    /// The updated 3D object state
+    Json rotation_flip(const Object3dRotationFlipOptions& options) const {
+        return detail::call(*library_, "Object3d.rotationFlip", request_json(options));
+    }
+
+    /// The sampled 3D object state
+    Json state_at(const Object3dStateOptions& options) const {
+        return detail::call(*library_, "Object3d.stateAt", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Sprite2d` client.
+class Sprite2d {
+public:
+    explicit Sprite2d(const Library& library) : library_(&library) {}
+
+    /// A new 2D sprite node
+    Json create(const Scene2dCreateSpriteOptions& options) const {
+        return detail::call(*library_, "Sprite2d.create", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Sprite3d` client.
+class Sprite3d {
+public:
+    explicit Sprite3d(const Library& library) : library_(&library) {}
+
+    /// A new 3D sprite node
+    Json create(const Sprite3dCreateOptions& options) const {
+        return detail::call(*library_, "Sprite3d.create", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Triangle2d` client.
+class Triangle2d {
+public:
+    explicit Triangle2d(const Library& library) : library_(&library) {}
+
+    /// A new 2D triangle node
+    Json create(const Triangle2dCreateOptions& options) const {
+        return detail::call(*library_, "Triangle2d.create", request_json(options));
+    }
+
+private:
+    const Library* library_;
+};
+
+/// The clean `Triangle3d` client.
+class Triangle3d {
+public:
+    explicit Triangle3d(const Library& library) : library_(&library) {}
+
+    /// A new 3D triangle node
+    Json create(const Triangle3dCreateOptions& options) const {
+        return detail::call(*library_, "Triangle3d.create", request_json(options));
     }
 
 private:
@@ -2003,11 +7002,54 @@ private:
 /// The clean `Generator` client bound to a live runtime.
 class Generator {
 public:
-    explicit Generator(sdk::Runtime& runtime) : runtime_(&runtime) {}
+    explicit Generator(const Library& library, sdk::Runtime& runtime)
+        : library_(&library), runtime_(&runtime) {}
+
+    explicit Generator(sdk::Runtime& runtime) : library_(nullptr), runtime_(&runtime) {}
+
+    /// Acknowledged
+    void add_dependency(const PathOptions& options) {
+        runtime_->exec("Generator.addDependency", detail::merge_json("{}", request_json(options)));
+    }
+
+    /// The loaded audio duration in milliseconds
+    double audio_duration() {
+        return runtime_->exec("Generator.audioDuration", "{}").at("audioDuration").number();
+    }
 
     /// The loaded beatmap, or null
     sdk::Beatmap beatmap() {
         return sdk::parse_beatmap_json(runtime_->exec("Generator.beatmap", "{}"));
+    }
+
+    /// The number of loaded beatmaps
+    double beatmap_count() {
+        return runtime_->exec("Generator.beatmapCount", "{}").at("value").number();
+    }
+
+    /// The loaded beatmaps
+    Json beatmaps() {
+        return runtime_->exec("Generator.beatmaps", "{}");
+    }
+
+    /// Acknowledged
+    void begin_transaction() {
+        runtime_->exec("Generator.beginTransaction", "{}");
+    }
+
+    /// Whether a transaction was committed
+    bool commit_transaction() {
+        return runtime_->exec("Generator.commitTransaction", "{}").at("value").boolean();
+    }
+
+    /// The updated generator context metadata
+    Json configure_context(const GeneratorContextOptions& options) {
+        return runtime_->exec("Generator.configureContext", detail::merge_json("{}", request_json(options)));
+    }
+
+    /// The generator context metadata
+    Json context_info() {
+        return runtime_->exec("Generator.contextInfo", "{}");
     }
 
     /// The active control point, or null
@@ -2015,9 +7057,119 @@ public:
         return runtime_->exec("Generator.controlPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
     }
 
+    /// The active beatmap's control points
+    Json control_points() {
+        return runtime_->exec("Generator.controlPoints", "{}");
+    }
+
+    /// A new 2D or 3D camera value
+    Json create_camera(const GeneratorCameraCreateOptions& options) {
+        return detail::call_library(library_, "Generator.createCamera", request_json(options));
+    }
+
+    /// The layer handle
+    int create_layer(const LayerHandleOptions& options) {
+        return static_cast<int>(runtime_->exec("Generator.createLayer", detail::merge_json("{}", request_json(options))).at("layer").number());
+    }
+
+    /// A new 3D line node
+    Json create_line(const Line3dCreateOptions& options) {
+        return detail::call_library(library_, "Generator.createLine", request_json(options));
+    }
+
+    /// A new 3D mesh node
+    Json create_mesh(const Mesh3dCreateOptions& options) {
+        return detail::call_library(library_, "Generator.createMesh", request_json(options));
+    }
+
+    /// A new 2D or 3D node value
+    Json create_node(const GeneratorNodeCreateOptions& options) {
+        return detail::call_library(library_, "Generator.createNode", request_json(options));
+    }
+
+    /// An empty scene value
+    Json create_scene(const SceneCreateOptions& options) {
+        return detail::call_library(library_, "Generator.createScene", request_json(options));
+    }
+
+    /// The new segment handle
+    int create_segment(const GeneratorSegmentOptions& options) {
+        return static_cast<int>(runtime_->exec("Generator.createSegment", detail::merge_json("{}", request_json(options))).at("layer").number());
+    }
+
+    /// A new 2D or 3D sprite node value
+    Json create_sprite(const GeneratorSpriteCreateOptions& options) {
+        return detail::call_library(library_, "Generator.createSprite", request_json(options));
+    }
+
+    /// A new 3D triangle node
+    Json create_triangle(const Triangle3dCreateOptions& options) {
+        return detail::call_library(library_, "Generator.createTriangle", request_json(options));
+    }
+
+    /// An empty world value
+    Json create_world(const SceneCreateOptions& options) {
+        return detail::call_library(library_, "Generator.createWorld", request_json(options));
+    }
+
+    /// The built storyboard model
+    Json generate() {
+        return runtime_->exec("Generator.generate", "{}");
+    }
+
+    /// The baked storyboard model
+    Json generate_scene(const SceneGenerateOptions& options) {
+        return detail::call_library(library_, "Generator.generateScene", request_json(options));
+    }
+
+    /// The named beatmap, or null
+    sdk::Beatmap get_beatmap(const BeatmapNameOptions& options) {
+        return sdk::parse_beatmap_json(runtime_->exec("Generator.getBeatmap", detail::merge_json("{}", request_json(options))));
+    }
+
+    /// The image dimensions at an arbitrary path
+    Json get_bitmap(const PathOptions& options) {
+        return runtime_->exec("Generator.getBitmap", detail::merge_json("{}", request_json(options)));
+    }
+
+    /// The FFT magnitudes
+    Json get_fft(const GetFftOptions& options) {
+        return runtime_->exec("Generator.getFft", detail::merge_json("{}", request_json(options)));
+    }
+
+    /// The FFT frequency in hertz
+    double get_fft_frequency(const FftFrequencyOptions& options) {
+        return runtime_->exec("Generator.getFftFrequency", detail::merge_json("{}", request_json(options))).at("value").number();
+    }
+
+    /// The layer handle
+    int get_layer(const LayerHandleOptions& options) {
+        return static_cast<int>(runtime_->exec("Generator.getLayer", detail::merge_json("{}", request_json(options))).at("layer").number());
+    }
+
+    /// The mapset image dimensions
+    Json get_mapset_bitmap(const PathOptions& options) {
+        return runtime_->exec("Generator.getMapsetBitmap", detail::merge_json("{}", request_json(options)));
+    }
+
+    /// The project image dimensions
+    Json get_project_bitmap(const PathOptions& options) {
+        return runtime_->exec("Generator.getProjectBitmap", detail::merge_json("{}", request_json(options)));
+    }
+
+    /// The active beatmap's hit objects
+    Json hit_objects() {
+        return runtime_->exec("Generator.hitObjects", "{}");
+    }
+
     /// The sprite count after import
     int import_osb(const TextOptions& options) {
         return static_cast<int>(runtime_->exec("Generator.importOsb", "{\"text\":" + sdk::detail::quote(options.text) + "}").at("spriteCount").number());
+    }
+
+    /// Whether the path is a registered dependency
+    bool is_watched(const PathOptions& options) {
+        return runtime_->exec("Generator.isWatched", detail::merge_json("{}", request_json(options))).at("value").boolean();
     }
 
     /// The layer handle
@@ -2025,14 +7177,79 @@ public:
         return static_cast<int>(runtime_->exec("Generator.layerHandle", "{\"name\":" + sdk::detail::quote(options.name) + "}").at("layer").number());
     }
 
+    /// The loaded audio duration in milliseconds
+    double load_audio(const PathOptions& options) {
+        return runtime_->exec("Generator.loadAudio", detail::merge_json("{}", request_json(options))).at("audioDuration").number();
+    }
+
     /// A summary of the loaded beatmap
     Json load_beatmap(const TextOptions& options) {
         return runtime_->exec("Generator.loadBeatmap", "{\"text\":" + sdk::detail::quote(options.text) + "}");
     }
 
+    /// A summary of the loaded beatmap
+    Json load_beatmap_file(const PathOptions& options) {
+        return runtime_->exec("Generator.loadBeatmapFile", detail::merge_json("{}", request_json(options)));
+    }
+
+    /// The beatmaps loaded from the mapset directory
+    Json load_mapset(const PathOptions& options) {
+        return runtime_->exec("Generator.loadMapset", detail::merge_json("{}", request_json(options)));
+    }
+
+    /// Acknowledged
+    void log(const TextOptions& options) {
+        runtime_->exec("Generator.log", detail::merge_json("{}", request_json(options)));
+    }
+
+    /// The generator log text
+    std::string log_text() {
+        return runtime_->exec("Generator.logText", "{}").at("value").string();
+    }
+
     /// A deterministic random value
     double random(const RandomOptions& options) {
         return runtime_->exec("Generator.random", "{\"max\":" + sdk::detail::number(options.max) + ",\"min\":" + sdk::detail::number(options.min) + "}").at("value").number();
+    }
+
+    /// A deterministic random integer in min..max
+    Json random_int(const RandomIntOptions& options) {
+        return runtime_->exec("Generator.randomInt", detail::merge_json("{}", request_json(options)));
+    }
+
+    /// The current RNG seed
+    Json random_seed() {
+        return runtime_->exec("Generator.randomSeed", "{}");
+    }
+
+    /// The mapset file's text contents
+    std::string read_mapset_file(const PathOptions& options) {
+        return runtime_->exec("Generator.readMapsetFile", detail::merge_json("{}", request_json(options))).at("value").string();
+    }
+
+    /// The project file's text contents
+    std::string read_project_file(const PathOptions& options) {
+        return runtime_->exec("Generator.readProjectFile", detail::merge_json("{}", request_json(options))).at("value").string();
+    }
+
+    /// Whether a transaction was rolled back
+    bool rollback_transaction() {
+        return runtime_->exec("Generator.rollbackTransaction", "{}").at("value").boolean();
+    }
+
+    /// The applied RNG seed
+    Json seed(const RandomSeedOptions& options) {
+        return runtime_->exec("Generator.seed", detail::merge_json("{}", request_json(options)));
+    }
+
+    /// Whether a beatmap with the name exists and is now active
+    bool select_beatmap(const BeatmapNameOptions& options) {
+        return runtime_->exec("Generator.selectBeatmap", detail::merge_json("{}", request_json(options))).at("value").boolean();
+    }
+
+    /// Acknowledged
+    void set_log(const TextOptions& options) {
+        runtime_->exec("Generator.setLog", detail::merge_json("{}", request_json(options)));
     }
 
     /// The storyboard sprite count
@@ -2050,7 +7267,18 @@ public:
         return runtime_->exec("Generator.timingPointAt", "{\"time\":" + sdk::detail::number(options.time) + "}");
     }
 
+    /// The active beatmap's red timing points
+    Json timing_points() {
+        return runtime_->exec("Generator.timingPoints", "{}");
+    }
+
+    /// The timing ticks in the requested range
+    Json timing_ticks(const TimingTickSpanOptions& options) {
+        return runtime_->exec("Generator.timingTicks", detail::merge_json("{}", request_json(options)));
+    }
+
 private:
+    const Library* library_ = nullptr;
     sdk::Runtime* runtime_;
 };
 
@@ -2062,6 +7290,16 @@ public:
 
     int layer() const { return layer_; }
     int sprite() const { return sprite_; }
+
+    /// Whether any commands were cleared
+    bool clear_all_commands(const SpriteClearOptions& options) {
+        return runtime_->exec("Sprite.clearAllCommands", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
+    }
+
+    /// Whether any commands were cleared
+    bool clear_commands(const SpriteClearCommandsOptions& options) {
+        return runtime_->exec("Sprite.clearCommands", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
+    }
 
     /// Acknowledged
     void command(const CommandOptions& options) {
@@ -2078,14 +7316,49 @@ public:
         runtime_->exec("Sprite.command", body);
     }
 
+    /// The sprite's command counts, costs, bounds and diagnostics
+    Json command_stats() {
+        return runtime_->exec("Sprite.commandStats", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+    }
+
+    /// The sprite's commands, loops and triggers
+    Json commands() {
+        return runtime_->exec("Sprite.commands", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+    }
+
     /// Acknowledged
     void end_group() {
         runtime_->exec("Sprite.endGroup", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
     }
 
+    /// Whether the sprite's sampled bounds intersect the screen
+    bool in_screen_bounds(const SpriteBoundsOptions& options) {
+        return runtime_->exec("Sprite.inScreenBounds", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
+    }
+
     /// The sprite's initial state
     Json info() {
         return runtime_->exec("Sprite.info", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+    }
+
+    /// Whether any command is active at the time
+    bool is_active(const SpriteTimeOptions& options) {
+        return runtime_->exec("Sprite.isActive", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").boolean();
+    }
+
+    /// Acknowledged
+    void set_exclude(const SpriteExcludeOptions& options) {
+        runtime_->exec("Sprite.setExclude", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+    }
+
+    /// The updated sprite state
+    Json set_initial_state(const SpriteInitialStateOptions& options) {
+        return runtime_->exec("Sprite.setInitialState", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+    }
+
+    /// Acknowledged
+    void set_name(const SpriteNameOptions& options) {
+        runtime_->exec("Sprite.setName", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
     }
 
     /// Acknowledged
@@ -2103,10 +7376,88 @@ public:
         return sdk::parse_state(runtime_->exec("Sprite.stateAt", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + ",\"time\":" + sdk::detail::number(options.time) + "}"));
     }
 
-private:
+    /// The sprite's command time span
+    Json time_range() {
+        return runtime_->exec("Sprite.timeRange", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+    }
+
+    /// The sprite's `.osb` text
+    std::string write_osb(const SpriteWriteOsbOptions& options) {
+        return runtime_->exec("Sprite.writeOsb", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").string();
+    }
+
+protected:
     sdk::Runtime* runtime_;
     int layer_;
     int sprite_;
+};
+
+/// The clean `Animation` client bound to a live runtime.
+class Animation : public Sprite {
+public:
+    using Sprite::Sprite;
+
+    /// The animation's effective end time in milliseconds
+    double end_time() {
+        return runtime_->exec("Animation.endTime", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}").at("value").number();
+    }
+
+    /// The active animation frame
+    Json frame_at(const SpriteTimeOptions& options) {
+        return runtime_->exec("Animation.frameAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options)));
+    }
+
+    /// The animation sprite's initial state and animation metadata
+    Json info() {
+        return runtime_->exec("Animation.info", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}");
+    }
+
+    /// The duration of one animation loop in milliseconds
+    double loop_duration() {
+        return runtime_->exec("Animation.loopDuration", "{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}").at("value").number();
+    }
+
+    /// The frame-numbered texture path at the time
+    std::string texture_path_at(const SpriteTimeOptions& options) {
+        return runtime_->exec("Animation.texturePathAt", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sprite\":" + std::to_string(sprite_) + "}", request_json(options))).at("value").string();
+    }
+};
+
+/// The clean `Sample` client bound to a live runtime.
+class Sample {
+public:
+    Sample(sdk::Runtime& runtime, int layer = 0, int sample = 0)
+        : runtime_(&runtime), layer_(layer), sample_(sample) {}
+
+    int layer() const { return layer_; }
+    int sample() const { return sample_; }
+
+    /// The new sample handle
+    Sample create(const CreateSampleOptions& options) {
+        sdk::Json handle = runtime_->exec("Sample.create", detail::merge_json("{}", request_json(options)));
+        return Sample(*runtime_, static_cast<int>(handle.at("layer").number()),
+                      static_cast<int>(handle.at("sample").number()));
+    }
+
+    /// The sample's state and identity
+    Json info() {
+        return runtime_->exec("Sample.info", "{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}");
+    }
+
+    /// Acknowledged
+    void set_exclude(const SampleExcludeOptions& options) {
+        runtime_->exec("Sample.setExclude", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}", request_json(options)));
+    }
+
+    /// The sample's `.osb` line
+    std::string write_osb(const SampleWriteOsbOptions& options) {
+        return runtime_->exec("Sample.writeOsb", detail::merge_json("{\"layer\":" + std::to_string(layer_) + ",\"sample\":" + std::to_string(sample_) + "}", request_json(options))).at("value").string();
+    }
+
+private:
+    sdk::Runtime* runtime_;
+    int layer_;
+    int sample_;
 };
 
 /// The clean `Layer` client bound to a live runtime.
@@ -2130,7 +7481,7 @@ public:
     }
 
     /// The new animation handle
-    Sprite create_animation(const CreateAnimationOptions& options) {
+    Animation create_animation(const CreateAnimationOptions& options) {
         std::string body = "{\"layerHandle\":" + std::to_string(handle_)
             + ",\"path\":" + sdk::detail::quote(options.path)
             + ",\"frames\":" + std::to_string(options.frames)
@@ -2141,19 +7492,21 @@ public:
         if (!options.layer.empty()) body += ",\"layer\":" + sdk::detail::quote(options.layer);
         body += "}";
         sdk::Json handle = runtime_->exec("Layer.createAnimation", body);
-        return Sprite(*runtime_, static_cast<int>(handle.at("layer").number()),
-                      static_cast<int>(handle.at("sprite").number()));
+        return Animation(*runtime_, static_cast<int>(handle.at("layer").number()),
+                         static_cast<int>(handle.at("sprite").number()));
     }
 
     /// The new sample handle
-    void create_sample(const CreateSampleOptions& options) {
+    Sample create_sample(const CreateSampleOptions& options) {
         std::string body = "{\"layerHandle\":" + std::to_string(handle_)
             + ",\"path\":" + sdk::detail::quote(options.path)
             + ",\"time\":" + sdk::detail::number(options.time)
             + ",\"volume\":" + sdk::detail::number(options.volume);
         if (!options.layer.empty()) body += ",\"layer\":" + sdk::detail::quote(options.layer);
         body += "}";
-        runtime_->exec("Layer.createSample", body);
+        sdk::Json handle = runtime_->exec("Layer.createSample", body);
+        return Sample(*runtime_, static_cast<int>(handle.at("layer").number()),
+                      static_cast<int>(handle.at("sample").number()));
     }
 
     /// The new segment handle
@@ -2206,6 +7559,16 @@ public:
         runtime_->exec("Layer.reverseDepth", "{\"layer\":" + std::to_string(handle_) + ",\"value\":" + (options.value ? "true" : "false") + "}");
     }
 
+    /// The layer's sound samples
+    Json samples() {
+        return runtime_->exec("Layer.samples", "{\"layer\":" + std::to_string(handle_) + "}");
+    }
+
+    /// The layer's sprites
+    Json sprites() {
+        return runtime_->exec("Layer.sprites", "{\"layer\":" + std::to_string(handle_) + "}");
+    }
+
 private:
     sdk::Runtime* runtime_;
     int handle_;
@@ -2217,7 +7580,7 @@ public:
     explicit Runtime(const Library& library, double width = 640.0, double height = 480.0)
         : library_(&library), native_(library, width, height) {}
 
-    Generator generator() { return Generator(native_); }
+    Generator generator() { return Generator(*library_, native_); }
 
     Audio audio() { return Audio(*library_, native_); }
 
@@ -2228,6 +7591,10 @@ public:
     }
 
     Sprite sprite(int layer, int sprite) { return Sprite(native_, layer, sprite); }
+
+    Animation animation(int layer, int sprite) { return Animation(native_, layer, sprite); }
+
+    Sample sample(int layer, int sample) { return Sample(native_, layer, sample); }
 
     sdk::Runtime& native() { return native_; }
 
@@ -2243,27 +7610,81 @@ public:
         : core(library),
           curve(library),
           parsing(library),
+          keyframe(library),
+          timeline(library),
+          color(library),
+          command(library),
+          origin(library),
+          easing(library),
           audio(library),
+          beatmap(library),
+          camera2d(library),
+          camera3d(library),
+          control_point(library),
           diagnostics(library),
           optimize(library),
           image(library),
           image_gen(library),
           media(library),
+          loop(library),
+          orientation(library),
+          procedural(library),
+          subdivision(library),
+          text(library),
           scene2d(library),
           scene3d(library),
+          line2d(library),
+          line3d(library),
+          mesh2d(library),
+          mesh3d(library),
+          node2d(library),
+          node3d(library),
+          object2d(library),
+          object3d(library),
+          sprite2d(library),
+          sprite3d(library),
+          triangle2d(library),
+          triangle3d(library),
           helpers(library) {}
 
     Core core;
     Curve curve;
     Parsing parsing;
+    Keyframe keyframe;
+    Timeline timeline;
+    Color color;
+    Command command;
+    Origin origin;
+    Easing easing;
     Audio audio;
+    Beatmap beatmap;
+    Camera2d camera2d;
+    Camera3d camera3d;
+    ControlPoint control_point;
     Diagnostics diagnostics;
     Optimize optimize;
     Image image;
     ImageGen image_gen;
     Media media;
+    Loop loop;
+    Orientation orientation;
+    Procedural procedural;
+    Subdivision subdivision;
+    Text text;
     Scene2d scene2d;
     Scene3d scene3d;
+    Line2d line2d;
+    Line3d line3d;
+    Mesh2d mesh2d;
+    Mesh3d mesh3d;
+    Node2d node2d;
+    Node3d node3d;
+    Object2d object2d;
+    Object3d object3d;
+    Sprite2d sprite2d;
+    Sprite3d sprite3d;
+    Triangle2d triangle2d;
+    Triangle3d triangle3d;
     Helpers helpers;
 };
 

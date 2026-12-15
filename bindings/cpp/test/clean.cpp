@@ -96,16 +96,90 @@ int main() {
         return fail("clean runtime sprite count");
     }
 
-    osbtk::clean::Sprite animation = layer.create_animation(
+    osbtk::clean::Animation animation = layer.create_animation(
         {"sb/anim.png", 2, 100.0, osbtk::sdk::OsbLoopType::LoopForever,
          osbtk::sdk::OsbOrigin::Centre, {0.0, 0.0}, ""});
     if (generator.sprite_count() != 2) {
         return fail("clean runtime animation count");
     }
-    if (!animation.info().is_object()) {
-        return fail("clean runtime sprite info");
+    if (!animation.info().is_object() || animation.loop_duration() != 200.0 ||
+        animation.frame_at({100.0}).find("frame") == nullptr ||
+        animation.end_time() != 0.0 ||
+        animation.texture_path_at({100.0}).find("anim") == std::string::npos) {
+        return fail("clean runtime animation helpers");
     }
 
+    osbtk::clean::Sample sample = layer.create_sample({"audio/hit.wav", 500.0, 80.0, ""});
+    osbtk::sdk::Json sample_info = sample.info();
+    if (sample_info.at("path").string() != "audio/hit.wav" ||
+        sample_info.at("volume").number() != 80.0) {
+        return fail("clean runtime sample info");
+    }
+    sample.set_exclude({true});
+    if (sample.write_osb({}).find("audio/hit.wav") == std::string::npos ||
+        layer.samples().at("samples").array().empty() ||
+        layer.samples().at("samples").array()[0].at("exclude").boolean() != true) {
+        return fail("clean runtime sample helpers");
+    }
+    if (layer.sprites().at("sprites").array().size() != 2) {
+        return fail("clean runtime layer listings");
+    }
+
+    osbtk::sdk::Json commands = sprite.commands();
+    osbtk::sdk::Json stats = sprite.command_stats();
+    osbtk::clean::SpriteBoundsOptions bounds;
+    bounds.size = {100.0, 100.0};
+    bounds.time = 500.0;
+    if (commands.at("commands").array().empty() || stats.at("commandCount").number() < 1 ||
+        !sprite.is_active({500.0}) || sprite.time_range().find("end") == nullptr ||
+        !sprite.in_screen_bounds(bounds) ||
+        sprite.write_osb({}).find("sb/dot.png") == std::string::npos) {
+        return fail("clean runtime sprite parity");
+    }
+    sprite.set_name({"Dot"});
+    sprite.set_exclude({false});
+    if (sprite.info().at("name").string() != "Dot" ||
+        sprite.info().at("exclude").boolean() != false) {
+        return fail("clean runtime sprite metadata");
+    }
+
+    osbtk::clean::EasingHelperOptions stretch;
+    stretch.easing = "InQuad";
+    stretch.t = 50.0;
+    stretch.from = 0.0;
+    stretch.to = 100.0;
+    if (std::abs(clean.easing.stretch_easing(stretch).number() - 0.25) > 1e-6) {
+        return fail("clean easing helper client");
+    }
+
+    osbtk::clean::KeyframeOptions scale;
+    scale.channel = "{\"keys\":[{\"time\":0,\"value\":[1,2]},{\"time\":100,\"value\":[3,4]}]}";
+    scale.factor = 2.0;
+    osbtk::sdk::Json scaled_channel = clean.keyframe.scale_keyframes(scale);
+    if (scaled_channel.at("keys").array()[1].at("value").array()[0].number() != 6.0) {
+        return fail("clean keyframe helper client");
+    }
+
+    osbtk::clean::ControlPointModel control_point;
+    control_point.time = 1000.0;
+    control_point.beat_duration = 500.0;
+    control_point.bpm = 120.0;
+    control_point.speed_multiplier = 1.0;
+    control_point.sample_set = "None";
+    control_point.timing_change = true;
+    if (std::abs(clean.control_point.bpm({control_point}) - 120.0) > 1e-6 ||
+        clean.control_point.is_inherited({control_point})) {
+        return fail("clean control point client");
+    }
+    osbtk::clean::BeatmapModel beatmap_model = clean.parsing.parse_osu(
+        {"osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"
+         "[TimingPoints]\n0,500,4,2,1,100,1,0\n"
+         "[HitObjects]\n256,192,1000,1,0\n"});
+    if (std::abs(clean.beatmap.beat_duration_at({beatmap_model, 1000.0}) - 500.0) > 1e-6 ||
+        clean.beatmap.info({beatmap_model}).audio_filename != "song.mp3" ||
+        clean.beatmap.hit_object_count({beatmap_model}) != 1.0) {
+        return fail("clean beatmap client");
+    }
     osbtk::clean::Layer child = layer.create_segment();
     child.create_sprite({"sb/child.png", osbtk::sdk::OsbOrigin::Centre});
     if (generator.sprite_count() != 3) {
@@ -218,3 +292,11 @@ int main() {
     std::cout << "ok\n";
     return 0;
 }
+
+
+
+
+
+
+
+
