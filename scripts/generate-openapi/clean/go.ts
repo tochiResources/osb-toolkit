@@ -38,7 +38,7 @@ function goType(property: { name: string; property: any; required: boolean }): {
   } else {
     switch (types[0]) {
       case 'integer':
-        base = 'int32';
+        base = inner.format === 'int64' ? 'int64' : 'int32';
         break;
       case 'number':
         base = 'float64';
@@ -115,6 +115,11 @@ function emitGoOptions(dir: string, contract: Contract): void {
 function goBinding(tag: string, name: string): string {
   const spriteBound = tag === 'Sprite' || tag === 'Animation';
   if (name === 'layerHandle') return tag === 'Layer' ? 'c.handle' : 'nil';
+  if (tag === 'Sample') {
+    if (name === 'layer') return 'c.layer';
+    if (name === 'sample') return 'c.sample';
+    return 'c.layer';
+  }
   if (name === 'sprite') return spriteBound ? 'c.sprite' : 'sprite';
   return spriteBound ? 'c.layer' : 'c.handle';
 }
@@ -156,9 +161,9 @@ function goResult(tag: string, name: string, op: Operation): string {
     case 'sprite':
       return '*Sprite';
     case 'animation':
-      return '*osbtk.Handle';
+      return '*Animation';
     case 'sample':
-      return '*osbtk.SampleHandle';
+      return '*Sample';
     case 'layerObject':
       return '*Layer';
     case 'void':
@@ -365,7 +370,8 @@ function emitGo(contract: Contract): void {
   for (const [tag, operations] of [...contract.operations].sort()) {
     const isLayer = tag === 'Layer';
     const isSprite = tag === 'Sprite';
-    const isBound = isSprite || tag === 'Animation';
+    const isSample = tag === 'Sample';
+    const isBound = isSprite || tag === 'Animation' || isSample;
     const section = sectionOf(tag);
     const outDir = join(dir, section);
     mkdirSync(outDir, { recursive: true });
@@ -398,10 +404,17 @@ function emitGo(contract: Contract): void {
           );
         } else if (info.kind === 'layerObject') {
           statements.push(
-            `handle, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn NewLayer(c.api, c.sprites, handle.Layer), resp, nil`
+            `handle, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn NewLayerWithServices(c.api, c.sprites, handle.Layer, c.animations, c.samples), resp, nil`
           );
-        } else if (info.kind === 'animation' || info.kind === 'sample') {
-          statements.push(`value, resp, err := ${call}\n\treturn value, resp, err`);
+        } else if (info.kind === 'animation') {
+          statements.push(
+            `handle, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn NewAnimation(c.animations, handle.Layer, handle.Sprite), resp, nil`
+          );
+        } else if (info.kind === 'sample') {
+          const samples = tag === 'Sample' ? 'c.api' : 'c.samples';
+          statements.push(
+            `handle, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn NewSample(${samples}, handle.Layer, handle.Sample), resp, nil`
+          );
         } else if (info.kind === 'void') {
           statements.push(`_, resp, err := ${call}\n\treturn resp, err`);
         } else if (info.kind === 'raw') {
@@ -426,10 +439,12 @@ function emitGo(contract: Contract): void {
       })
       .join('\n\n');
     const member = isLayer
-      ? `// Layer is the handle-bound clean layer client.\ntype Layer struct {\n\tapi     *osbtk.LayerService\n\tsprites *osbtk.SpriteService\n\thandle  int32\n}\n\nfunc NewLayer(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32) *Layer {\n\treturn &Layer{api: api, sprites: sprites, handle: handle}\n}`
-      : isBound
-        ? `// ${tag} is the handle-bound clean client.\ntype ${tag} struct {\n\tapi    *osbtk.${tag}Service\n\tlayer  int32\n\tsprite int32\n}\n\nfunc New${tag}(api *osbtk.${tag}Service, layer int32, sprite int32) *${tag} {\n\treturn &${tag}{api: api, layer: layer, sprite: sprite}\n}`
-        : `// ${tag} is the clean high-level client.\ntype ${tag} struct {\n\tapi *osbtk.${tag}Service\n}\n\nfunc New${tag}(api *osbtk.${tag}Service) *${tag} {\n\treturn &${tag}{api: api}\n}`;
+      ? `// Layer is the handle-bound clean layer client.\ntype Layer struct {\n\tapi        *osbtk.LayerService\n\tsprites    *osbtk.SpriteService\n\tanimations *osbtk.AnimationService\n\tsamples    *osbtk.SampleService\n\thandle     int32\n}\n\nfunc NewLayer(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32) *Layer {\n\treturn &Layer{api: api, sprites: sprites, handle: handle}\n}\n\nfunc NewLayerWithServices(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32, animations *osbtk.AnimationService, samples *osbtk.SampleService) *Layer {\n\treturn &Layer{api: api, sprites: sprites, animations: animations, samples: samples, handle: handle}\n}`
+      : isSample
+        ? `// Sample is the handle-bound clean client.\ntype Sample struct {\n\tapi    *osbtk.SampleService\n\tlayer  int32\n\tsample int32\n}\n\nfunc NewSample(api *osbtk.SampleService, handles ...int32) *Sample {\n\tvalue := &Sample{api: api}\n\tif len(handles) >= 2 {\n\t\tvalue.layer = handles[0]\n\t\tvalue.sample = handles[1]\n\t}\n\treturn value\n}`
+        : isBound
+          ? `// ${tag} is the handle-bound clean client.\ntype ${tag} struct {\n\tapi    *osbtk.${tag}Service\n\tlayer  int32\n\tsprite int32\n}\n\nfunc New${tag}(api *osbtk.${tag}Service, layer int32, sprite int32) *${tag} {\n\treturn &${tag}{api: api, layer: layer, sprite: sprite}\n}`
+          : `// ${tag} is the clean high-level client.\ntype ${tag} struct {\n\tapi *osbtk.${tag}Service\n}\n\nfunc New${tag}(api *osbtk.${tag}Service) *${tag} {\n\treturn &${tag}{api: api}\n}`;
     const optionsImport = usesOptions
       ? '\tclean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n'
       : '';
@@ -566,8 +581,10 @@ type Runtime struct {
 
 ${live.map(tag => `\t${tag} *cleanruntime.${tag}`).join('\n')}
 
-	layers  *osbtk.LayerService
-	sprites *osbtk.SpriteService
+	layers     *osbtk.LayerService
+	sprites    *osbtk.SpriteService
+	animations *osbtk.AnimationService
+	samples    *osbtk.SampleService
 }
 
 // NewRuntime creates a runtime of the given storyboard resolution.
@@ -579,8 +596,10 @@ func NewRuntime(width, height float64) (*Runtime, error) {
 	return &Runtime{
 		Runtime: instance,
 ${live.map(tag => `\t\t${tag}: cleanruntime.New${tag}(instance.${tag}()),`).join('\n')}
-		layers:  instance.Layer(),
-		sprites: instance.Sprite(),
+		layers:     instance.Layer(),
+		sprites:    instance.Sprite(),
+		animations: instance.Animation(),
+		samples:    instance.Sample(),
 	}, nil
 }
 
@@ -596,7 +615,7 @@ func (r *Runtime) Layer(name string) (*cleanruntime.Layer, error) {
 	if err != nil {
 		return nil, err
 	}
-	return cleanruntime.NewLayer(r.layers, r.sprites, handle), nil
+	return cleanruntime.NewLayerWithServices(r.layers, r.sprites, handle, r.animations, r.samples), nil
 }
 
 // Sprite binds an existing layer/sprite handle pair.

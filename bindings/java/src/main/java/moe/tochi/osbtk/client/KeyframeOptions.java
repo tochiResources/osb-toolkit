@@ -120,7 +120,7 @@ public final class KeyframeOptions {
     /**
      * The deterministic randomization seed.
      */
-    public final Integer seed;
+    public final Long seed;
     /**
      * The scatter spread.
      */
@@ -220,7 +220,7 @@ public final class KeyframeOptions {
         private Boolean pingPong;
         private Double pivot;
         private Integer samples;
-        private Integer seed;
+        private Long seed;
         private Double spread;
         private Double start;
         private Double step;
@@ -364,7 +364,7 @@ public final class KeyframeOptions {
             return this;
         }
 
-        public Builder seed(Integer value) {
+        public Builder seed(Long value) {
             this.seed = value;
             return this;
         }

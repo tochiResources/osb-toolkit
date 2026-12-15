@@ -2130,7 +2130,7 @@ public:
     }
 
     /// The new animation handle
-    Json create_animation(const CreateAnimationOptions& options) {
+    Sprite create_animation(const CreateAnimationOptions& options) {
         std::string body = "{\"layerHandle\":" + std::to_string(handle_)
             + ",\"path\":" + sdk::detail::quote(options.path)
             + ",\"frames\":" + std::to_string(options.frames)
@@ -2146,7 +2146,7 @@ public:
     }
 
     /// The new sample handle
-    Json create_sample(const CreateSampleOptions& options) {
+    void create_sample(const CreateSampleOptions& options) {
         std::string body = "{\"layerHandle\":" + std::to_string(handle_)
             + ",\"path\":" + sdk::detail::quote(options.path)
             + ",\"time\":" + sdk::detail::number(options.time)

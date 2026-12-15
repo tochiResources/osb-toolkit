@@ -72,7 +72,7 @@ public final class CommandHelperOptions {
     /**
      * The randomization seed.
      */
-    public final Integer seed;
+    public final Long seed;
     /**
      * The range start time.
      */
@@ -168,7 +168,7 @@ public final class CommandHelperOptions {
         private String mode;
         private Double offset;
         private Integer samples;
-        private Integer seed;
+        private Long seed;
         private Double start;
         private Integer subdivision;
         private Double timeStep;
@@ -256,7 +256,7 @@ public final class CommandHelperOptions {
             return this;
         }
 
-        public Builder seed(Integer value) {
+        public Builder seed(Long value) {
             this.seed = value;
             return this;
         }

@@ -15,15 +15,17 @@ from typing import overload
 class Sample:
     """The clean `Sample` client."""
 
-    def __init__(self, api: SampleAPI) -> None:
+    def __init__(self, api: SampleAPI, layer: int = 0, sample: int = 0) -> None:
         self._api = api
+        self._layer = layer
+        self._sample = sample
 
     @staticmethod
     def instance_of(value: object) -> bool:
         return isinstance(value, Sample)
 
     @overload
-    def create(self, path: str, time: float) -> None:
+    def create(self, path: str, time: float) -> Sample:
         """The new sample handle
 
         Args:
@@ -36,7 +38,7 @@ class Sample:
         ...
 
     @overload
-    def create(self, path: str, time: float, volume: Optional[float]) -> None:
+    def create(self, path: str, time: float, volume: Optional[float]) -> Sample:
         """The new sample handle
 
         Args:
@@ -50,7 +52,7 @@ class Sample:
         ...
 
     @overload
-    def create(self, path: str, time: float, volume: Optional[float], layer: Optional[str]) -> None:
+    def create(self, path: str, time: float, volume: Optional[float], layer: Optional[str]) -> Sample:
         """The new sample handle
 
         Args:
@@ -65,7 +67,7 @@ class Sample:
         ...
 
     @overload
-    def create(self, options: CreateSampleOptions) -> None:
+    def create(self, options: CreateSampleOptions) -> Sample:
         """The new sample handle
 
         Args:
@@ -76,14 +78,15 @@ class Sample:
         """
         ...
 
-    def create(self, *args: object, **kwargs: object) -> None:
+    def create(self, *args: object, **kwargs: object) -> Sample:
         """The new sample handle
 
         Returns:
             The new sample handle
         """
         options = args[0] if args and isinstance(args[0], CreateSampleOptions) else CreateSampleOptions(*args, **kwargs)
-        return self._api.create(CreateSampleRequest(**to_kwargs(options)))
+        handle = self._api.create(CreateSampleRequest(**to_kwargs(options)))
+        return Sample(self._api, handle.layer, handle.sample)
 
     def info(self) -> SampleInfo:
         """The sample's state and identity
@@ -91,7 +94,7 @@ class Sample:
         Returns:
             The sample's state and identity
         """
-        return self._api.info(SampleHandleRequest())
+        return self._api.info(SampleHandleRequest(layer=self._layer, sample=self._sample))
 
     @overload
     def set_exclude(self, exclude: bool) -> None:
@@ -124,7 +127,7 @@ class Sample:
             Acknowledged
         """
         options = args[0] if args and isinstance(args[0], SampleExcludeOptions) else SampleExcludeOptions(*args, **kwargs)
-        self._api.set_exclude(SampleExcludeRequest(**to_kwargs(options)))
+        self._api.set_exclude(SampleExcludeRequest(layer=self._layer, sample=self._sample, **to_kwargs(options)))
 
     @overload
     def write_osb(self) -> str:
@@ -166,4 +169,4 @@ class Sample:
             The sample's `.osb` line
         """
         options = args[0] if args and isinstance(args[0], SampleWriteOsbOptions) else SampleWriteOsbOptions(*args, **kwargs)
-        return self._api.write_osb(SampleWriteOsbRequest(**to_kwargs(options))).value
+        return self._api.write_osb(SampleWriteOsbRequest(layer=self._layer, sample=self._sample, **to_kwargs(options))).value

@@ -726,7 +726,10 @@ function cppResultType(tag: string, op: Operation): string {
   const info = cleanResultInfo(tag, op);
   switch (info.kind) {
     case 'sprite':
+    case 'animation':
       return 'Sprite';
+    case 'sample':
+      return 'void';
     case 'layerObject':
       return 'Layer';
     case 'void':

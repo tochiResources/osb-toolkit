@@ -5,16 +5,19 @@ from ...models.frame_index_result import FrameIndexResult
 from ...models.handle_request import HandleRequest
 from ...models.sprite_info import SpriteInfo
 from ...models.sprite_time_request import SpriteTimeRequest
+from ...api.sprite_api import SpriteAPI
+from .sprite import Sprite
 from ..options import SpriteTimeOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Animation:
+class Animation(Sprite):
     """The clean `Animation` client."""
 
-    def __init__(self, api: AnimationAPI) -> None:
-        self._api = api
+    def __init__(self, api: AnimationAPI, sprites: SpriteAPI, layer: int, sprite: int) -> None:
+        super().__init__(sprites, layer, sprite)
+        self._animation_api = api
 
     @staticmethod
     def instance_of(value: object) -> bool:
@@ -26,7 +29,7 @@ class Animation:
         Returns:
             The animation's effective end time in milliseconds
         """
-        return self._api.end_time(HandleRequest()).value
+        return self._animation_api.end_time(HandleRequest(layer=self._layer, sprite=self._sprite)).value
 
     @overload
     def frame_at(self, time: float) -> FrameIndexResult:
@@ -59,7 +62,7 @@ class Animation:
             The active animation frame
         """
         options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
-        return self._api.frame_at(SpriteTimeRequest(**to_kwargs(options)))
+        return self._animation_api.frame_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options)))
 
     def info(self) -> SpriteInfo:
         """The animation sprite's initial state and animation metadata
@@ -67,7 +70,7 @@ class Animation:
         Returns:
             The animation sprite's initial state and animation metadata
         """
-        return self._api.info(HandleRequest())
+        return self._animation_api.info(HandleRequest(layer=self._layer, sprite=self._sprite))
 
     def loop_duration(self) -> float:
         """The duration of one animation loop in milliseconds
@@ -75,7 +78,7 @@ class Animation:
         Returns:
             The duration of one animation loop in milliseconds
         """
-        return self._api.loop_duration(HandleRequest()).value
+        return self._animation_api.loop_duration(HandleRequest(layer=self._layer, sprite=self._sprite)).value
 
     @overload
     def texture_path_at(self, time: float) -> str:
@@ -108,4 +111,4 @@ class Animation:
             The frame-numbered texture path at the time
         """
         options = args[0] if args and isinstance(args[0], SpriteTimeOptions) else SpriteTimeOptions(*args, **kwargs)
-        return self._api.texture_path_at(SpriteTimeRequest(**to_kwargs(options))).value
+        return self._animation_api.texture_path_at(SpriteTimeRequest(layer=self._layer, sprite=self._sprite, **to_kwargs(options))).value

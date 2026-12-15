@@ -10,13 +10,19 @@ import (
 
 // Layer is the handle-bound clean layer client.
 type Layer struct {
-	api     *osbtk.LayerService
-	sprites *osbtk.SpriteService
-	handle  int32
+	api        *osbtk.LayerService
+	sprites    *osbtk.SpriteService
+	animations *osbtk.AnimationService
+	samples    *osbtk.SampleService
+	handle     int32
 }
 
 func NewLayer(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32) *Layer {
 	return &Layer{api: api, sprites: sprites, handle: handle}
+}
+
+func NewLayerWithServices(api *osbtk.LayerService, sprites *osbtk.SpriteService, handle int32, animations *osbtk.AnimationService, samples *osbtk.SampleService) *Layer {
+	return &Layer{api: api, sprites: sprites, animations: animations, samples: samples, handle: handle}
 }
 
 func IsLayer(value any) bool {
@@ -68,14 +74,17 @@ func (c *Layer) Clean(ctx context.Context) (int32, *http.Response, error) {
 // options: Create an animation sprite.
 //
 // returns: The new animation handle
-func (c *Layer) CreateAnimation(ctx context.Context, options clean.CreateAnimationOptions) (*osbtk.Handle, *http.Response, error) {
+func (c *Layer) CreateAnimation(ctx context.Context, options clean.CreateAnimationOptions) (*Animation, *http.Response, error) {
 	body := osbtk.NewCreateAnimationRequest(options.FrameDelay, options.Frames, options.LoopType, options.Origin, options.Path, options.Position)
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
 	}
 	body.SetLayerHandle(c.handle)
-	value, resp, err := c.api.CreateAnimation(ctx).CreateAnimationRequest(*body).Execute()
-	return value, resp, err
+	handle, resp, err := c.api.CreateAnimation(ctx).CreateAnimationRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return NewAnimation(c.animations, handle.Layer, handle.Sprite), resp, nil
 }
 
 // CreateSample: The new sample handle
@@ -84,7 +93,7 @@ func (c *Layer) CreateAnimation(ctx context.Context, options clean.CreateAnimati
 // options: Create a sound sample on a layer.
 //
 // returns: The new sample handle
-func (c *Layer) CreateSample(ctx context.Context, options clean.CreateSampleOptions) (*osbtk.SampleHandle, *http.Response, error) {
+func (c *Layer) CreateSample(ctx context.Context, options clean.CreateSampleOptions) (*Sample, *http.Response, error) {
 	body := osbtk.NewCreateSampleRequest(options.Path, options.Time)
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -93,8 +102,11 @@ func (c *Layer) CreateSample(ctx context.Context, options clean.CreateSampleOpti
 	if options.Volume != nil {
 		body.SetVolume(*options.Volume)
 	}
-	value, resp, err := c.api.CreateSample(ctx).CreateSampleRequest(*body).Execute()
-	return value, resp, err
+	handle, resp, err := c.api.CreateSample(ctx).CreateSampleRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return NewSample(c.samples, handle.Layer, handle.Sample), resp, nil
 }
 
 // CreateSegment: The new segment handle
@@ -108,7 +120,7 @@ func (c *Layer) CreateSegment(ctx context.Context) (*Layer, *http.Response, erro
 	if err != nil {
 		return nil, resp, err
 	}
-	return NewLayer(c.api, c.sprites, handle.Layer), resp, nil
+	return NewLayerWithServices(c.api, c.sprites, handle.Layer, c.animations, c.samples), resp, nil
 }
 
 // CreateSprite: The new sprite handle

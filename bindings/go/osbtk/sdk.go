@@ -60,6 +60,16 @@ func (instance *Runtime) Sprite() *SpriteService {
 	return instance.client.SpriteAPI
 }
 
+// Animation is the generated animation client bound to this runtime.
+func (instance *Runtime) Animation() *AnimationService {
+	return instance.client.AnimationAPI
+}
+
+// Sample is the generated sample client bound to this runtime.
+func (instance *Runtime) Sample() *SampleService {
+	return instance.client.SampleAPI
+}
+
 // Audio is the generated audio client bound to this runtime.
 func (instance *Runtime) Audio() *AudioService {
 	return instance.client.AudioAPI

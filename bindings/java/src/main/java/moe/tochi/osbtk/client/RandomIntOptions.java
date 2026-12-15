@@ -9,11 +9,11 @@ public final class RandomIntOptions {
     /**
      * The exclusive upper bound.
      */
-    public final Integer max;
+    public final Long max;
     /**
      * The inclusive lower bound.
      */
-    public final Integer min;
+    public final Long min;
 
     private RandomIntOptions(Builder builder) {
         this.max = builder.max;
@@ -25,15 +25,15 @@ public final class RandomIntOptions {
     }
 
     public static final class Builder {
-        private Integer max;
-        private Integer min;
+        private Long max;
+        private Long min;
 
-        public Builder max(Integer value) {
+        public Builder max(Long value) {
             this.max = value;
             return this;
         }
 
-        public Builder min(Integer value) {
+        public Builder min(Long value) {
             this.min = value;
             return this;
         }

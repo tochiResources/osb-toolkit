@@ -129,8 +129,10 @@ type Runtime struct {
 	Audio     *cleanruntime.Audio
 	Generator *cleanruntime.Generator
 
-	layers  *osbtk.LayerService
-	sprites *osbtk.SpriteService
+	layers     *osbtk.LayerService
+	sprites    *osbtk.SpriteService
+	animations *osbtk.AnimationService
+	samples    *osbtk.SampleService
 }
 
 // NewRuntime creates a runtime of the given storyboard resolution.
@@ -140,11 +142,13 @@ func NewRuntime(width, height float64) (*Runtime, error) {
 		return nil, err
 	}
 	return &Runtime{
-		Runtime:   instance,
-		Audio:     cleanruntime.NewAudio(instance.Audio()),
-		Generator: cleanruntime.NewGenerator(instance.Generator()),
-		layers:    instance.Layer(),
-		sprites:   instance.Sprite(),
+		Runtime:    instance,
+		Audio:      cleanruntime.NewAudio(instance.Audio()),
+		Generator:  cleanruntime.NewGenerator(instance.Generator()),
+		layers:     instance.Layer(),
+		sprites:    instance.Sprite(),
+		animations: instance.Animation(),
+		samples:    instance.Sample(),
 	}, nil
 }
 
@@ -160,7 +164,7 @@ func (r *Runtime) Layer(name string) (*cleanruntime.Layer, error) {
 	if err != nil {
 		return nil, err
 	}
-	return cleanruntime.NewLayer(r.layers, r.sprites, handle), nil
+	return cleanruntime.NewLayerWithServices(r.layers, r.sprites, handle, r.animations, r.samples), nil
 }
 
 // Sprite binds an existing layer/sprite handle pair.

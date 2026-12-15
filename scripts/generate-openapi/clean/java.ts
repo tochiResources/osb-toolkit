@@ -71,7 +71,9 @@ function javaMethodName(name: string): string {
 
 /** The generated Java API method name for an operation. */
 function javaApiMethodName(name: string): string {
-  return name === 'boolean' ? 'callBoolean' : name;
+  if (name === 'boolean') return 'callBoolean';
+  if (name === 'new') return 'callNew';
+  return name;
 }
 
 function javaType(property: { name: string; property: any; required: boolean }): string {
@@ -86,7 +88,7 @@ function javaType(property: { name: string; property: any; required: boolean }):
   }
   switch (types[0]) {
     case 'integer':
-      return 'Integer';
+      return inner.format === 'int64' ? 'Long' : 'Integer';
     case 'number':
       return 'Double';
     case 'boolean':
@@ -191,6 +193,10 @@ function javaResult(tag: string, name: string, op: Operation): string {
   switch (info.kind) {
     case 'sprite':
       return 'Sprite';
+    case 'animation':
+      return 'Animation';
+    case 'sample':
+      return 'Sample';
     case 'layerObject':
       return 'Layer';
     case 'void':
@@ -224,7 +230,11 @@ function javaRequest(tag: string, source: string, contract: Contract): string {
       if (isBindingProperty(property.name, property.property)) {
         const spriteBound = tag === 'Sprite' || tag === 'Animation';
         if (property.name === 'layerHandle') value = tag === 'Layer' ? 'this.handle' : 'null';
-        else if (property.name === 'sprite') value = spriteBound ? 'this.sprite' : 'sprite';
+        else if (tag === 'Sample') {
+          if (property.name === 'layer') value = 'this.layer';
+          else if (property.name === 'sample') value = 'this.sample';
+          else value = 'this.layer';
+        } else if (property.name === 'sprite') value = spriteBound ? 'this.sprite' : 'sprite';
         else value = spriteBound ? 'this.layer' : 'this.handle';
       } else {
         value = `options.${property.name}`;
@@ -316,7 +326,8 @@ function emitJava(contract: Contract): void {
   for (const [tag, operations] of [...contract.operations].sort()) {
     const isLayer = tag === 'Layer';
     const isSprite = tag === 'Sprite';
-    const bound = isLayer || isSprite || tag === 'Animation';
+    const isSample = tag === 'Sample';
+    const bound = isLayer || isSprite || tag === 'Animation' || isSample;
     const section = sectionOf(tag);
     const outDir = join(dir, section);
     mkdirSync(outDir, { recursive: true });
@@ -330,6 +341,8 @@ function emitJava(contract: Contract): void {
       if (isLayer && (op.name === 'createSprite' || op.name === 'createAnimation')) {
         models.add('Handle');
       }
+      if (isLayer && op.name === 'createSample') models.add('SampleHandle');
+      if (isSample && op.name === 'create') models.add('SampleHandle');
       if (isLayer && op.name === 'createSegment') models.add('LayerHandle');
       const option = optionFor(contract, op);
       if (option) {
@@ -347,7 +360,13 @@ function emitJava(contract: Contract): void {
         .sort()
         .map(type => `import moe.tochi.osbtk.model.${type};`),
       ...[...optionNames].sort().map(type => `import moe.tochi.osbtk.client.${type};`),
-      ...(isLayer ? ['import moe.tochi.osbtk.api.SpriteAPI;'] : []),
+      ...(isLayer
+        ? [
+            'import moe.tochi.osbtk.api.AnimationAPI;',
+            'import moe.tochi.osbtk.api.SampleAPI;',
+            'import moe.tochi.osbtk.api.SpriteAPI;',
+          ]
+        : []),
       ...(tag === 'Sprite'
         ? ['import moe.tochi.osbtk.model.Color4;', 'import moe.tochi.osbtk.model.Vector2;']
         : []),
@@ -369,10 +388,16 @@ function emitJava(contract: Contract): void {
         }
         const result = javaResult(tag, op.name, op);
         let text: string;
-        if (isLayer && (op.name === 'createSprite' || op.name === 'createAnimation')) {
+        if (isLayer && op.name === 'createSprite') {
           text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        Handle handle = api.${javaApiMethodName(op.name)}(${call});\n        return new Sprite(this.sprites, handle.getLayer(), handle.getSprite());\n    }`;
+        } else if (isLayer && op.name === 'createAnimation') {
+          text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        Handle handle = api.${javaApiMethodName(op.name)}(${call});\n        return new Animation(this.animations, handle.getLayer(), handle.getSprite());\n    }`;
+        } else if (isLayer && op.name === 'createSample') {
+          text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        SampleHandle handle = api.${javaApiMethodName(op.name)}(${call});\n        return new Sample(this.samples, handle.getLayer(), handle.getSample());\n    }`;
         } else if (isLayer && op.name === 'createSegment') {
-          text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        LayerHandle handle = api.${javaApiMethodName(op.name)}(${call});\n        return new Layer(this.api, this.sprites, handle.getLayer());\n    }`;
+          text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        LayerHandle handle = api.${javaApiMethodName(op.name)}(${call});\n        return new Layer(this.api, this.sprites, this.animations, this.samples, handle.getLayer());\n    }`;
+        } else if (isSample && op.name === 'create') {
+          text = `    public ${result} ${javaMethodName(op.name)}(${args}) throws ApiException {\n        SampleHandle handle = api.${javaApiMethodName(op.name)}(${call});\n        return new Sample(this.api, handle.getLayer(), handle.getSample());\n    }`;
         } else {
           const info = cleanResultInfo(tag, op);
           if (info.kind === 'void') {
@@ -433,10 +458,12 @@ function emitJava(contract: Contract): void {
       })
       .join('\n\n');
     const member = isLayer
-      ? `    private final LayerAPI api;\n    private final SpriteAPI sprites;\n    private final int handle;\n\n    public Layer(LayerAPI api, SpriteAPI sprites, int handle) {\n        this.api = api;\n        this.sprites = sprites;\n        this.handle = handle;\n    }`
-      : bound
-        ? `    private final ${tag}API api;\n    private final int layer;\n    private final int sprite;\n\n    public ${tag}(${tag}API api, int layer, int sprite) {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
-        : `    private final ${tag}API api;\n\n    public ${tag}(${tag}API api) {\n        this.api = api;\n    }`;
+      ? `    private final LayerAPI api;\n    private final SpriteAPI sprites;\n    private final AnimationAPI animations;\n    private final SampleAPI samples;\n    private final int handle;\n\n    public Layer(LayerAPI api, SpriteAPI sprites, int handle) {\n        this(api, sprites, new AnimationAPI(api.getApiClient()), new SampleAPI(api.getApiClient()), handle);\n    }\n\n    public Layer(LayerAPI api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle) {\n        this.api = api;\n        this.sprites = sprites;\n        this.animations = animations;\n        this.samples = samples;\n        this.handle = handle;\n    }`
+      : isSample
+        ? `    private final SampleAPI api;\n    private final int layer;\n    private final int sample;\n\n    public Sample(SampleAPI api) {\n        this(api, 0, 0);\n    }\n\n    public Sample(SampleAPI api, int layer, int sample) {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
+        : bound
+          ? `    private final ${tag}API api;\n    private final int layer;\n    private final int sprite;\n\n    public ${tag}(${tag}API api, int layer, int sprite) {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
+          : `    private final ${tag}API api;\n\n    public ${tag}(${tag}API api) {\n        this.api = api;\n    }`;
     const text = `package moe.tochi.osbtk.client.${section};\n\n${imports.join('\n')}\nimport java.util.List;\n\n${javaDoc(`The clean \`${tag}\` client.`)}public final class ${tag} {\n${member}\n\n    public static boolean instanceOf(Object value) {\n        return value instanceof ${tag};\n    }\n\n${methods}${tag === 'Sprite' ? `\n\n${javaSpriteExtras()}` : ''}\n}\n`;
     writeFileSync(join(outDir, `${tag}.java`), text, 'utf8');
   }

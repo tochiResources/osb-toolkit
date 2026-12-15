@@ -9,7 +9,7 @@ public final class RandomSeedOptions {
     /**
      * The new RNG seed.
      */
-    public final Integer seed;
+    public final Long seed;
 
     private RandomSeedOptions(Builder builder) {
         this.seed = builder.seed;
@@ -20,9 +20,9 @@ public final class RandomSeedOptions {
     }
 
     public static final class Builder {
-        private Integer seed;
+        private Long seed;
 
-        public Builder seed(Integer value) {
+        public Builder seed(Long value) {
             this.seed = value;
             return this;
         }

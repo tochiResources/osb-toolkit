@@ -421,7 +421,7 @@ class EasingHelperOptions:
     # The `easing` value.
     easing: Optional[Easing] = None
     # The remap range start.
-    from: Optional[float] = None
+    from_: Optional[float] = None
     # The stagger index.
     index: Optional[int] = None
     # The `inner` value.
@@ -1470,6 +1470,10 @@ class Triangle3dCreateOptions:
     origin: Optional[int] = None
 
 
+_FIELD_NAMES: Dict[str, str] = {
+    "from_": "from",
+}
+
 def to_kwargs(options: object) -> Dict[str, Any]:
     """Convert a clean options dataclass to request model keyword arguments."""
-    return {key: value for key, value in asdict(options).items() if value is not None}
+    return {_FIELD_NAMES.get(key, key): value for key, value in asdict(options).items() if value is not None}

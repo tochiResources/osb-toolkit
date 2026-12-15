@@ -149,7 +149,7 @@ type ColorOptions struct {
 	// Whether gradients repeat.
 	Repeat *bool
 	// The randomization seed.
-	Seed *int32
+	Seed *int64
 	// The color space (`rgb`, `hsl`, `hsv`, `oklab`).
 	Space *string
 	// The gradient channel range start.
@@ -197,7 +197,7 @@ type CommandHelperOptions struct {
 	// The easing sample count.
 	Samples *int32
 	// The randomization seed.
-	Seed *int32
+	Seed *int64
 	// The range start time.
 	Start *float64
 	// The alignment subdivision.
@@ -552,7 +552,7 @@ type GeneratorContextOptions struct {
 	// The project root directory.
 	ProjectPath *string
 	// Optionally reseed the deterministic RNG.
-	RandomSeed *int32
+	RandomSeed *int64
 	// The storyboard folder name.
 	StoryboardFolder *string
 }
@@ -710,7 +710,7 @@ type KeyframeOptions struct {
 	// The easing sample count.
 	Samples *int32
 	// The deterministic randomization seed.
-	Seed *int32
+	Seed *int64
 	// The scatter spread.
 	Spread *float64
 	// The range start time.
@@ -994,9 +994,9 @@ type PathOptions struct {
 // An integer random request (`min..max` with an exclusive upper bound).
 type RandomIntOptions struct {
 	// The exclusive upper bound.
-	Max int32
+	Max int64
 	// The inclusive lower bound.
-	Min int32
+	Min int64
 }
 
 // A deterministic random request.
@@ -1010,7 +1010,7 @@ type RandomOptions struct {
 // Set the deterministic RNG seed.
 type RandomSeedOptions struct {
 	// The new RNG seed.
-	Seed int32
+	Seed int64
 }
 
 // A shape-rendering request: a canvas, a background and a shape list.

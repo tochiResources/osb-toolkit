@@ -2113,7 +2113,7 @@ public final class Timeline {
      * @return The Timeline.new helper result
      */
     public Object newOp(TimelineOptions options) throws ApiException {
-        return api.new(new TimelineRequest()
+        return api.callNew(new TimelineRequest()
             .anchor(options.anchor)
             .channel(options.channel)
             .child(options.child)

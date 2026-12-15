@@ -5,6 +5,7 @@ import moe.tochi.osbtk.api.SampleAPI;
 import moe.tochi.osbtk.model.CreateSampleRequest;
 import moe.tochi.osbtk.model.ExportSettingsInput;
 import moe.tochi.osbtk.model.SampleExcludeRequest;
+import moe.tochi.osbtk.model.SampleHandle;
 import moe.tochi.osbtk.model.SampleHandleRequest;
 import moe.tochi.osbtk.model.SampleInfo;
 import moe.tochi.osbtk.model.SampleWriteOsbRequest;
@@ -18,9 +19,17 @@ import java.util.List;
  */
 public final class Sample {
     private final SampleAPI api;
+    private final int layer;
+    private final int sample;
 
     public Sample(SampleAPI api) {
+        this(api, 0, 0);
+    }
+
+    public Sample(SampleAPI api, int layer, int sample) {
         this.api = api;
+        this.layer = layer;
+        this.sample = sample;
     }
 
     public static boolean instanceOf(Object value) {
@@ -32,9 +41,11 @@ public final class Sample {
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
+     *
+     * @return The new sample handle
      */
-    public void create(String path, Double time) throws ApiException {
-        create(CreateSampleOptions.builder().path(path).time(time).build());
+    public Sample create(String path, Double time) throws ApiException {
+        return create(CreateSampleOptions.builder().path(path).time(time).build());
     }
 
     /**
@@ -43,9 +54,11 @@ public final class Sample {
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
      * @param volume The sample volume (`0..=100`).
+     *
+     * @return The new sample handle
      */
-    public void create(String path, Double time, Double volume) throws ApiException {
-        create(CreateSampleOptions.builder().path(path).time(time).volume(volume).build());
+    public Sample create(String path, Double time, Double volume) throws ApiException {
+        return create(CreateSampleOptions.builder().path(path).time(time).volume(volume).build());
     }
 
     /**
@@ -55,23 +68,28 @@ public final class Sample {
      * @param time The sample time in milliseconds.
      * @param volume The sample volume (`0..=100`).
      * @param layer The target layer name (omitted when `layerHandle` is set).
+     *
+     * @return The new sample handle
      */
-    public void create(String path, Double time, Double volume, String layer) throws ApiException {
-        create(CreateSampleOptions.builder().path(path).time(time).volume(volume).layer(layer).build());
+    public Sample create(String path, Double time, Double volume, String layer) throws ApiException {
+        return create(CreateSampleOptions.builder().path(path).time(time).volume(volume).layer(layer).build());
     }
 
     /**
      * The new sample handle
      *
      * @param options Create a sound sample on a layer.
+     *
+     * @return The new sample handle
      */
-    public void create(CreateSampleOptions options) throws ApiException {
-        return api.create(new CreateSampleRequest()
+    public Sample create(CreateSampleOptions options) throws ApiException {
+        SampleHandle handle = api.create(new CreateSampleRequest()
             .layer(options.layer)
             .layerHandle(null)
             .path(options.path)
             .time(options.time)
             .volume(options.volume));
+        return new Sample(this.api, handle.getLayer(), handle.getSample());
     }
 
     /**
@@ -81,8 +99,8 @@ public final class Sample {
      */
     public moe.tochi.osbtk.model.SampleInfo info() throws ApiException {
         return api.info(new SampleHandleRequest()
-            .layer(this.handle)
-            .sample(this.handle));
+            .layer(this.layer)
+            .sample(this.sample));
     }
 
     /**
@@ -102,8 +120,8 @@ public final class Sample {
     public void setExclude(SampleExcludeOptions options) throws ApiException {
         api.setExclude(new SampleExcludeRequest()
             .exclude(options.exclude)
-            .layer(this.handle)
-            .sample(this.handle));
+            .layer(this.layer)
+            .sample(this.sample));
     }
 
     /**
@@ -136,7 +154,7 @@ public final class Sample {
     public String writeOsb(SampleWriteOsbOptions options) throws ApiException {
         return api.writeOsb(new SampleWriteOsbRequest()
             .exportSettings(options.exportSettings)
-            .layer(this.handle)
-            .sample(this.handle)).getValue();
+            .layer(this.layer)
+            .sample(this.sample)).getValue();
     }
 }

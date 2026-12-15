@@ -325,7 +325,7 @@ public final class Color {
      *
      * @return The Color.adjustHue helper result
      */
-    public Object adjustHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object adjustHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return adjustHue(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -352,7 +352,7 @@ public final class Color {
      *
      * @return The Color.adjustHue helper result
      */
-    public Object adjustHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object adjustHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return adjustHue(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -380,7 +380,7 @@ public final class Color {
      *
      * @return The Color.adjustHue helper result
      */
-    public Object adjustHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object adjustHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return adjustHue(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -409,7 +409,7 @@ public final class Color {
      *
      * @return The Color.adjustHue helper result
      */
-    public Object adjustHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object adjustHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return adjustHue(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -439,7 +439,7 @@ public final class Color {
      *
      * @return The Color.adjustHue helper result
      */
-    public Object adjustHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object adjustHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return adjustHue(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -470,7 +470,7 @@ public final class Color {
      *
      * @return The Color.adjustHue helper result
      */
-    public Object adjustHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object adjustHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return adjustHue(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -502,7 +502,7 @@ public final class Color {
      *
      * @return The Color.adjustHue helper result
      */
-    public Object adjustHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object adjustHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return adjustHue(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -840,7 +840,7 @@ public final class Color {
      *
      * @return The Color.apply helper result
      */
-    public Object apply(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object apply(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return apply(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -867,7 +867,7 @@ public final class Color {
      *
      * @return The Color.apply helper result
      */
-    public Object apply(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object apply(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return apply(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -895,7 +895,7 @@ public final class Color {
      *
      * @return The Color.apply helper result
      */
-    public Object apply(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object apply(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return apply(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -924,7 +924,7 @@ public final class Color {
      *
      * @return The Color.apply helper result
      */
-    public Object apply(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object apply(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return apply(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -954,7 +954,7 @@ public final class Color {
      *
      * @return The Color.apply helper result
      */
-    public Object apply(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object apply(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return apply(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -985,7 +985,7 @@ public final class Color {
      *
      * @return The Color.apply helper result
      */
-    public Object apply(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object apply(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return apply(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -1017,7 +1017,7 @@ public final class Color {
      *
      * @return The Color.apply helper result
      */
-    public Object apply(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object apply(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return apply(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -1355,7 +1355,7 @@ public final class Color {
      *
      * @return The Color.applyChannel helper result
      */
-    public Object applyChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object applyChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return applyChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -1382,7 +1382,7 @@ public final class Color {
      *
      * @return The Color.applyChannel helper result
      */
-    public Object applyChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object applyChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return applyChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -1410,7 +1410,7 @@ public final class Color {
      *
      * @return The Color.applyChannel helper result
      */
-    public Object applyChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object applyChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return applyChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -1439,7 +1439,7 @@ public final class Color {
      *
      * @return The Color.applyChannel helper result
      */
-    public Object applyChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object applyChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return applyChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -1469,7 +1469,7 @@ public final class Color {
      *
      * @return The Color.applyChannel helper result
      */
-    public Object applyChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object applyChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return applyChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -1500,7 +1500,7 @@ public final class Color {
      *
      * @return The Color.applyChannel helper result
      */
-    public Object applyChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object applyChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return applyChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -1532,7 +1532,7 @@ public final class Color {
      *
      * @return The Color.applyChannel helper result
      */
-    public Object applyChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object applyChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return applyChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -1906,7 +1906,7 @@ public final class Color {
      *
      * @return The Color.complement helper result
      */
-    public Object complement(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object complement(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return complement(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -1933,7 +1933,7 @@ public final class Color {
      *
      * @return The Color.complement helper result
      */
-    public Object complement(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object complement(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return complement(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -1961,7 +1961,7 @@ public final class Color {
      *
      * @return The Color.complement helper result
      */
-    public Object complement(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object complement(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return complement(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -1990,7 +1990,7 @@ public final class Color {
      *
      * @return The Color.complement helper result
      */
-    public Object complement(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object complement(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return complement(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -2020,7 +2020,7 @@ public final class Color {
      *
      * @return The Color.complement helper result
      */
-    public Object complement(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object complement(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return complement(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -2051,7 +2051,7 @@ public final class Color {
      *
      * @return The Color.complement helper result
      */
-    public Object complement(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object complement(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return complement(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -2083,7 +2083,7 @@ public final class Color {
      *
      * @return The Color.complement helper result
      */
-    public Object complement(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object complement(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return complement(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -2421,7 +2421,7 @@ public final class Color {
      *
      * @return The Color.darken helper result
      */
-    public Object darken(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object darken(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return darken(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -2448,7 +2448,7 @@ public final class Color {
      *
      * @return The Color.darken helper result
      */
-    public Object darken(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object darken(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return darken(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -2476,7 +2476,7 @@ public final class Color {
      *
      * @return The Color.darken helper result
      */
-    public Object darken(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object darken(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return darken(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -2505,7 +2505,7 @@ public final class Color {
      *
      * @return The Color.darken helper result
      */
-    public Object darken(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object darken(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return darken(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -2535,7 +2535,7 @@ public final class Color {
      *
      * @return The Color.darken helper result
      */
-    public Object darken(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object darken(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return darken(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -2566,7 +2566,7 @@ public final class Color {
      *
      * @return The Color.darken helper result
      */
-    public Object darken(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object darken(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return darken(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -2598,7 +2598,7 @@ public final class Color {
      *
      * @return The Color.darken helper result
      */
-    public Object darken(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object darken(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return darken(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -2936,7 +2936,7 @@ public final class Color {
      *
      * @return The Color.desaturate helper result
      */
-    public Object desaturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object desaturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return desaturate(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -2963,7 +2963,7 @@ public final class Color {
      *
      * @return The Color.desaturate helper result
      */
-    public Object desaturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object desaturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return desaturate(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -2991,7 +2991,7 @@ public final class Color {
      *
      * @return The Color.desaturate helper result
      */
-    public Object desaturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object desaturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return desaturate(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -3020,7 +3020,7 @@ public final class Color {
      *
      * @return The Color.desaturate helper result
      */
-    public Object desaturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object desaturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return desaturate(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -3050,7 +3050,7 @@ public final class Color {
      *
      * @return The Color.desaturate helper result
      */
-    public Object desaturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object desaturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return desaturate(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -3081,7 +3081,7 @@ public final class Color {
      *
      * @return The Color.desaturate helper result
      */
-    public Object desaturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object desaturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return desaturate(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -3113,7 +3113,7 @@ public final class Color {
      *
      * @return The Color.desaturate helper result
      */
-    public Object desaturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object desaturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return desaturate(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -3451,7 +3451,7 @@ public final class Color {
      *
      * @return The Color.fade helper result
      */
-    public Object fade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object fade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return fade(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -3478,7 +3478,7 @@ public final class Color {
      *
      * @return The Color.fade helper result
      */
-    public Object fade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object fade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return fade(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -3506,7 +3506,7 @@ public final class Color {
      *
      * @return The Color.fade helper result
      */
-    public Object fade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object fade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return fade(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -3535,7 +3535,7 @@ public final class Color {
      *
      * @return The Color.fade helper result
      */
-    public Object fade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object fade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return fade(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -3565,7 +3565,7 @@ public final class Color {
      *
      * @return The Color.fade helper result
      */
-    public Object fade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object fade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return fade(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -3596,7 +3596,7 @@ public final class Color {
      *
      * @return The Color.fade helper result
      */
-    public Object fade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object fade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return fade(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -3628,7 +3628,7 @@ public final class Color {
      *
      * @return The Color.fade helper result
      */
-    public Object fade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object fade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return fade(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -3966,7 +3966,7 @@ public final class Color {
      *
      * @return The Color.fadeIn helper result
      */
-    public Object fadeIn(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object fadeIn(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return fadeIn(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -3993,7 +3993,7 @@ public final class Color {
      *
      * @return The Color.fadeIn helper result
      */
-    public Object fadeIn(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object fadeIn(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return fadeIn(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -4021,7 +4021,7 @@ public final class Color {
      *
      * @return The Color.fadeIn helper result
      */
-    public Object fadeIn(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object fadeIn(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return fadeIn(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -4050,7 +4050,7 @@ public final class Color {
      *
      * @return The Color.fadeIn helper result
      */
-    public Object fadeIn(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object fadeIn(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return fadeIn(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -4080,7 +4080,7 @@ public final class Color {
      *
      * @return The Color.fadeIn helper result
      */
-    public Object fadeIn(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object fadeIn(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return fadeIn(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -4111,7 +4111,7 @@ public final class Color {
      *
      * @return The Color.fadeIn helper result
      */
-    public Object fadeIn(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object fadeIn(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return fadeIn(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -4143,7 +4143,7 @@ public final class Color {
      *
      * @return The Color.fadeIn helper result
      */
-    public Object fadeIn(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object fadeIn(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return fadeIn(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -4481,7 +4481,7 @@ public final class Color {
      *
      * @return The Color.fadeOut helper result
      */
-    public Object fadeOut(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object fadeOut(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return fadeOut(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -4508,7 +4508,7 @@ public final class Color {
      *
      * @return The Color.fadeOut helper result
      */
-    public Object fadeOut(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object fadeOut(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return fadeOut(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -4536,7 +4536,7 @@ public final class Color {
      *
      * @return The Color.fadeOut helper result
      */
-    public Object fadeOut(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object fadeOut(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return fadeOut(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -4565,7 +4565,7 @@ public final class Color {
      *
      * @return The Color.fadeOut helper result
      */
-    public Object fadeOut(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object fadeOut(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return fadeOut(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -4595,7 +4595,7 @@ public final class Color {
      *
      * @return The Color.fadeOut helper result
      */
-    public Object fadeOut(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object fadeOut(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return fadeOut(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -4626,7 +4626,7 @@ public final class Color {
      *
      * @return The Color.fadeOut helper result
      */
-    public Object fadeOut(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object fadeOut(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return fadeOut(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -4658,7 +4658,7 @@ public final class Color {
      *
      * @return The Color.fadeOut helper result
      */
-    public Object fadeOut(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object fadeOut(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return fadeOut(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -4996,7 +4996,7 @@ public final class Color {
      *
      * @return The Color.fromSpace helper result
      */
-    public Object fromSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object fromSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return fromSpace(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -5023,7 +5023,7 @@ public final class Color {
      *
      * @return The Color.fromSpace helper result
      */
-    public Object fromSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object fromSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return fromSpace(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -5051,7 +5051,7 @@ public final class Color {
      *
      * @return The Color.fromSpace helper result
      */
-    public Object fromSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object fromSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return fromSpace(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -5080,7 +5080,7 @@ public final class Color {
      *
      * @return The Color.fromSpace helper result
      */
-    public Object fromSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object fromSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return fromSpace(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -5110,7 +5110,7 @@ public final class Color {
      *
      * @return The Color.fromSpace helper result
      */
-    public Object fromSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object fromSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return fromSpace(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -5141,7 +5141,7 @@ public final class Color {
      *
      * @return The Color.fromSpace helper result
      */
-    public Object fromSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object fromSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return fromSpace(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -5173,7 +5173,7 @@ public final class Color {
      *
      * @return The Color.fromSpace helper result
      */
-    public Object fromSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object fromSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return fromSpace(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -5511,7 +5511,7 @@ public final class Color {
      *
      * @return The Color.gradient helper result
      */
-    public Object gradient(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object gradient(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return gradient(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -5538,7 +5538,7 @@ public final class Color {
      *
      * @return The Color.gradient helper result
      */
-    public Object gradient(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object gradient(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return gradient(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -5566,7 +5566,7 @@ public final class Color {
      *
      * @return The Color.gradient helper result
      */
-    public Object gradient(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object gradient(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return gradient(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -5595,7 +5595,7 @@ public final class Color {
      *
      * @return The Color.gradient helper result
      */
-    public Object gradient(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object gradient(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return gradient(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -5625,7 +5625,7 @@ public final class Color {
      *
      * @return The Color.gradient helper result
      */
-    public Object gradient(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object gradient(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return gradient(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -5656,7 +5656,7 @@ public final class Color {
      *
      * @return The Color.gradient helper result
      */
-    public Object gradient(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object gradient(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return gradient(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -5688,7 +5688,7 @@ public final class Color {
      *
      * @return The Color.gradient helper result
      */
-    public Object gradient(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object gradient(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return gradient(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -6026,7 +6026,7 @@ public final class Color {
      *
      * @return The Color.gradientChannel helper result
      */
-    public Object gradientChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object gradientChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return gradientChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -6053,7 +6053,7 @@ public final class Color {
      *
      * @return The Color.gradientChannel helper result
      */
-    public Object gradientChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object gradientChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return gradientChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -6081,7 +6081,7 @@ public final class Color {
      *
      * @return The Color.gradientChannel helper result
      */
-    public Object gradientChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object gradientChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return gradientChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -6110,7 +6110,7 @@ public final class Color {
      *
      * @return The Color.gradientChannel helper result
      */
-    public Object gradientChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object gradientChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return gradientChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -6140,7 +6140,7 @@ public final class Color {
      *
      * @return The Color.gradientChannel helper result
      */
-    public Object gradientChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object gradientChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return gradientChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -6171,7 +6171,7 @@ public final class Color {
      *
      * @return The Color.gradientChannel helper result
      */
-    public Object gradientChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object gradientChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return gradientChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -6203,7 +6203,7 @@ public final class Color {
      *
      * @return The Color.gradientChannel helper result
      */
-    public Object gradientChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object gradientChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return gradientChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -6541,7 +6541,7 @@ public final class Color {
      *
      * @return The Color.grayscale helper result
      */
-    public Object grayscale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object grayscale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return grayscale(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -6568,7 +6568,7 @@ public final class Color {
      *
      * @return The Color.grayscale helper result
      */
-    public Object grayscale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object grayscale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return grayscale(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -6596,7 +6596,7 @@ public final class Color {
      *
      * @return The Color.grayscale helper result
      */
-    public Object grayscale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object grayscale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return grayscale(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -6625,7 +6625,7 @@ public final class Color {
      *
      * @return The Color.grayscale helper result
      */
-    public Object grayscale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object grayscale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return grayscale(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -6655,7 +6655,7 @@ public final class Color {
      *
      * @return The Color.grayscale helper result
      */
-    public Object grayscale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object grayscale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return grayscale(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -6686,7 +6686,7 @@ public final class Color {
      *
      * @return The Color.grayscale helper result
      */
-    public Object grayscale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object grayscale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return grayscale(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -6718,7 +6718,7 @@ public final class Color {
      *
      * @return The Color.grayscale helper result
      */
-    public Object grayscale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object grayscale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return grayscale(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -7056,7 +7056,7 @@ public final class Color {
      *
      * @return The Color.invert helper result
      */
-    public Object invert(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object invert(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return invert(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -7083,7 +7083,7 @@ public final class Color {
      *
      * @return The Color.invert helper result
      */
-    public Object invert(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object invert(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return invert(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -7111,7 +7111,7 @@ public final class Color {
      *
      * @return The Color.invert helper result
      */
-    public Object invert(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object invert(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return invert(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -7140,7 +7140,7 @@ public final class Color {
      *
      * @return The Color.invert helper result
      */
-    public Object invert(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object invert(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return invert(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -7170,7 +7170,7 @@ public final class Color {
      *
      * @return The Color.invert helper result
      */
-    public Object invert(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object invert(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return invert(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -7201,7 +7201,7 @@ public final class Color {
      *
      * @return The Color.invert helper result
      */
-    public Object invert(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object invert(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return invert(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -7233,7 +7233,7 @@ public final class Color {
      *
      * @return The Color.invert helper result
      */
-    public Object invert(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object invert(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return invert(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -7571,7 +7571,7 @@ public final class Color {
      *
      * @return The Color.lighten helper result
      */
-    public Object lighten(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object lighten(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return lighten(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -7598,7 +7598,7 @@ public final class Color {
      *
      * @return The Color.lighten helper result
      */
-    public Object lighten(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object lighten(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return lighten(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -7626,7 +7626,7 @@ public final class Color {
      *
      * @return The Color.lighten helper result
      */
-    public Object lighten(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object lighten(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return lighten(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -7655,7 +7655,7 @@ public final class Color {
      *
      * @return The Color.lighten helper result
      */
-    public Object lighten(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object lighten(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return lighten(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -7685,7 +7685,7 @@ public final class Color {
      *
      * @return The Color.lighten helper result
      */
-    public Object lighten(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object lighten(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return lighten(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -7716,7 +7716,7 @@ public final class Color {
      *
      * @return The Color.lighten helper result
      */
-    public Object lighten(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object lighten(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return lighten(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -7748,7 +7748,7 @@ public final class Color {
      *
      * @return The Color.lighten helper result
      */
-    public Object lighten(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object lighten(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return lighten(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -8086,7 +8086,7 @@ public final class Color {
      *
      * @return The Color.mix helper result
      */
-    public Object mix(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object mix(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return mix(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -8113,7 +8113,7 @@ public final class Color {
      *
      * @return The Color.mix helper result
      */
-    public Object mix(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object mix(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return mix(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -8141,7 +8141,7 @@ public final class Color {
      *
      * @return The Color.mix helper result
      */
-    public Object mix(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object mix(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return mix(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -8170,7 +8170,7 @@ public final class Color {
      *
      * @return The Color.mix helper result
      */
-    public Object mix(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object mix(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return mix(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -8200,7 +8200,7 @@ public final class Color {
      *
      * @return The Color.mix helper result
      */
-    public Object mix(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object mix(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return mix(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -8231,7 +8231,7 @@ public final class Color {
      *
      * @return The Color.mix helper result
      */
-    public Object mix(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object mix(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return mix(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -8263,7 +8263,7 @@ public final class Color {
      *
      * @return The Color.mix helper result
      */
-    public Object mix(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object mix(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return mix(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -8601,7 +8601,7 @@ public final class Color {
      *
      * @return The Color.offset helper result
      */
-    public Object offset(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object offset(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return offset(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -8628,7 +8628,7 @@ public final class Color {
      *
      * @return The Color.offset helper result
      */
-    public Object offset(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object offset(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return offset(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -8656,7 +8656,7 @@ public final class Color {
      *
      * @return The Color.offset helper result
      */
-    public Object offset(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object offset(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return offset(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -8685,7 +8685,7 @@ public final class Color {
      *
      * @return The Color.offset helper result
      */
-    public Object offset(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object offset(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return offset(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -8715,7 +8715,7 @@ public final class Color {
      *
      * @return The Color.offset helper result
      */
-    public Object offset(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object offset(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return offset(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -8746,7 +8746,7 @@ public final class Color {
      *
      * @return The Color.offset helper result
      */
-    public Object offset(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object offset(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return offset(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -8778,7 +8778,7 @@ public final class Color {
      *
      * @return The Color.offset helper result
      */
-    public Object offset(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object offset(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return offset(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -9116,7 +9116,7 @@ public final class Color {
      *
      * @return The Color.offsetChannel helper result
      */
-    public Object offsetChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object offsetChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return offsetChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -9143,7 +9143,7 @@ public final class Color {
      *
      * @return The Color.offsetChannel helper result
      */
-    public Object offsetChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object offsetChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return offsetChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -9171,7 +9171,7 @@ public final class Color {
      *
      * @return The Color.offsetChannel helper result
      */
-    public Object offsetChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object offsetChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return offsetChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -9200,7 +9200,7 @@ public final class Color {
      *
      * @return The Color.offsetChannel helper result
      */
-    public Object offsetChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object offsetChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return offsetChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -9230,7 +9230,7 @@ public final class Color {
      *
      * @return The Color.offsetChannel helper result
      */
-    public Object offsetChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object offsetChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return offsetChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -9261,7 +9261,7 @@ public final class Color {
      *
      * @return The Color.offsetChannel helper result
      */
-    public Object offsetChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object offsetChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return offsetChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -9293,7 +9293,7 @@ public final class Color {
      *
      * @return The Color.offsetChannel helper result
      */
-    public Object offsetChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object offsetChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return offsetChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -9631,7 +9631,7 @@ public final class Color {
      *
      * @return The Color.opacify helper result
      */
-    public Object opacify(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object opacify(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return opacify(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -9658,7 +9658,7 @@ public final class Color {
      *
      * @return The Color.opacify helper result
      */
-    public Object opacify(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object opacify(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return opacify(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -9686,7 +9686,7 @@ public final class Color {
      *
      * @return The Color.opacify helper result
      */
-    public Object opacify(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object opacify(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return opacify(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -9715,7 +9715,7 @@ public final class Color {
      *
      * @return The Color.opacify helper result
      */
-    public Object opacify(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object opacify(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return opacify(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -9745,7 +9745,7 @@ public final class Color {
      *
      * @return The Color.opacify helper result
      */
-    public Object opacify(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object opacify(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return opacify(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -9776,7 +9776,7 @@ public final class Color {
      *
      * @return The Color.opacify helper result
      */
-    public Object opacify(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object opacify(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return opacify(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -9808,7 +9808,7 @@ public final class Color {
      *
      * @return The Color.opacify helper result
      */
-    public Object opacify(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object opacify(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return opacify(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -10146,7 +10146,7 @@ public final class Color {
      *
      * @return The Color.randomize helper result
      */
-    public Object randomize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object randomize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return randomize(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -10173,7 +10173,7 @@ public final class Color {
      *
      * @return The Color.randomize helper result
      */
-    public Object randomize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object randomize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return randomize(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -10201,7 +10201,7 @@ public final class Color {
      *
      * @return The Color.randomize helper result
      */
-    public Object randomize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object randomize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return randomize(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -10230,7 +10230,7 @@ public final class Color {
      *
      * @return The Color.randomize helper result
      */
-    public Object randomize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object randomize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return randomize(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -10260,7 +10260,7 @@ public final class Color {
      *
      * @return The Color.randomize helper result
      */
-    public Object randomize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object randomize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return randomize(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -10291,7 +10291,7 @@ public final class Color {
      *
      * @return The Color.randomize helper result
      */
-    public Object randomize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object randomize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return randomize(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -10323,7 +10323,7 @@ public final class Color {
      *
      * @return The Color.randomize helper result
      */
-    public Object randomize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object randomize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return randomize(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -10661,7 +10661,7 @@ public final class Color {
      *
      * @return The Color.randomizeChannel helper result
      */
-    public Object randomizeChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object randomizeChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return randomizeChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -10688,7 +10688,7 @@ public final class Color {
      *
      * @return The Color.randomizeChannel helper result
      */
-    public Object randomizeChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object randomizeChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return randomizeChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -10716,7 +10716,7 @@ public final class Color {
      *
      * @return The Color.randomizeChannel helper result
      */
-    public Object randomizeChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object randomizeChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return randomizeChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -10745,7 +10745,7 @@ public final class Color {
      *
      * @return The Color.randomizeChannel helper result
      */
-    public Object randomizeChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object randomizeChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return randomizeChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -10775,7 +10775,7 @@ public final class Color {
      *
      * @return The Color.randomizeChannel helper result
      */
-    public Object randomizeChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object randomizeChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return randomizeChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -10806,7 +10806,7 @@ public final class Color {
      *
      * @return The Color.randomizeChannel helper result
      */
-    public Object randomizeChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object randomizeChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return randomizeChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -10838,7 +10838,7 @@ public final class Color {
      *
      * @return The Color.randomizeChannel helper result
      */
-    public Object randomizeChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object randomizeChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return randomizeChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -11176,7 +11176,7 @@ public final class Color {
      *
      * @return The Color.rotateHue helper result
      */
-    public Object rotateHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object rotateHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return rotateHue(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -11203,7 +11203,7 @@ public final class Color {
      *
      * @return The Color.rotateHue helper result
      */
-    public Object rotateHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object rotateHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return rotateHue(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -11231,7 +11231,7 @@ public final class Color {
      *
      * @return The Color.rotateHue helper result
      */
-    public Object rotateHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object rotateHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return rotateHue(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -11260,7 +11260,7 @@ public final class Color {
      *
      * @return The Color.rotateHue helper result
      */
-    public Object rotateHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object rotateHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return rotateHue(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -11290,7 +11290,7 @@ public final class Color {
      *
      * @return The Color.rotateHue helper result
      */
-    public Object rotateHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object rotateHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return rotateHue(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -11321,7 +11321,7 @@ public final class Color {
      *
      * @return The Color.rotateHue helper result
      */
-    public Object rotateHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object rotateHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return rotateHue(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -11353,7 +11353,7 @@ public final class Color {
      *
      * @return The Color.rotateHue helper result
      */
-    public Object rotateHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object rotateHue(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return rotateHue(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -11691,7 +11691,7 @@ public final class Color {
      *
      * @return The Color.saturate helper result
      */
-    public Object saturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object saturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return saturate(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -11718,7 +11718,7 @@ public final class Color {
      *
      * @return The Color.saturate helper result
      */
-    public Object saturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object saturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return saturate(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -11746,7 +11746,7 @@ public final class Color {
      *
      * @return The Color.saturate helper result
      */
-    public Object saturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object saturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return saturate(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -11775,7 +11775,7 @@ public final class Color {
      *
      * @return The Color.saturate helper result
      */
-    public Object saturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object saturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return saturate(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -11805,7 +11805,7 @@ public final class Color {
      *
      * @return The Color.saturate helper result
      */
-    public Object saturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object saturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return saturate(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -11836,7 +11836,7 @@ public final class Color {
      *
      * @return The Color.saturate helper result
      */
-    public Object saturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object saturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return saturate(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -11868,7 +11868,7 @@ public final class Color {
      *
      * @return The Color.saturate helper result
      */
-    public Object saturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object saturate(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return saturate(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -12206,7 +12206,7 @@ public final class Color {
      *
      * @return The Color.scale helper result
      */
-    public Object scale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object scale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return scale(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -12233,7 +12233,7 @@ public final class Color {
      *
      * @return The Color.scale helper result
      */
-    public Object scale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object scale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return scale(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -12261,7 +12261,7 @@ public final class Color {
      *
      * @return The Color.scale helper result
      */
-    public Object scale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object scale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return scale(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -12290,7 +12290,7 @@ public final class Color {
      *
      * @return The Color.scale helper result
      */
-    public Object scale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object scale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return scale(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -12320,7 +12320,7 @@ public final class Color {
      *
      * @return The Color.scale helper result
      */
-    public Object scale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object scale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return scale(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -12351,7 +12351,7 @@ public final class Color {
      *
      * @return The Color.scale helper result
      */
-    public Object scale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object scale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return scale(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -12383,7 +12383,7 @@ public final class Color {
      *
      * @return The Color.scale helper result
      */
-    public Object scale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object scale(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return scale(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -12721,7 +12721,7 @@ public final class Color {
      *
      * @return The Color.scaleChannel helper result
      */
-    public Object scaleChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object scaleChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return scaleChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -12748,7 +12748,7 @@ public final class Color {
      *
      * @return The Color.scaleChannel helper result
      */
-    public Object scaleChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object scaleChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return scaleChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -12776,7 +12776,7 @@ public final class Color {
      *
      * @return The Color.scaleChannel helper result
      */
-    public Object scaleChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object scaleChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return scaleChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -12805,7 +12805,7 @@ public final class Color {
      *
      * @return The Color.scaleChannel helper result
      */
-    public Object scaleChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object scaleChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return scaleChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -12835,7 +12835,7 @@ public final class Color {
      *
      * @return The Color.scaleChannel helper result
      */
-    public Object scaleChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object scaleChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return scaleChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -12866,7 +12866,7 @@ public final class Color {
      *
      * @return The Color.scaleChannel helper result
      */
-    public Object scaleChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object scaleChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return scaleChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -12898,7 +12898,7 @@ public final class Color {
      *
      * @return The Color.scaleChannel helper result
      */
-    public Object scaleChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object scaleChannel(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return scaleChannel(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -13236,7 +13236,7 @@ public final class Color {
      *
      * @return The Color.setComponent helper result
      */
-    public Object setComponent(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object setComponent(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return setComponent(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -13263,7 +13263,7 @@ public final class Color {
      *
      * @return The Color.setComponent helper result
      */
-    public Object setComponent(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object setComponent(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return setComponent(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -13291,7 +13291,7 @@ public final class Color {
      *
      * @return The Color.setComponent helper result
      */
-    public Object setComponent(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object setComponent(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return setComponent(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -13320,7 +13320,7 @@ public final class Color {
      *
      * @return The Color.setComponent helper result
      */
-    public Object setComponent(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object setComponent(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return setComponent(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -13350,7 +13350,7 @@ public final class Color {
      *
      * @return The Color.setComponent helper result
      */
-    public Object setComponent(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object setComponent(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return setComponent(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -13381,7 +13381,7 @@ public final class Color {
      *
      * @return The Color.setComponent helper result
      */
-    public Object setComponent(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object setComponent(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return setComponent(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -13413,7 +13413,7 @@ public final class Color {
      *
      * @return The Color.setComponent helper result
      */
-    public Object setComponent(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object setComponent(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return setComponent(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -13751,7 +13751,7 @@ public final class Color {
      *
      * @return The Color.shade helper result
      */
-    public Object shade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object shade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return shade(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -13778,7 +13778,7 @@ public final class Color {
      *
      * @return The Color.shade helper result
      */
-    public Object shade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object shade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return shade(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -13806,7 +13806,7 @@ public final class Color {
      *
      * @return The Color.shade helper result
      */
-    public Object shade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object shade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return shade(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -13835,7 +13835,7 @@ public final class Color {
      *
      * @return The Color.shade helper result
      */
-    public Object shade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object shade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return shade(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -13865,7 +13865,7 @@ public final class Color {
      *
      * @return The Color.shade helper result
      */
-    public Object shade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object shade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return shade(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -13896,7 +13896,7 @@ public final class Color {
      *
      * @return The Color.shade helper result
      */
-    public Object shade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object shade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return shade(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -13928,7 +13928,7 @@ public final class Color {
      *
      * @return The Color.shade helper result
      */
-    public Object shade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object shade(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return shade(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -14266,7 +14266,7 @@ public final class Color {
      *
      * @return The Color.tint helper result
      */
-    public Object tint(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object tint(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return tint(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -14293,7 +14293,7 @@ public final class Color {
      *
      * @return The Color.tint helper result
      */
-    public Object tint(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object tint(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return tint(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -14321,7 +14321,7 @@ public final class Color {
      *
      * @return The Color.tint helper result
      */
-    public Object tint(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object tint(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return tint(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -14350,7 +14350,7 @@ public final class Color {
      *
      * @return The Color.tint helper result
      */
-    public Object tint(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object tint(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return tint(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -14380,7 +14380,7 @@ public final class Color {
      *
      * @return The Color.tint helper result
      */
-    public Object tint(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object tint(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return tint(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -14411,7 +14411,7 @@ public final class Color {
      *
      * @return The Color.tint helper result
      */
-    public Object tint(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object tint(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return tint(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -14443,7 +14443,7 @@ public final class Color {
      *
      * @return The Color.tint helper result
      */
-    public Object tint(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object tint(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return tint(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -14781,7 +14781,7 @@ public final class Color {
      *
      * @return The Color.toSpace helper result
      */
-    public Object toSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object toSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return toSpace(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -14808,7 +14808,7 @@ public final class Color {
      *
      * @return The Color.toSpace helper result
      */
-    public Object toSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object toSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return toSpace(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -14836,7 +14836,7 @@ public final class Color {
      *
      * @return The Color.toSpace helper result
      */
-    public Object toSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object toSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return toSpace(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -14865,7 +14865,7 @@ public final class Color {
      *
      * @return The Color.toSpace helper result
      */
-    public Object toSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object toSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return toSpace(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -14895,7 +14895,7 @@ public final class Color {
      *
      * @return The Color.toSpace helper result
      */
-    public Object toSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object toSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return toSpace(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -14926,7 +14926,7 @@ public final class Color {
      *
      * @return The Color.toSpace helper result
      */
-    public Object toSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object toSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return toSpace(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -14958,7 +14958,7 @@ public final class Color {
      *
      * @return The Color.toSpace helper result
      */
-    public Object toSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object toSpace(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return toSpace(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -15296,7 +15296,7 @@ public final class Color {
      *
      * @return The Color.transparentize helper result
      */
-    public Object transparentize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object transparentize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return transparentize(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -15323,7 +15323,7 @@ public final class Color {
      *
      * @return The Color.transparentize helper result
      */
-    public Object transparentize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object transparentize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return transparentize(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -15351,7 +15351,7 @@ public final class Color {
      *
      * @return The Color.transparentize helper result
      */
-    public Object transparentize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object transparentize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return transparentize(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -15380,7 +15380,7 @@ public final class Color {
      *
      * @return The Color.transparentize helper result
      */
-    public Object transparentize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object transparentize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return transparentize(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -15410,7 +15410,7 @@ public final class Color {
      *
      * @return The Color.transparentize helper result
      */
-    public Object transparentize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object transparentize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return transparentize(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -15441,7 +15441,7 @@ public final class Color {
      *
      * @return The Color.transparentize helper result
      */
-    public Object transparentize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object transparentize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return transparentize(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -15473,7 +15473,7 @@ public final class Color {
      *
      * @return The Color.transparentize helper result
      */
-    public Object transparentize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object transparentize(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return transparentize(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 
@@ -15811,7 +15811,7 @@ public final class Color {
      *
      * @return The Color.withAlpha helper result
      */
-    public Object withAlpha(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed) throws ApiException {
+    public Object withAlpha(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed) throws ApiException {
         return withAlpha(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).build());
     }
 
@@ -15838,7 +15838,7 @@ public final class Color {
      *
      * @return The Color.withAlpha helper result
      */
-    public Object withAlpha(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space) throws ApiException {
+    public Object withAlpha(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space) throws ApiException {
         return withAlpha(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).build());
     }
 
@@ -15866,7 +15866,7 @@ public final class Color {
      *
      * @return The Color.withAlpha helper result
      */
-    public Object withAlpha(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start) throws ApiException {
+    public Object withAlpha(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start) throws ApiException {
         return withAlpha(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).build());
     }
 
@@ -15895,7 +15895,7 @@ public final class Color {
      *
      * @return The Color.withAlpha helper result
      */
-    public Object withAlpha(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
+    public Object withAlpha(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops) throws ApiException {
         return withAlpha(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).build());
     }
 
@@ -15925,7 +15925,7 @@ public final class Color {
      *
      * @return The Color.withAlpha helper result
      */
-    public Object withAlpha(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
+    public Object withAlpha(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t) throws ApiException {
         return withAlpha(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).build());
     }
 
@@ -15956,7 +15956,7 @@ public final class Color {
      *
      * @return The Color.withAlpha helper result
      */
-    public Object withAlpha(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
+    public Object withAlpha(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value) throws ApiException {
         return withAlpha(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).build());
     }
 
@@ -15988,7 +15988,7 @@ public final class Color {
      *
      * @return The Color.withAlpha helper result
      */
-    public Object withAlpha(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Integer seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
+    public Object withAlpha(Double alpha, Double amount, Object channel, Color4 color, Integer component, Integer count, Double degrees, Object delta, Double end, Object factor, Object max, Object min, String op, Color4 other, Boolean repeat, Long seed, String space, Double start, List<ColorStopInput> stops, Double t, Object value, Double weight) throws ApiException {
         return withAlpha(ColorOptions.builder().alpha(alpha).amount(amount).channel(channel).color(color).component(component).count(count).degrees(degrees).delta(delta).end(end).factor(factor).max(max).min(min).op(op).other(other).repeat(repeat).seed(seed).space(space).start(start).stops(stops).t(t).value(value).weight(weight).build());
     }
 

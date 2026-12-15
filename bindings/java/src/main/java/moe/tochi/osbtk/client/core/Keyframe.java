@@ -716,7 +716,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.alignKeyframes helper result
      */
-    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return alignKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -755,7 +755,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.alignKeyframes helper result
      */
-    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return alignKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -795,7 +795,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.alignKeyframes helper result
      */
-    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return alignKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -836,7 +836,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.alignKeyframes helper result
      */
-    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return alignKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -878,7 +878,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.alignKeyframes helper result
      */
-    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return alignKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -921,7 +921,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.alignKeyframes helper result
      */
-    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return alignKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -965,7 +965,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.alignKeyframes helper result
      */
-    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return alignKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -1010,7 +1010,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.alignKeyframes helper result
      */
-    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object alignKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return alignKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -1787,7 +1787,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.easeKeyframes helper result
      */
-    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return easeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -1826,7 +1826,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.easeKeyframes helper result
      */
-    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return easeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -1866,7 +1866,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.easeKeyframes helper result
      */
-    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return easeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -1907,7 +1907,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.easeKeyframes helper result
      */
-    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return easeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -1949,7 +1949,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.easeKeyframes helper result
      */
-    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return easeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -1992,7 +1992,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.easeKeyframes helper result
      */
-    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return easeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -2036,7 +2036,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.easeKeyframes helper result
      */
-    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return easeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -2081,7 +2081,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.easeKeyframes helper result
      */
-    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object easeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return easeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -2822,7 +2822,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.flatten helper result
      */
-    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return flatten(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -2861,7 +2861,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.flatten helper result
      */
-    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return flatten(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -2901,7 +2901,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.flatten helper result
      */
-    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return flatten(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -2942,7 +2942,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.flatten helper result
      */
-    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return flatten(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -2984,7 +2984,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.flatten helper result
      */
-    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return flatten(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -3027,7 +3027,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.flatten helper result
      */
-    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return flatten(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -3071,7 +3071,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.flatten helper result
      */
-    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return flatten(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -3116,7 +3116,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.flatten helper result
      */
-    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object flatten(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return flatten(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -3857,7 +3857,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.loopKeyframes helper result
      */
-    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return loopKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -3896,7 +3896,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.loopKeyframes helper result
      */
-    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return loopKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -3936,7 +3936,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.loopKeyframes helper result
      */
-    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return loopKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -3977,7 +3977,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.loopKeyframes helper result
      */
-    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return loopKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -4019,7 +4019,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.loopKeyframes helper result
      */
-    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return loopKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -4062,7 +4062,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.loopKeyframes helper result
      */
-    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return loopKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -4106,7 +4106,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.loopKeyframes helper result
      */
-    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return loopKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -4151,7 +4151,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.loopKeyframes helper result
      */
-    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object loopKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return loopKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -4892,7 +4892,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mergeKeyframes helper result
      */
-    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return mergeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -4931,7 +4931,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mergeKeyframes helper result
      */
-    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return mergeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -4971,7 +4971,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mergeKeyframes helper result
      */
-    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return mergeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -5012,7 +5012,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mergeKeyframes helper result
      */
-    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return mergeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -5054,7 +5054,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mergeKeyframes helper result
      */
-    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return mergeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -5097,7 +5097,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mergeKeyframes helper result
      */
-    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return mergeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -5141,7 +5141,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mergeKeyframes helper result
      */
-    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return mergeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -5186,7 +5186,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mergeKeyframes helper result
      */
-    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object mergeKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return mergeKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -5927,7 +5927,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mirror helper result
      */
-    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return mirror(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -5966,7 +5966,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mirror helper result
      */
-    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return mirror(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -6006,7 +6006,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mirror helper result
      */
-    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return mirror(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -6047,7 +6047,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mirror helper result
      */
-    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return mirror(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -6089,7 +6089,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mirror helper result
      */
-    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return mirror(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -6132,7 +6132,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mirror helper result
      */
-    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return mirror(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -6176,7 +6176,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mirror helper result
      */
-    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return mirror(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -6221,7 +6221,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.mirror helper result
      */
-    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object mirror(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return mirror(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -6962,7 +6962,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.offsetKeyframes helper result
      */
-    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return offsetKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -7001,7 +7001,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.offsetKeyframes helper result
      */
-    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return offsetKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -7041,7 +7041,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.offsetKeyframes helper result
      */
-    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return offsetKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -7082,7 +7082,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.offsetKeyframes helper result
      */
-    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return offsetKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -7124,7 +7124,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.offsetKeyframes helper result
      */
-    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return offsetKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -7167,7 +7167,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.offsetKeyframes helper result
      */
-    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return offsetKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -7211,7 +7211,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.offsetKeyframes helper result
      */
-    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return offsetKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -7256,7 +7256,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.offsetKeyframes helper result
      */
-    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object offsetKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return offsetKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -7997,7 +7997,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.pulse helper result
      */
-    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return pulse(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -8036,7 +8036,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.pulse helper result
      */
-    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return pulse(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -8076,7 +8076,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.pulse helper result
      */
-    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return pulse(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -8117,7 +8117,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.pulse helper result
      */
-    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return pulse(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -8159,7 +8159,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.pulse helper result
      */
-    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return pulse(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -8202,7 +8202,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.pulse helper result
      */
-    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return pulse(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -8246,7 +8246,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.pulse helper result
      */
-    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return pulse(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -8291,7 +8291,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.pulse helper result
      */
-    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object pulse(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return pulse(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -9032,7 +9032,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.randomize helper result
      */
-    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return randomize(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -9071,7 +9071,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.randomize helper result
      */
-    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return randomize(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -9111,7 +9111,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.randomize helper result
      */
-    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return randomize(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -9152,7 +9152,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.randomize helper result
      */
-    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return randomize(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -9194,7 +9194,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.randomize helper result
      */
-    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return randomize(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -9237,7 +9237,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.randomize helper result
      */
-    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return randomize(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -9281,7 +9281,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.randomize helper result
      */
-    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return randomize(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -9326,7 +9326,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.randomize helper result
      */
-    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object randomize(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return randomize(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -10067,7 +10067,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.repeatKeyframes helper result
      */
-    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return repeatKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -10106,7 +10106,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.repeatKeyframes helper result
      */
-    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return repeatKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -10146,7 +10146,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.repeatKeyframes helper result
      */
-    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return repeatKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -10187,7 +10187,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.repeatKeyframes helper result
      */
-    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return repeatKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -10229,7 +10229,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.repeatKeyframes helper result
      */
-    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return repeatKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -10272,7 +10272,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.repeatKeyframes helper result
      */
-    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return repeatKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -10316,7 +10316,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.repeatKeyframes helper result
      */
-    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return repeatKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -10361,7 +10361,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.repeatKeyframes helper result
      */
-    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object repeatKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return repeatKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -11102,7 +11102,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.resampleKeyframes helper result
      */
-    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return resampleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -11141,7 +11141,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.resampleKeyframes helper result
      */
-    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return resampleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -11181,7 +11181,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.resampleKeyframes helper result
      */
-    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return resampleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -11222,7 +11222,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.resampleKeyframes helper result
      */
-    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return resampleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -11264,7 +11264,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.resampleKeyframes helper result
      */
-    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return resampleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -11307,7 +11307,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.resampleKeyframes helper result
      */
-    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return resampleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -11351,7 +11351,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.resampleKeyframes helper result
      */
-    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return resampleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -11396,7 +11396,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.resampleKeyframes helper result
      */
-    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object resampleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return resampleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -12137,7 +12137,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.reverseKeyframes helper result
      */
-    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return reverseKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -12176,7 +12176,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.reverseKeyframes helper result
      */
-    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return reverseKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -12216,7 +12216,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.reverseKeyframes helper result
      */
-    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return reverseKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -12257,7 +12257,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.reverseKeyframes helper result
      */
-    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return reverseKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -12299,7 +12299,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.reverseKeyframes helper result
      */
-    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return reverseKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -12342,7 +12342,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.reverseKeyframes helper result
      */
-    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return reverseKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -12386,7 +12386,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.reverseKeyframes helper result
      */
-    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return reverseKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -12431,7 +12431,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.reverseKeyframes helper result
      */
-    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object reverseKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return reverseKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -13172,7 +13172,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scaleKeyframes helper result
      */
-    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return scaleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -13211,7 +13211,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scaleKeyframes helper result
      */
-    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return scaleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -13251,7 +13251,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scaleKeyframes helper result
      */
-    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return scaleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -13292,7 +13292,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scaleKeyframes helper result
      */
-    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return scaleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -13334,7 +13334,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scaleKeyframes helper result
      */
-    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return scaleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -13377,7 +13377,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scaleKeyframes helper result
      */
-    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return scaleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -13421,7 +13421,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scaleKeyframes helper result
      */
-    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return scaleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -13466,7 +13466,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scaleKeyframes helper result
      */
-    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object scaleKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return scaleKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -14207,7 +14207,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scatter helper result
      */
-    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return scatter(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -14246,7 +14246,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scatter helper result
      */
-    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return scatter(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -14286,7 +14286,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scatter helper result
      */
-    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return scatter(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -14327,7 +14327,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scatter helper result
      */
-    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return scatter(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -14369,7 +14369,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scatter helper result
      */
-    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return scatter(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -14412,7 +14412,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scatter helper result
      */
-    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return scatter(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -14456,7 +14456,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scatter helper result
      */
-    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return scatter(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -14501,7 +14501,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.scatter helper result
      */
-    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object scatter(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return scatter(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -15242,7 +15242,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.simplifyKeyframes helper result
      */
-    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return simplifyKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -15281,7 +15281,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.simplifyKeyframes helper result
      */
-    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return simplifyKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -15321,7 +15321,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.simplifyKeyframes helper result
      */
-    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return simplifyKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -15362,7 +15362,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.simplifyKeyframes helper result
      */
-    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return simplifyKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -15404,7 +15404,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.simplifyKeyframes helper result
      */
-    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return simplifyKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -15447,7 +15447,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.simplifyKeyframes helper result
      */
-    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return simplifyKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -15491,7 +15491,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.simplifyKeyframes helper result
      */
-    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return simplifyKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -15536,7 +15536,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.simplifyKeyframes helper result
      */
-    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object simplifyKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return simplifyKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -16277,7 +16277,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.smoothKeyframes helper result
      */
-    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return smoothKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -16316,7 +16316,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.smoothKeyframes helper result
      */
-    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return smoothKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -16356,7 +16356,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.smoothKeyframes helper result
      */
-    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return smoothKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -16397,7 +16397,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.smoothKeyframes helper result
      */
-    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return smoothKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -16439,7 +16439,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.smoothKeyframes helper result
      */
-    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return smoothKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -16482,7 +16482,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.smoothKeyframes helper result
      */
-    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return smoothKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -16526,7 +16526,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.smoothKeyframes helper result
      */
-    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return smoothKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -16571,7 +16571,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.smoothKeyframes helper result
      */
-    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object smoothKeyframes(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return smoothKeyframes(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 
@@ -17312,7 +17312,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.stagger helper result
      */
-    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed) throws ApiException {
+    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed) throws ApiException {
         return stagger(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).build());
     }
 
@@ -17351,7 +17351,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.stagger helper result
      */
-    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread) throws ApiException {
+    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread) throws ApiException {
         return stagger(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).build());
     }
 
@@ -17391,7 +17391,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.stagger helper result
      */
-    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start) throws ApiException {
+    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start) throws ApiException {
         return stagger(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).build());
     }
 
@@ -17432,7 +17432,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.stagger helper result
      */
-    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step) throws ApiException {
+    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step) throws ApiException {
         return stagger(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).build());
     }
 
@@ -17474,7 +17474,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.stagger helper result
      */
-    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
+    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision) throws ApiException {
         return stagger(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).build());
     }
 
@@ -17517,7 +17517,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.stagger helper result
      */
-    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
+    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance) throws ApiException {
         return stagger(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).build());
     }
 
@@ -17561,7 +17561,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.stagger helper result
      */
-    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
+    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value) throws ApiException {
         return stagger(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).build());
     }
 
@@ -17606,7 +17606,7 @@ public final class Keyframe {
      *
      * @return The Keyframe.stagger helper result
      */
-    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Integer seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
+    public Object stagger(Double amount, Double amplitude, String axis, Double base, Double beat, Object channel, List<StoryboardCommand> commands, Integer count, Integer decimals, Double delta, Object deltaChannel, Double duration, Easing easing, Double end, Double factor, Double frequency, Integer index, StoryboardCommandKind kind, Object max, Object min, String mode, Double offset, Object other, Double phase, Boolean pingPong, Double pivot, Integer samples, Long seed, Double spread, Double start, Double step, Integer subdivision, Double tolerance, Double value, Integer window) throws ApiException {
         return stagger(KeyframeOptions.builder().amount(amount).amplitude(amplitude).axis(axis).base(base).beat(beat).channel(channel).commands(commands).count(count).decimals(decimals).delta(delta).deltaChannel(deltaChannel).duration(duration).easing(easing).end(end).factor(factor).frequency(frequency).index(index).kind(kind).max(max).min(min).mode(mode).offset(offset).other(other).phase(phase).pingPong(pingPong).pivot(pivot).samples(samples).seed(seed).spread(spread).start(start).step(step).subdivision(subdivision).tolerance(tolerance).value(value).window(window).build());
     }
 

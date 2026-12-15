@@ -845,7 +845,12 @@ public final class osb {
 
         /** Reads FFT magnitudes from a `.wav` file. */
         public static FftResult fft(FftRequest request) throws ApiException {
-            return CLIENT.fft(request.getPath(), request.getMagnitudes(), request.getTime());
+            return CLIENT.fft(
+                    moe.tochi.osbtk.client.FftOptions.builder()
+                            .path(request.getPath())
+                            .magnitudes(request.getMagnitudes())
+                            .time(request.getTime())
+                            .build());
         }
     }
 

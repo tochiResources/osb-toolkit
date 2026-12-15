@@ -29,7 +29,7 @@ public final class GeneratorContextOptions {
     /**
      * Optionally reseed the deterministic RNG.
      */
-    public final Integer randomSeed;
+    public final Long randomSeed;
     /**
      * The storyboard folder name.
      */
@@ -55,7 +55,7 @@ public final class GeneratorContextOptions {
         private Boolean multithreaded;
         private String name;
         private String projectPath;
-        private Integer randomSeed;
+        private Long randomSeed;
         private String storyboardFolder;
 
         public Builder baseName(String value) {
@@ -83,7 +83,7 @@ public final class GeneratorContextOptions {
             return this;
         }
 
-        public Builder randomSeed(Integer value) {
+        public Builder randomSeed(Long value) {
             this.randomSeed = value;
             return this;
         }

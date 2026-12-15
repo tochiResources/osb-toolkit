@@ -16,7 +16,11 @@ from ...models.segment_request import SegmentRequest
 from ...models.segment_reverse_depth_request import SegmentReverseDepthRequest
 from ...models.sprites_result import SpritesResult
 from ...models.vector2 import Vector2
+from ...api.animation_api import AnimationAPI
+from ...api.sample_api import SampleAPI
 from ...api.sprite_api import SpriteAPI
+from .animation import Animation
+from .sample import Sample
 from .sprite import Sprite
 from ..options import CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, SegmentAddIndexOptions, SegmentChangePositionOptions, SegmentReverseDepthOptions, to_kwargs
 from typing import Any, Dict, List, Optional
@@ -26,10 +30,12 @@ from typing import overload
 class Layer:
     """The clean `Layer` client."""
 
-    def __init__(self, api: LayerAPI, sprites: SpriteAPI, handle: int) -> None:
+    def __init__(self, api: LayerAPI, sprites: SpriteAPI, handle: int, animations: Optional[AnimationAPI] = None, samples: Optional[SampleAPI] = None) -> None:
         self._api = api
         self._sprites = sprites
         self._handle = handle
+        self._animations = animations if animations is not None else AnimationAPI(api.api_client)
+        self._samples = samples if samples is not None else SampleAPI(api.api_client)
 
     @staticmethod
     def instance_of(value: object) -> bool:
@@ -110,7 +116,7 @@ class Layer:
         return self._api.clean(SegmentRequest(layer=self._handle)).removed
 
     @overload
-    def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2) -> None:
+    def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2) -> Animation:
         """The new animation handle
 
         Args:
@@ -127,7 +133,7 @@ class Layer:
         ...
 
     @overload
-    def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: Optional[str]) -> None:
+    def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: Optional[str]) -> Animation:
         """The new animation handle
 
         Args:
@@ -145,7 +151,7 @@ class Layer:
         ...
 
     @overload
-    def create_animation(self, options: CreateAnimationOptions) -> None:
+    def create_animation(self, options: CreateAnimationOptions) -> Animation:
         """The new animation handle
 
         Args:
@@ -156,7 +162,7 @@ class Layer:
         """
         ...
 
-    def create_animation(self, *args: object, **kwargs: object) -> None:
+    def create_animation(self, *args: object, **kwargs: object) -> Animation:
         """The new animation handle
 
         Returns:
@@ -164,10 +170,10 @@ class Layer:
         """
         options = args[0] if args and isinstance(args[0], CreateAnimationOptions) else CreateAnimationOptions(*args, **kwargs)
         handle = self._api.create_animation(CreateAnimationRequest(layer_handle=self._handle, **to_kwargs(options)))
-        return Sprite(self._sprites, handle.layer, handle.sprite)
+        return Animation(self._animations, self._sprites, handle.layer, handle.sprite)
 
     @overload
-    def create_sample(self, path: str, time: float) -> None:
+    def create_sample(self, path: str, time: float) -> Sample:
         """The new sample handle
 
         Args:
@@ -180,7 +186,7 @@ class Layer:
         ...
 
     @overload
-    def create_sample(self, path: str, time: float, volume: Optional[float]) -> None:
+    def create_sample(self, path: str, time: float, volume: Optional[float]) -> Sample:
         """The new sample handle
 
         Args:
@@ -194,7 +200,7 @@ class Layer:
         ...
 
     @overload
-    def create_sample(self, path: str, time: float, volume: Optional[float], layer: Optional[str]) -> None:
+    def create_sample(self, path: str, time: float, volume: Optional[float], layer: Optional[str]) -> Sample:
         """The new sample handle
 
         Args:
@@ -209,7 +215,7 @@ class Layer:
         ...
 
     @overload
-    def create_sample(self, options: CreateSampleOptions) -> None:
+    def create_sample(self, options: CreateSampleOptions) -> Sample:
         """The new sample handle
 
         Args:
@@ -220,14 +226,15 @@ class Layer:
         """
         ...
 
-    def create_sample(self, *args: object, **kwargs: object) -> None:
+    def create_sample(self, *args: object, **kwargs: object) -> Sample:
         """The new sample handle
 
         Returns:
             The new sample handle
         """
         options = args[0] if args and isinstance(args[0], CreateSampleOptions) else CreateSampleOptions(*args, **kwargs)
-        return self._api.create_sample(CreateSampleRequest(layer_handle=self._handle, **to_kwargs(options)))
+        handle = self._api.create_sample(CreateSampleRequest(layer_handle=self._handle, **to_kwargs(options)))
+        return Sample(self._samples, handle.layer, handle.sample)
 
     def create_segment(self) -> Layer:
         """The new segment handle
@@ -236,7 +243,7 @@ class Layer:
             The new segment handle
         """
         handle = self._api.create_segment(SegmentRequest(layer=self._handle))
-        return Layer(self._api, self._sprites, handle.layer)
+        return Layer(self._api, self._sprites, handle.layer, self._animations, self._samples)
 
     @overload
     def create_sprite(self, path: str, origin: OsbOrigin) -> Sprite:

@@ -241,7 +241,7 @@ public final class Generator {
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath, Boolean multithreaded, String name, String projectPath, Integer randomSeed) throws ApiException {
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed) throws ApiException {
         return configureContext(GeneratorContextOptions.builder().baseName(baseName).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).randomSeed(randomSeed).build());
     }
 
@@ -258,7 +258,7 @@ public final class Generator {
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath, Boolean multithreaded, String name, String projectPath, Integer randomSeed, String storyboardFolder) throws ApiException {
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder) throws ApiException {
         return configureContext(GeneratorContextOptions.builder().baseName(baseName).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).randomSeed(randomSeed).storyboardFolder(storyboardFolder).build());
     }
 
@@ -1289,7 +1289,7 @@ public final class Generator {
      *
      * @return A deterministic random integer in min..max
      */
-    public moe.tochi.osbtk.model.IntResult randomInt(Integer max, Integer min) throws ApiException {
+    public moe.tochi.osbtk.model.IntResult randomInt(Long max, Long min) throws ApiException {
         return randomInt(RandomIntOptions.builder().max(max).min(min).build());
     }
 
@@ -1377,7 +1377,7 @@ public final class Generator {
      *
      * @return The applied RNG seed
      */
-    public moe.tochi.osbtk.model.SeedResult seed(Integer seed) throws ApiException {
+    public moe.tochi.osbtk.model.SeedResult seed(Long seed) throws ApiException {
         return seed(RandomSeedOptions.builder().seed(seed).build());
     }
 

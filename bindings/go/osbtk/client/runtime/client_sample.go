@@ -8,13 +8,20 @@ import (
 	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
-// Sample is the clean high-level client.
+// Sample is the handle-bound clean client.
 type Sample struct {
-	api *osbtk.SampleService
+	api    *osbtk.SampleService
+	layer  int32
+	sample int32
 }
 
-func NewSample(api *osbtk.SampleService) *Sample {
-	return &Sample{api: api}
+func NewSample(api *osbtk.SampleService, handles ...int32) *Sample {
+	value := &Sample{api: api}
+	if len(handles) >= 2 {
+		value.layer = handles[0]
+		value.sample = handles[1]
+	}
+	return value
 }
 
 func IsSample(value any) bool {
@@ -28,7 +35,7 @@ func IsSample(value any) bool {
 // options: Create a sound sample on a layer.
 //
 // returns: The new sample handle
-func (c *Sample) Create(ctx context.Context, options clean.CreateSampleOptions) (*osbtk.SampleHandle, *http.Response, error) {
+func (c *Sample) Create(ctx context.Context, options clean.CreateSampleOptions) (*Sample, *http.Response, error) {
 	body := osbtk.NewCreateSampleRequest(options.Path, options.Time)
 	if options.Layer != nil {
 		body.SetLayer(*options.Layer)
@@ -36,8 +43,11 @@ func (c *Sample) Create(ctx context.Context, options clean.CreateSampleOptions) 
 	if options.Volume != nil {
 		body.SetVolume(*options.Volume)
 	}
-	value, resp, err := c.api.Create(ctx).CreateSampleRequest(*body).Execute()
-	return value, resp, err
+	handle, resp, err := c.api.Create(ctx).CreateSampleRequest(*body).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return NewSample(c.api, handle.Layer, handle.Sample), resp, nil
 }
 
 // Info: The sample's state and identity
@@ -46,7 +56,7 @@ func (c *Sample) Create(ctx context.Context, options clean.CreateSampleOptions) 
 //
 // returns: The sample's state and identity
 func (c *Sample) Info(ctx context.Context) (*osbtk.SampleInfo, *http.Response, error) {
-	body := osbtk.NewSampleHandleRequest(c.handle, c.handle)
+	body := osbtk.NewSampleHandleRequest(c.layer, c.sample)
 	return c.api.Info(ctx).SampleHandleRequest(*body).Execute()
 }
 
@@ -57,7 +67,7 @@ func (c *Sample) Info(ctx context.Context) (*osbtk.SampleInfo, *http.Response, e
 //
 // returns: Acknowledged
 func (c *Sample) SetExclude(ctx context.Context, options clean.SampleExcludeOptions) (*http.Response, error) {
-	body := osbtk.NewSampleExcludeRequest(options.Exclude, c.handle, c.handle)
+	body := osbtk.NewSampleExcludeRequest(options.Exclude, c.layer, c.sample)
 	_, resp, err := c.api.SetExclude(ctx).SampleExcludeRequest(*body).Execute()
 	return resp, err
 }
@@ -69,7 +79,7 @@ func (c *Sample) SetExclude(ctx context.Context, options clean.SampleExcludeOpti
 //
 // returns: The sample's `.osb` line
 func (c *Sample) WriteOsb(ctx context.Context, options clean.SampleWriteOsbOptions) (string, *http.Response, error) {
-	body := osbtk.NewSampleWriteOsbRequest(c.handle, c.handle)
+	body := osbtk.NewSampleWriteOsbRequest(c.layer, c.sample)
 	if options.ExportSettings != nil {
 		body.SetExportSettings(*options.ExportSettings)
 	}

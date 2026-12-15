@@ -317,7 +317,7 @@ public final class Command {
      *
      * @return The Command.alignCommands helper result
      */
-    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return alignCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -344,7 +344,7 @@ public final class Command {
      *
      * @return The Command.alignCommands helper result
      */
-    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return alignCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -372,7 +372,7 @@ public final class Command {
      *
      * @return The Command.alignCommands helper result
      */
-    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return alignCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -401,7 +401,7 @@ public final class Command {
      *
      * @return The Command.alignCommands helper result
      */
-    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return alignCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -431,7 +431,7 @@ public final class Command {
      *
      * @return The Command.alignCommands helper result
      */
-    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return alignCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -462,7 +462,7 @@ public final class Command {
      *
      * @return The Command.alignCommands helper result
      */
-    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return alignCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -494,7 +494,7 @@ public final class Command {
      *
      * @return The Command.alignCommands helper result
      */
-    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return alignCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -527,7 +527,7 @@ public final class Command {
      *
      * @return The Command.alignCommands helper result
      */
-    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return alignCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -561,7 +561,7 @@ public final class Command {
      *
      * @return The Command.alignCommands helper result
      */
-    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return alignCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -596,7 +596,7 @@ public final class Command {
      *
      * @return The Command.alignCommands helper result
      */
-    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return alignCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -632,7 +632,7 @@ public final class Command {
      *
      * @return The Command.alignCommands helper result
      */
-    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return alignCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -669,7 +669,7 @@ public final class Command {
      *
      * @return The Command.alignCommands helper result
      */
-    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object alignCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return alignCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -1003,7 +1003,7 @@ public final class Command {
      *
      * @return The Command.applyBezier helper result
      */
-    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return applyBezier(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -1030,7 +1030,7 @@ public final class Command {
      *
      * @return The Command.applyBezier helper result
      */
-    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return applyBezier(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -1058,7 +1058,7 @@ public final class Command {
      *
      * @return The Command.applyBezier helper result
      */
-    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return applyBezier(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -1087,7 +1087,7 @@ public final class Command {
      *
      * @return The Command.applyBezier helper result
      */
-    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return applyBezier(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -1117,7 +1117,7 @@ public final class Command {
      *
      * @return The Command.applyBezier helper result
      */
-    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return applyBezier(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -1148,7 +1148,7 @@ public final class Command {
      *
      * @return The Command.applyBezier helper result
      */
-    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return applyBezier(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -1180,7 +1180,7 @@ public final class Command {
      *
      * @return The Command.applyBezier helper result
      */
-    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return applyBezier(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -1213,7 +1213,7 @@ public final class Command {
      *
      * @return The Command.applyBezier helper result
      */
-    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return applyBezier(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -1247,7 +1247,7 @@ public final class Command {
      *
      * @return The Command.applyBezier helper result
      */
-    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return applyBezier(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -1282,7 +1282,7 @@ public final class Command {
      *
      * @return The Command.applyBezier helper result
      */
-    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return applyBezier(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -1318,7 +1318,7 @@ public final class Command {
      *
      * @return The Command.applyBezier helper result
      */
-    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return applyBezier(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -1355,7 +1355,7 @@ public final class Command {
      *
      * @return The Command.applyBezier helper result
      */
-    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object applyBezier(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return applyBezier(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -1689,7 +1689,7 @@ public final class Command {
      *
      * @return The Command.applyEasing helper result
      */
-    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return applyEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -1716,7 +1716,7 @@ public final class Command {
      *
      * @return The Command.applyEasing helper result
      */
-    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return applyEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -1744,7 +1744,7 @@ public final class Command {
      *
      * @return The Command.applyEasing helper result
      */
-    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return applyEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -1773,7 +1773,7 @@ public final class Command {
      *
      * @return The Command.applyEasing helper result
      */
-    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return applyEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -1803,7 +1803,7 @@ public final class Command {
      *
      * @return The Command.applyEasing helper result
      */
-    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return applyEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -1834,7 +1834,7 @@ public final class Command {
      *
      * @return The Command.applyEasing helper result
      */
-    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return applyEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -1866,7 +1866,7 @@ public final class Command {
      *
      * @return The Command.applyEasing helper result
      */
-    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return applyEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -1899,7 +1899,7 @@ public final class Command {
      *
      * @return The Command.applyEasing helper result
      */
-    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return applyEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -1933,7 +1933,7 @@ public final class Command {
      *
      * @return The Command.applyEasing helper result
      */
-    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return applyEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -1968,7 +1968,7 @@ public final class Command {
      *
      * @return The Command.applyEasing helper result
      */
-    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return applyEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -2004,7 +2004,7 @@ public final class Command {
      *
      * @return The Command.applyEasing helper result
      */
-    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return applyEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -2041,7 +2041,7 @@ public final class Command {
      *
      * @return The Command.applyEasing helper result
      */
-    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object applyEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return applyEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -2411,7 +2411,7 @@ public final class Command {
      *
      * @return The Command.duplicateCommands helper result
      */
-    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return duplicateCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -2438,7 +2438,7 @@ public final class Command {
      *
      * @return The Command.duplicateCommands helper result
      */
-    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return duplicateCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -2466,7 +2466,7 @@ public final class Command {
      *
      * @return The Command.duplicateCommands helper result
      */
-    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return duplicateCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -2495,7 +2495,7 @@ public final class Command {
      *
      * @return The Command.duplicateCommands helper result
      */
-    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return duplicateCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -2525,7 +2525,7 @@ public final class Command {
      *
      * @return The Command.duplicateCommands helper result
      */
-    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return duplicateCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -2556,7 +2556,7 @@ public final class Command {
      *
      * @return The Command.duplicateCommands helper result
      */
-    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return duplicateCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -2588,7 +2588,7 @@ public final class Command {
      *
      * @return The Command.duplicateCommands helper result
      */
-    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return duplicateCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -2621,7 +2621,7 @@ public final class Command {
      *
      * @return The Command.duplicateCommands helper result
      */
-    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return duplicateCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -2655,7 +2655,7 @@ public final class Command {
      *
      * @return The Command.duplicateCommands helper result
      */
-    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return duplicateCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -2690,7 +2690,7 @@ public final class Command {
      *
      * @return The Command.duplicateCommands helper result
      */
-    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return duplicateCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -2726,7 +2726,7 @@ public final class Command {
      *
      * @return The Command.duplicateCommands helper result
      */
-    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return duplicateCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -2763,7 +2763,7 @@ public final class Command {
      *
      * @return The Command.duplicateCommands helper result
      */
-    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object duplicateCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return duplicateCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -3097,7 +3097,7 @@ public final class Command {
      *
      * @return The Command.filterCommands helper result
      */
-    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return filterCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -3124,7 +3124,7 @@ public final class Command {
      *
      * @return The Command.filterCommands helper result
      */
-    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return filterCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -3152,7 +3152,7 @@ public final class Command {
      *
      * @return The Command.filterCommands helper result
      */
-    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return filterCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -3181,7 +3181,7 @@ public final class Command {
      *
      * @return The Command.filterCommands helper result
      */
-    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return filterCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -3211,7 +3211,7 @@ public final class Command {
      *
      * @return The Command.filterCommands helper result
      */
-    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return filterCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -3242,7 +3242,7 @@ public final class Command {
      *
      * @return The Command.filterCommands helper result
      */
-    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return filterCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -3274,7 +3274,7 @@ public final class Command {
      *
      * @return The Command.filterCommands helper result
      */
-    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return filterCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -3307,7 +3307,7 @@ public final class Command {
      *
      * @return The Command.filterCommands helper result
      */
-    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return filterCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -3341,7 +3341,7 @@ public final class Command {
      *
      * @return The Command.filterCommands helper result
      */
-    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return filterCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -3376,7 +3376,7 @@ public final class Command {
      *
      * @return The Command.filterCommands helper result
      */
-    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return filterCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -3412,7 +3412,7 @@ public final class Command {
      *
      * @return The Command.filterCommands helper result
      */
-    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return filterCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -3449,7 +3449,7 @@ public final class Command {
      *
      * @return The Command.filterCommands helper result
      */
-    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object filterCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return filterCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -3783,7 +3783,7 @@ public final class Command {
      *
      * @return The Command.flattenCommands helper result
      */
-    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return flattenCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -3810,7 +3810,7 @@ public final class Command {
      *
      * @return The Command.flattenCommands helper result
      */
-    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return flattenCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -3838,7 +3838,7 @@ public final class Command {
      *
      * @return The Command.flattenCommands helper result
      */
-    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return flattenCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -3867,7 +3867,7 @@ public final class Command {
      *
      * @return The Command.flattenCommands helper result
      */
-    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return flattenCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -3897,7 +3897,7 @@ public final class Command {
      *
      * @return The Command.flattenCommands helper result
      */
-    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return flattenCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -3928,7 +3928,7 @@ public final class Command {
      *
      * @return The Command.flattenCommands helper result
      */
-    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return flattenCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -3960,7 +3960,7 @@ public final class Command {
      *
      * @return The Command.flattenCommands helper result
      */
-    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return flattenCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -3993,7 +3993,7 @@ public final class Command {
      *
      * @return The Command.flattenCommands helper result
      */
-    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return flattenCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -4027,7 +4027,7 @@ public final class Command {
      *
      * @return The Command.flattenCommands helper result
      */
-    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return flattenCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -4062,7 +4062,7 @@ public final class Command {
      *
      * @return The Command.flattenCommands helper result
      */
-    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return flattenCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -4098,7 +4098,7 @@ public final class Command {
      *
      * @return The Command.flattenCommands helper result
      */
-    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return flattenCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -4135,7 +4135,7 @@ public final class Command {
      *
      * @return The Command.flattenCommands helper result
      */
-    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object flattenCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return flattenCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -4469,7 +4469,7 @@ public final class Command {
      *
      * @return The Command.mapCommands helper result
      */
-    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return mapCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -4496,7 +4496,7 @@ public final class Command {
      *
      * @return The Command.mapCommands helper result
      */
-    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return mapCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -4524,7 +4524,7 @@ public final class Command {
      *
      * @return The Command.mapCommands helper result
      */
-    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return mapCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -4553,7 +4553,7 @@ public final class Command {
      *
      * @return The Command.mapCommands helper result
      */
-    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return mapCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -4583,7 +4583,7 @@ public final class Command {
      *
      * @return The Command.mapCommands helper result
      */
-    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return mapCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -4614,7 +4614,7 @@ public final class Command {
      *
      * @return The Command.mapCommands helper result
      */
-    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return mapCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -4646,7 +4646,7 @@ public final class Command {
      *
      * @return The Command.mapCommands helper result
      */
-    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return mapCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -4679,7 +4679,7 @@ public final class Command {
      *
      * @return The Command.mapCommands helper result
      */
-    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return mapCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -4713,7 +4713,7 @@ public final class Command {
      *
      * @return The Command.mapCommands helper result
      */
-    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return mapCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -4748,7 +4748,7 @@ public final class Command {
      *
      * @return The Command.mapCommands helper result
      */
-    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return mapCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -4784,7 +4784,7 @@ public final class Command {
      *
      * @return The Command.mapCommands helper result
      */
-    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return mapCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -4821,7 +4821,7 @@ public final class Command {
      *
      * @return The Command.mapCommands helper result
      */
-    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object mapCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return mapCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -5155,7 +5155,7 @@ public final class Command {
      *
      * @return The Command.mergeCommands helper result
      */
-    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return mergeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -5182,7 +5182,7 @@ public final class Command {
      *
      * @return The Command.mergeCommands helper result
      */
-    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return mergeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -5210,7 +5210,7 @@ public final class Command {
      *
      * @return The Command.mergeCommands helper result
      */
-    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return mergeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -5239,7 +5239,7 @@ public final class Command {
      *
      * @return The Command.mergeCommands helper result
      */
-    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return mergeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -5269,7 +5269,7 @@ public final class Command {
      *
      * @return The Command.mergeCommands helper result
      */
-    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return mergeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -5300,7 +5300,7 @@ public final class Command {
      *
      * @return The Command.mergeCommands helper result
      */
-    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return mergeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -5332,7 +5332,7 @@ public final class Command {
      *
      * @return The Command.mergeCommands helper result
      */
-    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return mergeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -5365,7 +5365,7 @@ public final class Command {
      *
      * @return The Command.mergeCommands helper result
      */
-    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return mergeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -5399,7 +5399,7 @@ public final class Command {
      *
      * @return The Command.mergeCommands helper result
      */
-    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return mergeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -5434,7 +5434,7 @@ public final class Command {
      *
      * @return The Command.mergeCommands helper result
      */
-    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return mergeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -5470,7 +5470,7 @@ public final class Command {
      *
      * @return The Command.mergeCommands helper result
      */
-    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return mergeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -5507,7 +5507,7 @@ public final class Command {
      *
      * @return The Command.mergeCommands helper result
      */
-    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object mergeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return mergeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -5841,7 +5841,7 @@ public final class Command {
      *
      * @return The Command.quantizeCommands helper result
      */
-    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return quantizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -5868,7 +5868,7 @@ public final class Command {
      *
      * @return The Command.quantizeCommands helper result
      */
-    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return quantizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -5896,7 +5896,7 @@ public final class Command {
      *
      * @return The Command.quantizeCommands helper result
      */
-    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return quantizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -5925,7 +5925,7 @@ public final class Command {
      *
      * @return The Command.quantizeCommands helper result
      */
-    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return quantizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -5955,7 +5955,7 @@ public final class Command {
      *
      * @return The Command.quantizeCommands helper result
      */
-    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return quantizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -5986,7 +5986,7 @@ public final class Command {
      *
      * @return The Command.quantizeCommands helper result
      */
-    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return quantizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -6018,7 +6018,7 @@ public final class Command {
      *
      * @return The Command.quantizeCommands helper result
      */
-    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return quantizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -6051,7 +6051,7 @@ public final class Command {
      *
      * @return The Command.quantizeCommands helper result
      */
-    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return quantizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -6085,7 +6085,7 @@ public final class Command {
      *
      * @return The Command.quantizeCommands helper result
      */
-    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return quantizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -6120,7 +6120,7 @@ public final class Command {
      *
      * @return The Command.quantizeCommands helper result
      */
-    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return quantizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -6156,7 +6156,7 @@ public final class Command {
      *
      * @return The Command.quantizeCommands helper result
      */
-    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return quantizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -6193,7 +6193,7 @@ public final class Command {
      *
      * @return The Command.quantizeCommands helper result
      */
-    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object quantizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return quantizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -6527,7 +6527,7 @@ public final class Command {
      *
      * @return The Command.randomizeCommands helper result
      */
-    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return randomizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -6554,7 +6554,7 @@ public final class Command {
      *
      * @return The Command.randomizeCommands helper result
      */
-    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return randomizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -6582,7 +6582,7 @@ public final class Command {
      *
      * @return The Command.randomizeCommands helper result
      */
-    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return randomizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -6611,7 +6611,7 @@ public final class Command {
      *
      * @return The Command.randomizeCommands helper result
      */
-    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return randomizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -6641,7 +6641,7 @@ public final class Command {
      *
      * @return The Command.randomizeCommands helper result
      */
-    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return randomizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -6672,7 +6672,7 @@ public final class Command {
      *
      * @return The Command.randomizeCommands helper result
      */
-    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return randomizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -6704,7 +6704,7 @@ public final class Command {
      *
      * @return The Command.randomizeCommands helper result
      */
-    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return randomizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -6737,7 +6737,7 @@ public final class Command {
      *
      * @return The Command.randomizeCommands helper result
      */
-    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return randomizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -6771,7 +6771,7 @@ public final class Command {
      *
      * @return The Command.randomizeCommands helper result
      */
-    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return randomizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -6806,7 +6806,7 @@ public final class Command {
      *
      * @return The Command.randomizeCommands helper result
      */
-    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return randomizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -6842,7 +6842,7 @@ public final class Command {
      *
      * @return The Command.randomizeCommands helper result
      */
-    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return randomizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -6879,7 +6879,7 @@ public final class Command {
      *
      * @return The Command.randomizeCommands helper result
      */
-    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object randomizeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return randomizeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -7213,7 +7213,7 @@ public final class Command {
      *
      * @return The Command.removeCommands helper result
      */
-    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return removeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -7240,7 +7240,7 @@ public final class Command {
      *
      * @return The Command.removeCommands helper result
      */
-    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return removeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -7268,7 +7268,7 @@ public final class Command {
      *
      * @return The Command.removeCommands helper result
      */
-    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return removeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -7297,7 +7297,7 @@ public final class Command {
      *
      * @return The Command.removeCommands helper result
      */
-    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return removeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -7327,7 +7327,7 @@ public final class Command {
      *
      * @return The Command.removeCommands helper result
      */
-    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return removeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -7358,7 +7358,7 @@ public final class Command {
      *
      * @return The Command.removeCommands helper result
      */
-    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return removeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -7390,7 +7390,7 @@ public final class Command {
      *
      * @return The Command.removeCommands helper result
      */
-    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return removeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -7423,7 +7423,7 @@ public final class Command {
      *
      * @return The Command.removeCommands helper result
      */
-    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return removeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -7457,7 +7457,7 @@ public final class Command {
      *
      * @return The Command.removeCommands helper result
      */
-    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return removeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -7492,7 +7492,7 @@ public final class Command {
      *
      * @return The Command.removeCommands helper result
      */
-    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return removeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -7528,7 +7528,7 @@ public final class Command {
      *
      * @return The Command.removeCommands helper result
      */
-    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return removeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -7565,7 +7565,7 @@ public final class Command {
      *
      * @return The Command.removeCommands helper result
      */
-    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object removeCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return removeCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -7899,7 +7899,7 @@ public final class Command {
      *
      * @return The Command.reverseCommands helper result
      */
-    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return reverseCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -7926,7 +7926,7 @@ public final class Command {
      *
      * @return The Command.reverseCommands helper result
      */
-    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return reverseCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -7954,7 +7954,7 @@ public final class Command {
      *
      * @return The Command.reverseCommands helper result
      */
-    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return reverseCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -7983,7 +7983,7 @@ public final class Command {
      *
      * @return The Command.reverseCommands helper result
      */
-    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return reverseCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -8013,7 +8013,7 @@ public final class Command {
      *
      * @return The Command.reverseCommands helper result
      */
-    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return reverseCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -8044,7 +8044,7 @@ public final class Command {
      *
      * @return The Command.reverseCommands helper result
      */
-    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return reverseCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -8076,7 +8076,7 @@ public final class Command {
      *
      * @return The Command.reverseCommands helper result
      */
-    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return reverseCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -8109,7 +8109,7 @@ public final class Command {
      *
      * @return The Command.reverseCommands helper result
      */
-    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return reverseCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -8143,7 +8143,7 @@ public final class Command {
      *
      * @return The Command.reverseCommands helper result
      */
-    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return reverseCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -8178,7 +8178,7 @@ public final class Command {
      *
      * @return The Command.reverseCommands helper result
      */
-    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return reverseCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -8214,7 +8214,7 @@ public final class Command {
      *
      * @return The Command.reverseCommands helper result
      */
-    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return reverseCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -8251,7 +8251,7 @@ public final class Command {
      *
      * @return The Command.reverseCommands helper result
      */
-    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object reverseCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return reverseCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -8585,7 +8585,7 @@ public final class Command {
      *
      * @return The Command.scaleCommands helper result
      */
-    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return scaleCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -8612,7 +8612,7 @@ public final class Command {
      *
      * @return The Command.scaleCommands helper result
      */
-    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return scaleCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -8640,7 +8640,7 @@ public final class Command {
      *
      * @return The Command.scaleCommands helper result
      */
-    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return scaleCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -8669,7 +8669,7 @@ public final class Command {
      *
      * @return The Command.scaleCommands helper result
      */
-    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return scaleCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -8699,7 +8699,7 @@ public final class Command {
      *
      * @return The Command.scaleCommands helper result
      */
-    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return scaleCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -8730,7 +8730,7 @@ public final class Command {
      *
      * @return The Command.scaleCommands helper result
      */
-    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return scaleCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -8762,7 +8762,7 @@ public final class Command {
      *
      * @return The Command.scaleCommands helper result
      */
-    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return scaleCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -8795,7 +8795,7 @@ public final class Command {
      *
      * @return The Command.scaleCommands helper result
      */
-    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return scaleCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -8829,7 +8829,7 @@ public final class Command {
      *
      * @return The Command.scaleCommands helper result
      */
-    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return scaleCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -8864,7 +8864,7 @@ public final class Command {
      *
      * @return The Command.scaleCommands helper result
      */
-    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return scaleCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -8900,7 +8900,7 @@ public final class Command {
      *
      * @return The Command.scaleCommands helper result
      */
-    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return scaleCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -8937,7 +8937,7 @@ public final class Command {
      *
      * @return The Command.scaleCommands helper result
      */
-    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object scaleCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return scaleCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -9271,7 +9271,7 @@ public final class Command {
      *
      * @return The Command.selectCommands helper result
      */
-    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return selectCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -9298,7 +9298,7 @@ public final class Command {
      *
      * @return The Command.selectCommands helper result
      */
-    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return selectCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -9326,7 +9326,7 @@ public final class Command {
      *
      * @return The Command.selectCommands helper result
      */
-    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return selectCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -9355,7 +9355,7 @@ public final class Command {
      *
      * @return The Command.selectCommands helper result
      */
-    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return selectCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -9385,7 +9385,7 @@ public final class Command {
      *
      * @return The Command.selectCommands helper result
      */
-    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return selectCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -9416,7 +9416,7 @@ public final class Command {
      *
      * @return The Command.selectCommands helper result
      */
-    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return selectCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -9448,7 +9448,7 @@ public final class Command {
      *
      * @return The Command.selectCommands helper result
      */
-    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return selectCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -9481,7 +9481,7 @@ public final class Command {
      *
      * @return The Command.selectCommands helper result
      */
-    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return selectCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -9515,7 +9515,7 @@ public final class Command {
      *
      * @return The Command.selectCommands helper result
      */
-    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return selectCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -9550,7 +9550,7 @@ public final class Command {
      *
      * @return The Command.selectCommands helper result
      */
-    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return selectCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -9586,7 +9586,7 @@ public final class Command {
      *
      * @return The Command.selectCommands helper result
      */
-    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return selectCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -9623,7 +9623,7 @@ public final class Command {
      *
      * @return The Command.selectCommands helper result
      */
-    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object selectCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return selectCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -9957,7 +9957,7 @@ public final class Command {
      *
      * @return The Command.setEasing helper result
      */
-    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return setEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -9984,7 +9984,7 @@ public final class Command {
      *
      * @return The Command.setEasing helper result
      */
-    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return setEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -10012,7 +10012,7 @@ public final class Command {
      *
      * @return The Command.setEasing helper result
      */
-    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return setEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -10041,7 +10041,7 @@ public final class Command {
      *
      * @return The Command.setEasing helper result
      */
-    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return setEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -10071,7 +10071,7 @@ public final class Command {
      *
      * @return The Command.setEasing helper result
      */
-    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return setEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -10102,7 +10102,7 @@ public final class Command {
      *
      * @return The Command.setEasing helper result
      */
-    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return setEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -10134,7 +10134,7 @@ public final class Command {
      *
      * @return The Command.setEasing helper result
      */
-    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return setEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -10167,7 +10167,7 @@ public final class Command {
      *
      * @return The Command.setEasing helper result
      */
-    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return setEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -10201,7 +10201,7 @@ public final class Command {
      *
      * @return The Command.setEasing helper result
      */
-    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return setEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -10236,7 +10236,7 @@ public final class Command {
      *
      * @return The Command.setEasing helper result
      */
-    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return setEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -10272,7 +10272,7 @@ public final class Command {
      *
      * @return The Command.setEasing helper result
      */
-    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return setEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -10309,7 +10309,7 @@ public final class Command {
      *
      * @return The Command.setEasing helper result
      */
-    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object setEasing(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return setEasing(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -10643,7 +10643,7 @@ public final class Command {
      *
      * @return The Command.shiftCommands helper result
      */
-    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return shiftCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -10670,7 +10670,7 @@ public final class Command {
      *
      * @return The Command.shiftCommands helper result
      */
-    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return shiftCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -10698,7 +10698,7 @@ public final class Command {
      *
      * @return The Command.shiftCommands helper result
      */
-    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return shiftCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -10727,7 +10727,7 @@ public final class Command {
      *
      * @return The Command.shiftCommands helper result
      */
-    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return shiftCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -10757,7 +10757,7 @@ public final class Command {
      *
      * @return The Command.shiftCommands helper result
      */
-    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return shiftCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -10788,7 +10788,7 @@ public final class Command {
      *
      * @return The Command.shiftCommands helper result
      */
-    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return shiftCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -10820,7 +10820,7 @@ public final class Command {
      *
      * @return The Command.shiftCommands helper result
      */
-    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return shiftCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -10853,7 +10853,7 @@ public final class Command {
      *
      * @return The Command.shiftCommands helper result
      */
-    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return shiftCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -10887,7 +10887,7 @@ public final class Command {
      *
      * @return The Command.shiftCommands helper result
      */
-    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return shiftCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -10922,7 +10922,7 @@ public final class Command {
      *
      * @return The Command.shiftCommands helper result
      */
-    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return shiftCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -10958,7 +10958,7 @@ public final class Command {
      *
      * @return The Command.shiftCommands helper result
      */
-    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return shiftCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -10995,7 +10995,7 @@ public final class Command {
      *
      * @return The Command.shiftCommands helper result
      */
-    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object shiftCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return shiftCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -11329,7 +11329,7 @@ public final class Command {
      *
      * @return The Command.splitCommands helper result
      */
-    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed) throws ApiException {
+    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed) throws ApiException {
         return splitCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).build());
     }
 
@@ -11356,7 +11356,7 @@ public final class Command {
      *
      * @return The Command.splitCommands helper result
      */
-    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start) throws ApiException {
+    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start) throws ApiException {
         return splitCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).build());
     }
 
@@ -11384,7 +11384,7 @@ public final class Command {
      *
      * @return The Command.splitCommands helper result
      */
-    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision) throws ApiException {
+    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision) throws ApiException {
         return splitCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).build());
     }
 
@@ -11413,7 +11413,7 @@ public final class Command {
      *
      * @return The Command.splitCommands helper result
      */
-    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
+    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep) throws ApiException {
         return splitCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).build());
     }
 
@@ -11443,7 +11443,7 @@ public final class Command {
      *
      * @return The Command.splitCommands helper result
      */
-    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
+    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance) throws ApiException {
         return splitCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).build());
     }
 
@@ -11474,7 +11474,7 @@ public final class Command {
      *
      * @return The Command.splitCommands helper result
      */
-    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
+    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset) throws ApiException {
         return splitCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).build());
     }
 
@@ -11506,7 +11506,7 @@ public final class Command {
      *
      * @return The Command.splitCommands helper result
      */
-    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
+    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale) throws ApiException {
         return splitCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -11539,7 +11539,7 @@ public final class Command {
      *
      * @return The Command.splitCommands helper result
      */
-    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
+    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep) throws ApiException {
         return splitCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).build());
     }
 
@@ -11573,7 +11573,7 @@ public final class Command {
      *
      * @return The Command.splitCommands helper result
      */
-    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
+    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1) throws ApiException {
         return splitCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).build());
     }
 
@@ -11608,7 +11608,7 @@ public final class Command {
      *
      * @return The Command.splitCommands helper result
      */
-    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
+    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2) throws ApiException {
         return splitCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).build());
     }
 
@@ -11644,7 +11644,7 @@ public final class Command {
      *
      * @return The Command.splitCommands helper result
      */
-    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
+    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1) throws ApiException {
         return splitCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).build());
     }
 
@@ -11681,7 +11681,7 @@ public final class Command {
      *
      * @return The Command.splitCommands helper result
      */
-    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Integer seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public Object splitCommands(List<StoryboardCommand> commands, Double anchor, Double at, Double beat, Integer count, Double delta, Easing easing, Double end, Double factor, StoryboardCommandKind kind, Double max, Double min, String mode, Double offset, Integer samples, Long seed, Double start, Integer subdivision, Double timeStep, Double tolerance, Double valueOffset, Double valueScale, Double valueStep, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return splitCommands(CommandHelperOptions.builder().commands(commands).anchor(anchor).at(at).beat(beat).count(count).delta(delta).easing(easing).end(end).factor(factor).kind(kind).max(max).min(min).mode(mode).offset(offset).samples(samples).seed(seed).start(start).subdivision(subdivision).timeStep(timeStep).tolerance(tolerance).valueOffset(valueOffset).valueScale(valueScale).valueStep(valueStep).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 

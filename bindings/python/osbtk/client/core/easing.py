@@ -100,7 +100,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float]) -> Any:
+    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
         """The Easing.amplifyBezier helper result
 
         Args:
@@ -109,7 +109,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
 
         Returns:
             The Easing.amplifyBezier helper result
@@ -117,7 +117,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int]) -> Any:
+    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
         """The Easing.amplifyBezier helper result
 
         Args:
@@ -126,7 +126,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
 
         Returns:
@@ -135,7 +135,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
+    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
         """The Easing.amplifyBezier helper result
 
         Args:
@@ -144,7 +144,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
 
@@ -154,7 +154,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
+    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
         """The Easing.amplifyBezier helper result
 
         Args:
@@ -163,7 +163,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -174,7 +174,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
+    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
         """The Easing.amplifyBezier helper result
 
         Args:
@@ -183,7 +183,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -195,7 +195,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
+    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
         """The Easing.amplifyBezier helper result
 
         Args:
@@ -204,7 +204,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -217,7 +217,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
+    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
         """The Easing.amplifyBezier helper result
 
         Args:
@@ -226,7 +226,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -240,7 +240,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
+    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
         """The Easing.amplifyBezier helper result
 
         Args:
@@ -249,7 +249,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -264,7 +264,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
+    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
         """The Easing.amplifyBezier helper result
 
         Args:
@@ -273,7 +273,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -289,7 +289,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
+    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
         """The Easing.amplifyBezier helper result
 
         Args:
@@ -298,7 +298,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -315,7 +315,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
+    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
         """The Easing.amplifyBezier helper result
 
         Args:
@@ -324,7 +324,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -342,7 +342,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
+    def amplify_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
         """The Easing.amplifyBezier helper result
 
         Args:
@@ -351,7 +351,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -470,7 +470,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float]) -> Any:
+    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
         """The Easing.amplifyEasing helper result
 
         Args:
@@ -479,7 +479,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
 
         Returns:
             The Easing.amplifyEasing helper result
@@ -487,7 +487,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int]) -> Any:
+    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
         """The Easing.amplifyEasing helper result
 
         Args:
@@ -496,7 +496,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
 
         Returns:
@@ -505,7 +505,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
+    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
         """The Easing.amplifyEasing helper result
 
         Args:
@@ -514,7 +514,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
 
@@ -524,7 +524,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
+    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
         """The Easing.amplifyEasing helper result
 
         Args:
@@ -533,7 +533,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -544,7 +544,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
+    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
         """The Easing.amplifyEasing helper result
 
         Args:
@@ -553,7 +553,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -565,7 +565,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
+    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
         """The Easing.amplifyEasing helper result
 
         Args:
@@ -574,7 +574,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -587,7 +587,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
+    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
         """The Easing.amplifyEasing helper result
 
         Args:
@@ -596,7 +596,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -610,7 +610,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
+    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
         """The Easing.amplifyEasing helper result
 
         Args:
@@ -619,7 +619,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -634,7 +634,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
+    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
         """The Easing.amplifyEasing helper result
 
         Args:
@@ -643,7 +643,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -659,7 +659,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
+    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
         """The Easing.amplifyEasing helper result
 
         Args:
@@ -668,7 +668,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -685,7 +685,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
+    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
         """The Easing.amplifyEasing helper result
 
         Args:
@@ -694,7 +694,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -712,7 +712,7 @@ class Easing:
         ...
 
     @overload
-    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
+    def amplify_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
         """The Easing.amplifyEasing helper result
 
         Args:
@@ -721,7 +721,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -840,7 +840,7 @@ class Easing:
         ...
 
     @overload
-    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float]) -> Any:
+    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
         """The Easing.bezierValue helper result
 
         Args:
@@ -849,7 +849,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
 
         Returns:
             The Easing.bezierValue helper result
@@ -857,7 +857,7 @@ class Easing:
         ...
 
     @overload
-    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int]) -> Any:
+    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
         """The Easing.bezierValue helper result
 
         Args:
@@ -866,7 +866,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
 
         Returns:
@@ -875,7 +875,7 @@ class Easing:
         ...
 
     @overload
-    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
+    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
         """The Easing.bezierValue helper result
 
         Args:
@@ -884,7 +884,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
 
@@ -894,7 +894,7 @@ class Easing:
         ...
 
     @overload
-    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
+    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
         """The Easing.bezierValue helper result
 
         Args:
@@ -903,7 +903,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -914,7 +914,7 @@ class Easing:
         ...
 
     @overload
-    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
+    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
         """The Easing.bezierValue helper result
 
         Args:
@@ -923,7 +923,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -935,7 +935,7 @@ class Easing:
         ...
 
     @overload
-    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
+    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
         """The Easing.bezierValue helper result
 
         Args:
@@ -944,7 +944,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -957,7 +957,7 @@ class Easing:
         ...
 
     @overload
-    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
+    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
         """The Easing.bezierValue helper result
 
         Args:
@@ -966,7 +966,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -980,7 +980,7 @@ class Easing:
         ...
 
     @overload
-    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
+    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
         """The Easing.bezierValue helper result
 
         Args:
@@ -989,7 +989,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1004,7 +1004,7 @@ class Easing:
         ...
 
     @overload
-    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
+    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
         """The Easing.bezierValue helper result
 
         Args:
@@ -1013,7 +1013,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1029,7 +1029,7 @@ class Easing:
         ...
 
     @overload
-    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
+    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
         """The Easing.bezierValue helper result
 
         Args:
@@ -1038,7 +1038,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1055,7 +1055,7 @@ class Easing:
         ...
 
     @overload
-    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
+    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
         """The Easing.bezierValue helper result
 
         Args:
@@ -1064,7 +1064,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1082,7 +1082,7 @@ class Easing:
         ...
 
     @overload
-    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
+    def bezier_value(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
         """The Easing.bezierValue helper result
 
         Args:
@@ -1091,7 +1091,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1210,7 +1210,7 @@ class Easing:
         ...
 
     @overload
-    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float]) -> Any:
+    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
         """The Easing.blendEasing helper result
 
         Args:
@@ -1219,7 +1219,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
 
         Returns:
             The Easing.blendEasing helper result
@@ -1227,7 +1227,7 @@ class Easing:
         ...
 
     @overload
-    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int]) -> Any:
+    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
         """The Easing.blendEasing helper result
 
         Args:
@@ -1236,7 +1236,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
 
         Returns:
@@ -1245,7 +1245,7 @@ class Easing:
         ...
 
     @overload
-    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
+    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
         """The Easing.blendEasing helper result
 
         Args:
@@ -1254,7 +1254,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
 
@@ -1264,7 +1264,7 @@ class Easing:
         ...
 
     @overload
-    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
+    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
         """The Easing.blendEasing helper result
 
         Args:
@@ -1273,7 +1273,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1284,7 +1284,7 @@ class Easing:
         ...
 
     @overload
-    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
+    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
         """The Easing.blendEasing helper result
 
         Args:
@@ -1293,7 +1293,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1305,7 +1305,7 @@ class Easing:
         ...
 
     @overload
-    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
+    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
         """The Easing.blendEasing helper result
 
         Args:
@@ -1314,7 +1314,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1327,7 +1327,7 @@ class Easing:
         ...
 
     @overload
-    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
+    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
         """The Easing.blendEasing helper result
 
         Args:
@@ -1336,7 +1336,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1350,7 +1350,7 @@ class Easing:
         ...
 
     @overload
-    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
+    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
         """The Easing.blendEasing helper result
 
         Args:
@@ -1359,7 +1359,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1374,7 +1374,7 @@ class Easing:
         ...
 
     @overload
-    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
+    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
         """The Easing.blendEasing helper result
 
         Args:
@@ -1383,7 +1383,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1399,7 +1399,7 @@ class Easing:
         ...
 
     @overload
-    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
+    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
         """The Easing.blendEasing helper result
 
         Args:
@@ -1408,7 +1408,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1425,7 +1425,7 @@ class Easing:
         ...
 
     @overload
-    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
+    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
         """The Easing.blendEasing helper result
 
         Args:
@@ -1434,7 +1434,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1452,7 +1452,7 @@ class Easing:
         ...
 
     @overload
-    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
+    def blend_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
         """The Easing.blendEasing helper result
 
         Args:
@@ -1461,7 +1461,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1626,7 +1626,7 @@ class Easing:
         ...
 
     @overload
-    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float]) -> Any:
+    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
         """The Easing.composeEasing helper result
 
         Args:
@@ -1635,7 +1635,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
 
         Returns:
             The Easing.composeEasing helper result
@@ -1643,7 +1643,7 @@ class Easing:
         ...
 
     @overload
-    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int]) -> Any:
+    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
         """The Easing.composeEasing helper result
 
         Args:
@@ -1652,7 +1652,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
 
         Returns:
@@ -1661,7 +1661,7 @@ class Easing:
         ...
 
     @overload
-    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
+    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
         """The Easing.composeEasing helper result
 
         Args:
@@ -1670,7 +1670,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
 
@@ -1680,7 +1680,7 @@ class Easing:
         ...
 
     @overload
-    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
+    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
         """The Easing.composeEasing helper result
 
         Args:
@@ -1689,7 +1689,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1700,7 +1700,7 @@ class Easing:
         ...
 
     @overload
-    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
+    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
         """The Easing.composeEasing helper result
 
         Args:
@@ -1709,7 +1709,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1721,7 +1721,7 @@ class Easing:
         ...
 
     @overload
-    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
+    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
         """The Easing.composeEasing helper result
 
         Args:
@@ -1730,7 +1730,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1743,7 +1743,7 @@ class Easing:
         ...
 
     @overload
-    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
+    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
         """The Easing.composeEasing helper result
 
         Args:
@@ -1752,7 +1752,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1766,7 +1766,7 @@ class Easing:
         ...
 
     @overload
-    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
+    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
         """The Easing.composeEasing helper result
 
         Args:
@@ -1775,7 +1775,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1790,7 +1790,7 @@ class Easing:
         ...
 
     @overload
-    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
+    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
         """The Easing.composeEasing helper result
 
         Args:
@@ -1799,7 +1799,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1815,7 +1815,7 @@ class Easing:
         ...
 
     @overload
-    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
+    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
         """The Easing.composeEasing helper result
 
         Args:
@@ -1824,7 +1824,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1841,7 +1841,7 @@ class Easing:
         ...
 
     @overload
-    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
+    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
         """The Easing.composeEasing helper result
 
         Args:
@@ -1850,7 +1850,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1868,7 +1868,7 @@ class Easing:
         ...
 
     @overload
-    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
+    def compose_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
         """The Easing.composeEasing helper result
 
         Args:
@@ -1877,7 +1877,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -1996,7 +1996,7 @@ class Easing:
         ...
 
     @overload
-    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float]) -> Any:
+    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
         """The Easing.mirrorEasing helper result
 
         Args:
@@ -2005,7 +2005,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
 
         Returns:
             The Easing.mirrorEasing helper result
@@ -2013,7 +2013,7 @@ class Easing:
         ...
 
     @overload
-    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int]) -> Any:
+    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
         """The Easing.mirrorEasing helper result
 
         Args:
@@ -2022,7 +2022,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
 
         Returns:
@@ -2031,7 +2031,7 @@ class Easing:
         ...
 
     @overload
-    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
+    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
         """The Easing.mirrorEasing helper result
 
         Args:
@@ -2040,7 +2040,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
 
@@ -2050,7 +2050,7 @@ class Easing:
         ...
 
     @overload
-    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
+    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
         """The Easing.mirrorEasing helper result
 
         Args:
@@ -2059,7 +2059,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2070,7 +2070,7 @@ class Easing:
         ...
 
     @overload
-    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
+    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
         """The Easing.mirrorEasing helper result
 
         Args:
@@ -2079,7 +2079,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2091,7 +2091,7 @@ class Easing:
         ...
 
     @overload
-    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
+    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
         """The Easing.mirrorEasing helper result
 
         Args:
@@ -2100,7 +2100,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2113,7 +2113,7 @@ class Easing:
         ...
 
     @overload
-    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
+    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
         """The Easing.mirrorEasing helper result
 
         Args:
@@ -2122,7 +2122,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2136,7 +2136,7 @@ class Easing:
         ...
 
     @overload
-    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
+    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
         """The Easing.mirrorEasing helper result
 
         Args:
@@ -2145,7 +2145,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2160,7 +2160,7 @@ class Easing:
         ...
 
     @overload
-    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
+    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
         """The Easing.mirrorEasing helper result
 
         Args:
@@ -2169,7 +2169,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2185,7 +2185,7 @@ class Easing:
         ...
 
     @overload
-    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
+    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
         """The Easing.mirrorEasing helper result
 
         Args:
@@ -2194,7 +2194,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2211,7 +2211,7 @@ class Easing:
         ...
 
     @overload
-    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
+    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
         """The Easing.mirrorEasing helper result
 
         Args:
@@ -2220,7 +2220,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2238,7 +2238,7 @@ class Easing:
         ...
 
     @overload
-    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
+    def mirror_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
         """The Easing.mirrorEasing helper result
 
         Args:
@@ -2247,7 +2247,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2366,7 +2366,7 @@ class Easing:
         ...
 
     @overload
-    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float]) -> Any:
+    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
         """The Easing.pingPongEasing helper result
 
         Args:
@@ -2375,7 +2375,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
 
         Returns:
             The Easing.pingPongEasing helper result
@@ -2383,7 +2383,7 @@ class Easing:
         ...
 
     @overload
-    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int]) -> Any:
+    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
         """The Easing.pingPongEasing helper result
 
         Args:
@@ -2392,7 +2392,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
 
         Returns:
@@ -2401,7 +2401,7 @@ class Easing:
         ...
 
     @overload
-    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
+    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
         """The Easing.pingPongEasing helper result
 
         Args:
@@ -2410,7 +2410,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
 
@@ -2420,7 +2420,7 @@ class Easing:
         ...
 
     @overload
-    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
+    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
         """The Easing.pingPongEasing helper result
 
         Args:
@@ -2429,7 +2429,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2440,7 +2440,7 @@ class Easing:
         ...
 
     @overload
-    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
+    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
         """The Easing.pingPongEasing helper result
 
         Args:
@@ -2449,7 +2449,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2461,7 +2461,7 @@ class Easing:
         ...
 
     @overload
-    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
+    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
         """The Easing.pingPongEasing helper result
 
         Args:
@@ -2470,7 +2470,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2483,7 +2483,7 @@ class Easing:
         ...
 
     @overload
-    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
+    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
         """The Easing.pingPongEasing helper result
 
         Args:
@@ -2492,7 +2492,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2506,7 +2506,7 @@ class Easing:
         ...
 
     @overload
-    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
+    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
         """The Easing.pingPongEasing helper result
 
         Args:
@@ -2515,7 +2515,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2530,7 +2530,7 @@ class Easing:
         ...
 
     @overload
-    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
+    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
         """The Easing.pingPongEasing helper result
 
         Args:
@@ -2539,7 +2539,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2555,7 +2555,7 @@ class Easing:
         ...
 
     @overload
-    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
+    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
         """The Easing.pingPongEasing helper result
 
         Args:
@@ -2564,7 +2564,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2581,7 +2581,7 @@ class Easing:
         ...
 
     @overload
-    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
+    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
         """The Easing.pingPongEasing helper result
 
         Args:
@@ -2590,7 +2590,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2608,7 +2608,7 @@ class Easing:
         ...
 
     @overload
-    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
+    def ping_pong_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
         """The Easing.pingPongEasing helper result
 
         Args:
@@ -2617,7 +2617,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2736,7 +2736,7 @@ class Easing:
         ...
 
     @overload
-    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float]) -> Any:
+    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
         """The Easing.remapEasing helper result
 
         Args:
@@ -2745,7 +2745,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
 
         Returns:
             The Easing.remapEasing helper result
@@ -2753,7 +2753,7 @@ class Easing:
         ...
 
     @overload
-    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int]) -> Any:
+    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
         """The Easing.remapEasing helper result
 
         Args:
@@ -2762,7 +2762,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
 
         Returns:
@@ -2771,7 +2771,7 @@ class Easing:
         ...
 
     @overload
-    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
+    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
         """The Easing.remapEasing helper result
 
         Args:
@@ -2780,7 +2780,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
 
@@ -2790,7 +2790,7 @@ class Easing:
         ...
 
     @overload
-    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
+    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
         """The Easing.remapEasing helper result
 
         Args:
@@ -2799,7 +2799,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2810,7 +2810,7 @@ class Easing:
         ...
 
     @overload
-    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
+    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
         """The Easing.remapEasing helper result
 
         Args:
@@ -2819,7 +2819,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2831,7 +2831,7 @@ class Easing:
         ...
 
     @overload
-    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
+    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
         """The Easing.remapEasing helper result
 
         Args:
@@ -2840,7 +2840,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2853,7 +2853,7 @@ class Easing:
         ...
 
     @overload
-    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
+    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
         """The Easing.remapEasing helper result
 
         Args:
@@ -2862,7 +2862,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2876,7 +2876,7 @@ class Easing:
         ...
 
     @overload
-    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
+    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
         """The Easing.remapEasing helper result
 
         Args:
@@ -2885,7 +2885,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2900,7 +2900,7 @@ class Easing:
         ...
 
     @overload
-    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
+    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
         """The Easing.remapEasing helper result
 
         Args:
@@ -2909,7 +2909,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2925,7 +2925,7 @@ class Easing:
         ...
 
     @overload
-    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
+    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
         """The Easing.remapEasing helper result
 
         Args:
@@ -2934,7 +2934,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2951,7 +2951,7 @@ class Easing:
         ...
 
     @overload
-    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
+    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
         """The Easing.remapEasing helper result
 
         Args:
@@ -2960,7 +2960,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -2978,7 +2978,7 @@ class Easing:
         ...
 
     @overload
-    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
+    def remap_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
         """The Easing.remapEasing helper result
 
         Args:
@@ -2987,7 +2987,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3106,7 +3106,7 @@ class Easing:
         ...
 
     @overload
-    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float]) -> Any:
+    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
         """The Easing.repeatEasing helper result
 
         Args:
@@ -3115,7 +3115,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
 
         Returns:
             The Easing.repeatEasing helper result
@@ -3123,7 +3123,7 @@ class Easing:
         ...
 
     @overload
-    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int]) -> Any:
+    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
         """The Easing.repeatEasing helper result
 
         Args:
@@ -3132,7 +3132,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
 
         Returns:
@@ -3141,7 +3141,7 @@ class Easing:
         ...
 
     @overload
-    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
+    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
         """The Easing.repeatEasing helper result
 
         Args:
@@ -3150,7 +3150,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
 
@@ -3160,7 +3160,7 @@ class Easing:
         ...
 
     @overload
-    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
+    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
         """The Easing.repeatEasing helper result
 
         Args:
@@ -3169,7 +3169,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3180,7 +3180,7 @@ class Easing:
         ...
 
     @overload
-    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
+    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
         """The Easing.repeatEasing helper result
 
         Args:
@@ -3189,7 +3189,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3201,7 +3201,7 @@ class Easing:
         ...
 
     @overload
-    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
+    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
         """The Easing.repeatEasing helper result
 
         Args:
@@ -3210,7 +3210,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3223,7 +3223,7 @@ class Easing:
         ...
 
     @overload
-    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
+    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
         """The Easing.repeatEasing helper result
 
         Args:
@@ -3232,7 +3232,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3246,7 +3246,7 @@ class Easing:
         ...
 
     @overload
-    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
+    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
         """The Easing.repeatEasing helper result
 
         Args:
@@ -3255,7 +3255,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3270,7 +3270,7 @@ class Easing:
         ...
 
     @overload
-    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
+    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
         """The Easing.repeatEasing helper result
 
         Args:
@@ -3279,7 +3279,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3295,7 +3295,7 @@ class Easing:
         ...
 
     @overload
-    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
+    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
         """The Easing.repeatEasing helper result
 
         Args:
@@ -3304,7 +3304,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3321,7 +3321,7 @@ class Easing:
         ...
 
     @overload
-    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
+    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
         """The Easing.repeatEasing helper result
 
         Args:
@@ -3330,7 +3330,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3348,7 +3348,7 @@ class Easing:
         ...
 
     @overload
-    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
+    def repeat_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
         """The Easing.repeatEasing helper result
 
         Args:
@@ -3357,7 +3357,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3476,7 +3476,7 @@ class Easing:
         ...
 
     @overload
-    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float]) -> Any:
+    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
         """The Easing.reverseEasing helper result
 
         Args:
@@ -3485,7 +3485,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
 
         Returns:
             The Easing.reverseEasing helper result
@@ -3493,7 +3493,7 @@ class Easing:
         ...
 
     @overload
-    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int]) -> Any:
+    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
         """The Easing.reverseEasing helper result
 
         Args:
@@ -3502,7 +3502,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
 
         Returns:
@@ -3511,7 +3511,7 @@ class Easing:
         ...
 
     @overload
-    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
+    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
         """The Easing.reverseEasing helper result
 
         Args:
@@ -3520,7 +3520,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
 
@@ -3530,7 +3530,7 @@ class Easing:
         ...
 
     @overload
-    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
+    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
         """The Easing.reverseEasing helper result
 
         Args:
@@ -3539,7 +3539,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3550,7 +3550,7 @@ class Easing:
         ...
 
     @overload
-    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
+    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
         """The Easing.reverseEasing helper result
 
         Args:
@@ -3559,7 +3559,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3571,7 +3571,7 @@ class Easing:
         ...
 
     @overload
-    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
+    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
         """The Easing.reverseEasing helper result
 
         Args:
@@ -3580,7 +3580,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3593,7 +3593,7 @@ class Easing:
         ...
 
     @overload
-    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
+    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
         """The Easing.reverseEasing helper result
 
         Args:
@@ -3602,7 +3602,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3616,7 +3616,7 @@ class Easing:
         ...
 
     @overload
-    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
+    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
         """The Easing.reverseEasing helper result
 
         Args:
@@ -3625,7 +3625,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3640,7 +3640,7 @@ class Easing:
         ...
 
     @overload
-    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
+    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
         """The Easing.reverseEasing helper result
 
         Args:
@@ -3649,7 +3649,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3665,7 +3665,7 @@ class Easing:
         ...
 
     @overload
-    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
+    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
         """The Easing.reverseEasing helper result
 
         Args:
@@ -3674,7 +3674,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3691,7 +3691,7 @@ class Easing:
         ...
 
     @overload
-    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
+    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
         """The Easing.reverseEasing helper result
 
         Args:
@@ -3700,7 +3700,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3718,7 +3718,7 @@ class Easing:
         ...
 
     @overload
-    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
+    def reverse_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
         """The Easing.reverseEasing helper result
 
         Args:
@@ -3727,7 +3727,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3846,7 +3846,7 @@ class Easing:
         ...
 
     @overload
-    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float]) -> Any:
+    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
         """The Easing.sampleBezier helper result
 
         Args:
@@ -3855,7 +3855,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
 
         Returns:
             The Easing.sampleBezier helper result
@@ -3863,7 +3863,7 @@ class Easing:
         ...
 
     @overload
-    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int]) -> Any:
+    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
         """The Easing.sampleBezier helper result
 
         Args:
@@ -3872,7 +3872,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
 
         Returns:
@@ -3881,7 +3881,7 @@ class Easing:
         ...
 
     @overload
-    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
+    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
         """The Easing.sampleBezier helper result
 
         Args:
@@ -3890,7 +3890,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
 
@@ -3900,7 +3900,7 @@ class Easing:
         ...
 
     @overload
-    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
+    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
         """The Easing.sampleBezier helper result
 
         Args:
@@ -3909,7 +3909,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3920,7 +3920,7 @@ class Easing:
         ...
 
     @overload
-    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
+    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
         """The Easing.sampleBezier helper result
 
         Args:
@@ -3929,7 +3929,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3941,7 +3941,7 @@ class Easing:
         ...
 
     @overload
-    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
+    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
         """The Easing.sampleBezier helper result
 
         Args:
@@ -3950,7 +3950,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3963,7 +3963,7 @@ class Easing:
         ...
 
     @overload
-    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
+    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
         """The Easing.sampleBezier helper result
 
         Args:
@@ -3972,7 +3972,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -3986,7 +3986,7 @@ class Easing:
         ...
 
     @overload
-    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
+    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
         """The Easing.sampleBezier helper result
 
         Args:
@@ -3995,7 +3995,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4010,7 +4010,7 @@ class Easing:
         ...
 
     @overload
-    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
+    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
         """The Easing.sampleBezier helper result
 
         Args:
@@ -4019,7 +4019,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4035,7 +4035,7 @@ class Easing:
         ...
 
     @overload
-    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
+    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
         """The Easing.sampleBezier helper result
 
         Args:
@@ -4044,7 +4044,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4061,7 +4061,7 @@ class Easing:
         ...
 
     @overload
-    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
+    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
         """The Easing.sampleBezier helper result
 
         Args:
@@ -4070,7 +4070,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4088,7 +4088,7 @@ class Easing:
         ...
 
     @overload
-    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
+    def sample_bezier(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
         """The Easing.sampleBezier helper result
 
         Args:
@@ -4097,7 +4097,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4216,7 +4216,7 @@ class Easing:
         ...
 
     @overload
-    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float]) -> Any:
+    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
         """The Easing.sampleEasing helper result
 
         Args:
@@ -4225,7 +4225,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
 
         Returns:
             The Easing.sampleEasing helper result
@@ -4233,7 +4233,7 @@ class Easing:
         ...
 
     @overload
-    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int]) -> Any:
+    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
         """The Easing.sampleEasing helper result
 
         Args:
@@ -4242,7 +4242,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
 
         Returns:
@@ -4251,7 +4251,7 @@ class Easing:
         ...
 
     @overload
-    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
+    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
         """The Easing.sampleEasing helper result
 
         Args:
@@ -4260,7 +4260,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
 
@@ -4270,7 +4270,7 @@ class Easing:
         ...
 
     @overload
-    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
+    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
         """The Easing.sampleEasing helper result
 
         Args:
@@ -4279,7 +4279,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4290,7 +4290,7 @@ class Easing:
         ...
 
     @overload
-    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
+    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
         """The Easing.sampleEasing helper result
 
         Args:
@@ -4299,7 +4299,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4311,7 +4311,7 @@ class Easing:
         ...
 
     @overload
-    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
+    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
         """The Easing.sampleEasing helper result
 
         Args:
@@ -4320,7 +4320,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4333,7 +4333,7 @@ class Easing:
         ...
 
     @overload
-    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
+    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
         """The Easing.sampleEasing helper result
 
         Args:
@@ -4342,7 +4342,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4356,7 +4356,7 @@ class Easing:
         ...
 
     @overload
-    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
+    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
         """The Easing.sampleEasing helper result
 
         Args:
@@ -4365,7 +4365,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4380,7 +4380,7 @@ class Easing:
         ...
 
     @overload
-    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
+    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
         """The Easing.sampleEasing helper result
 
         Args:
@@ -4389,7 +4389,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4405,7 +4405,7 @@ class Easing:
         ...
 
     @overload
-    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
+    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
         """The Easing.sampleEasing helper result
 
         Args:
@@ -4414,7 +4414,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4431,7 +4431,7 @@ class Easing:
         ...
 
     @overload
-    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
+    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
         """The Easing.sampleEasing helper result
 
         Args:
@@ -4440,7 +4440,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4458,7 +4458,7 @@ class Easing:
         ...
 
     @overload
-    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
+    def sample_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
         """The Easing.sampleEasing helper result
 
         Args:
@@ -4467,7 +4467,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4586,7 +4586,7 @@ class Easing:
         ...
 
     @overload
-    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float]) -> Any:
+    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
         """The Easing.staggerEasing helper result
 
         Args:
@@ -4595,7 +4595,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
 
         Returns:
             The Easing.staggerEasing helper result
@@ -4603,7 +4603,7 @@ class Easing:
         ...
 
     @overload
-    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int]) -> Any:
+    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
         """The Easing.staggerEasing helper result
 
         Args:
@@ -4612,7 +4612,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
 
         Returns:
@@ -4621,7 +4621,7 @@ class Easing:
         ...
 
     @overload
-    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
+    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
         """The Easing.staggerEasing helper result
 
         Args:
@@ -4630,7 +4630,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
 
@@ -4640,7 +4640,7 @@ class Easing:
         ...
 
     @overload
-    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
+    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
         """The Easing.staggerEasing helper result
 
         Args:
@@ -4649,7 +4649,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4660,7 +4660,7 @@ class Easing:
         ...
 
     @overload
-    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
+    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
         """The Easing.staggerEasing helper result
 
         Args:
@@ -4669,7 +4669,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4681,7 +4681,7 @@ class Easing:
         ...
 
     @overload
-    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
+    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
         """The Easing.staggerEasing helper result
 
         Args:
@@ -4690,7 +4690,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4703,7 +4703,7 @@ class Easing:
         ...
 
     @overload
-    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
+    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
         """The Easing.staggerEasing helper result
 
         Args:
@@ -4712,7 +4712,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4726,7 +4726,7 @@ class Easing:
         ...
 
     @overload
-    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
+    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
         """The Easing.staggerEasing helper result
 
         Args:
@@ -4735,7 +4735,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4750,7 +4750,7 @@ class Easing:
         ...
 
     @overload
-    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
+    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
         """The Easing.staggerEasing helper result
 
         Args:
@@ -4759,7 +4759,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4775,7 +4775,7 @@ class Easing:
         ...
 
     @overload
-    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
+    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
         """The Easing.staggerEasing helper result
 
         Args:
@@ -4784,7 +4784,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4801,7 +4801,7 @@ class Easing:
         ...
 
     @overload
-    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
+    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
         """The Easing.staggerEasing helper result
 
         Args:
@@ -4810,7 +4810,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4828,7 +4828,7 @@ class Easing:
         ...
 
     @overload
-    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
+    def stagger_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
         """The Easing.staggerEasing helper result
 
         Args:
@@ -4837,7 +4837,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -4956,7 +4956,7 @@ class Easing:
         ...
 
     @overload
-    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float]) -> Any:
+    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float]) -> Any:
         """The Easing.stretchEasing helper result
 
         Args:
@@ -4965,7 +4965,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
 
         Returns:
             The Easing.stretchEasing helper result
@@ -4973,7 +4973,7 @@ class Easing:
         ...
 
     @overload
-    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int]) -> Any:
+    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int]) -> Any:
         """The Easing.stretchEasing helper result
 
         Args:
@@ -4982,7 +4982,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
 
         Returns:
@@ -4991,7 +4991,7 @@ class Easing:
         ...
 
     @overload
-    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
+    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing]) -> Any:
         """The Easing.stretchEasing helper result
 
         Args:
@@ -5000,7 +5000,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
 
@@ -5010,7 +5010,7 @@ class Easing:
         ...
 
     @overload
-    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
+    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing]) -> Any:
         """The Easing.stretchEasing helper result
 
         Args:
@@ -5019,7 +5019,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -5030,7 +5030,7 @@ class Easing:
         ...
 
     @overload
-    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
+    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]]) -> Any:
         """The Easing.stretchEasing helper result
 
         Args:
@@ -5039,7 +5039,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -5051,7 +5051,7 @@ class Easing:
         ...
 
     @overload
-    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
+    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float]) -> Any:
         """The Easing.stretchEasing helper result
 
         Args:
@@ -5060,7 +5060,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -5073,7 +5073,7 @@ class Easing:
         ...
 
     @overload
-    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
+    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float]) -> Any:
         """The Easing.stretchEasing helper result
 
         Args:
@@ -5082,7 +5082,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -5096,7 +5096,7 @@ class Easing:
         ...
 
     @overload
-    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
+    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float]) -> Any:
         """The Easing.stretchEasing helper result
 
         Args:
@@ -5105,7 +5105,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -5120,7 +5120,7 @@ class Easing:
         ...
 
     @overload
-    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
+    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float]) -> Any:
         """The Easing.stretchEasing helper result
 
         Args:
@@ -5129,7 +5129,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -5145,7 +5145,7 @@ class Easing:
         ...
 
     @overload
-    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
+    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float]) -> Any:
         """The Easing.stretchEasing helper result
 
         Args:
@@ -5154,7 +5154,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -5171,7 +5171,7 @@ class Easing:
         ...
 
     @overload
-    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
+    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float]) -> Any:
         """The Easing.stretchEasing helper result
 
         Args:
@@ -5180,7 +5180,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.
@@ -5198,7 +5198,7 @@ class Easing:
         ...
 
     @overload
-    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
+    def stretch_easing(self, a: Optional[Easing], amount: Optional[float], b: Optional[Easing], count: Optional[int], easing: Optional[Easing], from_: Optional[float], index: Optional[int], inner: Optional[Easing], outer: Optional[Easing], segments: Optional[List[EasingSegmentInput]], step: Optional[float], t: Optional[float], to: Optional[float], x1: Optional[float], x2: Optional[float], y1: Optional[float], y2: Optional[float]) -> Any:
         """The Easing.stretchEasing helper result
 
         Args:
@@ -5207,7 +5207,7 @@ class Easing:
             b: The `b` value.
             count: The repeat/sample count.
             easing: The `easing` value.
-            from: The remap range start.
+            from_: The remap range start.
             index: The stagger index.
             inner: The `inner` value.
             outer: The `outer` value.

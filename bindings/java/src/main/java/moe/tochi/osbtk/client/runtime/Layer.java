@@ -11,6 +11,7 @@ import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbLoopType;
 import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.SampleHandle;
 import moe.tochi.osbtk.model.SamplesResult;
 import moe.tochi.osbtk.model.SegmentAddIndexRequest;
 import moe.tochi.osbtk.model.SegmentChangePositionRequest;
@@ -25,6 +26,8 @@ import moe.tochi.osbtk.client.CreateSpriteOptions;
 import moe.tochi.osbtk.client.SegmentAddIndexOptions;
 import moe.tochi.osbtk.client.SegmentChangePositionOptions;
 import moe.tochi.osbtk.client.SegmentReverseDepthOptions;
+import moe.tochi.osbtk.api.AnimationAPI;
+import moe.tochi.osbtk.api.SampleAPI;
 import moe.tochi.osbtk.api.SpriteAPI;
 import java.util.List;
 
@@ -34,11 +37,19 @@ import java.util.List;
 public final class Layer {
     private final LayerAPI api;
     private final SpriteAPI sprites;
+    private final AnimationAPI animations;
+    private final SampleAPI samples;
     private final int handle;
 
     public Layer(LayerAPI api, SpriteAPI sprites, int handle) {
+        this(api, sprites, new AnimationAPI(api.getApiClient()), new SampleAPI(api.getApiClient()), handle);
+    }
+
+    public Layer(LayerAPI api, SpriteAPI sprites, AnimationAPI animations, SampleAPI samples, int handle) {
         this.api = api;
         this.sprites = sprites;
+        this.animations = animations;
+        this.samples = samples;
         this.handle = handle;
     }
 
@@ -105,9 +116,11 @@ public final class Layer {
      * @param loopType How the animation loops.
      * @param origin The sprite anchor origin.
      * @param position The initial position.
+     *
+     * @return The new animation handle
      */
-    public void createAnimation(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position) throws ApiException {
-        createAnimation(CreateAnimationOptions.builder().path(path).frames(frames).frameDelay(frameDelay).loopType(loopType).origin(origin).position(position).build());
+    public Animation createAnimation(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position) throws ApiException {
+        return createAnimation(CreateAnimationOptions.builder().path(path).frames(frames).frameDelay(frameDelay).loopType(loopType).origin(origin).position(position).build());
     }
 
     /**
@@ -120,17 +133,21 @@ public final class Layer {
      * @param origin The sprite anchor origin.
      * @param position The initial position.
      * @param layer The target layer name (omitted when `layerHandle` is set).
+     *
+     * @return The new animation handle
      */
-    public void createAnimation(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position, String layer) throws ApiException {
-        createAnimation(CreateAnimationOptions.builder().path(path).frames(frames).frameDelay(frameDelay).loopType(loopType).origin(origin).position(position).layer(layer).build());
+    public Animation createAnimation(String path, Integer frames, Double frameDelay, OsbLoopType loopType, OsbOrigin origin, Vector2 position, String layer) throws ApiException {
+        return createAnimation(CreateAnimationOptions.builder().path(path).frames(frames).frameDelay(frameDelay).loopType(loopType).origin(origin).position(position).layer(layer).build());
     }
 
     /**
      * The new animation handle
      *
      * @param options Create an animation sprite.
+     *
+     * @return The new animation handle
      */
-    public void createAnimation(CreateAnimationOptions options) throws ApiException {
+    public Animation createAnimation(CreateAnimationOptions options) throws ApiException {
         Handle handle = api.createAnimation(new CreateAnimationRequest()
             .frameDelay(options.frameDelay)
             .frames(options.frames)
@@ -140,7 +157,7 @@ public final class Layer {
             .origin(options.origin)
             .path(options.path)
             .position(options.position));
-        return new Sprite(this.sprites, handle.getLayer(), handle.getSprite());
+        return new Animation(this.animations, handle.getLayer(), handle.getSprite());
     }
 
     /**
@@ -148,9 +165,11 @@ public final class Layer {
      *
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
+     *
+     * @return The new sample handle
      */
-    public void createSample(String path, Double time) throws ApiException {
-        createSample(CreateSampleOptions.builder().path(path).time(time).build());
+    public Sample createSample(String path, Double time) throws ApiException {
+        return createSample(CreateSampleOptions.builder().path(path).time(time).build());
     }
 
     /**
@@ -159,9 +178,11 @@ public final class Layer {
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
      * @param volume The sample volume (`0..=100`).
+     *
+     * @return The new sample handle
      */
-    public void createSample(String path, Double time, Double volume) throws ApiException {
-        createSample(CreateSampleOptions.builder().path(path).time(time).volume(volume).build());
+    public Sample createSample(String path, Double time, Double volume) throws ApiException {
+        return createSample(CreateSampleOptions.builder().path(path).time(time).volume(volume).build());
     }
 
     /**
@@ -171,23 +192,28 @@ public final class Layer {
      * @param time The sample time in milliseconds.
      * @param volume The sample volume (`0..=100`).
      * @param layer The target layer name (omitted when `layerHandle` is set).
+     *
+     * @return The new sample handle
      */
-    public void createSample(String path, Double time, Double volume, String layer) throws ApiException {
-        createSample(CreateSampleOptions.builder().path(path).time(time).volume(volume).layer(layer).build());
+    public Sample createSample(String path, Double time, Double volume, String layer) throws ApiException {
+        return createSample(CreateSampleOptions.builder().path(path).time(time).volume(volume).layer(layer).build());
     }
 
     /**
      * The new sample handle
      *
      * @param options Create a sound sample on a layer.
+     *
+     * @return The new sample handle
      */
-    public void createSample(CreateSampleOptions options) throws ApiException {
-        return api.createSample(new CreateSampleRequest()
+    public Sample createSample(CreateSampleOptions options) throws ApiException {
+        SampleHandle handle = api.createSample(new CreateSampleRequest()
             .layer(options.layer)
             .layerHandle(this.handle)
             .path(options.path)
             .time(options.time)
             .volume(options.volume));
+        return new Sample(this.samples, handle.getLayer(), handle.getSample());
     }
 
     /**
@@ -198,7 +224,7 @@ public final class Layer {
     public Layer createSegment() throws ApiException {
         LayerHandle handle = api.createSegment(new SegmentRequest()
             .layer(this.handle));
-        return new Layer(this.api, this.sprites, handle.getLayer());
+        return new Layer(this.api, this.sprites, this.animations, this.samples, handle.getLayer());
     }
 
     /**

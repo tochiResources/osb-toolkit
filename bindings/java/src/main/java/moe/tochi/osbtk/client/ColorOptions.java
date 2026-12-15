@@ -71,7 +71,7 @@ public final class ColorOptions {
     /**
      * The randomization seed.
      */
-    public final Integer seed;
+    public final Long seed;
     /**
      * The color space (`rgb`, `hsl`, `hsv`, `oklab`).
      */
@@ -142,7 +142,7 @@ public final class ColorOptions {
         private String op;
         private Color4 other;
         private Boolean repeat;
-        private Integer seed;
+        private Long seed;
         private String space;
         private Double start;
         private List<ColorStopInput> stops;
@@ -225,7 +225,7 @@ public final class ColorOptions {
             return this;
         }
 
-        public Builder seed(Integer value) {
+        public Builder seed(Long value) {
             this.seed = value;
             return this;
         }

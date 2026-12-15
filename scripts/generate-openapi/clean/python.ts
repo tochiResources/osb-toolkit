@@ -17,6 +17,50 @@ import {
 } from './shared';
 import type { Contract, Operation, OptionModel } from './shared';
 
+/** Python keywords that cannot be used as identifiers. */
+const PYTHON_RESERVED = new Set([
+  'False',
+  'None',
+  'True',
+  'and',
+  'as',
+  'assert',
+  'async',
+  'await',
+  'break',
+  'class',
+  'continue',
+  'def',
+  'del',
+  'elif',
+  'else',
+  'except',
+  'finally',
+  'for',
+  'from',
+  'global',
+  'if',
+  'import',
+  'in',
+  'is',
+  'lambda',
+  'nonlocal',
+  'not',
+  'or',
+  'pass',
+  'raise',
+  'return',
+  'try',
+  'while',
+  'with',
+  'yield',
+]);
+
+/** The legal Python identifier for a contract property name. */
+function pythonIdentifier(name: string): string {
+  return PYTHON_RESERVED.has(name) ? `${name}_` : name;
+}
+
 function pythonType(property: { name: string; property: any; required: boolean }): string {
   const inner =
     property.property.oneOf?.find((part: any) => part.type !== 'null') ?? property.property;
@@ -95,6 +139,13 @@ function emitPythonOptions(dir: string, contract: Contract): void {
       for (const ref of property.refs) refs.add(ref);
     }
   }
+  const fieldNames = new Map<string, string>();
+  for (const option of contract.options.values()) {
+    for (const property of option.properties) {
+      const identifier = pythonIdentifier(property.name);
+      if (identifier !== property.name) fieldNames.set(identifier, property.name);
+    }
+  }
   const classes = [...contract.options.values()]
     .filter(option => option.properties.length > 0)
     .map(option => {
@@ -106,7 +157,8 @@ function emitPythonOptions(dir: string, contract: Contract): void {
             required: property.required,
           });
           const doc = pythonDoc(property.description, '    ');
-          const declaration = `    ${property.name}: ${type}${property.required ? '' : ' = None'}`;
+          const identifier = pythonIdentifier(property.name);
+          const declaration = `    ${identifier}: ${type}${property.required ? '' : ' = None'}`;
           return doc ? `${doc}\n${declaration}` : declaration;
         })
         .join('\n');
@@ -114,6 +166,12 @@ function emitPythonOptions(dir: string, contract: Contract): void {
       return `@dataclass\nclass ${option.name}:\n${title}${properties}`;
     })
     .join('\n\n');
+  const renames = [...fieldNames.entries()]
+    .sort(([a], [b]) => a.localeCompare(b))
+    .map(([identifier, name]) => `    ${JSON.stringify(identifier)}: ${JSON.stringify(name)},`)
+    .join('\n');
+  const mapping = renames ? `_FIELD_NAMES: Dict[str, str] = {\n${renames}\n}\n\n` : '';
+  const keyExpression = fieldNames.size ? '_FIELD_NAMES.get(key, key)' : 'key';
   const text = `from __future__ import annotations\n\nfrom dataclasses import asdict, dataclass\nfrom typing import Any, Dict, List, Optional\n${[
     ...refs,
   ]
@@ -121,7 +179,7 @@ function emitPythonOptions(dir: string, contract: Contract): void {
     .map(type => `\nfrom ..models.${snake(type)} import ${type}`)
     .join(
       ''
-    )}\n\n${classes}\n\n\ndef to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert a clean options dataclass to request model keyword arguments."""\n    return {key: value for key, value in asdict(options).items() if value is not None}\n`;
+    )}\n\n${classes}\n\n\n${mapping}def to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert a clean options dataclass to request model keyword arguments."""\n    return {${keyExpression}: value for key, value in asdict(options).items() if value is not None}\n`;
   writeFileSync(join(dir, 'options.py'), text, 'utf8');
 }
 
@@ -130,6 +188,10 @@ function pythonResult(tag: string, name: string, op: Operation): string {
   switch (info.kind) {
     case 'sprite':
       return 'Sprite';
+    case 'animation':
+      return 'Animation';
+    case 'sample':
+      return 'Sample';
     case 'layerObject':
       return 'Layer';
     case 'void':
@@ -159,8 +221,16 @@ function pythonRequest(tag: string, source: string, options: boolean): string {
     }
     return `${source}(layer=self._handle${options ? ', **to_kwargs(options)' : ''})`;
   }
-  if (tag === 'Sprite') {
+  if (tag === 'Sprite' || tag === 'Animation') {
     return `${source}(layer=self._layer, sprite=self._sprite${options ? ', **to_kwargs(options)' : ''})`;
+  }
+  if (tag === 'Sample') {
+    if (source === 'CreateSampleRequest') {
+      return options ? `${source}(**to_kwargs(options))` : `${source}()`;
+    }
+    return `${source}(layer=self._layer, sample=self._sample${
+      options ? ', **to_kwargs(options)' : ''
+    })`;
   }
   return options ? `${source}(**to_kwargs(options))` : `${source}()`;
 }
@@ -229,7 +299,9 @@ function emitPython(contract: Contract): void {
   for (const [tag, operations] of [...contract.operations].sort()) {
     const isLayer = tag === 'Layer';
     const isSprite = tag === 'Sprite';
-    const bound = isLayer || isSprite;
+    const isAnimation = tag === 'Animation';
+    const isSample = tag === 'Sample';
+    const bound = isLayer || isSprite || isAnimation || isSample;
     const section = sectionOf(tag);
     const outDir = join(dir, section);
     mkdirSync(outDir, { recursive: true });
@@ -257,7 +329,18 @@ function emitPython(contract: Contract): void {
       '',
       `from ...api.${snake(tag)}_api import ${tag}API`,
       ...[...models].sort().map(type => `from ...models.${snake(type)} import ${type}`),
-      ...(isLayer ? ['from ...api.sprite_api import SpriteAPI', 'from .sprite import Sprite'] : []),
+      ...(isLayer
+        ? [
+            'from ...api.animation_api import AnimationAPI',
+            'from ...api.sample_api import SampleAPI',
+            'from ...api.sprite_api import SpriteAPI',
+            'from .animation import Animation',
+            'from .sample import Sample',
+            'from .sprite import Sprite',
+          ]
+        : isAnimation
+          ? ['from ...api.sprite_api import SpriteAPI', 'from .sprite import Sprite']
+          : []),
       ...(optionNames.size
         ? [`from ..options import ${[...optionNames].sort().join(', ')}, to_kwargs`]
         : []),
@@ -279,19 +362,26 @@ function emitPython(contract: Contract): void {
         }
         const result = pythonResult(tag, op.name, op);
         const name = snake(op.name);
+        const apiField = isAnimation ? 'self._animation_api' : 'self._api';
         let body: string;
-        if (isLayer && (op.name === 'createSprite' || op.name === 'createAnimation')) {
+        if (isLayer && op.name === 'createSprite') {
           body = `        handle = self._api.${name}(${call})\n        return Sprite(self._sprites, handle.layer, handle.sprite)`;
+        } else if (isLayer && op.name === 'createAnimation') {
+          body = `        handle = self._api.${name}(${call})\n        return Animation(self._animations, self._sprites, handle.layer, handle.sprite)`;
+        } else if (isLayer && op.name === 'createSample') {
+          body = `        handle = self._api.${name}(${call})\n        return Sample(self._samples, handle.layer, handle.sample)`;
         } else if (isLayer && op.name === 'createSegment') {
-          body = `        handle = self._api.${name}(${call})\n        return Layer(self._api, self._sprites, handle.layer)`;
+          body = `        handle = self._api.${name}(${call})\n        return Layer(self._api, self._sprites, handle.layer, self._animations, self._samples)`;
+        } else if (isSample && op.name === 'create') {
+          body = `        handle = self._api.${name}(${call})\n        return Sample(self._api, handle.layer, handle.sample)`;
         } else {
           const info = cleanResultInfo(tag, op);
           if (info.kind === 'void') {
-            body = `        self._api.${name}(${call})`;
+            body = `        ${apiField}.${name}(${call})`;
           } else if (info.property) {
-            body = `        return self._api.${name}(${call}).${snake(info.property)}`;
+            body = `        return ${apiField}.${name}(${call}).${snake(info.property)}`;
           } else {
-            body = `        return self._api.${name}(${call})`;
+            body = `        return ${apiField}.${name}(${call})`;
           }
         }
         const overload = option && option.properties.length > 0 ? orderedProperties(option) : [];
@@ -314,7 +404,7 @@ function emitPython(contract: Contract): void {
                 property: property.schema,
                 required: property.required,
               });
-              return `${property.name}: ${type}`;
+              return `${pythonIdentifier(property.name)}: ${type}`;
             })
             .join(', ');
           signatures.push(
@@ -323,7 +413,7 @@ function emitPython(contract: Contract): void {
               op,
               option,
               subset.map(property => ({
-                name: property.name,
+                name: pythonIdentifier(property.name),
                 description: parameterDescription(property),
               }))
             )}        ...`
@@ -341,11 +431,16 @@ function emitPython(contract: Contract): void {
       })
       .join('\n\n');
     const constructor = isLayer
-      ? '    def __init__(self, api: LayerAPI, sprites: SpriteAPI, handle: int) -> None:\n        self._api = api\n        self._sprites = sprites\n        self._handle = handle'
-      : bound
-        ? `    def __init__(self, api: ${tag}API, layer: int, sprite: int) -> None:\n        self._api = api\n        self._layer = layer\n        self._sprite = sprite`
-        : `    def __init__(self, api: ${tag}API) -> None:\n        self._api = api`;
-    const text = `${imports.join('\n')}\n\n\nclass ${tag}:\n    """The clean \`${tag}\` client."""\n\n${constructor}\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        return isinstance(value, ${tag})\n\n${methods}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : ''}\n`;
+      ? '    def __init__(self, api: LayerAPI, sprites: SpriteAPI, handle: int, animations: Optional[AnimationAPI] = None, samples: Optional[SampleAPI] = None) -> None:\n        self._api = api\n        self._sprites = sprites\n        self._handle = handle\n        self._animations = animations if animations is not None else AnimationAPI(api.api_client)\n        self._samples = samples if samples is not None else SampleAPI(api.api_client)'
+      : isAnimation
+        ? `    def __init__(self, api: AnimationAPI, sprites: SpriteAPI, layer: int, sprite: int) -> None:\n        super().__init__(sprites, layer, sprite)\n        self._animation_api = api`
+        : isSample
+          ? `    def __init__(self, api: SampleAPI, layer: int = 0, sample: int = 0) -> None:\n        self._api = api\n        self._layer = layer\n        self._sample = sample`
+          : bound
+            ? `    def __init__(self, api: ${tag}API, layer: int, sprite: int) -> None:\n        self._api = api\n        self._layer = layer\n        self._sprite = sprite`
+            : `    def __init__(self, api: ${tag}API) -> None:\n        self._api = api`;
+    const inheritance = isAnimation ? '(Sprite)' : '';
+    const text = `${imports.join('\n')}\n\n\nclass ${tag}${inheritance}:\n    """The clean \`${tag}\` client."""\n\n${constructor}\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        return isinstance(value, ${tag})\n\n${methods}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : ''}\n`;
     writeFileSync(join(outDir, `${snake(tag)}.py`), text, 'utf8');
     sections[section].push(tag);
   }
