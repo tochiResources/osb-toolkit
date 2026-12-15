@@ -4,8 +4,8 @@ import (
 	"context"
 	"net/http"
 
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
 // Audio is the clean high-level client.

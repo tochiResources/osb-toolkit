@@ -2,11 +2,11 @@ package runtime
 
 import (
 	"context"
-	"net/http"
 	"fmt"
+	"net/http"
 
-	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	clean "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
 // Helpers is the clean high-level client.
