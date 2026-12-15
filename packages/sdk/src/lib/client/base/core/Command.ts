@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { CommandAPI } from '../../../api/CommandAPI';
 import type { Easing } from '../../../models/Easing';
 import type { StoryboardCommand } from '../../../models/StoryboardCommand';
@@ -8,23 +7,17 @@ import type { CommandAlignCommandsOptions, CommandApplyBezierOptions, CommandApp
 import { isCommandAlignCommandsOptions, isCommandApplyBezierOptions, isCommandApplyEasingOptions, isCommandDuplicateCommandsOptions, isCommandFilterCommandsOptions, isCommandFlattenCommandsOptions, isCommandMapCommandsOptions, isCommandMergeCommandsOptions, isCommandQuantizeCommandsOptions, isCommandRandomizeCommandsOptions, isCommandRemoveCommandsOptions, isCommandReverseCommandsOptions, isCommandScaleCommandsOptions, isCommandSelectCommandsOptions, isCommandSetEasingOptions, isCommandShiftCommandsOptions, isCommandSplitCommandsOptions, isHelperOptions } from '../../options';
 
 /**
- * The abstract osbClient `Command` base client.
+ * The stateless osbClient `Command` base client.
  */
-export abstract class Command implements Disposable {
-    /** Creates a new `Command` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: CommandAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Command {
+    /** The stateless native bridge configuration resolved by the `Command` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Command` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Command` API client bound to the stateless native bridge. */
+    protected static get api(): CommandAPI {
+        throw new Error('osbClient `Command` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -34,7 +27,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list aligned to the beat grid and value step
      */
-    async alignCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static async alignCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
      * Snap command times to a beat grid and quantize scalar values to a step.
      *
@@ -43,7 +36,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list aligned to the beat grid and value step
      */
-    async alignCommands(commands: StoryboardCommand[], beat: number | null): Promise<StoryboardCommand[]>;
+    static async alignCommands(commands: StoryboardCommand[], beat: number | null): Promise<StoryboardCommand[]>;
     /**
      * Snap command times to a beat grid and quantize scalar values to a step.
      *
@@ -53,7 +46,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list aligned to the beat grid and value step
      */
-    async alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null): Promise<StoryboardCommand[]>;
+    static async alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null): Promise<StoryboardCommand[]>;
     /**
      * Snap command times to a beat grid and quantize scalar values to a step.
      *
@@ -64,7 +57,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list aligned to the beat grid and value step
      */
-    async alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null, subdivision: number | null): Promise<StoryboardCommand[]>;
+    static async alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null, subdivision: number | null): Promise<StoryboardCommand[]>;
     /**
      * Snap command times to a beat grid and quantize scalar values to a step.
      *
@@ -76,7 +69,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list aligned to the beat grid and value step
      */
-    async alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null, subdivision: number | null, valueStep: number | null): Promise<StoryboardCommand[]>;
+    static async alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null, subdivision: number | null, valueStep: number | null): Promise<StoryboardCommand[]>;
     /**
      * Snap command times to a beat grid and quantize scalar values to a step.
      *
@@ -84,7 +77,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list aligned to the beat grid and value step
      */
-    async alignCommands(options: CommandAlignCommandsOptions): Promise<StoryboardCommand[]>;
+    static async alignCommands(options: CommandAlignCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Snap command times to a beat grid and quantize scalar values to a step.
      *
@@ -92,7 +85,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list aligned to the beat grid and value step
      */
-    async alignCommands(optionsOrCommands?: CommandAlignCommandsOptions | StoryboardCommand[], beat?: number | null, offset?: number | null, subdivision?: number | null, valueStep?: number | null): Promise<StoryboardCommand[]> {
+    static async alignCommands(optionsOrCommands?: CommandAlignCommandsOptions | StoryboardCommand[], beat?: number | null, offset?: number | null, subdivision?: number | null, valueStep?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandAlignCommandsOptions = isCommandAlignCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, beat: beat, offset: offset, subdivision: subdivision, valueStep: valueStep } as CommandAlignCommandsOptions);
@@ -111,7 +104,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list re-eased with the cubic-bezier curve
      */
-    async applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, x2: number, y1: number, y2: number): Promise<StoryboardCommand[]>;
+    static async applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, x2: number, y1: number, y2: number): Promise<StoryboardCommand[]>;
     /**
      * Re-ease command spans using a cubic-bezier control curve.
      *
@@ -125,7 +118,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list re-eased with the cubic-bezier curve
      */
-    async applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, x2: number, y1: number, y2: number, samples: number | null): Promise<StoryboardCommand[]>;
+    static async applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, x2: number, y1: number, y2: number, samples: number | null): Promise<StoryboardCommand[]>;
     /**
      * Re-ease command spans using a cubic-bezier control curve.
      *
@@ -133,7 +126,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list re-eased with the cubic-bezier curve
      */
-    async applyBezier(options: CommandApplyBezierOptions): Promise<StoryboardCommand[]>;
+    static async applyBezier(options: CommandApplyBezierOptions): Promise<StoryboardCommand[]>;
     /**
      * Re-ease command spans using a cubic-bezier control curve.
      *
@@ -141,7 +134,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list re-eased with the cubic-bezier curve
      */
-    async applyBezier(optionsOrCommands?: CommandApplyBezierOptions | StoryboardCommand[], kind?: StoryboardCommandKind, x1?: number, x2?: number, y1?: number, y2?: number, samples?: number | null): Promise<StoryboardCommand[]> {
+    static async applyBezier(optionsOrCommands?: CommandApplyBezierOptions | StoryboardCommand[], kind?: StoryboardCommandKind, x1?: number, x2?: number, y1?: number, y2?: number, samples?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandApplyBezierOptions = isCommandApplyBezierOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, kind: kind, x1: x1, x2: x2, y1: y1, y2: y2, samples: samples } as CommandApplyBezierOptions);
@@ -157,7 +150,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list re-eased across the requested spans
      */
-    async applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind): Promise<StoryboardCommand[]>;
+    static async applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind): Promise<StoryboardCommand[]>;
     /**
      * Re-ease command spans using the requested easing function.
      *
@@ -168,7 +161,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list re-eased across the requested spans
      */
-    async applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind, samples: number | null): Promise<StoryboardCommand[]>;
+    static async applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind, samples: number | null): Promise<StoryboardCommand[]>;
     /**
      * Re-ease command spans using the requested easing function.
      *
@@ -176,7 +169,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list re-eased across the requested spans
      */
-    async applyEasing(options: CommandApplyEasingOptions): Promise<StoryboardCommand[]>;
+    static async applyEasing(options: CommandApplyEasingOptions): Promise<StoryboardCommand[]>;
     /**
      * Re-ease command spans using the requested easing function.
      *
@@ -184,7 +177,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list re-eased across the requested spans
      */
-    async applyEasing(optionsOrCommands?: CommandApplyEasingOptions | StoryboardCommand[], easing?: Easing, kind?: StoryboardCommandKind, samples?: number | null): Promise<StoryboardCommand[]> {
+    static async applyEasing(optionsOrCommands?: CommandApplyEasingOptions | StoryboardCommand[], easing?: Easing, kind?: StoryboardCommandKind, samples?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandApplyEasingOptions = isCommandApplyEasingOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, easing: easing, kind: kind, samples: samples } as CommandApplyEasingOptions);
@@ -198,7 +191,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The transformed command list
      */
-    async call(name: string): Promise<StoryboardCommand[]>;
+    static async call(name: string): Promise<StoryboardCommand[]>;
     /**
      * Dispatch a raw storyboard command helper by name.
      *
@@ -207,7 +200,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The transformed command list
      */
-    async call(name: string, input: unknown): Promise<StoryboardCommand[]>;
+    static async call(name: string, input: unknown): Promise<StoryboardCommand[]>;
     /**
      * Dispatch a raw storyboard command helper by name.
      *
@@ -215,7 +208,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The transformed command list
      */
-    async call(options: HelperOptions): Promise<StoryboardCommand[]>;
+    static async call(options: HelperOptions): Promise<StoryboardCommand[]>;
     /**
      * Dispatch a raw storyboard command helper by name.
      *
@@ -223,7 +216,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The transformed command list
      */
-    async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<StoryboardCommand[]> {
+    static async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<StoryboardCommand[]> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
@@ -237,7 +230,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with duplicated copies appended
      */
-    async duplicateCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static async duplicateCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
@@ -246,7 +239,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with duplicated copies appended
      */
-    async duplicateCommands(commands: StoryboardCommand[], count: number | null): Promise<StoryboardCommand[]>;
+    static async duplicateCommands(commands: StoryboardCommand[], count: number | null): Promise<StoryboardCommand[]>;
     /**
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
@@ -256,7 +249,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with duplicated copies appended
      */
-    async duplicateCommands(commands: StoryboardCommand[], count: number | null, offset: number | null): Promise<StoryboardCommand[]>;
+    static async duplicateCommands(commands: StoryboardCommand[], count: number | null, offset: number | null): Promise<StoryboardCommand[]>;
     /**
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
@@ -264,7 +257,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with duplicated copies appended
      */
-    async duplicateCommands(options: CommandDuplicateCommandsOptions): Promise<StoryboardCommand[]>;
+    static async duplicateCommands(options: CommandDuplicateCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Clone a command set several times, shifting each copy by an offset in milliseconds.
      *
@@ -272,7 +265,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with duplicated copies appended
      */
-    async duplicateCommands(optionsOrCommands?: CommandDuplicateCommandsOptions | StoryboardCommand[], count?: number | null, offset?: number | null): Promise<StoryboardCommand[]> {
+    static async duplicateCommands(optionsOrCommands?: CommandDuplicateCommandsOptions | StoryboardCommand[], count?: number | null, offset?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandDuplicateCommandsOptions = isCommandDuplicateCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, count: count, offset: offset } as CommandDuplicateCommandsOptions);
@@ -286,7 +279,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list after filtering matches
      */
-    async filterCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static async filterCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
      * Keep only commands matching the kind or time range.
      *
@@ -295,7 +288,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list after filtering matches
      */
-    async filterCommands(commands: StoryboardCommand[], end: number | null): Promise<StoryboardCommand[]>;
+    static async filterCommands(commands: StoryboardCommand[], end: number | null): Promise<StoryboardCommand[]>;
     /**
      * Keep only commands matching the kind or time range.
      *
@@ -305,7 +298,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list after filtering matches
      */
-    async filterCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
+    static async filterCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
     /**
      * Keep only commands matching the kind or time range.
      *
@@ -316,7 +309,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list after filtering matches
      */
-    async filterCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): Promise<StoryboardCommand[]>;
+    static async filterCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): Promise<StoryboardCommand[]>;
     /**
      * Keep only commands matching the kind or time range.
      *
@@ -324,7 +317,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list after filtering matches
      */
-    async filterCommands(options: CommandFilterCommandsOptions): Promise<StoryboardCommand[]>;
+    static async filterCommands(options: CommandFilterCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Keep only commands matching the kind or time range.
      *
@@ -332,7 +325,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list after filtering matches
      */
-    async filterCommands(optionsOrCommands?: CommandFilterCommandsOptions | StoryboardCommand[], end?: number | null, kind?: StoryboardCommandKind | null, start?: number | null): Promise<StoryboardCommand[]> {
+    static async filterCommands(optionsOrCommands?: CommandFilterCommandsOptions | StoryboardCommand[], end?: number | null, kind?: StoryboardCommandKind | null, start?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandFilterCommandsOptions = isCommandFilterCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, end: end, kind: kind, start: start } as CommandFilterCommandsOptions);
@@ -346,7 +339,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands flattened to a constant value or mode
      */
-    async flattenCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static async flattenCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
@@ -355,7 +348,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands flattened to a constant value or mode
      */
-    async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
+    static async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
@@ -365,7 +358,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands flattened to a constant value or mode
      */
-    async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null): Promise<StoryboardCommand[]>;
+    static async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null): Promise<StoryboardCommand[]>;
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
@@ -376,7 +369,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands flattened to a constant value or mode
      */
-    async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null, value: number | null): Promise<StoryboardCommand[]>;
+    static async flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null, value: number | null): Promise<StoryboardCommand[]>;
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
@@ -384,7 +377,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands flattened to a constant value or mode
      */
-    async flattenCommands(options: CommandFlattenCommandsOptions): Promise<StoryboardCommand[]>;
+    static async flattenCommands(options: CommandFlattenCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Collapse commands to a single constant span using the chosen flatten mode.
      *
@@ -392,7 +385,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands flattened to a constant value or mode
      */
-    async flattenCommands(optionsOrCommands?: CommandFlattenCommandsOptions | StoryboardCommand[], kind?: StoryboardCommandKind | null, mode?: string | null, value?: number | null): Promise<StoryboardCommand[]> {
+    static async flattenCommands(optionsOrCommands?: CommandFlattenCommandsOptions | StoryboardCommand[], kind?: StoryboardCommandKind | null, mode?: string | null, value?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandFlattenCommandsOptions = isCommandFlattenCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, kind: kind, mode: mode, value: value } as CommandFlattenCommandsOptions);
@@ -406,7 +399,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with scalar values mapped
      */
-    async mapCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static async mapCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
      * Map scalar command values through a scale and offset transform.
      *
@@ -415,7 +408,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with scalar values mapped
      */
-    async mapCommands(commands: StoryboardCommand[], valueOffset: number | null): Promise<StoryboardCommand[]>;
+    static async mapCommands(commands: StoryboardCommand[], valueOffset: number | null): Promise<StoryboardCommand[]>;
     /**
      * Map scalar command values through a scale and offset transform.
      *
@@ -425,7 +418,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with scalar values mapped
      */
-    async mapCommands(commands: StoryboardCommand[], valueOffset: number | null, valueScale: number | null): Promise<StoryboardCommand[]>;
+    static async mapCommands(commands: StoryboardCommand[], valueOffset: number | null, valueScale: number | null): Promise<StoryboardCommand[]>;
     /**
      * Map scalar command values through a scale and offset transform.
      *
@@ -433,7 +426,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with scalar values mapped
      */
-    async mapCommands(options: CommandMapCommandsOptions): Promise<StoryboardCommand[]>;
+    static async mapCommands(options: CommandMapCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Map scalar command values through a scale and offset transform.
      *
@@ -441,7 +434,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with scalar values mapped
      */
-    async mapCommands(optionsOrCommands?: CommandMapCommandsOptions | StoryboardCommand[], valueOffset?: number | null, valueScale?: number | null): Promise<StoryboardCommand[]> {
+    static async mapCommands(optionsOrCommands?: CommandMapCommandsOptions | StoryboardCommand[], valueOffset?: number | null, valueScale?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandMapCommandsOptions = isCommandMapCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, valueOffset: valueOffset, valueScale: valueScale } as CommandMapCommandsOptions);
@@ -455,7 +448,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with adjacent compatible commands merged
      */
-    async mergeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static async mergeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
      * Merge adjacent continuous commands of the same kind within a tolerance.
      *
@@ -464,7 +457,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with adjacent compatible commands merged
      */
-    async mergeCommands(commands: StoryboardCommand[], tolerance: number | null): Promise<StoryboardCommand[]>;
+    static async mergeCommands(commands: StoryboardCommand[], tolerance: number | null): Promise<StoryboardCommand[]>;
     /**
      * Merge adjacent continuous commands of the same kind within a tolerance.
      *
@@ -472,7 +465,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with adjacent compatible commands merged
      */
-    async mergeCommands(options: CommandMergeCommandsOptions): Promise<StoryboardCommand[]>;
+    static async mergeCommands(options: CommandMergeCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Merge adjacent continuous commands of the same kind within a tolerance.
      *
@@ -480,7 +473,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with adjacent compatible commands merged
      */
-    async mergeCommands(optionsOrCommands?: CommandMergeCommandsOptions | StoryboardCommand[], tolerance?: number | null): Promise<StoryboardCommand[]> {
+    static async mergeCommands(optionsOrCommands?: CommandMergeCommandsOptions | StoryboardCommand[], tolerance?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandMergeCommandsOptions = isCommandMergeCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, tolerance: tolerance } as CommandMergeCommandsOptions);
@@ -494,7 +487,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list quantized in time and value
      */
-    async quantizeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static async quantizeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
      * Round command times and scalar values to the requested steps.
      *
@@ -503,7 +496,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list quantized in time and value
      */
-    async quantizeCommands(commands: StoryboardCommand[], timeStep: number | null): Promise<StoryboardCommand[]>;
+    static async quantizeCommands(commands: StoryboardCommand[], timeStep: number | null): Promise<StoryboardCommand[]>;
     /**
      * Round command times and scalar values to the requested steps.
      *
@@ -513,7 +506,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list quantized in time and value
      */
-    async quantizeCommands(commands: StoryboardCommand[], timeStep: number | null, valueStep: number | null): Promise<StoryboardCommand[]>;
+    static async quantizeCommands(commands: StoryboardCommand[], timeStep: number | null, valueStep: number | null): Promise<StoryboardCommand[]>;
     /**
      * Round command times and scalar values to the requested steps.
      *
@@ -521,7 +514,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list quantized in time and value
      */
-    async quantizeCommands(options: CommandQuantizeCommandsOptions): Promise<StoryboardCommand[]>;
+    static async quantizeCommands(options: CommandQuantizeCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Round command times and scalar values to the requested steps.
      *
@@ -529,7 +522,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list quantized in time and value
      */
-    async quantizeCommands(optionsOrCommands?: CommandQuantizeCommandsOptions | StoryboardCommand[], timeStep?: number | null, valueStep?: number | null): Promise<StoryboardCommand[]> {
+    static async quantizeCommands(optionsOrCommands?: CommandQuantizeCommandsOptions | StoryboardCommand[], timeStep?: number | null, valueStep?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandQuantizeCommandsOptions = isCommandQuantizeCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, timeStep: timeStep, valueStep: valueStep } as CommandQuantizeCommandsOptions);
@@ -543,7 +536,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with seeded value jitter applied
      */
-    async randomizeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static async randomizeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
      * Add seeded jitter to command endpoint values within a range.
      *
@@ -552,7 +545,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with seeded value jitter applied
      */
-    async randomizeCommands(commands: StoryboardCommand[], max: number | null): Promise<StoryboardCommand[]>;
+    static async randomizeCommands(commands: StoryboardCommand[], max: number | null): Promise<StoryboardCommand[]>;
     /**
      * Add seeded jitter to command endpoint values within a range.
      *
@@ -562,7 +555,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with seeded value jitter applied
      */
-    async randomizeCommands(commands: StoryboardCommand[], max: number | null, min: number | null): Promise<StoryboardCommand[]>;
+    static async randomizeCommands(commands: StoryboardCommand[], max: number | null, min: number | null): Promise<StoryboardCommand[]>;
     /**
      * Add seeded jitter to command endpoint values within a range.
      *
@@ -573,7 +566,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with seeded value jitter applied
      */
-    async randomizeCommands(commands: StoryboardCommand[], max: number | null, min: number | null, seed: number | null): Promise<StoryboardCommand[]>;
+    static async randomizeCommands(commands: StoryboardCommand[], max: number | null, min: number | null, seed: number | null): Promise<StoryboardCommand[]>;
     /**
      * Add seeded jitter to command endpoint values within a range.
      *
@@ -581,7 +574,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with seeded value jitter applied
      */
-    async randomizeCommands(options: CommandRandomizeCommandsOptions): Promise<StoryboardCommand[]>;
+    static async randomizeCommands(options: CommandRandomizeCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Add seeded jitter to command endpoint values within a range.
      *
@@ -589,7 +582,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with seeded value jitter applied
      */
-    async randomizeCommands(optionsOrCommands?: CommandRandomizeCommandsOptions | StoryboardCommand[], max?: number | null, min?: number | null, seed?: number | null): Promise<StoryboardCommand[]> {
+    static async randomizeCommands(optionsOrCommands?: CommandRandomizeCommandsOptions | StoryboardCommand[], max?: number | null, min?: number | null, seed?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandRandomizeCommandsOptions = isCommandRandomizeCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, max: max, min: min, seed: seed } as CommandRandomizeCommandsOptions);
@@ -603,7 +596,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with matching commands removed
      */
-    async removeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static async removeCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
      * Remove commands matching the kind or time range.
      *
@@ -612,7 +605,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with matching commands removed
      */
-    async removeCommands(commands: StoryboardCommand[], end: number | null): Promise<StoryboardCommand[]>;
+    static async removeCommands(commands: StoryboardCommand[], end: number | null): Promise<StoryboardCommand[]>;
     /**
      * Remove commands matching the kind or time range.
      *
@@ -622,7 +615,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with matching commands removed
      */
-    async removeCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
+    static async removeCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
     /**
      * Remove commands matching the kind or time range.
      *
@@ -633,7 +626,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with matching commands removed
      */
-    async removeCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): Promise<StoryboardCommand[]>;
+    static async removeCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): Promise<StoryboardCommand[]>;
     /**
      * Remove commands matching the kind or time range.
      *
@@ -641,7 +634,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with matching commands removed
      */
-    async removeCommands(options: CommandRemoveCommandsOptions): Promise<StoryboardCommand[]>;
+    static async removeCommands(options: CommandRemoveCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Remove commands matching the kind or time range.
      *
@@ -649,7 +642,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with matching commands removed
      */
-    async removeCommands(optionsOrCommands?: CommandRemoveCommandsOptions | StoryboardCommand[], end?: number | null, kind?: StoryboardCommandKind | null, start?: number | null): Promise<StoryboardCommand[]> {
+    static async removeCommands(optionsOrCommands?: CommandRemoveCommandsOptions | StoryboardCommand[], end?: number | null, kind?: StoryboardCommandKind | null, start?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandRemoveCommandsOptions = isCommandRemoveCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, end: end, kind: kind, start: start } as CommandRemoveCommandsOptions);
@@ -665,7 +658,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The reversed command list
      */
-    async reverseCommands(commands: StoryboardCommand[], end: number, start: number): Promise<StoryboardCommand[]>;
+    static async reverseCommands(commands: StoryboardCommand[], end: number, start: number): Promise<StoryboardCommand[]>;
     /**
      * Reverse command order and values in time about a span.
      *
@@ -673,7 +666,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The reversed command list
      */
-    async reverseCommands(options: CommandReverseCommandsOptions): Promise<StoryboardCommand[]>;
+    static async reverseCommands(options: CommandReverseCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Reverse command order and values in time about a span.
      *
@@ -681,7 +674,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The reversed command list
      */
-    async reverseCommands(optionsOrCommands?: CommandReverseCommandsOptions | StoryboardCommand[], end?: number, start?: number): Promise<StoryboardCommand[]> {
+    static async reverseCommands(optionsOrCommands?: CommandReverseCommandsOptions | StoryboardCommand[], end?: number, start?: number): Promise<StoryboardCommand[]> {
         const options: CommandReverseCommandsOptions = isCommandReverseCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, end: end, start: start } as CommandReverseCommandsOptions);
@@ -696,7 +689,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands with times scaled around the anchor
      */
-    async scaleCommands(commands: StoryboardCommand[], factor: number): Promise<StoryboardCommand[]>;
+    static async scaleCommands(commands: StoryboardCommand[], factor: number): Promise<StoryboardCommand[]>;
     /**
      * Scale command times about an anchor by a factor.
      *
@@ -706,7 +699,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands with times scaled around the anchor
      */
-    async scaleCommands(commands: StoryboardCommand[], factor: number, anchor: number | null): Promise<StoryboardCommand[]>;
+    static async scaleCommands(commands: StoryboardCommand[], factor: number, anchor: number | null): Promise<StoryboardCommand[]>;
     /**
      * Scale command times about an anchor by a factor.
      *
@@ -714,7 +707,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands with times scaled around the anchor
      */
-    async scaleCommands(options: CommandScaleCommandsOptions): Promise<StoryboardCommand[]>;
+    static async scaleCommands(options: CommandScaleCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Scale command times about an anchor by a factor.
      *
@@ -722,7 +715,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands with times scaled around the anchor
      */
-    async scaleCommands(optionsOrCommands?: CommandScaleCommandsOptions | StoryboardCommand[], factor?: number, anchor?: number | null): Promise<StoryboardCommand[]> {
+    static async scaleCommands(optionsOrCommands?: CommandScaleCommandsOptions | StoryboardCommand[], factor?: number, anchor?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandScaleCommandsOptions = isCommandScaleCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, factor: factor, anchor: anchor } as CommandScaleCommandsOptions);
@@ -736,7 +729,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands matching the kind and time filter
      */
-    async selectCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static async selectCommands(commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
      * Select commands matching a kind and/or time range without mutating the input.
      *
@@ -745,7 +738,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands matching the kind and time filter
      */
-    async selectCommands(commands: StoryboardCommand[], end: number | null): Promise<StoryboardCommand[]>;
+    static async selectCommands(commands: StoryboardCommand[], end: number | null): Promise<StoryboardCommand[]>;
     /**
      * Select commands matching a kind and/or time range without mutating the input.
      *
@@ -755,7 +748,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands matching the kind and time filter
      */
-    async selectCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
+    static async selectCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): Promise<StoryboardCommand[]>;
     /**
      * Select commands matching a kind and/or time range without mutating the input.
      *
@@ -766,7 +759,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands matching the kind and time filter
      */
-    async selectCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): Promise<StoryboardCommand[]>;
+    static async selectCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): Promise<StoryboardCommand[]>;
     /**
      * Select commands matching a kind and/or time range without mutating the input.
      *
@@ -774,7 +767,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands matching the kind and time filter
      */
-    async selectCommands(options: CommandSelectCommandsOptions): Promise<StoryboardCommand[]>;
+    static async selectCommands(options: CommandSelectCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Select commands matching a kind and/or time range without mutating the input.
      *
@@ -782,7 +775,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands matching the kind and time filter
      */
-    async selectCommands(optionsOrCommands?: CommandSelectCommandsOptions | StoryboardCommand[], end?: number | null, kind?: StoryboardCommandKind | null, start?: number | null): Promise<StoryboardCommand[]> {
+    static async selectCommands(optionsOrCommands?: CommandSelectCommandsOptions | StoryboardCommand[], end?: number | null, kind?: StoryboardCommandKind | null, start?: number | null): Promise<StoryboardCommand[]> {
         const options: CommandSelectCommandsOptions = isCommandSelectCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, end: end, kind: kind, start: start } as CommandSelectCommandsOptions);
@@ -797,7 +790,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with the easing updated
      */
-    async setEasing(commands: StoryboardCommand[], easing: Easing): Promise<StoryboardCommand[]>;
+    static async setEasing(commands: StoryboardCommand[], easing: Easing): Promise<StoryboardCommand[]>;
     /**
      * Set the easing function on every command in the set.
      *
@@ -805,7 +798,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with the easing updated
      */
-    async setEasing(options: CommandSetEasingOptions): Promise<StoryboardCommand[]>;
+    static async setEasing(options: CommandSetEasingOptions): Promise<StoryboardCommand[]>;
     /**
      * Set the easing function on every command in the set.
      *
@@ -813,7 +806,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list with the easing updated
      */
-    async setEasing(optionsOrCommands?: CommandSetEasingOptions | StoryboardCommand[], easing?: Easing): Promise<StoryboardCommand[]> {
+    static async setEasing(optionsOrCommands?: CommandSetEasingOptions | StoryboardCommand[], easing?: Easing): Promise<StoryboardCommand[]> {
         const options: CommandSetEasingOptions = isCommandSetEasingOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, easing: easing } as CommandSetEasingOptions);
@@ -828,7 +821,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands with start and end times shifted
      */
-    async shiftCommands(commands: StoryboardCommand[], delta: number): Promise<StoryboardCommand[]>;
+    static async shiftCommands(commands: StoryboardCommand[], delta: number): Promise<StoryboardCommand[]>;
     /**
      * Shift every command's start and end time by a delta in milliseconds.
      *
@@ -836,7 +829,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands with start and end times shifted
      */
-    async shiftCommands(options: CommandShiftCommandsOptions): Promise<StoryboardCommand[]>;
+    static async shiftCommands(options: CommandShiftCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Shift every command's start and end time by a delta in milliseconds.
      *
@@ -844,7 +837,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The commands with start and end times shifted
      */
-    async shiftCommands(optionsOrCommands?: CommandShiftCommandsOptions | StoryboardCommand[], delta?: number): Promise<StoryboardCommand[]> {
+    static async shiftCommands(optionsOrCommands?: CommandShiftCommandsOptions | StoryboardCommand[], delta?: number): Promise<StoryboardCommand[]> {
         const options: CommandShiftCommandsOptions = isCommandShiftCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, delta: delta } as CommandShiftCommandsOptions);
@@ -859,7 +852,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list split at the requested time
      */
-    async splitCommands(at: number, commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
+    static async splitCommands(at: number, commands: StoryboardCommand[]): Promise<StoryboardCommand[]>;
     /**
      * Split commands spanning a time into two linear pieces.
      *
@@ -867,7 +860,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list split at the requested time
      */
-    async splitCommands(options: CommandSplitCommandsOptions): Promise<StoryboardCommand[]>;
+    static async splitCommands(options: CommandSplitCommandsOptions): Promise<StoryboardCommand[]>;
     /**
      * Split commands spanning a time into two linear pieces.
      *
@@ -875,7 +868,7 @@ export abstract class Command implements Disposable {
      *
      * @returns The command list split at the requested time
      */
-    async splitCommands(optionsOrAt?: CommandSplitCommandsOptions | number, commands?: StoryboardCommand[]): Promise<StoryboardCommand[]> {
+    static async splitCommands(optionsOrAt?: CommandSplitCommandsOptions | number, commands?: StoryboardCommand[]): Promise<StoryboardCommand[]> {
         const options: CommandSplitCommandsOptions = isCommandSplitCommandsOptions(optionsOrAt)
             ? optionsOrAt
             : ({ at: optionsOrAt, commands: commands } as CommandSplitCommandsOptions);

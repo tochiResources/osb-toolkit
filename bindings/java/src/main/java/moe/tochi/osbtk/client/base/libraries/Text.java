@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.libraries;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.TextAPI;
 import moe.tochi.osbtk.model.GlyphAtlasInput;
 import moe.tochi.osbtk.model.Node3dInput;
@@ -13,59 +14,25 @@ import moe.tochi.osbtk.client.TextLayoutOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Text` base client.
+ * The stateless OsbClient `Text` base client.
  */
-public abstract class Text implements AutoCloseable {
-    private final TextAPI api;
-
+public class Text {
     /**
-     * Creates a Text base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Text API
+     * @return the stateless API client
      */
-    protected Text(TextAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Text` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static TextAPI api() {
+        return new TextAPI(configuration());
     }
 
     /**
@@ -76,7 +43,7 @@ public abstract class Text implements AutoCloseable {
      *
      * @return The laid-out glyphs
      */
-    public moe.tochi.osbtk.model.TextLayoutResult layout(GlyphAtlasInput atlas, String text) throws ApiException {
+    public static moe.tochi.osbtk.model.TextLayoutResult layout(GlyphAtlasInput atlas, String text) throws ApiException {
         return layout(TextLayoutOptions.builder().atlas(atlas).text(text).build());
     }
 
@@ -89,7 +56,7 @@ public abstract class Text implements AutoCloseable {
      *
      * @return The laid-out glyphs
      */
-    public moe.tochi.osbtk.model.TextLayoutResult layout(GlyphAtlasInput atlas, String text, TextOptionsInput layoutOptions) throws ApiException {
+    public static moe.tochi.osbtk.model.TextLayoutResult layout(GlyphAtlasInput atlas, String text, TextOptionsInput layoutOptions) throws ApiException {
         return layout(TextLayoutOptions.builder().atlas(atlas).text(text).layoutOptions(layoutOptions).build());
     }
 
@@ -100,8 +67,8 @@ public abstract class Text implements AutoCloseable {
      *
      * @return The laid-out glyphs
      */
-    public moe.tochi.osbtk.model.TextLayoutResult layout(TextLayoutOptions options) throws ApiException {
-        return api.layout(new TextLayoutRequest()
+    public static moe.tochi.osbtk.model.TextLayoutResult layout(TextLayoutOptions options) throws ApiException {
+        return api().layout(new TextLayoutRequest()
             .atlas(options.atlas)
             .layoutOptions(options.layoutOptions)
             .text(options.text));
@@ -115,7 +82,7 @@ public abstract class Text implements AutoCloseable {
      *
      * @return A text node ready for a scene
      */
-    public moe.tochi.osbtk.model.Node3dInput plane(GlyphAtlasInput atlas, String text) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput plane(GlyphAtlasInput atlas, String text) throws ApiException {
         return plane(TextLayoutOptions.builder().atlas(atlas).text(text).build());
     }
 
@@ -128,7 +95,7 @@ public abstract class Text implements AutoCloseable {
      *
      * @return A text node ready for a scene
      */
-    public moe.tochi.osbtk.model.Node3dInput plane(GlyphAtlasInput atlas, String text, TextOptionsInput layoutOptions) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput plane(GlyphAtlasInput atlas, String text, TextOptionsInput layoutOptions) throws ApiException {
         return plane(TextLayoutOptions.builder().atlas(atlas).text(text).layoutOptions(layoutOptions).build());
     }
 
@@ -139,8 +106,8 @@ public abstract class Text implements AutoCloseable {
      *
      * @return A text node ready for a scene
      */
-    public moe.tochi.osbtk.model.Node3dInput plane(TextLayoutOptions options) throws ApiException {
-        return api.plane(new TextLayoutRequest()
+    public static moe.tochi.osbtk.model.Node3dInput plane(TextLayoutOptions options) throws ApiException {
+        return api().plane(new TextLayoutRequest()
             .atlas(options.atlas)
             .layoutOptions(options.layoutOptions)
             .text(options.text));

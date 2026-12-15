@@ -25,19 +25,15 @@ public final class Image {
         try {
             Path shapeOutput = root.resolve("shape.png");
             Path processedPath = root.resolve("processed.png");
-            var image =
-                    new moe.tochi.osbtk.client.libraries.Image(
-                            Examples.statelessClient());
-            var imageGen =
-                    new moe.tochi.osbtk.client.libraries.ImageGen(
-                            Examples.statelessClient());
+
+
 
             Object results =
                     Examples.attempt(
                             "Image/ImageGen",
                             () -> {
                                 ImageInfo rendered =
-                                        imageGen.renderShapes(
+                                        moe.tochi.osbtk.client.libraries.ImageGen.renderShapes(
                                                 RenderShapesOptions.builder()
                                                         .width(32)
                                                         .height(32)
@@ -69,7 +65,7 @@ public final class Image {
                                                         .supersample(2)
                                                         .build());
                                 ImageInfo processed =
-                                        image.process(
+                                        moe.tochi.osbtk.client.libraries.Image.process(
                                                 ImageProcessOptions.builder()
                                                         .path(shapeOutput.toString())
                                                         .output(processedPath.toString())
@@ -77,9 +73,9 @@ public final class Image {
                                                                 new ImageOptions()
                                                                         .grayscale(true))
                                                         .build());
-                                ImageInfo info = image.info(processedPath.toString());
+                                ImageInfo info = moe.tochi.osbtk.client.libraries.Image.info(processedPath.toString());
                                 var atlas =
-                                        imageGen.packAtlas(
+                                        moe.tochi.osbtk.client.libraries.ImageGen.packAtlas(
                                                 AtlasOptions.builder()
                                                         .maxWidth(64)
                                                         .output(

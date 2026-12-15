@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { CoreAPI } from '../../api/CoreAPI';
 import { Core as CoreBase } from '../base/core/Core';
 
 /**
- * The osbClient `Core` client.
+ * The abstract stateless osbClient `Core` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Core extends CoreBase implements Disposable {
-    /**
-     * Creates a new `Core` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new CoreAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Core extends CoreBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Core` instance.
-     */
-    static instanceOf(value: unknown): value is Core {
-        return value instanceof Core;
+    /** The generated `Core` API client bound to the stateless native bridge. */
+    protected static get api(): CoreAPI {
+        return new CoreAPI(this.configuration);
     }
 }

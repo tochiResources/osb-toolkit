@@ -25,15 +25,15 @@ int main() {
 
                 osbtk::osb_client::Line3dCreateOptions line_options;
                 line_options.texture_path = "sb/line3d.png";
-                const osbtk::sdk::Json line = client.scene3d.create_line(line_options);
+                const osbtk::sdk::Json line = osbtk::osb_client::Scene3d::create_line(line_options);
 
                 osbtk::osb_client::Triangle3dCreateOptions triangle_options;
                 triangle_options.texture_path = "sb/tri3d.png";
-                const osbtk::sdk::Json triangle = client.scene3d.create_triangle(triangle_options);
+                const osbtk::sdk::Json triangle = osbtk::osb_client::Scene3d::create_triangle(triangle_options);
 
                 osbtk::osb_client::Mesh3dCreateOptions mesh_options;
                 mesh_options.name = "mesh3d";
-                const osbtk::sdk::Json mesh = client.scene3d.create_mesh(mesh_options);
+                const osbtk::sdk::Json mesh = osbtk::osb_client::Scene3d::create_mesh(mesh_options);
 
                 const osbtk::sdk::Json camera =
                     examples::raw_call(lib, "Scene3d.createCamera", "{}");
@@ -43,26 +43,26 @@ int main() {
                     "{\"nodes\":[" + examples::json_text(node) + "],\"camera\":" +
                     examples::json_text(camera) + "}";
                 add_sprite.child_json = examples::json_text(sprite);
-                osbtk::sdk::Json scene = client.scene3d.add_child(add_sprite);
+                osbtk::sdk::Json scene = osbtk::osb_client::Scene3d::add_child(add_sprite);
 
                 osbtk::osb_client::Scene3dAddChildOptions add_child;
                 add_child.scene_json = examples::json_text(scene);
                 add_child.child_json = examples::json_text(line);
-                scene = client.scene3d.add_child(add_child);
+                scene = osbtk::osb_client::Scene3d::add_child(add_child);
                 add_child.scene_json = examples::json_text(scene);
                 add_child.child_json = examples::json_text(triangle);
-                scene = client.scene3d.add_child(add_child);
+                scene = osbtk::osb_client::Scene3d::add_child(add_child);
                 add_child.scene_json = examples::json_text(scene);
                 add_child.child_json = examples::json_text(mesh);
-                const osbtk::sdk::Json complete = client.scene3d.add_child(add_child);
+                const osbtk::sdk::Json complete = osbtk::osb_client::Scene3d::add_child(add_child);
 
                 osbtk::osb_client::Scene3dGenerateOptions generate;
                 generate.input_json = examples::json_text(complete);
-                const osbtk::sdk::Json baked = client.scene3d.generate(generate);
+                const osbtk::sdk::Json baked = osbtk::osb_client::Scene3d::generate(generate);
 
                 osbtk::osb_client::Scene3dTimeRangeOptions range_options;
                 range_options.scene_json = examples::json_text(complete);
-                const osbtk::sdk::Json range = client.scene3d.time_range(range_options);
+                const osbtk::sdk::Json range = osbtk::osb_client::Scene3d::time_range(range_options);
 
                 examples::print_field("sprites", static_cast<int>(baked.at("sprites").array().size()));
                 examples::print_field("range", range);

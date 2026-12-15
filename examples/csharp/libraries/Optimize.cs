@@ -24,13 +24,13 @@ public static class Optimize
             deduplicateSprites: false,
             sortSprites: false
         );
-        OptimizeResult optimizedOsb = osb.Optimize.OptimizeOsb(
+        OptimizeResult optimizedOsb = tochiRes.osbTK.Client.Libraries.Optimize.OptimizeOsb(
             new OptimizeOptions { Text = ExampleHelpers.Osb, Options = optimizeOptions }
         );
-        OptimizeOsuResult optimizedOsu = osb.Optimize.OptimizeOsu(
+        OptimizeOsuResult optimizedOsu = tochiRes.osbTK.Client.Libraries.Optimize.OptimizeOsu(
             new OptimizeOsuOptions { Text = ExampleHelpers.Osu }
         );
-        string exportedOsb = osb.Optimize.ExportOsb(
+        string exportedOsb = tochiRes.osbTK.Client.Libraries.Optimize.ExportOsb(
             new ExportOsbOptions
             {
                 Text = ExampleHelpers.Osb,
@@ -38,14 +38,14 @@ public static class Optimize
             }
         );
         StoryboardModel emptyStoryboard = new(layers: new List<StoryboardLayer>());
-        string exportedStoryboard = osb.Optimize.ExportStoryboard(
+        string exportedStoryboard = tochiRes.osbTK.Client.Libraries.Optimize.ExportStoryboard(
             new ExportStoryboardOptions
             {
                 Storyboard = emptyStoryboard,
                 ExportSettings = new ExportSettingsInput(useFloatForMove: true),
             }
         );
-        OptimizeResult optimizedStoryboard = osb.Optimize.OptimizeStoryboard(
+        OptimizeResult optimizedStoryboard = tochiRes.osbTK.Client.Libraries.Optimize.OptimizeStoryboard(
             new OptimizeStoryboardOptions
             {
                 Storyboard = emptyStoryboard,

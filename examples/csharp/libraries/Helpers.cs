@@ -32,13 +32,13 @@ public static class Helpers
                     ["to"] = 100,
                 }
             ),
-            keyframeCall = osb.Keyframe.ScaleKeyframes(
+            keyframeCall = tochiRes.osbTK.Client.Core.Keyframe.ScaleKeyframes(
                 new KeyframeScaleKeyframesOptions { Channel = channel, Factor = 2 }
             ),
-            commandCall = osb.Command.ShiftCommands(
+            commandCall = tochiRes.osbTK.Client.Core.Command.ShiftCommands(
                 new CommandShiftCommandsOptions { Commands = commands, Delta = 50 }
             ),
-            colorCall = osb.Color.Lighten(
+            colorCall = tochiRes.osbTK.Client.Core.Color.Lighten(
                 new ColorLightenOptions { Color = ExampleHelpers.Rgb, Amount = 0.2 }
             ),
             originCall = osb.Helpers.ResolveAnchor(
@@ -47,7 +47,7 @@ public static class Helpers
                 100,
                 100
             ),
-            easingCall = osb.EasingHelpers.StretchEasing(
+            easingCall = tochiRes.osbTK.Client.Core.Easing.StretchEasing(
                 new EasingStretchEasingOptions
                 {
                     Easing = EasingValue.InQuad,
@@ -76,7 +76,7 @@ public static class Helpers
 
         var helperService = new
         {
-            call = osb.HelpersClient.Call(
+            call = tochiRes.osbTK.Client.Runtime.Helpers.Call(
                 new HelperOptions
                 {
                     Name = "easing.stretchEasing",
@@ -89,7 +89,7 @@ public static class Helpers
                     },
                 }
             ),
-            commands = osb.HelpersClient.Commands(
+            commands = tochiRes.osbTK.Client.Runtime.Helpers.Commands(
                 new HelperOptions
                 {
                     Name = "command.shiftCommands",
@@ -100,7 +100,7 @@ public static class Helpers
                     },
                 }
             ),
-            keyframes = osb.HelpersClient.Keyframes(
+            keyframes = tochiRes.osbTK.Client.Runtime.Helpers.Keyframes(
                 new HelperOptions
                 {
                     Name = "keyframe.scaleKeyframes",

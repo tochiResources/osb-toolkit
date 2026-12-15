@@ -19,29 +19,29 @@ public static class Keyframe
         Channel2d channel = ExampleHelpers.Channel();
         var results = new
         {
-            align = osb.Keyframe.AlignKeyframes(
+            align = tochiRes.osbTK.Client.Core.Keyframe.AlignKeyframes(
                 new KeyframeAlignKeyframesOptions { Channel = channel, Beat = 250 }
             ),
-            ease = osb.Keyframe.EaseKeyframes(
+            ease = tochiRes.osbTK.Client.Core.Keyframe.EaseKeyframes(
                 new KeyframeEaseKeyframesOptions { Channel = channel, Easing = EasingValue.OutQuad }
             ),
-            flatten = osb.Keyframe.Flatten(
+            flatten = tochiRes.osbTK.Client.Core.Keyframe.Flatten(
                 new KeyframeFlattenOptions { Channel = channel, Mode = "mean" }
             ),
-            loop = osb.Keyframe.LoopKeyframes(
+            loop = tochiRes.osbTK.Client.Core.Keyframe.LoopKeyframes(
                 new KeyframeLoopKeyframesOptions { Channel = channel, Count = 2 }
             ),
-            merge = osb.Keyframe.MergeKeyframes(
+            merge = tochiRes.osbTK.Client.Core.Keyframe.MergeKeyframes(
                 new KeyframeMergeKeyframesOptions { Channel = channel, Other = channel }
             ),
-            mirror = osb.Keyframe.Mirror(new KeyframeMirrorOptions { Channel = channel, Pivot = 100 }),
-            offset = osb.Keyframe.OffsetKeyframes(
+            mirror = tochiRes.osbTK.Client.Core.Keyframe.Mirror(new KeyframeMirrorOptions { Channel = channel, Pivot = 100 }),
+            offset = tochiRes.osbTK.Client.Core.Keyframe.OffsetKeyframes(
                 new KeyframeOffsetKeyframesOptions { Channel = channel, Delta = 10 }
             ),
-            pulse = osb.Keyframe.Pulse(
+            pulse = tochiRes.osbTK.Client.Core.Keyframe.Pulse(
                 new KeyframePulseOptions { Amplitude = 10, Frequency = 2 }
             ),
-            randomize = osb.Keyframe.Randomize(
+            randomize = tochiRes.osbTK.Client.Core.Keyframe.Randomize(
                 new KeyframeRandomizeOptions
                 {
                     Channel = channel,
@@ -50,25 +50,25 @@ public static class Keyframe
                     Max = 10.0,
                 }
             ),
-            repeat = osb.Keyframe.RepeatKeyframes(
+            repeat = tochiRes.osbTK.Client.Core.Keyframe.RepeatKeyframes(
                 new KeyframeRepeatKeyframesOptions { Channel = channel, Count = 2 }
             ),
-            resample = osb.Keyframe.ResampleKeyframes(
+            resample = tochiRes.osbTK.Client.Core.Keyframe.ResampleKeyframes(
                 new KeyframeResampleKeyframesOptions { Channel = channel, Count = 5 }
             ),
-            reverse = osb.Keyframe.ReverseKeyframes(new KeyframeReverseKeyframesOptions { Channel = channel }),
-            scale = osb.Keyframe.ScaleKeyframes(
+            reverse = tochiRes.osbTK.Client.Core.Keyframe.ReverseKeyframes(new KeyframeReverseKeyframesOptions { Channel = channel }),
+            scale = tochiRes.osbTK.Client.Core.Keyframe.ScaleKeyframes(
                 new KeyframeScaleKeyframesOptions { Channel = channel, Factor = 2 }
             ),
-            scatter = osb.Keyframe.Scatter(new KeyframeScatterOptions { Seed = 1, Count = 5 }),
-            simplify = osb.Keyframe.SimplifyKeyframes(
+            scatter = tochiRes.osbTK.Client.Core.Keyframe.Scatter(new KeyframeScatterOptions { Seed = 1, Count = 5 }),
+            simplify = tochiRes.osbTK.Client.Core.Keyframe.SimplifyKeyframes(
                 new KeyframeSimplifyKeyframesOptions { Channel = channel, Tolerance = 0.5 }
             ),
-            smooth = osb.Keyframe.SmoothKeyframes(
+            smooth = tochiRes.osbTK.Client.Core.Keyframe.SmoothKeyframes(
                 new KeyframeSmoothKeyframesOptions { Channel = channel, Window = 3 }
             ),
-            stagger = osb.Keyframe.Stagger(new KeyframeStaggerOptions { Index = 3, Step = 100 }),
-            call = osb.Keyframe.Call(
+            stagger = tochiRes.osbTK.Client.Core.Keyframe.Stagger(new KeyframeStaggerOptions { Index = 3, Step = 100 }),
+            call = tochiRes.osbTK.Client.Core.Keyframe.Call(
                 "keyframe.scaleKeyframes",
                 new JObject { ["channel"] = JToken.FromObject(channel), ["factor"] = 2 }
             ),

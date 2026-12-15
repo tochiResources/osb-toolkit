@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { BeatmapAPI } from '../../../api/BeatmapAPI';
 import type { Beatmap as BeatmapModel } from '../../../models/Beatmap';
 import type { ControlPoint } from '../../../models/ControlPoint';
@@ -12,23 +11,17 @@ import type { BeatmapTimeOptions, BeatmapValueOptions, DifficultyRangeOptions, T
 import { isDifficultyRangeOptions } from '../../options';
 
 /**
- * The abstract osbClient `Beatmap` base client.
+ * The stateless osbClient `Beatmap` base client.
  */
-export abstract class Beatmap implements Disposable {
-    /** Creates a new `Beatmap` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: BeatmapAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Beatmap {
+    /** The stateless native bridge configuration resolved by the `Beatmap` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Beatmap` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Beatmap` API client bound to the stateless native bridge. */
+    protected static get api(): BeatmapAPI {
+        throw new Error('osbClient `Beatmap` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -36,7 +29,7 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The beat duration at the time
      */
-    async beatDurationAt(options: BeatmapTimeOptions): Promise<number> {
+    static async beatDurationAt(options: BeatmapTimeOptions): Promise<number> {
         return (await this.api.beatDurationAt(options)).value;
     }
 
@@ -45,7 +38,7 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The BPM at the time
      */
-    async bpmAt(options: BeatmapTimeOptions): Promise<number> {
+    static async bpmAt(options: BeatmapTimeOptions): Promise<number> {
         return (await this.api.bpmAt(options)).value;
     }
 
@@ -54,7 +47,7 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The active control point, if any
      */
-    async controlPointAt(options: BeatmapTimeOptions): Promise<OptionalControlPointResult> {
+    static async controlPointAt(options: BeatmapTimeOptions): Promise<OptionalControlPointResult> {
         return this.api.controlPointAt(options);
     }
 
@@ -63,7 +56,7 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The beatmap's control points
      */
-    async controlPoints(options: BeatmapValueOptions): Promise<ControlPointsResult> {
+    static async controlPoints(options: BeatmapValueOptions): Promise<ControlPointsResult> {
         return this.api.controlPoints(options);
     }
 
@@ -77,7 +70,7 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The scaled difficulty value
      */
-    async difficultyRange(difficulty: number, max: number, mid: number, min: number): Promise<number>;
+    static async difficultyRange(difficulty: number, max: number, mid: number, min: number): Promise<number>;
     /**
      * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      *
@@ -85,7 +78,7 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The scaled difficulty value
      */
-    async difficultyRange(options: DifficultyRangeOptions): Promise<number>;
+    static async difficultyRange(options: DifficultyRangeOptions): Promise<number>;
     /**
      * Scale a difficulty setting between min, mid and max across difficulty 0..10.
      *
@@ -93,7 +86,7 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The scaled difficulty value
      */
-    async difficultyRange(optionsOrDifficulty?: DifficultyRangeOptions | number, max?: number, mid?: number, min?: number): Promise<number> {
+    static async difficultyRange(optionsOrDifficulty?: DifficultyRangeOptions | number, max?: number, mid?: number, min?: number): Promise<number> {
         const options: DifficultyRangeOptions = isDifficultyRangeOptions(optionsOrDifficulty)
             ? optionsOrDifficulty
             : ({ difficulty: optionsOrDifficulty, max: max, mid: mid, min: min } as DifficultyRangeOptions);
@@ -105,7 +98,7 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The number of hit objects
      */
-    async hitObjectCount(options: BeatmapValueOptions): Promise<number> {
+    static async hitObjectCount(options: BeatmapValueOptions): Promise<number> {
         return (await this.api.hitObjectCount(options)).value;
     }
 
@@ -114,7 +107,7 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The beatmap's hit objects
      */
-    async hitObjects(options: BeatmapValueOptions): Promise<HitObjectsResult> {
+    static async hitObjects(options: BeatmapValueOptions): Promise<HitObjectsResult> {
         return this.api.hitObjects(options);
     }
 
@@ -123,7 +116,7 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The beatmap model
      */
-    async info(options: BeatmapValueOptions): Promise<BeatmapModel> {
+    static async info(options: BeatmapValueOptions): Promise<BeatmapModel> {
         return this.api.info(options);
     }
 
@@ -132,7 +125,7 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The active red timing point
      */
-    async timingPointAt(options: BeatmapTimeOptions): Promise<ControlPoint> {
+    static async timingPointAt(options: BeatmapTimeOptions): Promise<ControlPoint> {
         return this.api.timingPointAt(options);
     }
 
@@ -141,7 +134,7 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The beatmap's red timing points
      */
-    async timingPoints(options: BeatmapValueOptions): Promise<TimingPointsResult> {
+    static async timingPoints(options: BeatmapValueOptions): Promise<TimingPointsResult> {
         return this.api.timingPoints(options);
     }
 
@@ -150,7 +143,7 @@ export abstract class Beatmap implements Disposable {
      *
      * @returns The timing ticks in the requested range
      */
-    async timingTicks(options: TimingTickOptions): Promise<TimingTicksResult> {
+    static async timingTicks(options: TimingTickOptions): Promise<TimingTicksResult> {
         return this.api.timingTicks(options);
     }
 }

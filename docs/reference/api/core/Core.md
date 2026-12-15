@@ -1,6 +1,8 @@
 # Core
 
-The osbClient `Core` client. Its overloads take positional values from the
+The abstract stateless osbClient `Core` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,8 +13,8 @@ unwrapped into ordinary values.
 Evaluate a named easing function at a normalized time in 0..1.
 
 ```ts
-applyEasing(easing: Easing, t: number): number
-applyEasing(options: ApplyEasingOptions): number
+static applyEasing(easing: Easing, t: number): number
+static applyEasing(options: ApplyEasingOptions): number
 ```
 
 **Options — `ApplyEasingOptions`**
@@ -29,10 +31,10 @@ An easing evaluation request.
 Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
 ```ts
-easingValue(t: number): number
-easingValue(t: number, easing: Easing | null): number
-easingValue(t: number, easing: Easing | null, cubicBezier: CubicBezierEasing | null): number
-easingValue(options: EasingValueOptions): number
+static easingValue(t: number): number
+static easingValue(t: number, easing: Easing | null): number
+static easingValue(t: number, easing: Easing | null, cubicBezier: CubicBezierEasing | null): number
+static easingValue(options: EasingValueOptions): number
 ```
 
 **Options — `EasingValueOptions`**
@@ -50,8 +52,8 @@ A named-or-custom easing evaluation request.
 Return the anchor offset vector for an osu! origin at the given image size.
 
 ```ts
-getOriginVector(origin: OsbOrigin, width: number, height: number): Vector2
-getOriginVector(options: GetOriginVectorOptions): Vector2
+static getOriginVector(origin: OsbOrigin, width: number, height: number): Vector2
+static getOriginVector(options: GetOriginVectorOptions): Vector2
 ```
 
 **Options — `GetOriginVectorOptions`**
@@ -69,8 +71,8 @@ The anchor offset for an origin.
 Check whether a rotated sprite's bounds intersect the screen.
 
 ```ts
-inScreenBounds(position: Vector2, size: Vector2, rotation: number, origin: Vector2): boolean
-inScreenBounds(options: InScreenBoundsOptions): boolean
+static inScreenBounds(position: Vector2, size: Vector2, rotation: number, origin: Vector2): boolean
+static inScreenBounds(options: InScreenBoundsOptions): boolean
 ```
 
 **Options — `InScreenBoundsOptions`**
@@ -90,9 +92,9 @@ storyboard area.
 Evaluate a scalar or vector math operation through the stateless math surface.
 
 ```ts
-math(name: string): MathResult
-math(name: string, args: unknown[]): MathResult
-math(options: MathOptions): MathResult
+static math(name: string): MathResult
+static math(name: string, args: unknown[]): MathResult
+static math(options: MathOptions): MathResult
 ```
 
 **Options — `MathOptions`**
@@ -109,5 +111,5 @@ A stateless math operation: a function name plus its positional arguments.
 Return the native osbTK engine version string.
 
 ```ts
-version(): string
+static version(): string
 ```

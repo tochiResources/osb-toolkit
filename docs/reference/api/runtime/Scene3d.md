@@ -1,6 +1,8 @@
 # Scene3d
 
-The osbClient `Scene3d` client. Its overloads take positional values from the
+The abstract stateless osbClient `Scene3d` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,9 +13,9 @@ unwrapped into ordinary values.
 Select a 3D scene's active camera: the active-command camera with the largest index.
 
 ```ts
-activeCamera(scene: Scene3dInput): ActiveItemResult
-activeCamera(scene: Scene3dInput, time: number | null): ActiveItemResult
-activeCamera(options: Scene3dActiveCameraOptions): ActiveItemResult
+static activeCamera(scene: Scene3dInput): ActiveItemResult
+static activeCamera(scene: Scene3dInput, time: number | null): ActiveItemResult
+static activeCamera(options: Scene3dActiveCameraOptions): ActiveItemResult
 ```
 
 **Options — `Scene3dActiveCameraOptions`**
@@ -30,8 +32,8 @@ Wire request for `Scene3d.activeCamera` with its payload fields.
 Add a 3D camera node to a scene and return the updated scene.
 
 ```ts
-addCamera(camera: Camera3dInput, scene: Scene3dInput): Scene3dInput
-addCamera(options: Scene3dAddCameraOptions): Scene3dInput
+static addCamera(camera: Camera3dInput, scene: Scene3dInput): Scene3dInput
+static addCamera(options: Scene3dAddCameraOptions): Scene3dInput
 ```
 
 **Options — `Scene3dAddCameraOptions`**
@@ -48,8 +50,8 @@ Wire request for `Scene3d.addCamera` with its payload fields.
 Append a child node to a 3D scene and return the updated scene.
 
 ```ts
-addChild(child: Node3dInput, scene: Scene3dInput): Scene3dInput
-addChild(options: Scene3dAddChildOptions): Scene3dInput
+static addChild(child: Node3dInput, scene: Scene3dInput): Scene3dInput
+static addChild(options: Scene3dAddChildOptions): Scene3dInput
 ```
 
 **Options — `Scene3dAddChildOptions`**
@@ -66,8 +68,8 @@ A `Scene3d.addChild` request: append a node to a scene's root list.
 Add a timeline context to a 3D scene and return the updated scene.
 
 ```ts
-addTimeline(scene: Scene3dInput, timeline: TimelineContextInput): Scene3dInput
-addTimeline(options: Scene3dAddTimelineOptions): Scene3dInput
+static addTimeline(scene: Scene3dInput, timeline: TimelineContextInput): Scene3dInput
+static addTimeline(options: Scene3dAddTimelineOptions): Scene3dInput
 ```
 
 **Options — `Scene3dAddTimelineOptions`**
@@ -84,9 +86,9 @@ Wire request for `Scene3d.addTimeline` with its payload fields.
 Create an empty 3D camera value of the requested kind.
 
 ```ts
-createCamera(): Camera3dInput
-createCamera(kind: Camera3dKind | null): Camera3dInput
-createCamera(options: Camera3dCreateOptions): Camera3dInput
+static createCamera(): Camera3dInput
+static createCamera(kind: Camera3dKind | null): Camera3dInput
+static createCamera(options: Camera3dCreateOptions): Camera3dInput
 ```
 
 **Options — `Camera3dCreateOptions`**
@@ -102,11 +104,11 @@ Create an empty 3D camera value of the requested kind.
 Create a 3D line node for a scene with optional thickness and bitmap size.
 
 ```ts
-createLine(texturePath: string): Node3dInput
-createLine(texturePath: string, bitmapSize: number[] | null): Node3dInput
-createLine(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3dInput
-createLine(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3dInput
-createLine(options: Line3dCreateOptions): Node3dInput
+static createLine(texturePath: string): Node3dInput
+static createLine(texturePath: string, bitmapSize: number[] | null): Node3dInput
+static createLine(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3dInput
+static createLine(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3dInput
+static createLine(options: Line3dCreateOptions): Node3dInput
 ```
 
 **Options — `Line3dCreateOptions`**
@@ -125,9 +127,9 @@ Create a 3D line node referencing a line texture with optional origin and bitmap
 Create a 3D mesh node for a scene with optional texture and bitmap size.
 
 ```ts
-createMesh(): Node3dInput
-createMesh(name: string | null): Node3dInput
-createMesh(options: Mesh3dCreateOptions): Node3dInput
+static createMesh(): Node3dInput
+static createMesh(name: string | null): Node3dInput
+static createMesh(options: Mesh3dCreateOptions): Node3dInput
 ```
 
 **Options — `Mesh3dCreateOptions`**
@@ -143,10 +145,10 @@ Create a 3D mesh node with optional name, texture, origin and bitmap size.
 Create an empty 3D group node for a scene with optional layer and name.
 
 ```ts
-createNode(): Node3dInput
-createNode(layer: OsbLayer | null): Node3dInput
-createNode(layer: OsbLayer | null, name: string | null): Node3dInput
-createNode(options: Node3dCreateOptions): Node3dInput
+static createNode(): Node3dInput
+static createNode(layer: OsbLayer | null): Node3dInput
+static createNode(layer: OsbLayer | null, name: string | null): Node3dInput
+static createNode(options: Node3dCreateOptions): Node3dInput
 ```
 
 **Options — `Node3dCreateOptions`**
@@ -163,11 +165,11 @@ A `Node3d.create` request: an empty group node.
 Create a 3D triangle node for a scene with a texture path and optional origin.
 
 ```ts
-createTriangle(texturePath: string): Node3dInput
-createTriangle(texturePath: string, bitmapSize: number[] | null): Node3dInput
-createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3dInput
-createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3dInput
-createTriangle(options: Triangle3dCreateOptions): Node3dInput
+static createTriangle(texturePath: string): Node3dInput
+static createTriangle(texturePath: string, bitmapSize: number[] | null): Node3dInput
+static createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3dInput
+static createTriangle(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3dInput
+static createTriangle(options: Triangle3dCreateOptions): Node3dInput
 ```
 
 **Options — `Triangle3dCreateOptions`**
@@ -186,8 +188,8 @@ Create a 3D triangle node with optional texture, origin and bitmap size.
 Bake a 3D scene into a storyboard model with resolved command spans.
 
 ```ts
-generate(input: Scene3dInput): BakedStoryboard
-generate(options: Scene3dGenerateOptions): BakedStoryboard
+static generate(input: Scene3dInput): BakedStoryboard
+static generate(options: Scene3dGenerateOptions): BakedStoryboard
 ```
 
 **Options — `Scene3dGenerateOptions`**
@@ -203,8 +205,8 @@ A `Scene3d.generate` request: a plain 3D scene.
 Return the 3D scene's keyframed time span.
 
 ```ts
-timeRange(scene: Scene3dInput): Scene3dTimeRangeResult
-timeRange(options: Scene3dTimeRangeOptions): Scene3dTimeRangeResult
+static timeRange(scene: Scene3dInput): Scene3dTimeRangeResult
+static timeRange(options: Scene3dTimeRangeOptions): Scene3dTimeRangeResult
 ```
 
 **Options — `Scene3dTimeRangeOptions`**

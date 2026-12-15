@@ -1,6 +1,8 @@
 # Timeline
 
-The osbClient `Timeline` client. Its overloads take positional values from the
+The abstract stateless osbClient `Timeline` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,9 +13,9 @@ unwrapped into ordinary values.
 Add a keyframe channel clip to a timeline at a start time.
 
 ```ts
-add(channel: Channel2d, timeline: TimelineTree): TimelineTree
-add(channel: Channel2d, timeline: TimelineTree, start: number | null): TimelineTree
-add(options: TimelineAddOptions): TimelineTree
+static add(channel: Channel2d, timeline: TimelineTree): TimelineTree
+static add(channel: Channel2d, timeline: TimelineTree, start: number | null): TimelineTree
+static add(options: TimelineAddOptions): TimelineTree
 ```
 
 **Options — `TimelineAddOptions`**
@@ -31,8 +33,8 @@ Add a keyframe channel clip to a timeline at a start time.
 Return every clip in a timeline tree in shared time coordinates.
 
 ```ts
-allClips(timeline: TimelineTree): TimelineClipItem[]
-allClips(options: TimelineAllClipsOptions): TimelineClipItem[]
+static allClips(timeline: TimelineTree): TimelineClipItem[]
+static allClips(options: TimelineAllClipsOptions): TimelineClipItem[]
 ```
 
 **Options — `TimelineAllClipsOptions`**
@@ -48,9 +50,9 @@ Return every clip in a timeline tree in shared time coordinates.
 Dispatch a raw timeline helper by name.
 
 ```ts
-call(name: string): unknown
-call(name: string, input: unknown): unknown
-call(options: HelperOptions): unknown
+static call(name: string): unknown
+static call(name: string, input: unknown): unknown
+static call(options: HelperOptions): unknown
 ```
 
 **Options — `HelperOptions`**
@@ -67,8 +69,8 @@ A motion-graphics helper call: a helper `name` plus its input.
 Return the number of direct child timelines.
 
 ```ts
-childCount(timeline: TimelineTree): number
-childCount(options: TimelineChildCountOptions): number
+static childCount(timeline: TimelineTree): number
+static childCount(options: TimelineChildCountOptions): number
 ```
 
 **Options — `TimelineChildCountOptions`**
@@ -84,8 +86,8 @@ Return the number of direct child timelines.
 Return the total number of clips across a timeline tree.
 
 ```ts
-clipCount(timeline: TimelineTree): number
-clipCount(options: TimelineClipCountOptions): number
+static clipCount(timeline: TimelineTree): number
+static clipCount(options: TimelineClipCountOptions): number
 ```
 
 **Options — `TimelineClipCountOptions`**
@@ -101,8 +103,8 @@ Return the total number of clips across a timeline tree.
 Return a timeline tree's latest clip end time.
 
 ```ts
-duration(timeline: TimelineTree): number
-duration(options: TimelineDurationOptions): number
+static duration(timeline: TimelineTree): number
+static duration(options: TimelineDurationOptions): number
 ```
 
 **Options — `TimelineDurationOptions`**
@@ -118,8 +120,8 @@ Return a timeline tree's latest clip end time.
 Flatten a timeline tree and resolve every clip to absolute time.
 
 ```ts
-flush(timeline: TimelineTree): TimelineTree
-flush(options: TimelineFlushOptions): TimelineTree
+static flush(timeline: TimelineTree): TimelineTree
+static flush(options: TimelineFlushOptions): TimelineTree
 ```
 
 **Options — `TimelineFlushOptions`**
@@ -135,9 +137,9 @@ Flatten a timeline tree and resolve every clip to absolute time.
 Add a child timeline group and return the updated timeline.
 
 ```ts
-group(timeline: TimelineTree): TimelineTree
-group(timeline: TimelineTree, child: TimelineTree | null): TimelineTree
-group(options: TimelineGroupOptions): TimelineTree
+static group(timeline: TimelineTree): TimelineTree
+static group(timeline: TimelineTree, child: TimelineTree | null): TimelineTree
+static group(options: TimelineGroupOptions): TimelineTree
 ```
 
 **Options — `TimelineGroupOptions`**
@@ -154,8 +156,8 @@ Add a child timeline group and return the updated timeline.
 Overlay another timeline's clips and children onto a timeline.
 
 ```ts
-merge(other: TimelineTree, timeline: TimelineTree): TimelineTree
-merge(options: TimelineMergeOptions): TimelineTree
+static merge(other: TimelineTree, timeline: TimelineTree): TimelineTree
+static merge(options: TimelineMergeOptions): TimelineTree
 ```
 
 **Options — `TimelineMergeOptions`**
@@ -172,7 +174,7 @@ Overlay another timeline's clips and children onto a timeline.
 Create an empty timeline model.
 
 ```ts
-new(): TimelineTree
+static new(): TimelineTree
 ```
 
 ### `repeat`
@@ -180,10 +182,10 @@ new(): TimelineTree
 Tile a timeline several times, optionally ping-ponging alternate copies.
 
 ```ts
-repeat(timeline: TimelineTree): TimelineTree
-repeat(timeline: TimelineTree, count: number | null): TimelineTree
-repeat(timeline: TimelineTree, count: number | null, pingPong: boolean | null): TimelineTree
-repeat(options: TimelineRepeatOptions): TimelineTree
+static repeat(timeline: TimelineTree): TimelineTree
+static repeat(timeline: TimelineTree, count: number | null): TimelineTree
+static repeat(timeline: TimelineTree, count: number | null, pingPong: boolean | null): TimelineTree
+static repeat(options: TimelineRepeatOptions): TimelineTree
 ```
 
 **Options — `TimelineRepeatOptions`**
@@ -201,10 +203,10 @@ Tile a timeline several times, optionally ping-ponging alternate copies.
 Reverse a timeline in time about a start and end time.
 
 ```ts
-reverse(timeline: TimelineTree): TimelineTree
-reverse(timeline: TimelineTree, end: number | null): TimelineTree
-reverse(timeline: TimelineTree, end: number | null, start: number | null): TimelineTree
-reverse(options: TimelineReverseOptions): TimelineTree
+static reverse(timeline: TimelineTree): TimelineTree
+static reverse(timeline: TimelineTree, end: number | null): TimelineTree
+static reverse(timeline: TimelineTree, end: number | null, start: number | null): TimelineTree
+static reverse(options: TimelineReverseOptions): TimelineTree
 ```
 
 **Options — `TimelineReverseOptions`**
@@ -222,9 +224,9 @@ Reverse a timeline in time about a start and end time.
 Scale a timeline in time about an anchor by a factor.
 
 ```ts
-scale(factor: number, timeline: TimelineTree): TimelineTree
-scale(factor: number, timeline: TimelineTree, anchor: number | null): TimelineTree
-scale(options: TimelineScaleOptions): TimelineTree
+static scale(factor: number, timeline: TimelineTree): TimelineTree
+static scale(factor: number, timeline: TimelineTree, anchor: number | null): TimelineTree
+static scale(options: TimelineScaleOptions): TimelineTree
 ```
 
 **Options — `TimelineScaleOptions`**
@@ -242,8 +244,8 @@ Scale a timeline in time about an anchor by a factor.
 Shift a timeline and its children by a delta in milliseconds.
 
 ```ts
-shift(delta: number, timeline: TimelineTree): TimelineTree
-shift(options: TimelineShiftOptions): TimelineTree
+static shift(delta: number, timeline: TimelineTree): TimelineTree
+static shift(options: TimelineShiftOptions): TimelineTree
 ```
 
 **Options — `TimelineShiftOptions`**
@@ -260,9 +262,9 @@ Shift a timeline and its children by a delta in milliseconds.
 Extract a sub-timeline over a time range and rebase it to zero.
 
 ```ts
-slice(start: number, timeline: TimelineTree): TimelineTree
-slice(start: number, timeline: TimelineTree, end: number | null): TimelineTree
-slice(options: TimelineSliceOptions): TimelineTree
+static slice(start: number, timeline: TimelineTree): TimelineTree
+static slice(start: number, timeline: TimelineTree, end: number | null): TimelineTree
+static slice(options: TimelineSliceOptions): TimelineTree
 ```
 
 **Options — `TimelineSliceOptions`**
@@ -280,8 +282,8 @@ Extract a sub-timeline over a time range and rebase it to zero.
 Offset each clip in a timeline by an index times a step.
 
 ```ts
-stagger(step: number, timeline: TimelineTree): TimelineTree
-stagger(options: TimelineStaggerOptions): TimelineTree
+static stagger(step: number, timeline: TimelineTree): TimelineTree
+static stagger(options: TimelineStaggerOptions): TimelineTree
 ```
 
 **Options — `TimelineStaggerOptions`**
@@ -298,8 +300,8 @@ Offset each clip in a timeline by an index times a step.
 Return a timeline's occupied start and end time, or null when empty.
 
 ```ts
-timeRange(timeline: TimelineTree): TimeRangeResult | null
-timeRange(options: TimelineTimeRangeOptions): TimeRangeResult | null
+static timeRange(timeline: TimelineTree): TimeRangeResult | null
+static timeRange(options: TimelineTimeRangeOptions): TimeRangeResult | null
 ```
 
 **Options — `TimelineTimeRangeOptions`**

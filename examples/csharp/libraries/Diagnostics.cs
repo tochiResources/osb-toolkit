@@ -13,13 +13,13 @@ public static class Diagnostics
 {
     public static void Main()
     {
-        Beatmap beatmap = osb.Parsing.ParseOsu(ExampleHelpers.Osu);
+        Beatmap beatmap = tochiRes.osbTK.Client.Core.Parsing.ParseOsu(ExampleHelpers.Osu);
         var results = new
         {
-            osu = osb.Diagnostics.DiagnoseOsu(ExampleHelpers.Osu),
-            osb = osb.Diagnostics.DiagnoseOsb(ExampleHelpers.Osb),
-            beatmap = osb.Diagnostics.DiagnoseBeatmap(beatmap),
-            storyboard = osb.Diagnostics.DiagnoseStoryboard(
+            osu = tochiRes.osbTK.Client.Libraries.Diagnostics.DiagnoseOsu(ExampleHelpers.Osu),
+            osb = tochiRes.osbTK.Client.Libraries.Diagnostics.DiagnoseOsb(ExampleHelpers.Osb),
+            beatmap = tochiRes.osbTK.Client.Libraries.Diagnostics.DiagnoseBeatmap(beatmap),
+            storyboard = tochiRes.osbTK.Client.Libraries.Diagnostics.DiagnoseStoryboard(
                 new StoryboardModel(layers: new List<StoryboardLayer>())
             ),
         };

@@ -9,28 +9,14 @@ using ParsingBase = global::tochiRes.osbTK.Client.Base.Core.Parsing;
 namespace tochiRes.osbTK.Client.Core;
 
 /// <summary>
-/// The OsbClient `Parsing` client.
+/// The abstract stateless OsbClient `Parsing` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Parsing : ParsingBase, IDisposable
+public abstract class Parsing : ParsingBase
 {
-    /// <summary>
-    /// Creates a new `Parsing` client.
-    /// </summary>
-    public Parsing(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Parsing(ClientLease lease)
-        : base(new ParsingAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Parsing` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Parsing;
-
-
+    /// <summary>The generated `Parsing` API client bound to the stateless native bridge.</summary>
+    protected static new ParsingAPI Api =>
+        new ParsingAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

@@ -3,6 +3,7 @@
 using System.Text;
 
 using tochiRes.osbTK.Client;
+using tochiRes.osbTK.Client.Runtime;
 using tochiRes.osbTK.Model;
 
 using static tochiRes.osbTK.osb;

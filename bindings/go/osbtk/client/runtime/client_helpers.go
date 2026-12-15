@@ -7,23 +7,9 @@ import (
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
-// Helpers is the OsbClient high-level client.
+// Helpers is the static stateless OsbClient client.
 type Helpers struct {
-	*helpersBase
-}
-
-func newHelpersFromSession(session *osbtk.ClientSession, owns bool) *Helpers {
-	return &Helpers{helpersBase: newHelpersBase(session.API.HelpersAPI, session, owns)}
-}
-
-// NewHelpers creates a Helpers client bound to the stateless native bridge.
-func NewHelpers(configuration *osbtk.Configuration) *Helpers {
-	return NewHelpersWithSession(osbtk.NewStatelessSession(configuration), true)
-}
-
-// NewHelpersWithSession creates a Helpers client sharing an existing bridge session.
-func NewHelpersWithSession(session *osbtk.ClientSession, owns bool) *Helpers {
-	return newHelpersFromSession(session, owns)
+	helpersBase
 }
 
 // IsHelpers reports whether `value` is a `*Helpers` client.
@@ -36,7 +22,7 @@ func IsHelpers(value any) bool {
 func (c *Helpers) helperValue(ctx context.Context, name string, input map[string]any) (any, error) {
 	body := osbtk.NewHelperRequest(name)
 	body.SetInput(input)
-	value, _, err := c.api.Call(ctx).HelperRequest(*body).Execute()
+	value, _, err := c.api().Call(ctx).HelperRequest(*body).Execute()
 	if err != nil {
 		return nil, err
 	}

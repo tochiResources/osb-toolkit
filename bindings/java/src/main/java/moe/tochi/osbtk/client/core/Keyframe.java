@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.KeyframeAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Keyframe` client.
+ * The abstract stateless OsbClient `Keyframe` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Keyframe extends moe.tochi.osbtk.client.base.core.Keyframe implements AutoCloseable {
+public abstract class Keyframe extends moe.tochi.osbtk.client.base.core.Keyframe {
     /**
-     * Creates a new `Keyframe` client.
-     */
-    public Keyframe() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Keyframe` client using the given API client.
-     */
-    public Keyframe(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Keyframe(ClientLease lease) {
-        super(new KeyframeAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Keyframe` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Keyframe` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Keyframe;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Keyframe` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static KeyframeAPI api() {
+        return new KeyframeAPI(configuration());
+    }
 }

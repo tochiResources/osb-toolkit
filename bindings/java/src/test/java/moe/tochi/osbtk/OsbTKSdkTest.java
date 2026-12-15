@@ -102,7 +102,7 @@ class OsbTKSdkTest {
 
     @Test
     void parsesABeatmapIntoTheTypedModel() throws Exception {
-        Beatmap beatmap = osb.Parsing.parseOsu(OSU);
+        Beatmap beatmap = moe.tochi.osbtk.client.core.Parsing.parseOsu(OSU);
         assertEquals("song.mp3", beatmap.getAudioFilename());
         assertEquals(HitObjectKind.CIRCLE, beatmap.getHitObjects().get(0).getKind());
     }
@@ -115,7 +115,7 @@ class OsbTKSdkTest {
 
     @Test
     void appliesEasing() throws Exception {
-        assertEquals(0.25, osb.Core.applyEasing(Easing.IN_QUAD, 0.5), 1e-6);
+        assertEquals(0.25, moe.tochi.osbtk.client.core.Core.applyEasing(Easing.IN_QUAD, 0.5), 1e-6);
     }
 
     @Test
@@ -379,7 +379,7 @@ class OsbTKSdkTest {
 
         ApiClient client = statelessClient();
         Object contours =
-                osb.Curve.booleanOp(
+                moe.tochi.osbtk.client.core.Curve.booleanOp(
                         BooleanOptions.builder()
                                 .subject(
                                         List.of(
@@ -395,10 +395,10 @@ class OsbTKSdkTest {
                                 .build());
         assertNotNull(contours);
         Object timeline =
-                new moe.tochi.osbtk.client.core.Timeline(client).newOp();
+                moe.tochi.osbtk.client.core.Timeline.newOp();
         assertNotNull(timeline);
         Object eased =
-                new moe.tochi.osbtk.client.core.Easing(client)
+                moe.tochi.osbtk.client.core.Easing
                         .stretchEasing(
                                 EasingStretchEasingOptions.builder()
                                         .easing(Easing.IN_QUAD)
@@ -488,13 +488,13 @@ class OsbTKSdkTest {
                                 List.of(
                                         new Vector2().x(0.0).y(0.0),
                                         new Vector2().x(100.0).y(0.0)));
-        assertEquals(100.0, osb.Curve.length(curve), 1e-6);
-        assertEquals(50.0, osb.Curve.point(curve, 0.5, false).getX(), 1e-6);
-        assertEquals(3, osb.Curve.sample(3, curve, false).getPoints().size());
-        assertEquals(100.0, osb.Curve.boundingBox(curve).getMax().getX(), 1e-6);
+        assertEquals(100.0, moe.tochi.osbtk.client.core.Curve.length(curve), 1e-6);
+        assertEquals(50.0, moe.tochi.osbtk.client.core.Curve.point(curve, 0.5, false).getX(), 1e-6);
+        assertEquals(3, moe.tochi.osbtk.client.core.Curve.sample(3, curve, false).getPoints().size());
+        assertEquals(100.0, moe.tochi.osbtk.client.core.Curve.boundingBox(curve).getMax().getX(), 1e-6);
 
         PointListResult simplified =
-                osb.Parsing.simplify(
+                moe.tochi.osbtk.client.core.Parsing.simplify(
                         List.of(
                                 new Vector2().x(0.0).y(0.0),
                                 new Vector2().x(1.0).y(0.05),
@@ -502,14 +502,14 @@ class OsbTKSdkTest {
                                 new Vector2().x(3.0).y(0.0)),
                         0.1);
         assertEquals(2, simplified.getPoints().size());
-        assertEquals(0.0, osb.Curve.normal(curve, 0.5).getX(), 1e-6);
-        assertEquals(0.0, osb.Curve.curvature(curve, 0.5), 1e-6);
-        assertEquals(10.0, osb.Curve.distanceTo(curve, new Vector2().x(50.0).y(10.0)), 1e-6);
-        assertEquals(2, osb.Curve.offset(curve, 5.0).getPoints().size());
-        assertEquals(3, osb.Curve.arc(new Vector2().x(0.0).y(0.0), 10.0, 0.0, 180.0, 3).getPoints().size());
-        assertEquals(4, osb.Curve.ellipse(new Vector2().x(0.0).y(0.0), 4.0, 2.0, 4).getPoints().size());
+        assertEquals(0.0, moe.tochi.osbtk.client.core.Curve.normal(curve, 0.5).getX(), 1e-6);
+        assertEquals(0.0, moe.tochi.osbtk.client.core.Curve.curvature(curve, 0.5), 1e-6);
+        assertEquals(10.0, moe.tochi.osbtk.client.core.Curve.distanceTo(curve, new Vector2().x(50.0).y(10.0)), 1e-6);
+        assertEquals(2, moe.tochi.osbtk.client.core.Curve.offset(curve, 5.0).getPoints().size());
+        assertEquals(3, moe.tochi.osbtk.client.core.Curve.arc(new Vector2().x(0.0).y(0.0), 10.0, 0.0, 180.0, 3).getPoints().size());
+        assertEquals(4, moe.tochi.osbtk.client.core.Curve.ellipse(new Vector2().x(0.0).y(0.0), 4.0, 2.0, 4).getPoints().size());
         Vector2 hit =
-                osb.Curve.lineIntersect(
+                moe.tochi.osbtk.client.core.Curve.lineIntersect(
                         new Vector2().x(0.0).y(0.0),
                         new Vector2().x(10.0).y(10.0),
                         new Vector2().x(0.0).y(10.0),
@@ -581,10 +581,10 @@ class OsbTKSdkTest {
 
     @Test
     void computesOriginVectorsAndScreenBounds() throws Exception {
-        Vector2 origin = osb.Core.getOriginVector(OsbOrigin.CENTRE, 100.0, 100.0);
+        Vector2 origin = moe.tochi.osbtk.client.core.Core.getOriginVector(OsbOrigin.CENTRE, 100.0, 100.0);
         assertEquals(50.0, origin.getX(), 1e-6);
         assertTrue(
-                osb.Core.inScreenBounds(
+                moe.tochi.osbtk.client.core.Core.inScreenBounds(
                         new Vector2().x(427.0).y(240.0),
                         new Vector2().x(100.0).y(100.0),
                         0.0,
@@ -787,7 +787,7 @@ class OsbTKSdkTest {
     void osbClientHelpersAcceptStructuredInput() throws Exception {
         var scaled =
                 (Map<String, Object>)
-                        osb.HelpersClient.call(
+                        moe.tochi.osbtk.client.runtime.Helpers.call(
                                 HelperOptions.builder()
                                         .name("keyframe.scaleKeyframes")
                                         .input(

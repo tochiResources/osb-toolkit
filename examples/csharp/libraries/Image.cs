@@ -22,7 +22,7 @@ public static class Image
                 "Image/ImageGen",
                 () =>
                 {
-                    ImageInfo rendered = osb.ImageGen.RenderShapes(
+                    ImageInfo rendered = tochiRes.osbTK.Client.Libraries.ImageGen.RenderShapes(
                         new RenderShapesOptions
                         {
                             Width = 32,
@@ -53,7 +53,7 @@ public static class Image
                             Supersample = 2,
                         }
                     );
-                    ImageInfo processed = osb.Image.Process(
+                    ImageInfo processed = tochiRes.osbTK.Client.Libraries.Image.Process(
                         new ImageProcessOptions
                         {
                             Path = shapeOutput,
@@ -61,8 +61,8 @@ public static class Image
                             Options = new ImageOptions(grayscale: true),
                         }
                     );
-                    ImageInfo info = osb.Image.Info(processedPath);
-                    AtlasResult atlas = osb.ImageGen.PackAtlas(
+                    ImageInfo info = tochiRes.osbTK.Client.Libraries.Image.Info(processedPath);
+                    AtlasResult atlas = tochiRes.osbTK.Client.Libraries.ImageGen.PackAtlas(
                         new AtlasOptions
                         {
                             MaxWidth = 64,

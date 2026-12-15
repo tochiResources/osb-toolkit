@@ -24,18 +24,14 @@ public final class Procedural {
         Path root = Examples.createTempRoot("libraries-procedural");
         try {
             Path shapeOutput = root.resolve("shape.png");
-            var procedural =
-                    new moe.tochi.osbtk.client.libraries.Procedural(
-                            Examples.statelessClient());
-            var imageGen =
-                    new moe.tochi.osbtk.client.libraries.ImageGen(
-                            Examples.statelessClient());
+
+
 
             Object proceduralResult =
                     Examples.attempt(
                             "Procedural.generate",
                             () -> {
-                                imageGen.renderShapes(
+                                moe.tochi.osbtk.client.libraries.ImageGen.renderShapes(
                                         RenderShapesOptions.builder()
                                                 .width(32)
                                                 .height(32)
@@ -69,7 +65,7 @@ public final class Procedural {
                                                         .slicesY(2));
                                 Path outDir = root.resolve("procedural");
                                 Files.createDirectories(outDir);
-                                return procedural
+                                return moe.tochi.osbtk.client.libraries.Procedural
                                         .generate(
                                                 SpriteGenerateOptions.builder()
                                                         .anchor(List.of(0.5, 0.5))

@@ -21,13 +21,13 @@ public static class Parsing
 
         try
         {
-            Beatmap beatmap = osb.Parsing.ParseOsu(ExampleHelpers.Osu);
+            Beatmap beatmap = tochiRes.osbTK.Client.Core.Parsing.ParseOsu(ExampleHelpers.Osu);
             object parsedFile = ExampleHelpers.Attempt(
                 "Parsing.parseOsuFile",
-                () => osb.Parsing.ParseOsuFile(osuPath)
+                () => tochiRes.osbTK.Client.Core.Parsing.ParseOsuFile(osuPath)
             );
-            ParseOsbResult parsedOsb = osb.Parsing.ParseOsb(ExampleHelpers.Osb);
-            PointListResult simplified = osb.Parsing.Simplify(
+            ParseOsbResult parsedOsb = tochiRes.osbTK.Client.Core.Parsing.ParseOsb(ExampleHelpers.Osb);
+            PointListResult simplified = tochiRes.osbTK.Client.Core.Parsing.Simplify(
                 [
                     new Vector2(0, 0),
                     new Vector2(1, 0.05),
@@ -35,14 +35,14 @@ public static class Parsing
                 ],
                 0.1
             );
-            ExportOsuResult exportedOsu = osb.Parsing.ExportOsu(beatmap);
+            ExportOsuResult exportedOsu = tochiRes.osbTK.Client.Core.Parsing.ExportOsu(beatmap);
             object exportArchive = ExampleHelpers.Attempt(
                 "Parsing.exportOsz",
-                () => osb.Parsing.ExportOsz(new OszExportOptions { Files = [osuPath], Output = oszPath })
+                () => tochiRes.osbTK.Client.Core.Parsing.ExportOsz(new OszExportOptions { Files = [osuPath], Output = oszPath })
             );
             object importArchive = ExampleHelpers.Attempt(
                 "Parsing.importOsz",
-                () => osb.Parsing.ImportOsz(new OszImportOptions { Path = oszPath, OutputDir = oszDir })
+                () => tochiRes.osbTK.Client.Core.Parsing.ImportOsz(new OszImportOptions { Path = oszPath, OutputDir = oszDir })
             );
 
             ExampleHelpers.Print(

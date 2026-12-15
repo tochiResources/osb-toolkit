@@ -9,28 +9,14 @@ using WorldBase = global::tochiRes.osbTK.Client.Base.Runtime.World;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `World` client.
+/// The abstract stateless OsbClient `World` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class World : WorldBase, IDisposable
+public abstract class World : WorldBase
 {
-    /// <summary>
-    /// Creates a new `World` client.
-    /// </summary>
-    public World(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private World(ClientLease lease)
-        : base(new WorldAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `World` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is World;
-
-
+    /// <summary>The generated `World` API client bound to the stateless native bridge.</summary>
+    protected static new WorldAPI Api =>
+        new WorldAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

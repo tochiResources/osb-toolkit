@@ -9,28 +9,14 @@ using DiagnosticsBase = global::tochiRes.osbTK.Client.Base.Libraries.Diagnostics
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The OsbClient `Diagnostics` client.
+/// The abstract stateless OsbClient `Diagnostics` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Diagnostics : DiagnosticsBase, IDisposable
+public abstract class Diagnostics : DiagnosticsBase
 {
-    /// <summary>
-    /// Creates a new `Diagnostics` client.
-    /// </summary>
-    public Diagnostics(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Diagnostics(ClientLease lease)
-        : base(new DiagnosticsAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Diagnostics` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Diagnostics;
-
-
+    /// <summary>The generated `Diagnostics` API client bound to the stateless native bridge.</summary>
+    protected static new DiagnosticsAPI Api =>
+        new DiagnosticsAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

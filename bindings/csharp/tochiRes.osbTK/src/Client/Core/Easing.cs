@@ -9,28 +9,14 @@ using EasingBase = global::tochiRes.osbTK.Client.Base.Core.Easing;
 namespace tochiRes.osbTK.Client.Core;
 
 /// <summary>
-/// The OsbClient `Easing` client.
+/// The abstract stateless OsbClient `Easing` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Easing : EasingBase, IDisposable
+public abstract class Easing : EasingBase
 {
-    /// <summary>
-    /// Creates a new `Easing` client.
-    /// </summary>
-    public Easing(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Easing(ClientLease lease)
-        : base(new EasingAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Easing` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Easing;
-
-
+    /// <summary>The generated `Easing` API client bound to the stateless native bridge.</summary>
+    protected static new EasingAPI Api =>
+        new EasingAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

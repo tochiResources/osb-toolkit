@@ -1,6 +1,8 @@
 # World
 
-The osbClient `World` client. Its overloads take positional values from the
+The abstract stateless osbClient `World` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,9 +13,9 @@ unwrapped into ordinary values.
 Select the active world camera: the active-command camera with the largest index.
 
 ```ts
-activeCamera(world: WorldInput): ActiveItemResult
-activeCamera(world: WorldInput, time: number | null): ActiveItemResult
-activeCamera(options: WorldTimeOptions): ActiveItemResult
+static activeCamera(world: WorldInput): ActiveItemResult
+static activeCamera(world: WorldInput, time: number | null): ActiveItemResult
+static activeCamera(options: WorldTimeOptions): ActiveItemResult
 ```
 
 **Options — `WorldTimeOptions`**
@@ -30,9 +32,9 @@ A world active-selection query at a time.
 Select the active world scene: the active-command scene with the largest index.
 
 ```ts
-activeScene(world: WorldInput): ActiveItemResult
-activeScene(world: WorldInput, time: number | null): ActiveItemResult
-activeScene(options: WorldTimeOptions): ActiveItemResult
+static activeScene(world: WorldInput): ActiveItemResult
+static activeScene(world: WorldInput, time: number | null): ActiveItemResult
+static activeScene(options: WorldTimeOptions): ActiveItemResult
 ```
 
 **Options — `WorldTimeOptions`**
@@ -49,9 +51,9 @@ A world active-selection query at a time.
 Select the active world timeline: the active-command timeline with the largest index.
 
 ```ts
-activeTimeline(world: WorldInput): ActiveItemResult
-activeTimeline(world: WorldInput, time: number | null): ActiveItemResult
-activeTimeline(options: WorldTimeOptions): ActiveItemResult
+static activeTimeline(world: WorldInput): ActiveItemResult
+static activeTimeline(world: WorldInput, time: number | null): ActiveItemResult
+static activeTimeline(options: WorldTimeOptions): ActiveItemResult
 ```
 
 **Options — `WorldTimeOptions`**
@@ -68,8 +70,8 @@ A world active-selection query at a time.
 Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
 
 ```ts
-addCamera(camera: SceneCameraValue, world: WorldInput): WorldInput
-addCamera(options: WorldAddCameraOptions): WorldInput
+static addCamera(camera: SceneCameraValue, world: WorldInput): WorldInput
+static addCamera(options: WorldAddCameraOptions): WorldInput
 ```
 
 **Options — `WorldAddCameraOptions`**
@@ -86,8 +88,8 @@ Wire request for `World.addCamera` with its payload fields.
 Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
 
 ```ts
-addScene(scene: SceneInput, world: WorldInput): WorldInput
-addScene(options: WorldAddSceneOptions): WorldInput
+static addScene(scene: SceneInput, world: WorldInput): WorldInput
+static addScene(options: WorldAddSceneOptions): WorldInput
 ```
 
 **Options — `WorldAddSceneOptions`**
@@ -104,8 +106,8 @@ Wire request for `World.addScene` with its payload fields.
 Add a timeline context to a world; timelines may only belong to worlds and scenes.
 
 ```ts
-addTimeline(timeline: TimelineContextInput, world: WorldInput): WorldInput
-addTimeline(options: WorldAddTimelineOptions): WorldInput
+static addTimeline(timeline: TimelineContextInput, world: WorldInput): WorldInput
+static addTimeline(options: WorldAddTimelineOptions): WorldInput
 ```
 
 **Options — `WorldAddTimelineOptions`**
@@ -122,11 +124,11 @@ Wire request for `World.addTimeline` with its payload fields.
 Create an empty world value with its default 10x-50x scene-space configuration.
 
 ```ts
-create(): WorldInput
-create(kind: SceneKind | null): WorldInput
-create(kind: SceneKind | null, name: string | null): WorldInput
-create(kind: SceneKind | null, name: string | null, space: WorldSpaceInput | null): WorldInput
-create(options: WorldCreateOptions): WorldInput
+static create(): WorldInput
+static create(kind: SceneKind | null): WorldInput
+static create(kind: SceneKind | null, name: string | null): WorldInput
+static create(kind: SceneKind | null, name: string | null, space: WorldSpaceInput | null): WorldInput
+static create(options: WorldCreateOptions): WorldInput
 ```
 
 **Options — `WorldCreateOptions`**
@@ -144,8 +146,8 @@ Wire request for `World.create` / `Generator.createWorld` with its payload field
 Sample world-space depth-of-field opacity and blur for a camera distance.
 
 ```ts
-dofAt(distance: number, world: WorldInput): WorldDofResult
-dofAt(options: WorldDistanceOptions): WorldDofResult
+static dofAt(distance: number, world: WorldInput): WorldDofResult
+static dofAt(options: WorldDistanceOptions): WorldDofResult
 ```
 
 **Options — `WorldDistanceOptions`**
@@ -162,9 +164,9 @@ A world distance query (LOD/DOF).
 Bake a world's active scenes and cameras through its world space into a storyboard model.
 
 ```ts
-generate(world: WorldInput): Storyboard
-generate(world: WorldInput, options: BakeOptionsInput): Storyboard
-generate(options: WorldGenerateOptions): Storyboard
+static generate(world: WorldInput): Storyboard
+static generate(world: WorldInput, options: BakeOptionsInput): Storyboard
+static generate(options: WorldGenerateOptions): Storyboard
 ```
 
 **Options — `WorldGenerateOptions`**
@@ -181,8 +183,8 @@ Wire request for `World.generate` with its payload fields.
 Select the world-space LOD level for a distance in world units.
 
 ```ts
-lodAt(distance: number, world: WorldInput): LodSampleResult
-lodAt(options: WorldDistanceOptions): LodSampleResult
+static lodAt(distance: number, world: WorldInput): LodSampleResult
+static lodAt(options: WorldDistanceOptions): LodSampleResult
 ```
 
 **Options — `WorldDistanceOptions`**
@@ -199,8 +201,8 @@ A world distance query (LOD/DOF).
 Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
 
 ```ts
-space(world: WorldInput): WorldSpaceResult
-space(options: WorldOptions): WorldSpaceResult
+static space(world: WorldInput): WorldSpaceResult
+static space(options: WorldOptions): WorldSpaceResult
 ```
 
 **Options — `WorldOptions`**
@@ -216,8 +218,8 @@ A world inspection request.
 Return the keyframed time span across a world's scenes, cameras and timelines.
 
 ```ts
-timeRange(world: WorldInput): TimeRangeResult
-timeRange(options: WorldOptions): TimeRangeResult
+static timeRange(world: WorldInput): TimeRangeResult
+static timeRange(options: WorldOptions): TimeRangeResult
 ```
 
 **Options — `WorldOptions`**

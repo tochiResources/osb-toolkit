@@ -807,30 +807,27 @@ pub struct Triangle2dCreateOptions {
     pub origin: Option<models::OsbOrigin>,
 }
 
-/// The osb_client `Core` client.
+/// The stateless osb_client `Core` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Core;
 
 impl Core {
     /// Evaluate a named easing function at a normalized time in 0..1.
-    pub fn apply_easing(&self, options: ApplyEasingOptions) -> Result<f64, Error> {
+    pub fn apply_easing(options: ApplyEasingOptions) -> Result<f64, Error> {
         crate::Client::apply_easing(options.easing, options.t)
     }
 
     /// Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
-    pub fn easing_value(&self, options: EasingValueOptions) -> Result<f64, Error> {
+    pub fn easing_value(options: EasingValueOptions) -> Result<f64, Error> {
         crate::Client::easing_value(options.t, options.easing, options.cubic_bezier)
     }
 
     /// Return the anchor offset vector for an osu! origin at the given image size.
-    pub fn get_origin_vector(
-        &self,
-        options: GetOriginVectorOptions,
-    ) -> Result<models::Vector2, Error> {
+    pub fn get_origin_vector(options: GetOriginVectorOptions) -> Result<models::Vector2, Error> {
         crate::Client::get_origin_vector(options.origin, options.width, options.height)
     }
 
     /// Check whether a rotated sprite's bounds intersect the screen.
-    pub fn in_screen_bounds(&self, options: InScreenBoundsOptions) -> Result<bool, Error> {
+    pub fn in_screen_bounds(options: InScreenBoundsOptions) -> Result<bool, Error> {
         crate::Client::in_screen_bounds(
             options.position,
             options.size,
@@ -840,23 +837,17 @@ impl Core {
     }
 
     /// Return the native osbTK engine version string.
-    pub fn version(&self) -> Result<String, Error> {
+    pub fn version() -> Result<String, Error> {
         crate::Client::version()
     }
 }
 
-impl crate::Disposable for Core {
-    fn dispose(self) {
-        let _ = self;
-    }
-}
-
-/// The osb_client `Curve` client.
+/// The stateless osb_client `Curve` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Curve;
 
 impl Curve {
     /// Sample points along a circular arc defined by center, radius and sweep angle.
-    pub fn arc(&self, options: ArcOptions) -> Result<models::PointListResult, Error> {
+    pub fn arc(options: ArcOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_arc(
             options.center,
             options.radius,
@@ -867,27 +858,27 @@ impl Curve {
     }
 
     /// Combine two closed contours with a boolean polygon operation.
-    pub fn boolean(&self, options: BooleanOptions) -> Result<models::ContourListResult, Error> {
+    pub fn boolean(options: BooleanOptions) -> Result<models::ContourListResult, Error> {
         crate::Client::curve_boolean(options.subject, options.clip, options.operation)
     }
 
     /// Return the axis-aligned bounding box of a curve or polyline.
-    pub fn bounding_box(&self, options: CurveOptions) -> Result<models::Box2, Error> {
+    pub fn bounding_box(options: CurveOptions) -> Result<models::Box2, Error> {
         crate::Client::curve_bounding_box(options.curve)
     }
 
     /// Return the signed curvature of the curve at parameter t.
-    pub fn curvature(&self, options: CurvePointOptions) -> Result<f64, Error> {
+    pub fn curvature(options: CurvePointOptions) -> Result<f64, Error> {
         crate::Client::curve_curvature(options.curve, options.t)
     }
 
     /// Return the shortest distance from a point to the curve.
-    pub fn distance_to(&self, options: CurveDistanceOptions) -> Result<f64, Error> {
+    pub fn distance_to(options: CurveDistanceOptions) -> Result<f64, Error> {
         crate::Client::curve_distance_to(options.curve, options.point)
     }
 
     /// Sample points around an ellipse defined by center and radii.
-    pub fn ellipse(&self, options: EllipseOptions) -> Result<models::PointListResult, Error> {
+    pub fn ellipse(options: EllipseOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_ellipse(
             options.center,
             options.radius_x,
@@ -897,35 +888,34 @@ impl Curve {
     }
 
     /// Fit cubic Bezier segments to a polyline within a tolerance.
-    pub fn fit(&self, options: FitOptions) -> Result<models::FitResult, Error> {
+    pub fn fit(options: FitOptions) -> Result<models::FitResult, Error> {
         crate::Client::curve_fit(options.points, options.tolerance)
     }
 
     /// Return the arc length of the curve.
-    pub fn length(&self, options: CurveOptions) -> Result<f64, Error> {
+    pub fn length(options: CurveOptions) -> Result<f64, Error> {
         crate::Client::curve_length(options.curve)
     }
 
     /// Return the intersection of two line segments, or null when they do not cross.
     pub fn line_intersect(
-        &self,
         options: LineIntersectOptions,
     ) -> Result<models::OptionalPointResult, Error> {
         crate::Client::line_intersect(options.a1, options.a2, options.b1, options.b2)
     }
 
     /// Return the unit normal vector at parameter t.
-    pub fn normal(&self, options: CurvePointOptions) -> Result<models::Vector2, Error> {
+    pub fn normal(options: CurvePointOptions) -> Result<models::Vector2, Error> {
         crate::Client::curve_normal(options.curve, options.t)
     }
 
     /// Offset a curve along its normal by a distance.
-    pub fn offset(&self, options: CurveOffsetOptions) -> Result<models::PointListResult, Error> {
+    pub fn offset(options: CurveOffsetOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_offset(options.curve, options.distance)
     }
 
     /// Evaluate the curve at t parametrically or by arc length.
-    pub fn point(&self, options: CurvePointOptions) -> Result<models::Vector2, Error> {
+    pub fn point(options: CurvePointOptions) -> Result<models::Vector2, Error> {
         crate::Client::curve_point(
             options.curve,
             options.t,
@@ -934,7 +924,7 @@ impl Curve {
     }
 
     /// Sample evenly spaced points along the curve.
-    pub fn sample(&self, options: CurveSampleOptions) -> Result<models::PointListResult, Error> {
+    pub fn sample(options: CurveSampleOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_sample(
             options.curve,
             options.count as usize,
@@ -943,7 +933,7 @@ impl Curve {
     }
 
     /// Build the closed outline of a stroked polyline with the given width.
-    pub fn stroke(&self, options: StrokeOptions) -> Result<models::PointListResult, Error> {
+    pub fn stroke(options: StrokeOptions) -> Result<models::PointListResult, Error> {
         crate::Client::curve_stroke(
             options.points,
             options.width,
@@ -952,135 +942,102 @@ impl Curve {
     }
 
     /// Return the unit tangent vector at parameter t.
-    pub fn tangent(&self, options: CurvePointOptions) -> Result<models::Vector2, Error> {
+    pub fn tangent(options: CurvePointOptions) -> Result<models::Vector2, Error> {
         crate::Client::curve_tangent(options.curve, options.t)
     }
 }
 
-impl crate::Disposable for Curve {
-    fn dispose(self) {
-        let _ = self;
-    }
-}
-
-/// The osb_client `Parsing` client.
+/// The stateless osb_client `Parsing` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Parsing;
 
 impl Parsing {
     /// Serialize a beatmap model back to .osu text.
-    pub fn export_osu(&self, options: ExportOsuOptions) -> Result<models::ExportOsuResult, Error> {
+    pub fn export_osu(options: ExportOsuOptions) -> Result<models::ExportOsuResult, Error> {
         crate::Client::export_osu(options.beatmap)
     }
 
     /// Pack the listed files into an .osz archive and return its manifest.
-    pub fn export_osz(&self, options: OszExportOptions) -> Result<models::OszManifest, Error> {
+    pub fn export_osz(options: OszExportOptions) -> Result<models::OszManifest, Error> {
         crate::Client::export_osz(&options.output, options.files)
     }
 
     /// Extract an .osz archive into a directory and return its manifest.
-    pub fn import_osz(&self, options: OszImportOptions) -> Result<models::OszManifest, Error> {
+    pub fn import_osz(options: OszImportOptions) -> Result<models::OszManifest, Error> {
         crate::Client::import_osz(&options.path, &options.output_dir)
     }
 
     /// Parse .osb storyboard text into a sprite-count summary.
-    pub fn parse_osb(&self, options: TextOptions) -> Result<models::ParseOsbResult, Error> {
+    pub fn parse_osb(options: TextOptions) -> Result<models::ParseOsbResult, Error> {
         crate::Client::parse_osb(&options.text)
     }
 
     /// Parse .osu beatmap text into the typed beatmap model.
-    pub fn parse_osu(&self, options: TextOptions) -> Result<models::Beatmap, Error> {
+    pub fn parse_osu(options: TextOptions) -> Result<models::Beatmap, Error> {
         crate::Client::parse_beatmap(&options.text)
     }
 
     /// Simplify a polyline with Douglas-Peucker tolerance.
-    pub fn simplify(&self, options: SimplifyOptions) -> Result<models::PointListResult, Error> {
+    pub fn simplify(options: SimplifyOptions) -> Result<models::PointListResult, Error> {
         crate::Client::simplify(options.points, options.tolerance)
     }
 }
 
-impl crate::Disposable for Parsing {
-    fn dispose(self) {
-        let _ = self;
-    }
-}
-
-/// The osb_client `Diagnostics` client.
+/// The stateless osb_client `Diagnostics` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Diagnostics;
 
 impl Diagnostics {
     /// Diagnose .osb storyboard text for parse and authoring issues.
-    pub fn diagnose_osb(&self, options: TextOptions) -> Result<models::DiagnosticReport, Error> {
+    pub fn diagnose_osb(options: TextOptions) -> Result<models::DiagnosticReport, Error> {
         crate::Client::diagnose_osb(&options.text)
     }
 
     /// Diagnose .osu beatmap text for timing and structure issues.
-    pub fn diagnose_osu(&self, options: TextOptions) -> Result<models::DiagnosticReport, Error> {
+    pub fn diagnose_osu(options: TextOptions) -> Result<models::DiagnosticReport, Error> {
         crate::Client::diagnose_osu(&options.text)
     }
 }
 
-impl crate::Disposable for Diagnostics {
-    fn dispose(self) {
-        let _ = self;
-    }
-}
-
-/// The osb_client `Helpers` client.
+/// The stateless osb_client `Helpers` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Helpers;
 
 impl Helpers {
     /// Dispatch a shared motion-graphics helper by name with a raw input object.
-    pub fn call(&self, options: HelperOptions) -> Result<serde_json::Value, Error> {
+    pub fn call(options: HelperOptions) -> Result<serde_json::Value, Error> {
         helper("Helpers.call", options)
     }
 
     /// Dispatch a storyboard command helper such as select, shift or merge by name.
-    pub fn commands(
-        &self,
-        options: HelperOptions,
-    ) -> Result<Vec<models::StoryboardCommand>, Error> {
+    pub fn commands(options: HelperOptions) -> Result<Vec<models::StoryboardCommand>, Error> {
         helper_command_list("Helpers.commands", options)
     }
 
     /// Dispatch a keyframe channel helper such as flatten, scale or align by name.
-    pub fn keyframes(&self, options: HelperOptions) -> Result<serde_json::Value, Error> {
+    pub fn keyframes(options: HelperOptions) -> Result<serde_json::Value, Error> {
         helper("Helpers.keyframes", options)
     }
 }
 
-impl crate::Disposable for Helpers {
-    fn dispose(self) {
-        let _ = self;
-    }
-}
-
-/// The osb_client `Image` client.
+/// The stateless osb_client `Image` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Image;
 
 impl Image {
     /// Read an image's dimensions and format metadata from a file path.
-    pub fn info(&self, options: PathOptions) -> Result<models::ImageInfo, Error> {
+    pub fn info(options: PathOptions) -> Result<models::ImageInfo, Error> {
         crate::Client::image_info(&options.path)
     }
 
     /// Apply image filters, transforms and effects and write the result to an output path.
-    pub fn process(&self, options: ImageProcessOptions) -> Result<models::ImageInfo, Error> {
+    pub fn process(options: ImageProcessOptions) -> Result<models::ImageInfo, Error> {
         crate::Client::image_process(&options.path, &options.output, options.options)
     }
 }
 
-impl crate::Disposable for Image {
-    fn dispose(self) {
-        let _ = self;
-    }
-}
-
-/// The osb_client `ImageGen` client.
+/// The stateless osb_client `ImageGen` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct ImageGen;
 
 impl ImageGen {
     /// Pack frame images into a sprite atlas and return its frames and output metadata.
-    pub fn pack_atlas(&self, options: AtlasOptions) -> Result<models::AtlasResult, Error> {
+    pub fn pack_atlas(options: AtlasOptions) -> Result<models::AtlasResult, Error> {
         crate::Client::pack_atlas(models::AtlasRequest {
             max_width: options.max_width,
             output: options.output,
@@ -1090,7 +1047,7 @@ impl ImageGen {
     }
 
     /// Render vector shapes into an image and return its dimensions and metadata.
-    pub fn render_shapes(&self, options: RenderShapesOptions) -> Result<models::ImageInfo, Error> {
+    pub fn render_shapes(options: RenderShapesOptions) -> Result<models::ImageInfo, Error> {
         crate::Client::render_shapes(models::RenderShapesRequest {
             background: options.background.map(|value| Some(Box::new(value))),
             height: options.height,
@@ -1102,18 +1059,12 @@ impl ImageGen {
     }
 }
 
-impl crate::Disposable for ImageGen {
-    fn dispose(self) {
-        let _ = self;
-    }
-}
-
-/// The osb_client `Media` client.
+/// The stateless osb_client `Media` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Media;
 
 impl Media {
     /// Encode an image sequence into a video file and return its media metadata.
-    pub fn encode_video(&self, options: EncodeVideoOptions) -> Result<models::MediaInfo, Error> {
+    pub fn encode_video(options: EncodeVideoOptions) -> Result<models::MediaInfo, Error> {
         crate::Client::encode_video(models::EncodeVideoRequest {
             codec: options.codec.map(Some),
             crf: options.crf.map(Some),
@@ -1125,10 +1076,7 @@ impl Media {
     }
 
     /// Render storyboard text or a model into a video file and return its media metadata.
-    pub fn export_storyboard(
-        &self,
-        options: StoryboardVideoOptions,
-    ) -> Result<models::MediaInfo, Error> {
+    pub fn export_storyboard(options: StoryboardVideoOptions) -> Result<models::MediaInfo, Error> {
         crate::Client::export_storyboard_video(models::StoryboardVideoRequest {
             audio_path: options.audio_path.map(Some),
             crf: options.crf.map(Some),
@@ -1147,15 +1095,12 @@ impl Media {
     }
 
     /// Extract the audio track from a media file to the requested output path.
-    pub fn extract_audio(&self, options: ExtractAudioOptions) -> Result<(), Error> {
+    pub fn extract_audio(options: ExtractAudioOptions) -> Result<(), Error> {
         crate::Client::extract_audio(&options.input, &options.output)
     }
 
     /// Extract image frames from a video file and return the frame count.
-    pub fn extract_frames(
-        &self,
-        options: ExtractFramesOptions,
-    ) -> Result<models::FrameResult, Error> {
+    pub fn extract_frames(options: ExtractFramesOptions) -> Result<models::FrameResult, Error> {
         crate::Client::extract_frames(models::ExtractFramesRequest {
             count: options.count.map(Some),
             end: options.end.map(Some),
@@ -1170,58 +1115,39 @@ impl Media {
     }
 
     /// Read a media file's container, stream and duration metadata.
-    pub fn info(&self, options: PathOptions) -> Result<models::MediaInfo, Error> {
+    pub fn info(options: PathOptions) -> Result<models::MediaInfo, Error> {
         crate::Client::media_info(&options.path)
     }
 }
 
-impl crate::Disposable for Media {
-    fn dispose(self) {
-        let _ = self;
-    }
-}
-
-/// The osb_client `Optimize` client.
+/// The stateless osb_client `Optimize` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Optimize;
 
 impl Optimize {
     /// Optimize .osb storyboard text and return the rewritten text with statistics.
-    pub fn optimize_osb(&self, options: OptimizeOptions) -> Result<models::OptimizeResult, Error> {
+    pub fn optimize_osb(options: OptimizeOptions) -> Result<models::OptimizeResult, Error> {
         crate::Client::optimize_osb(&options.text, options.options)
     }
 
     /// Remove duplicate or unnecessary timing points from .osu text and return statistics.
-    pub fn optimize_osu(
-        &self,
-        options: OptimizeOsuOptions,
-    ) -> Result<models::OptimizeOsuResult, Error> {
+    pub fn optimize_osu(options: OptimizeOsuOptions) -> Result<models::OptimizeOsuResult, Error> {
         crate::Client::optimize_osu(&options.text)
     }
 
     /// Optimize a storyboard model and return the rewritten .osb text with statistics.
     pub fn optimize_storyboard(
-        &self,
         options: OptimizeStoryboardOptions,
     ) -> Result<models::OptimizeResult, Error> {
         crate::Client::optimize_storyboard(options.storyboard, options.options)
     }
 }
 
-impl crate::Disposable for Optimize {
-    fn dispose(self) {
-        let _ = self;
-    }
-}
-
-/// The osb_client `Scene2d` client.
+/// The stateless osb_client `Scene2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Scene2d;
 
 impl Scene2d {
     /// Append a child node to a 2D scene and return the updated scene.
-    pub fn add_child(
-        &self,
-        options: Scene2dAddChildOptions,
-    ) -> Result<models::Scene2dInput, Error> {
+    pub fn add_child(options: Scene2dAddChildOptions) -> Result<models::Scene2dInput, Error> {
         crate::Client::scene2d_add_child(models::Scene2dAddChildRequest {
             child: Box::new(options.child),
             scene: Box::new(options.scene),
@@ -1229,10 +1155,7 @@ impl Scene2d {
     }
 
     /// Create a 2D group node for a scene with an optional layer and name.
-    pub fn create_node(
-        &self,
-        options: Scene2dCreateNodeOptions,
-    ) -> Result<models::Node2dInput, Error> {
+    pub fn create_node(options: Scene2dCreateNodeOptions) -> Result<models::Node2dInput, Error> {
         crate::Client::scene2d_create_node(models::Scene2dCreateNodeRequest {
             layer: Some(options.layer),
             name: Some(options.name),
@@ -1240,13 +1163,12 @@ impl Scene2d {
     }
 
     /// Bake a 2D scene of animated nodes into a storyboard model.
-    pub fn generate(&self, options: Scene2dGenerateOptions) -> Result<models::Storyboard, Error> {
+    pub fn generate(options: Scene2dGenerateOptions) -> Result<models::Storyboard, Error> {
         crate::Client::generate_scene2d(options.input)
     }
 
     /// Return the 2D scene's keyframed time span.
     pub fn time_range(
-        &self,
         options: Scene2dTimeRangeOptions,
     ) -> Result<models::Scene2dTimeRangeResult, Error> {
         crate::Client::scene2d_time_range(models::Scene2dTimeRangeRequest {
@@ -1255,21 +1177,12 @@ impl Scene2d {
     }
 }
 
-impl crate::Disposable for Scene2d {
-    fn dispose(self) {
-        let _ = self;
-    }
-}
-
-/// The osb_client `Scene3d` client.
+/// The stateless osb_client `Scene3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Scene3d;
 
 impl Scene3d {
     /// Append a child node to a 3D scene and return the updated scene.
-    pub fn add_child(
-        &self,
-        options: Scene3dAddChildOptions,
-    ) -> Result<models::Scene3dInput, Error> {
+    pub fn add_child(options: Scene3dAddChildOptions) -> Result<models::Scene3dInput, Error> {
         crate::Client::scene3d_add_child(models::Scene3dAddChildRequest {
             child: Box::new(options.child),
             scene: Box::new(options.scene),
@@ -1277,7 +1190,7 @@ impl Scene3d {
     }
 
     /// Create an empty 3D group node for a scene with optional layer and name.
-    pub fn create_node(&self, options: Node3dCreateOptions) -> Result<models::Node3dInput, Error> {
+    pub fn create_node(options: Node3dCreateOptions) -> Result<models::Node3dInput, Error> {
         crate::Client::scene3d_create_node(models::Node3dCreateRequest {
             layer: options.layer.map(Some),
             name: options.name.map(Some),
@@ -1285,16 +1198,12 @@ impl Scene3d {
     }
 
     /// Bake a 3D scene into a storyboard model with resolved command spans.
-    pub fn generate(
-        &self,
-        options: Scene3dGenerateOptions,
-    ) -> Result<models::BakedStoryboard, Error> {
+    pub fn generate(options: Scene3dGenerateOptions) -> Result<models::BakedStoryboard, Error> {
         crate::Client::generate_scene3d(options.input)
     }
 
     /// Return the 3D scene's keyframed time span.
     pub fn time_range(
-        &self,
         options: Scene3dTimeRangeOptions,
     ) -> Result<models::Scene3dTimeRangeResult, Error> {
         crate::Client::scene3d_time_range(models::Scene3dTimeRangeRequest {
@@ -1303,18 +1212,12 @@ impl Scene3d {
     }
 }
 
-impl crate::Disposable for Scene3d {
-    fn dispose(self) {
-        let _ = self;
-    }
-}
-
-/// The osb_client `Line2d` client.
+/// The stateless osb_client `Line2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Line2d;
 
 impl Line2d {
     /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    pub fn create(&self, options: Line2dCreateOptions) -> Result<models::Node2dInput, Error> {
+    pub fn create(options: Line2dCreateOptions) -> Result<models::Node2dInput, Error> {
         crate::Client::line2d_create(models::Line2dCreateRequest {
             texture_path: options.texture_path,
             origin: options.origin.map(Some),
@@ -1323,18 +1226,12 @@ impl Line2d {
     }
 }
 
-impl crate::Disposable for Line2d {
-    fn dispose(self) {
-        let _ = self;
-    }
-}
-
-/// The osb_client `Triangle2d` client.
+/// The stateless osb_client `Triangle2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Triangle2d;
 
 impl Triangle2d {
     /// Create a 2D triangle node with optional texture, origin and bitmap size.
-    pub fn create(&self, options: Triangle2dCreateOptions) -> Result<models::Node2dInput, Error> {
+    pub fn create(options: Triangle2dCreateOptions) -> Result<models::Node2dInput, Error> {
         crate::Client::triangle2d_create(models::Triangle2dCreateRequest {
             texture_path: options.texture_path,
             origin: options.origin.map(Some),
@@ -1343,30 +1240,18 @@ impl Triangle2d {
     }
 }
 
-impl crate::Disposable for Triangle2d {
-    fn dispose(self) {
-        let _ = self;
-    }
-}
-
-/// The osb_client `Mesh2d` client.
+/// The stateless osb_client `Mesh2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Mesh2d;
 
 impl Mesh2d {
     /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    pub fn create(&self, options: Mesh2dCreateOptions) -> Result<models::Node2dInput, Error> {
+    pub fn create(options: Mesh2dCreateOptions) -> Result<models::Node2dInput, Error> {
         crate::Client::mesh2d_create(models::Mesh2dCreateRequest {
             name: options.name.map(Some),
             texture_path: options.texture_path.map(Some),
             origin: options.origin.map(Some),
             bitmap_size: options.bitmap_size.map(Some),
         })
-    }
-}
-
-impl crate::Disposable for Mesh2d {
-    fn dispose(self) {
-        let _ = self;
     }
 }
 
@@ -1443,6 +1328,9 @@ impl crate::Disposable for Audio<'_> {
 }
 
 /// The osb_client `Generator` client owning a live storyboard runtime.
+///
+/// This is the only runtime client initialized explicitly. Remember to call
+/// `dispose` or drop it after use to release its native runtime.
 pub struct Generator {
     sb: crate::Runtime,
 }
@@ -1461,11 +1349,16 @@ impl Generator {
         }
     }
 
-    /// The audio client bound to this generator's live runtime.
-    pub fn audio(&mut self) -> Audio<'_> {
+    /// Creates the audio client bound to this generator's live runtime.
+    pub fn create_audio(&mut self) -> Audio<'_> {
         Audio {
             sb: Some(&mut self.sb),
         }
+    }
+
+    /// The audio client bound to this generator's live runtime.
+    pub fn audio(&mut self) -> Audio<'_> {
+        self.create_audio()
     }
 
     /// Return the duration of the runtime's loaded audio in milliseconds.

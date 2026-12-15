@@ -1,6 +1,8 @@
 # Media
 
-The osbClient `Media` client. Its overloads take positional values from the
+The abstract stateless osbClient `Media` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,11 +13,11 @@ unwrapped into ordinary values.
 Encode an image sequence into a video file and return its media metadata.
 
 ```ts
-encodeVideo(inputPattern: string, output: string, fps: number): MediaInfo
-encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null): MediaInfo
-encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null, crf: number | null): MediaInfo
-encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null, crf: number | null, pixelFormat: string | null): MediaInfo
-encodeVideo(options: EncodeVideoOptions): MediaInfo
+static encodeVideo(inputPattern: string, output: string, fps: number): MediaInfo
+static encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null): MediaInfo
+static encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null, crf: number | null): MediaInfo
+static encodeVideo(inputPattern: string, output: string, fps: number, codec: string | null, crf: number | null, pixelFormat: string | null): MediaInfo
+static encodeVideo(options: EncodeVideoOptions): MediaInfo
 ```
 
 **Options — `EncodeVideoOptions`**
@@ -36,16 +38,16 @@ An image-sequence encoding request (frames -> video).
 Render storyboard text or a model into a video file and return its media metadata.
 
 ```ts
-exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number): MediaInfo
-exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null): MediaInfo
-exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null): MediaInfo
-exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null): MediaInfo
-exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null): MediaInfo
-exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null): MediaInfo
-exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null): MediaInfo
-exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null, resolutionY: number | null): MediaInfo
-exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null, resolutionY: number | null, start: number | null): MediaInfo
-exportStoryboard(options: StoryboardVideoOptions): MediaInfo
+static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number): MediaInfo
+static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null): MediaInfo
+static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null): MediaInfo
+static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null): MediaInfo
+static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null): MediaInfo
+static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null): MediaInfo
+static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null): MediaInfo
+static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null, resolutionY: number | null): MediaInfo
+static exportStoryboard(height: number, output: string, resourceDir: string, text: string, width: number, audioPath: string | null, crf: number | null, end: number | null, fps: number | null, pixelFormat: string | null, resolutionX: number | null, resolutionY: number | null, start: number | null): MediaInfo
+static exportStoryboard(options: StoryboardVideoOptions): MediaInfo
 ```
 
 **Options — `StoryboardVideoOptions`**
@@ -73,8 +75,8 @@ A storyboard-to-video export request.
 Extract the audio track from a media file to the requested output path.
 
 ```ts
-extractAudio(input: string, output: string): void
-extractAudio(options: ExtractAudioOptions): void
+static extractAudio(input: string, output: string): void
+static extractAudio(options: ExtractAudioOptions): void
 ```
 
 **Options — `ExtractAudioOptions`**
@@ -91,15 +93,15 @@ An audio-extraction request (media -> audio file).
 Extract image frames from a video file and return the frame count.
 
 ```ts
-extractFrames(input: string, outputDir: string): FrameResult
-extractFrames(input: string, outputDir: string, count: number | null): FrameResult
-extractFrames(input: string, outputDir: string, count: number | null, end: number | null): FrameResult
-extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null): FrameResult
-extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null): FrameResult
-extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null): FrameResult
-extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null, start: number | null): FrameResult
-extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null, start: number | null, width: number | null): FrameResult
-extractFrames(options: ExtractFramesOptions): FrameResult
+static extractFrames(input: string, outputDir: string): FrameResult
+static extractFrames(input: string, outputDir: string, count: number | null): FrameResult
+static extractFrames(input: string, outputDir: string, count: number | null, end: number | null): FrameResult
+static extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null): FrameResult
+static extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null): FrameResult
+static extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null): FrameResult
+static extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null, start: number | null): FrameResult
+static extractFrames(input: string, outputDir: string, count: number | null, end: number | null, fps: number | null, height: number | null, pixelFormat: string | null, start: number | null, width: number | null): FrameResult
+static extractFrames(options: ExtractFramesOptions): FrameResult
 ```
 
 **Options — `ExtractFramesOptions`**
@@ -123,8 +125,8 @@ A frame-extraction request (video -> image sequence).
 Read a media file's container, stream and duration metadata.
 
 ```ts
-info(path: string): MediaInfo
-info(options: PathOptions): MediaInfo
+static info(path: string): MediaInfo
+static info(options: PathOptions): MediaInfo
 ```
 
 **Options — `PathOptions`**

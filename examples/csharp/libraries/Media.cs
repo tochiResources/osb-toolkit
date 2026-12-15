@@ -20,7 +20,7 @@ public static class Media
             object rendered = ExampleHelpers.Attempt(
                 "ImageGen.renderShapes",
                 () =>
-                    osb.ImageGen.RenderShapes(
+                    tochiRes.osbTK.Client.Libraries.ImageGen.RenderShapes(
                         new RenderShapesOptions
                         {
                             Width = 32,
@@ -46,14 +46,14 @@ public static class Media
             );
             object info = ExampleHelpers.Attempt(
                 "Media.info",
-                () => osb.Media.Info(shapeOutput).Format
+                () => tochiRes.osbTK.Client.Libraries.Media.Info(shapeOutput).Format
             );
             string framesDir = Path.Combine(root, "frames");
             Directory.CreateDirectory(framesDir);
             object frames = ExampleHelpers.Attempt(
                 "Media.extractFrames",
                 () =>
-                    osb.Media.ExtractFrames(
+                    tochiRes.osbTK.Client.Libraries.Media.ExtractFrames(
                         new ExtractFramesOptions { Input = shapeOutput, OutputDir = framesDir }
                     ).Count
             );
@@ -61,7 +61,7 @@ public static class Media
             object clip = ExampleHelpers.Attempt(
                 "Media.encodeVideo",
                 () =>
-                    osb.Media.EncodeVideo(
+                    tochiRes.osbTK.Client.Libraries.Media.EncodeVideo(
                         new EncodeVideoOptions
                         {
                             InputPattern = Path.Combine(framesDir, "frame_%04d.png"),
@@ -75,7 +75,7 @@ public static class Media
                 "Media.extractAudio",
                 () =>
                 {
-                    osb.Media.ExtractAudio(
+                    tochiRes.osbTK.Client.Libraries.Media.ExtractAudio(
                         new ExtractAudioOptions { Input = clipPath, Output = audioPath }
                     );
                     return "ok";
@@ -84,7 +84,7 @@ public static class Media
             object storyboard = ExampleHelpers.Attempt(
                 "Media.exportStoryboard",
                 () =>
-                    osb.Media.ExportStoryboard(
+                    tochiRes.osbTK.Client.Libraries.Media.ExportStoryboard(
                         new StoryboardVideoOptions
                         {
                             Text = ExampleHelpers.Osb,

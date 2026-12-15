@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.runtime;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Triangle2dAPI;
 import moe.tochi.osbtk.model.Node2dInput;
 import moe.tochi.osbtk.model.OsbOrigin;
@@ -11,59 +12,25 @@ import moe.tochi.osbtk.client.Triangle2dCreateOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Triangle2d` base client.
+ * The stateless OsbClient `Triangle2d` base client.
  */
-public abstract class Triangle2d implements AutoCloseable {
-    private final Triangle2dAPI api;
-
+public class Triangle2d {
     /**
-     * Creates a Triangle2d base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Triangle2d API
+     * @return the stateless API client
      */
-    protected Triangle2d(Triangle2dAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Triangle2d` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static Triangle2dAPI api() {
+        return new Triangle2dAPI(configuration());
     }
 
     /**
@@ -73,7 +40,7 @@ public abstract class Triangle2d implements AutoCloseable {
      *
      * @return A new 2D triangle node
      */
-    public moe.tochi.osbtk.model.Node2dInput create(String texturePath) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput create(String texturePath) throws ApiException {
         return create(Triangle2dCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -85,7 +52,7 @@ public abstract class Triangle2d implements AutoCloseable {
      *
      * @return A new 2D triangle node
      */
-    public moe.tochi.osbtk.model.Node2dInput create(String texturePath, List<Double> bitmapSize) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput create(String texturePath, List<Double> bitmapSize) throws ApiException {
         return create(Triangle2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
     }
 
@@ -98,7 +65,7 @@ public abstract class Triangle2d implements AutoCloseable {
      *
      * @return A new 2D triangle node
      */
-    public moe.tochi.osbtk.model.Node2dInput create(String texturePath, List<Double> bitmapSize, OsbOrigin origin) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput create(String texturePath, List<Double> bitmapSize, OsbOrigin origin) throws ApiException {
         return create(Triangle2dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).origin(origin).build());
     }
 
@@ -109,8 +76,8 @@ public abstract class Triangle2d implements AutoCloseable {
      *
      * @return A new 2D triangle node
      */
-    public moe.tochi.osbtk.model.Node2dInput create(Triangle2dCreateOptions options) throws ApiException {
-        return api.create(new Triangle2dCreateRequest()
+    public static moe.tochi.osbtk.model.Node2dInput create(Triangle2dCreateOptions options) throws ApiException {
+        return api().create(new Triangle2dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .origin(options.origin)
             .texturePath(options.texturePath));

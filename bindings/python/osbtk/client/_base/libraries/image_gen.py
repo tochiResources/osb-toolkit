@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.image_gen_api import ImageGenAPI
 from ....models.atlas_request import AtlasRequest
 from ....models.atlas_result import AtlasResult
@@ -9,53 +7,27 @@ from ....models.image_info import ImageInfo
 from ....models.render_shapes_request import RenderShapesRequest
 from ....models.rgba_color import RgbaColor
 from ....models.shape import Shape
-from ....client_support import Disposable
 from ...options import AtlasOptions, RenderShapesOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class ImageGen(Disposable, ABC):
-    """The osb_client `ImageGen` abstract base client."""
+class ImageGen:
+    """The stateless osb_client `ImageGen` base client."""
 
-    def __init__(self, api: ImageGenAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `ImageGen` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "ImageGen":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> ImageGenAPI:
+        """Returns the generated `ImageGen` API bound to the stateless native bridge."""
+        return ImageGenAPI(cls._configuration())
 
     @overload
-    def pack_atlas(self, maxWidth: int, output: str, paths: List[str]) -> AtlasResult:
+    @classmethod
+    def pack_atlas(cls, maxWidth: int, output: str, paths: List[str]) -> AtlasResult:
         """Pack frame images into a sprite atlas and return its frames and output metadata.
 
         Args:
@@ -69,7 +41,8 @@ class ImageGen(Disposable, ABC):
         ...
 
     @overload
-    def pack_atlas(self, maxWidth: int, output: str, paths: List[str], padding: Optional[int]) -> AtlasResult:
+    @classmethod
+    def pack_atlas(cls, maxWidth: int, output: str, paths: List[str], padding: Optional[int]) -> AtlasResult:
         """Pack frame images into a sprite atlas and return its frames and output metadata.
 
         Args:
@@ -84,7 +57,8 @@ class ImageGen(Disposable, ABC):
         ...
 
     @overload
-    def pack_atlas(self, options: AtlasOptions) -> AtlasResult:
+    @classmethod
+    def pack_atlas(cls, options: AtlasOptions) -> AtlasResult:
         """Pack frame images into a sprite atlas and return its frames and output metadata.
 
         Args:
@@ -95,17 +69,19 @@ class ImageGen(Disposable, ABC):
         """
         ...
 
-    def pack_atlas(self, *args: object, **kwargs: object) -> AtlasResult:
+    @classmethod
+    def pack_atlas(cls, *args: object, **kwargs: object) -> AtlasResult:
         """Pack frame images into a sprite atlas and return its frames and output metadata.
 
         Returns:
             The packed atlas
         """
         options = args[0] if args and isinstance(args[0], AtlasOptions) else AtlasOptions(*args, **kwargs)
-        return self._api.pack_atlas(AtlasRequest(**to_kwargs(options)))
+        return cls._api().pack_atlas(AtlasRequest(**to_kwargs(options)))
 
     @overload
-    def render_shapes(self, width: int, height: int, shapes: List[Shape], output: str) -> ImageInfo:
+    @classmethod
+    def render_shapes(cls, width: int, height: int, shapes: List[Shape], output: str) -> ImageInfo:
         """Render vector shapes into an image and return its dimensions and metadata.
 
         Args:
@@ -120,7 +96,8 @@ class ImageGen(Disposable, ABC):
         ...
 
     @overload
-    def render_shapes(self, width: int, height: int, shapes: List[Shape], output: str, background: Optional[RgbaColor]) -> ImageInfo:
+    @classmethod
+    def render_shapes(cls, width: int, height: int, shapes: List[Shape], output: str, background: Optional[RgbaColor]) -> ImageInfo:
         """Render vector shapes into an image and return its dimensions and metadata.
 
         Args:
@@ -136,7 +113,8 @@ class ImageGen(Disposable, ABC):
         ...
 
     @overload
-    def render_shapes(self, width: int, height: int, shapes: List[Shape], output: str, background: Optional[RgbaColor], supersample: Optional[int]) -> ImageInfo:
+    @classmethod
+    def render_shapes(cls, width: int, height: int, shapes: List[Shape], output: str, background: Optional[RgbaColor], supersample: Optional[int]) -> ImageInfo:
         """Render vector shapes into an image and return its dimensions and metadata.
 
         Args:
@@ -153,7 +131,8 @@ class ImageGen(Disposable, ABC):
         ...
 
     @overload
-    def render_shapes(self, options: RenderShapesOptions) -> ImageInfo:
+    @classmethod
+    def render_shapes(cls, options: RenderShapesOptions) -> ImageInfo:
         """Render vector shapes into an image and return its dimensions and metadata.
 
         Args:
@@ -164,11 +143,12 @@ class ImageGen(Disposable, ABC):
         """
         ...
 
-    def render_shapes(self, *args: object, **kwargs: object) -> ImageInfo:
+    @classmethod
+    def render_shapes(cls, *args: object, **kwargs: object) -> ImageInfo:
         """Render vector shapes into an image and return its dimensions and metadata.
 
         Returns:
             The rendered image's metadata
         """
         options = args[0] if args and isinstance(args[0], RenderShapesOptions) else RenderShapesOptions(*args, **kwargs)
-        return self._api.render_shapes(RenderShapesRequest(**to_kwargs(options)))
+        return cls._api().render_shapes(RenderShapesRequest(**to_kwargs(options)))

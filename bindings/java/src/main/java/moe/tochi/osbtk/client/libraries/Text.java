@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.TextAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Text` client.
+ * The abstract stateless OsbClient `Text` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Text extends moe.tochi.osbtk.client.base.libraries.Text implements AutoCloseable {
+public abstract class Text extends moe.tochi.osbtk.client.base.libraries.Text {
     /**
-     * Creates a new `Text` client.
-     */
-    public Text() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Text` client using the given API client.
-     */
-    public Text(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Text(ClientLease lease) {
-        super(new TextAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Text` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Text` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Text;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Text` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static TextAPI api() {
+        return new TextAPI(configuration());
+    }
 }

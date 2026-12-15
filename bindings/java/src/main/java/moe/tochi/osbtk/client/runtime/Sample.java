@@ -8,33 +8,16 @@ import moe.tochi.osbtk.api.SampleAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Sample` client.
+ * The abstract OsbClient `Sample` client. Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
  */
-public class Sample extends moe.tochi.osbtk.client.base.runtime.Sample implements AutoCloseable {
-    /**
-     * Creates a new `Sample` client bound to a live native runtime.
-     */
-    public Sample() {
-        this(ClientSessions.runtime(null, 640.0, 480.0), 0, 0);
-    }
-
-    /**
-     * Creates a new `Sample` client using the given API client.
-     */
-    public Sample(ApiClient apiClient) {
-        this(ClientSessions.runtime(apiClient, 640.0, 480.0), 0, 0);
-    }
-
-    /**
-     * Creates a new `Sample` client bound to a layer/sample handle pair.
-     */
-    public Sample(ApiClient apiClient, int layer, int sample) {
-        this(ClientSessions.runtime(apiClient, 640.0, 480.0), layer, sample);
-    }
-
-    private Sample(ClientLease lease, int layer, int sample) {
+public abstract class Sample extends moe.tochi.osbtk.client.base.runtime.Sample implements AutoCloseable {
+    Sample(ClientLease lease, int layer, int sample) {
         super(new SampleAPI(lease.apiClient()), layer, sample);
         initializeClient(lease);
+    }
+
+    static Sample createClient(ApiClient apiClient, int layer, int sample) {
+        return new SampleImpl(ClientSessions.runtime(apiClient, 640.0, 480.0), layer, sample);
     }
 
     /**
@@ -56,7 +39,13 @@ public class Sample extends moe.tochi.osbtk.client.base.runtime.Sample implement
      */
     @Override
     protected Sample createSampleClient(int layer, int sample) {
-        return new Sample(clientConfiguration, layer, sample);
+        return Sample.createClient(clientConfiguration, layer, sample);
     }
 
+}
+
+class SampleImpl extends Sample {
+    SampleImpl(ClientLease lease, int layer, int sample) {
+        super(lease, layer, sample);
+    }
 }

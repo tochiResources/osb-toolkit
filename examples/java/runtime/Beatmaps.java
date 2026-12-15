@@ -63,12 +63,11 @@ public final class Beatmaps {
                         ControlPoint controlPointAt = sb.controlPointAt(1000.0);
 
                         ApiClient client = Examples.statelessClient();
-                        var beatmapClient =
-                                new moe.tochi.osbtk.client.runtime.Beatmap(client);
+
                         Beatmap beatmapInfo =
-                                beatmapClient.info(BeatmapValueOptions.builder().beatmap(beatmap).build());
+                                moe.tochi.osbtk.client.runtime.Beatmap.info(BeatmapValueOptions.builder().beatmap(beatmap).build());
                         double beatmapDifficulty =
-                                beatmapClient.difficultyRange(
+                                moe.tochi.osbtk.client.runtime.Beatmap.difficultyRange(
                                         DifficultyRangeOptions.builder()
                                                 .difficulty(5.0)
                                                 .max(10.0)
@@ -77,21 +76,21 @@ public final class Beatmaps {
                                                 .build());
                         BeatmapTimeOptions at1000 =
                                 BeatmapTimeOptions.builder().beatmap(beatmap).time(1000.0).build();
-                        double bpmAt = beatmapClient.bpmAt(at1000);
-                        double beatDurationAt = beatmapClient.beatDurationAt(at1000);
+                        double bpmAt = moe.tochi.osbtk.client.runtime.Beatmap.bpmAt(at1000);
+                        double beatDurationAt = moe.tochi.osbtk.client.runtime.Beatmap.beatDurationAt(at1000);
                         OptionalControlPointResult beatmapControlPoint =
-                                beatmapClient.controlPointAt(at1000);
+                                moe.tochi.osbtk.client.runtime.Beatmap.controlPointAt(at1000);
                         BeatmapValueOptions beatmapOptions =
                                 BeatmapValueOptions.builder().beatmap(beatmap).build();
                         ControlPointsResult beatmapControlPoints =
-                                beatmapClient.controlPoints(beatmapOptions);
-                        ControlPoint beatmapTimingPoint = beatmapClient.timingPointAt(at1000);
+                                moe.tochi.osbtk.client.runtime.Beatmap.controlPoints(beatmapOptions);
+                        ControlPoint beatmapTimingPoint = moe.tochi.osbtk.client.runtime.Beatmap.timingPointAt(at1000);
                         TimingPointsResult beatmapTimingPoints =
-                                beatmapClient.timingPoints(beatmapOptions);
-                        HitObjectsResult beatmapHitObjects = beatmapClient.hitObjects(beatmapOptions);
-                        double beatmapHitObjectCount = beatmapClient.hitObjectCount(beatmapOptions);
+                                moe.tochi.osbtk.client.runtime.Beatmap.timingPoints(beatmapOptions);
+                        HitObjectsResult beatmapHitObjects = moe.tochi.osbtk.client.runtime.Beatmap.hitObjects(beatmapOptions);
+                        double beatmapHitObjectCount = moe.tochi.osbtk.client.runtime.Beatmap.hitObjectCount(beatmapOptions);
                         TimingTicksResult beatmapTicks =
-                                beatmapClient.timingTicks(
+                                moe.tochi.osbtk.client.runtime.Beatmap.timingTicks(
                                         TimingTickOptions.builder()
                                                 .beatmap(beatmap)
                                                 .startTime(0.0)
@@ -99,14 +98,12 @@ public final class Beatmaps {
                                                 .snapDivisor(4)
                                                 .build());
 
-                        var controlPointClient =
-                                new moe.tochi.osbtk.client.runtime.ControlPoint(
-                                        client);
+
                         ControlPoint controlPoint = beatmap.getTimingPoints().get(0);
                         ControlPointValueOptions cpOptions =
                                 ControlPointValueOptions.builder().controlPoint(controlPoint).build();
-                        double cpBpm = controlPointClient.bpm(cpOptions);
-                        boolean cpInherited = controlPointClient.isInherited(cpOptions);
+                        double cpBpm = moe.tochi.osbtk.client.runtime.ControlPoint.bpm(cpOptions);
+                        boolean cpInherited = moe.tochi.osbtk.client.runtime.ControlPoint.isInherited(cpOptions);
 
                         System.out.println(
                                 Examples.map(

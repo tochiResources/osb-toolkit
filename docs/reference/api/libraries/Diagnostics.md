@@ -1,6 +1,8 @@
 # Diagnostics
 
-The osbClient `Diagnostics` client. Its overloads take positional values from the
+The abstract stateless osbClient `Diagnostics` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,8 +13,8 @@ unwrapped into ordinary values.
 Diagnose a beatmap model for timing, structure and metadata issues.
 
 ```ts
-diagnoseBeatmap(beatmap: Beatmap): DiagnosticReport
-diagnoseBeatmap(options: DiagnoseBeatmapOptions): DiagnosticReport
+static diagnoseBeatmap(beatmap: Beatmap): DiagnosticReport
+static diagnoseBeatmap(options: DiagnoseBeatmapOptions): DiagnosticReport
 ```
 
 **Options — `DiagnoseBeatmapOptions`**
@@ -28,8 +30,8 @@ A diagnostics request for the beatmap model.
 Diagnose .osb storyboard text for parse and authoring issues.
 
 ```ts
-diagnoseOsb(text: string): DiagnosticReport
-diagnoseOsb(options: TextOptions): DiagnosticReport
+static diagnoseOsb(text: string): DiagnosticReport
+static diagnoseOsb(options: TextOptions): DiagnosticReport
 ```
 
 **Options — `TextOptions`**
@@ -45,8 +47,8 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 Diagnose .osu beatmap text for timing and structure issues.
 
 ```ts
-diagnoseOsu(text: string): DiagnosticReport
-diagnoseOsu(options: TextOptions): DiagnosticReport
+static diagnoseOsu(text: string): DiagnosticReport
+static diagnoseOsu(options: TextOptions): DiagnosticReport
 ```
 
 **Options — `TextOptions`**
@@ -62,8 +64,8 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 Diagnose a storyboard model for command, timing and overlap issues.
 
 ```ts
-diagnoseStoryboard(storyboard: Storyboard): DiagnosticReport
-diagnoseStoryboard(options: DiagnoseStoryboardOptions): DiagnosticReport
+static diagnoseStoryboard(storyboard: Storyboard): DiagnosticReport
+static diagnoseStoryboard(options: DiagnoseStoryboardOptions): DiagnosticReport
 ```
 
 **Options — `DiagnoseStoryboardOptions`**

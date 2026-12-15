@@ -28,5 +28,7 @@ browser. Both ship as the surfaces the generated SDKs drive.
 ## 4. SDK layer
 
 The generated clients install a small interceptor that routes each call to the
-native JSON bridge. The stateless surface is a single `Core` class; the
-runtime/handle-bound surfaces are `Generator`, `Layer`, `Group`, `Sprite` and friends.
+native JSON bridge. Stateless tags (any tag without an `x-osbtk-runtime`
+operation) are static clients that cannot be instantiated. `Generator` is the
+only explicitly initialized runtime client; `Layer`, `Group`, `Sprite`,
+`Animation`, `Sample` and `Audio` are factory-created runtime clients.

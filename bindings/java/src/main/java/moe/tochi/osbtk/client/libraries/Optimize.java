@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.OptimizeAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Optimize` client.
+ * The abstract stateless OsbClient `Optimize` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Optimize extends moe.tochi.osbtk.client.base.libraries.Optimize implements AutoCloseable {
+public abstract class Optimize extends moe.tochi.osbtk.client.base.libraries.Optimize {
     /**
-     * Creates a new `Optimize` client.
-     */
-    public Optimize() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Optimize` client using the given API client.
-     */
-    public Optimize(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Optimize(ClientLease lease) {
-        super(new OptimizeAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Optimize` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Optimize` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Optimize;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Optimize` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static OptimizeAPI api() {
+        return new OptimizeAPI(configuration());
+    }
 }

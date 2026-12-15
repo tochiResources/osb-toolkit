@@ -215,11 +215,11 @@ int main() {
 
         osbtk::osb_client::TextOptions osb_text;
         osb_text.text = exported_osb;
-        const osbtk::sdk::Json parsed = client.parsing.parse_osb(osb_text);
+        const osbtk::sdk::Json parsed = osbtk::osb_client::Parsing::parse_osb(osb_text);
 
         osbtk::osb_client::TextOptions osu_text;
         osu_text.text = examples::OSU;
-        const osbtk::sdk::Beatmap beatmap = client.parsing.parse_osu(osu_text);
+        const osbtk::sdk::Beatmap beatmap = osbtk::osb_client::Parsing::parse_osu(osu_text);
 
         const osbtk::sdk::Json loaded = generator.load_beatmap(osu_text);
         const double beatmap_count = generator.beatmap_count();

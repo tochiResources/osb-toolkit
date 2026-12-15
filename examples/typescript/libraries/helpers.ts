@@ -9,7 +9,6 @@ import {
   OsbOrigin,
   type StoryboardCommand,
   type Timeline,
-  nativeConfiguration,
   osb,
 } from '@tochii/osb-sdk-js';
 
@@ -59,7 +58,7 @@ async function main(): Promise<void> {
     scene3dCall: await osb.helpers.scene3d.orbit({ radius: 10, count: 5 }),
   };
 
-  const helperClient = new HelpersClient(nativeConfiguration());
+  const helperClient = HelpersClient;
   const helperService = {
     call: await helperClient.call({
       name: 'easing.stretchEasing',

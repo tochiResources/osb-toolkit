@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.runtime;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Node2dAPI;
 import moe.tochi.osbtk.model.Node2dAddChildRequest;
 import moe.tochi.osbtk.model.Node2dCreateRequest;
@@ -16,59 +17,25 @@ import moe.tochi.osbtk.client.Node2dTimeRangeOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Node2d` base client.
+ * The stateless OsbClient `Node2d` base client.
  */
-public abstract class Node2d implements AutoCloseable {
-    private final Node2dAPI api;
-
+public class Node2d {
     /**
-     * Creates a Node2d base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Node2d API
+     * @return the stateless API client
      */
-    protected Node2d(Node2dAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Node2d` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static Node2dAPI api() {
+        return new Node2dAPI(configuration());
     }
 
     /**
@@ -79,7 +46,7 @@ public abstract class Node2d implements AutoCloseable {
      *
      * @return The updated 2D node
      */
-    public moe.tochi.osbtk.model.Node2dInput addChild(Node2dInput child, Node2dInput node) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput addChild(Node2dInput child, Node2dInput node) throws ApiException {
         return addChild(Node2dAddChildOptions.builder().child(child).node(node).build());
     }
 
@@ -90,8 +57,8 @@ public abstract class Node2d implements AutoCloseable {
      *
      * @return The updated 2D node
      */
-    public moe.tochi.osbtk.model.Node2dInput addChild(Node2dAddChildOptions options) throws ApiException {
-        return api.addChild(new Node2dAddChildRequest()
+    public static moe.tochi.osbtk.model.Node2dInput addChild(Node2dAddChildOptions options) throws ApiException {
+        return api().addChild(new Node2dAddChildRequest()
             .child(options.child)
             .node(options.node));
     }
@@ -101,7 +68,7 @@ public abstract class Node2d implements AutoCloseable {
      *
      * @return An empty 2D group node
      */
-    public moe.tochi.osbtk.model.Node2dInput create() throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput create() throws ApiException {
         return create(Node2dCreateOptions.builder().build());
     }
 
@@ -112,7 +79,7 @@ public abstract class Node2d implements AutoCloseable {
      *
      * @return An empty 2D group node
      */
-    public moe.tochi.osbtk.model.Node2dInput create(OsbLayer layer) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput create(OsbLayer layer) throws ApiException {
         return create(Node2dCreateOptions.builder().layer(layer).build());
     }
 
@@ -124,7 +91,7 @@ public abstract class Node2d implements AutoCloseable {
      *
      * @return An empty 2D group node
      */
-    public moe.tochi.osbtk.model.Node2dInput create(OsbLayer layer, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput create(OsbLayer layer, String name) throws ApiException {
         return create(Node2dCreateOptions.builder().layer(layer).name(name).build());
     }
 
@@ -135,8 +102,8 @@ public abstract class Node2d implements AutoCloseable {
      *
      * @return An empty 2D group node
      */
-    public moe.tochi.osbtk.model.Node2dInput create(Node2dCreateOptions options) throws ApiException {
-        return api.create(new Node2dCreateRequest()
+    public static moe.tochi.osbtk.model.Node2dInput create(Node2dCreateOptions options) throws ApiException {
+        return api().create(new Node2dCreateRequest()
             .layer(options.layer)
             .name(options.name));
     }
@@ -148,7 +115,7 @@ public abstract class Node2d implements AutoCloseable {
      *
      * @return The node's keyframed span
      */
-    public moe.tochi.osbtk.model.TimeRangeResult timeRange(Node2dInput node) throws ApiException {
+    public static moe.tochi.osbtk.model.TimeRangeResult timeRange(Node2dInput node) throws ApiException {
         return timeRange(Node2dTimeRangeOptions.builder().node(node).build());
     }
 
@@ -159,8 +126,8 @@ public abstract class Node2d implements AutoCloseable {
      *
      * @return The node's keyframed span
      */
-    public moe.tochi.osbtk.model.TimeRangeResult timeRange(Node2dTimeRangeOptions options) throws ApiException {
-        return api.timeRange(new Node2dTimeRangeRequest()
+    public static moe.tochi.osbtk.model.TimeRangeResult timeRange(Node2dTimeRangeOptions options) throws ApiException {
+        return api().timeRange(new Node2dTimeRangeRequest()
             .node(options.node));
     }
 }

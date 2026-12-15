@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { TimelineAPI } from '../../../api/TimelineAPI';
 import type { Channel2d } from '../../../models/Channel2d';
 import type { TimeRangeResult } from '../../../models/TimeRangeResult';
@@ -9,23 +8,17 @@ import type { HelperOptions, TimelineAddOptions, TimelineAllClipsOptions, Timeli
 import { isHelperOptions, isTimelineAddOptions, isTimelineAllClipsOptions, isTimelineChildCountOptions, isTimelineClipCountOptions, isTimelineDurationOptions, isTimelineFlushOptions, isTimelineGroupOptions, isTimelineMergeOptions, isTimelineRepeatOptions, isTimelineReverseOptions, isTimelineScaleOptions, isTimelineShiftOptions, isTimelineSliceOptions, isTimelineStaggerOptions, isTimelineTimeRangeOptions } from '../../options';
 
 /**
- * The abstract osbClient `Timeline` base client.
+ * The stateless osbClient `Timeline` base client.
  */
-export abstract class Timeline implements Disposable {
-    /** Creates a new `Timeline` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: TimelineAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Timeline {
+    /** The stateless native bridge configuration resolved by the `Timeline` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Timeline` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Timeline` API client bound to the stateless native bridge. */
+    protected static get api(): TimelineAPI {
+        throw new Error('osbClient `Timeline` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -36,7 +29,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline with the clip added
      */
-    async add(channel: Channel2d, timeline: TimelineTree): Promise<TimelineTree>;
+    static async add(channel: Channel2d, timeline: TimelineTree): Promise<TimelineTree>;
     /**
      * Add a keyframe channel clip to a timeline at a start time.
      *
@@ -46,7 +39,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline with the clip added
      */
-    async add(channel: Channel2d, timeline: TimelineTree, start: number | null): Promise<TimelineTree>;
+    static async add(channel: Channel2d, timeline: TimelineTree, start: number | null): Promise<TimelineTree>;
     /**
      * Add a keyframe channel clip to a timeline at a start time.
      *
@@ -54,7 +47,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline with the clip added
      */
-    async add(options: TimelineAddOptions): Promise<TimelineTree>;
+    static async add(options: TimelineAddOptions): Promise<TimelineTree>;
     /**
      * Add a keyframe channel clip to a timeline at a start time.
      *
@@ -62,7 +55,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline with the clip added
      */
-    async add(optionsOrChannel?: TimelineAddOptions | Channel2d, timeline?: TimelineTree, start?: number | null): Promise<TimelineTree> {
+    static async add(optionsOrChannel?: TimelineAddOptions | Channel2d, timeline?: TimelineTree, start?: number | null): Promise<TimelineTree> {
         const options: TimelineAddOptions = isTimelineAddOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, timeline: timeline, start: start } as TimelineAddOptions);
@@ -76,7 +69,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns Every timeline clip in shared time coordinates
      */
-    async allClips(timeline: TimelineTree): Promise<TimelineClipItem[]>;
+    static async allClips(timeline: TimelineTree): Promise<TimelineClipItem[]>;
     /**
      * Return every clip in a timeline tree in shared time coordinates.
      *
@@ -84,7 +77,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns Every timeline clip in shared time coordinates
      */
-    async allClips(options: TimelineAllClipsOptions): Promise<TimelineClipItem[]>;
+    static async allClips(options: TimelineAllClipsOptions): Promise<TimelineClipItem[]>;
     /**
      * Return every clip in a timeline tree in shared time coordinates.
      *
@@ -92,7 +85,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns Every timeline clip in shared time coordinates
      */
-    async allClips(optionsOrTimeline?: TimelineAllClipsOptions | TimelineTree): Promise<TimelineClipItem[]> {
+    static async allClips(optionsOrTimeline?: TimelineAllClipsOptions | TimelineTree): Promise<TimelineClipItem[]> {
         const options: TimelineAllClipsOptions = isTimelineAllClipsOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineAllClipsOptions);
@@ -106,7 +99,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
      */
-    async call(name: string): Promise<unknown>;
+    static async call(name: string): Promise<unknown>;
     /**
      * Dispatch a raw timeline helper by name.
      *
@@ -115,7 +108,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
      */
-    async call(name: string, input: unknown): Promise<unknown>;
+    static async call(name: string, input: unknown): Promise<unknown>;
     /**
      * Dispatch a raw timeline helper by name.
      *
@@ -123,7 +116,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
      */
-    async call(options: HelperOptions): Promise<unknown>;
+    static async call(options: HelperOptions): Promise<unknown>;
     /**
      * Dispatch a raw timeline helper by name.
      *
@@ -131,7 +124,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
      */
-    async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
+    static async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
@@ -145,7 +138,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The number of direct child timelines
      */
-    async childCount(timeline: TimelineTree): Promise<number>;
+    static async childCount(timeline: TimelineTree): Promise<number>;
     /**
      * Return the number of direct child timelines.
      *
@@ -153,7 +146,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The number of direct child timelines
      */
-    async childCount(options: TimelineChildCountOptions): Promise<number>;
+    static async childCount(options: TimelineChildCountOptions): Promise<number>;
     /**
      * Return the number of direct child timelines.
      *
@@ -161,7 +154,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The number of direct child timelines
      */
-    async childCount(optionsOrTimeline?: TimelineChildCountOptions | TimelineTree): Promise<number> {
+    static async childCount(optionsOrTimeline?: TimelineChildCountOptions | TimelineTree): Promise<number> {
         const options: TimelineChildCountOptions = isTimelineChildCountOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineChildCountOptions);
@@ -175,7 +168,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The total number of clips in the timeline tree
      */
-    async clipCount(timeline: TimelineTree): Promise<number>;
+    static async clipCount(timeline: TimelineTree): Promise<number>;
     /**
      * Return the total number of clips across a timeline tree.
      *
@@ -183,7 +176,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The total number of clips in the timeline tree
      */
-    async clipCount(options: TimelineClipCountOptions): Promise<number>;
+    static async clipCount(options: TimelineClipCountOptions): Promise<number>;
     /**
      * Return the total number of clips across a timeline tree.
      *
@@ -191,7 +184,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The total number of clips in the timeline tree
      */
-    async clipCount(optionsOrTimeline?: TimelineClipCountOptions | TimelineTree): Promise<number> {
+    static async clipCount(optionsOrTimeline?: TimelineClipCountOptions | TimelineTree): Promise<number> {
         const options: TimelineClipCountOptions = isTimelineClipCountOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineClipCountOptions);
@@ -205,7 +198,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The latest clip end time in milliseconds
      */
-    async duration(timeline: TimelineTree): Promise<number>;
+    static async duration(timeline: TimelineTree): Promise<number>;
     /**
      * Return a timeline tree's latest clip end time.
      *
@@ -213,7 +206,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The latest clip end time in milliseconds
      */
-    async duration(options: TimelineDurationOptions): Promise<number>;
+    static async duration(options: TimelineDurationOptions): Promise<number>;
     /**
      * Return a timeline tree's latest clip end time.
      *
@@ -221,7 +214,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The latest clip end time in milliseconds
      */
-    async duration(optionsOrTimeline?: TimelineDurationOptions | TimelineTree): Promise<number> {
+    static async duration(optionsOrTimeline?: TimelineDurationOptions | TimelineTree): Promise<number> {
         const options: TimelineDurationOptions = isTimelineDurationOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineDurationOptions);
@@ -235,7 +228,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The flattened timeline tree with absolute clip times
      */
-    async flush(timeline: TimelineTree): Promise<TimelineTree>;
+    static async flush(timeline: TimelineTree): Promise<TimelineTree>;
     /**
      * Flatten a timeline tree and resolve every clip to absolute time.
      *
@@ -243,7 +236,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The flattened timeline tree with absolute clip times
      */
-    async flush(options: TimelineFlushOptions): Promise<TimelineTree>;
+    static async flush(options: TimelineFlushOptions): Promise<TimelineTree>;
     /**
      * Flatten a timeline tree and resolve every clip to absolute time.
      *
@@ -251,7 +244,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The flattened timeline tree with absolute clip times
      */
-    async flush(optionsOrTimeline?: TimelineFlushOptions | TimelineTree): Promise<TimelineTree> {
+    static async flush(optionsOrTimeline?: TimelineFlushOptions | TimelineTree): Promise<TimelineTree> {
         const options: TimelineFlushOptions = isTimelineFlushOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineFlushOptions);
@@ -265,7 +258,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline with the child group added
      */
-    async group(timeline: TimelineTree): Promise<TimelineTree>;
+    static async group(timeline: TimelineTree): Promise<TimelineTree>;
     /**
      * Add a child timeline group and return the updated timeline.
      *
@@ -274,7 +267,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline with the child group added
      */
-    async group(timeline: TimelineTree, child: TimelineTree | null): Promise<TimelineTree>;
+    static async group(timeline: TimelineTree, child: TimelineTree | null): Promise<TimelineTree>;
     /**
      * Add a child timeline group and return the updated timeline.
      *
@@ -282,7 +275,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline with the child group added
      */
-    async group(options: TimelineGroupOptions): Promise<TimelineTree>;
+    static async group(options: TimelineGroupOptions): Promise<TimelineTree>;
     /**
      * Add a child timeline group and return the updated timeline.
      *
@@ -290,7 +283,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline with the child group added
      */
-    async group(optionsOrTimeline?: TimelineGroupOptions | TimelineTree, child?: TimelineTree | null): Promise<TimelineTree> {
+    static async group(optionsOrTimeline?: TimelineGroupOptions | TimelineTree, child?: TimelineTree | null): Promise<TimelineTree> {
         const options: TimelineGroupOptions = isTimelineGroupOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline, child: child } as TimelineGroupOptions);
@@ -305,7 +298,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline with the other tree overlaid
      */
-    async merge(other: TimelineTree, timeline: TimelineTree): Promise<TimelineTree>;
+    static async merge(other: TimelineTree, timeline: TimelineTree): Promise<TimelineTree>;
     /**
      * Overlay another timeline's clips and children onto a timeline.
      *
@@ -313,7 +306,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline with the other tree overlaid
      */
-    async merge(options: TimelineMergeOptions): Promise<TimelineTree>;
+    static async merge(options: TimelineMergeOptions): Promise<TimelineTree>;
     /**
      * Overlay another timeline's clips and children onto a timeline.
      *
@@ -321,7 +314,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The timeline with the other tree overlaid
      */
-    async merge(optionsOrOther?: TimelineMergeOptions | TimelineTree, timeline?: TimelineTree): Promise<TimelineTree> {
+    static async merge(optionsOrOther?: TimelineMergeOptions | TimelineTree, timeline?: TimelineTree): Promise<TimelineTree> {
         const options: TimelineMergeOptions = isTimelineMergeOptions(optionsOrOther)
             ? optionsOrOther
             : ({ other: optionsOrOther, timeline: timeline } as TimelineMergeOptions);
@@ -333,7 +326,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns An empty timeline tree
      */
-    async new(): Promise<TimelineTree> {
+    static async new(): Promise<TimelineTree> {
         return (await this.api._new({})).value;
     }
 
@@ -344,7 +337,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The repeated timeline tree
      */
-    async repeat(timeline: TimelineTree): Promise<TimelineTree>;
+    static async repeat(timeline: TimelineTree): Promise<TimelineTree>;
     /**
      * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
@@ -353,7 +346,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The repeated timeline tree
      */
-    async repeat(timeline: TimelineTree, count: number | null): Promise<TimelineTree>;
+    static async repeat(timeline: TimelineTree, count: number | null): Promise<TimelineTree>;
     /**
      * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
@@ -363,7 +356,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The repeated timeline tree
      */
-    async repeat(timeline: TimelineTree, count: number | null, pingPong: boolean | null): Promise<TimelineTree>;
+    static async repeat(timeline: TimelineTree, count: number | null, pingPong: boolean | null): Promise<TimelineTree>;
     /**
      * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
@@ -371,7 +364,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The repeated timeline tree
      */
-    async repeat(options: TimelineRepeatOptions): Promise<TimelineTree>;
+    static async repeat(options: TimelineRepeatOptions): Promise<TimelineTree>;
     /**
      * Tile a timeline several times, optionally ping-ponging alternate copies.
      *
@@ -379,7 +372,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The repeated timeline tree
      */
-    async repeat(optionsOrTimeline?: TimelineRepeatOptions | TimelineTree, count?: number | null, pingPong?: boolean | null): Promise<TimelineTree> {
+    static async repeat(optionsOrTimeline?: TimelineRepeatOptions | TimelineTree, count?: number | null, pingPong?: boolean | null): Promise<TimelineTree> {
         const options: TimelineRepeatOptions = isTimelineRepeatOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline, count: count, pingPong: pingPong } as TimelineRepeatOptions);
@@ -393,7 +386,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The time-reversed timeline tree
      */
-    async reverse(timeline: TimelineTree): Promise<TimelineTree>;
+    static async reverse(timeline: TimelineTree): Promise<TimelineTree>;
     /**
      * Reverse a timeline in time about a start and end time.
      *
@@ -402,7 +395,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The time-reversed timeline tree
      */
-    async reverse(timeline: TimelineTree, end: number | null): Promise<TimelineTree>;
+    static async reverse(timeline: TimelineTree, end: number | null): Promise<TimelineTree>;
     /**
      * Reverse a timeline in time about a start and end time.
      *
@@ -412,7 +405,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The time-reversed timeline tree
      */
-    async reverse(timeline: TimelineTree, end: number | null, start: number | null): Promise<TimelineTree>;
+    static async reverse(timeline: TimelineTree, end: number | null, start: number | null): Promise<TimelineTree>;
     /**
      * Reverse a timeline in time about a start and end time.
      *
@@ -420,7 +413,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The time-reversed timeline tree
      */
-    async reverse(options: TimelineReverseOptions): Promise<TimelineTree>;
+    static async reverse(options: TimelineReverseOptions): Promise<TimelineTree>;
     /**
      * Reverse a timeline in time about a start and end time.
      *
@@ -428,7 +421,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The time-reversed timeline tree
      */
-    async reverse(optionsOrTimeline?: TimelineReverseOptions | TimelineTree, end?: number | null, start?: number | null): Promise<TimelineTree> {
+    static async reverse(optionsOrTimeline?: TimelineReverseOptions | TimelineTree, end?: number | null, start?: number | null): Promise<TimelineTree> {
         const options: TimelineReverseOptions = isTimelineReverseOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline, end: end, start: start } as TimelineReverseOptions);
@@ -443,7 +436,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The time-scaled timeline tree
      */
-    async scale(factor: number, timeline: TimelineTree): Promise<TimelineTree>;
+    static async scale(factor: number, timeline: TimelineTree): Promise<TimelineTree>;
     /**
      * Scale a timeline in time about an anchor by a factor.
      *
@@ -453,7 +446,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The time-scaled timeline tree
      */
-    async scale(factor: number, timeline: TimelineTree, anchor: number | null): Promise<TimelineTree>;
+    static async scale(factor: number, timeline: TimelineTree, anchor: number | null): Promise<TimelineTree>;
     /**
      * Scale a timeline in time about an anchor by a factor.
      *
@@ -461,7 +454,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The time-scaled timeline tree
      */
-    async scale(options: TimelineScaleOptions): Promise<TimelineTree>;
+    static async scale(options: TimelineScaleOptions): Promise<TimelineTree>;
     /**
      * Scale a timeline in time about an anchor by a factor.
      *
@@ -469,7 +462,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The time-scaled timeline tree
      */
-    async scale(optionsOrFactor?: TimelineScaleOptions | number, timeline?: TimelineTree, anchor?: number | null): Promise<TimelineTree> {
+    static async scale(optionsOrFactor?: TimelineScaleOptions | number, timeline?: TimelineTree, anchor?: number | null): Promise<TimelineTree> {
         const options: TimelineScaleOptions = isTimelineScaleOptions(optionsOrFactor)
             ? optionsOrFactor
             : ({ factor: optionsOrFactor, timeline: timeline, anchor: anchor } as TimelineScaleOptions);
@@ -484,7 +477,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The shifted timeline tree
      */
-    async shift(delta: number, timeline: TimelineTree): Promise<TimelineTree>;
+    static async shift(delta: number, timeline: TimelineTree): Promise<TimelineTree>;
     /**
      * Shift a timeline and its children by a delta in milliseconds.
      *
@@ -492,7 +485,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The shifted timeline tree
      */
-    async shift(options: TimelineShiftOptions): Promise<TimelineTree>;
+    static async shift(options: TimelineShiftOptions): Promise<TimelineTree>;
     /**
      * Shift a timeline and its children by a delta in milliseconds.
      *
@@ -500,7 +493,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The shifted timeline tree
      */
-    async shift(optionsOrDelta?: TimelineShiftOptions | number, timeline?: TimelineTree): Promise<TimelineTree> {
+    static async shift(optionsOrDelta?: TimelineShiftOptions | number, timeline?: TimelineTree): Promise<TimelineTree> {
         const options: TimelineShiftOptions = isTimelineShiftOptions(optionsOrDelta)
             ? optionsOrDelta
             : ({ delta: optionsOrDelta, timeline: timeline } as TimelineShiftOptions);
@@ -515,7 +508,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The sliced sub-timeline rebased to zero
      */
-    async slice(start: number, timeline: TimelineTree): Promise<TimelineTree>;
+    static async slice(start: number, timeline: TimelineTree): Promise<TimelineTree>;
     /**
      * Extract a sub-timeline over a time range and rebase it to zero.
      *
@@ -525,7 +518,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The sliced sub-timeline rebased to zero
      */
-    async slice(start: number, timeline: TimelineTree, end: number | null): Promise<TimelineTree>;
+    static async slice(start: number, timeline: TimelineTree, end: number | null): Promise<TimelineTree>;
     /**
      * Extract a sub-timeline over a time range and rebase it to zero.
      *
@@ -533,7 +526,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The sliced sub-timeline rebased to zero
      */
-    async slice(options: TimelineSliceOptions): Promise<TimelineTree>;
+    static async slice(options: TimelineSliceOptions): Promise<TimelineTree>;
     /**
      * Extract a sub-timeline over a time range and rebase it to zero.
      *
@@ -541,7 +534,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The sliced sub-timeline rebased to zero
      */
-    async slice(optionsOrStart?: TimelineSliceOptions | number, timeline?: TimelineTree, end?: number | null): Promise<TimelineTree> {
+    static async slice(optionsOrStart?: TimelineSliceOptions | number, timeline?: TimelineTree, end?: number | null): Promise<TimelineTree> {
         const options: TimelineSliceOptions = isTimelineSliceOptions(optionsOrStart)
             ? optionsOrStart
             : ({ start: optionsOrStart, timeline: timeline, end: end } as TimelineSliceOptions);
@@ -556,7 +549,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The staggered timeline tree
      */
-    async stagger(step: number, timeline: TimelineTree): Promise<TimelineTree>;
+    static async stagger(step: number, timeline: TimelineTree): Promise<TimelineTree>;
     /**
      * Offset each clip in a timeline by an index times a step.
      *
@@ -564,7 +557,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The staggered timeline tree
      */
-    async stagger(options: TimelineStaggerOptions): Promise<TimelineTree>;
+    static async stagger(options: TimelineStaggerOptions): Promise<TimelineTree>;
     /**
      * Offset each clip in a timeline by an index times a step.
      *
@@ -572,7 +565,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The staggered timeline tree
      */
-    async stagger(optionsOrStep?: TimelineStaggerOptions | number, timeline?: TimelineTree): Promise<TimelineTree> {
+    static async stagger(optionsOrStep?: TimelineStaggerOptions | number, timeline?: TimelineTree): Promise<TimelineTree> {
         const options: TimelineStaggerOptions = isTimelineStaggerOptions(optionsOrStep)
             ? optionsOrStep
             : ({ step: optionsOrStep, timeline: timeline } as TimelineStaggerOptions);
@@ -586,7 +579,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The occupied start and end time, or `null` when empty
      */
-    async timeRange(timeline: TimelineTree): Promise<TimeRangeResult | null>;
+    static async timeRange(timeline: TimelineTree): Promise<TimeRangeResult | null>;
     /**
      * Return a timeline's occupied start and end time, or null when empty.
      *
@@ -594,7 +587,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The occupied start and end time, or `null` when empty
      */
-    async timeRange(options: TimelineTimeRangeOptions): Promise<TimeRangeResult | null>;
+    static async timeRange(options: TimelineTimeRangeOptions): Promise<TimeRangeResult | null>;
     /**
      * Return a timeline's occupied start and end time, or null when empty.
      *
@@ -602,7 +595,7 @@ export abstract class Timeline implements Disposable {
      *
      * @returns The occupied start and end time, or `null` when empty
      */
-    async timeRange(optionsOrTimeline?: TimelineTimeRangeOptions | TimelineTree): Promise<TimeRangeResult | null> {
+    static async timeRange(optionsOrTimeline?: TimelineTimeRangeOptions | TimelineTree): Promise<TimeRangeResult | null> {
         const options: TimelineTimeRangeOptions = isTimelineTimeRangeOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineTimeRangeOptions);

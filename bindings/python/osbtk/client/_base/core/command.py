@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.command_api import CommandAPI
 from ....models.command_align_commands_request import CommandAlignCommandsRequest
 from ....models.command_apply_bezier_request import CommandApplyBezierRequest
@@ -24,53 +22,27 @@ from ....models.easing import Easing
 from ....models.helper_request import HelperRequest
 from ....models.storyboard_command import StoryboardCommand
 from ....models.storyboard_command_kind import StoryboardCommandKind
-from ....client_support import Disposable
 from ...options import CommandAlignCommandsOptions, CommandApplyBezierOptions, CommandApplyEasingOptions, CommandDuplicateCommandsOptions, CommandFilterCommandsOptions, CommandFlattenCommandsOptions, CommandMapCommandsOptions, CommandMergeCommandsOptions, CommandQuantizeCommandsOptions, CommandRandomizeCommandsOptions, CommandRemoveCommandsOptions, CommandReverseCommandsOptions, CommandScaleCommandsOptions, CommandSelectCommandsOptions, CommandSetEasingOptions, CommandShiftCommandsOptions, CommandSplitCommandsOptions, HelperOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Command(Disposable, ABC):
-    """The osb_client `Command` abstract base client."""
+class Command:
+    """The stateless osb_client `Command` base client."""
 
-    def __init__(self, api: CommandAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Command` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Command":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> CommandAPI:
+        """Returns the generated `Command` API bound to the stateless native bridge."""
+        return CommandAPI(cls._configuration())
 
     @overload
-    def align_commands(self, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
+    @classmethod
+    def align_commands(cls, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
         """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
@@ -82,7 +54,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def align_commands(self, commands: List[StoryboardCommand], beat: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def align_commands(cls, commands: List[StoryboardCommand], beat: Optional[float]) -> List[StoryboardCommand]:
         """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
@@ -95,7 +68,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def align_commands(self, commands: List[StoryboardCommand], beat: Optional[float], offset: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def align_commands(cls, commands: List[StoryboardCommand], beat: Optional[float], offset: Optional[float]) -> List[StoryboardCommand]:
         """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
@@ -109,7 +83,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def align_commands(self, commands: List[StoryboardCommand], beat: Optional[float], offset: Optional[float], subdivision: Optional[int]) -> List[StoryboardCommand]:
+    @classmethod
+    def align_commands(cls, commands: List[StoryboardCommand], beat: Optional[float], offset: Optional[float], subdivision: Optional[int]) -> List[StoryboardCommand]:
         """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
@@ -124,7 +99,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def align_commands(self, commands: List[StoryboardCommand], beat: Optional[float], offset: Optional[float], subdivision: Optional[int], valueStep: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def align_commands(cls, commands: List[StoryboardCommand], beat: Optional[float], offset: Optional[float], subdivision: Optional[int], valueStep: Optional[float]) -> List[StoryboardCommand]:
         """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
@@ -140,7 +116,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def align_commands(self, options: CommandAlignCommandsOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def align_commands(cls, options: CommandAlignCommandsOptions) -> List[StoryboardCommand]:
         """Snap command times to a beat grid and quantize scalar values to a step.
 
         Args:
@@ -151,17 +128,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def align_commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def align_commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Snap command times to a beat grid and quantize scalar values to a step.
 
         Returns:
             The command list aligned to the beat grid and value step
         """
         options = args[0] if args and isinstance(args[0], CommandAlignCommandsOptions) else CommandAlignCommandsOptions(*args, **kwargs)
-        return self._api.align_commands(CommandAlignCommandsRequest(**to_kwargs(options))).value
+        return cls._api().align_commands(CommandAlignCommandsRequest(**to_kwargs(options))).value
 
     @overload
-    def apply_bezier(self, commands: List[StoryboardCommand], kind: StoryboardCommandKind, x1: float, x2: float, y1: float, y2: float) -> List[StoryboardCommand]:
+    @classmethod
+    def apply_bezier(cls, commands: List[StoryboardCommand], kind: StoryboardCommandKind, x1: float, x2: float, y1: float, y2: float) -> List[StoryboardCommand]:
         """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
@@ -178,7 +157,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def apply_bezier(self, commands: List[StoryboardCommand], kind: StoryboardCommandKind, x1: float, x2: float, y1: float, y2: float, samples: Optional[int]) -> List[StoryboardCommand]:
+    @classmethod
+    def apply_bezier(cls, commands: List[StoryboardCommand], kind: StoryboardCommandKind, x1: float, x2: float, y1: float, y2: float, samples: Optional[int]) -> List[StoryboardCommand]:
         """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
@@ -196,7 +176,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def apply_bezier(self, options: CommandApplyBezierOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def apply_bezier(cls, options: CommandApplyBezierOptions) -> List[StoryboardCommand]:
         """Re-ease command spans using a cubic-bezier control curve.
 
         Args:
@@ -207,17 +188,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def apply_bezier(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def apply_bezier(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Re-ease command spans using a cubic-bezier control curve.
 
         Returns:
             The command list re-eased with the cubic-bezier curve
         """
         options = args[0] if args and isinstance(args[0], CommandApplyBezierOptions) else CommandApplyBezierOptions(*args, **kwargs)
-        return self._api.apply_bezier(CommandApplyBezierRequest(**to_kwargs(options))).value
+        return cls._api().apply_bezier(CommandApplyBezierRequest(**to_kwargs(options))).value
 
     @overload
-    def apply_easing(self, commands: List[StoryboardCommand], easing: Easing, kind: StoryboardCommandKind) -> List[StoryboardCommand]:
+    @classmethod
+    def apply_easing(cls, commands: List[StoryboardCommand], easing: Easing, kind: StoryboardCommandKind) -> List[StoryboardCommand]:
         """Re-ease command spans using the requested easing function.
 
         Args:
@@ -231,7 +214,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def apply_easing(self, commands: List[StoryboardCommand], easing: Easing, kind: StoryboardCommandKind, samples: Optional[int]) -> List[StoryboardCommand]:
+    @classmethod
+    def apply_easing(cls, commands: List[StoryboardCommand], easing: Easing, kind: StoryboardCommandKind, samples: Optional[int]) -> List[StoryboardCommand]:
         """Re-ease command spans using the requested easing function.
 
         Args:
@@ -246,7 +230,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def apply_easing(self, options: CommandApplyEasingOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def apply_easing(cls, options: CommandApplyEasingOptions) -> List[StoryboardCommand]:
         """Re-ease command spans using the requested easing function.
 
         Args:
@@ -257,17 +242,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def apply_easing(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def apply_easing(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Re-ease command spans using the requested easing function.
 
         Returns:
             The command list re-eased across the requested spans
         """
         options = args[0] if args and isinstance(args[0], CommandApplyEasingOptions) else CommandApplyEasingOptions(*args, **kwargs)
-        return self._api.apply_easing(CommandApplyEasingRequest(**to_kwargs(options))).value
+        return cls._api().apply_easing(CommandApplyEasingRequest(**to_kwargs(options))).value
 
     @overload
-    def call(self, name: str) -> List[StoryboardCommand]:
+    @classmethod
+    def call(cls, name: str) -> List[StoryboardCommand]:
         """Dispatch a raw storyboard command helper by name.
 
         Args:
@@ -279,7 +266,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def call(self, name: str, input: Optional[Any]) -> List[StoryboardCommand]:
+    @classmethod
+    def call(cls, name: str, input: Optional[Any]) -> List[StoryboardCommand]:
         """Dispatch a raw storyboard command helper by name.
 
         Args:
@@ -292,7 +280,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def call(self, options: HelperOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def call(cls, options: HelperOptions) -> List[StoryboardCommand]:
         """Dispatch a raw storyboard command helper by name.
 
         Args:
@@ -303,17 +292,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def call(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def call(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Dispatch a raw storyboard command helper by name.
 
         Returns:
             The transformed command list
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return self._api.call(HelperRequest(**to_kwargs(options))).value
+        return cls._api().call(HelperRequest(**to_kwargs(options))).value
 
     @overload
-    def duplicate_commands(self, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
+    @classmethod
+    def duplicate_commands(cls, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
         """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
@@ -325,7 +316,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def duplicate_commands(self, commands: List[StoryboardCommand], count: Optional[int]) -> List[StoryboardCommand]:
+    @classmethod
+    def duplicate_commands(cls, commands: List[StoryboardCommand], count: Optional[int]) -> List[StoryboardCommand]:
         """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
@@ -338,7 +330,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def duplicate_commands(self, commands: List[StoryboardCommand], count: Optional[int], offset: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def duplicate_commands(cls, commands: List[StoryboardCommand], count: Optional[int], offset: Optional[float]) -> List[StoryboardCommand]:
         """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
@@ -352,7 +345,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def duplicate_commands(self, options: CommandDuplicateCommandsOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def duplicate_commands(cls, options: CommandDuplicateCommandsOptions) -> List[StoryboardCommand]:
         """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Args:
@@ -363,17 +357,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def duplicate_commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def duplicate_commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Clone a command set several times, shifting each copy by an offset in milliseconds.
 
         Returns:
             The command list with duplicated copies appended
         """
         options = args[0] if args and isinstance(args[0], CommandDuplicateCommandsOptions) else CommandDuplicateCommandsOptions(*args, **kwargs)
-        return self._api.duplicate_commands(CommandDuplicateCommandsRequest(**to_kwargs(options))).value
+        return cls._api().duplicate_commands(CommandDuplicateCommandsRequest(**to_kwargs(options))).value
 
     @overload
-    def filter_commands(self, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
+    @classmethod
+    def filter_commands(cls, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
         """Keep only commands matching the kind or time range.
 
         Args:
@@ -385,7 +381,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def filter_commands(self, commands: List[StoryboardCommand], end: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def filter_commands(cls, commands: List[StoryboardCommand], end: Optional[float]) -> List[StoryboardCommand]:
         """Keep only commands matching the kind or time range.
 
         Args:
@@ -398,7 +395,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def filter_commands(self, commands: List[StoryboardCommand], end: Optional[float], kind: Optional[StoryboardCommandKind]) -> List[StoryboardCommand]:
+    @classmethod
+    def filter_commands(cls, commands: List[StoryboardCommand], end: Optional[float], kind: Optional[StoryboardCommandKind]) -> List[StoryboardCommand]:
         """Keep only commands matching the kind or time range.
 
         Args:
@@ -412,7 +410,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def filter_commands(self, commands: List[StoryboardCommand], end: Optional[float], kind: Optional[StoryboardCommandKind], start: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def filter_commands(cls, commands: List[StoryboardCommand], end: Optional[float], kind: Optional[StoryboardCommandKind], start: Optional[float]) -> List[StoryboardCommand]:
         """Keep only commands matching the kind or time range.
 
         Args:
@@ -427,7 +426,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def filter_commands(self, options: CommandFilterCommandsOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def filter_commands(cls, options: CommandFilterCommandsOptions) -> List[StoryboardCommand]:
         """Keep only commands matching the kind or time range.
 
         Args:
@@ -438,17 +438,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def filter_commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def filter_commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Keep only commands matching the kind or time range.
 
         Returns:
             The command list after filtering matches
         """
         options = args[0] if args and isinstance(args[0], CommandFilterCommandsOptions) else CommandFilterCommandsOptions(*args, **kwargs)
-        return self._api.filter_commands(CommandFilterCommandsRequest(**to_kwargs(options))).value
+        return cls._api().filter_commands(CommandFilterCommandsRequest(**to_kwargs(options))).value
 
     @overload
-    def flatten_commands(self, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
+    @classmethod
+    def flatten_commands(cls, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
         """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
@@ -460,7 +462,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def flatten_commands(self, commands: List[StoryboardCommand], kind: Optional[StoryboardCommandKind]) -> List[StoryboardCommand]:
+    @classmethod
+    def flatten_commands(cls, commands: List[StoryboardCommand], kind: Optional[StoryboardCommandKind]) -> List[StoryboardCommand]:
         """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
@@ -473,7 +476,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def flatten_commands(self, commands: List[StoryboardCommand], kind: Optional[StoryboardCommandKind], mode: Optional[str]) -> List[StoryboardCommand]:
+    @classmethod
+    def flatten_commands(cls, commands: List[StoryboardCommand], kind: Optional[StoryboardCommandKind], mode: Optional[str]) -> List[StoryboardCommand]:
         """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
@@ -487,7 +491,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def flatten_commands(self, commands: List[StoryboardCommand], kind: Optional[StoryboardCommandKind], mode: Optional[str], value: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def flatten_commands(cls, commands: List[StoryboardCommand], kind: Optional[StoryboardCommandKind], mode: Optional[str], value: Optional[float]) -> List[StoryboardCommand]:
         """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
@@ -502,7 +507,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def flatten_commands(self, options: CommandFlattenCommandsOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def flatten_commands(cls, options: CommandFlattenCommandsOptions) -> List[StoryboardCommand]:
         """Collapse commands to a single constant span using the chosen flatten mode.
 
         Args:
@@ -513,17 +519,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def flatten_commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def flatten_commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Collapse commands to a single constant span using the chosen flatten mode.
 
         Returns:
             The commands flattened to a constant value or mode
         """
         options = args[0] if args and isinstance(args[0], CommandFlattenCommandsOptions) else CommandFlattenCommandsOptions(*args, **kwargs)
-        return self._api.flatten_commands(CommandFlattenCommandsRequest(**to_kwargs(options))).value
+        return cls._api().flatten_commands(CommandFlattenCommandsRequest(**to_kwargs(options))).value
 
     @overload
-    def map_commands(self, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
+    @classmethod
+    def map_commands(cls, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
         """Map scalar command values through a scale and offset transform.
 
         Args:
@@ -535,7 +543,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def map_commands(self, commands: List[StoryboardCommand], valueOffset: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def map_commands(cls, commands: List[StoryboardCommand], valueOffset: Optional[float]) -> List[StoryboardCommand]:
         """Map scalar command values through a scale and offset transform.
 
         Args:
@@ -548,7 +557,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def map_commands(self, commands: List[StoryboardCommand], valueOffset: Optional[float], valueScale: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def map_commands(cls, commands: List[StoryboardCommand], valueOffset: Optional[float], valueScale: Optional[float]) -> List[StoryboardCommand]:
         """Map scalar command values through a scale and offset transform.
 
         Args:
@@ -562,7 +572,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def map_commands(self, options: CommandMapCommandsOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def map_commands(cls, options: CommandMapCommandsOptions) -> List[StoryboardCommand]:
         """Map scalar command values through a scale and offset transform.
 
         Args:
@@ -573,17 +584,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def map_commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def map_commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Map scalar command values through a scale and offset transform.
 
         Returns:
             The command list with scalar values mapped
         """
         options = args[0] if args and isinstance(args[0], CommandMapCommandsOptions) else CommandMapCommandsOptions(*args, **kwargs)
-        return self._api.map_commands(CommandMapCommandsRequest(**to_kwargs(options))).value
+        return cls._api().map_commands(CommandMapCommandsRequest(**to_kwargs(options))).value
 
     @overload
-    def merge_commands(self, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
+    @classmethod
+    def merge_commands(cls, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
         """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
@@ -595,7 +608,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def merge_commands(self, commands: List[StoryboardCommand], tolerance: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def merge_commands(cls, commands: List[StoryboardCommand], tolerance: Optional[float]) -> List[StoryboardCommand]:
         """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
@@ -608,7 +622,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def merge_commands(self, options: CommandMergeCommandsOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def merge_commands(cls, options: CommandMergeCommandsOptions) -> List[StoryboardCommand]:
         """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Args:
@@ -619,17 +634,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def merge_commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def merge_commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Merge adjacent continuous commands of the same kind within a tolerance.
 
         Returns:
             The command list with adjacent compatible commands merged
         """
         options = args[0] if args and isinstance(args[0], CommandMergeCommandsOptions) else CommandMergeCommandsOptions(*args, **kwargs)
-        return self._api.merge_commands(CommandMergeCommandsRequest(**to_kwargs(options))).value
+        return cls._api().merge_commands(CommandMergeCommandsRequest(**to_kwargs(options))).value
 
     @overload
-    def quantize_commands(self, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
+    @classmethod
+    def quantize_commands(cls, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
         """Round command times and scalar values to the requested steps.
 
         Args:
@@ -641,7 +658,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def quantize_commands(self, commands: List[StoryboardCommand], timeStep: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def quantize_commands(cls, commands: List[StoryboardCommand], timeStep: Optional[float]) -> List[StoryboardCommand]:
         """Round command times and scalar values to the requested steps.
 
         Args:
@@ -654,7 +672,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def quantize_commands(self, commands: List[StoryboardCommand], timeStep: Optional[float], valueStep: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def quantize_commands(cls, commands: List[StoryboardCommand], timeStep: Optional[float], valueStep: Optional[float]) -> List[StoryboardCommand]:
         """Round command times and scalar values to the requested steps.
 
         Args:
@@ -668,7 +687,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def quantize_commands(self, options: CommandQuantizeCommandsOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def quantize_commands(cls, options: CommandQuantizeCommandsOptions) -> List[StoryboardCommand]:
         """Round command times and scalar values to the requested steps.
 
         Args:
@@ -679,17 +699,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def quantize_commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def quantize_commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Round command times and scalar values to the requested steps.
 
         Returns:
             The command list quantized in time and value
         """
         options = args[0] if args and isinstance(args[0], CommandQuantizeCommandsOptions) else CommandQuantizeCommandsOptions(*args, **kwargs)
-        return self._api.quantize_commands(CommandQuantizeCommandsRequest(**to_kwargs(options))).value
+        return cls._api().quantize_commands(CommandQuantizeCommandsRequest(**to_kwargs(options))).value
 
     @overload
-    def randomize_commands(self, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
+    @classmethod
+    def randomize_commands(cls, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
         """Add seeded jitter to command endpoint values within a range.
 
         Args:
@@ -701,7 +723,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def randomize_commands(self, commands: List[StoryboardCommand], max: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def randomize_commands(cls, commands: List[StoryboardCommand], max: Optional[float]) -> List[StoryboardCommand]:
         """Add seeded jitter to command endpoint values within a range.
 
         Args:
@@ -714,7 +737,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def randomize_commands(self, commands: List[StoryboardCommand], max: Optional[float], min: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def randomize_commands(cls, commands: List[StoryboardCommand], max: Optional[float], min: Optional[float]) -> List[StoryboardCommand]:
         """Add seeded jitter to command endpoint values within a range.
 
         Args:
@@ -728,7 +752,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def randomize_commands(self, commands: List[StoryboardCommand], max: Optional[float], min: Optional[float], seed: Optional[int]) -> List[StoryboardCommand]:
+    @classmethod
+    def randomize_commands(cls, commands: List[StoryboardCommand], max: Optional[float], min: Optional[float], seed: Optional[int]) -> List[StoryboardCommand]:
         """Add seeded jitter to command endpoint values within a range.
 
         Args:
@@ -743,7 +768,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def randomize_commands(self, options: CommandRandomizeCommandsOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def randomize_commands(cls, options: CommandRandomizeCommandsOptions) -> List[StoryboardCommand]:
         """Add seeded jitter to command endpoint values within a range.
 
         Args:
@@ -754,17 +780,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def randomize_commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def randomize_commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Add seeded jitter to command endpoint values within a range.
 
         Returns:
             The command list with seeded value jitter applied
         """
         options = args[0] if args and isinstance(args[0], CommandRandomizeCommandsOptions) else CommandRandomizeCommandsOptions(*args, **kwargs)
-        return self._api.randomize_commands(CommandRandomizeCommandsRequest(**to_kwargs(options))).value
+        return cls._api().randomize_commands(CommandRandomizeCommandsRequest(**to_kwargs(options))).value
 
     @overload
-    def remove_commands(self, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
+    @classmethod
+    def remove_commands(cls, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
         """Remove commands matching the kind or time range.
 
         Args:
@@ -776,7 +804,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def remove_commands(self, commands: List[StoryboardCommand], end: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def remove_commands(cls, commands: List[StoryboardCommand], end: Optional[float]) -> List[StoryboardCommand]:
         """Remove commands matching the kind or time range.
 
         Args:
@@ -789,7 +818,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def remove_commands(self, commands: List[StoryboardCommand], end: Optional[float], kind: Optional[StoryboardCommandKind]) -> List[StoryboardCommand]:
+    @classmethod
+    def remove_commands(cls, commands: List[StoryboardCommand], end: Optional[float], kind: Optional[StoryboardCommandKind]) -> List[StoryboardCommand]:
         """Remove commands matching the kind or time range.
 
         Args:
@@ -803,7 +833,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def remove_commands(self, commands: List[StoryboardCommand], end: Optional[float], kind: Optional[StoryboardCommandKind], start: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def remove_commands(cls, commands: List[StoryboardCommand], end: Optional[float], kind: Optional[StoryboardCommandKind], start: Optional[float]) -> List[StoryboardCommand]:
         """Remove commands matching the kind or time range.
 
         Args:
@@ -818,7 +849,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def remove_commands(self, options: CommandRemoveCommandsOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def remove_commands(cls, options: CommandRemoveCommandsOptions) -> List[StoryboardCommand]:
         """Remove commands matching the kind or time range.
 
         Args:
@@ -829,17 +861,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def remove_commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def remove_commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Remove commands matching the kind or time range.
 
         Returns:
             The command list with matching commands removed
         """
         options = args[0] if args and isinstance(args[0], CommandRemoveCommandsOptions) else CommandRemoveCommandsOptions(*args, **kwargs)
-        return self._api.remove_commands(CommandRemoveCommandsRequest(**to_kwargs(options))).value
+        return cls._api().remove_commands(CommandRemoveCommandsRequest(**to_kwargs(options))).value
 
     @overload
-    def reverse_commands(self, commands: List[StoryboardCommand], end: float, start: float) -> List[StoryboardCommand]:
+    @classmethod
+    def reverse_commands(cls, commands: List[StoryboardCommand], end: float, start: float) -> List[StoryboardCommand]:
         """Reverse command order and values in time about a span.
 
         Args:
@@ -853,7 +887,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def reverse_commands(self, options: CommandReverseCommandsOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def reverse_commands(cls, options: CommandReverseCommandsOptions) -> List[StoryboardCommand]:
         """Reverse command order and values in time about a span.
 
         Args:
@@ -864,17 +899,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def reverse_commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def reverse_commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Reverse command order and values in time about a span.
 
         Returns:
             The reversed command list
         """
         options = args[0] if args and isinstance(args[0], CommandReverseCommandsOptions) else CommandReverseCommandsOptions(*args, **kwargs)
-        return self._api.reverse_commands(CommandReverseCommandsRequest(**to_kwargs(options))).value
+        return cls._api().reverse_commands(CommandReverseCommandsRequest(**to_kwargs(options))).value
 
     @overload
-    def scale_commands(self, commands: List[StoryboardCommand], factor: float) -> List[StoryboardCommand]:
+    @classmethod
+    def scale_commands(cls, commands: List[StoryboardCommand], factor: float) -> List[StoryboardCommand]:
         """Scale command times about an anchor by a factor.
 
         Args:
@@ -887,7 +924,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def scale_commands(self, commands: List[StoryboardCommand], factor: float, anchor: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def scale_commands(cls, commands: List[StoryboardCommand], factor: float, anchor: Optional[float]) -> List[StoryboardCommand]:
         """Scale command times about an anchor by a factor.
 
         Args:
@@ -901,7 +939,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def scale_commands(self, options: CommandScaleCommandsOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def scale_commands(cls, options: CommandScaleCommandsOptions) -> List[StoryboardCommand]:
         """Scale command times about an anchor by a factor.
 
         Args:
@@ -912,17 +951,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def scale_commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def scale_commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Scale command times about an anchor by a factor.
 
         Returns:
             The commands with times scaled around the anchor
         """
         options = args[0] if args and isinstance(args[0], CommandScaleCommandsOptions) else CommandScaleCommandsOptions(*args, **kwargs)
-        return self._api.scale_commands(CommandScaleCommandsRequest(**to_kwargs(options))).value
+        return cls._api().scale_commands(CommandScaleCommandsRequest(**to_kwargs(options))).value
 
     @overload
-    def select_commands(self, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
+    @classmethod
+    def select_commands(cls, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
         """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
@@ -934,7 +975,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def select_commands(self, commands: List[StoryboardCommand], end: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def select_commands(cls, commands: List[StoryboardCommand], end: Optional[float]) -> List[StoryboardCommand]:
         """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
@@ -947,7 +989,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def select_commands(self, commands: List[StoryboardCommand], end: Optional[float], kind: Optional[StoryboardCommandKind]) -> List[StoryboardCommand]:
+    @classmethod
+    def select_commands(cls, commands: List[StoryboardCommand], end: Optional[float], kind: Optional[StoryboardCommandKind]) -> List[StoryboardCommand]:
         """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
@@ -961,7 +1004,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def select_commands(self, commands: List[StoryboardCommand], end: Optional[float], kind: Optional[StoryboardCommandKind], start: Optional[float]) -> List[StoryboardCommand]:
+    @classmethod
+    def select_commands(cls, commands: List[StoryboardCommand], end: Optional[float], kind: Optional[StoryboardCommandKind], start: Optional[float]) -> List[StoryboardCommand]:
         """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
@@ -976,7 +1020,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def select_commands(self, options: CommandSelectCommandsOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def select_commands(cls, options: CommandSelectCommandsOptions) -> List[StoryboardCommand]:
         """Select commands matching a kind and/or time range without mutating the input.
 
         Args:
@@ -987,17 +1032,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def select_commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def select_commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Select commands matching a kind and/or time range without mutating the input.
 
         Returns:
             The commands matching the kind and time filter
         """
         options = args[0] if args and isinstance(args[0], CommandSelectCommandsOptions) else CommandSelectCommandsOptions(*args, **kwargs)
-        return self._api.select_commands(CommandSelectCommandsRequest(**to_kwargs(options))).value
+        return cls._api().select_commands(CommandSelectCommandsRequest(**to_kwargs(options))).value
 
     @overload
-    def set_easing(self, commands: List[StoryboardCommand], easing: Easing) -> List[StoryboardCommand]:
+    @classmethod
+    def set_easing(cls, commands: List[StoryboardCommand], easing: Easing) -> List[StoryboardCommand]:
         """Set the easing function on every command in the set.
 
         Args:
@@ -1010,7 +1057,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def set_easing(self, options: CommandSetEasingOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def set_easing(cls, options: CommandSetEasingOptions) -> List[StoryboardCommand]:
         """Set the easing function on every command in the set.
 
         Args:
@@ -1021,17 +1069,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def set_easing(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def set_easing(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Set the easing function on every command in the set.
 
         Returns:
             The command list with the easing updated
         """
         options = args[0] if args and isinstance(args[0], CommandSetEasingOptions) else CommandSetEasingOptions(*args, **kwargs)
-        return self._api.set_easing(CommandSetEasingRequest(**to_kwargs(options))).value
+        return cls._api().set_easing(CommandSetEasingRequest(**to_kwargs(options))).value
 
     @overload
-    def shift_commands(self, commands: List[StoryboardCommand], delta: float) -> List[StoryboardCommand]:
+    @classmethod
+    def shift_commands(cls, commands: List[StoryboardCommand], delta: float) -> List[StoryboardCommand]:
         """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
@@ -1044,7 +1094,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def shift_commands(self, options: CommandShiftCommandsOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def shift_commands(cls, options: CommandShiftCommandsOptions) -> List[StoryboardCommand]:
         """Shift every command's start and end time by a delta in milliseconds.
 
         Args:
@@ -1055,17 +1106,19 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def shift_commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def shift_commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Shift every command's start and end time by a delta in milliseconds.
 
         Returns:
             The commands with start and end times shifted
         """
         options = args[0] if args and isinstance(args[0], CommandShiftCommandsOptions) else CommandShiftCommandsOptions(*args, **kwargs)
-        return self._api.shift_commands(CommandShiftCommandsRequest(**to_kwargs(options))).value
+        return cls._api().shift_commands(CommandShiftCommandsRequest(**to_kwargs(options))).value
 
     @overload
-    def split_commands(self, at: float, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
+    @classmethod
+    def split_commands(cls, at: float, commands: List[StoryboardCommand]) -> List[StoryboardCommand]:
         """Split commands spanning a time into two linear pieces.
 
         Args:
@@ -1078,7 +1131,8 @@ class Command(Disposable, ABC):
         ...
 
     @overload
-    def split_commands(self, options: CommandSplitCommandsOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def split_commands(cls, options: CommandSplitCommandsOptions) -> List[StoryboardCommand]:
         """Split commands spanning a time into two linear pieces.
 
         Args:
@@ -1089,11 +1143,12 @@ class Command(Disposable, ABC):
         """
         ...
 
-    def split_commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def split_commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Split commands spanning a time into two linear pieces.
 
         Returns:
             The command list split at the requested time
         """
         options = args[0] if args and isinstance(args[0], CommandSplitCommandsOptions) else CommandSplitCommandsOptions(*args, **kwargs)
-        return self._api.split_commands(CommandSplitCommandsRequest(**to_kwargs(options))).value
+        return cls._api().split_commands(CommandSplitCommandsRequest(**to_kwargs(options))).value

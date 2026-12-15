@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { ImageGenAPI } from '../../api/ImageGenAPI';
 import { ImageGen as ImageGenBase } from '../base/libraries/ImageGen';
 
 /**
- * The osbClient `ImageGen` client.
+ * The abstract stateless osbClient `ImageGen` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class ImageGen extends ImageGenBase implements Disposable {
-    /**
-     * Creates a new `ImageGen` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new ImageGenAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class ImageGen extends ImageGenBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `ImageGen` instance.
-     */
-    static instanceOf(value: unknown): value is ImageGen {
-        return value instanceof ImageGen;
+    /** The generated `ImageGen` API client bound to the stateless native bridge. */
+    protected static get api(): ImageGenAPI {
+        return new ImageGenAPI(this.configuration);
     }
 }

@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { MediaAPI } from '../../api/MediaAPI';
 import { Media as MediaBase } from '../base/libraries/Media';
 
 /**
- * The osbClient `Media` client.
+ * The abstract stateless osbClient `Media` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Media extends MediaBase implements Disposable {
-    /**
-     * Creates a new `Media` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new MediaAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Media extends MediaBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Media` instance.
-     */
-    static instanceOf(value: unknown): value is Media {
-        return value instanceof Media;
+    /** The generated `Media` API client bound to the stateless native bridge. */
+    protected static get api(): MediaAPI {
+        return new MediaAPI(this.configuration);
     }
 }

@@ -1,6 +1,8 @@
 # Optimize
 
-The osbClient `Optimize` client. Its overloads take positional values from the
+The abstract stateless osbClient `Optimize` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,9 +13,9 @@ unwrapped into ordinary values.
 Re-export .osb storyboard text using the requested writer settings.
 
 ```ts
-exportOsb(text: string): string
-exportOsb(text: string, exportSettings: ExportSettingsInput | null): string
-exportOsb(options: ExportOsbOptions): string
+static exportOsb(text: string): string
+static exportOsb(text: string, exportSettings: ExportSettingsInput | null): string
+static exportOsb(options: ExportOsbOptions): string
 ```
 
 **Options — `ExportOsbOptions`**
@@ -30,9 +32,9 @@ A direct `.osb` export request from raw text.
 Export a storyboard model to .osb text using the requested writer settings.
 
 ```ts
-exportStoryboard(storyboard: Storyboard): string
-exportStoryboard(storyboard: Storyboard, exportSettings: ExportSettingsInput | null): string
-exportStoryboard(options: ExportStoryboardOptions): string
+static exportStoryboard(storyboard: Storyboard): string
+static exportStoryboard(storyboard: Storyboard, exportSettings: ExportSettingsInput | null): string
+static exportStoryboard(options: ExportStoryboardOptions): string
 ```
 
 **Options — `ExportStoryboardOptions`**
@@ -49,9 +51,9 @@ A direct `.osb` export request from a storyboard model.
 Optimize .osb storyboard text and return the rewritten text with statistics.
 
 ```ts
-optimizeOsb(options: OptimizeOptionsInput, text: string): OptimizeResult
-optimizeOsb(options: OptimizeOptionsInput, text: string, exportSettings: ExportSettingsInput | null): OptimizeResult
-optimizeOsb(options: OptimizeOptions): OptimizeResult
+static optimizeOsb(options: OptimizeOptionsInput, text: string): OptimizeResult
+static optimizeOsb(options: OptimizeOptionsInput, text: string, exportSettings: ExportSettingsInput | null): OptimizeResult
+static optimizeOsb(options: OptimizeOptions): OptimizeResult
 ```
 
 **Options — `OptimizeOptions`**
@@ -69,8 +71,8 @@ An `.osb` optimization request.
 Remove duplicate or unnecessary timing points from .osu text and return statistics.
 
 ```ts
-optimizeOsu(text: string): OptimizeOsuResult
-optimizeOsu(options: OptimizeOsuOptions): OptimizeOsuResult
+static optimizeOsu(text: string): OptimizeOsuResult
+static optimizeOsu(options: OptimizeOsuOptions): OptimizeOsuResult
 ```
 
 **Options — `OptimizeOsuOptions`**
@@ -86,9 +88,9 @@ An `.osu` optimization request.
 Optimize a storyboard model and return the rewritten .osb text with statistics.
 
 ```ts
-optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard): OptimizeResult
-optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard, exportSettings: ExportSettingsInput | null): OptimizeResult
-optimizeStoryboard(options: OptimizeStoryboardOptions): OptimizeResult
+static optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard): OptimizeResult
+static optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard, exportSettings: ExportSettingsInput | null): OptimizeResult
+static optimizeStoryboard(options: OptimizeStoryboardOptions): OptimizeResult
 ```
 
 **Options — `OptimizeStoryboardOptions`**

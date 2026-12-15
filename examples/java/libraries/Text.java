@@ -14,8 +14,7 @@ public final class Text {
     private Text() {}
 
     public static void main(String[] args) throws Exception {
-        var textClient =
-                new moe.tochi.osbtk.client.libraries.Text(Examples.statelessClient());
+
         GlyphAtlasInput atlas =
                 new GlyphAtlasInput()
                         .lineHeight(16.0)
@@ -33,8 +32,8 @@ public final class Text {
                                                 .advance(11.0)
                                                 .width(10.0)
                                                 .height(12.0)));
-        TextLayoutResult layout = textClient.layout(atlas, "AB");
-        Node3dInput plane = textClient.plane(atlas, "AB");
+        TextLayoutResult layout = moe.tochi.osbtk.client.libraries.Text.layout(atlas, "AB");
+        Node3dInput plane = moe.tochi.osbtk.client.libraries.Text.plane(atlas, "AB");
 
         System.out.println(
                 Examples.map(

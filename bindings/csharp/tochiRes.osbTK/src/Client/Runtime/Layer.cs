@@ -9,23 +9,18 @@ using LayerBase = global::tochiRes.osbTK.Client.Base.Runtime.Layer;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Layer` client.
+/// The abstract OsbClient `Layer` client. Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
 /// </summary>
-public class Layer : LayerBase, IDisposable
+public abstract class Layer : LayerBase, IDisposable
 {
-    /// <summary>
-    /// Creates a new `Layer` client.
-    /// </summary>
-    public Layer(Configuration configuration = null, int handle = 0)
-        : this(ClientSessions.Runtime(configuration), handle)
-    {
-    }
-
     private Layer(ClientLease lease, int handle)
         : base(new LayerAPI(lease.Transport, lease.Transport, lease.Configuration), handle)
     {
         InitializeClient(lease.Configuration, lease);
     }
+
+    internal static Layer CreateClient(Configuration configuration = null, int handle = 0) =>
+        new LayerImpl(ClientSessions.Runtime(configuration), handle);
 
     /// <summary>
     /// Returns whether `value` is a `Layer` instance.
@@ -33,14 +28,22 @@ public class Layer : LayerBase, IDisposable
     public static bool InstanceOf(object value) => value is Layer;
 
     /// <summary>Creates the public sprite client for a layer/sprite handle pair.</summary>
-    protected override Sprite CreateSpriteClient(int layer, int sprite) => new Sprite(ClientConfiguration, layer, sprite);
+    protected override Sprite CreateSpriteClient(int layer, int sprite) => Sprite.CreateClient(ClientConfiguration, layer, sprite);
 
     /// <summary>Creates the public animation client for a layer/sprite handle pair.</summary>
-    protected override Animation CreateAnimationClient(int layer, int sprite) => new Animation(ClientConfiguration, layer, sprite);
+    protected override Animation CreateAnimationClient(int layer, int sprite) => Animation.CreateClient(ClientConfiguration, layer, sprite);
 
     /// <summary>Creates the public sample client for a layer/sample handle pair.</summary>
-    protected override Sample CreateSampleClient(int layer, int sample) => new Sample(ClientConfiguration, layer, sample);
+    protected override Sample CreateSampleClient(int layer, int sample) => Sample.CreateClient(ClientConfiguration, layer, sample);
 
     /// <summary>Creates the public group client for a child group handle.</summary>
-    protected override Group CreateGroupClient(int handle) => new Group(ClientConfiguration, handle);
+    protected override Group CreateGroupClient(int handle) => Group.CreateClient(ClientConfiguration, handle);
+
+    private sealed class LayerImpl : Layer
+    {
+        internal LayerImpl(ClientLease lease, int handle)
+            : base(lease, handle)
+        {
+        }
+    }
 }

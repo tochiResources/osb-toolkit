@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { WorldAPI } from '../../api/WorldAPI';
 import { World as WorldBase } from '../base/runtime/World';
 
 /**
- * The osbClient `World` client.
+ * The abstract stateless osbClient `World` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class World extends WorldBase implements Disposable {
-    /**
-     * Creates a new `World` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new WorldAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class World extends WorldBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `World` instance.
-     */
-    static instanceOf(value: unknown): value is World {
-        return value instanceof World;
+    /** The generated `World` API client bound to the stateless native bridge. */
+    protected static get api(): WorldAPI {
+        return new WorldAPI(this.configuration);
     }
 }

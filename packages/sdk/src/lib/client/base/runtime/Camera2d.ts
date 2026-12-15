@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { Camera2dAPI } from '../../../api/Camera2dAPI';
 import type { Camera2dInput } from '../../../models/Camera2dInput';
 import type { Camera2dState } from '../../../models/Camera2dState';
@@ -7,23 +6,17 @@ import type { Camera2dStateOptions } from '../../options';
 import { isCamera2dStateOptions } from '../../options';
 
 /**
- * The abstract osbClient `Camera2d` base client.
+ * The stateless osbClient `Camera2d` base client.
  */
-export abstract class Camera2d implements Disposable {
-    /** Creates a new `Camera2d` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: Camera2dAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Camera2d {
+    /** The stateless native bridge configuration resolved by the `Camera2d` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Camera2d` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Camera2d` API client bound to the stateless native bridge. */
+    protected static get api(): Camera2dAPI {
+        throw new Error('osbClient `Camera2d` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -31,7 +24,7 @@ export abstract class Camera2d implements Disposable {
      *
      * @returns A new 2D camera value
      */
-    async create(): Promise<Camera2dInput> {
+    static async create(): Promise<Camera2dInput> {
         return this.api.create();
     }
 
@@ -43,7 +36,7 @@ export abstract class Camera2d implements Disposable {
      *
      * @returns The sampled 2D camera
      */
-    async stateAt(camera: Camera2dInput, time: number): Promise<Camera2dState>;
+    static async stateAt(camera: Camera2dInput, time: number): Promise<Camera2dState>;
     /**
      * Sample a 2D camera's position, zoom and rotation at a time.
      *
@@ -51,7 +44,7 @@ export abstract class Camera2d implements Disposable {
      *
      * @returns The sampled 2D camera
      */
-    async stateAt(options: Camera2dStateOptions): Promise<Camera2dState>;
+    static async stateAt(options: Camera2dStateOptions): Promise<Camera2dState>;
     /**
      * Sample a 2D camera's position, zoom and rotation at a time.
      *
@@ -59,7 +52,7 @@ export abstract class Camera2d implements Disposable {
      *
      * @returns The sampled 2D camera
      */
-    async stateAt(optionsOrCamera?: Camera2dStateOptions | Camera2dInput, time?: number): Promise<Camera2dState> {
+    static async stateAt(optionsOrCamera?: Camera2dStateOptions | Camera2dInput, time?: number): Promise<Camera2dState> {
         const options: Camera2dStateOptions = isCamera2dStateOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, time: time } as Camera2dStateOptions);

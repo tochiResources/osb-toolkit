@@ -8,33 +8,16 @@ import moe.tochi.osbtk.api.SpriteAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Sprite` client.
+ * The abstract OsbClient `Sprite` client. Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
  */
-public class Sprite extends moe.tochi.osbtk.client.base.runtime.Sprite implements AutoCloseable {
-    /**
-     * Creates a new `Sprite` client bound to a live native runtime.
-     */
-    public Sprite() {
-        this(ClientSessions.runtime(null, 640.0, 480.0), 0, 0);
-    }
-
-    /**
-     * Creates a new `Sprite` client using the given API client.
-     */
-    public Sprite(ApiClient apiClient) {
-        this(ClientSessions.runtime(apiClient, 640.0, 480.0), 0, 0);
-    }
-
-    /**
-     * Creates a new `Sprite` client bound to a layer/sprite handle pair.
-     */
-    public Sprite(ApiClient apiClient, int layer, int sprite) {
-        this(ClientSessions.runtime(apiClient, 640.0, 480.0), layer, sprite);
-    }
-
-    private Sprite(ClientLease lease, int layer, int sprite) {
+public abstract class Sprite extends moe.tochi.osbtk.client.base.runtime.Sprite implements AutoCloseable {
+    Sprite(ClientLease lease, int layer, int sprite) {
         super(new SpriteAPI(lease.apiClient()), layer, sprite);
         initializeClient(lease);
+    }
+
+    static Sprite createClient(ApiClient apiClient, int layer, int sprite) {
+        return new SpriteImpl(ClientSessions.runtime(apiClient, 640.0, 480.0), layer, sprite);
     }
 
     /**
@@ -47,4 +30,10 @@ public class Sprite extends moe.tochi.osbtk.client.base.runtime.Sprite implement
         return value instanceof moe.tochi.osbtk.client.base.runtime.Sprite;
     }
 
+}
+
+class SpriteImpl extends Sprite {
+    SpriteImpl(ClientLease lease, int layer, int sprite) {
+        super(lease, layer, sprite);
+    }
 }

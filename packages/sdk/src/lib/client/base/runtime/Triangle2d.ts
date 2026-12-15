@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { Triangle2dAPI } from '../../../api/Triangle2dAPI';
 import type { Node2dInput } from '../../../models/Node2dInput';
 import type { OsbOrigin } from '../../../models/OsbOrigin';
@@ -7,23 +6,17 @@ import type { Triangle2dCreateOptions } from '../../options';
 import { isTriangle2dCreateOptions } from '../../options';
 
 /**
- * The abstract osbClient `Triangle2d` base client.
+ * The stateless osbClient `Triangle2d` base client.
  */
-export abstract class Triangle2d implements Disposable {
-    /** Creates a new `Triangle2d` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: Triangle2dAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Triangle2d {
+    /** The stateless native bridge configuration resolved by the `Triangle2d` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Triangle2d` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Triangle2d` API client bound to the stateless native bridge. */
+    protected static get api(): Triangle2dAPI {
+        throw new Error('osbClient `Triangle2d` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -33,7 +26,7 @@ export abstract class Triangle2d implements Disposable {
      *
      * @returns A new 2D triangle node
      */
-    async create(texturePath: string): Promise<Node2dInput>;
+    static async create(texturePath: string): Promise<Node2dInput>;
     /**
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
@@ -42,7 +35,7 @@ export abstract class Triangle2d implements Disposable {
      *
      * @returns A new 2D triangle node
      */
-    async create(texturePath: string, bitmapSize: number[] | null): Promise<Node2dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null): Promise<Node2dInput>;
     /**
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
@@ -52,7 +45,7 @@ export abstract class Triangle2d implements Disposable {
      *
      * @returns A new 2D triangle node
      */
-    async create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Node2dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Promise<Node2dInput>;
     /**
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
@@ -60,7 +53,7 @@ export abstract class Triangle2d implements Disposable {
      *
      * @returns A new 2D triangle node
      */
-    async create(options: Triangle2dCreateOptions): Promise<Node2dInput>;
+    static async create(options: Triangle2dCreateOptions): Promise<Node2dInput>;
     /**
      * Create a 2D triangle node with optional texture, origin and bitmap size.
      *
@@ -68,7 +61,7 @@ export abstract class Triangle2d implements Disposable {
      *
      * @returns A new 2D triangle node
      */
-    async create(optionsOrTexturePath?: Triangle2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null): Promise<Node2dInput> {
+    static async create(optionsOrTexturePath?: Triangle2dCreateOptions | string, bitmapSize?: number[] | null, origin?: OsbOrigin | null): Promise<Node2dInput> {
         const options: Triangle2dCreateOptions = isTriangle2dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin } as Triangle2dCreateOptions);

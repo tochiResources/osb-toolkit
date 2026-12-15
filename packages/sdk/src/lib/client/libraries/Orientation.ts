@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { OrientationAPI } from '../../api/OrientationAPI';
 import { Orientation as OrientationBase } from '../base/libraries/Orientation';
 
 /**
- * The osbClient `Orientation` client.
+ * The abstract stateless osbClient `Orientation` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Orientation extends OrientationBase implements Disposable {
-    /**
-     * Creates a new `Orientation` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new OrientationAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Orientation extends OrientationBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Orientation` instance.
-     */
-    static instanceOf(value: unknown): value is Orientation {
-        return value instanceof Orientation;
+    /** The generated `Orientation` API client bound to the stateless native bridge. */
+    protected static get api(): OrientationAPI {
+        return new OrientationAPI(this.configuration);
     }
 }

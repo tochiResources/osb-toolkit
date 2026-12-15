@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { OptimizeAPI } from '../../../api/OptimizeAPI';
 import type { ExportSettingsInput } from '../../../models/ExportSettingsInput';
 import type { OptimizeOptionsInput } from '../../../models/OptimizeOptionsInput';
@@ -10,23 +9,17 @@ import type { ExportOsbOptions, ExportStoryboardOptions, OptimizeOptions, Optimi
 import { isExportOsbOptions, isExportStoryboardOptions, isOptimizeOptions, isOptimizeOsuOptions, isOptimizeStoryboardOptions } from '../../options';
 
 /**
- * The abstract osbClient `Optimize` base client.
+ * The stateless osbClient `Optimize` base client.
  */
-export abstract class Optimize implements Disposable {
-    /** Creates a new `Optimize` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: OptimizeAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Optimize {
+    /** The stateless native bridge configuration resolved by the `Optimize` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Optimize` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Optimize` API client bound to the stateless native bridge. */
+    protected static get api(): OptimizeAPI {
+        throw new Error('osbClient `Optimize` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -36,7 +29,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The exported `.osb` text
      */
-    async exportOsb(text: string): Promise<string>;
+    static async exportOsb(text: string): Promise<string>;
     /**
      * Re-export .osb storyboard text using the requested writer settings.
      *
@@ -45,7 +38,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The exported `.osb` text
      */
-    async exportOsb(text: string, exportSettings: ExportSettingsInput | null): Promise<string>;
+    static async exportOsb(text: string, exportSettings: ExportSettingsInput | null): Promise<string>;
     /**
      * Re-export .osb storyboard text using the requested writer settings.
      *
@@ -53,7 +46,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The exported `.osb` text
      */
-    async exportOsb(options: ExportOsbOptions): Promise<string>;
+    static async exportOsb(options: ExportOsbOptions): Promise<string>;
     /**
      * Re-export .osb storyboard text using the requested writer settings.
      *
@@ -61,7 +54,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The exported `.osb` text
      */
-    async exportOsb(optionsOrText?: ExportOsbOptions | string, exportSettings?: ExportSettingsInput | null): Promise<string> {
+    static async exportOsb(optionsOrText?: ExportOsbOptions | string, exportSettings?: ExportSettingsInput | null): Promise<string> {
         const options: ExportOsbOptions = isExportOsbOptions(optionsOrText)
             ? optionsOrText
             : ({ text: optionsOrText, exportSettings: exportSettings } as ExportOsbOptions);
@@ -75,7 +68,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The exported `.osb` text
      */
-    async exportStoryboard(storyboard: Storyboard): Promise<string>;
+    static async exportStoryboard(storyboard: Storyboard): Promise<string>;
     /**
      * Export a storyboard model to .osb text using the requested writer settings.
      *
@@ -84,7 +77,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The exported `.osb` text
      */
-    async exportStoryboard(storyboard: Storyboard, exportSettings: ExportSettingsInput | null): Promise<string>;
+    static async exportStoryboard(storyboard: Storyboard, exportSettings: ExportSettingsInput | null): Promise<string>;
     /**
      * Export a storyboard model to .osb text using the requested writer settings.
      *
@@ -92,7 +85,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The exported `.osb` text
      */
-    async exportStoryboard(options: ExportStoryboardOptions): Promise<string>;
+    static async exportStoryboard(options: ExportStoryboardOptions): Promise<string>;
     /**
      * Export a storyboard model to .osb text using the requested writer settings.
      *
@@ -100,7 +93,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The exported `.osb` text
      */
-    async exportStoryboard(optionsOrStoryboard?: ExportStoryboardOptions | Storyboard, exportSettings?: ExportSettingsInput | null): Promise<string> {
+    static async exportStoryboard(optionsOrStoryboard?: ExportStoryboardOptions | Storyboard, exportSettings?: ExportSettingsInput | null): Promise<string> {
         const options: ExportStoryboardOptions = isExportStoryboardOptions(optionsOrStoryboard)
             ? optionsOrStoryboard
             : ({ storyboard: optionsOrStoryboard, exportSettings: exportSettings } as ExportStoryboardOptions);
@@ -115,7 +108,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The optimized `.osb` text and stats
      */
-    async optimizeOsb(options: OptimizeOptionsInput, text: string): Promise<OptimizeResult>;
+    static async optimizeOsb(options: OptimizeOptionsInput, text: string): Promise<OptimizeResult>;
     /**
      * Optimize .osb storyboard text and return the rewritten text with statistics.
      *
@@ -125,7 +118,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The optimized `.osb` text and stats
      */
-    async optimizeOsb(options: OptimizeOptionsInput, text: string, exportSettings: ExportSettingsInput | null): Promise<OptimizeResult>;
+    static async optimizeOsb(options: OptimizeOptionsInput, text: string, exportSettings: ExportSettingsInput | null): Promise<OptimizeResult>;
     /**
      * Optimize .osb storyboard text and return the rewritten text with statistics.
      *
@@ -133,7 +126,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The optimized `.osb` text and stats
      */
-    async optimizeOsb(options: OptimizeOptions): Promise<OptimizeResult>;
+    static async optimizeOsb(options: OptimizeOptions): Promise<OptimizeResult>;
     /**
      * Optimize .osb storyboard text and return the rewritten text with statistics.
      *
@@ -141,7 +134,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The optimized `.osb` text and stats
      */
-    async optimizeOsb(optionsOrOptions?: OptimizeOptions | OptimizeOptionsInput, text?: string, exportSettings?: ExportSettingsInput | null): Promise<OptimizeResult> {
+    static async optimizeOsb(optionsOrOptions?: OptimizeOptions | OptimizeOptionsInput, text?: string, exportSettings?: ExportSettingsInput | null): Promise<OptimizeResult> {
         const options: OptimizeOptions = isOptimizeOptions(optionsOrOptions)
             ? optionsOrOptions
             : ({ options: optionsOrOptions, text: text, exportSettings: exportSettings } as OptimizeOptions);
@@ -155,7 +148,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The optimized `.osu` text and stats
      */
-    async optimizeOsu(text: string): Promise<OptimizeOsuResult>;
+    static async optimizeOsu(text: string): Promise<OptimizeOsuResult>;
     /**
      * Remove duplicate or unnecessary timing points from .osu text and return statistics.
      *
@@ -163,7 +156,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The optimized `.osu` text and stats
      */
-    async optimizeOsu(options: OptimizeOsuOptions): Promise<OptimizeOsuResult>;
+    static async optimizeOsu(options: OptimizeOsuOptions): Promise<OptimizeOsuResult>;
     /**
      * Remove duplicate or unnecessary timing points from .osu text and return statistics.
      *
@@ -171,7 +164,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The optimized `.osu` text and stats
      */
-    async optimizeOsu(optionsOrText?: OptimizeOsuOptions | string): Promise<OptimizeOsuResult> {
+    static async optimizeOsu(optionsOrText?: OptimizeOsuOptions | string): Promise<OptimizeOsuResult> {
         const options: OptimizeOsuOptions = isOptimizeOsuOptions(optionsOrText)
             ? optionsOrText
             : ({ text: optionsOrText } as OptimizeOsuOptions);
@@ -186,7 +179,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The optimized `.osb` text and stats
      */
-    async optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard): Promise<OptimizeResult>;
+    static async optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard): Promise<OptimizeResult>;
     /**
      * Optimize a storyboard model and return the rewritten .osb text with statistics.
      *
@@ -196,7 +189,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The optimized `.osb` text and stats
      */
-    async optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard, exportSettings: ExportSettingsInput | null): Promise<OptimizeResult>;
+    static async optimizeStoryboard(options: OptimizeOptionsInput, storyboard: Storyboard, exportSettings: ExportSettingsInput | null): Promise<OptimizeResult>;
     /**
      * Optimize a storyboard model and return the rewritten .osb text with statistics.
      *
@@ -204,7 +197,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The optimized `.osb` text and stats
      */
-    async optimizeStoryboard(options: OptimizeStoryboardOptions): Promise<OptimizeResult>;
+    static async optimizeStoryboard(options: OptimizeStoryboardOptions): Promise<OptimizeResult>;
     /**
      * Optimize a storyboard model and return the rewritten .osb text with statistics.
      *
@@ -212,7 +205,7 @@ export abstract class Optimize implements Disposable {
      *
      * @returns The optimized `.osb` text and stats
      */
-    async optimizeStoryboard(optionsOrOptions?: OptimizeStoryboardOptions | OptimizeOptionsInput, storyboard?: Storyboard, exportSettings?: ExportSettingsInput | null): Promise<OptimizeResult> {
+    static async optimizeStoryboard(optionsOrOptions?: OptimizeStoryboardOptions | OptimizeOptionsInput, storyboard?: Storyboard, exportSettings?: ExportSettingsInput | null): Promise<OptimizeResult> {
         const options: OptimizeStoryboardOptions = isOptimizeStoryboardOptions(optionsOrOptions)
             ? optionsOrOptions
             : ({ options: optionsOrOptions, storyboard: storyboard, exportSettings: exportSettings } as OptimizeStoryboardOptions);

@@ -2,7 +2,14 @@ import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync
 import { join } from 'node:path';
 
 import { root } from '../shared';
-import { clientName, optionFor, orderedProperties, readContract, sectionOf } from './shared';
+import {
+  clientName,
+  isRuntimeTag,
+  optionFor,
+  orderedProperties,
+  readContract,
+  sectionOf,
+} from './shared';
 import { tsPropertyType, tsResultType } from './typescript';
 
 /** Result wrappers the osbClient clients unwrap into ordinary values. */
@@ -135,16 +142,16 @@ const rustDoc = `# Rust osb_client module
 The \`osb-sdk\` crate generates \`crates/osb-sdk/src/osb_client.rs\`: one \`<X>Options\`
 struct per request and one client per tag.
 
-- Stateless tags (\`Core\`, \`Audio\`, \`Diagnostics\`, \`Helpers\`, \`Image\`,
-  \`ImageGen\`, \`Media\`, \`Optimize\`, \`Scene3d\`) are fields on
-  \`osb_client::Client\`.
-- The runtime-bound superset \`Generator\` owns the live runtime directly (it
-  can also be created with \`Generator::new(width, height)\` or
-  \`Generator::default()\`). Its factory methods return the concrete
-  \`Layer\`, \`Group\`, \`Sprite\`, \`Animation\` and \`Sample\` clients, which share
-  the generator's runtime.
-- \`Audio::fft\` works without a runtime; \`Generator::audio()\` binds the same
-  client to the generator's runtime for \`get_fft\` and \`audio_duration\`.
+- Stateless tags are static unit structs whose operations are associated
+  functions (for example \`Core::version()\`). They have no instance state, no
+  constructor and no \`Disposable\` implementation, and resolve the generated API
+  against the shared stateless native bridge.
+- Only the runtime-bound superset \`Generator\` can be initialized explicitly
+  (with \`Generator::new(width, height)\` or \`Generator::default()\`). Remember to
+  dispose or drop it after use to release its runtime. Its factory methods return
+  the concrete \`Layer\`, \`Group\`, \`Sprite\`, \`Animation\` and \`Sample\` clients, and
+  its \`create_audio()\` factory returns an \`Audio\` client sharing the same runtime.
+  Other runtime clients cannot be constructed explicitly.
 - \`osb_client::create_storyboard\` / \`create_storyboard_with\` run a callback with
   a live \`Generator\` and drop it afterwards unless \`dispose: false\` is set on
   \`StoryboardOptions\`, including on errors and panics.
@@ -187,16 +194,19 @@ let storyboard = osb_sdk::osb_client::create_storyboard(|sb| {
 const cppDoc = `# C++ osb_client header
 
 \`bindings/cpp/osbtk_osb_client.hpp\` is generated from the contract alongside
-\`osbtk_sdk.hpp\`. It contains the \`<X>Options\` structs, abstract \`detail::<X>Base\`
-clients and the public concrete \`<X>\` superset clients.
+\`osbtk_sdk.hpp\`. It contains the \`<X>Options\` structs, static stateless
+\`detail::<X>Base\` implementations and the public \`<X>\` classes.
 
-- Stateless clients (\`Core\`, \`Audio\`, \`Diagnostics\`, \`Optimize\`, \`Image\`,
-  \`ImageGen\`, \`Media\`, \`Scene3d\`, \`Helpers\`) are members of
-  \`osbtk::osb_client::Client\`.
-- \`osbtk::osb_client::Generator\` owns a live runtime bridge and exposes the
-  generator operations directly. \`get_layer\`/\`get_sprite\` return concrete
-  \`Layer\`/\`Sprite\` clients, and its factory-created \`Layer\`, \`Group\`,
-  \`Sprite\`, \`Animation\` and \`Sample\` clients share its runtime bridge.
+- Constructing \`osbtk::osb_client::Client client(library)\` configures the shared
+  stateless native bridge. Stateless classes are abstract and resolve the
+  generated API against that bridge; call their static operations directly, for
+  example \`osbtk::osb_client::Text::layout(options)\`. They have no disposal.
+- \`osbtk::osb_client::Generator\` is the only runtime client that can be
+  initialized explicitly. Remember to dispose it after use to release its
+  native runtime. Its \`get_layer\`/\`get_sprite\` factories return concrete
+  \`Layer\`/\`Sprite\` clients, and \`create_audio()\` returns an \`Audio\` client bound
+  to the same runtime bridge. Other runtime clients cannot be initialized
+  explicitly; obtain them from factory methods.
 - Complex request options are typed structs (\`ImageOptions\`, \`Shape\`,
   \`RgbaColor\`, \`ExtractFramesOptions\`, ...). Only the contract's free-form
   values stay JSON strings (command \`start_json\`/\`end_json\`, helper
@@ -208,6 +218,7 @@ clients and the public concrete \`<X>\` superset clients.
 
 \`\`\`cpp
 osbtk::Library library(path);
+osbtk::osb_client::Client client(library);
 osbtk::osb_client::create_storyboard(library, [](osbtk::osb_client::Generator& sb) {
     osbtk::osb_client::Layer layer = sb.get_layer("Foreground");
     osbtk::osb_client::Sprite sprite =
@@ -256,10 +267,23 @@ export function emitOsbClientDocs(): void {
     const name = clientName(tag);
     sections[section].push(name);
     mkdirSync(join(output, section), { recursive: true });
+    const isStatic = !isRuntimeTag(contract, tag);
     const lines = [
       `# ${name}`,
       '',
-      `The osbClient \`${name}\` client. Its overloads take positional values from the`,
+      ...(isStatic
+        ? [
+            `The abstract stateless osbClient \`${name}\` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.`,
+          ]
+        : tag === 'Generator'
+          ? [
+              `The osbClient \`${name}\` client. This is the only runtime client initialized explicitly; remember to dispose or close it after use to release its native runtime.`,
+            ]
+          : [
+              `The abstract runtime osbClient \`${name}\` client. Obtain an instance from a \`Generator\` or another runtime factory; it cannot be initialized explicitly.`,
+            ]),
+      '',
+      'Its overloads take positional values from the',
       'smallest required arity upward, then the `<X>Options` form; results are',
       'unwrapped into ordinary values.',
       '',
@@ -313,7 +337,12 @@ export function emitOsbClientDocs(): void {
       lines.push(`### \`${op.name}\``, '');
       const description = op.description || op.summary;
       if (description) lines.push(description.trim(), '');
-      lines.push('```ts', ...signatures, '```', '');
+      lines.push(
+        '```ts',
+        ...signatures.map(signature => (isStatic ? `static ${signature}` : signature)),
+        '```',
+        ''
+      );
 
       if (option && option.properties.length > 0) {
         lines.push(
@@ -349,10 +378,11 @@ export function emitOsbClientDocs(): void {
     [
       '# SDK reference',
       '',
-      'The typed SDK surface, generated from the native bridge contract. The',
-      'non-runtime `Core` classes have no handles or storyboard state; the',
-      'runtime classes are bound to a live runtime; the libraries are the',
-      'stateless media/image/etc. helpers.',
+      'The typed SDK surface, generated from the native bridge contract. Tags',
+      'without the `x-osbtk-runtime` marker are stateless static clients that',
+      'cannot be instantiated. Only `Generator` is an explicitly initialized',
+      'runtime client; remember to dispose or close it after use. Other runtime',
+      'clients are abstract and returned by factory methods.',
       '',
       'Every options-based method takes the individual values positionally',
       '(ordered by ascending arity), then the `<X>Options` form. TypeScript, C#,',

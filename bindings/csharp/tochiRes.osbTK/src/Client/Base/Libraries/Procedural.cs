@@ -9,54 +9,16 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Base.Libraries;
 
 /// <summary>
-/// The abstract OsbClient `Procedural` base client.
+/// The stateless OsbClient `Procedural` base client.
 /// </summary>
-public abstract class Procedural : IDisposable
+public class Procedural
 {
-    private readonly ProceduralAPI api;
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    /// <summary>
-    /// Creates a new abstract `Procedural` base client.
-    /// </summary>
-    protected Procedural(ProceduralAPI api)
-    {
-        this.api = api;
-    }
-    private IDisposable _clientLifetime;
-
-    /// <summary>
-    /// The client configuration used to construct child clients.
-    /// </summary>
-    protected Configuration ClientConfiguration { get; private set; }
-
-    /// <summary>
-    /// Whether <see cref="Dispose"/> has released this client's native bridge.
-    /// </summary>
-    public bool IsDisposed { get; private set; }
-
-    /// <summary>
-    /// Registers the bridge session owned by this client.
-    /// </summary>
-    protected void InitializeClient(Configuration configuration, IDisposable lifetime)
-    {
-        ClientConfiguration = configuration;
-        _clientLifetime = lifetime;
-    }
-
-    /// <summary>
-    /// Releases the client's native bridge.
-    /// </summary>
-    public void Dispose()
-    {
-        if (IsDisposed)
-        {
-            return;
-        }
-        IsDisposed = true;
-        _clientLifetime?.Dispose();
-        _clientLifetime = null!;
-        GC.SuppressFinalize(this);
-    }
+    /// <summary>The generated `Procedural` API client bound to the stateless native bridge.</summary>
+    protected static ProceduralAPI Api =>
+        new ProceduralAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 
     /// <summary>
     /// Generate procedural sprite resources and return the manifest of written files.
@@ -68,13 +30,13 @@ public abstract class Procedural : IDisposable
     /// <param name="Projection">The subdivision strategy.</param>
     /// <param name="SourcePath">The source sprite path.</param>
     /// <returns>The generated sprite manifest</returns>
-    public Model.SpriteManifestResult Generate(List<double> Anchor, Model.Vector2 BitmapSize, Model.ProjectionContextInput Context, string OutDir, Model.SpriteProjectionInput Projection, string SourcePath) =>
-        this.Generate(new SpriteGenerateOptions { Anchor = Anchor, BitmapSize = BitmapSize, Context = Context, OutDir = OutDir, Projection = Projection, SourcePath = SourcePath });
+    public static Model.SpriteManifestResult Generate(List<double> Anchor, Model.Vector2 BitmapSize, Model.ProjectionContextInput Context, string OutDir, Model.SpriteProjectionInput Projection, string SourcePath) =>
+        Generate(new SpriteGenerateOptions { Anchor = Anchor, BitmapSize = BitmapSize, Context = Context, OutDir = OutDir, Projection = Projection, SourcePath = SourcePath });
 
     /// <summary>
     /// Generate procedural sprite resources and return the manifest of written files.
     /// </summary>
     /// <param name="options">Generate procedural sprite resources and return the manifest of written files.</param>
     /// <returns>The generated sprite manifest</returns>
-    public Model.SpriteManifestResult Generate(SpriteGenerateOptions options) => api.Generate(new Model.SpriteGenerateRequest(options.Anchor, options.BitmapSize, options.Context, options.OutDir, options.Projection, options.SourcePath));
+    public static Model.SpriteManifestResult Generate(SpriteGenerateOptions options) => Api.Generate(new Model.SpriteGenerateRequest(options.Anchor, options.BitmapSize, options.Context, options.OutDir, options.Projection, options.SourcePath));
 }

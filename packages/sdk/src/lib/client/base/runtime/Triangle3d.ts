@@ -1,28 +1,21 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { Triangle3dAPI } from '../../../api/Triangle3dAPI';
 import type { Node3dInput } from '../../../models/Node3dInput';
 import type { Triangle3dCreateOptions } from '../../options';
 import { isTriangle3dCreateOptions } from '../../options';
 
 /**
- * The abstract osbClient `Triangle3d` base client.
+ * The stateless osbClient `Triangle3d` base client.
  */
-export abstract class Triangle3d implements Disposable {
-    /** Creates a new `Triangle3d` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: Triangle3dAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Triangle3d {
+    /** The stateless native bridge configuration resolved by the `Triangle3d` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Triangle3d` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Triangle3d` API client bound to the stateless native bridge. */
+    protected static get api(): Triangle3dAPI {
+        throw new Error('osbClient `Triangle3d` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -32,7 +25,7 @@ export abstract class Triangle3d implements Disposable {
      *
      * @returns A new 3D triangle node
      */
-    async create(texturePath: string): Promise<Node3dInput>;
+    static async create(texturePath: string): Promise<Node3dInput>;
     /**
      * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
@@ -41,7 +34,7 @@ export abstract class Triangle3d implements Disposable {
      *
      * @returns A new 3D triangle node
      */
-    async create(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null): Promise<Node3dInput>;
     /**
      * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
@@ -51,7 +44,7 @@ export abstract class Triangle3d implements Disposable {
      *
      * @returns A new 3D triangle node
      */
-    async create(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null, name: string | null): Promise<Node3dInput>;
     /**
      * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
@@ -62,7 +55,7 @@ export abstract class Triangle3d implements Disposable {
      *
      * @returns A new 3D triangle node
      */
-    async create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3dInput>;
+    static async create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Promise<Node3dInput>;
     /**
      * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
@@ -70,7 +63,7 @@ export abstract class Triangle3d implements Disposable {
      *
      * @returns A new 3D triangle node
      */
-    async create(options: Triangle3dCreateOptions): Promise<Node3dInput>;
+    static async create(options: Triangle3dCreateOptions): Promise<Node3dInput>;
     /**
      * Create a 3D triangle node with optional texture, origin and bitmap size.
      *
@@ -78,7 +71,7 @@ export abstract class Triangle3d implements Disposable {
      *
      * @returns A new 3D triangle node
      */
-    async create(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3dInput> {
+    static async create(optionsOrTexturePath?: Triangle3dCreateOptions | string, bitmapSize?: number[] | null, name?: string | null, origin?: number | null): Promise<Node3dInput> {
         const options: Triangle3dCreateOptions = isTriangle3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Triangle3dCreateOptions);

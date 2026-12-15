@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.core;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.TimelineAPI;
 import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.HelperRequest;
@@ -43,59 +44,25 @@ import moe.tochi.osbtk.client.TimelineTimeRangeOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Timeline` base client.
+ * The stateless OsbClient `Timeline` base client.
  */
-public abstract class Timeline implements AutoCloseable {
-    private final TimelineAPI api;
-
+public class Timeline {
     /**
-     * Creates a Timeline base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Timeline API
+     * @return the stateless API client
      */
-    protected Timeline(TimelineAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Timeline` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static TimelineAPI api() {
+        return new TimelineAPI(configuration());
     }
 
     /**
@@ -106,7 +73,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The timeline with the clip added
      */
-    public moe.tochi.osbtk.model.TimelineTree add(Channel2d channel, TimelineTree timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree add(Channel2d channel, TimelineTree timeline) throws ApiException {
         return add(TimelineAddOptions.builder().channel(channel).timeline(timeline).build());
     }
 
@@ -119,7 +86,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The timeline with the clip added
      */
-    public moe.tochi.osbtk.model.TimelineTree add(Channel2d channel, TimelineTree timeline, Double start) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree add(Channel2d channel, TimelineTree timeline, Double start) throws ApiException {
         return add(TimelineAddOptions.builder().channel(channel).timeline(timeline).start(start).build());
     }
 
@@ -130,8 +97,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The timeline with the clip added
      */
-    public moe.tochi.osbtk.model.TimelineTree add(TimelineAddOptions options) throws ApiException {
-        return api.add(new TimelineAddRequest()
+    public static moe.tochi.osbtk.model.TimelineTree add(TimelineAddOptions options) throws ApiException {
+        return api().add(new TimelineAddRequest()
             .channel(options.channel)
             .start(options.start)
             .timeline(options.timeline)).getValue();
@@ -144,7 +111,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return Every timeline clip in shared time coordinates
      */
-    public List<moe.tochi.osbtk.model.TimelineClipItem> allClips(TimelineTree timeline) throws ApiException {
+    public static List<moe.tochi.osbtk.model.TimelineClipItem> allClips(TimelineTree timeline) throws ApiException {
         return allClips(TimelineAllClipsOptions.builder().timeline(timeline).build());
     }
 
@@ -155,8 +122,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return Every timeline clip in shared time coordinates
      */
-    public List<moe.tochi.osbtk.model.TimelineClipItem> allClips(TimelineAllClipsOptions options) throws ApiException {
-        return api.allClips(new TimelineAllClipsRequest()
+    public static List<moe.tochi.osbtk.model.TimelineClipItem> allClips(TimelineAllClipsOptions options) throws ApiException {
+        return api().allClips(new TimelineAllClipsRequest()
             .timeline(options.timeline)).getValue();
     }
 
@@ -167,7 +134,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
      */
-    public Object call(String name) throws ApiException {
+    public static Object call(String name) throws ApiException {
         return call(HelperOptions.builder().name(name).build());
     }
 
@@ -179,7 +146,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
      */
-    public Object call(String name, Object input) throws ApiException {
+    public static Object call(String name, Object input) throws ApiException {
         return call(HelperOptions.builder().name(name).input(input).build());
     }
 
@@ -190,8 +157,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
      */
-    public Object call(HelperOptions options) throws ApiException {
-        return api.call(new HelperRequest()
+    public static Object call(HelperOptions options) throws ApiException {
+        return api().call(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
     }
@@ -203,7 +170,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The number of direct child timelines
      */
-    public double childCount(TimelineTree timeline) throws ApiException {
+    public static double childCount(TimelineTree timeline) throws ApiException {
         return childCount(TimelineChildCountOptions.builder().timeline(timeline).build());
     }
 
@@ -214,8 +181,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The number of direct child timelines
      */
-    public double childCount(TimelineChildCountOptions options) throws ApiException {
-        return api.childCount(new TimelineChildCountRequest()
+    public static double childCount(TimelineChildCountOptions options) throws ApiException {
+        return api().childCount(new TimelineChildCountRequest()
             .timeline(options.timeline)).getValue();
     }
 
@@ -226,7 +193,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The total number of clips in the timeline tree
      */
-    public double clipCount(TimelineTree timeline) throws ApiException {
+    public static double clipCount(TimelineTree timeline) throws ApiException {
         return clipCount(TimelineClipCountOptions.builder().timeline(timeline).build());
     }
 
@@ -237,8 +204,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The total number of clips in the timeline tree
      */
-    public double clipCount(TimelineClipCountOptions options) throws ApiException {
-        return api.clipCount(new TimelineClipCountRequest()
+    public static double clipCount(TimelineClipCountOptions options) throws ApiException {
+        return api().clipCount(new TimelineClipCountRequest()
             .timeline(options.timeline)).getValue();
     }
 
@@ -249,7 +216,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The latest clip end time in milliseconds
      */
-    public double duration(TimelineTree timeline) throws ApiException {
+    public static double duration(TimelineTree timeline) throws ApiException {
         return duration(TimelineDurationOptions.builder().timeline(timeline).build());
     }
 
@@ -260,8 +227,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The latest clip end time in milliseconds
      */
-    public double duration(TimelineDurationOptions options) throws ApiException {
-        return api.duration(new TimelineDurationRequest()
+    public static double duration(TimelineDurationOptions options) throws ApiException {
+        return api().duration(new TimelineDurationRequest()
             .timeline(options.timeline)).getValue();
     }
 
@@ -272,7 +239,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The flattened timeline tree with absolute clip times
      */
-    public moe.tochi.osbtk.model.TimelineTree flush(TimelineTree timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree flush(TimelineTree timeline) throws ApiException {
         return flush(TimelineFlushOptions.builder().timeline(timeline).build());
     }
 
@@ -283,8 +250,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The flattened timeline tree with absolute clip times
      */
-    public moe.tochi.osbtk.model.TimelineTree flush(TimelineFlushOptions options) throws ApiException {
-        return api.flush(new TimelineFlushRequest()
+    public static moe.tochi.osbtk.model.TimelineTree flush(TimelineFlushOptions options) throws ApiException {
+        return api().flush(new TimelineFlushRequest()
             .timeline(options.timeline)).getValue();
     }
 
@@ -295,7 +262,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The timeline with the child group added
      */
-    public moe.tochi.osbtk.model.TimelineTree group(TimelineTree timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree group(TimelineTree timeline) throws ApiException {
         return group(TimelineGroupOptions.builder().timeline(timeline).build());
     }
 
@@ -307,7 +274,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The timeline with the child group added
      */
-    public moe.tochi.osbtk.model.TimelineTree group(TimelineTree timeline, TimelineTree child) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree group(TimelineTree timeline, TimelineTree child) throws ApiException {
         return group(TimelineGroupOptions.builder().timeline(timeline).child(child).build());
     }
 
@@ -318,8 +285,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The timeline with the child group added
      */
-    public moe.tochi.osbtk.model.TimelineTree group(TimelineGroupOptions options) throws ApiException {
-        return api.group(new TimelineGroupRequest()
+    public static moe.tochi.osbtk.model.TimelineTree group(TimelineGroupOptions options) throws ApiException {
+        return api().group(new TimelineGroupRequest()
             .child(options.child)
             .timeline(options.timeline)).getValue();
     }
@@ -332,7 +299,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The timeline with the other tree overlaid
      */
-    public moe.tochi.osbtk.model.TimelineTree merge(TimelineTree other, TimelineTree timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree merge(TimelineTree other, TimelineTree timeline) throws ApiException {
         return merge(TimelineMergeOptions.builder().other(other).timeline(timeline).build());
     }
 
@@ -343,8 +310,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The timeline with the other tree overlaid
      */
-    public moe.tochi.osbtk.model.TimelineTree merge(TimelineMergeOptions options) throws ApiException {
-        return api.merge(new TimelineMergeRequest()
+    public static moe.tochi.osbtk.model.TimelineTree merge(TimelineMergeOptions options) throws ApiException {
+        return api().merge(new TimelineMergeRequest()
             .other(options.other)
             .timeline(options.timeline)).getValue();
     }
@@ -354,8 +321,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return An empty timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree newOp() throws ApiException {
-        return api.callNew(new java.util.HashMap<String, Object>()).getValue();
+    public static moe.tochi.osbtk.model.TimelineTree newOp() throws ApiException {
+        return api().callNew(new java.util.HashMap<String, Object>()).getValue();
     }
 
     /**
@@ -365,7 +332,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The repeated timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree repeat(TimelineTree timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree repeat(TimelineTree timeline) throws ApiException {
         return repeat(TimelineRepeatOptions.builder().timeline(timeline).build());
     }
 
@@ -377,7 +344,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The repeated timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree repeat(TimelineTree timeline, Integer count) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree repeat(TimelineTree timeline, Integer count) throws ApiException {
         return repeat(TimelineRepeatOptions.builder().timeline(timeline).count(count).build());
     }
 
@@ -390,7 +357,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The repeated timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree repeat(TimelineTree timeline, Integer count, Boolean pingPong) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree repeat(TimelineTree timeline, Integer count, Boolean pingPong) throws ApiException {
         return repeat(TimelineRepeatOptions.builder().timeline(timeline).count(count).pingPong(pingPong).build());
     }
 
@@ -401,8 +368,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The repeated timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree repeat(TimelineRepeatOptions options) throws ApiException {
-        return api.repeat(new TimelineRepeatRequest()
+    public static moe.tochi.osbtk.model.TimelineTree repeat(TimelineRepeatOptions options) throws ApiException {
+        return api().repeat(new TimelineRepeatRequest()
             .count(options.count)
             .pingPong(options.pingPong)
             .timeline(options.timeline)).getValue();
@@ -415,7 +382,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The time-reversed timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree reverse(TimelineTree timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree reverse(TimelineTree timeline) throws ApiException {
         return reverse(TimelineReverseOptions.builder().timeline(timeline).build());
     }
 
@@ -427,7 +394,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The time-reversed timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree reverse(TimelineTree timeline, Double end) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree reverse(TimelineTree timeline, Double end) throws ApiException {
         return reverse(TimelineReverseOptions.builder().timeline(timeline).end(end).build());
     }
 
@@ -440,7 +407,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The time-reversed timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree reverse(TimelineTree timeline, Double end, Double start) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree reverse(TimelineTree timeline, Double end, Double start) throws ApiException {
         return reverse(TimelineReverseOptions.builder().timeline(timeline).end(end).start(start).build());
     }
 
@@ -451,8 +418,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The time-reversed timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree reverse(TimelineReverseOptions options) throws ApiException {
-        return api.reverse(new TimelineReverseRequest()
+    public static moe.tochi.osbtk.model.TimelineTree reverse(TimelineReverseOptions options) throws ApiException {
+        return api().reverse(new TimelineReverseRequest()
             .end(options.end)
             .start(options.start)
             .timeline(options.timeline)).getValue();
@@ -466,7 +433,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The time-scaled timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree scale(Double factor, TimelineTree timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree scale(Double factor, TimelineTree timeline) throws ApiException {
         return scale(TimelineScaleOptions.builder().factor(factor).timeline(timeline).build());
     }
 
@@ -479,7 +446,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The time-scaled timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree scale(Double factor, TimelineTree timeline, Double anchor) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree scale(Double factor, TimelineTree timeline, Double anchor) throws ApiException {
         return scale(TimelineScaleOptions.builder().factor(factor).timeline(timeline).anchor(anchor).build());
     }
 
@@ -490,8 +457,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The time-scaled timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree scale(TimelineScaleOptions options) throws ApiException {
-        return api.scale(new TimelineScaleRequest()
+    public static moe.tochi.osbtk.model.TimelineTree scale(TimelineScaleOptions options) throws ApiException {
+        return api().scale(new TimelineScaleRequest()
             .anchor(options.anchor)
             .factor(options.factor)
             .timeline(options.timeline)).getValue();
@@ -505,7 +472,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The shifted timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree shift(Double delta, TimelineTree timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree shift(Double delta, TimelineTree timeline) throws ApiException {
         return shift(TimelineShiftOptions.builder().delta(delta).timeline(timeline).build());
     }
 
@@ -516,8 +483,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The shifted timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree shift(TimelineShiftOptions options) throws ApiException {
-        return api.shift(new TimelineShiftRequest()
+    public static moe.tochi.osbtk.model.TimelineTree shift(TimelineShiftOptions options) throws ApiException {
+        return api().shift(new TimelineShiftRequest()
             .delta(options.delta)
             .timeline(options.timeline)).getValue();
     }
@@ -530,7 +497,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The sliced sub-timeline rebased to zero
      */
-    public moe.tochi.osbtk.model.TimelineTree slice(Double start, TimelineTree timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree slice(Double start, TimelineTree timeline) throws ApiException {
         return slice(TimelineSliceOptions.builder().start(start).timeline(timeline).build());
     }
 
@@ -543,7 +510,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The sliced sub-timeline rebased to zero
      */
-    public moe.tochi.osbtk.model.TimelineTree slice(Double start, TimelineTree timeline, Double end) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree slice(Double start, TimelineTree timeline, Double end) throws ApiException {
         return slice(TimelineSliceOptions.builder().start(start).timeline(timeline).end(end).build());
     }
 
@@ -554,8 +521,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The sliced sub-timeline rebased to zero
      */
-    public moe.tochi.osbtk.model.TimelineTree slice(TimelineSliceOptions options) throws ApiException {
-        return api.slice(new TimelineSliceRequest()
+    public static moe.tochi.osbtk.model.TimelineTree slice(TimelineSliceOptions options) throws ApiException {
+        return api().slice(new TimelineSliceRequest()
             .end(options.end)
             .start(options.start)
             .timeline(options.timeline)).getValue();
@@ -569,7 +536,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The staggered timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree stagger(Double step, TimelineTree timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineTree stagger(Double step, TimelineTree timeline) throws ApiException {
         return stagger(TimelineStaggerOptions.builder().step(step).timeline(timeline).build());
     }
 
@@ -580,8 +547,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The staggered timeline tree
      */
-    public moe.tochi.osbtk.model.TimelineTree stagger(TimelineStaggerOptions options) throws ApiException {
-        return api.stagger(new TimelineStaggerRequest()
+    public static moe.tochi.osbtk.model.TimelineTree stagger(TimelineStaggerOptions options) throws ApiException {
+        return api().stagger(new TimelineStaggerRequest()
             .step(options.step)
             .timeline(options.timeline)).getValue();
     }
@@ -593,7 +560,7 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The occupied start and end time, or `null` when empty
      */
-    public moe.tochi.osbtk.model.TimeRangeResult timeRange(TimelineTree timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimeRangeResult timeRange(TimelineTree timeline) throws ApiException {
         return timeRange(TimelineTimeRangeOptions.builder().timeline(timeline).build());
     }
 
@@ -604,8 +571,8 @@ public abstract class Timeline implements AutoCloseable {
      *
      * @return The occupied start and end time, or `null` when empty
      */
-    public moe.tochi.osbtk.model.TimeRangeResult timeRange(TimelineTimeRangeOptions options) throws ApiException {
-        return api.timeRange(new TimelineTimeRangeRequest()
+    public static moe.tochi.osbtk.model.TimeRangeResult timeRange(TimelineTimeRangeOptions options) throws ApiException {
+        return api().timeRange(new TimelineTimeRangeRequest()
             .timeline(options.timeline)).getValue();
     }
 }

@@ -1,23 +1,20 @@
 import type { Configuration } from '../../runtime';
 import {
     registerClientLifecycle,
-    resolveRuntimeConfiguration,
     type Disposable,
 } from '../../bridge';
 import { AudioAPI } from '../../api/AudioAPI';
 import { Audio as AudioBase } from '../base/runtime/Audio';
 
 /**
- * The osbClient `Audio` client.
+ * The abstract osbClient `Audio` client.
+ *
+ * Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
  */
-export class Audio extends AudioBase implements Disposable {
-    /**
-     * Creates a new `Audio` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveRuntimeConfiguration(configuration);
-        super(resolved.configuration, new AudioAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Audio extends AudioBase implements Disposable {
+    protected constructor(configuration: Configuration) {
+        super(configuration, new AudioAPI(configuration));
+        registerClientLifecycle(this, () => {});
     }
 
     /**
@@ -25,5 +22,13 @@ export class Audio extends AudioBase implements Disposable {
      */
     static instanceOf(value: unknown): value is Audio {
         return value instanceof Audio;
+    }
+}
+
+/** Internal concrete `Audio` implementation returned by the superset factories. */
+export class AudioImpl extends Audio {
+    /** Creates the concrete `Audio` implementation sharing the parent runtime configuration. */
+    constructor(configuration: Configuration) {
+        super(configuration);
     }
 }

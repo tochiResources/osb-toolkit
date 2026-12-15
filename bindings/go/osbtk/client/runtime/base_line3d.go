@@ -2,40 +2,17 @@ package runtime
 
 import (
 	"context"
-	"net/http"
-	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	"net/http"
 )
 
-// line3dBase is the abstract generated base client for Line3d.
-type line3dBase struct {
-	api *osbtk.Line3dService
-	session     *osbtk.ClientSession
-	ownsSession bool
-	closed      bool
-}
+// line3dBase is the stateless generated base client for Line3d.
+type line3dBase struct{}
 
-func newLine3dBase(api *osbtk.Line3dService, session *osbtk.ClientSession, owns bool) *line3dBase {
-	return &line3dBase{api: api, session: session, ownsSession: owns}
-}
-
-// Close releases this client's native bridge if it owns one.
-func (c *line3dBase) Close() {
-	if c.closed {
-		return
-	}
-	c.closed = true
-	if c.ownsSession && c.session != nil {
-		c.session.Close()
-	}
-}
-
-// Closed reports whether this client has been closed.
-func (c *line3dBase) Closed() bool {
-	if c.closed {
-		return true
-	}
-	return c.session != nil && c.session.Closed()
+// api returns the generated Line3d service bound to the shared stateless native bridge.
+func (c line3dBase) api() *osbtk.Line3dService {
+	return osbtk.StatelessAPI().Line3dAPI
 }
 
 // Create: Create a 3D line node referencing a line texture with optional origin and bitmap size.
@@ -44,7 +21,7 @@ func (c *line3dBase) Closed() bool {
 // options: Create a 3D line node referencing a line texture with optional origin and bitmap size.
 //
 // returns: A new 3D line node
-func (c *line3dBase) Create(ctx context.Context, options osbClient.Line3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c line3dBase) Create(ctx context.Context, options osbClient.Line3dCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewLine3dCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
@@ -55,7 +32,7 @@ func (c *line3dBase) Create(ctx context.Context, options osbClient.Line3dCreateO
 	if options.Origin != nil {
 		body.SetOrigin(*options.Origin)
 	}
-	return c.api.Create(ctx).Line3dCreateRequest(*body).Execute()
+	return c.api().Create(ctx).Line3dCreateRequest(*body).Execute()
 }
 
 // CreateEx: Create an extended 3D line node with separate cap, edge and thickness settings.
@@ -64,7 +41,7 @@ func (c *line3dBase) Create(ctx context.Context, options osbClient.Line3dCreateO
 // options: A `Line3d.createEx` request (extended line with separate start/end thickness).
 //
 // returns: A new extended 3D line node
-func (c *line3dBase) CreateEx(ctx context.Context, options osbClient.Line3dExCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
+func (c line3dBase) CreateEx(ctx context.Context, options osbClient.Line3dExCreateOptions) (*osbtk.Node3dInput, *http.Response, error) {
 	body := osbtk.NewLine3dExCreateRequest(options.TexturePath)
 	if options.BitmapSize != nil {
 		body.SetBitmapSize(options.BitmapSize)
@@ -99,5 +76,5 @@ func (c *line3dBase) CreateEx(ctx context.Context, options osbClient.Line3dExCre
 	if options.StartThickness != nil {
 		body.SetStartThickness(*options.StartThickness)
 	}
-	return c.api.CreateEx(ctx).Line3dExCreateRequest(*body).Execute()
+	return c.api().CreateEx(ctx).Line3dExCreateRequest(*body).Execute()
 }

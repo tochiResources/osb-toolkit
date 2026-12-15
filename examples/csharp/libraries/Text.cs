@@ -20,8 +20,8 @@ public static class Text
             },
             lineHeight: 16
         );
-        TextLayoutResult layout = osb.Text.Layout(atlas, "AB");
-        Node3dInput plane = osb.Text.Plane(atlas, "AB");
+        TextLayoutResult layout = tochiRes.osbTK.Client.Libraries.Text.Layout(atlas, "AB");
+        Node3dInput plane = tochiRes.osbTK.Client.Libraries.Text.Plane(atlas, "AB");
 
         ExampleHelpers.Print(new { layout = layout.Glyphs.Count, plane = plane.Kind });
     }

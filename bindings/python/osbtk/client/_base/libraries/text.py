@@ -1,60 +1,32 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.text_api import TextAPI
 from ....models.glyph_atlas_input import GlyphAtlasInput
 from ....models.node3d_input import Node3dInput
 from ....models.text_layout_request import TextLayoutRequest
 from ....models.text_layout_result import TextLayoutResult
 from ....models.text_options_input import TextOptionsInput
-from ....client_support import Disposable
 from ...options import TextLayoutOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Text(Disposable, ABC):
-    """The osb_client `Text` abstract base client."""
+class Text:
+    """The stateless osb_client `Text` base client."""
 
-    def __init__(self, api: TextAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Text` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Text":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> TextAPI:
+        """Returns the generated `Text` API bound to the stateless native bridge."""
+        return TextAPI(cls._configuration())
 
     @overload
-    def layout(self, atlas: GlyphAtlasInput, text: str) -> TextLayoutResult:
+    @classmethod
+    def layout(cls, atlas: GlyphAtlasInput, text: str) -> TextLayoutResult:
         """Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
         Args:
@@ -67,7 +39,8 @@ class Text(Disposable, ABC):
         ...
 
     @overload
-    def layout(self, atlas: GlyphAtlasInput, text: str, layoutOptions: Optional[TextOptionsInput]) -> TextLayoutResult:
+    @classmethod
+    def layout(cls, atlas: GlyphAtlasInput, text: str, layoutOptions: Optional[TextOptionsInput]) -> TextLayoutResult:
         """Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
         Args:
@@ -81,7 +54,8 @@ class Text(Disposable, ABC):
         ...
 
     @overload
-    def layout(self, options: TextLayoutOptions) -> TextLayoutResult:
+    @classmethod
+    def layout(cls, options: TextLayoutOptions) -> TextLayoutResult:
         """Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
         Args:
@@ -92,17 +66,19 @@ class Text(Disposable, ABC):
         """
         ...
 
-    def layout(self, *args: object, **kwargs: object) -> TextLayoutResult:
+    @classmethod
+    def layout(cls, *args: object, **kwargs: object) -> TextLayoutResult:
         """Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
         Returns:
             The laid-out glyphs
         """
         options = args[0] if args and isinstance(args[0], TextLayoutOptions) else TextLayoutOptions(*args, **kwargs)
-        return self._api.layout(TextLayoutRequest(**to_kwargs(options)))
+        return cls._api().layout(TextLayoutRequest(**to_kwargs(options)))
 
     @overload
-    def plane(self, atlas: GlyphAtlasInput, text: str) -> Node3dInput:
+    @classmethod
+    def plane(cls, atlas: GlyphAtlasInput, text: str) -> Node3dInput:
         """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         Args:
@@ -115,7 +91,8 @@ class Text(Disposable, ABC):
         ...
 
     @overload
-    def plane(self, atlas: GlyphAtlasInput, text: str, layoutOptions: Optional[TextOptionsInput]) -> Node3dInput:
+    @classmethod
+    def plane(cls, atlas: GlyphAtlasInput, text: str, layoutOptions: Optional[TextOptionsInput]) -> Node3dInput:
         """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         Args:
@@ -129,7 +106,8 @@ class Text(Disposable, ABC):
         ...
 
     @overload
-    def plane(self, options: TextLayoutOptions) -> Node3dInput:
+    @classmethod
+    def plane(cls, options: TextLayoutOptions) -> Node3dInput:
         """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         Args:
@@ -140,11 +118,12 @@ class Text(Disposable, ABC):
         """
         ...
 
-    def plane(self, *args: object, **kwargs: object) -> Node3dInput:
+    @classmethod
+    def plane(cls, *args: object, **kwargs: object) -> Node3dInput:
         """Create a 3D text node ready to add to a scene from laid-out glyphs.
 
         Returns:
             A text node ready for a scene
         """
         options = args[0] if args and isinstance(args[0], TextLayoutOptions) else TextLayoutOptions(*args, **kwargs)
-        return self._api.plane(TextLayoutRequest(**to_kwargs(options)))
+        return cls._api().plane(TextLayoutRequest(**to_kwargs(options)))

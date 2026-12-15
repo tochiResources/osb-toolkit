@@ -1,26 +1,23 @@
 import type { Configuration } from '../../runtime';
 import {
     registerClientLifecycle,
-    resolveRuntimeConfiguration,
     type Disposable,
 } from '../../bridge';
 import { GroupAPI } from '../../api/GroupAPI';
 import { Group as GroupBase } from '../base/runtime/Group';
-import { Animation } from './Animation';
-import { Sample } from './Sample';
-import { Sprite } from './Sprite';
+import { Animation, AnimationImpl } from './Animation';
+import { Sample, SampleImpl } from './Sample';
+import { Sprite, SpriteImpl } from './Sprite';
 
 /**
- * The osbClient `Group` client.
+ * The abstract osbClient `Group` client.
+ *
+ * Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
  */
-export class Group extends GroupBase implements Disposable {
-    /**
-     * Creates a new `Group` client.
-     */
-    constructor(configuration?: Configuration, handle = 0) {
-        const resolved = resolveRuntimeConfiguration(configuration);
-        super(resolved.configuration, new GroupAPI(resolved.configuration), handle);
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Group extends GroupBase implements Disposable {
+    protected constructor(configuration: Configuration, handle = 0) {
+        super(configuration, new GroupAPI(configuration), handle);
+        registerClientLifecycle(this, () => {});
     }
 
     /**
@@ -31,18 +28,26 @@ export class Group extends GroupBase implements Disposable {
     }
 
     protected createSpriteClient(layer: number, sprite: number): Sprite {
-        return new Sprite(this.configuration, layer, sprite);
+        return new SpriteImpl(this.configuration, layer, sprite);
     }
 
     protected createAnimationClient(layer: number, sprite: number): Animation {
-        return new Animation(this.configuration, layer, sprite);
+        return new AnimationImpl(this.configuration, layer, sprite);
     }
 
     protected createSampleClient(layer: number, sample: number): Sample {
-        return new Sample(this.configuration, layer, sample);
+        return new SampleImpl(this.configuration, layer, sample);
     }
 
     protected createGroupClient(handle: number): Group {
-        return new Group(this.configuration, handle);
+        return new GroupImpl(this.configuration, handle);
+    }
+}
+
+/** Internal concrete `Group` implementation returned by the superset factories. */
+export class GroupImpl extends Group {
+    /** Creates the concrete `Group` implementation sharing the parent runtime configuration. */
+    constructor(configuration: Configuration, handle = 0) {
+        super(configuration, handle);
     }
 }

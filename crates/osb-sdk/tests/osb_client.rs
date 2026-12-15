@@ -3,16 +3,14 @@ use osb_sdk::osb_client::*;
 
 #[test]
 fn drives_the_osb_client_core_and_library_clients() {
-    let client = Client::new();
-    assert!(!client.core.version().unwrap().is_empty());
+    let _client = Client::new();
+    assert!(!Core::version().unwrap().is_empty());
     assert_eq!(
-        client
-            .core
-            .apply_easing(ApplyEasingOptions {
-                easing: models::Easing::InQuad,
-                t: 0.5,
-            })
-            .unwrap(),
+        Core::apply_easing(ApplyEasingOptions {
+            easing: models::Easing::InQuad,
+            t: 0.5,
+        })
+        .unwrap(),
         0.25
     );
 
@@ -26,44 +24,38 @@ fn drives_the_osb_client_core_and_library_clients() {
         degree: None,
     };
     assert_eq!(
-        client
-            .curve
-            .length(CurveOptions {
-                curve: curve.clone()
-            })
-            .unwrap(),
+        Curve::length(CurveOptions {
+            curve: curve.clone()
+        })
+        .unwrap(),
         100.0
     );
     assert_eq!(
-        client
-            .curve
-            .point(CurvePointOptions {
-                curve: curve.clone(),
-                t: 0.5,
-                by_arc_length: None,
-            })
-            .unwrap()
-            .x,
+        Curve::point(CurvePointOptions {
+            curve: curve.clone(),
+            t: 0.5,
+            by_arc_length: None,
+        })
+        .unwrap()
+        .x,
         50.0
     );
     assert_eq!(
-        client
-            .curve
-            .sample(CurveSampleOptions {
-                count: 3,
-                curve,
-                by_arc_length: None,
-            })
-            .unwrap()
-            .points
-            .len(),
+        Curve::sample(CurveSampleOptions {
+            count: 3,
+            curve,
+            by_arc_length: None,
+        })
+        .unwrap()
+        .points
+        .len(),
         3
     );
 }
 
 #[test]
 fn embeds_a_2d_scene_in_a_3d_scene() {
-    let client = Client::new();
+    let _client = Client::new();
     let sprite = models::Node2dInput {
         sprite: Some(Some(Box::new(models::Sprite2dInput {
             texture_path: "sb/2d.png".to_string(),
@@ -72,13 +64,11 @@ fn embeds_a_2d_scene_in_a_3d_scene() {
         }))),
         ..Default::default()
     };
-    let scene2d = client
-        .scene2d
-        .add_child(Scene2dAddChildOptions {
-            child: sprite,
-            scene: models::Scene2dInput::default(),
-        })
-        .unwrap();
+    let scene2d = Scene2d::add_child(Scene2dAddChildOptions {
+        child: sprite,
+        scene: models::Scene2dInput::default(),
+    })
+    .unwrap();
     let scene3d = models::Scene3dInput {
         nodes: vec![models::Node3dInput {
             sprite: Some("sb/3d.png".to_string()),
@@ -98,10 +88,7 @@ fn embeds_a_2d_scene_in_a_3d_scene() {
         })),
         ..Default::default()
     };
-    let baked = client
-        .scene3d
-        .generate(Scene3dGenerateOptions { input: scene3d })
-        .unwrap();
+    let baked = Scene3d::generate(Scene3dGenerateOptions { input: scene3d }).unwrap();
     let paths: Vec<&str> = baked
         .sprites
         .iter()
@@ -113,14 +100,12 @@ fn embeds_a_2d_scene_in_a_3d_scene() {
 
 #[test]
 fn builds_a_3d_scene_with_value_ops() {
-    let client = Client::new();
-    let node = client
-        .scene3d
-        .create_node(Node3dCreateOptions {
-            layer: None,
-            name: None,
-        })
-        .unwrap();
+    let _client = Client::new();
+    let node = Scene3d::create_node(Node3dCreateOptions {
+        layer: None,
+        name: None,
+    })
+    .unwrap();
     assert!(node.sprite.is_none());
     let sprite = models::Node3dInput {
         kind: Some(Some(models::Node3dKind::Sprite)),
@@ -128,13 +113,11 @@ fn builds_a_3d_scene_with_value_ops() {
         origin: Some(Some(4)),
         ..Default::default()
     };
-    let scene = client
-        .scene3d
-        .add_child(Scene3dAddChildOptions {
-            child: sprite,
-            scene: models::Scene3dInput::default(),
-        })
-        .unwrap();
+    let scene = Scene3d::add_child(Scene3dAddChildOptions {
+        child: sprite,
+        scene: models::Scene3dInput::default(),
+    })
+    .unwrap();
     let scene = models::Scene3dInput {
         camera: Some(Box::new(models::Camera3dInput {
             position: Some(vec![models::Keyframe3 {
@@ -149,16 +132,11 @@ fn builds_a_3d_scene_with_value_ops() {
         })),
         ..scene
     };
-    let _ = client
-        .scene3d
-        .time_range(Scene3dTimeRangeOptions {
-            scene: scene.clone(),
-        })
-        .unwrap();
-    let baked = client
-        .scene3d
-        .generate(Scene3dGenerateOptions { input: scene })
-        .unwrap();
+    let _ = Scene3d::time_range(Scene3dTimeRangeOptions {
+        scene: scene.clone(),
+    })
+    .unwrap();
+    let baked = Scene3d::generate(Scene3dGenerateOptions { input: scene }).unwrap();
     assert_eq!(baked.sprites.len(), 1);
 }
 
@@ -250,14 +228,12 @@ fn re_eases_and_retimes_a_whole_3d_scene() {
 
 #[test]
 fn builds_a_2d_scene_with_value_ops() {
-    let client = Client::new();
-    let root = client
-        .scene2d
-        .create_node(Scene2dCreateNodeOptions {
-            name: Some("root".to_string()),
-            layer: None,
-        })
-        .unwrap();
+    let _client = Client::new();
+    let root = Scene2d::create_node(Scene2dCreateNodeOptions {
+        name: Some("root".to_string()),
+        layer: None,
+    })
+    .unwrap();
     let sprite = models::Node2dInput {
         sprite: Some(Some(Box::new(models::Sprite2dInput {
             texture_path: "sb/dot.png".to_string(),
@@ -266,66 +242,48 @@ fn builds_a_2d_scene_with_value_ops() {
         }))),
         ..Default::default()
     };
-    let line = client
-        .line2d
-        .create(Line2dCreateOptions {
-            texture_path: "sb/line.png".to_string(),
-            bitmap_size: Some(vec![100.0, 100.0]),
-            origin: Some(models::OsbOrigin::CentreLeft),
-        })
-        .unwrap();
+    let line = Line2d::create(Line2dCreateOptions {
+        texture_path: "sb/line.png".to_string(),
+        bitmap_size: Some(vec![100.0, 100.0]),
+        origin: Some(models::OsbOrigin::CentreLeft),
+    })
+    .unwrap();
     assert!(line.line.is_some());
-    let triangle = client
-        .triangle2d
-        .create(Triangle2dCreateOptions {
-            texture_path: "sb/tri.png".to_string(),
-            bitmap_size: Some(vec![100.0, 100.0]),
-            origin: Some(models::OsbOrigin::TopLeft),
-        })
-        .unwrap();
+    let triangle = Triangle2d::create(Triangle2dCreateOptions {
+        texture_path: "sb/tri.png".to_string(),
+        bitmap_size: Some(vec![100.0, 100.0]),
+        origin: Some(models::OsbOrigin::TopLeft),
+    })
+    .unwrap();
     assert!(triangle.triangle.is_some());
-    let mesh = client
-        .mesh2d
-        .create(Mesh2dCreateOptions {
-            bitmap_size: Some(vec![100.0, 100.0]),
-            name: Some("mesh".to_string()),
-            origin: Some(models::OsbOrigin::TopLeft),
-            texture_path: Some("sb/mesh.png".to_string()),
-        })
-        .unwrap();
+    let mesh = Mesh2d::create(Mesh2dCreateOptions {
+        bitmap_size: Some(vec![100.0, 100.0]),
+        name: Some("mesh".to_string()),
+        origin: Some(models::OsbOrigin::TopLeft),
+        texture_path: Some("sb/mesh.png".to_string()),
+    })
+    .unwrap();
     assert!(mesh.mesh.is_some());
-    let scene = client
-        .scene2d
-        .add_child(Scene2dAddChildOptions {
-            child: sprite,
-            scene: models::Scene2dInput {
-                root: Some(Box::new(root)),
-                ..Default::default()
-            },
-        })
-        .unwrap();
-    let scene = client
-        .scene2d
-        .add_child(Scene2dAddChildOptions { child: line, scene })
-        .unwrap();
-    let scene = client
-        .scene2d
-        .add_child(Scene2dAddChildOptions {
-            child: triangle,
-            scene,
-        })
-        .unwrap();
-    let range = client
-        .scene2d
-        .time_range(Scene2dTimeRangeOptions {
-            scene: scene.clone(),
-        })
-        .unwrap();
+    let scene = Scene2d::add_child(Scene2dAddChildOptions {
+        child: sprite,
+        scene: models::Scene2dInput {
+            root: Some(Box::new(root)),
+            ..Default::default()
+        },
+    })
+    .unwrap();
+    let scene = Scene2d::add_child(Scene2dAddChildOptions { child: line, scene }).unwrap();
+    let scene = Scene2d::add_child(Scene2dAddChildOptions {
+        child: triangle,
+        scene,
+    })
+    .unwrap();
+    let range = Scene2d::time_range(Scene2dTimeRangeOptions {
+        scene: scene.clone(),
+    })
+    .unwrap();
     let _ = range;
-    let storyboard = client
-        .scene2d
-        .generate(Scene2dGenerateOptions { input: scene })
-        .unwrap();
+    let storyboard = Scene2d::generate(Scene2dGenerateOptions { input: scene }).unwrap();
     let sprites: usize = storyboard
         .layers
         .iter()
@@ -336,7 +294,7 @@ fn builds_a_2d_scene_with_value_ops() {
 
 #[test]
 fn bakes_a_typed_2d_scene() {
-    let client = Client::new();
+    let _client = Client::new();
     let scene = models::Scene2dInput {
         root: Some(Box::new(models::Node2dInput {
             children: Some(vec![models::Node2dInput {
@@ -353,10 +311,7 @@ fn bakes_a_typed_2d_scene() {
         end_time: Some(Some(0.0)),
         ..Default::default()
     };
-    let storyboard = client
-        .scene2d
-        .generate(Scene2dGenerateOptions { input: scene })
-        .unwrap();
+    let storyboard = Scene2d::generate(Scene2dGenerateOptions { input: scene }).unwrap();
     let sprites: usize = storyboard
         .layers
         .iter()
@@ -546,52 +501,46 @@ fn resolves_layers_through_get_layer() {
 
 #[test]
 fn accepts_structured_helper_input() {
-    let client = Client::new();
-    let result = client
-        .helpers
-        .call(HelperOptions {
-            name: "keyframe.scaleKeyframes".to_string(),
-            input: Some(serde_json::json!({
-                "channel": {
-                    "keys": [
-                        {"time": 0.0, "value": [1.0, 2.0]},
-                        {"time": 100.0, "value": [3.0, 4.0]}
-                    ]
-                },
-                "factor": 2.0
-            })),
-        })
-        .unwrap();
+    let _client = Client::new();
+    let result = Helpers::call(HelperOptions {
+        name: "keyframe.scaleKeyframes".to_string(),
+        input: Some(serde_json::json!({
+            "channel": {
+                "keys": [
+                    {"time": 0.0, "value": [1.0, 2.0]},
+                    {"time": 100.0, "value": [3.0, 4.0]}
+                ]
+            },
+            "factor": 2.0
+        })),
+    })
+    .unwrap();
     assert_eq!(result["keys"][1]["value"][0], 6.0);
     assert_eq!(result["keys"][1]["value"][1], 8.0);
 }
 
 #[test]
 fn drives_curve_fit_stroke_and_boolean() {
-    let client = Client::new();
+    let _client = Client::new();
     let line: Vec<models::Vector2> = (0..=10)
         .map(|index| models::Vector2 {
             x: index as f64 * 10.0,
             y: 0.0,
         })
         .collect();
-    let fit = client
-        .curve
-        .fit(FitOptions {
-            points: line.clone(),
-            tolerance: 0.5,
-        })
-        .unwrap();
+    let fit = Curve::fit(FitOptions {
+        points: line.clone(),
+        tolerance: 0.5,
+    })
+    .unwrap();
     assert_eq!(fit.curves.len(), 1);
 
-    let stroke = client
-        .curve
-        .stroke(StrokeOptions {
-            points: line,
-            width: 4.0,
-            closed: Some(false),
-        })
-        .unwrap();
+    let stroke = Curve::stroke(StrokeOptions {
+        points: line,
+        width: 4.0,
+        closed: Some(false),
+    })
+    .unwrap();
     assert_eq!(stroke.points.len(), 22);
 
     let square = |x: f64| {
@@ -608,21 +557,19 @@ fn drives_curve_fit_stroke_and_boolean() {
             models::Vector2 { x, y: 10.0 },
         ]
     };
-    let result = client
-        .curve
-        .boolean(BooleanOptions {
-            subject: square(0.0),
-            clip: square(5.0),
-            operation: models::BooleanOperation::Intersection,
-        })
-        .unwrap();
+    let result = Curve::boolean(BooleanOptions {
+        subject: square(0.0),
+        clip: square(5.0),
+        operation: models::BooleanOperation::Intersection,
+    })
+    .unwrap();
     assert_eq!(result.contours.len(), 1);
     assert_eq!(result.contours[0].len(), 4);
 }
 
 #[test]
 fn bakes_typed_node_timelines() {
-    let client = Client::new();
+    let _client = Client::new();
     let timeline = models::TransformTimeline2dInput {
         position: Some(Box::new(models::TimelineInput {
             clips: Some(vec![models::TimelineClipInput {
@@ -660,10 +607,7 @@ fn bakes_typed_node_timelines() {
         end_time: Some(Some(100.0)),
         ..Default::default()
     };
-    let storyboard = client
-        .scene2d
-        .generate(Scene2dGenerateOptions { input: scene })
-        .unwrap();
+    let storyboard = Scene2d::generate(Scene2dGenerateOptions { input: scene }).unwrap();
     let commands: usize = storyboard
         .layers
         .iter()

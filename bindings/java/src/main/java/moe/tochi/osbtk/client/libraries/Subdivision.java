@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.SubdivisionAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Subdivision` client.
+ * The abstract stateless OsbClient `Subdivision` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Subdivision extends moe.tochi.osbtk.client.base.libraries.Subdivision implements AutoCloseable {
+public abstract class Subdivision extends moe.tochi.osbtk.client.base.libraries.Subdivision {
     /**
-     * Creates a new `Subdivision` client.
-     */
-    public Subdivision() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Subdivision` client using the given API client.
-     */
-    public Subdivision(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Subdivision(ClientLease lease) {
-        super(new SubdivisionAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Subdivision` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Subdivision` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Subdivision;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Subdivision` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static SubdivisionAPI api() {
+        return new SubdivisionAPI(configuration());
+    }
 }

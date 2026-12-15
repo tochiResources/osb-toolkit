@@ -9,28 +9,14 @@ using OptimizeBase = global::tochiRes.osbTK.Client.Base.Libraries.Optimize;
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The OsbClient `Optimize` client.
+/// The abstract stateless OsbClient `Optimize` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Optimize : OptimizeBase, IDisposable
+public abstract class Optimize : OptimizeBase
 {
-    /// <summary>
-    /// Creates a new `Optimize` client.
-    /// </summary>
-    public Optimize(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Optimize(ClientLease lease)
-        : base(new OptimizeAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Optimize` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Optimize;
-
-
+    /// <summary>The generated `Optimize` API client bound to the stateless native bridge.</summary>
+    protected static new OptimizeAPI Api =>
+        new OptimizeAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

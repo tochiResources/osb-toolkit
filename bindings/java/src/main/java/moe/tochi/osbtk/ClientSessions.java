@@ -13,8 +13,17 @@ import okhttp3.OkHttpClient;
 public final class ClientSessions {
     private static final Map<ApiClient, ClientSession> RUNTIME_SESSIONS =
             Collections.synchronizedMap(new WeakHashMap<>());
+    private static ApiClient statelessConfiguration;
 
     private ClientSessions() {}
+
+    /** Returns the shared stateless native bridge configuration. */
+    public static synchronized ApiClient statelessConfiguration() {
+        if (statelessConfiguration == null) {
+            statelessConfiguration = createApiClient(NativeBridge::exec);
+        }
+        return statelessConfiguration;
+    }
 
     /** Returns a stateless bridge lease, creating a native client when needed. */
     public static ClientLease stateless(ApiClient apiClient) {

@@ -1,6 +1,8 @@
 # Keyframe
 
-The osbClient `Keyframe` client. Its overloads take positional values from the
+The abstract stateless osbClient `Keyframe` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,14 +13,14 @@ unwrapped into ordinary values.
 Snap keyframe times to a beat grid with optional offset and subdivision.
 
 ```ts
-alignKeyframes(): KeyframeTransformValue
-alignKeyframes(beat: number | null): KeyframeTransformValue
-alignKeyframes(beat: number | null, channel: Channel2d | null): KeyframeTransformValue
-alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, offset: number | null): KeyframeTransformValue
-alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, offset: number | null, subdivision: number | null): KeyframeTransformValue
-alignKeyframes(options: KeyframeAlignKeyframesOptions): KeyframeTransformValue
+static alignKeyframes(): KeyframeTransformValue
+static alignKeyframes(beat: number | null): KeyframeTransformValue
+static alignKeyframes(beat: number | null, channel: Channel2d | null): KeyframeTransformValue
+static alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, offset: number | null): KeyframeTransformValue
+static alignKeyframes(beat: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, offset: number | null, subdivision: number | null): KeyframeTransformValue
+static alignKeyframes(options: KeyframeAlignKeyframesOptions): KeyframeTransformValue
 ```
 
 **Options — `KeyframeAlignKeyframesOptions`**
@@ -39,9 +41,9 @@ Snap keyframe times to a beat grid with optional offset and subdivision.
 Dispatch a raw keyframe helper by name.
 
 ```ts
-call(name: string): unknown
-call(name: string, input: unknown): unknown
-call(options: HelperOptions): unknown
+static call(name: string): unknown
+static call(name: string, input: unknown): unknown
+static call(options: HelperOptions): unknown
 ```
 
 **Options — `HelperOptions`**
@@ -58,12 +60,12 @@ A motion-graphics helper call: a helper `name` plus its input.
 Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
 ```ts
-easeKeyframes(easing: Easing): KeyframeTransformValue
-easeKeyframes(easing: Easing, channel: Channel2d | null): KeyframeTransformValue
-easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, samples: number | null): KeyframeTransformValue
-easeKeyframes(options: KeyframeEaseKeyframesOptions): KeyframeTransformValue
+static easeKeyframes(easing: Easing): KeyframeTransformValue
+static easeKeyframes(easing: Easing, channel: Channel2d | null): KeyframeTransformValue
+static easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static easeKeyframes(easing: Easing, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, samples: number | null): KeyframeTransformValue
+static easeKeyframes(options: KeyframeEaseKeyframesOptions): KeyframeTransformValue
 ```
 
 **Options — `KeyframeEaseKeyframesOptions`**
@@ -83,14 +85,14 @@ Re-ease keyframe spans by inserting intermediate samples for the requested easin
 Collapse a keyframe channel to a constant value using the chosen mode.
 
 ```ts
-flatten(): KeyframeTransformValue
-flatten(axis: string | null): KeyframeTransformValue
-flatten(axis: string | null, channel: Channel2d | null): KeyframeTransformValue
-flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: string | null): KeyframeTransformValue
-flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: string | null, value: number | null): KeyframeTransformValue
-flatten(options: KeyframeFlattenOptions): KeyframeTransformValue
+static flatten(): KeyframeTransformValue
+static flatten(axis: string | null): KeyframeTransformValue
+static flatten(axis: string | null, channel: Channel2d | null): KeyframeTransformValue
+static flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: string | null): KeyframeTransformValue
+static flatten(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, mode: string | null, value: number | null): KeyframeTransformValue
+static flatten(options: KeyframeFlattenOptions): KeyframeTransformValue
 ```
 
 **Options — `KeyframeFlattenOptions`**
@@ -111,15 +113,15 @@ Collapse a keyframe channel to a constant value using the chosen mode.
 Repeat a keyframe channel several times, optionally ping-ponging copies.
 
 ```ts
-loopKeyframes(): KeyframeTransformValue
-loopKeyframes(channel: Channel2d | null): KeyframeTransformValue
-loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null): KeyframeTransformValue
-loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null): KeyframeTransformValue
-loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null): KeyframeTransformValue
-loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null, start: number | null): KeyframeTransformValue
-loopKeyframes(options: KeyframeLoopKeyframesOptions): KeyframeTransformValue
+static loopKeyframes(): KeyframeTransformValue
+static loopKeyframes(channel: Channel2d | null): KeyframeTransformValue
+static loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null): KeyframeTransformValue
+static loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null): KeyframeTransformValue
+static loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null): KeyframeTransformValue
+static loopKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null, start: number | null): KeyframeTransformValue
+static loopKeyframes(options: KeyframeLoopKeyframesOptions): KeyframeTransformValue
 ```
 
 **Options — `KeyframeLoopKeyframesOptions`**
@@ -141,12 +143,12 @@ Repeat a keyframe channel several times, optionally ping-ponging copies.
 Blend a second keyframe channel into the first by the requested amount.
 
 ```ts
-mergeKeyframes(other: Channel2d): KeyframeTransformValue
-mergeKeyframes(other: Channel2d, amount: number | null): KeyframeTransformValue
-mergeKeyframes(other: Channel2d, amount: number | null, channel: Channel2d | null): KeyframeTransformValue
-mergeKeyframes(other: Channel2d, amount: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-mergeKeyframes(other: Channel2d, amount: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-mergeKeyframes(options: KeyframeMergeKeyframesOptions): KeyframeTransformValue
+static mergeKeyframes(other: Channel2d): KeyframeTransformValue
+static mergeKeyframes(other: Channel2d, amount: number | null): KeyframeTransformValue
+static mergeKeyframes(other: Channel2d, amount: number | null, channel: Channel2d | null): KeyframeTransformValue
+static mergeKeyframes(other: Channel2d, amount: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static mergeKeyframes(other: Channel2d, amount: number | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static mergeKeyframes(options: KeyframeMergeKeyframesOptions): KeyframeTransformValue
 ```
 
 **Options — `KeyframeMergeKeyframesOptions`**
@@ -166,13 +168,13 @@ Blend a second keyframe channel into the first by the requested amount.
 Reflect keyframe values about a pivot value.
 
 ```ts
-mirror(): KeyframeTransformValue
-mirror(axis: string | null): KeyframeTransformValue
-mirror(axis: string | null, channel: Channel2d | null): KeyframeTransformValue
-mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, pivot: number | null): KeyframeTransformValue
-mirror(options: KeyframeMirrorOptions): KeyframeTransformValue
+static mirror(): KeyframeTransformValue
+static mirror(axis: string | null): KeyframeTransformValue
+static mirror(axis: string | null, channel: Channel2d | null): KeyframeTransformValue
+static mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static mirror(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, pivot: number | null): KeyframeTransformValue
+static mirror(options: KeyframeMirrorOptions): KeyframeTransformValue
 ```
 
 **Options — `KeyframeMirrorOptions`**
@@ -192,13 +194,13 @@ Reflect keyframe values about a pivot value.
 Offset keyframe values by a scalar delta or a delta channel.
 
 ```ts
-offsetKeyframes(): KeyframeTransformValue
-offsetKeyframes(channel: Channel2d | null): KeyframeTransformValue
-offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, delta: number | null): KeyframeTransformValue
-offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, delta: number | null, deltaChannel: Channel2d | null): KeyframeTransformValue
-offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, delta: number | null, deltaChannel: Channel2d | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-offsetKeyframes(options: KeyframeOffsetKeyframesOptions): KeyframeTransformValue
+static offsetKeyframes(): KeyframeTransformValue
+static offsetKeyframes(channel: Channel2d | null): KeyframeTransformValue
+static offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, delta: number | null): KeyframeTransformValue
+static offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, delta: number | null, deltaChannel: Channel2d | null): KeyframeTransformValue
+static offsetKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, delta: number | null, deltaChannel: Channel2d | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static offsetKeyframes(options: KeyframeOffsetKeyframesOptions): KeyframeTransformValue
 ```
 
 **Options — `KeyframeOffsetKeyframesOptions`**
@@ -218,14 +220,14 @@ Offset keyframe values by a scalar delta or a delta channel.
 Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
 ```ts
-pulse(): Channel2d
-pulse(amplitude: number | null): Channel2d
-pulse(amplitude: number | null, base: number | null): Channel2d
-pulse(amplitude: number | null, base: number | null, duration: number | null): Channel2d
-pulse(amplitude: number | null, base: number | null, duration: number | null, frequency: number | null): Channel2d
-pulse(amplitude: number | null, base: number | null, duration: number | null, frequency: number | null, phase: number | null): Channel2d
-pulse(amplitude: number | null, base: number | null, duration: number | null, frequency: number | null, phase: number | null, step: number | null): Channel2d
-pulse(options: KeyframePulseOptions): Channel2d
+static pulse(): Channel2d
+static pulse(amplitude: number | null): Channel2d
+static pulse(amplitude: number | null, base: number | null): Channel2d
+static pulse(amplitude: number | null, base: number | null, duration: number | null): Channel2d
+static pulse(amplitude: number | null, base: number | null, duration: number | null, frequency: number | null): Channel2d
+static pulse(amplitude: number | null, base: number | null, duration: number | null, frequency: number | null, phase: number | null): Channel2d
+static pulse(amplitude: number | null, base: number | null, duration: number | null, frequency: number | null, phase: number | null, step: number | null): Channel2d
+static pulse(options: KeyframePulseOptions): Channel2d
 ```
 
 **Options — `KeyframePulseOptions`**
@@ -246,16 +248,16 @@ Build a sinusoidal pulse channel around a base value with amplitude, frequency a
 Add seeded jitter to keyframe values within the requested range and step.
 
 ```ts
-randomize(): KeyframeTransformValue
-randomize(axis: string | null): KeyframeTransformValue
-randomize(axis: string | null, channel: Channel2d | null): KeyframeTransformValue
-randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null): KeyframeTransformValue
-randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): KeyframeTransformValue
-randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null): KeyframeTransformValue
-randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null, step: number | null): KeyframeTransformValue
-randomize(options: KeyframeRandomizeOptions): KeyframeTransformValue
+static randomize(): KeyframeTransformValue
+static randomize(axis: string | null): KeyframeTransformValue
+static randomize(axis: string | null, channel: Channel2d | null): KeyframeTransformValue
+static randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null): KeyframeTransformValue
+static randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null): KeyframeTransformValue
+static randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null): KeyframeTransformValue
+static randomize(axis: string | null, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, max: number | null, min: number | null, seed: number | null, step: number | null): KeyframeTransformValue
+static randomize(options: KeyframeRandomizeOptions): KeyframeTransformValue
 ```
 
 **Options — `KeyframeRandomizeOptions`**
@@ -278,15 +280,15 @@ Add seeded jitter to keyframe values within the requested range and step.
 Repeat a keyframe channel several times across a time span.
 
 ```ts
-repeatKeyframes(): KeyframeTransformValue
-repeatKeyframes(channel: Channel2d | null): KeyframeTransformValue
-repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null): KeyframeTransformValue
-repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null): KeyframeTransformValue
-repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null): KeyframeTransformValue
-repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null, start: number | null): KeyframeTransformValue
-repeatKeyframes(options: KeyframeRepeatKeyframesOptions): KeyframeTransformValue
+static repeatKeyframes(): KeyframeTransformValue
+static repeatKeyframes(channel: Channel2d | null): KeyframeTransformValue
+static repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null): KeyframeTransformValue
+static repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null): KeyframeTransformValue
+static repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null): KeyframeTransformValue
+static repeatKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, end: number | null, kind: StoryboardCommandKind | null, pingPong: boolean | null, start: number | null): KeyframeTransformValue
+static repeatKeyframes(options: KeyframeRepeatKeyframesOptions): KeyframeTransformValue
 ```
 
 **Options — `KeyframeRepeatKeyframesOptions`**
@@ -308,13 +310,13 @@ Repeat a keyframe channel several times across a time span.
 Resample a keyframe channel to a fixed time step or sample count.
 
 ```ts
-resampleKeyframes(): KeyframeTransformValue
-resampleKeyframes(channel: Channel2d | null): KeyframeTransformValue
-resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null): KeyframeTransformValue
-resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, kind: StoryboardCommandKind | null, step: number | null): KeyframeTransformValue
-resampleKeyframes(options: KeyframeResampleKeyframesOptions): KeyframeTransformValue
+static resampleKeyframes(): KeyframeTransformValue
+static resampleKeyframes(channel: Channel2d | null): KeyframeTransformValue
+static resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null): KeyframeTransformValue
+static resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static resampleKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, count: number | null, kind: StoryboardCommandKind | null, step: number | null): KeyframeTransformValue
+static resampleKeyframes(options: KeyframeResampleKeyframesOptions): KeyframeTransformValue
 ```
 
 **Options — `KeyframeResampleKeyframesOptions`**
@@ -334,13 +336,13 @@ Resample a keyframe channel to a fixed time step or sample count.
 Reverse keyframe timing within a time range while preserving values.
 
 ```ts
-reverseKeyframes(): KeyframeTransformValue
-reverseKeyframes(channel: Channel2d | null): KeyframeTransformValue
-reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, end: number | null): KeyframeTransformValue
-reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, end: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, end: number | null, kind: StoryboardCommandKind | null, start: number | null): KeyframeTransformValue
-reverseKeyframes(options: KeyframeReverseKeyframesOptions): KeyframeTransformValue
+static reverseKeyframes(): KeyframeTransformValue
+static reverseKeyframes(channel: Channel2d | null): KeyframeTransformValue
+static reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, end: number | null): KeyframeTransformValue
+static reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, end: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static reverseKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, end: number | null, kind: StoryboardCommandKind | null, start: number | null): KeyframeTransformValue
+static reverseKeyframes(options: KeyframeReverseKeyframesOptions): KeyframeTransformValue
 ```
 
 **Options — `KeyframeReverseKeyframesOptions`**
@@ -360,11 +362,11 @@ Reverse keyframe timing within a time range while preserving values.
 Multiply keyframe values by a scaling factor.
 
 ```ts
-scaleKeyframes(factor: number): KeyframeTransformValue
-scaleKeyframes(factor: number, channel: Channel2d | null): KeyframeTransformValue
-scaleKeyframes(factor: number, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-scaleKeyframes(factor: number, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-scaleKeyframes(options: KeyframeScaleKeyframesOptions): KeyframeTransformValue
+static scaleKeyframes(factor: number): KeyframeTransformValue
+static scaleKeyframes(factor: number, channel: Channel2d | null): KeyframeTransformValue
+static scaleKeyframes(factor: number, channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static scaleKeyframes(factor: number, channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static scaleKeyframes(options: KeyframeScaleKeyframesOptions): KeyframeTransformValue
 ```
 
 **Options — `KeyframeScaleKeyframesOptions`**
@@ -383,13 +385,13 @@ Multiply keyframe values by a scaling factor.
 Generate seeded scattered 3D points around a center with a spread.
 
 ```ts
-scatter(): Vector3[]
-scatter(count: number | null): Vector3[]
-scatter(count: number | null, max: number[] | null): Vector3[]
-scatter(count: number | null, max: number[] | null, min: number[] | null): Vector3[]
-scatter(count: number | null, max: number[] | null, min: number[] | null, seed: number | null): Vector3[]
-scatter(count: number | null, max: number[] | null, min: number[] | null, seed: number | null, spread: number | null): Vector3[]
-scatter(options: KeyframeScatterOptions): Vector3[]
+static scatter(): Vector3[]
+static scatter(count: number | null): Vector3[]
+static scatter(count: number | null, max: number[] | null): Vector3[]
+static scatter(count: number | null, max: number[] | null, min: number[] | null): Vector3[]
+static scatter(count: number | null, max: number[] | null, min: number[] | null, seed: number | null): Vector3[]
+static scatter(count: number | null, max: number[] | null, min: number[] | null, seed: number | null, spread: number | null): Vector3[]
+static scatter(options: KeyframeScatterOptions): Vector3[]
 ```
 
 **Options — `KeyframeScatterOptions`**
@@ -409,13 +411,13 @@ Generate seeded scattered 3D points around a center with a spread.
 Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
 ```ts
-simplifyKeyframes(): KeyframeTransformValue
-simplifyKeyframes(channel: Channel2d | null): KeyframeTransformValue
-simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, decimals: number | null): KeyframeTransformValue
-simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, decimals: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, decimals: number | null, kind: StoryboardCommandKind | null, tolerance: number | null): KeyframeTransformValue
-simplifyKeyframes(options: KeyframeSimplifyKeyframesOptions): KeyframeTransformValue
+static simplifyKeyframes(): KeyframeTransformValue
+static simplifyKeyframes(channel: Channel2d | null): KeyframeTransformValue
+static simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, decimals: number | null): KeyframeTransformValue
+static simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, decimals: number | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static simplifyKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, decimals: number | null, kind: StoryboardCommandKind | null, tolerance: number | null): KeyframeTransformValue
+static simplifyKeyframes(options: KeyframeSimplifyKeyframesOptions): KeyframeTransformValue
 ```
 
 **Options — `KeyframeSimplifyKeyframesOptions`**
@@ -435,12 +437,12 @@ Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision
 Smooth keyframe values with a moving-average window.
 
 ```ts
-smoothKeyframes(): KeyframeTransformValue
-smoothKeyframes(channel: Channel2d | null): KeyframeTransformValue
-smoothKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
-smoothKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
-smoothKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, window: number | null): KeyframeTransformValue
-smoothKeyframes(options: KeyframeSmoothKeyframesOptions): KeyframeTransformValue
+static smoothKeyframes(): KeyframeTransformValue
+static smoothKeyframes(channel: Channel2d | null): KeyframeTransformValue
+static smoothKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null): KeyframeTransformValue
+static smoothKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null): KeyframeTransformValue
+static smoothKeyframes(channel: Channel2d | null, commands: StoryboardCommand[] | null, kind: StoryboardCommandKind | null, window: number | null): KeyframeTransformValue
+static smoothKeyframes(options: KeyframeSmoothKeyframesOptions): KeyframeTransformValue
 ```
 
 **Options — `KeyframeSmoothKeyframesOptions`**
@@ -459,8 +461,8 @@ Smooth keyframe values with a moving-average window.
 Return the stagger offset for an element index and step.
 
 ```ts
-stagger(index: number, step: number): number
-stagger(options: KeyframeStaggerOptions): number
+static stagger(index: number, step: number): number
+static stagger(options: KeyframeStaggerOptions): number
 ```
 
 **Options — `KeyframeStaggerOptions`**

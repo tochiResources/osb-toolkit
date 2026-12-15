@@ -1,6 +1,8 @@
 # Camera3d
 
-The osbClient `Camera3d` client. Its overloads take positional values from the
+The abstract stateless osbClient `Camera3d` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,9 +13,9 @@ unwrapped into ordinary values.
 Create an empty 3D camera value of the requested kind.
 
 ```ts
-create(): Camera3dInput
-create(kind: Camera3dKind | null): Camera3dInput
-create(options: Camera3dCreateOptions): Camera3dInput
+static create(): Camera3dInput
+static create(kind: Camera3dKind | null): Camera3dInput
+static create(options: Camera3dCreateOptions): Camera3dInput
 ```
 
 **Options — `Camera3dCreateOptions`**
@@ -29,8 +31,8 @@ Create an empty 3D camera value of the requested kind.
 Linearize a normalized device depth value through the camera's clip planes.
 
 ```ts
-linearizeZ(camera: Camera3dState, z: number): number
-linearizeZ(options: Camera3dLinearizeZOptions): number
+static linearizeZ(camera: Camera3dState, z: number): number
+static linearizeZ(options: Camera3dLinearizeZOptions): number
 ```
 
 **Options — `Camera3dLinearizeZOptions`**
@@ -47,8 +49,8 @@ Linearize a normalized device depth value through the camera's clip planes.
 Evaluate the camera's near/far distance fade opacity at a depth.
 
 ```ts
-opacityAt(camera: Camera3dState, distance: number): number
-opacityAt(options: Camera3dOpacityAtOptions): number
+static opacityAt(camera: Camera3dState, distance: number): number
+static opacityAt(options: Camera3dOpacityAtOptions): number
 ```
 
 **Options — `Camera3dOpacityAtOptions`**
@@ -65,8 +67,8 @@ Evaluate the camera's near/far distance fade opacity at a depth.
 Sample a 3D camera's projection and view state at a time.
 
 ```ts
-stateAt(camera: Camera3dInput, time: number): Camera3dState
-stateAt(options: Camera3dStateOptions): Camera3dState
+static stateAt(camera: Camera3dInput, time: number): Camera3dState
+static stateAt(options: Camera3dStateOptions): Camera3dState
 ```
 
 **Options — `Camera3dStateOptions`**
@@ -83,8 +85,8 @@ A request to sample a 3D camera.
 Project a 3D point through the camera into screen-space x, y, depth and w.
 
 ```ts
-toScreenSpace(camera: Camera3dState, point: Vector3, transform: Matrix4): Vector4
-toScreenSpace(options: Camera3dToScreenSpaceOptions): Vector4
+static toScreenSpace(camera: Camera3dState, point: Vector3, transform: Matrix4): Vector4
+static toScreenSpace(options: Camera3dToScreenSpaceOptions): Vector4
 ```
 
 **Options — `Camera3dToScreenSpaceOptions`**

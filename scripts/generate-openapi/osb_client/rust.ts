@@ -645,7 +645,7 @@ function rustMethod(tag: string, op: Operation, option: OptionModel | undefined)
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const args = hasOptions ? `, options: ${option!.name}` : '';
   const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
-  return `${doc}    pub fn ${snake(op.name)}(&self${args}) -> Result<${rustResultType(
+  return `${doc}    pub fn ${snake(op.name)}(${args ? args.slice(2) : ''}) -> Result<${rustResultType(
     tag,
     op
   )}, Error> {\n        ${rustBody(tag, op)}\n    }`;
@@ -707,6 +707,9 @@ function emitRuntimeClass(tag: string, operations: Operation[], contract: Contra
     .join('\n\n');
   if (tag === 'Generator') {
     return `/// The osb_client \`Generator\` client owning a live storyboard runtime.
+///
+/// This is the only runtime client initialized explicitly. Remember to call
+/// \`dispose\` or drop it after use to release its native runtime.
 pub struct Generator {
     sb: crate::Runtime,
 }
@@ -725,9 +728,14 @@ impl Generator {
         }
     }
 
+    /// Creates the audio client bound to this generator's live runtime.
+    pub fn create_audio(&mut self) -> Audio<'_> {
+        Audio { sb: Some(&mut self.sb) }
+    }
+
     /// The audio client bound to this generator's live runtime.
     pub fn audio(&mut self) -> Audio<'_> {
-        Audio { sb: Some(&mut self.sb) }
+        self.create_audio()
     }
 
 ${methods}
@@ -887,7 +895,7 @@ export function emitRustOsbClient(): void {
         .filter(op => isRustOsbClientOp(tag, op))
         .map(op => rustMethod(tag, op, optionFor(contract, op)))
         .join('\n\n');
-      return `/// The osb_client \`${tag}\` client.\npub struct ${tag};\n\nimpl ${tag} {\n${methods}\n}\n\nimpl crate::Disposable for ${tag} {\n    fn dispose(self) {\n        let _ = self;\n    }\n}`;
+      return `/// The stateless osb_client \`${tag}\` client. Call its associated functions directly; it has no instance state and does not need disposal.\npub struct ${tag};\n\nimpl ${tag} {\n${methods}\n}`;
     })
     .join('\n\n');
 

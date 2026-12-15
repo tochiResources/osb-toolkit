@@ -33,7 +33,7 @@ int main() {
         osbtk::osb_client::Camera2dStateOptions camera2d_options;
         camera2d_options.camera = camera2d;
         camera2d_options.time = 0.0;
-        const osbtk::sdk::Json camera2d_state = client.camera2d.state_at(camera2d_options);
+        const osbtk::sdk::Json camera2d_state = osbtk::osb_client::Camera2d::state_at(camera2d_options);
 
         // `Camera3d.create` uses an empty option request; use the raw bridge
         // request and sample with the equivalent default camera input.
@@ -44,7 +44,7 @@ int main() {
         camera3d_options.camera = camera3d;
         camera3d_options.time = 0.0;
         const osbtk::sdk::Json camera3d_state_json =
-            client.camera3d.state_at(camera3d_options);
+            osbtk::osb_client::Camera3d::state_at(camera3d_options);
         const osbtk::osb_client::Camera3dState camera3d_state =
             examples::parse_camera3d_state(camera3d_state_json);
 
@@ -52,17 +52,17 @@ int main() {
         screen_options.camera = camera3d_state;
         screen_options.point = osbtk::sdk::Vector3{0.0, 0.0, 0.0};
         screen_options.transform = camera3d_state.view_projection;
-        const osbtk::sdk::Json screen = client.camera3d.to_screen_space(screen_options);
+        const osbtk::sdk::Json screen = osbtk::osb_client::Camera3d::to_screen_space(screen_options);
 
         osbtk::osb_client::Camera3dLinearizeZOptions linear_options;
         linear_options.camera = camera3d_state;
         linear_options.z = 0.5;
-        const double linear_z = client.camera3d.linearize_z(linear_options);
+        const double linear_z = osbtk::osb_client::Camera3d::linearize_z(linear_options);
 
         osbtk::osb_client::Camera3dOpacityAtOptions opacity_options;
         opacity_options.camera = camera3d_state;
         opacity_options.distance = 5.0;
-        const double camera_opacity = client.camera3d.opacity_at(opacity_options);
+        const double camera_opacity = osbtk::osb_client::Camera3d::opacity_at(opacity_options);
 
         examples::print_field("camera2dCreated", camera2d_value.is_object());
         examples::print_field("camera2dState", camera2d_state);

@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { DiagnosticsAPI } from '../../api/DiagnosticsAPI';
 import { Diagnostics as DiagnosticsBase } from '../base/libraries/Diagnostics';
 
 /**
- * The osbClient `Diagnostics` client.
+ * The abstract stateless osbClient `Diagnostics` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Diagnostics extends DiagnosticsBase implements Disposable {
-    /**
-     * Creates a new `Diagnostics` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new DiagnosticsAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Diagnostics extends DiagnosticsBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Diagnostics` instance.
-     */
-    static instanceOf(value: unknown): value is Diagnostics {
-        return value instanceof Diagnostics;
+    /** The generated `Diagnostics` API client bound to the stateless native bridge. */
+    protected static get api(): DiagnosticsAPI {
+        return new DiagnosticsAPI(this.configuration);
     }
 }

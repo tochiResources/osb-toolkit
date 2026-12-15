@@ -32,7 +32,6 @@ import {
   OsbLayer,
   OsbLoopType,
   OsbOrigin,
-  nativeConfiguration,
   osb,
   Parsing,
   ResponseError,
@@ -126,6 +125,14 @@ describe('@tochii/osb-sdk-js', () => {
     } finally {
       sb.dispose();
     }
+  });
+
+  it('allows disposing a generator more than once', () => {
+    const sb = new Generator();
+    sb.dispose();
+    expect(sb.isDisposed).toBe(true);
+    expect(() => sb.dispose()).not.toThrow();
+    expect(sb.isDisposed).toBe(true);
   });
 
   it('scopes a runtime with createStoryboard and disposes it automatically', async () => {
@@ -1745,7 +1752,7 @@ describe('@tochii/osb-sdk-js', () => {
     expect(beatmap.breaks).toHaveLength(1);
     expect(beatmap.timingPoints[0]?.volume).toBe(100);
 
-    const client = new BeatmapClient(nativeConfiguration());
+    const client = BeatmapClient;
     expect(await client.difficultyRange({ difficulty: 5, max: 10, mid: 6, min: 4 })).toBeCloseTo(
       6,
       6
@@ -1782,7 +1789,7 @@ describe('@tochii/osb-sdk-js', () => {
   });
 
   it('supports 3D rotation, Line3dEx and camera/state helpers', async () => {
-    const camera = new Camera3d(nativeConfiguration());
+    const camera = Camera3d;
     const state = await camera.stateAt({
       camera: {
         position: [{ time: 0, value: [0, 0, 5] }],
@@ -1802,7 +1809,7 @@ describe('@tochii/osb-sdk-js', () => {
     expect(await camera.linearizeZ({ camera: state, z: 0.5 })).toBeCloseTo(expectedLinear, 6);
     expect(await camera.opacityAt({ camera: state, distance: 5 })).toBeCloseTo(1, 6);
 
-    const line = new Line3d(nativeConfiguration());
+    const line = Line3d;
     const extended = await line.createEx({
       texturePath: 'sb/body.png',
       edgeSprite: 'sb/edge.png',
@@ -1815,7 +1822,7 @@ describe('@tochii/osb-sdk-js', () => {
     expect(extended.edgeSprite).toBe('sb/edge.png');
     expect(extended.endThickness?.[0]?.value).toBe(3);
 
-    const object3d = new Object3d(nativeConfiguration());
+    const object3d = Object3d;
     const objectState = await object3d.stateAt({
       node: {
         sprite: 'sb/dot.png',

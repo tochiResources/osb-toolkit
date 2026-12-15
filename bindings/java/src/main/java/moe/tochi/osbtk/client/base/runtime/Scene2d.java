@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.runtime;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Scene2dAPI;
 import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.Camera2dInput;
@@ -29,59 +30,25 @@ import moe.tochi.osbtk.client.Scene2dTimeRangeOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Scene2d` base client.
+ * The stateless OsbClient `Scene2d` base client.
  */
-public abstract class Scene2d implements AutoCloseable {
-    private final Scene2dAPI api;
-
+public class Scene2d {
     /**
-     * Creates a Scene2d base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Scene2d API
+     * @return the stateless API client
      */
-    protected Scene2d(Scene2dAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Scene2d` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static Scene2dAPI api() {
+        return new Scene2dAPI(configuration());
     }
 
     /**
@@ -91,7 +58,7 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return The active 2D scene camera selection
      */
-    public moe.tochi.osbtk.model.ActiveItemResult activeCamera(Scene2dInput scene) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(Scene2dInput scene) throws ApiException {
         return activeCamera(Scene2dActiveCameraOptions.builder().scene(scene).build());
     }
 
@@ -103,7 +70,7 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return The active 2D scene camera selection
      */
-    public moe.tochi.osbtk.model.ActiveItemResult activeCamera(Scene2dInput scene, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(Scene2dInput scene, Double time) throws ApiException {
         return activeCamera(Scene2dActiveCameraOptions.builder().scene(scene).time(time).build());
     }
 
@@ -114,8 +81,8 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return The active 2D scene camera selection
      */
-    public moe.tochi.osbtk.model.ActiveItemResult activeCamera(Scene2dActiveCameraOptions options) throws ApiException {
-        return api.activeCamera(new Scene2dActiveCameraRequest()
+    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(Scene2dActiveCameraOptions options) throws ApiException {
+        return api().activeCamera(new Scene2dActiveCameraRequest()
             .scene(options.scene)
             .time(options.time));
     }
@@ -128,7 +95,7 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return The scene with the camera added
      */
-    public moe.tochi.osbtk.model.Scene2dInput addCamera(Camera2dInput camera, Scene2dInput scene) throws ApiException {
+    public static moe.tochi.osbtk.model.Scene2dInput addCamera(Camera2dInput camera, Scene2dInput scene) throws ApiException {
         return addCamera(Scene2dAddCameraOptions.builder().camera(camera).scene(scene).build());
     }
 
@@ -139,8 +106,8 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return The scene with the camera added
      */
-    public moe.tochi.osbtk.model.Scene2dInput addCamera(Scene2dAddCameraOptions options) throws ApiException {
-        return api.addCamera(new Scene2dAddCameraRequest()
+    public static moe.tochi.osbtk.model.Scene2dInput addCamera(Scene2dAddCameraOptions options) throws ApiException {
+        return api().addCamera(new Scene2dAddCameraRequest()
             .camera(options.camera)
             .scene(options.scene));
     }
@@ -153,7 +120,7 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return The updated scene
      */
-    public moe.tochi.osbtk.model.Scene2dInput addChild(Node2dInput child, Scene2dInput scene) throws ApiException {
+    public static moe.tochi.osbtk.model.Scene2dInput addChild(Node2dInput child, Scene2dInput scene) throws ApiException {
         return addChild(Scene2dAddChildOptions.builder().child(child).scene(scene).build());
     }
 
@@ -164,8 +131,8 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return The updated scene
      */
-    public moe.tochi.osbtk.model.Scene2dInput addChild(Scene2dAddChildOptions options) throws ApiException {
-        return api.addChild(new Scene2dAddChildRequest()
+    public static moe.tochi.osbtk.model.Scene2dInput addChild(Scene2dAddChildOptions options) throws ApiException {
+        return api().addChild(new Scene2dAddChildRequest()
             .child(options.child)
             .scene(options.scene));
     }
@@ -178,7 +145,7 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return The scene with the timeline added
      */
-    public moe.tochi.osbtk.model.Scene2dInput addTimeline(Scene2dInput scene, TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.Scene2dInput addTimeline(Scene2dInput scene, TimelineContextInput timeline) throws ApiException {
         return addTimeline(Scene2dAddTimelineOptions.builder().scene(scene).timeline(timeline).build());
     }
 
@@ -189,8 +156,8 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return The scene with the timeline added
      */
-    public moe.tochi.osbtk.model.Scene2dInput addTimeline(Scene2dAddTimelineOptions options) throws ApiException {
-        return api.addTimeline(new Scene2dAddTimelineRequest()
+    public static moe.tochi.osbtk.model.Scene2dInput addTimeline(Scene2dAddTimelineOptions options) throws ApiException {
+        return api().addTimeline(new Scene2dAddTimelineRequest()
             .scene(options.scene)
             .timeline(options.timeline));
     }
@@ -200,8 +167,8 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return A new 2D camera value
      */
-    public moe.tochi.osbtk.model.Camera2dInput createCamera() throws ApiException {
-        return api.createCamera();
+    public static moe.tochi.osbtk.model.Camera2dInput createCamera() throws ApiException {
+        return api().createCamera();
     }
 
     /**
@@ -209,7 +176,7 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return A new group node
      */
-    public moe.tochi.osbtk.model.Node2dInput createNode() throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput createNode() throws ApiException {
         return createNode(Scene2dCreateNodeOptions.builder().build());
     }
 
@@ -220,7 +187,7 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return A new group node
      */
-    public moe.tochi.osbtk.model.Node2dInput createNode(OsbLayer layer) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput createNode(OsbLayer layer) throws ApiException {
         return createNode(Scene2dCreateNodeOptions.builder().layer(layer).build());
     }
 
@@ -232,7 +199,7 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return A new group node
      */
-    public moe.tochi.osbtk.model.Node2dInput createNode(OsbLayer layer, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput createNode(OsbLayer layer, String name) throws ApiException {
         return createNode(Scene2dCreateNodeOptions.builder().layer(layer).name(name).build());
     }
 
@@ -243,8 +210,8 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return A new group node
      */
-    public moe.tochi.osbtk.model.Node2dInput createNode(Scene2dCreateNodeOptions options) throws ApiException {
-        return api.createNode(new Scene2dCreateNodeRequest()
+    public static moe.tochi.osbtk.model.Node2dInput createNode(Scene2dCreateNodeOptions options) throws ApiException {
+        return api().createNode(new Scene2dCreateNodeRequest()
             .layer(options.layer)
             .name(options.name));
     }
@@ -256,7 +223,7 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return The baked 2D storyboard
      */
-    public moe.tochi.osbtk.model.Storyboard generate(Scene2dInput input) throws ApiException {
+    public static moe.tochi.osbtk.model.Storyboard generate(Scene2dInput input) throws ApiException {
         return generate(Scene2dGenerateOptions.builder().input(input).build());
     }
 
@@ -267,8 +234,8 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return The baked 2D storyboard
      */
-    public moe.tochi.osbtk.model.Storyboard generate(Scene2dGenerateOptions options) throws ApiException {
-        return api.generate(new Scene2dGenerateRequest()
+    public static moe.tochi.osbtk.model.Storyboard generate(Scene2dGenerateOptions options) throws ApiException {
+        return api().generate(new Scene2dGenerateRequest()
             .input(options.input));
     }
 
@@ -279,7 +246,7 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return The scene's keyframed span
      */
-    public moe.tochi.osbtk.model.Scene2dTimeRangeResult timeRange(Scene2dInput scene) throws ApiException {
+    public static moe.tochi.osbtk.model.Scene2dTimeRangeResult timeRange(Scene2dInput scene) throws ApiException {
         return timeRange(Scene2dTimeRangeOptions.builder().scene(scene).build());
     }
 
@@ -290,8 +257,8 @@ public abstract class Scene2d implements AutoCloseable {
      *
      * @return The scene's keyframed span
      */
-    public moe.tochi.osbtk.model.Scene2dTimeRangeResult timeRange(Scene2dTimeRangeOptions options) throws ApiException {
-        return api.timeRange(new Scene2dTimeRangeRequest()
+    public static moe.tochi.osbtk.model.Scene2dTimeRangeResult timeRange(Scene2dTimeRangeOptions options) throws ApiException {
+        return api().timeRange(new Scene2dTimeRangeRequest()
             .scene(options.scene));
     }
 }

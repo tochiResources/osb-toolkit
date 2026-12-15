@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.OriginAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Origin` client.
+ * The abstract stateless OsbClient `Origin` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Origin extends moe.tochi.osbtk.client.base.core.Origin implements AutoCloseable {
+public abstract class Origin extends moe.tochi.osbtk.client.base.core.Origin {
     /**
-     * Creates a new `Origin` client.
-     */
-    public Origin() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Origin` client using the given API client.
-     */
-    public Origin(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Origin(ClientLease lease) {
-        super(new OriginAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Origin` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Origin` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Origin;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Origin` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static OriginAPI api() {
+        return new OriginAPI(configuration());
+    }
 }

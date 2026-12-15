@@ -12,28 +12,26 @@ use osb_sdk::osb_client::{Client, OptimizeOptions, OptimizeOsuOptions, OptimizeS
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Client::new();
+    let _client = Client::new();
     let optimize_options = OptimizeOptionsInput {
         deduplicate: Some(Some(true)),
         ..Default::default()
     };
 
-    let optimized_osb = client.optimize.optimize_osb(OptimizeOptions {
+    let optimized_osb = osb_sdk::osb_client::Optimize::optimize_osb(OptimizeOptions {
         text: OSB.to_string(),
         options: optimize_options.clone(),
         export_settings: None,
     })?;
-    let optimized_osu = client.optimize.optimize_osu(OptimizeOsuOptions {
+    let optimized_osu = osb_sdk::osb_client::Optimize::optimize_osu(OptimizeOsuOptions {
         text: OSU.to_string(),
     })?;
-    let exported_osb = client.optimize.optimize_osb(OptimizeOptions {
+    let exported_osb = osb_sdk::osb_client::Optimize::optimize_osb(OptimizeOptions {
         text: OSB.to_string(),
         options: OptimizeOptionsInput::default(),
         export_settings: None,
     })?;
-    let optimized_storyboard = client
-        .optimize
-        .optimize_storyboard(OptimizeStoryboardOptions {
+    let optimized_storyboard = osb_sdk::osb_client::Optimize::optimize_storyboard(OptimizeStoryboardOptions {
             storyboard: Storyboard { layers: Vec::new() },
             options: optimize_options,
             export_settings: None,

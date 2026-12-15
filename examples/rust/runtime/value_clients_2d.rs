@@ -12,7 +12,7 @@ use osb_sdk::osb_client::{
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Client::new();
+    let _client = Client::new();
 
     let sprite = Node2dInput {
         sprite: Some(Some(Box::new(Sprite2dInput {
@@ -22,17 +22,17 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }))),
         ..Default::default()
     };
-    let line = client.line2d.create(Line2dCreateOptions {
+    let line = osb_sdk::osb_client::Line2d::create(Line2dCreateOptions {
         texture_path: "sb/line.png".to_string(),
         bitmap_size: Some(vec![100.0, 100.0]),
         origin: Some(OsbOrigin::CentreLeft),
     })?;
-    let triangle = client.triangle2d.create(Triangle2dCreateOptions {
+    let triangle = osb_sdk::osb_client::Triangle2d::create(Triangle2dCreateOptions {
         texture_path: "sb/tri.png".to_string(),
         bitmap_size: Some(vec![100.0, 100.0]),
         origin: Some(OsbOrigin::TopLeft),
     })?;
-    let mesh = client.mesh2d.create(Mesh2dCreateOptions {
+    let mesh = osb_sdk::osb_client::Mesh2d::create(Mesh2dCreateOptions {
         bitmap_size: Some(vec![100.0, 100.0]),
         name: Some("mesh".to_string()),
         origin: Some(OsbOrigin::TopLeft),
@@ -46,34 +46,28 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mesh_name = mesh.name.clone();
     let triangle_name = triangle.name.clone();
 
-    let root = client.scene2d.create_node(Scene2dCreateNodeOptions {
+    let root = osb_sdk::osb_client::Scene2d::create_node(Scene2dCreateNodeOptions {
         layer: Some(OsbLayer::Foreground),
         name: Some("root".to_string()),
     })?;
-    let mut scene = client.scene2d.add_child(Scene2dAddChildOptions {
+    let mut scene = osb_sdk::osb_client::Scene2d::add_child(Scene2dAddChildOptions {
         child: sprite,
         scene: osb_sdk::models::Scene2dInput {
             root: Some(Box::new(root)),
             ..Default::default()
         },
     })?;
-    scene = client
-        .scene2d
-        .add_child(Scene2dAddChildOptions { child: line, scene })?;
-    scene = client.scene2d.add_child(Scene2dAddChildOptions {
+    scene = osb_sdk::osb_client::Scene2d::add_child(Scene2dAddChildOptions { child: line, scene })?;
+    scene = osb_sdk::osb_client::Scene2d::add_child(Scene2dAddChildOptions {
         child: triangle,
         scene,
     })?;
-    scene = client
-        .scene2d
-        .add_child(Scene2dAddChildOptions { child: mesh, scene })?;
+    scene = osb_sdk::osb_client::Scene2d::add_child(Scene2dAddChildOptions { child: mesh, scene })?;
 
-    let range = client.scene2d.time_range(Scene2dTimeRangeOptions {
+    let range = osb_sdk::osb_client::Scene2d::time_range(Scene2dTimeRangeOptions {
         scene: scene.clone(),
     })?;
-    let storyboard = client
-        .scene2d
-        .generate(Scene2dGenerateOptions { input: scene })?;
+    let storyboard = osb_sdk::osb_client::Scene2d::generate(Scene2dGenerateOptions { input: scene })?;
     let sprite_count: usize = storyboard
         .layers
         .iter()

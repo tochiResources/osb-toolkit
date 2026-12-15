@@ -8,7 +8,7 @@ mod helpers;
 
 use helpers::{attempt, create_temp_root, describe, write_wav};
 use osb_sdk::io;
-use osb_sdk::osb_client::{Client, FftFrequencyOptions, FftOptions};
+use osb_sdk::osb_client::{FftFrequencyOptions, FftOptions};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
@@ -16,31 +16,27 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let wav_path = root.join("tone.wav");
     write_wav(&wav_path)?;
     let wav_text = wav_path.to_string_lossy().to_string();
-    let client = Client::new();
-
-    let audio_fft = attempt("Audio.fft", || {
-        client
-            .audio
-            .fft(FftOptions {
-                path: wav_text.clone(),
-                cutoff: None,
-                easing: None,
-                floating_point_values: None,
-                frequency_cutoff: None,
-                length_multiplier: None,
-                magnitudes: Some(4),
-                split_channels: None,
-                stretch: None,
-                time: Some(0.0),
-            })
-            .map(|result| result.magnitudes.len())
-            .map_err(|error| error.to_string())
-    });
-
     let summary = osb_sdk::osb_client::create_storyboard(|sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
+        let audio_fft = attempt("Audio.fft", || {
+            sb.create_audio()
+                .fft(FftOptions {
+                    path: wav_text.clone(),
+                    cutoff: None,
+                    easing: None,
+                    floating_point_values: None,
+                    frequency_cutoff: None,
+                    length_multiplier: None,
+                    magnitudes: Some(4),
+                    split_channels: None,
+                    stretch: None,
+                    time: Some(0.0),
+                })
+                .map(|result| result.magnitudes.len())
+                .map_err(|error| error.to_string())
+        });
+
         let audio_frequency = attempt("Audio.getFftFrequency", || {
-            sb
-                .audio()
+            sb.create_audio()
                 .get_fft_frequency(FftFrequencyOptions {
                     custom_frequency: Some(800.0),
                     path: None,

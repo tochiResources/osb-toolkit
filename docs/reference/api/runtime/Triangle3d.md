@@ -1,6 +1,8 @@
 # Triangle3d
 
-The osbClient `Triangle3d` client. Its overloads take positional values from the
+The abstract stateless osbClient `Triangle3d` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,11 +13,11 @@ unwrapped into ordinary values.
 Create a 3D triangle node with optional texture, origin and bitmap size.
 
 ```ts
-create(texturePath: string): Node3dInput
-create(texturePath: string, bitmapSize: number[] | null): Node3dInput
-create(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3dInput
-create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3dInput
-create(options: Triangle3dCreateOptions): Node3dInput
+static create(texturePath: string): Node3dInput
+static create(texturePath: string, bitmapSize: number[] | null): Node3dInput
+static create(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3dInput
+static create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3dInput
+static create(options: Triangle3dCreateOptions): Node3dInput
 ```
 
 **Options — `Triangle3dCreateOptions`**

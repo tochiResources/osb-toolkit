@@ -1,6 +1,8 @@
 # Command
 
-The osbClient `Command` client. Its overloads take positional values from the
+The abstract stateless osbClient `Command` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,12 +13,12 @@ unwrapped into ordinary values.
 Snap command times to a beat grid and quantize scalar values to a step.
 
 ```ts
-alignCommands(commands: StoryboardCommand[]): StoryboardCommand[]
-alignCommands(commands: StoryboardCommand[], beat: number | null): StoryboardCommand[]
-alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null): StoryboardCommand[]
-alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null, subdivision: number | null): StoryboardCommand[]
-alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null, subdivision: number | null, valueStep: number | null): StoryboardCommand[]
-alignCommands(options: CommandAlignCommandsOptions): StoryboardCommand[]
+static alignCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+static alignCommands(commands: StoryboardCommand[], beat: number | null): StoryboardCommand[]
+static alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null): StoryboardCommand[]
+static alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null, subdivision: number | null): StoryboardCommand[]
+static alignCommands(commands: StoryboardCommand[], beat: number | null, offset: number | null, subdivision: number | null, valueStep: number | null): StoryboardCommand[]
+static alignCommands(options: CommandAlignCommandsOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandAlignCommandsOptions`**
@@ -36,9 +38,9 @@ Snap command times to a beat grid and quantize scalar values to a step.
 Re-ease command spans using a cubic-bezier control curve.
 
 ```ts
-applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, x2: number, y1: number, y2: number): StoryboardCommand[]
-applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, x2: number, y1: number, y2: number, samples: number | null): StoryboardCommand[]
-applyBezier(options: CommandApplyBezierOptions): StoryboardCommand[]
+static applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, x2: number, y1: number, y2: number): StoryboardCommand[]
+static applyBezier(commands: StoryboardCommand[], kind: StoryboardCommandKind, x1: number, x2: number, y1: number, y2: number, samples: number | null): StoryboardCommand[]
+static applyBezier(options: CommandApplyBezierOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandApplyBezierOptions`**
@@ -60,9 +62,9 @@ Re-ease command spans using a cubic-bezier control curve.
 Re-ease command spans using the requested easing function.
 
 ```ts
-applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind): StoryboardCommand[]
-applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind, samples: number | null): StoryboardCommand[]
-applyEasing(options: CommandApplyEasingOptions): StoryboardCommand[]
+static applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind): StoryboardCommand[]
+static applyEasing(commands: StoryboardCommand[], easing: Easing, kind: StoryboardCommandKind, samples: number | null): StoryboardCommand[]
+static applyEasing(options: CommandApplyEasingOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandApplyEasingOptions`**
@@ -81,9 +83,9 @@ Re-ease command spans using the requested easing function.
 Dispatch a raw storyboard command helper by name.
 
 ```ts
-call(name: string): StoryboardCommand[]
-call(name: string, input: unknown): StoryboardCommand[]
-call(options: HelperOptions): StoryboardCommand[]
+static call(name: string): StoryboardCommand[]
+static call(name: string, input: unknown): StoryboardCommand[]
+static call(options: HelperOptions): StoryboardCommand[]
 ```
 
 **Options — `HelperOptions`**
@@ -100,10 +102,10 @@ A motion-graphics helper call: a helper `name` plus its input.
 Clone a command set several times, shifting each copy by an offset in milliseconds.
 
 ```ts
-duplicateCommands(commands: StoryboardCommand[]): StoryboardCommand[]
-duplicateCommands(commands: StoryboardCommand[], count: number | null): StoryboardCommand[]
-duplicateCommands(commands: StoryboardCommand[], count: number | null, offset: number | null): StoryboardCommand[]
-duplicateCommands(options: CommandDuplicateCommandsOptions): StoryboardCommand[]
+static duplicateCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+static duplicateCommands(commands: StoryboardCommand[], count: number | null): StoryboardCommand[]
+static duplicateCommands(commands: StoryboardCommand[], count: number | null, offset: number | null): StoryboardCommand[]
+static duplicateCommands(options: CommandDuplicateCommandsOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandDuplicateCommandsOptions`**
@@ -121,11 +123,11 @@ Clone a command set several times, shifting each copy by an offset in millisecon
 Keep only commands matching the kind or time range.
 
 ```ts
-filterCommands(commands: StoryboardCommand[]): StoryboardCommand[]
-filterCommands(commands: StoryboardCommand[], end: number | null): StoryboardCommand[]
-filterCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): StoryboardCommand[]
-filterCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): StoryboardCommand[]
-filterCommands(options: CommandFilterCommandsOptions): StoryboardCommand[]
+static filterCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+static filterCommands(commands: StoryboardCommand[], end: number | null): StoryboardCommand[]
+static filterCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): StoryboardCommand[]
+static filterCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): StoryboardCommand[]
+static filterCommands(options: CommandFilterCommandsOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandFilterCommandsOptions`**
@@ -144,11 +146,11 @@ Keep only commands matching the kind or time range.
 Collapse commands to a single constant span using the chosen flatten mode.
 
 ```ts
-flattenCommands(commands: StoryboardCommand[]): StoryboardCommand[]
-flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null): StoryboardCommand[]
-flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null): StoryboardCommand[]
-flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null, value: number | null): StoryboardCommand[]
-flattenCommands(options: CommandFlattenCommandsOptions): StoryboardCommand[]
+static flattenCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+static flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null): StoryboardCommand[]
+static flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null): StoryboardCommand[]
+static flattenCommands(commands: StoryboardCommand[], kind: StoryboardCommandKind | null, mode: string | null, value: number | null): StoryboardCommand[]
+static flattenCommands(options: CommandFlattenCommandsOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandFlattenCommandsOptions`**
@@ -167,10 +169,10 @@ Collapse commands to a single constant span using the chosen flatten mode.
 Map scalar command values through a scale and offset transform.
 
 ```ts
-mapCommands(commands: StoryboardCommand[]): StoryboardCommand[]
-mapCommands(commands: StoryboardCommand[], valueOffset: number | null): StoryboardCommand[]
-mapCommands(commands: StoryboardCommand[], valueOffset: number | null, valueScale: number | null): StoryboardCommand[]
-mapCommands(options: CommandMapCommandsOptions): StoryboardCommand[]
+static mapCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+static mapCommands(commands: StoryboardCommand[], valueOffset: number | null): StoryboardCommand[]
+static mapCommands(commands: StoryboardCommand[], valueOffset: number | null, valueScale: number | null): StoryboardCommand[]
+static mapCommands(options: CommandMapCommandsOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandMapCommandsOptions`**
@@ -188,9 +190,9 @@ Map scalar command values through a scale and offset transform.
 Merge adjacent continuous commands of the same kind within a tolerance.
 
 ```ts
-mergeCommands(commands: StoryboardCommand[]): StoryboardCommand[]
-mergeCommands(commands: StoryboardCommand[], tolerance: number | null): StoryboardCommand[]
-mergeCommands(options: CommandMergeCommandsOptions): StoryboardCommand[]
+static mergeCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+static mergeCommands(commands: StoryboardCommand[], tolerance: number | null): StoryboardCommand[]
+static mergeCommands(options: CommandMergeCommandsOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandMergeCommandsOptions`**
@@ -207,10 +209,10 @@ Merge adjacent continuous commands of the same kind within a tolerance.
 Round command times and scalar values to the requested steps.
 
 ```ts
-quantizeCommands(commands: StoryboardCommand[]): StoryboardCommand[]
-quantizeCommands(commands: StoryboardCommand[], timeStep: number | null): StoryboardCommand[]
-quantizeCommands(commands: StoryboardCommand[], timeStep: number | null, valueStep: number | null): StoryboardCommand[]
-quantizeCommands(options: CommandQuantizeCommandsOptions): StoryboardCommand[]
+static quantizeCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+static quantizeCommands(commands: StoryboardCommand[], timeStep: number | null): StoryboardCommand[]
+static quantizeCommands(commands: StoryboardCommand[], timeStep: number | null, valueStep: number | null): StoryboardCommand[]
+static quantizeCommands(options: CommandQuantizeCommandsOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandQuantizeCommandsOptions`**
@@ -228,11 +230,11 @@ Round command times and scalar values to the requested steps.
 Add seeded jitter to command endpoint values within a range.
 
 ```ts
-randomizeCommands(commands: StoryboardCommand[]): StoryboardCommand[]
-randomizeCommands(commands: StoryboardCommand[], max: number | null): StoryboardCommand[]
-randomizeCommands(commands: StoryboardCommand[], max: number | null, min: number | null): StoryboardCommand[]
-randomizeCommands(commands: StoryboardCommand[], max: number | null, min: number | null, seed: number | null): StoryboardCommand[]
-randomizeCommands(options: CommandRandomizeCommandsOptions): StoryboardCommand[]
+static randomizeCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+static randomizeCommands(commands: StoryboardCommand[], max: number | null): StoryboardCommand[]
+static randomizeCommands(commands: StoryboardCommand[], max: number | null, min: number | null): StoryboardCommand[]
+static randomizeCommands(commands: StoryboardCommand[], max: number | null, min: number | null, seed: number | null): StoryboardCommand[]
+static randomizeCommands(options: CommandRandomizeCommandsOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandRandomizeCommandsOptions`**
@@ -251,11 +253,11 @@ Add seeded jitter to command endpoint values within a range.
 Remove commands matching the kind or time range.
 
 ```ts
-removeCommands(commands: StoryboardCommand[]): StoryboardCommand[]
-removeCommands(commands: StoryboardCommand[], end: number | null): StoryboardCommand[]
-removeCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): StoryboardCommand[]
-removeCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): StoryboardCommand[]
-removeCommands(options: CommandRemoveCommandsOptions): StoryboardCommand[]
+static removeCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+static removeCommands(commands: StoryboardCommand[], end: number | null): StoryboardCommand[]
+static removeCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): StoryboardCommand[]
+static removeCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): StoryboardCommand[]
+static removeCommands(options: CommandRemoveCommandsOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandRemoveCommandsOptions`**
@@ -274,8 +276,8 @@ Remove commands matching the kind or time range.
 Reverse command order and values in time about a span.
 
 ```ts
-reverseCommands(commands: StoryboardCommand[], end: number, start: number): StoryboardCommand[]
-reverseCommands(options: CommandReverseCommandsOptions): StoryboardCommand[]
+static reverseCommands(commands: StoryboardCommand[], end: number, start: number): StoryboardCommand[]
+static reverseCommands(options: CommandReverseCommandsOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandReverseCommandsOptions`**
@@ -293,9 +295,9 @@ Reverse command order and values in time about a span.
 Scale command times about an anchor by a factor.
 
 ```ts
-scaleCommands(commands: StoryboardCommand[], factor: number): StoryboardCommand[]
-scaleCommands(commands: StoryboardCommand[], factor: number, anchor: number | null): StoryboardCommand[]
-scaleCommands(options: CommandScaleCommandsOptions): StoryboardCommand[]
+static scaleCommands(commands: StoryboardCommand[], factor: number): StoryboardCommand[]
+static scaleCommands(commands: StoryboardCommand[], factor: number, anchor: number | null): StoryboardCommand[]
+static scaleCommands(options: CommandScaleCommandsOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandScaleCommandsOptions`**
@@ -313,11 +315,11 @@ Scale command times about an anchor by a factor.
 Select commands matching a kind and/or time range without mutating the input.
 
 ```ts
-selectCommands(commands: StoryboardCommand[]): StoryboardCommand[]
-selectCommands(commands: StoryboardCommand[], end: number | null): StoryboardCommand[]
-selectCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): StoryboardCommand[]
-selectCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): StoryboardCommand[]
-selectCommands(options: CommandSelectCommandsOptions): StoryboardCommand[]
+static selectCommands(commands: StoryboardCommand[]): StoryboardCommand[]
+static selectCommands(commands: StoryboardCommand[], end: number | null): StoryboardCommand[]
+static selectCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null): StoryboardCommand[]
+static selectCommands(commands: StoryboardCommand[], end: number | null, kind: StoryboardCommandKind | null, start: number | null): StoryboardCommand[]
+static selectCommands(options: CommandSelectCommandsOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandSelectCommandsOptions`**
@@ -336,8 +338,8 @@ Select commands matching a kind and/or time range without mutating the input.
 Set the easing function on every command in the set.
 
 ```ts
-setEasing(commands: StoryboardCommand[], easing: Easing): StoryboardCommand[]
-setEasing(options: CommandSetEasingOptions): StoryboardCommand[]
+static setEasing(commands: StoryboardCommand[], easing: Easing): StoryboardCommand[]
+static setEasing(options: CommandSetEasingOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandSetEasingOptions`**
@@ -354,8 +356,8 @@ Set the easing function on every command in the set.
 Shift every command's start and end time by a delta in milliseconds.
 
 ```ts
-shiftCommands(commands: StoryboardCommand[], delta: number): StoryboardCommand[]
-shiftCommands(options: CommandShiftCommandsOptions): StoryboardCommand[]
+static shiftCommands(commands: StoryboardCommand[], delta: number): StoryboardCommand[]
+static shiftCommands(options: CommandShiftCommandsOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandShiftCommandsOptions`**
@@ -372,8 +374,8 @@ Shift every command's start and end time by a delta in milliseconds.
 Split commands spanning a time into two linear pieces.
 
 ```ts
-splitCommands(at: number, commands: StoryboardCommand[]): StoryboardCommand[]
-splitCommands(options: CommandSplitCommandsOptions): StoryboardCommand[]
+static splitCommands(at: number, commands: StoryboardCommand[]): StoryboardCommand[]
+static splitCommands(options: CommandSplitCommandsOptions): StoryboardCommand[]
 ```
 
 **Options — `CommandSplitCommandsOptions`**

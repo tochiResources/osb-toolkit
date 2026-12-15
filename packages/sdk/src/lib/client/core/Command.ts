@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { CommandAPI } from '../../api/CommandAPI';
 import { Command as CommandBase } from '../base/core/Command';
 
 /**
- * The osbClient `Command` client.
+ * The abstract stateless osbClient `Command` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Command extends CommandBase implements Disposable {
-    /**
-     * Creates a new `Command` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new CommandAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Command extends CommandBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Command` instance.
-     */
-    static instanceOf(value: unknown): value is Command {
-        return value instanceof Command;
+    /** The generated `Command` API client bound to the stateless native bridge. */
+    protected static get api(): CommandAPI {
+        return new CommandAPI(this.configuration);
     }
 }

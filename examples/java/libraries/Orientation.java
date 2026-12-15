@@ -12,16 +12,14 @@ public final class Orientation {
     private Orientation() {}
 
     public static void main(String[] args) throws Exception {
-        var orientationClient =
-                new moe.tochi.osbtk.client.libraries.Orientation(
-                        Examples.statelessClient());
+
         SpriteOrientationInput orientation =
                 new SpriteOrientationInput(
                         new SpriteOrientationInputOneOf()
                                 .mode(SpriteOrientationInputOneOf.ModeEnum.LEGACY)
                                 .axis(LegacyAxisInput.UNIT_X));
         ResolvedSpriteOutput resolved =
-                orientationClient.resolve(Examples.cameraContext(), orientation);
+                moe.tochi.osbtk.client.libraries.Orientation.resolve(Examples.cameraContext(), orientation);
 
         System.out.println(
                 Examples.map(

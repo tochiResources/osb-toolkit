@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { LoopAPI } from '../../api/LoopAPI';
 import { Loop as LoopBase } from '../base/libraries/Loop';
 
 /**
- * The osbClient `Loop` client.
+ * The abstract stateless osbClient `Loop` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Loop extends LoopBase implements Disposable {
-    /**
-     * Creates a new `Loop` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new LoopAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Loop extends LoopBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Loop` instance.
-     */
-    static instanceOf(value: unknown): value is Loop {
-        return value instanceof Loop;
+    /** The generated `Loop` API client bound to the stateless native bridge. */
+    protected static get api(): LoopAPI {
+        return new LoopAPI(this.configuration);
     }
 }

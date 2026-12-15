@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { CurveAPI } from '../../../api/CurveAPI';
 import type { BooleanOperation } from '../../../models/BooleanOperation';
 import type { Box2 } from '../../../models/Box2';
@@ -12,23 +11,17 @@ import type { ArcOptions, BooleanOptions, CurveDistanceOptions, CurveOffsetOptio
 import { isArcOptions, isBooleanOptions, isCurveDistanceOptions, isCurveOffsetOptions, isCurveOptions, isCurvePointOptions, isCurveSampleOptions, isEllipseOptions, isFitOptions, isLineIntersectOptions, isStrokeOptions } from '../../options';
 
 /**
- * The abstract osbClient `Curve` base client.
+ * The stateless osbClient `Curve` base client.
  */
-export abstract class Curve implements Disposable {
-    /** Creates a new `Curve` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: CurveAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Curve {
+    /** The stateless native bridge configuration resolved by the `Curve` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Curve` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Curve` API client bound to the stateless native bridge. */
+    protected static get api(): CurveAPI {
+        throw new Error('osbClient `Curve` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -41,7 +34,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns Points along a circular arc
      */
-    async arc(center: Vector2, radius: number, startAngle: number, sweepAngle: number): Promise<PointListResult>;
+    static async arc(center: Vector2, radius: number, startAngle: number, sweepAngle: number): Promise<PointListResult>;
     /**
      * Sample points along a circular arc defined by center, radius and sweep angle.
      *
@@ -53,7 +46,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns Points along a circular arc
      */
-    async arc(center: Vector2, radius: number, startAngle: number, sweepAngle: number, count: number | null): Promise<PointListResult>;
+    static async arc(center: Vector2, radius: number, startAngle: number, sweepAngle: number, count: number | null): Promise<PointListResult>;
     /**
      * Sample points along a circular arc defined by center, radius and sweep angle.
      *
@@ -61,7 +54,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns Points along a circular arc
      */
-    async arc(options: ArcOptions): Promise<PointListResult>;
+    static async arc(options: ArcOptions): Promise<PointListResult>;
     /**
      * Sample points along a circular arc defined by center, radius and sweep angle.
      *
@@ -69,7 +62,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns Points along a circular arc
      */
-    async arc(optionsOrCenter?: ArcOptions | Vector2, radius?: number, startAngle?: number, sweepAngle?: number, count?: number | null): Promise<PointListResult> {
+    static async arc(optionsOrCenter?: ArcOptions | Vector2, radius?: number, startAngle?: number, sweepAngle?: number, count?: number | null): Promise<PointListResult> {
         const options: ArcOptions = isArcOptions(optionsOrCenter)
             ? optionsOrCenter
             : ({ center: optionsOrCenter, radius: radius, startAngle: startAngle, sweepAngle: sweepAngle, count: count } as ArcOptions);
@@ -85,7 +78,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The resulting contours
      */
-    async boolean(clip: Vector2[], operation: BooleanOperation, subject: Vector2[]): Promise<ContourListResult>;
+    static async boolean(clip: Vector2[], operation: BooleanOperation, subject: Vector2[]): Promise<ContourListResult>;
     /**
      * Combine two closed contours with a boolean polygon operation.
      *
@@ -93,7 +86,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The resulting contours
      */
-    async boolean(options: BooleanOptions): Promise<ContourListResult>;
+    static async boolean(options: BooleanOptions): Promise<ContourListResult>;
     /**
      * Combine two closed contours with a boolean polygon operation.
      *
@@ -101,7 +94,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The resulting contours
      */
-    async boolean(optionsOrClip?: BooleanOptions | Vector2[], operation?: BooleanOperation, subject?: Vector2[]): Promise<ContourListResult> {
+    static async boolean(optionsOrClip?: BooleanOptions | Vector2[], operation?: BooleanOperation, subject?: Vector2[]): Promise<ContourListResult> {
         const options: BooleanOptions = isBooleanOptions(optionsOrClip)
             ? optionsOrClip
             : ({ clip: optionsOrClip, operation: operation, subject: subject } as BooleanOptions);
@@ -115,7 +108,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The curve's axis-aligned bounding box
      */
-    async boundingBox(curve: CurveSpec): Promise<Box2>;
+    static async boundingBox(curve: CurveSpec): Promise<Box2>;
     /**
      * Return the axis-aligned bounding box of a curve or polyline.
      *
@@ -123,7 +116,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The curve's axis-aligned bounding box
      */
-    async boundingBox(options: CurveOptions): Promise<Box2>;
+    static async boundingBox(options: CurveOptions): Promise<Box2>;
     /**
      * Return the axis-aligned bounding box of a curve or polyline.
      *
@@ -131,7 +124,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The curve's axis-aligned bounding box
      */
-    async boundingBox(optionsOrCurve?: CurveOptions | CurveSpec): Promise<Box2> {
+    static async boundingBox(optionsOrCurve?: CurveOptions | CurveSpec): Promise<Box2> {
         const options: CurveOptions = isCurveOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve } as CurveOptions);
@@ -146,7 +139,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The curvature at `t`
      */
-    async curvature(curve: CurveSpec, t: number): Promise<number>;
+    static async curvature(curve: CurveSpec, t: number): Promise<number>;
     /**
      * Return the signed curvature of the curve at parameter t.
      *
@@ -156,7 +149,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The curvature at `t`
      */
-    async curvature(curve: CurveSpec, t: number, byArcLength: boolean | null): Promise<number>;
+    static async curvature(curve: CurveSpec, t: number, byArcLength: boolean | null): Promise<number>;
     /**
      * Return the signed curvature of the curve at parameter t.
      *
@@ -164,7 +157,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The curvature at `t`
      */
-    async curvature(options: CurvePointOptions): Promise<number>;
+    static async curvature(options: CurvePointOptions): Promise<number>;
     /**
      * Return the signed curvature of the curve at parameter t.
      *
@@ -172,7 +165,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The curvature at `t`
      */
-    async curvature(optionsOrCurve?: CurvePointOptions | CurveSpec, t?: number, byArcLength?: boolean | null): Promise<number> {
+    static async curvature(optionsOrCurve?: CurvePointOptions | CurveSpec, t?: number, byArcLength?: boolean | null): Promise<number> {
         const options: CurvePointOptions = isCurvePointOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve, t: t, byArcLength: byArcLength } as CurvePointOptions);
@@ -187,7 +180,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The distance from a point to the curve
      */
-    async distanceTo(curve: CurveSpec, point: Vector2): Promise<number>;
+    static async distanceTo(curve: CurveSpec, point: Vector2): Promise<number>;
     /**
      * Return the shortest distance from a point to the curve.
      *
@@ -195,7 +188,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The distance from a point to the curve
      */
-    async distanceTo(options: CurveDistanceOptions): Promise<number>;
+    static async distanceTo(options: CurveDistanceOptions): Promise<number>;
     /**
      * Return the shortest distance from a point to the curve.
      *
@@ -203,7 +196,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The distance from a point to the curve
      */
-    async distanceTo(optionsOrCurve?: CurveDistanceOptions | CurveSpec, point?: Vector2): Promise<number> {
+    static async distanceTo(optionsOrCurve?: CurveDistanceOptions | CurveSpec, point?: Vector2): Promise<number> {
         const options: CurveDistanceOptions = isCurveDistanceOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve, point: point } as CurveDistanceOptions);
@@ -219,7 +212,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns Points around an ellipse
      */
-    async ellipse(center: Vector2, radiusX: number, radiusY: number): Promise<PointListResult>;
+    static async ellipse(center: Vector2, radiusX: number, radiusY: number): Promise<PointListResult>;
     /**
      * Sample points around an ellipse defined by center and radii.
      *
@@ -230,7 +223,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns Points around an ellipse
      */
-    async ellipse(center: Vector2, radiusX: number, radiusY: number, count: number | null): Promise<PointListResult>;
+    static async ellipse(center: Vector2, radiusX: number, radiusY: number, count: number | null): Promise<PointListResult>;
     /**
      * Sample points around an ellipse defined by center and radii.
      *
@@ -238,7 +231,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns Points around an ellipse
      */
-    async ellipse(options: EllipseOptions): Promise<PointListResult>;
+    static async ellipse(options: EllipseOptions): Promise<PointListResult>;
     /**
      * Sample points around an ellipse defined by center and radii.
      *
@@ -246,7 +239,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns Points around an ellipse
      */
-    async ellipse(optionsOrCenter?: EllipseOptions | Vector2, radiusX?: number, radiusY?: number, count?: number | null): Promise<PointListResult> {
+    static async ellipse(optionsOrCenter?: EllipseOptions | Vector2, radiusX?: number, radiusY?: number, count?: number | null): Promise<PointListResult> {
         const options: EllipseOptions = isEllipseOptions(optionsOrCenter)
             ? optionsOrCenter
             : ({ center: optionsOrCenter, radiusX: radiusX, radiusY: radiusY, count: count } as EllipseOptions);
@@ -261,7 +254,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The fitted cubic Bézier segments
      */
-    async fit(points: Vector2[], tolerance: number): Promise<FitResult>;
+    static async fit(points: Vector2[], tolerance: number): Promise<FitResult>;
     /**
      * Fit cubic Bezier segments to a polyline within a tolerance.
      *
@@ -269,7 +262,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The fitted cubic Bézier segments
      */
-    async fit(options: FitOptions): Promise<FitResult>;
+    static async fit(options: FitOptions): Promise<FitResult>;
     /**
      * Fit cubic Bezier segments to a polyline within a tolerance.
      *
@@ -277,7 +270,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The fitted cubic Bézier segments
      */
-    async fit(optionsOrPoints?: FitOptions | Vector2[], tolerance?: number): Promise<FitResult> {
+    static async fit(optionsOrPoints?: FitOptions | Vector2[], tolerance?: number): Promise<FitResult> {
         const options: FitOptions = isFitOptions(optionsOrPoints)
             ? optionsOrPoints
             : ({ points: optionsOrPoints, tolerance: tolerance } as FitOptions);
@@ -291,7 +284,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The flattened polyline
      */
-    async flatten(curve: CurveSpec): Promise<PointListResult>;
+    static async flatten(curve: CurveSpec): Promise<PointListResult>;
     /**
      * Flatten a curve into a polyline of points.
      *
@@ -299,7 +292,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The flattened polyline
      */
-    async flatten(options: CurveOptions): Promise<PointListResult>;
+    static async flatten(options: CurveOptions): Promise<PointListResult>;
     /**
      * Flatten a curve into a polyline of points.
      *
@@ -307,7 +300,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The flattened polyline
      */
-    async flatten(optionsOrCurve?: CurveOptions | CurveSpec): Promise<PointListResult> {
+    static async flatten(optionsOrCurve?: CurveOptions | CurveSpec): Promise<PointListResult> {
         const options: CurveOptions = isCurveOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve } as CurveOptions);
@@ -321,7 +314,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The curve's arc length
      */
-    async length(curve: CurveSpec): Promise<number>;
+    static async length(curve: CurveSpec): Promise<number>;
     /**
      * Return the arc length of the curve.
      *
@@ -329,7 +322,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The curve's arc length
      */
-    async length(options: CurveOptions): Promise<number>;
+    static async length(options: CurveOptions): Promise<number>;
     /**
      * Return the arc length of the curve.
      *
@@ -337,7 +330,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The curve's arc length
      */
-    async length(optionsOrCurve?: CurveOptions | CurveSpec): Promise<number> {
+    static async length(optionsOrCurve?: CurveOptions | CurveSpec): Promise<number> {
         const options: CurveOptions = isCurveOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve } as CurveOptions);
@@ -354,7 +347,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The intersection point, or null
      */
-    async lineIntersect(a1: Vector2, a2: Vector2, b1: Vector2, b2: Vector2): Promise<Vector2 | null>;
+    static async lineIntersect(a1: Vector2, a2: Vector2, b1: Vector2, b2: Vector2): Promise<Vector2 | null>;
     /**
      * Return the intersection of two line segments, or null when they do not cross.
      *
@@ -362,7 +355,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The intersection point, or null
      */
-    async lineIntersect(options: LineIntersectOptions): Promise<Vector2 | null>;
+    static async lineIntersect(options: LineIntersectOptions): Promise<Vector2 | null>;
     /**
      * Return the intersection of two line segments, or null when they do not cross.
      *
@@ -370,7 +363,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The intersection point, or null
      */
-    async lineIntersect(optionsOrA1?: LineIntersectOptions | Vector2, a2?: Vector2, b1?: Vector2, b2?: Vector2): Promise<Vector2 | null> {
+    static async lineIntersect(optionsOrA1?: LineIntersectOptions | Vector2, a2?: Vector2, b1?: Vector2, b2?: Vector2): Promise<Vector2 | null> {
         const options: LineIntersectOptions = isLineIntersectOptions(optionsOrA1)
             ? optionsOrA1
             : ({ a1: optionsOrA1, a2: a2, b1: b1, b2: b2 } as LineIntersectOptions);
@@ -385,7 +378,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The unit normal at `t`
      */
-    async normal(curve: CurveSpec, t: number): Promise<Vector2>;
+    static async normal(curve: CurveSpec, t: number): Promise<Vector2>;
     /**
      * Return the unit normal vector at parameter t.
      *
@@ -395,7 +388,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The unit normal at `t`
      */
-    async normal(curve: CurveSpec, t: number, byArcLength: boolean | null): Promise<Vector2>;
+    static async normal(curve: CurveSpec, t: number, byArcLength: boolean | null): Promise<Vector2>;
     /**
      * Return the unit normal vector at parameter t.
      *
@@ -403,7 +396,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The unit normal at `t`
      */
-    async normal(options: CurvePointOptions): Promise<Vector2>;
+    static async normal(options: CurvePointOptions): Promise<Vector2>;
     /**
      * Return the unit normal vector at parameter t.
      *
@@ -411,7 +404,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The unit normal at `t`
      */
-    async normal(optionsOrCurve?: CurvePointOptions | CurveSpec, t?: number, byArcLength?: boolean | null): Promise<Vector2> {
+    static async normal(optionsOrCurve?: CurvePointOptions | CurveSpec, t?: number, byArcLength?: boolean | null): Promise<Vector2> {
         const options: CurvePointOptions = isCurvePointOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve, t: t, byArcLength: byArcLength } as CurvePointOptions);
@@ -426,7 +419,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The polyline offset along the curve's normal
      */
-    async offset(curve: CurveSpec, distance: number): Promise<PointListResult>;
+    static async offset(curve: CurveSpec, distance: number): Promise<PointListResult>;
     /**
      * Offset a curve along its normal by a distance.
      *
@@ -434,7 +427,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The polyline offset along the curve's normal
      */
-    async offset(options: CurveOffsetOptions): Promise<PointListResult>;
+    static async offset(options: CurveOffsetOptions): Promise<PointListResult>;
     /**
      * Offset a curve along its normal by a distance.
      *
@@ -442,7 +435,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The polyline offset along the curve's normal
      */
-    async offset(optionsOrCurve?: CurveOffsetOptions | CurveSpec, distance?: number): Promise<PointListResult> {
+    static async offset(optionsOrCurve?: CurveOffsetOptions | CurveSpec, distance?: number): Promise<PointListResult> {
         const options: CurveOffsetOptions = isCurveOffsetOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve, distance: distance } as CurveOffsetOptions);
@@ -457,7 +450,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The point at `t`, parametrically or by arc length
      */
-    async point(curve: CurveSpec, t: number): Promise<Vector2>;
+    static async point(curve: CurveSpec, t: number): Promise<Vector2>;
     /**
      * Evaluate the curve at t parametrically or by arc length.
      *
@@ -467,7 +460,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The point at `t`, parametrically or by arc length
      */
-    async point(curve: CurveSpec, t: number, byArcLength: boolean | null): Promise<Vector2>;
+    static async point(curve: CurveSpec, t: number, byArcLength: boolean | null): Promise<Vector2>;
     /**
      * Evaluate the curve at t parametrically or by arc length.
      *
@@ -475,7 +468,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The point at `t`, parametrically or by arc length
      */
-    async point(options: CurvePointOptions): Promise<Vector2>;
+    static async point(options: CurvePointOptions): Promise<Vector2>;
     /**
      * Evaluate the curve at t parametrically or by arc length.
      *
@@ -483,7 +476,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The point at `t`, parametrically or by arc length
      */
-    async point(optionsOrCurve?: CurvePointOptions | CurveSpec, t?: number, byArcLength?: boolean | null): Promise<Vector2> {
+    static async point(optionsOrCurve?: CurvePointOptions | CurveSpec, t?: number, byArcLength?: boolean | null): Promise<Vector2> {
         const options: CurvePointOptions = isCurvePointOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve, t: t, byArcLength: byArcLength } as CurvePointOptions);
@@ -498,7 +491,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns `count` points along the curve
      */
-    async sample(count: number, curve: CurveSpec): Promise<PointListResult>;
+    static async sample(count: number, curve: CurveSpec): Promise<PointListResult>;
     /**
      * Sample evenly spaced points along the curve.
      *
@@ -508,7 +501,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns `count` points along the curve
      */
-    async sample(count: number, curve: CurveSpec, byArcLength: boolean | null): Promise<PointListResult>;
+    static async sample(count: number, curve: CurveSpec, byArcLength: boolean | null): Promise<PointListResult>;
     /**
      * Sample evenly spaced points along the curve.
      *
@@ -516,7 +509,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns `count` points along the curve
      */
-    async sample(options: CurveSampleOptions): Promise<PointListResult>;
+    static async sample(options: CurveSampleOptions): Promise<PointListResult>;
     /**
      * Sample evenly spaced points along the curve.
      *
@@ -524,7 +517,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns `count` points along the curve
      */
-    async sample(optionsOrCount?: CurveSampleOptions | number, curve?: CurveSpec, byArcLength?: boolean | null): Promise<PointListResult> {
+    static async sample(optionsOrCount?: CurveSampleOptions | number, curve?: CurveSpec, byArcLength?: boolean | null): Promise<PointListResult> {
         const options: CurveSampleOptions = isCurveSampleOptions(optionsOrCount)
             ? optionsOrCount
             : ({ count: optionsOrCount, curve: curve, byArcLength: byArcLength } as CurveSampleOptions);
@@ -539,7 +532,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The closed stroke outline
      */
-    async stroke(points: Vector2[], width: number): Promise<PointListResult>;
+    static async stroke(points: Vector2[], width: number): Promise<PointListResult>;
     /**
      * Build the closed outline of a stroked polyline with the given width.
      *
@@ -549,7 +542,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The closed stroke outline
      */
-    async stroke(points: Vector2[], width: number, closed: boolean | null): Promise<PointListResult>;
+    static async stroke(points: Vector2[], width: number, closed: boolean | null): Promise<PointListResult>;
     /**
      * Build the closed outline of a stroked polyline with the given width.
      *
@@ -557,7 +550,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The closed stroke outline
      */
-    async stroke(options: StrokeOptions): Promise<PointListResult>;
+    static async stroke(options: StrokeOptions): Promise<PointListResult>;
     /**
      * Build the closed outline of a stroked polyline with the given width.
      *
@@ -565,7 +558,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The closed stroke outline
      */
-    async stroke(optionsOrPoints?: StrokeOptions | Vector2[], width?: number, closed?: boolean | null): Promise<PointListResult> {
+    static async stroke(optionsOrPoints?: StrokeOptions | Vector2[], width?: number, closed?: boolean | null): Promise<PointListResult> {
         const options: StrokeOptions = isStrokeOptions(optionsOrPoints)
             ? optionsOrPoints
             : ({ points: optionsOrPoints, width: width, closed: closed } as StrokeOptions);
@@ -580,7 +573,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The unit tangent at `t`
      */
-    async tangent(curve: CurveSpec, t: number): Promise<Vector2>;
+    static async tangent(curve: CurveSpec, t: number): Promise<Vector2>;
     /**
      * Return the unit tangent vector at parameter t.
      *
@@ -590,7 +583,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The unit tangent at `t`
      */
-    async tangent(curve: CurveSpec, t: number, byArcLength: boolean | null): Promise<Vector2>;
+    static async tangent(curve: CurveSpec, t: number, byArcLength: boolean | null): Promise<Vector2>;
     /**
      * Return the unit tangent vector at parameter t.
      *
@@ -598,7 +591,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The unit tangent at `t`
      */
-    async tangent(options: CurvePointOptions): Promise<Vector2>;
+    static async tangent(options: CurvePointOptions): Promise<Vector2>;
     /**
      * Return the unit tangent vector at parameter t.
      *
@@ -606,7 +599,7 @@ export abstract class Curve implements Disposable {
      *
      * @returns The unit tangent at `t`
      */
-    async tangent(optionsOrCurve?: CurvePointOptions | CurveSpec, t?: number, byArcLength?: boolean | null): Promise<Vector2> {
+    static async tangent(optionsOrCurve?: CurvePointOptions | CurveSpec, t?: number, byArcLength?: boolean | null): Promise<Vector2> {
         const options: CurvePointOptions = isCurvePointOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve, t: t, byArcLength: byArcLength } as CurvePointOptions);

@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.Object2dAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Object2d` client.
+ * The abstract stateless OsbClient `Object2d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Object2d extends moe.tochi.osbtk.client.base.runtime.Object2d implements AutoCloseable {
+public abstract class Object2d extends moe.tochi.osbtk.client.base.runtime.Object2d {
     /**
-     * Creates a new `Object2d` client.
-     */
-    public Object2d() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Object2d` client using the given API client.
-     */
-    public Object2d(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Object2d(ClientLease lease) {
-        super(new Object2dAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Object2d` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Object2d` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Object2d;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Object2d` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static Object2dAPI api() {
+        return new Object2dAPI(configuration());
+    }
 }

@@ -20,7 +20,7 @@ from osbtk.models import Easing, EasingSegmentInput
 
 
 def main() -> None:
-    easing = EasingClient(STATELESS)
+    easing = EasingClient
     segments = [
         EasingSegmentInput(
             **{

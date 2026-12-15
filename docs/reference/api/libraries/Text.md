@@ -1,6 +1,8 @@
 # Text
 
-The osbClient `Text` client. Its overloads take positional values from the
+The abstract stateless osbClient `Text` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,9 +13,9 @@ unwrapped into ordinary values.
 Lay out text against a bitmap glyph atlas and return positioned glyphs.
 
 ```ts
-layout(atlas: GlyphAtlasInput, text: string): TextLayoutResult
-layout(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): TextLayoutResult
-layout(options: TextLayoutOptions): TextLayoutResult
+static layout(atlas: GlyphAtlasInput, text: string): TextLayoutResult
+static layout(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): TextLayoutResult
+static layout(options: TextLayoutOptions): TextLayoutResult
 ```
 
 **Options — `TextLayoutOptions`**
@@ -31,9 +33,9 @@ A text layout/plane request.
 Create a 3D text node ready to add to a scene from laid-out glyphs.
 
 ```ts
-plane(atlas: GlyphAtlasInput, text: string): Node3dInput
-plane(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): Node3dInput
-plane(options: TextLayoutOptions): Node3dInput
+static plane(atlas: GlyphAtlasInput, text: string): Node3dInput
+static plane(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): Node3dInput
+static plane(options: TextLayoutOptions): Node3dInput
 ```
 
 **Options — `TextLayoutOptions`**

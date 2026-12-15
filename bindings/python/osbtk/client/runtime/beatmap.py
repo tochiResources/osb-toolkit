@@ -1,28 +1,26 @@
 from __future__ import annotations
 
 from ...api.beatmap_api import BeatmapAPI
-from ...api_client import ApiClient
 from ...client_support import ClientSessions
-from typing import Any, Optional
+from abc import ABC, abstractmethod
+from typing import Any
 from .._base.runtime.beatmap import Beatmap as BeatmapBase
 
 
-class Beatmap(BeatmapBase):
-    """The osb_client `Beatmap` client."""
+class Beatmap(BeatmapBase, ABC):
+    """The abstract stateless osb_client `Beatmap` client. Call its class methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated."""
 
-    def __init__(self, api_client: Optional[ApiClient] = None) -> None:
-        """Creates a new `Beatmap` client."""
-        lease = ClientSessions.stateless(api_client)
-        super().__init__(BeatmapAPI(lease.api_client))
-        self._configuration = lease.api_client
-        self._client_lease = lease
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the shared stateless native bridge configuration."""
+        return ClientSessions.stateless_configuration()
 
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
-        return "Beatmap"
+    @classmethod
+    def _api(cls) -> BeatmapAPI:
+        """Returns the generated `Beatmap` API client bound to the stateless bridge."""
+        return BeatmapAPI(cls._configuration())
 
     @staticmethod
-    def instance_of(value: object) -> bool:
-        """Whether `value` is a `Beatmap` client."""
-        return isinstance(value, Beatmap)
-
+    @abstractmethod
+    def _stateless_client_marker() -> None:
+        """Marks this static stateless client as abstract so it cannot be initialized."""

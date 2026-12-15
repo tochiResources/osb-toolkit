@@ -1,28 +1,21 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { EasingAPI } from '../../../api/EasingAPI';
 import type { EasingSegmentInput } from '../../../models/EasingSegmentInput';
 import type { EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, HelperOptions } from '../../options';
 import { isEasingAmplifyBezierOptions, isEasingBezierValueOptions, isEasingRemapEasingOptions, isEasingSampleBezierOptions, isEasingStaggerEasingOptions, isHelperOptions } from '../../options';
 
 /**
- * The abstract osbClient `Easing` base client.
+ * The stateless osbClient `Easing` base client.
  */
-export abstract class Easing implements Disposable {
-    /** Creates a new `Easing` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: EasingAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Easing {
+    /** The stateless native bridge configuration resolved by the `Easing` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Easing` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Easing` API client bound to the stateless native bridge. */
+    protected static get api(): EasingAPI {
+        throw new Error('osbClient `Easing` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -36,7 +29,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The amplified cubic-bezier easing value at `t`
      */
-    async amplifyBezier(t: number, x1: number, x2: number, y1: number, y2: number): Promise<number>;
+    static async amplifyBezier(t: number, x1: number, x2: number, y1: number, y2: number): Promise<number>;
     /**
      * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      *
@@ -49,7 +42,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The amplified cubic-bezier easing value at `t`
      */
-    async amplifyBezier(t: number, x1: number, x2: number, y1: number, y2: number, amount: number | null): Promise<number>;
+    static async amplifyBezier(t: number, x1: number, x2: number, y1: number, y2: number, amount: number | null): Promise<number>;
     /**
      * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      *
@@ -57,7 +50,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The amplified cubic-bezier easing value at `t`
      */
-    async amplifyBezier(options: EasingAmplifyBezierOptions): Promise<number>;
+    static async amplifyBezier(options: EasingAmplifyBezierOptions): Promise<number>;
     /**
      * Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
      *
@@ -65,7 +58,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The amplified cubic-bezier easing value at `t`
      */
-    async amplifyBezier(optionsOrT?: EasingAmplifyBezierOptions | number, x1?: number, x2?: number, y1?: number, y2?: number, amount?: number | null): Promise<number> {
+    static async amplifyBezier(optionsOrT?: EasingAmplifyBezierOptions | number, x1?: number, x2?: number, y1?: number, y2?: number, amount?: number | null): Promise<number> {
         const options: EasingAmplifyBezierOptions = isEasingAmplifyBezierOptions(optionsOrT)
             ? optionsOrT
             : ({ t: optionsOrT, x1: x1, x2: x2, y1: y1, y2: y2, amount: amount } as EasingAmplifyBezierOptions);
@@ -77,7 +70,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The amplified easing value
      */
-    async amplifyEasing(options: EasingAmplifyEasingOptions): Promise<number> {
+    static async amplifyEasing(options: EasingAmplifyEasingOptions): Promise<number> {
         return (await this.api.amplifyEasing(options)).value;
     }
 
@@ -92,7 +85,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The cubic-bezier easing value at `t`
      */
-    async bezierValue(t: number, x1: number, x2: number, y1: number, y2: number): Promise<number>;
+    static async bezierValue(t: number, x1: number, x2: number, y1: number, y2: number): Promise<number>;
     /**
      * Evaluate a cubic-bezier easing curve at normalized time t.
      *
@@ -100,7 +93,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The cubic-bezier easing value at `t`
      */
-    async bezierValue(options: EasingBezierValueOptions): Promise<number>;
+    static async bezierValue(options: EasingBezierValueOptions): Promise<number>;
     /**
      * Evaluate a cubic-bezier easing curve at normalized time t.
      *
@@ -108,7 +101,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The cubic-bezier easing value at `t`
      */
-    async bezierValue(optionsOrT?: EasingBezierValueOptions | number, x1?: number, x2?: number, y1?: number, y2?: number): Promise<number> {
+    static async bezierValue(optionsOrT?: EasingBezierValueOptions | number, x1?: number, x2?: number, y1?: number, y2?: number): Promise<number> {
         const options: EasingBezierValueOptions = isEasingBezierValueOptions(optionsOrT)
             ? optionsOrT
             : ({ t: optionsOrT, x1: x1, x2: x2, y1: y1, y2: y2 } as EasingBezierValueOptions);
@@ -120,7 +113,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The blended easing value
      */
-    async blendEasing(options: EasingBlendEasingOptions): Promise<number> {
+    static async blendEasing(options: EasingBlendEasingOptions): Promise<number> {
         return (await this.api.blendEasing(options)).value;
     }
 
@@ -131,7 +124,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The scalar easing value or sample list returned by the invoked easing helper
      */
-    async call(name: string): Promise<unknown>;
+    static async call(name: string): Promise<unknown>;
     /**
      * Dispatch a raw easing helper by name.
      *
@@ -140,7 +133,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The scalar easing value or sample list returned by the invoked easing helper
      */
-    async call(name: string, input: unknown): Promise<unknown>;
+    static async call(name: string, input: unknown): Promise<unknown>;
     /**
      * Dispatch a raw easing helper by name.
      *
@@ -148,7 +141,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The scalar easing value or sample list returned by the invoked easing helper
      */
-    async call(options: HelperOptions): Promise<unknown>;
+    static async call(options: HelperOptions): Promise<unknown>;
     /**
      * Dispatch a raw easing helper by name.
      *
@@ -156,7 +149,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The scalar easing value or sample list returned by the invoked easing helper
      */
-    async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
+    static async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
@@ -168,7 +161,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The composed easing value
      */
-    async composeEasing(options: EasingComposeEasingOptions): Promise<number> {
+    static async composeEasing(options: EasingComposeEasingOptions): Promise<number> {
         return (await this.api.composeEasing(options)).value;
     }
 
@@ -177,7 +170,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The mirrored easing value
      */
-    async mirrorEasing(options: EasingMirrorEasingOptions): Promise<number> {
+    static async mirrorEasing(options: EasingMirrorEasingOptions): Promise<number> {
         return (await this.api.mirrorEasing(options)).value;
     }
 
@@ -186,7 +179,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The ping-ponged easing value
      */
-    async pingPongEasing(options: EasingPingPongEasingOptions): Promise<number> {
+    static async pingPongEasing(options: EasingPingPongEasingOptions): Promise<number> {
         return (await this.api.pingPongEasing(options)).value;
     }
 
@@ -198,7 +191,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The remapped easing value
      */
-    async remapEasing(segments: EasingSegmentInput[], t: number): Promise<number>;
+    static async remapEasing(segments: EasingSegmentInput[], t: number): Promise<number>;
     /**
      * Evaluate a piecewise easing remap defined by segments.
      *
@@ -206,7 +199,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The remapped easing value
      */
-    async remapEasing(options: EasingRemapEasingOptions): Promise<number>;
+    static async remapEasing(options: EasingRemapEasingOptions): Promise<number>;
     /**
      * Evaluate a piecewise easing remap defined by segments.
      *
@@ -214,7 +207,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The remapped easing value
      */
-    async remapEasing(optionsOrSegments?: EasingRemapEasingOptions | EasingSegmentInput[], t?: number): Promise<number> {
+    static async remapEasing(optionsOrSegments?: EasingRemapEasingOptions | EasingSegmentInput[], t?: number): Promise<number> {
         const options: EasingRemapEasingOptions = isEasingRemapEasingOptions(optionsOrSegments)
             ? optionsOrSegments
             : ({ segments: optionsOrSegments, t: t } as EasingRemapEasingOptions);
@@ -226,7 +219,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The repeated easing value
      */
-    async repeatEasing(options: EasingRepeatEasingOptions): Promise<number> {
+    static async repeatEasing(options: EasingRepeatEasingOptions): Promise<number> {
         return (await this.api.repeatEasing(options)).value;
     }
 
@@ -235,7 +228,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The time-reversed easing value
      */
-    async reverseEasing(options: EasingReverseEasingOptions): Promise<number> {
+    static async reverseEasing(options: EasingReverseEasingOptions): Promise<number> {
         return (await this.api.reverseEasing(options)).value;
     }
 
@@ -249,7 +242,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The evenly spaced cubic-bezier samples
      */
-    async sampleBezier(x1: number, x2: number, y1: number, y2: number): Promise<number[]>;
+    static async sampleBezier(x1: number, x2: number, y1: number, y2: number): Promise<number[]>;
     /**
      * Sample a cubic-bezier easing curve into a list of values.
      *
@@ -261,7 +254,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The evenly spaced cubic-bezier samples
      */
-    async sampleBezier(x1: number, x2: number, y1: number, y2: number, count: number | null): Promise<number[]>;
+    static async sampleBezier(x1: number, x2: number, y1: number, y2: number, count: number | null): Promise<number[]>;
     /**
      * Sample a cubic-bezier easing curve into a list of values.
      *
@@ -269,7 +262,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The evenly spaced cubic-bezier samples
      */
-    async sampleBezier(options: EasingSampleBezierOptions): Promise<number[]>;
+    static async sampleBezier(options: EasingSampleBezierOptions): Promise<number[]>;
     /**
      * Sample a cubic-bezier easing curve into a list of values.
      *
@@ -277,7 +270,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The evenly spaced cubic-bezier samples
      */
-    async sampleBezier(optionsOrX1?: EasingSampleBezierOptions | number, x2?: number, y1?: number, y2?: number, count?: number | null): Promise<number[]> {
+    static async sampleBezier(optionsOrX1?: EasingSampleBezierOptions | number, x2?: number, y1?: number, y2?: number, count?: number | null): Promise<number[]> {
         const options: EasingSampleBezierOptions = isEasingSampleBezierOptions(optionsOrX1)
             ? optionsOrX1
             : ({ x1: optionsOrX1, x2: x2, y1: y1, y2: y2, count: count } as EasingSampleBezierOptions);
@@ -289,7 +282,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The evenly spaced easing samples
      */
-    async sampleEasing(options: EasingSampleEasingOptions): Promise<number[]> {
+    static async sampleEasing(options: EasingSampleEasingOptions): Promise<number[]> {
         return (await this.api.sampleEasing(options)).value;
     }
 
@@ -301,7 +294,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The stagger offset in milliseconds
      */
-    async staggerEasing(index: number, step: number): Promise<number>;
+    static async staggerEasing(index: number, step: number): Promise<number>;
     /**
      * Return the stagger offset for an element index and step.
      *
@@ -309,7 +302,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The stagger offset in milliseconds
      */
-    async staggerEasing(options: EasingStaggerEasingOptions): Promise<number>;
+    static async staggerEasing(options: EasingStaggerEasingOptions): Promise<number>;
     /**
      * Return the stagger offset for an element index and step.
      *
@@ -317,7 +310,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The stagger offset in milliseconds
      */
-    async staggerEasing(optionsOrIndex?: EasingStaggerEasingOptions | number, step?: number): Promise<number> {
+    static async staggerEasing(optionsOrIndex?: EasingStaggerEasingOptions | number, step?: number): Promise<number> {
         const options: EasingStaggerEasingOptions = isEasingStaggerEasingOptions(optionsOrIndex)
             ? optionsOrIndex
             : ({ index: optionsOrIndex, step: step } as EasingStaggerEasingOptions);
@@ -329,7 +322,7 @@ export abstract class Easing implements Disposable {
      *
      * @returns The eased value over the remapped subrange
      */
-    async stretchEasing(options: EasingStretchEasingOptions): Promise<number> {
+    static async stretchEasing(options: EasingStretchEasingOptions): Promise<number> {
         return (await this.api.stretchEasing(options)).value;
     }
 }

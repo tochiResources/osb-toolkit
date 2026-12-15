@@ -35,29 +35,29 @@ public final class Curve {
                                         new Vector2().x(25.0).y(50.0),
                                         new Vector2().x(75.0).y(50.0),
                                         new Vector2().x(100.0).y(0.0)));
-        var bounds = osb.Curve.boundingBox(line);
-        double length = osb.Curve.length(line);
-        Vector2 point = osb.Curve.point(line, 0.5);
-        Vector2 tangent = osb.Curve.tangent(line, 0.5);
-        Vector2 normal = osb.Curve.normal(line, 0.5);
-        double curvature = osb.Curve.curvature(line, 0.5);
-        PointListResult sample = osb.Curve.sample(9, line);
-        PointListResult flatten = osb.Curve.flatten(line);
-        double distance = osb.Curve.distanceTo(line, new Vector2().x(50.0).y(20.0));
-        PointListResult offset = osb.Curve.offset(line, 4.0);
+        var bounds = moe.tochi.osbtk.client.core.Curve.boundingBox(line);
+        double length = moe.tochi.osbtk.client.core.Curve.length(line);
+        Vector2 point = moe.tochi.osbtk.client.core.Curve.point(line, 0.5);
+        Vector2 tangent = moe.tochi.osbtk.client.core.Curve.tangent(line, 0.5);
+        Vector2 normal = moe.tochi.osbtk.client.core.Curve.normal(line, 0.5);
+        double curvature = moe.tochi.osbtk.client.core.Curve.curvature(line, 0.5);
+        PointListResult sample = moe.tochi.osbtk.client.core.Curve.sample(9, line);
+        PointListResult flatten = moe.tochi.osbtk.client.core.Curve.flatten(line);
+        double distance = moe.tochi.osbtk.client.core.Curve.distanceTo(line, new Vector2().x(50.0).y(20.0));
+        PointListResult offset = moe.tochi.osbtk.client.core.Curve.offset(line, 4.0);
         PointListResult arc =
-                osb.Curve.arc(new Vector2().x(0.0).y(0.0), 20.0, 0.0, 180.0, 9);
+                moe.tochi.osbtk.client.core.Curve.arc(new Vector2().x(0.0).y(0.0), 20.0, 0.0, 180.0, 9);
         PointListResult ellipse =
-                osb.Curve.ellipse(new Vector2().x(0.0).y(0.0), 20.0, 10.0, 12);
+                moe.tochi.osbtk.client.core.Curve.ellipse(new Vector2().x(0.0).y(0.0), 20.0, 10.0, 12);
         Vector2 intersection =
-                osb.Curve.lineIntersect(
+                moe.tochi.osbtk.client.core.Curve.lineIntersect(
                         new Vector2().x(0.0).y(0.0),
                         new Vector2().x(10.0).y(10.0),
                         new Vector2().x(0.0).y(10.0),
                         new Vector2().x(10.0).y(0.0));
-        FitResult fit = osb.Curve.fit(sample.getPoints(), 0.5);
+        FitResult fit = moe.tochi.osbtk.client.core.Curve.fit(sample.getPoints(), 0.5);
         PointListResult stroke =
-                osb.Curve.stroke(
+                moe.tochi.osbtk.client.core.Curve.stroke(
                         List.of(
                                 new Vector2().x(0.0).y(0.0),
                                 new Vector2().x(10.0).y(0.0),
@@ -65,7 +65,7 @@ public final class Curve {
                         2.0,
                         false);
         ContourListResult booleanResult =
-                osb.Curve.booleanOp(
+                moe.tochi.osbtk.client.core.Curve.booleanOp(
                         BooleanOptions.builder()
                                 .subject(square(0.0))
                                 .clip(square(5.0))

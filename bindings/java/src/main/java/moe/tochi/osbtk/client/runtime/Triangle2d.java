@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.Triangle2dAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Triangle2d` client.
+ * The abstract stateless OsbClient `Triangle2d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Triangle2d extends moe.tochi.osbtk.client.base.runtime.Triangle2d implements AutoCloseable {
+public abstract class Triangle2d extends moe.tochi.osbtk.client.base.runtime.Triangle2d {
     /**
-     * Creates a new `Triangle2d` client.
-     */
-    public Triangle2d() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Triangle2d` client using the given API client.
-     */
-    public Triangle2d(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Triangle2d(ClientLease lease) {
-        super(new Triangle2dAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Triangle2d` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Triangle2d` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Triangle2d;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Triangle2d` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static Triangle2dAPI api() {
+        return new Triangle2dAPI(configuration());
+    }
 }

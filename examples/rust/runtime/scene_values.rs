@@ -15,9 +15,9 @@ use osb_sdk::osb_client::{
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Client::new();
+    let _client = Client::new();
 
-    let root = client.scene2d.create_node(Scene2dCreateNodeOptions {
+    let root = osb_sdk::osb_client::Scene2d::create_node(Scene2dCreateNodeOptions {
         layer: Some(OsbLayer::Foreground),
         name: Some("root".to_string()),
     })?;
@@ -29,18 +29,16 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         }))),
         ..Default::default()
     };
-    let scene2d = client.scene2d.add_child(Scene2dAddChildOptions {
+    let scene2d = osb_sdk::osb_client::Scene2d::add_child(Scene2dAddChildOptions {
         child: sprite,
         scene: osb_sdk::models::Scene2dInput {
             root: Some(Box::new(root)),
             ..Default::default()
         },
     })?;
-    let generated_scene = client
-        .scene2d
-        .generate(Scene2dGenerateOptions { input: scene2d })?;
+    let generated_scene = osb_sdk::osb_client::Scene2d::generate(Scene2dGenerateOptions { input: scene2d })?;
 
-    let node = client.scene3d.create_node(Node3dCreateOptions {
+    let node = osb_sdk::osb_client::Scene3d::create_node(Node3dCreateOptions {
         layer: Some(OsbLayer::Foreground),
         name: Some("root3d".to_string()),
     })?;
@@ -51,11 +49,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         additive: Some(Some(false)),
         ..Default::default()
     };
-    let world = client.scene3d.add_child(Scene3dAddChildOptions {
+    let world = osb_sdk::osb_client::Scene3d::add_child(Scene3dAddChildOptions {
         child: node,
         scene: Scene3dInput::default(),
     })?;
-    let world = client.scene3d.add_child(Scene3dAddChildOptions {
+    let world = osb_sdk::osb_client::Scene3d::add_child(Scene3dAddChildOptions {
         child: world_sprite,
         scene: world,
     })?;
@@ -73,9 +71,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         })),
         ..world
     };
-    let baked_world = client
-        .scene3d
-        .generate(Scene3dGenerateOptions { input: world })?;
+    let baked_world = osb_sdk::osb_client::Scene3d::generate(Scene3dGenerateOptions { input: world })?;
 
     let summary = json!({
         "generatedScene": generated_scene.layers.len(),

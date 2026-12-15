@@ -22,7 +22,7 @@ public static class Subdivision
         object subdivided = ExampleHelpers.Attempt(
             "Subdivision.sprite",
             () =>
-                osb.Subdivision.Sprite(
+                tochiRes.osbTK.Client.Libraries.Subdivision.Sprite(
                     new SubdivisionOptions
                     {
                         Anchor = [0.5, 0.5],

@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { ParsingAPI } from '../../../api/ParsingAPI';
 import type { Beatmap } from '../../../models/Beatmap';
 import type { ExportOsuResult } from '../../../models/ExportOsuResult';
@@ -11,23 +10,17 @@ import type { ExportOsuOptions, OszExportOptions, OszImportOptions, PathOptions,
 import { isExportOsuOptions, isOszExportOptions, isOszImportOptions, isPathOptions, isSimplifyOptions, isTextOptions } from '../../options';
 
 /**
- * The abstract osbClient `Parsing` base client.
+ * The stateless osbClient `Parsing` base client.
  */
-export abstract class Parsing implements Disposable {
-    /** Creates a new `Parsing` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: ParsingAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Parsing {
+    /** The stateless native bridge configuration resolved by the `Parsing` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Parsing` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Parsing` API client bound to the stateless native bridge. */
+    protected static get api(): ParsingAPI {
+        throw new Error('osbClient `Parsing` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -37,7 +30,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The serialized .osu text
      */
-    async exportOsu(beatmap: Beatmap): Promise<ExportOsuResult>;
+    static async exportOsu(beatmap: Beatmap): Promise<ExportOsuResult>;
     /**
      * Serialize a beatmap model back to .osu text.
      *
@@ -45,7 +38,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The serialized .osu text
      */
-    async exportOsu(options: ExportOsuOptions): Promise<ExportOsuResult>;
+    static async exportOsu(options: ExportOsuOptions): Promise<ExportOsuResult>;
     /**
      * Serialize a beatmap model back to .osu text.
      *
@@ -53,7 +46,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The serialized .osu text
      */
-    async exportOsu(optionsOrBeatmap?: ExportOsuOptions | Beatmap): Promise<ExportOsuResult> {
+    static async exportOsu(optionsOrBeatmap?: ExportOsuOptions | Beatmap): Promise<ExportOsuResult> {
         const options: ExportOsuOptions = isExportOsuOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap } as ExportOsuOptions);
@@ -68,7 +61,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The written archive manifest
      */
-    async exportOsz(files: string[], output: string): Promise<OszManifest>;
+    static async exportOsz(files: string[], output: string): Promise<OszManifest>;
     /**
      * Pack the listed files into an .osz archive and return its manifest.
      *
@@ -76,7 +69,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The written archive manifest
      */
-    async exportOsz(options: OszExportOptions): Promise<OszManifest>;
+    static async exportOsz(options: OszExportOptions): Promise<OszManifest>;
     /**
      * Pack the listed files into an .osz archive and return its manifest.
      *
@@ -84,7 +77,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The written archive manifest
      */
-    async exportOsz(optionsOrFiles?: OszExportOptions | string[], output?: string): Promise<OszManifest> {
+    static async exportOsz(optionsOrFiles?: OszExportOptions | string[], output?: string): Promise<OszManifest> {
         const options: OszExportOptions = isOszExportOptions(optionsOrFiles)
             ? optionsOrFiles
             : ({ files: optionsOrFiles, output: output } as OszExportOptions);
@@ -99,7 +92,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The extracted archive manifest
      */
-    async importOsz(outputDir: string, path: string): Promise<OszManifest>;
+    static async importOsz(outputDir: string, path: string): Promise<OszManifest>;
     /**
      * Extract an .osz archive into a directory and return its manifest.
      *
@@ -107,7 +100,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The extracted archive manifest
      */
-    async importOsz(options: OszImportOptions): Promise<OszManifest>;
+    static async importOsz(options: OszImportOptions): Promise<OszManifest>;
     /**
      * Extract an .osz archive into a directory and return its manifest.
      *
@@ -115,7 +108,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The extracted archive manifest
      */
-    async importOsz(optionsOrOutputDir?: OszImportOptions | string, path?: string): Promise<OszManifest> {
+    static async importOsz(optionsOrOutputDir?: OszImportOptions | string, path?: string): Promise<OszManifest> {
         const options: OszImportOptions = isOszImportOptions(optionsOrOutputDir)
             ? optionsOrOutputDir
             : ({ outputDir: optionsOrOutputDir, path: path } as OszImportOptions);
@@ -129,7 +122,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The storyboard summary
      */
-    async parseOsb(text: string): Promise<ParseOsbResult>;
+    static async parseOsb(text: string): Promise<ParseOsbResult>;
     /**
      * Parse .osb storyboard text into a sprite-count summary.
      *
@@ -137,7 +130,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The storyboard summary
      */
-    async parseOsb(options: TextOptions): Promise<ParseOsbResult>;
+    static async parseOsb(options: TextOptions): Promise<ParseOsbResult>;
     /**
      * Parse .osb storyboard text into a sprite-count summary.
      *
@@ -145,7 +138,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The storyboard summary
      */
-    async parseOsb(optionsOrText?: TextOptions | string): Promise<ParseOsbResult> {
+    static async parseOsb(optionsOrText?: TextOptions | string): Promise<ParseOsbResult> {
         const options: TextOptions = isTextOptions(optionsOrText)
             ? optionsOrText
             : ({ text: optionsOrText } as TextOptions);
@@ -159,7 +152,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The parsed beatmap
      */
-    async parseOsu(text: string): Promise<Beatmap>;
+    static async parseOsu(text: string): Promise<Beatmap>;
     /**
      * Parse .osu beatmap text into the typed beatmap model.
      *
@@ -167,7 +160,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The parsed beatmap
      */
-    async parseOsu(options: TextOptions): Promise<Beatmap>;
+    static async parseOsu(options: TextOptions): Promise<Beatmap>;
     /**
      * Parse .osu beatmap text into the typed beatmap model.
      *
@@ -175,7 +168,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The parsed beatmap
      */
-    async parseOsu(optionsOrText?: TextOptions | string): Promise<Beatmap> {
+    static async parseOsu(optionsOrText?: TextOptions | string): Promise<Beatmap> {
         const options: TextOptions = isTextOptions(optionsOrText)
             ? optionsOrText
             : ({ text: optionsOrText } as TextOptions);
@@ -189,7 +182,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The parsed beatmap
      */
-    async parseOsuFile(path: string): Promise<Beatmap>;
+    static async parseOsuFile(path: string): Promise<Beatmap>;
     /**
      * Parse a .osu beatmap file into the typed beatmap model.
      *
@@ -197,7 +190,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The parsed beatmap
      */
-    async parseOsuFile(options: PathOptions): Promise<Beatmap>;
+    static async parseOsuFile(options: PathOptions): Promise<Beatmap>;
     /**
      * Parse a .osu beatmap file into the typed beatmap model.
      *
@@ -205,7 +198,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The parsed beatmap
      */
-    async parseOsuFile(optionsOrPath?: PathOptions | string): Promise<Beatmap> {
+    static async parseOsuFile(optionsOrPath?: PathOptions | string): Promise<Beatmap> {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
@@ -220,7 +213,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The simplified polyline
      */
-    async simplify(points: Vector2[], tolerance: number): Promise<PointListResult>;
+    static async simplify(points: Vector2[], tolerance: number): Promise<PointListResult>;
     /**
      * Simplify a polyline with Douglas-Peucker tolerance.
      *
@@ -228,7 +221,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The simplified polyline
      */
-    async simplify(options: SimplifyOptions): Promise<PointListResult>;
+    static async simplify(options: SimplifyOptions): Promise<PointListResult>;
     /**
      * Simplify a polyline with Douglas-Peucker tolerance.
      *
@@ -236,7 +229,7 @@ export abstract class Parsing implements Disposable {
      *
      * @returns The simplified polyline
      */
-    async simplify(optionsOrPoints?: SimplifyOptions | Vector2[], tolerance?: number): Promise<PointListResult> {
+    static async simplify(optionsOrPoints?: SimplifyOptions | Vector2[], tolerance?: number): Promise<PointListResult> {
         const options: SimplifyOptions = isSimplifyOptions(optionsOrPoints)
             ? optionsOrPoints
             : ({ points: optionsOrPoints, tolerance: tolerance } as SimplifyOptions);

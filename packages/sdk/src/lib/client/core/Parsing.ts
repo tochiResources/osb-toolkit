@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { ParsingAPI } from '../../api/ParsingAPI';
 import { Parsing as ParsingBase } from '../base/core/Parsing';
 
 /**
- * The osbClient `Parsing` client.
+ * The abstract stateless osbClient `Parsing` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Parsing extends ParsingBase implements Disposable {
-    /**
-     * Creates a new `Parsing` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new ParsingAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Parsing extends ParsingBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Parsing` instance.
-     */
-    static instanceOf(value: unknown): value is Parsing {
-        return value instanceof Parsing;
+    /** The generated `Parsing` API client bound to the stateless native bridge. */
+    protected static get api(): ParsingAPI {
+        return new ParsingAPI(this.configuration);
     }
 }

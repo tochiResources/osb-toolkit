@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.EasingAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Easing` client.
+ * The abstract stateless OsbClient `Easing` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Easing extends moe.tochi.osbtk.client.base.core.Easing implements AutoCloseable {
+public abstract class Easing extends moe.tochi.osbtk.client.base.core.Easing {
     /**
-     * Creates a new `Easing` client.
-     */
-    public Easing() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Easing` client using the given API client.
-     */
-    public Easing(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Easing(ClientLease lease) {
-        super(new EasingAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Easing` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Easing` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Easing;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Easing` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static EasingAPI api() {
+        return new EasingAPI(configuration());
+    }
 }

@@ -9,28 +9,14 @@ using Mesh3dBase = global::tochiRes.osbTK.Client.Base.Runtime.Mesh3d;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Mesh3d` client.
+/// The abstract stateless OsbClient `Mesh3d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Mesh3d : Mesh3dBase, IDisposable
+public abstract class Mesh3d : Mesh3dBase
 {
-    /// <summary>
-    /// Creates a new `Mesh3d` client.
-    /// </summary>
-    public Mesh3d(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Mesh3d(ClientLease lease)
-        : base(new Mesh3dAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Mesh3d` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Mesh3d;
-
-
+    /// <summary>The generated `Mesh3d` API client bound to the stateless native bridge.</summary>
+    protected static new Mesh3dAPI Api =>
+        new Mesh3dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

@@ -14,6 +14,7 @@ import {
   parameterDescription,
   pascal,
   readContract,
+  runtimeTags,
   sectionOf,
 } from './shared';
 import type { Contract, Operation, OptionModel, OptionProperty } from './shared';
@@ -332,10 +333,12 @@ function tsMethod(
   tag: string,
   op: Operation,
   option: OptionModel | undefined,
-  clientType: (name: string) => string = name => name
+  clientType: (name: string) => string = name => name,
+  isStatic = false
 ): string {
   const getter = tsGeneratorGetterMethod(tag, op, option, clientType);
   if (getter) return getter;
+  const methodPrefix = isStatic ? 'static ' : '';
   const apiMethod = tsApiMethodName(op.name);
   const result = tsResultType(tag, op, clientType);
   const hasOptions = (option?.properties.length ?? 0) > 0;
@@ -422,7 +425,7 @@ function tsMethod(
       isLayer && op.body === 'HandleRequest'
         ? [{ name: 'sprite', description: 'The sprite handle.' }]
         : [];
-    return `${tsDoc(tag, op, option, params)}    async ${op.name}(${args}): Promise<${result}> {\n${statement}\n    }`;
+    return `${tsDoc(tag, op, option, params)}    ${methodPrefix}async ${op.name}(${args}): Promise<${result}> {\n${statement}\n    }`;
   }
 
   const first = overload[0];
@@ -458,15 +461,17 @@ function tsMethod(
         description: parameterDescription(property),
       }))
     );
-    signatures.push(`${doc}    async ${op.name}(${parameters}): Promise<${result}>;`);
+    signatures.push(
+      `${doc}    ${methodPrefix}async ${op.name}(${parameters}): Promise<${result}>;`
+    );
   }
   signatures.push(
-    `${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    async ${op.name}(options: ${option.name}): Promise<${result}>;`
+    `${tsDoc(tag, op, option, [{ name: 'options', description: optionsDescription(option) }])}    ${methodPrefix}async ${op.name}(options: ${option.name}): Promise<${result}>;`
   );
   const implementationDoc = tsDoc(tag, op, option, [
     { name: 'options', description: optionsDescription(option) },
   ]);
-  return `${signatures.join('\n')}\n${implementationDoc}    async ${op.name}(${implementation}): Promise<${result}> {\n${prelude}\n${statement}\n    }`;
+  return `${signatures.join('\n')}\n${implementationDoc}    ${methodPrefix}async ${op.name}(${implementation}): Promise<${result}> {\n${prelude}\n${statement}\n    }`;
 }
 
 /** The typed command helpers on the osbClient `Sprite` client (the three shapes). */
@@ -614,17 +619,10 @@ function emitTypeScript(contract: Contract): void {
   clear(dir);
   emitTypeScriptOptions(dir, contract);
   const sections: Record<string, string[]> = { runtime: [], core: [], libraries: [] };
-  const runtimeBound = new Set([
-    'Generator',
-    'Audio',
-    'Layer',
-    'Group',
-    'Sprite',
-    'Animation',
-    'Sample',
-  ]);
+  const runtimeBound = runtimeTags(contract);
   for (const [tag, operations] of [...contract.operations].sort()) {
     const className = clientName(tag);
+    const isRuntime = runtimeBound.has(tag);
     const section = sectionOf(tag);
     const outDir = join(dir, section);
     const baseOutDir = join(dir, 'base', section);
@@ -683,8 +681,10 @@ function emitTypeScript(contract: Contract): void {
     // ---------------------------------------------------------------------
     const baseImports = [
       `import type { Configuration } from '../../../runtime';`,
-      `import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';`,
-      `import type { ${tag}API } from '../../../api/${tag}API';`,
+      ...(isRuntime
+        ? [`import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';`]
+        : [`import type { ${tag}API } from '../../../api/${tag}API';`]),
+      ...(isRuntime ? [`import type { ${tag}API } from '../../../api/${tag}API';`] : []),
       ...[...results]
         .sort()
         .flatMap(type =>
@@ -734,7 +734,7 @@ function emitTypeScript(contract: Contract): void {
     }
     const clientType = (name: string) => `${name}Client`;
     const methods = operations
-      .map(op => tsMethod(tag, op, optionFor(contract, op), clientType))
+      .map(op => tsMethod(tag, op, optionFor(contract, op), clientType, !isRuntime))
       .join('\n\n');
     const extras =
       tag === 'Sprite'
@@ -774,38 +774,77 @@ function emitTypeScript(contract: Contract): void {
       );
     }
     const baseInheritance = isAnimation ? ' extends Sprite' : '';
-    const baseDoc = jsdoc(`The abstract osbClient \`${className}\` base client.`);
-    const baseText = `${baseImports.join('\n')}\n\n${baseDoc}export abstract class ${className}${baseInheritance} implements Disposable {\n    /** Creates a new \`${className}\` base client. */\n${constructor}\n\n    /** Releases this client's native bridge, if it owns one. */\n    dispose(): void {\n        disposeClient(this);\n    }\n\n    /** Whether this client has been disposed. */\n    get isDisposed(): boolean {\n        return isClientDisposed(this);\n    }\n${baseHooks.length ? `\n${baseHooks.join('\n\n')}\n` : ''}\n${methods}${extras}\n}\n`;
+    let baseText: string;
+    if (!isRuntime) {
+      const baseDoc = jsdoc(`The stateless osbClient \`${className}\` base client.`);
+      baseText = `${baseImports.join('\n')}\n\n${baseDoc}export class ${className} {\n    /** The stateless native bridge configuration resolved by the \`${className}\` superset. */\n    protected static get configuration(): Configuration {\n        throw new Error('osbClient \`${className}\` must be bound to a stateless native bridge.');\n    }\n\n    /** The generated \`${tag}\` API client bound to the stateless native bridge. */\n    protected static get api(): ${tag}API {\n        throw new Error('osbClient \`${className}\` must be bound to a stateless native bridge.');\n    }\n\n${methods}${extras}\n}\n`;
+    } else {
+      const baseDoc = jsdoc(`The abstract osbClient \`${className}\` base client.`);
+      baseText = `${baseImports.join('\n')}\n\n${baseDoc}export abstract class ${className}${baseInheritance} implements Disposable {\n    /** Creates a new \`${className}\` base client. */\n${constructor}\n\n    /** Releases this client's native bridge, if it owns one. */\n    dispose(): void {\n        disposeClient(this);\n    }\n\n    /** Whether this client has been disposed. */\n    get isDisposed(): boolean {\n        return isClientDisposed(this);\n    }\n${baseHooks.length ? `\n${baseHooks.join('\n\n')}\n` : ''}\n${methods}${extras}\n}\n`;
+    }
     writeFileSync(join(baseOutDir, `${className}.ts`), baseText, 'utf8');
 
     // ---------------------------------------------------------------------
-    // Public configurable/disposable superset class.
+    // Public superset class.
     // ---------------------------------------------------------------------
-    const usesRuntimeConfiguration = tag === 'Generator' || runtimeBound.has(tag);
-    const publicImports = [
+    const publicImports: string[] = [
       `import type { Configuration } from '../../runtime';`,
-      `import {\n    registerClientLifecycle,\n    ${usesRuntimeConfiguration ? 'resolveRuntimeConfiguration' : 'resolveClientConfiguration'},\n    type Disposable,\n} from '../../bridge';`,
-      `import { ${tag}API } from '../../api/${tag}API';`,
-      ...(isAnimation
-        ? [
-            `import { AnimationAPI } from '../../api/AnimationAPI';`,
-            `import { SpriteAPI } from '../../api/SpriteAPI';`,
-          ]
-        : []),
-      `import { ${className} as ${className}Base } from '../base/${section}/${className}';`,
-      ...[...baseClientRefs]
-        .sort()
-        .filter(name => name !== tag)
-        .map(name => `import { ${name} } from './${name}';`),
+      isRuntime
+        ? tag === 'Generator'
+          ? `import {\n    registerClientLifecycle,\n    resolveRuntimeConfiguration,\n    type Disposable,\n} from '../../bridge';`
+          : `import {\n    registerClientLifecycle,\n    type Disposable,\n} from '../../bridge';`
+        : `import { statelessConfiguration } from '../../bridge';`,
     ];
+    publicImports.push(`import { ${tag}API } from '../../api/${tag}API';`);
+    if (isAnimation) {
+      publicImports.push(
+        `import { AnimationAPI } from '../../api/AnimationAPI';`,
+        `import { SpriteAPI } from '../../api/SpriteAPI';`
+      );
+    }
+    publicImports.push(
+      `import { ${className} as ${className}Base } from '../base/${section}/${className}';`
+    );
+    if (isSprite) publicImports.push(`import { SpriteAPI } from '../../api/SpriteAPI';`);
+    for (const name of [...baseClientRefs].sort()) {
+      if (name === tag) continue;
+      if (runtimeBound.has(name)) {
+        publicImports.push(`import { ${name}, ${name}Impl } from './${name}';`);
+      } else {
+        publicImports.push(`import { ${name} } from './${name}';`);
+      }
+    }
+    if (tag === 'Generator') {
+      publicImports.push(`import { Audio, AudioImpl } from './Audio';`);
+    }
     // Deduplicate imports (Generator imports the same classes it references as hooks).
     const dedupedPublicImports = [...new Set(publicImports)];
-    const classDoc = jsdoc(`The osbClient \`${className}\` client.`);
-    const constructorDoc = jsdoc(`Creates a new \`${className}\` client.`, '    ');
+    const constructorDoc = jsdoc(
+      tag === 'Generator'
+        ? 'Creates a new `Generator` client. Remember to dispose it after use when initialized explicitly.'
+        : `Creates a new \`${className}\` client.`,
+      '    '
+    );
     const instanceDoc = jsdoc(`Returns whether \`value\` is a \`${className}\` instance.`, '    ');
-    let publicConstructor: string;
-    if (tag === 'Generator') {
-      publicConstructor = `    constructor(configurationOrWidth?: Configuration | number, height = 480) {
+    let publicText: string;
+    if (!isRuntime) {
+      const classDoc = jsdoc(
+        `The abstract stateless osbClient \`${className}\` client.\n\nCall its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.`
+      );
+      const reservedStaticNames = new Set(['length', 'name', 'prototype', 'caller', 'arguments']);
+      const ownStaticMethods = operations
+        .filter(op => reservedStaticNames.has(op.name))
+        .map(
+          op =>
+            `${tsDoc(tag, op, optionFor(contract, op), [], '    ')}    static readonly ${op.name}: typeof ${className}Base.${op.name} = ${className}Base.${op.name};`
+        )
+        .join('\n\n');
+      publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export abstract class ${className} extends ${className}Base {\n    /** The shared stateless native bridge configuration. */\n    protected static get configuration(): Configuration {\n        return statelessConfiguration();\n    }\n\n    /** The generated \`${tag}\` API client bound to the stateless native bridge. */\n    protected static get api(): ${tag}API {\n        return new ${tag}API(this.configuration);\n    }${ownStaticMethods ? `\n\n${ownStaticMethods}` : ''}\n}\n`;
+    } else if (tag === 'Generator') {
+      const classDoc = jsdoc(
+        `The osbClient \`Generator\` client.\n\nThis is the only runtime client initialized explicitly. Remember to call \`dispose()\` after use to release its native runtime.`
+      );
+      const publicConstructor = `    constructor(configurationOrWidth?: Configuration | number, height = 480) {
         const configuration = typeof configurationOrWidth === 'number' ? undefined : configurationOrWidth;
         const resolved = resolveRuntimeConfiguration(
             configuration,
@@ -815,59 +854,78 @@ function emitTypeScript(contract: Contract): void {
         super(resolved.configuration, new ${tag}API(resolved.configuration));
         registerClientLifecycle(this, resolved.dispose);
     }`;
-    } else if (runtimeBound.has(tag)) {
-      const resolvedCall = `resolveRuntimeConfiguration(configuration)`;
-      const args = isLayer
-        ? `resolved.configuration, new ${tag}API(resolved.configuration), handle`
-        : isAnimation
-          ? `resolved.configuration, new AnimationAPI(resolved.configuration), new SpriteAPI(resolved.configuration), layer, sprite`
-          : isSprite
-            ? `resolved.configuration, new SpriteAPI(resolved.configuration), layer, sprite`
-            : isSample
-              ? `resolved.configuration, new SampleAPI(resolved.configuration), layer, sample`
-              : `resolved.configuration, new ${tag}API(resolved.configuration)`;
-      const params = isLayer
-        ? 'configuration?: Configuration, handle = 0'
-        : isAnimation || isSprite
-          ? 'configuration?: Configuration, layer = 0, sprite = 0'
-          : isSample
-            ? 'configuration?: Configuration, layer = 0, sample = 0'
-            : 'configuration?: Configuration';
-      publicConstructor = `    constructor(${params}) {
-        const resolved = ${resolvedCall};
-        super(${args});
-        registerClientLifecycle(this, resolved.dispose);
+      const publicHooks = `
+    protected createLayerClient(handle: number): Layer {
+        return new LayerImpl(this.configuration, handle);
+    }
+
+    protected createGroupClient(handle: number): Group {
+        return new GroupImpl(this.configuration, handle);
+    }
+
+    protected createSpriteClient(layer: number, sprite: number): Sprite {
+        return new SpriteImpl(this.configuration, layer, sprite);
+    }
+
+    /** Creates an audio client sharing this generator's runtime bridge. */
+    createAudio(): Audio {
+        return new AudioImpl(this.configuration);
     }`;
+      publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export class ${className} extends ${className}Base implements Disposable {\n${constructorDoc}${publicConstructor}\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${className} {\n        return value instanceof ${className};\n    }${publicHooks}\n}\n`;
     } else {
-      publicConstructor = `    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new ${tag}API(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
-    }`;
+      const classDoc = jsdoc(
+        `The abstract osbClient \`${className}\` client.\n\nObtain an instance from the \`Generator\` or another runtime factory; it cannot be initialized explicitly.`
+      );
+      const params = isLayer
+        ? 'configuration: Configuration, handle = 0'
+        : isAnimation || isSprite
+          ? 'configuration: Configuration, layer = 0, sprite = 0'
+          : isSample
+            ? 'configuration: Configuration, layer = 0, sample = 0'
+            : 'configuration: Configuration';
+      const superArgs = isLayer
+        ? `configuration, new ${tag}API(configuration), handle`
+        : isAnimation
+          ? 'configuration, new AnimationAPI(configuration), new SpriteAPI(configuration), layer, sprite'
+          : isSprite
+            ? 'configuration, new SpriteAPI(configuration), layer, sprite'
+            : isSample
+              ? 'configuration, new SampleAPI(configuration), layer, sample'
+              : `configuration, new ${tag}API(configuration)`;
+      const handleParams = isLayer
+        ? 'handle = 0'
+        : isAnimation || isSprite
+          ? 'layer = 0, sprite = 0'
+          : isSample
+            ? 'layer = 0, sample = 0'
+            : '';
+      const handleArgs = isLayer
+        ? 'handle'
+        : isAnimation || isSprite
+          ? 'layer, sprite'
+          : isSample
+            ? 'layer, sample'
+            : '';
+      const publicHooks: string[] = [];
+      if (isLayer) {
+        publicHooks.push(
+          `    protected createSpriteClient(layer: number, sprite: number): Sprite {\n        return new SpriteImpl(this.configuration, layer, sprite);\n    }`,
+          `    protected createAnimationClient(layer: number, sprite: number): Animation {\n        return new AnimationImpl(this.configuration, layer, sprite);\n    }`,
+          `    protected createSampleClient(layer: number, sample: number): Sample {\n        return new SampleImpl(this.configuration, layer, sample);\n    }`,
+          `    protected createGroupClient(handle: number): Group {\n        return new GroupImpl(this.configuration, handle);\n    }`
+        );
+      } else if (isSample) {
+        publicHooks.push(
+          `    protected createSampleClient(layer: number, sample: number): Sample {\n        return new SampleImpl(this.configuration, layer, sample);\n    }`
+        );
+      }
+      const baseCheck = isSprite ? 'SpriteBase' : isAnimation ? 'AnimationBase' : className;
+      const spriteHasInstance = isSprite
+        ? `\n\n    /** Whether \`value\` is a sprite or animation client. */\n    static [Symbol.hasInstance](value: unknown): boolean {\n        return value instanceof SpriteBase;\n    }`
+        : '';
+      const implCtorParams = handleParams ? `${params}` : params;
+      publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export abstract class ${className} extends ${className}Base implements Disposable {\n    protected constructor(${params}) {\n        super(${superArgs});\n        registerClientLifecycle(this, () => {});\n    }\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${className} {\n        return value instanceof ${baseCheck};\n    }${spriteHasInstance}${publicHooks.length ? `\n\n${publicHooks.join('\n\n')}` : ''}\n}\n\n/** Internal concrete \`${className}\` implementation returned by the superset factories. */\nexport class ${className}Impl extends ${className} {\n    /** Creates the concrete \`${className}\` implementation sharing the parent runtime configuration. */\n    constructor(${implCtorParams}) {\n        super(configuration${handleArgs ? `, ${handleArgs}` : ''});\n    }\n}\n`;
     }
-    const publicHooks: string[] = [];
-    if (tag === 'Generator') {
-      publicHooks.push(
-        `    protected createLayerClient(handle: number): Layer {\n        return new Layer(this.configuration, handle);\n    }`,
-        `    protected createGroupClient(handle: number): Group {\n        return new Group(this.configuration, handle);\n    }`,
-        `    protected createSpriteClient(layer: number, sprite: number): Sprite {\n        return new Sprite(this.configuration, layer, sprite);\n    }`
-      );
-    } else if (isLayer) {
-      publicHooks.push(
-        `    protected createSpriteClient(layer: number, sprite: number): Sprite {\n        return new Sprite(this.configuration, layer, sprite);\n    }`,
-        `    protected createAnimationClient(layer: number, sprite: number): Animation {\n        return new Animation(this.configuration, layer, sprite);\n    }`,
-        `    protected createSampleClient(layer: number, sample: number): Sample {\n        return new Sample(this.configuration, layer, sample);\n    }`,
-        `    protected createGroupClient(handle: number): Group {\n        return new Group(this.configuration, handle);\n    }`
-      );
-    } else if (isSample) {
-      publicHooks.push(
-        `    protected createSampleClient(layer: number, sample: number): Sample {\n        return new Sample(this.configuration, layer, sample);\n    }`
-      );
-    }
-    const spriteHasInstance = isSprite
-      ? `\n\n    /** Whether \`value\` is a sprite or animation client. */\n    static [Symbol.hasInstance](value: unknown): boolean {\n        return value instanceof SpriteBase;\n    }`
-      : '';
-    const publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export class ${className} extends ${className}Base implements Disposable {\n${constructorDoc}${publicConstructor}\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${className} {\n        return value instanceof ${isSprite ? 'SpriteBase' : className};\n    }${spriteHasInstance}${publicHooks.length ? `\n\n${publicHooks.join('\n\n')}` : ''}\n}\n`;
     writeFileSync(join(outDir, `${className}.ts`), publicText, 'utf8');
     sections[section].push(className);
   }

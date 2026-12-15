@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { ImageAPI } from '../../../api/ImageAPI';
 import type { ImageInfo } from '../../../models/ImageInfo';
 import type { ImageOptions } from '../../../models/ImageOptions';
@@ -7,23 +6,17 @@ import type { ImageProcessOptions, PathOptions } from '../../options';
 import { isImageProcessOptions, isPathOptions } from '../../options';
 
 /**
- * The abstract osbClient `Image` base client.
+ * The stateless osbClient `Image` base client.
  */
-export abstract class Image implements Disposable {
-    /** Creates a new `Image` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: ImageAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Image {
+    /** The stateless native bridge configuration resolved by the `Image` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Image` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Image` API client bound to the stateless native bridge. */
+    protected static get api(): ImageAPI {
+        throw new Error('osbClient `Image` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -33,7 +26,7 @@ export abstract class Image implements Disposable {
      *
      * @returns The image's metadata
      */
-    async info(path: string): Promise<ImageInfo>;
+    static async info(path: string): Promise<ImageInfo>;
     /**
      * Read an image's dimensions and format metadata from a file path.
      *
@@ -41,7 +34,7 @@ export abstract class Image implements Disposable {
      *
      * @returns The image's metadata
      */
-    async info(options: PathOptions): Promise<ImageInfo>;
+    static async info(options: PathOptions): Promise<ImageInfo>;
     /**
      * Read an image's dimensions and format metadata from a file path.
      *
@@ -49,7 +42,7 @@ export abstract class Image implements Disposable {
      *
      * @returns The image's metadata
      */
-    async info(optionsOrPath?: PathOptions | string): Promise<ImageInfo> {
+    static async info(optionsOrPath?: PathOptions | string): Promise<ImageInfo> {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
@@ -65,7 +58,7 @@ export abstract class Image implements Disposable {
      *
      * @returns The processed image's metadata
      */
-    async process(options: ImageOptions, output: string, path: string): Promise<ImageInfo>;
+    static async process(options: ImageOptions, output: string, path: string): Promise<ImageInfo>;
     /**
      * Apply image filters, transforms and effects and write the result to an output path.
      *
@@ -73,7 +66,7 @@ export abstract class Image implements Disposable {
      *
      * @returns The processed image's metadata
      */
-    async process(options: ImageProcessOptions): Promise<ImageInfo>;
+    static async process(options: ImageProcessOptions): Promise<ImageInfo>;
     /**
      * Apply image filters, transforms and effects and write the result to an output path.
      *
@@ -81,7 +74,7 @@ export abstract class Image implements Disposable {
      *
      * @returns The processed image's metadata
      */
-    async process(optionsOrOptions?: ImageProcessOptions | ImageOptions, output?: string, path?: string): Promise<ImageInfo> {
+    static async process(optionsOrOptions?: ImageProcessOptions | ImageOptions, output?: string, path?: string): Promise<ImageInfo> {
         const options: ImageProcessOptions = isImageProcessOptions(optionsOrOptions)
             ? optionsOrOptions
             : ({ options: optionsOrOptions, output: output, path: path } as ImageProcessOptions);

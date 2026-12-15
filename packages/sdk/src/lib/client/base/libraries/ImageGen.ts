@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { ImageGenAPI } from '../../../api/ImageGenAPI';
 import type { AtlasResult } from '../../../models/AtlasResult';
 import type { ImageInfo } from '../../../models/ImageInfo';
@@ -9,23 +8,17 @@ import type { AtlasOptions, RenderShapesOptions } from '../../options';
 import { isAtlasOptions, isRenderShapesOptions } from '../../options';
 
 /**
- * The abstract osbClient `ImageGen` base client.
+ * The stateless osbClient `ImageGen` base client.
  */
-export abstract class ImageGen implements Disposable {
-    /** Creates a new `ImageGen` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: ImageGenAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class ImageGen {
+    /** The stateless native bridge configuration resolved by the `ImageGen` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `ImageGen` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `ImageGen` API client bound to the stateless native bridge. */
+    protected static get api(): ImageGenAPI {
+        throw new Error('osbClient `ImageGen` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -37,7 +30,7 @@ export abstract class ImageGen implements Disposable {
      *
      * @returns The packed atlas
      */
-    async packAtlas(maxWidth: number, output: string, paths: string[]): Promise<AtlasResult>;
+    static async packAtlas(maxWidth: number, output: string, paths: string[]): Promise<AtlasResult>;
     /**
      * Pack frame images into a sprite atlas and return its frames and output metadata.
      *
@@ -48,7 +41,7 @@ export abstract class ImageGen implements Disposable {
      *
      * @returns The packed atlas
      */
-    async packAtlas(maxWidth: number, output: string, paths: string[], padding: number | null): Promise<AtlasResult>;
+    static async packAtlas(maxWidth: number, output: string, paths: string[], padding: number | null): Promise<AtlasResult>;
     /**
      * Pack frame images into a sprite atlas and return its frames and output metadata.
      *
@@ -56,7 +49,7 @@ export abstract class ImageGen implements Disposable {
      *
      * @returns The packed atlas
      */
-    async packAtlas(options: AtlasOptions): Promise<AtlasResult>;
+    static async packAtlas(options: AtlasOptions): Promise<AtlasResult>;
     /**
      * Pack frame images into a sprite atlas and return its frames and output metadata.
      *
@@ -64,7 +57,7 @@ export abstract class ImageGen implements Disposable {
      *
      * @returns The packed atlas
      */
-    async packAtlas(optionsOrMaxWidth?: AtlasOptions | number, output?: string, paths?: string[], padding?: number | null): Promise<AtlasResult> {
+    static async packAtlas(optionsOrMaxWidth?: AtlasOptions | number, output?: string, paths?: string[], padding?: number | null): Promise<AtlasResult> {
         const options: AtlasOptions = isAtlasOptions(optionsOrMaxWidth)
             ? optionsOrMaxWidth
             : ({ maxWidth: optionsOrMaxWidth, output: output, paths: paths, padding: padding } as AtlasOptions);
@@ -81,7 +74,7 @@ export abstract class ImageGen implements Disposable {
      *
      * @returns The rendered image's metadata
      */
-    async renderShapes(width: number, height: number, shapes: Shape[], output: string): Promise<ImageInfo>;
+    static async renderShapes(width: number, height: number, shapes: Shape[], output: string): Promise<ImageInfo>;
     /**
      * Render vector shapes into an image and return its dimensions and metadata.
      *
@@ -93,7 +86,7 @@ export abstract class ImageGen implements Disposable {
      *
      * @returns The rendered image's metadata
      */
-    async renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null): Promise<ImageInfo>;
+    static async renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null): Promise<ImageInfo>;
     /**
      * Render vector shapes into an image and return its dimensions and metadata.
      *
@@ -106,7 +99,7 @@ export abstract class ImageGen implements Disposable {
      *
      * @returns The rendered image's metadata
      */
-    async renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null, supersample: number | null): Promise<ImageInfo>;
+    static async renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null, supersample: number | null): Promise<ImageInfo>;
     /**
      * Render vector shapes into an image and return its dimensions and metadata.
      *
@@ -114,7 +107,7 @@ export abstract class ImageGen implements Disposable {
      *
      * @returns The rendered image's metadata
      */
-    async renderShapes(options: RenderShapesOptions): Promise<ImageInfo>;
+    static async renderShapes(options: RenderShapesOptions): Promise<ImageInfo>;
     /**
      * Render vector shapes into an image and return its dimensions and metadata.
      *
@@ -122,7 +115,7 @@ export abstract class ImageGen implements Disposable {
      *
      * @returns The rendered image's metadata
      */
-    async renderShapes(optionsOrWidth?: RenderShapesOptions | number, height?: number, shapes?: Shape[], output?: string, background?: RgbaColor | null, supersample?: number | null): Promise<ImageInfo> {
+    static async renderShapes(optionsOrWidth?: RenderShapesOptions | number, height?: number, shapes?: Shape[], output?: string, background?: RgbaColor | null, supersample?: number | null): Promise<ImageInfo> {
         const options: RenderShapesOptions = isRenderShapesOptions(optionsOrWidth)
             ? optionsOrWidth
             : ({ width: optionsOrWidth, height: height, shapes: shapes, output: output, background: background, supersample: supersample } as RenderShapesOptions);

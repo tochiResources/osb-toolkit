@@ -12,6 +12,9 @@ using Group = tochiRes.osbTK.Client.Runtime.Group;
 using Layer = tochiRes.osbTK.Client.Runtime.Layer;
 using Sprite = tochiRes.osbTK.Client.Runtime.Sprite;
 using StoryboardModel = tochiRes.osbTK.Model.Storyboard;
+using Diagnostics = tochiRes.osbTK.Client.Libraries.Diagnostics;
+using Optimize = tochiRes.osbTK.Client.Libraries.Optimize;
+using Parsing = tochiRes.osbTK.Client.Core.Parsing;
 
 using static tochiRes.osbTK.osb;
 

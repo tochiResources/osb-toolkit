@@ -9,28 +9,14 @@ using Node3dBase = global::tochiRes.osbTK.Client.Base.Runtime.Node3d;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Node3d` client.
+/// The abstract stateless OsbClient `Node3d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Node3d : Node3dBase, IDisposable
+public abstract class Node3d : Node3dBase
 {
-    /// <summary>
-    /// Creates a new `Node3d` client.
-    /// </summary>
-    public Node3d(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Node3d(ClientLease lease)
-        : base(new Node3dAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Node3d` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Node3d;
-
-
+    /// <summary>The generated `Node3d` API client bound to the stateless native bridge.</summary>
+    protected static new Node3dAPI Api =>
+        new Node3dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.core;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.CurveAPI;
 import moe.tochi.osbtk.model.ArcRequest;
 import moe.tochi.osbtk.model.BooleanOperation;
@@ -36,59 +37,25 @@ import moe.tochi.osbtk.client.StrokeOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Curve` base client.
+ * The stateless OsbClient `Curve` base client.
  */
-public abstract class Curve implements AutoCloseable {
-    private final CurveAPI api;
-
+public class Curve {
     /**
-     * Creates a Curve base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Curve API
+     * @return the stateless API client
      */
-    protected Curve(CurveAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Curve` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static CurveAPI api() {
+        return new CurveAPI(configuration());
     }
 
     /**
@@ -101,7 +68,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return Points along a circular arc
      */
-    public moe.tochi.osbtk.model.PointListResult arc(Vector2 center, Double radius, Double startAngle, Double sweepAngle) throws ApiException {
+    public static moe.tochi.osbtk.model.PointListResult arc(Vector2 center, Double radius, Double startAngle, Double sweepAngle) throws ApiException {
         return arc(ArcOptions.builder().center(center).radius(radius).startAngle(startAngle).sweepAngle(sweepAngle).build());
     }
 
@@ -116,7 +83,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return Points along a circular arc
      */
-    public moe.tochi.osbtk.model.PointListResult arc(Vector2 center, Double radius, Double startAngle, Double sweepAngle, Integer count) throws ApiException {
+    public static moe.tochi.osbtk.model.PointListResult arc(Vector2 center, Double radius, Double startAngle, Double sweepAngle, Integer count) throws ApiException {
         return arc(ArcOptions.builder().center(center).radius(radius).startAngle(startAngle).sweepAngle(sweepAngle).count(count).build());
     }
 
@@ -127,8 +94,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return Points along a circular arc
      */
-    public moe.tochi.osbtk.model.PointListResult arc(ArcOptions options) throws ApiException {
-        return api.arc(new ArcRequest()
+    public static moe.tochi.osbtk.model.PointListResult arc(ArcOptions options) throws ApiException {
+        return api().arc(new ArcRequest()
             .center(options.center)
             .count(options.count)
             .radius(options.radius)
@@ -145,7 +112,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The resulting contours
      */
-    public moe.tochi.osbtk.model.ContourListResult booleanOp(List<Vector2> clip, BooleanOperation operation, List<Vector2> subject) throws ApiException {
+    public static moe.tochi.osbtk.model.ContourListResult booleanOp(List<Vector2> clip, BooleanOperation operation, List<Vector2> subject) throws ApiException {
         return booleanOp(BooleanOptions.builder().clip(clip).operation(operation).subject(subject).build());
     }
 
@@ -156,8 +123,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The resulting contours
      */
-    public moe.tochi.osbtk.model.ContourListResult booleanOp(BooleanOptions options) throws ApiException {
-        return api.callBoolean(new BooleanRequest()
+    public static moe.tochi.osbtk.model.ContourListResult booleanOp(BooleanOptions options) throws ApiException {
+        return api().callBoolean(new BooleanRequest()
             .clip(options.clip)
             .operation(options.operation)
             .subject(options.subject));
@@ -170,7 +137,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The curve's axis-aligned bounding box
      */
-    public moe.tochi.osbtk.model.Box2 boundingBox(CurveSpec curve) throws ApiException {
+    public static moe.tochi.osbtk.model.Box2 boundingBox(CurveSpec curve) throws ApiException {
         return boundingBox(CurveOptions.builder().curve(curve).build());
     }
 
@@ -181,8 +148,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The curve's axis-aligned bounding box
      */
-    public moe.tochi.osbtk.model.Box2 boundingBox(CurveOptions options) throws ApiException {
-        return api.boundingBox(new CurveRequest()
+    public static moe.tochi.osbtk.model.Box2 boundingBox(CurveOptions options) throws ApiException {
+        return api().boundingBox(new CurveRequest()
             .curve(options.curve));
     }
 
@@ -194,7 +161,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The curvature at `t`
      */
-    public double curvature(CurveSpec curve, Double t) throws ApiException {
+    public static double curvature(CurveSpec curve, Double t) throws ApiException {
         return curvature(CurvePointOptions.builder().curve(curve).t(t).build());
     }
 
@@ -207,7 +174,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The curvature at `t`
      */
-    public double curvature(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
+    public static double curvature(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
         return curvature(CurvePointOptions.builder().curve(curve).t(t).byArcLength(byArcLength).build());
     }
 
@@ -218,8 +185,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The curvature at `t`
      */
-    public double curvature(CurvePointOptions options) throws ApiException {
-        return api.curvature(new CurvePointRequest()
+    public static double curvature(CurvePointOptions options) throws ApiException {
+        return api().curvature(new CurvePointRequest()
             .byArcLength(options.byArcLength)
             .curve(options.curve)
             .t(options.t)).getValue();
@@ -233,7 +200,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The distance from a point to the curve
      */
-    public double distanceTo(CurveSpec curve, Vector2 point) throws ApiException {
+    public static double distanceTo(CurveSpec curve, Vector2 point) throws ApiException {
         return distanceTo(CurveDistanceOptions.builder().curve(curve).point(point).build());
     }
 
@@ -244,8 +211,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The distance from a point to the curve
      */
-    public double distanceTo(CurveDistanceOptions options) throws ApiException {
-        return api.distanceTo(new CurveDistanceRequest()
+    public static double distanceTo(CurveDistanceOptions options) throws ApiException {
+        return api().distanceTo(new CurveDistanceRequest()
             .curve(options.curve)
             .point(options.point)).getValue();
     }
@@ -259,7 +226,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return Points around an ellipse
      */
-    public moe.tochi.osbtk.model.PointListResult ellipse(Vector2 center, Double radiusX, Double radiusY) throws ApiException {
+    public static moe.tochi.osbtk.model.PointListResult ellipse(Vector2 center, Double radiusX, Double radiusY) throws ApiException {
         return ellipse(EllipseOptions.builder().center(center).radiusX(radiusX).radiusY(radiusY).build());
     }
 
@@ -273,7 +240,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return Points around an ellipse
      */
-    public moe.tochi.osbtk.model.PointListResult ellipse(Vector2 center, Double radiusX, Double radiusY, Integer count) throws ApiException {
+    public static moe.tochi.osbtk.model.PointListResult ellipse(Vector2 center, Double radiusX, Double radiusY, Integer count) throws ApiException {
         return ellipse(EllipseOptions.builder().center(center).radiusX(radiusX).radiusY(radiusY).count(count).build());
     }
 
@@ -284,8 +251,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return Points around an ellipse
      */
-    public moe.tochi.osbtk.model.PointListResult ellipse(EllipseOptions options) throws ApiException {
-        return api.ellipse(new EllipseRequest()
+    public static moe.tochi.osbtk.model.PointListResult ellipse(EllipseOptions options) throws ApiException {
+        return api().ellipse(new EllipseRequest()
             .center(options.center)
             .count(options.count)
             .radiusX(options.radiusX)
@@ -300,7 +267,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The fitted cubic Bézier segments
      */
-    public moe.tochi.osbtk.model.FitResult fit(List<Vector2> points, Double tolerance) throws ApiException {
+    public static moe.tochi.osbtk.model.FitResult fit(List<Vector2> points, Double tolerance) throws ApiException {
         return fit(FitOptions.builder().points(points).tolerance(tolerance).build());
     }
 
@@ -311,8 +278,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The fitted cubic Bézier segments
      */
-    public moe.tochi.osbtk.model.FitResult fit(FitOptions options) throws ApiException {
-        return api.fit(new FitRequest()
+    public static moe.tochi.osbtk.model.FitResult fit(FitOptions options) throws ApiException {
+        return api().fit(new FitRequest()
             .points(options.points)
             .tolerance(options.tolerance));
     }
@@ -324,7 +291,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The flattened polyline
      */
-    public moe.tochi.osbtk.model.PointListResult flatten(CurveSpec curve) throws ApiException {
+    public static moe.tochi.osbtk.model.PointListResult flatten(CurveSpec curve) throws ApiException {
         return flatten(CurveOptions.builder().curve(curve).build());
     }
 
@@ -335,8 +302,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The flattened polyline
      */
-    public moe.tochi.osbtk.model.PointListResult flatten(CurveOptions options) throws ApiException {
-        return api.flatten(new CurveRequest()
+    public static moe.tochi.osbtk.model.PointListResult flatten(CurveOptions options) throws ApiException {
+        return api().flatten(new CurveRequest()
             .curve(options.curve));
     }
 
@@ -347,7 +314,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The curve's arc length
      */
-    public double length(CurveSpec curve) throws ApiException {
+    public static double length(CurveSpec curve) throws ApiException {
         return length(CurveOptions.builder().curve(curve).build());
     }
 
@@ -358,8 +325,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The curve's arc length
      */
-    public double length(CurveOptions options) throws ApiException {
-        return api.length(new CurveRequest()
+    public static double length(CurveOptions options) throws ApiException {
+        return api().length(new CurveRequest()
             .curve(options.curve)).getValue();
     }
 
@@ -373,7 +340,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The intersection point, or null
      */
-    public Vector2 lineIntersect(Vector2 a1, Vector2 a2, Vector2 b1, Vector2 b2) throws ApiException {
+    public static Vector2 lineIntersect(Vector2 a1, Vector2 a2, Vector2 b1, Vector2 b2) throws ApiException {
         return lineIntersect(LineIntersectOptions.builder().a1(a1).a2(a2).b1(b1).b2(b2).build());
     }
 
@@ -384,8 +351,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The intersection point, or null
      */
-    public Vector2 lineIntersect(LineIntersectOptions options) throws ApiException {
-        return api.lineIntersect(new LineIntersectRequest()
+    public static Vector2 lineIntersect(LineIntersectOptions options) throws ApiException {
+        return api().lineIntersect(new LineIntersectRequest()
             .a1(options.a1)
             .a2(options.a2)
             .b1(options.b1)
@@ -400,7 +367,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The unit normal at `t`
      */
-    public moe.tochi.osbtk.model.Vector2 normal(CurveSpec curve, Double t) throws ApiException {
+    public static moe.tochi.osbtk.model.Vector2 normal(CurveSpec curve, Double t) throws ApiException {
         return normal(CurvePointOptions.builder().curve(curve).t(t).build());
     }
 
@@ -413,7 +380,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The unit normal at `t`
      */
-    public moe.tochi.osbtk.model.Vector2 normal(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
+    public static moe.tochi.osbtk.model.Vector2 normal(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
         return normal(CurvePointOptions.builder().curve(curve).t(t).byArcLength(byArcLength).build());
     }
 
@@ -424,8 +391,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The unit normal at `t`
      */
-    public moe.tochi.osbtk.model.Vector2 normal(CurvePointOptions options) throws ApiException {
-        return api.normal(new CurvePointRequest()
+    public static moe.tochi.osbtk.model.Vector2 normal(CurvePointOptions options) throws ApiException {
+        return api().normal(new CurvePointRequest()
             .byArcLength(options.byArcLength)
             .curve(options.curve)
             .t(options.t));
@@ -439,7 +406,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The polyline offset along the curve's normal
      */
-    public moe.tochi.osbtk.model.PointListResult offset(CurveSpec curve, Double distance) throws ApiException {
+    public static moe.tochi.osbtk.model.PointListResult offset(CurveSpec curve, Double distance) throws ApiException {
         return offset(CurveOffsetOptions.builder().curve(curve).distance(distance).build());
     }
 
@@ -450,8 +417,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The polyline offset along the curve's normal
      */
-    public moe.tochi.osbtk.model.PointListResult offset(CurveOffsetOptions options) throws ApiException {
-        return api.offset(new CurveOffsetRequest()
+    public static moe.tochi.osbtk.model.PointListResult offset(CurveOffsetOptions options) throws ApiException {
+        return api().offset(new CurveOffsetRequest()
             .curve(options.curve)
             .distance(options.distance));
     }
@@ -464,7 +431,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The point at `t`, parametrically or by arc length
      */
-    public moe.tochi.osbtk.model.Vector2 point(CurveSpec curve, Double t) throws ApiException {
+    public static moe.tochi.osbtk.model.Vector2 point(CurveSpec curve, Double t) throws ApiException {
         return point(CurvePointOptions.builder().curve(curve).t(t).build());
     }
 
@@ -477,7 +444,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The point at `t`, parametrically or by arc length
      */
-    public moe.tochi.osbtk.model.Vector2 point(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
+    public static moe.tochi.osbtk.model.Vector2 point(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
         return point(CurvePointOptions.builder().curve(curve).t(t).byArcLength(byArcLength).build());
     }
 
@@ -488,8 +455,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The point at `t`, parametrically or by arc length
      */
-    public moe.tochi.osbtk.model.Vector2 point(CurvePointOptions options) throws ApiException {
-        return api.point(new CurvePointRequest()
+    public static moe.tochi.osbtk.model.Vector2 point(CurvePointOptions options) throws ApiException {
+        return api().point(new CurvePointRequest()
             .byArcLength(options.byArcLength)
             .curve(options.curve)
             .t(options.t));
@@ -503,7 +470,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return `count` points along the curve
      */
-    public moe.tochi.osbtk.model.PointListResult sample(Integer count, CurveSpec curve) throws ApiException {
+    public static moe.tochi.osbtk.model.PointListResult sample(Integer count, CurveSpec curve) throws ApiException {
         return sample(CurveSampleOptions.builder().count(count).curve(curve).build());
     }
 
@@ -516,7 +483,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return `count` points along the curve
      */
-    public moe.tochi.osbtk.model.PointListResult sample(Integer count, CurveSpec curve, Boolean byArcLength) throws ApiException {
+    public static moe.tochi.osbtk.model.PointListResult sample(Integer count, CurveSpec curve, Boolean byArcLength) throws ApiException {
         return sample(CurveSampleOptions.builder().count(count).curve(curve).byArcLength(byArcLength).build());
     }
 
@@ -527,8 +494,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return `count` points along the curve
      */
-    public moe.tochi.osbtk.model.PointListResult sample(CurveSampleOptions options) throws ApiException {
-        return api.sample(new CurveSampleRequest()
+    public static moe.tochi.osbtk.model.PointListResult sample(CurveSampleOptions options) throws ApiException {
+        return api().sample(new CurveSampleRequest()
             .byArcLength(options.byArcLength)
             .count(options.count)
             .curve(options.curve));
@@ -542,7 +509,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The closed stroke outline
      */
-    public moe.tochi.osbtk.model.PointListResult stroke(List<Vector2> points, Double width) throws ApiException {
+    public static moe.tochi.osbtk.model.PointListResult stroke(List<Vector2> points, Double width) throws ApiException {
         return stroke(StrokeOptions.builder().points(points).width(width).build());
     }
 
@@ -555,7 +522,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The closed stroke outline
      */
-    public moe.tochi.osbtk.model.PointListResult stroke(List<Vector2> points, Double width, Boolean closed) throws ApiException {
+    public static moe.tochi.osbtk.model.PointListResult stroke(List<Vector2> points, Double width, Boolean closed) throws ApiException {
         return stroke(StrokeOptions.builder().points(points).width(width).closed(closed).build());
     }
 
@@ -566,8 +533,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The closed stroke outline
      */
-    public moe.tochi.osbtk.model.PointListResult stroke(StrokeOptions options) throws ApiException {
-        return api.stroke(new StrokeRequest()
+    public static moe.tochi.osbtk.model.PointListResult stroke(StrokeOptions options) throws ApiException {
+        return api().stroke(new StrokeRequest()
             .closed(options.closed)
             .points(options.points)
             .width(options.width));
@@ -581,7 +548,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The unit tangent at `t`
      */
-    public moe.tochi.osbtk.model.Vector2 tangent(CurveSpec curve, Double t) throws ApiException {
+    public static moe.tochi.osbtk.model.Vector2 tangent(CurveSpec curve, Double t) throws ApiException {
         return tangent(CurvePointOptions.builder().curve(curve).t(t).build());
     }
 
@@ -594,7 +561,7 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The unit tangent at `t`
      */
-    public moe.tochi.osbtk.model.Vector2 tangent(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
+    public static moe.tochi.osbtk.model.Vector2 tangent(CurveSpec curve, Double t, Boolean byArcLength) throws ApiException {
         return tangent(CurvePointOptions.builder().curve(curve).t(t).byArcLength(byArcLength).build());
     }
 
@@ -605,8 +572,8 @@ public abstract class Curve implements AutoCloseable {
      *
      * @return The unit tangent at `t`
      */
-    public moe.tochi.osbtk.model.Vector2 tangent(CurvePointOptions options) throws ApiException {
-        return api.tangent(new CurvePointRequest()
+    public static moe.tochi.osbtk.model.Vector2 tangent(CurvePointOptions options) throws ApiException {
+        return api().tangent(new CurvePointRequest()
             .byArcLength(options.byArcLength)
             .curve(options.curve)
             .t(options.t));

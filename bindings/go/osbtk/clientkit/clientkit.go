@@ -40,8 +40,6 @@ type Client struct {
 	// Timeline is the Timeline OsbClient.
 	Timeline *core.Timeline
 
-	// Animation is the Animation OsbClient.
-	Animation *osbClientRuntime.Animation
 	// Audio is the Audio OsbClient.
 	Audio *osbClientRuntime.Audio
 	// Beatmap is the Beatmap OsbClient.
@@ -54,8 +52,6 @@ type Client struct {
 	ControlPoint *osbClientRuntime.ControlPoint
 	// Generator is the Generator OsbClient.
 	Generator *osbClientRuntime.Generator
-	// Group is the Group OsbClient.
-	Group *osbClientRuntime.Group
 	// Helpers is the Helpers OsbClient.
 	Helpers *osbClientRuntime.Helpers
 	// Line2d is the Line2d OsbClient.
@@ -74,8 +70,6 @@ type Client struct {
 	Object2d *osbClientRuntime.Object2d
 	// Object3d is the Object3d OsbClient.
 	Object3d *osbClientRuntime.Object3d
-	// Sample is the Sample OsbClient.
-	Sample *osbClientRuntime.Sample
 	// Scene2d is the Scene2d OsbClient.
 	Scene2d *osbClientRuntime.Scene2d
 	// Scene3d is the Scene3d OsbClient.
@@ -114,51 +108,49 @@ type Client struct {
 // New builds the stateless client over the native bridge.
 func New() (*Client, error) {
 	session := osbtk.NewStatelessSession(nil)
+	generator := osbClientRuntime.NewGeneratorWithSession(session, false)
 	return &Client{
-		API: session.API,
-		Core: core.NewCoreWithSession(session, false),
-		Color: core.NewColorWithSession(session, false),
-		Command: core.NewCommandWithSession(session, false),
-		Curve: core.NewCurveWithSession(session, false),
-		Easing: core.NewEasingWithSession(session, false),
-		Keyframe: core.NewKeyframeWithSession(session, false),
-		Origin: core.NewOriginWithSession(session, false),
-		Parsing: core.NewParsingWithSession(session, false),
-		Timeline: core.NewTimelineWithSession(session, false),
-		Animation: osbClientRuntime.NewAnimationWithSession(session, 0, 0, false),
-		Audio: osbClientRuntime.NewAudioWithSession(session, false),
-		Beatmap: osbClientRuntime.NewBeatmapWithSession(session, false),
-		Camera2d: osbClientRuntime.NewCamera2dWithSession(session, false),
-		Camera3d: osbClientRuntime.NewCamera3dWithSession(session, false),
-		ControlPoint: osbClientRuntime.NewControlPointWithSession(session, false),
-		Generator: osbClientRuntime.NewGeneratorWithSession(session, false),
-		Group: osbClientRuntime.NewGroupWithSession(session, 0, false),
-		Helpers: osbClientRuntime.NewHelpersWithSession(session, false),
-		Line2d: osbClientRuntime.NewLine2dWithSession(session, false),
-		Line3d: osbClientRuntime.NewLine3dWithSession(session, false),
-		Mesh2d: osbClientRuntime.NewMesh2dWithSession(session, false),
-		Mesh3d: osbClientRuntime.NewMesh3dWithSession(session, false),
-		Node2d: osbClientRuntime.NewNode2dWithSession(session, false),
-		Node3d: osbClientRuntime.NewNode3dWithSession(session, false),
-		Object2d: osbClientRuntime.NewObject2dWithSession(session, false),
-		Object3d: osbClientRuntime.NewObject3dWithSession(session, false),
-		Sample: osbClientRuntime.NewSampleWithSession(session, 0, 0, false),
-		Scene2d: osbClientRuntime.NewScene2dWithSession(session, false),
-		Scene3d: osbClientRuntime.NewScene3dWithSession(session, false),
-		TimelineContext: osbClientRuntime.NewTimelineContextWithSession(session, false),
-		Triangle2d: osbClientRuntime.NewTriangle2dWithSession(session, false),
-		Triangle3d: osbClientRuntime.NewTriangle3dWithSession(session, false),
-		World: osbClientRuntime.NewWorldWithSession(session, false),
-		Diagnostics: libraries.NewDiagnosticsWithSession(session, false),
-		Image: libraries.NewImageWithSession(session, false),
-		ImageGen: libraries.NewImageGenWithSession(session, false),
-		Loop: libraries.NewLoopWithSession(session, false),
-		Media: libraries.NewMediaWithSession(session, false),
-		Optimize: libraries.NewOptimizeWithSession(session, false),
-		Orientation: libraries.NewOrientationWithSession(session, false),
-		Procedural: libraries.NewProceduralWithSession(session, false),
-		Subdivision: libraries.NewSubdivisionWithSession(session, false),
-		Text: libraries.NewTextWithSession(session, false),
+		API:             session.API,
+		Core:            new(core.Core),
+		Color:           new(core.Color),
+		Command:         new(core.Command),
+		Curve:           new(core.Curve),
+		Easing:          new(core.Easing),
+		Keyframe:        new(core.Keyframe),
+		Origin:          new(core.Origin),
+		Parsing:         new(core.Parsing),
+		Timeline:        new(core.Timeline),
+		Audio:           generator.CreateAudio(),
+		Beatmap:         new(osbClientRuntime.Beatmap),
+		Camera2d:        new(osbClientRuntime.Camera2d),
+		Camera3d:        new(osbClientRuntime.Camera3d),
+		ControlPoint:    new(osbClientRuntime.ControlPoint),
+		Generator:       generator,
+		Helpers:         new(osbClientRuntime.Helpers),
+		Line2d:          new(osbClientRuntime.Line2d),
+		Line3d:          new(osbClientRuntime.Line3d),
+		Mesh2d:          new(osbClientRuntime.Mesh2d),
+		Mesh3d:          new(osbClientRuntime.Mesh3d),
+		Node2d:          new(osbClientRuntime.Node2d),
+		Node3d:          new(osbClientRuntime.Node3d),
+		Object2d:        new(osbClientRuntime.Object2d),
+		Object3d:        new(osbClientRuntime.Object3d),
+		Scene2d:         new(osbClientRuntime.Scene2d),
+		Scene3d:         new(osbClientRuntime.Scene3d),
+		TimelineContext: new(osbClientRuntime.TimelineContext),
+		Triangle2d:      new(osbClientRuntime.Triangle2d),
+		Triangle3d:      new(osbClientRuntime.Triangle3d),
+		World:           new(osbClientRuntime.World),
+		Diagnostics:     new(libraries.Diagnostics),
+		Image:           new(libraries.Image),
+		ImageGen:        new(libraries.ImageGen),
+		Loop:            new(libraries.Loop),
+		Media:           new(libraries.Media),
+		Optimize:        new(libraries.Optimize),
+		Orientation:     new(libraries.Orientation),
+		Procedural:      new(libraries.Procedural),
+		Subdivision:     new(libraries.Subdivision),
+		Text:            new(libraries.Text),
 	}, nil
 }
 

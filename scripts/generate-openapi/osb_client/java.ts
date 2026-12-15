@@ -17,6 +17,7 @@ import {
   readContract,
   refName,
   requestModelGenerated,
+  runtimeTags,
   sectionOf,
 } from './shared';
 import type { Contract, Operation, OptionModel } from './shared';
@@ -484,17 +485,10 @@ function emitJava(contract: Contract): void {
   const dir = join(targets.java, 'moe', 'tochi', 'osbtk', 'client');
   clear(dir);
   emitJavaOptions(dir, contract);
-  const runtimeBound = new Set([
-    'Generator',
-    'Audio',
-    'Layer',
-    'Group',
-    'Sprite',
-    'Animation',
-    'Sample',
-  ]);
+  const runtimeBound = runtimeTags(contract);
   for (const [tag, operations] of [...contract.operations].sort()) {
     const className = clientName(tag);
+    const isRuntime = runtimeBound.has(tag);
     const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
     const isAnimation = tag === 'Animation';
@@ -643,6 +637,11 @@ function emitJava(contract: Contract): void {
         return [...overloads, `${doc}${text}`].join('\n\n');
       })
       .join('\n\n');
+    const baseMethodCallsText = isRuntime
+      ? baseMethodCalls
+      : baseMethodCalls
+          .replace(/\bpublic (?!static )/g, 'public static ')
+          .replace(/\bapi\./g, 'api().');
     let baseCtor: string;
     if (isLayer) {
       baseCtor = `    private final ${tag}API api;\n    private final int handle;\n\n    /**\n     * Creates a ${tag.toLowerCase()} base client bound to a ${tag.toLowerCase()} handle.\n     *\n     * @param api the ${tag.toLowerCase()} API\n     * @param handle the ${tag.toLowerCase()} handle\n     */\n    protected ${tag}(${tag}API api, int handle) {\n        this.api = api;\n        this.handle = handle;\n    }`;
@@ -652,8 +651,10 @@ function emitJava(contract: Contract): void {
       baseCtor = `    private final SpriteAPI api;\n    private final int layer;\n    private final int sprite;\n\n    /**\n     * Creates a sprite base client bound to a layer/sprite handle pair.\n     *\n     * @param api the sprite API\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     */\n    protected Sprite(SpriteAPI api, int layer, int sprite) {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`;
     } else if (isSample) {
       baseCtor = `    private final SampleAPI api;\n    private final int layer;\n    private final int sample;\n\n    /**\n     * Creates a sample base client bound to a layer/sample handle pair.\n     *\n     * @param api the sample API\n     * @param layer the layer handle\n     * @param sample the sample handle\n     */\n    protected Sample(SampleAPI api, int layer, int sample) {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`;
-    } else {
+    } else if (isRuntime) {
       baseCtor = `    private final ${tag}API api;\n\n    /**\n     * Creates a ${className} base client.\n     *\n     * @param api the ${tag} API\n     */\n    protected ${className}(${tag}API api) {\n        this.api = api;\n    }`;
+    } else {
+      baseCtor = `    /**\n     * Returns the stateless native bridge configuration resolved by the superset.\n     *\n     * @return the stateless API client\n     */\n    protected static ApiClient configuration() {\n        return ClientSessions.statelessConfiguration();\n    }\n\n    /**\n     * Returns the generated \`${tag}\` API client bound to the stateless native bridge.\n     *\n     * @return the generated API client\n     */\n    protected static ${tag}API api() {\n        return new ${tag}API(configuration());\n    }`;
     }
     const baseHooks: string[] = [];
     if (tag === 'Generator') {
@@ -681,7 +682,7 @@ function emitJava(contract: Contract): void {
         : isSample
           ? `\n    /**\n     * Returns the layer handle.\n     *\n     * @return the layer handle\n     */\n    public int layer() {\n        return this.layer;\n    }\n\n    /**\n     * Returns the sample handle.\n     *\n     * @return the sample handle\n     */\n    public int sample() {\n        return this.sample;\n    }`
           : '';
-    const baseText = `package moe.tochi.osbtk.client.base.${section};\n\nimport moe.tochi.osbtk.ApiClient;\nimport moe.tochi.osbtk.ApiException;\nimport moe.tochi.osbtk.ClientLease;\nimport moe.tochi.osbtk.api.${tag}API;\n${[
+    const baseImports = `package moe.tochi.osbtk.client.base.${section};\n\nimport moe.tochi.osbtk.ApiClient;\nimport moe.tochi.osbtk.ApiException;\nimport moe.tochi.osbtk.ClientLease;\nimport moe.tochi.osbtk.ClientSessions;\nimport moe.tochi.osbtk.api.${tag}API;\n${[
       ...models,
     ]
       .filter(type => type !== tag)
@@ -690,60 +691,105 @@ function emitJava(contract: Contract): void {
       .join('\n')}\n${[...optionNames]
       .sort()
       .map(type => `import moe.tochi.osbtk.client.${type};`)
-      .join(
-        '\n'
-      )}\nimport java.util.List;\n\n/**\n * The abstract OsbClient \`${className}\` base client.\n */\npublic abstract class ${className} implements AutoCloseable {\n${baseCtor}\n\n    private ClientLease clientLease;\n    private boolean clientClosed;\n\n    /**\n     * The API client used to construct child clients.\n     */\n    protected ApiClient clientConfiguration;\n\n    /**\n     * Registers the bridge session owned by this client.\n     *\n     * @param lease the client lease\n     */\n    protected void initializeClient(ClientLease lease) {\n        this.clientLease = lease;\n        this.clientConfiguration = lease.apiClient();\n    }\n\n    /**\n     * Whether this client has been closed.\n     *\n     * @return true when closed\n     */\n    public boolean isClosed() {\n        return clientClosed;\n    }\n\n    /**\n     * Releases the native bridge session owned by this client.\n     */\n    @Override\n    public void close() {\n        if (clientClosed) {\n            return;\n        }\n        clientClosed = true;\n        if (clientLease != null) {\n            clientLease.close();\n        }\n    }${baseAccessors}\n${baseHooks.length ? `\n${baseHooks.join('\n\n')}\n` : ''}\n${baseMethodCalls}${tag === 'Sprite' ? `\n\n${javaSpriteExtras()}` : tag === 'Group' ? `\n\n${javaGroupExtras()}` : ''}\n}\n`;
+      .join('\n')}\nimport java.util.List;\n\n`;
+    let baseText: string;
+    if (!isRuntime) {
+      baseText = `${baseImports}/**\n * The stateless OsbClient \`${className}\` base client.\n */\npublic class ${className} {\n${baseCtor}\n\n${baseMethodCallsText}\n}\n`;
+    } else {
+      baseText = `${baseImports}/**\n * The abstract OsbClient \`${className}\` base client.\n */\npublic abstract class ${className} implements AutoCloseable {\n${baseCtor}\n\n    private ClientLease clientLease;\n    private boolean clientClosed;\n\n    /**\n     * The API client used to construct child clients.\n     */\n    protected ApiClient clientConfiguration;\n\n    /**\n     * Registers the bridge session owned by this client.\n     *\n     * @param lease the client lease\n     */\n    protected void initializeClient(ClientLease lease) {\n        this.clientLease = lease;\n        this.clientConfiguration = lease.apiClient();\n    }\n\n    /**\n     * Whether this client has been closed.\n     *\n     * @return true when closed\n     */\n    public boolean isClosed() {\n        return clientClosed;\n    }\n\n    /**\n     * Releases the native bridge session owned by this client.\n     */\n    @Override\n    public void close() {\n        if (clientClosed) {\n            return;\n        }\n        clientClosed = true;\n        if (clientLease != null) {\n            clientLease.close();\n        }\n    }${baseAccessors}\n${baseHooks.length ? `\n${baseHooks.join('\n\n')}\n` : ''}\n${baseMethodCallsText}${tag === 'Sprite' ? `\n\n${javaSpriteExtras()}` : tag === 'Group' ? `\n\n${javaGroupExtras()}` : ''}\n}\n`;
+    }
     writeFileSync(join(baseOutDir, `${className}.java`), baseText, 'utf8');
 
     // ---------------------------------------------------------------------
-    // Public configurable/disposable superset class.
+    // Public superset class.
     // ---------------------------------------------------------------------
     const doc = (text: string) => javaDoc(text, '    ');
+    const publicHeader = `package moe.tochi.osbtk.client.${section};\n\nimport moe.tochi.osbtk.ApiClient;\nimport moe.tochi.osbtk.ApiException;\nimport moe.tochi.osbtk.ClientLease;\nimport moe.tochi.osbtk.ClientSessions;\nimport moe.tochi.osbtk.api.${tag}API;\nimport java.util.List;\n\n`;
+    let publicText: string;
+    if (!isRuntime) {
+      publicText = `${publicHeader}${javaDoc(`The abstract stateless OsbClient \`${className}\` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.`)}public abstract class ${className} extends moe.tochi.osbtk.client.base.${section}.${className} {\n    /**\n     * Returns the shared stateless native bridge configuration.\n     *\n     * @return the shared stateless API client\n     */\n    protected static ApiClient configuration() {\n        return ClientSessions.statelessConfiguration();\n    }\n\n    /**\n     * Returns the generated \`${tag}\` API client bound to the stateless native bridge.\n     *\n     * @return the generated API client\n     */\n    protected static ${tag}API api() {\n        return new ${tag}API(configuration());\n    }\n}\n`;
+      writeFileSync(join(outDir, `${className}.java`), publicText, 'utf8');
+      continue;
+    }
     const ctor = (docText: string, signature: string, body: string) =>
       `${doc(docText)}    public ${className}(${signature}) {\n${body}\n    }`;
-    let publicCtors: string;
-    let baseCall: string;
+    let publicCtors = '';
+    let baseCall = '';
+    let implCtorParams = '';
+    let implSuperArgs = '';
     if (tag === 'Generator') {
-      publicCtors = `${ctor('Creates a new `Generator` client bound to a live native runtime.', '', '        this(ClientSessions.runtime(null, 640.0, 480.0));')}\n\n${ctor('Creates a new `Generator` client with the given storyboard resolution.', 'double width, double height', '        this(ClientSessions.runtime(null, width, height));')}\n\n${ctor('Creates a new `Generator` client using the given API client.', 'ApiClient apiClient', '        this(ClientSessions.runtime(apiClient, 640.0, 480.0));')}`;
+      publicCtors = `${ctor('Creates a new `Generator` client bound to a live native runtime. Remember to close or dispose this generator after use when you initialize it explicitly.', '', '        this(ClientSessions.runtime(null, 640.0, 480.0));')}\n\n${ctor('Creates a new `Generator` client with the given storyboard resolution. Remember to close or dispose this generator after use when you initialize it explicitly.', 'double width, double height', '        this(ClientSessions.runtime(null, width, height));')}\n\n${ctor('Creates a new `Generator` client using the given API client. Remember to close or dispose this generator after use when you initialize it explicitly.', 'ApiClient apiClient', '        this(ClientSessions.runtime(apiClient, 640.0, 480.0));')}`;
       baseCall = `    private ${className}(ClientLease lease) {\n        super(new ${tag}API(lease.apiClient()));\n        initializeClient(lease);\n    }`;
-    } else if (runtimeBound.has(tag)) {
-      if (isLayer) {
-        publicCtors = `${ctor(`Creates a new \`${className}\` client bound to a live native runtime.`, '', '        this(ClientSessions.runtime(null, 640.0, 480.0), 0);')}\n\n${ctor(`Creates a new \`${className}\` client using the given API client.`, 'ApiClient apiClient', '        this(ClientSessions.runtime(apiClient, 640.0, 480.0), 0);')}\n\n${ctor(`Creates a new \`${className}\` client bound to a handle.`, 'ApiClient apiClient, int handle', '        this(ClientSessions.runtime(apiClient, 640.0, 480.0), handle);')}`;
-        baseCall = `    private ${className}(ClientLease lease, int handle) {\n        super(new ${tag}API(lease.apiClient()), handle);\n        initializeClient(lease);\n    }`;
-      } else if (isAnimation || isSprite) {
-        publicCtors = `${ctor(`Creates a new \`${className}\` client bound to a live native runtime.`, '', '        this(ClientSessions.runtime(null, 640.0, 480.0), 0, 0);')}\n\n${ctor(`Creates a new \`${className}\` client using the given API client.`, 'ApiClient apiClient', '        this(ClientSessions.runtime(apiClient, 640.0, 480.0), 0, 0);')}\n\n${ctor(`Creates a new \`${className}\` client bound to a layer/sprite handle pair.`, 'ApiClient apiClient, int layer, int sprite', '        this(ClientSessions.runtime(apiClient, 640.0, 480.0), layer, sprite);')}`;
-        baseCall = `    private ${className}(ClientLease lease, int layer, int sprite) {\n        super(new ${tag}API(lease.apiClient()), layer, sprite);\n        initializeClient(lease);\n    }`;
-      } else if (isSample) {
-        publicCtors = `${ctor(`Creates a new \`${className}\` client bound to a live native runtime.`, '', '        this(ClientSessions.runtime(null, 640.0, 480.0), 0, 0);')}\n\n${ctor(`Creates a new \`${className}\` client using the given API client.`, 'ApiClient apiClient', '        this(ClientSessions.runtime(apiClient, 640.0, 480.0), 0, 0);')}\n\n${ctor(`Creates a new \`${className}\` client bound to a layer/sample handle pair.`, 'ApiClient apiClient, int layer, int sample', '        this(ClientSessions.runtime(apiClient, 640.0, 480.0), layer, sample);')}`;
-        baseCall = `    private ${className}(ClientLease lease, int layer, int sample) {\n        super(new ${tag}API(lease.apiClient()), layer, sample);\n        initializeClient(lease);\n    }`;
-      } else {
-        publicCtors = `${ctor(`Creates a new \`${className}\` client bound to a live native runtime.`, '', '        this(ClientSessions.runtime(null, 640.0, 480.0));')}\n\n${ctor(`Creates a new \`${className}\` client using the given API client.`, 'ApiClient apiClient', '        this(ClientSessions.runtime(apiClient, 640.0, 480.0));')}`;
-        baseCall = `    private ${className}(ClientLease lease) {\n        super(new ${tag}API(lease.apiClient()));\n        initializeClient(lease);\n    }`;
-      }
     } else {
-      publicCtors = `${ctor(`Creates a new \`${className}\` client.`, '', '        this(ClientSessions.stateless(null));')}\n\n${ctor(`Creates a new \`${className}\` client using the given API client.`, 'ApiClient apiClient', '        this(ClientSessions.stateless(apiClient));')}`;
-      baseCall = `    private ${className}(ClientLease lease) {\n        super(new ${tag}API(lease.apiClient()));\n        initializeClient(lease);\n    }`;
+      const factoryParams = isLayer
+        ? 'int handle'
+        : isAnimation || isSprite
+          ? 'int layer, int sprite'
+          : isSample
+            ? 'int layer, int sample'
+            : '';
+      const factoryArgs = isLayer
+        ? 'handle'
+        : isAnimation || isSprite
+          ? 'layer, sprite'
+          : isSample
+            ? 'layer, sample'
+            : '';
+      implCtorParams = isLayer
+        ? 'ClientLease lease, int handle'
+        : isAnimation || isSprite
+          ? 'ClientLease lease, int layer, int sprite'
+          : isSample
+            ? 'ClientLease lease, int layer, int sample'
+            : 'ClientLease lease';
+      implSuperArgs = isLayer
+        ? 'lease, handle'
+        : isAnimation || isSprite
+          ? 'lease, layer, sprite'
+          : isSample
+            ? 'lease, layer, sample'
+            : 'lease';
+      const superArgs = isLayer
+        ? `new ${tag}API(lease.apiClient()), handle`
+        : isAnimation
+          ? `new AnimationAPI(lease.apiClient()), layer, sprite`
+          : isSprite
+            ? `new SpriteAPI(lease.apiClient()), layer, sprite`
+            : isSample
+              ? `new SampleAPI(lease.apiClient()), layer, sample`
+              : `new ${tag}API(lease.apiClient())`;
+      publicCtors = `    ${className}(${implCtorParams}) {\n        super(${superArgs});\n        initializeClient(lease);\n    }\n\n    static ${className} createClient(ApiClient apiClient${factoryParams ? `, ${factoryParams}` : ''}) {\n        return new ${className}Impl(ClientSessions.runtime(apiClient, 640.0, 480.0)${factoryArgs ? `, ${factoryArgs}` : ''});\n    }`;
     }
     const publicHooks: string[] = [];
     if (tag === 'Generator') {
       publicHooks.push(
-        `    /**\n     * Creates the public layer client for a layer handle.\n     *\n     * @param handle the layer handle\n     * @return the public layer client\n     */\n    @Override\n    protected Layer createLayerClient(int handle) {\n        return new Layer(clientConfiguration, handle);\n    }`,
-        `    /**\n     * Creates the public group client for a layer handle.\n     *\n     * @param handle the group handle\n     * @return the public group client\n     */\n    @Override\n    protected Group createGroupClient(int handle) {\n        return new Group(clientConfiguration, handle);\n    }`,
-        `    /**\n     * Creates the public sprite client for a layer/sprite handle pair.\n     *\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     * @return the public sprite client\n     */\n    @Override\n    protected Sprite createSpriteClient(int layer, int sprite) {\n        return new Sprite(clientConfiguration, layer, sprite);\n    }`
+        `    /**\n     * Creates the public layer client for a layer handle.\n     *\n     * @param handle the layer handle\n     * @return the public layer client\n     */\n    @Override\n    protected Layer createLayerClient(int handle) {\n        return Layer.createClient(clientConfiguration, handle);\n    }`,
+        `    /**\n     * Creates the public group client for a layer handle.\n     *\n     * @param handle the group handle\n     * @return the public group client\n     */\n    @Override\n    protected Group createGroupClient(int handle) {\n        return Group.createClient(clientConfiguration, handle);\n    }`,
+        `    /**\n     * Creates the public sprite client for a layer/sprite handle pair.\n     *\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     * @return the public sprite client\n     */\n    @Override\n    protected Sprite createSpriteClient(int layer, int sprite) {\n        return Sprite.createClient(clientConfiguration, layer, sprite);\n    }`,
+        `    /**\n     * Creates an audio client sharing this generator's runtime bridge.\n     *\n     * @return the bound audio client\n     */\n    public Audio createAudio() {\n        return Audio.createClient(clientConfiguration);\n    }`
       );
     } else if (isLayer) {
       publicHooks.push(
-        `    /**\n     * Creates the public sprite client for a layer/sprite handle pair.\n     *\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     * @return the public sprite client\n     */\n    @Override\n    protected Sprite createSpriteClient(int layer, int sprite) {\n        return new Sprite(clientConfiguration, layer, sprite);\n    }`,
-        `    /**\n     * Creates the public animation client for a layer/sprite handle pair.\n     *\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     * @return the public animation client\n     */\n    @Override\n    protected Animation createAnimationClient(int layer, int sprite) {\n        return new Animation(clientConfiguration, layer, sprite);\n    }`,
-        `    /**\n     * Creates the public sample client for a layer/sample handle pair.\n     *\n     * @param layer the layer handle\n     * @param sample the sample handle\n     * @return the public sample client\n     */\n    @Override\n    protected Sample createSampleClient(int layer, int sample) {\n        return new Sample(clientConfiguration, layer, sample);\n    }`,
-        `    /**\n     * Creates the public group client for a child group handle.\n     *\n     * @param handle the child group handle\n     * @return the public group client\n     */\n    @Override\n    protected Group createGroupClient(int handle) {\n        return new Group(clientConfiguration, handle);\n    }`
+        `    /**\n     * Creates the public sprite client for a layer/sprite handle pair.\n     *\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     * @return the public sprite client\n     */\n    @Override\n    protected Sprite createSpriteClient(int layer, int sprite) {\n        return Sprite.createClient(clientConfiguration, layer, sprite);\n    }`,
+        `    /**\n     * Creates the public animation client for a layer/sprite handle pair.\n     *\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     * @return the public animation client\n     */\n    @Override\n    protected Animation createAnimationClient(int layer, int sprite) {\n        return Animation.createClient(clientConfiguration, layer, sprite);\n    }`,
+        `    /**\n     * Creates the public sample client for a layer/sample handle pair.\n     *\n     * @param layer the layer handle\n     * @param sample the sample handle\n     * @return the public sample client\n     */\n    @Override\n    protected Sample createSampleClient(int layer, int sample) {\n        return Sample.createClient(clientConfiguration, layer, sample);\n    }`,
+        `    /**\n     * Creates the public group client for a child group handle.\n     *\n     * @param handle the child group handle\n     * @return the public group client\n     */\n    @Override\n    protected Group createGroupClient(int handle) {\n        return Group.createClient(clientConfiguration, handle);\n    }`
       );
     } else if (isSample) {
       publicHooks.push(
-        `    /**\n     * Creates the public sample client for a layer/sample handle pair.\n     *\n     * @param layer the layer handle\n     * @param sample the sample handle\n     * @return the public sample client\n     */\n    @Override\n    protected Sample createSampleClient(int layer, int sample) {\n        return new Sample(clientConfiguration, layer, sample);\n    }`
+        `    /**\n     * Creates the public sample client for a layer/sample handle pair.\n     *\n     * @param layer the layer handle\n     * @param sample the sample handle\n     * @return the public sample client\n     */\n    @Override\n    protected Sample createSampleClient(int layer, int sample) {\n        return Sample.createClient(clientConfiguration, layer, sample);\n    }`
       );
     }
-    const publicText = `package moe.tochi.osbtk.client.${section};\n\nimport moe.tochi.osbtk.ApiClient;\nimport moe.tochi.osbtk.ApiException;\nimport moe.tochi.osbtk.ClientLease;\nimport moe.tochi.osbtk.ClientSessions;\nimport moe.tochi.osbtk.api.${tag}API;\nimport java.util.List;\n\n/**\n * The OsbClient \`${className}\` client.\n */\npublic class ${className} extends moe.tochi.osbtk.client.base.${section}.${className} implements AutoCloseable {\n${publicCtors}\n\n${baseCall}\n\n    /**\n     * Whether \`value\` is a \`${className}\` client.\n     *\n     * @param value the value to test\n     * @return true when the value is a \`${className}\` client\n     */\n    public static boolean instanceOf(Object value) {\n        return value instanceof ${isSprite ? 'moe.tochi.osbtk.client.base.runtime.Sprite' : className};\n    }\n${publicHooks.length ? `\n${publicHooks.join('\n\n')}\n` : ''}${tag === 'Generator' ? `\n    /**\n     * Creates a Sprite client bound to a layer/sprite handle pair on this runtime.\n     *\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     * @return the public sprite client\n     */\n    public Sprite sprite(int layer, int sprite) {\n        return new Sprite(clientConfiguration, layer, sprite);\n    }\n` : ''}\n}\n`;
+    const classDoc =
+      tag === 'Generator'
+        ? `The OsbClient \`Generator\` client. This is the only runtime client initialized explicitly. Remember to call \`close()\` after use to release its native runtime.`
+        : `The abstract OsbClient \`${className}\` client. Obtain an instance from the \`Generator\` or another runtime factory; it cannot be initialized explicitly.`;
+    const classBody = `${javaDoc(classDoc)}public ${tag === 'Generator' ? '' : 'abstract '}class ${className} extends moe.tochi.osbtk.client.base.${section}.${className} implements AutoCloseable {\n${publicCtors}${baseCall ? `\n\n${baseCall}` : ''}\n\n    /**\n     * Whether \`value\` is a \`${className}\` client.\n     *\n     * @param value the value to test\n     * @return true when the value is a \`${className}\` client\n     */\n    public static boolean instanceOf(Object value) {\n        return value instanceof ${isSprite ? 'moe.tochi.osbtk.client.base.runtime.Sprite' : className};\n    }\n${publicHooks.length ? `\n${publicHooks.join('\n\n')}\n` : ''}${tag === 'Generator' ? `\n    /**\n     * Creates a Sprite client bound to a layer/sprite handle pair on this runtime.\n     *\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     * @return the public sprite client\n     */\n    public Sprite sprite(int layer, int sprite) {\n        return Sprite.createClient(clientConfiguration, layer, sprite);\n    }\n` : ''}\n}`;
+    const implBlock =
+      tag === 'Generator'
+        ? ''
+        : `\n\nclass ${className}Impl extends ${className} {\n    ${className}Impl(${implCtorParams}) {\n        super(${implSuperArgs});\n    }\n}`;
+    publicText = `${publicHeader}${classBody}${implBlock}\n`;
     writeFileSync(join(outDir, `${className}.java`), publicText, 'utf8');
   }
 }

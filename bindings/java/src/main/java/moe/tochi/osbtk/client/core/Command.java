@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.CommandAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Command` client.
+ * The abstract stateless OsbClient `Command` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Command extends moe.tochi.osbtk.client.base.core.Command implements AutoCloseable {
+public abstract class Command extends moe.tochi.osbtk.client.base.core.Command {
     /**
-     * Creates a new `Command` client.
-     */
-    public Command() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Command` client using the given API client.
-     */
-    public Command(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Command(ClientLease lease) {
-        super(new CommandAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Command` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Command` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Command;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Command` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static CommandAPI api() {
+        return new CommandAPI(configuration());
+    }
 }

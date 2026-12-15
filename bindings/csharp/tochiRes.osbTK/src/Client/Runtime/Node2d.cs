@@ -9,28 +9,14 @@ using Node2dBase = global::tochiRes.osbTK.Client.Base.Runtime.Node2d;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Node2d` client.
+/// The abstract stateless OsbClient `Node2d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Node2d : Node2dBase, IDisposable
+public abstract class Node2d : Node2dBase
 {
-    /// <summary>
-    /// Creates a new `Node2d` client.
-    /// </summary>
-    public Node2d(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Node2d(ClientLease lease)
-        : base(new Node2dAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Node2d` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Node2d;
-
-
+    /// <summary>The generated `Node2d` API client bound to the stateless native bridge.</summary>
+    protected static new Node2dAPI Api =>
+        new Node2dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

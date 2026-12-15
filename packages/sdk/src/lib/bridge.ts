@@ -68,6 +68,18 @@ export function nativeConfiguration(): Configuration {
   return new Configuration({ fetchApi: nativeFetch() });
 }
 
+let sharedStatelessConfiguration: Configuration | undefined;
+
+/**
+ * The shared `Configuration` wired to the superset SDK's stateless native
+ * bridge. Generated stateless clients resolve their protected static
+ * `configuration` and `api` members through this dynamic getter.
+ */
+export function statelessConfiguration(): Configuration {
+  sharedStatelessConfiguration ??= nativeConfiguration();
+  return sharedStatelessConfiguration;
+}
+
 /** A `Configuration` whose transport is a live runtime handle's bridge. */
 export function runtimeConfiguration(handle: { exec(request: unknown): unknown }): Configuration {
   return new Configuration({ fetchApi: runtimeFetch(handle) });

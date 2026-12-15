@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { WorldAPI } from '../../../api/WorldAPI';
 import type { ActiveItemResult } from '../../../models/ActiveItemResult';
 import type { BakeOptionsInput } from '../../../models/BakeOptionsInput';
@@ -18,23 +17,17 @@ import type { WorldAddCameraOptions, WorldAddSceneOptions, WorldAddTimelineOptio
 import { isWorldAddCameraOptions, isWorldAddSceneOptions, isWorldAddTimelineOptions, isWorldCreateOptions, isWorldDistanceOptions, isWorldGenerateOptions, isWorldOptions, isWorldTimeOptions } from '../../options';
 
 /**
- * The abstract osbClient `World` base client.
+ * The stateless osbClient `World` base client.
  */
-export abstract class World implements Disposable {
-    /** Creates a new `World` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: WorldAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class World {
+    /** The stateless native bridge configuration resolved by the `World` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `World` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `World` API client bound to the stateless native bridge. */
+    protected static get api(): WorldAPI {
+        throw new Error('osbClient `World` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -44,7 +37,7 @@ export abstract class World implements Disposable {
      *
      * @returns The active world camera selection
      */
-    async activeCamera(world: WorldInput): Promise<ActiveItemResult>;
+    static async activeCamera(world: WorldInput): Promise<ActiveItemResult>;
     /**
      * Select the active world camera: the active-command camera with the largest index.
      *
@@ -53,7 +46,7 @@ export abstract class World implements Disposable {
      *
      * @returns The active world camera selection
      */
-    async activeCamera(world: WorldInput, time: number | null): Promise<ActiveItemResult>;
+    static async activeCamera(world: WorldInput, time: number | null): Promise<ActiveItemResult>;
     /**
      * Select the active world camera: the active-command camera with the largest index.
      *
@@ -61,7 +54,7 @@ export abstract class World implements Disposable {
      *
      * @returns The active world camera selection
      */
-    async activeCamera(options: WorldTimeOptions): Promise<ActiveItemResult>;
+    static async activeCamera(options: WorldTimeOptions): Promise<ActiveItemResult>;
     /**
      * Select the active world camera: the active-command camera with the largest index.
      *
@@ -69,7 +62,7 @@ export abstract class World implements Disposable {
      *
      * @returns The active world camera selection
      */
-    async activeCamera(optionsOrWorld?: WorldTimeOptions | WorldInput, time?: number | null): Promise<ActiveItemResult> {
+    static async activeCamera(optionsOrWorld?: WorldTimeOptions | WorldInput, time?: number | null): Promise<ActiveItemResult> {
         const options: WorldTimeOptions = isWorldTimeOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld, time: time } as WorldTimeOptions);
@@ -83,7 +76,7 @@ export abstract class World implements Disposable {
      *
      * @returns The active world scene selection
      */
-    async activeScene(world: WorldInput): Promise<ActiveItemResult>;
+    static async activeScene(world: WorldInput): Promise<ActiveItemResult>;
     /**
      * Select the active world scene: the active-command scene with the largest index.
      *
@@ -92,7 +85,7 @@ export abstract class World implements Disposable {
      *
      * @returns The active world scene selection
      */
-    async activeScene(world: WorldInput, time: number | null): Promise<ActiveItemResult>;
+    static async activeScene(world: WorldInput, time: number | null): Promise<ActiveItemResult>;
     /**
      * Select the active world scene: the active-command scene with the largest index.
      *
@@ -100,7 +93,7 @@ export abstract class World implements Disposable {
      *
      * @returns The active world scene selection
      */
-    async activeScene(options: WorldTimeOptions): Promise<ActiveItemResult>;
+    static async activeScene(options: WorldTimeOptions): Promise<ActiveItemResult>;
     /**
      * Select the active world scene: the active-command scene with the largest index.
      *
@@ -108,7 +101,7 @@ export abstract class World implements Disposable {
      *
      * @returns The active world scene selection
      */
-    async activeScene(optionsOrWorld?: WorldTimeOptions | WorldInput, time?: number | null): Promise<ActiveItemResult> {
+    static async activeScene(optionsOrWorld?: WorldTimeOptions | WorldInput, time?: number | null): Promise<ActiveItemResult> {
         const options: WorldTimeOptions = isWorldTimeOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld, time: time } as WorldTimeOptions);
@@ -122,7 +115,7 @@ export abstract class World implements Disposable {
      *
      * @returns The active world timeline selection
      */
-    async activeTimeline(world: WorldInput): Promise<ActiveItemResult>;
+    static async activeTimeline(world: WorldInput): Promise<ActiveItemResult>;
     /**
      * Select the active world timeline: the active-command timeline with the largest index.
      *
@@ -131,7 +124,7 @@ export abstract class World implements Disposable {
      *
      * @returns The active world timeline selection
      */
-    async activeTimeline(world: WorldInput, time: number | null): Promise<ActiveItemResult>;
+    static async activeTimeline(world: WorldInput, time: number | null): Promise<ActiveItemResult>;
     /**
      * Select the active world timeline: the active-command timeline with the largest index.
      *
@@ -139,7 +132,7 @@ export abstract class World implements Disposable {
      *
      * @returns The active world timeline selection
      */
-    async activeTimeline(options: WorldTimeOptions): Promise<ActiveItemResult>;
+    static async activeTimeline(options: WorldTimeOptions): Promise<ActiveItemResult>;
     /**
      * Select the active world timeline: the active-command timeline with the largest index.
      *
@@ -147,7 +140,7 @@ export abstract class World implements Disposable {
      *
      * @returns The active world timeline selection
      */
-    async activeTimeline(optionsOrWorld?: WorldTimeOptions | WorldInput, time?: number | null): Promise<ActiveItemResult> {
+    static async activeTimeline(optionsOrWorld?: WorldTimeOptions | WorldInput, time?: number | null): Promise<ActiveItemResult> {
         const options: WorldTimeOptions = isWorldTimeOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld, time: time } as WorldTimeOptions);
@@ -162,7 +155,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world with the camera added
      */
-    async addCamera(camera: SceneCameraValue, world: WorldInput): Promise<WorldInput>;
+    static async addCamera(camera: SceneCameraValue, world: WorldInput): Promise<WorldInput>;
     /**
      * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
      *
@@ -170,7 +163,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world with the camera added
      */
-    async addCamera(options: WorldAddCameraOptions): Promise<WorldInput>;
+    static async addCamera(options: WorldAddCameraOptions): Promise<WorldInput>;
     /**
      * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
      *
@@ -178,7 +171,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world with the camera added
      */
-    async addCamera(optionsOrCamera?: WorldAddCameraOptions | SceneCameraValue, world?: WorldInput): Promise<WorldInput> {
+    static async addCamera(optionsOrCamera?: WorldAddCameraOptions | SceneCameraValue, world?: WorldInput): Promise<WorldInput> {
         const options: WorldAddCameraOptions = isWorldAddCameraOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, world: world } as WorldAddCameraOptions);
@@ -193,7 +186,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world with the scene added
      */
-    async addScene(scene: SceneInput, world: WorldInput): Promise<WorldInput>;
+    static async addScene(scene: SceneInput, world: WorldInput): Promise<WorldInput>;
     /**
      * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
      *
@@ -201,7 +194,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world with the scene added
      */
-    async addScene(options: WorldAddSceneOptions): Promise<WorldInput>;
+    static async addScene(options: WorldAddSceneOptions): Promise<WorldInput>;
     /**
      * Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
      *
@@ -209,7 +202,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world with the scene added
      */
-    async addScene(optionsOrScene?: WorldAddSceneOptions | SceneInput, world?: WorldInput): Promise<WorldInput> {
+    static async addScene(optionsOrScene?: WorldAddSceneOptions | SceneInput, world?: WorldInput): Promise<WorldInput> {
         const options: WorldAddSceneOptions = isWorldAddSceneOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene, world: world } as WorldAddSceneOptions);
@@ -224,7 +217,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world with the timeline added
      */
-    async addTimeline(timeline: TimelineContextInput, world: WorldInput): Promise<WorldInput>;
+    static async addTimeline(timeline: TimelineContextInput, world: WorldInput): Promise<WorldInput>;
     /**
      * Add a timeline context to a world; timelines may only belong to worlds and scenes.
      *
@@ -232,7 +225,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world with the timeline added
      */
-    async addTimeline(options: WorldAddTimelineOptions): Promise<WorldInput>;
+    static async addTimeline(options: WorldAddTimelineOptions): Promise<WorldInput>;
     /**
      * Add a timeline context to a world; timelines may only belong to worlds and scenes.
      *
@@ -240,7 +233,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world with the timeline added
      */
-    async addTimeline(optionsOrTimeline?: WorldAddTimelineOptions | TimelineContextInput, world?: WorldInput): Promise<WorldInput> {
+    static async addTimeline(optionsOrTimeline?: WorldAddTimelineOptions | TimelineContextInput, world?: WorldInput): Promise<WorldInput> {
         const options: WorldAddTimelineOptions = isWorldAddTimelineOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline, world: world } as WorldAddTimelineOptions);
@@ -252,7 +245,7 @@ export abstract class World implements Disposable {
      *
      * @returns The new world value
      */
-    async create(): Promise<WorldInput>;
+    static async create(): Promise<WorldInput>;
     /**
      * Create an empty world value with its default 10x-50x scene-space configuration.
      *
@@ -260,7 +253,7 @@ export abstract class World implements Disposable {
      *
      * @returns The new world value
      */
-    async create(kind: SceneKind | null): Promise<WorldInput>;
+    static async create(kind: SceneKind | null): Promise<WorldInput>;
     /**
      * Create an empty world value with its default 10x-50x scene-space configuration.
      *
@@ -269,7 +262,7 @@ export abstract class World implements Disposable {
      *
      * @returns The new world value
      */
-    async create(kind: SceneKind | null, name: string | null): Promise<WorldInput>;
+    static async create(kind: SceneKind | null, name: string | null): Promise<WorldInput>;
     /**
      * Create an empty world value with its default 10x-50x scene-space configuration.
      *
@@ -279,7 +272,7 @@ export abstract class World implements Disposable {
      *
      * @returns The new world value
      */
-    async create(kind: SceneKind | null, name: string | null, space: WorldSpaceInput | null): Promise<WorldInput>;
+    static async create(kind: SceneKind | null, name: string | null, space: WorldSpaceInput | null): Promise<WorldInput>;
     /**
      * Create an empty world value with its default 10x-50x scene-space configuration.
      *
@@ -287,7 +280,7 @@ export abstract class World implements Disposable {
      *
      * @returns The new world value
      */
-    async create(options: WorldCreateOptions): Promise<WorldInput>;
+    static async create(options: WorldCreateOptions): Promise<WorldInput>;
     /**
      * Create an empty world value with its default 10x-50x scene-space configuration.
      *
@@ -295,7 +288,7 @@ export abstract class World implements Disposable {
      *
      * @returns The new world value
      */
-    async create(optionsOrKind?: WorldCreateOptions | SceneKind | null, name?: string | null, space?: WorldSpaceInput | null): Promise<WorldInput> {
+    static async create(optionsOrKind?: WorldCreateOptions | SceneKind | null, name?: string | null, space?: WorldSpaceInput | null): Promise<WorldInput> {
         const options: WorldCreateOptions = isWorldCreateOptions(optionsOrKind)
             ? optionsOrKind
             : ({ kind: optionsOrKind, name: name, space: space } as WorldCreateOptions);
@@ -310,7 +303,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world-space DOF sample
      */
-    async dofAt(distance: number, world: WorldInput): Promise<WorldDofResult>;
+    static async dofAt(distance: number, world: WorldInput): Promise<WorldDofResult>;
     /**
      * Sample world-space depth-of-field opacity and blur for a camera distance.
      *
@@ -318,7 +311,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world-space DOF sample
      */
-    async dofAt(options: WorldDistanceOptions): Promise<WorldDofResult>;
+    static async dofAt(options: WorldDistanceOptions): Promise<WorldDofResult>;
     /**
      * Sample world-space depth-of-field opacity and blur for a camera distance.
      *
@@ -326,7 +319,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world-space DOF sample
      */
-    async dofAt(optionsOrDistance?: WorldDistanceOptions | number, world?: WorldInput): Promise<WorldDofResult> {
+    static async dofAt(optionsOrDistance?: WorldDistanceOptions | number, world?: WorldInput): Promise<WorldDofResult> {
         const options: WorldDistanceOptions = isWorldDistanceOptions(optionsOrDistance)
             ? optionsOrDistance
             : ({ distance: optionsOrDistance, world: world } as WorldDistanceOptions);
@@ -340,7 +333,7 @@ export abstract class World implements Disposable {
      *
      * @returns The baked storyboard model
      */
-    async generate(world: WorldInput): Promise<Storyboard>;
+    static async generate(world: WorldInput): Promise<Storyboard>;
     /**
      * Bake a world's active scenes and cameras through its world space into a storyboard model.
      *
@@ -349,7 +342,7 @@ export abstract class World implements Disposable {
      *
      * @returns The baked storyboard model
      */
-    async generate(world: WorldInput, options: BakeOptionsInput): Promise<Storyboard>;
+    static async generate(world: WorldInput, options: BakeOptionsInput): Promise<Storyboard>;
     /**
      * Bake a world's active scenes and cameras through its world space into a storyboard model.
      *
@@ -357,7 +350,7 @@ export abstract class World implements Disposable {
      *
      * @returns The baked storyboard model
      */
-    async generate(options: WorldGenerateOptions): Promise<Storyboard>;
+    static async generate(options: WorldGenerateOptions): Promise<Storyboard>;
     /**
      * Bake a world's active scenes and cameras through its world space into a storyboard model.
      *
@@ -365,7 +358,7 @@ export abstract class World implements Disposable {
      *
      * @returns The baked storyboard model
      */
-    async generate(optionsOrWorld?: WorldGenerateOptions | WorldInput, optionsValue?: BakeOptionsInput): Promise<Storyboard> {
+    static async generate(optionsOrWorld?: WorldGenerateOptions | WorldInput, optionsValue?: BakeOptionsInput): Promise<Storyboard> {
         const options: WorldGenerateOptions = isWorldGenerateOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld, options: optionsValue } as WorldGenerateOptions);
@@ -380,7 +373,7 @@ export abstract class World implements Disposable {
      *
      * @returns The selected LOD level and detail scale
      */
-    async lodAt(distance: number, world: WorldInput): Promise<LodSampleResult>;
+    static async lodAt(distance: number, world: WorldInput): Promise<LodSampleResult>;
     /**
      * Select the world-space LOD level for a distance in world units.
      *
@@ -388,7 +381,7 @@ export abstract class World implements Disposable {
      *
      * @returns The selected LOD level and detail scale
      */
-    async lodAt(options: WorldDistanceOptions): Promise<LodSampleResult>;
+    static async lodAt(options: WorldDistanceOptions): Promise<LodSampleResult>;
     /**
      * Select the world-space LOD level for a distance in world units.
      *
@@ -396,7 +389,7 @@ export abstract class World implements Disposable {
      *
      * @returns The selected LOD level and detail scale
      */
-    async lodAt(optionsOrDistance?: WorldDistanceOptions | number, world?: WorldInput): Promise<LodSampleResult> {
+    static async lodAt(optionsOrDistance?: WorldDistanceOptions | number, world?: WorldInput): Promise<LodSampleResult> {
         const options: WorldDistanceOptions = isWorldDistanceOptions(optionsOrDistance)
             ? optionsOrDistance
             : ({ distance: optionsOrDistance, world: world } as WorldDistanceOptions);
@@ -410,7 +403,7 @@ export abstract class World implements Disposable {
      *
      * @returns The resolved world space
      */
-    async space(world: WorldInput): Promise<WorldSpaceResult>;
+    static async space(world: WorldInput): Promise<WorldSpaceResult>;
     /**
      * Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
      *
@@ -418,7 +411,7 @@ export abstract class World implements Disposable {
      *
      * @returns The resolved world space
      */
-    async space(options: WorldOptions): Promise<WorldSpaceResult>;
+    static async space(options: WorldOptions): Promise<WorldSpaceResult>;
     /**
      * Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
      *
@@ -426,7 +419,7 @@ export abstract class World implements Disposable {
      *
      * @returns The resolved world space
      */
-    async space(optionsOrWorld?: WorldOptions | WorldInput): Promise<WorldSpaceResult> {
+    static async space(optionsOrWorld?: WorldOptions | WorldInput): Promise<WorldSpaceResult> {
         const options: WorldOptions = isWorldOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld } as WorldOptions);
@@ -440,7 +433,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world's keyframed span
      */
-    async timeRange(world: WorldInput): Promise<TimeRangeResult>;
+    static async timeRange(world: WorldInput): Promise<TimeRangeResult>;
     /**
      * Return the keyframed time span across a world's scenes, cameras and timelines.
      *
@@ -448,7 +441,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world's keyframed span
      */
-    async timeRange(options: WorldOptions): Promise<TimeRangeResult>;
+    static async timeRange(options: WorldOptions): Promise<TimeRangeResult>;
     /**
      * Return the keyframed time span across a world's scenes, cameras and timelines.
      *
@@ -456,7 +449,7 @@ export abstract class World implements Disposable {
      *
      * @returns The world's keyframed span
      */
-    async timeRange(optionsOrWorld?: WorldOptions | WorldInput): Promise<TimeRangeResult> {
+    static async timeRange(optionsOrWorld?: WorldOptions | WorldInput): Promise<TimeRangeResult> {
         const options: WorldOptions = isWorldOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld } as WorldOptions);

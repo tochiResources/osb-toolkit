@@ -32,24 +32,24 @@ int main() {
             background.a = 0;
             render.background = background;
             render.supersample = 2;
-            const osbtk::sdk::Json rendered = client.image_gen.render_shapes(render);
+            const osbtk::sdk::Json rendered = osbtk::osb_client::ImageGen::render_shapes(render);
 
             osbtk::osb_client::ImageProcessOptions process;
             process.path = shape_output;
             process.output = processed_path;
             process.options.grayscale = true;
-            const osbtk::sdk::Json processed = client.image.process(process);
+            const osbtk::sdk::Json processed = osbtk::osb_client::Image::process(process);
 
             osbtk::osb_client::PathOptions info_path;
             info_path.path = processed_path;
-            const osbtk::sdk::Json info = client.image.info(info_path);
+            const osbtk::sdk::Json info = osbtk::osb_client::Image::info(info_path);
 
             osbtk::osb_client::AtlasOptions atlas;
             atlas.max_width = 64;
             atlas.output = temp.file("atlas.png");
             atlas.paths = {shape_output, processed_path};
             atlas.padding = 1;
-            const osbtk::sdk::Json packed = client.image_gen.pack_atlas(atlas);
+            const osbtk::sdk::Json packed = osbtk::osb_client::ImageGen::pack_atlas(atlas);
 
             std::string summary = "{\"rendered\":" +
                 osbtk::sdk::detail::number(rendered.at("width").number()) +

@@ -9,28 +9,14 @@ using Mesh2dBase = global::tochiRes.osbTK.Client.Base.Runtime.Mesh2d;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Mesh2d` client.
+/// The abstract stateless OsbClient `Mesh2d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Mesh2d : Mesh2dBase, IDisposable
+public abstract class Mesh2d : Mesh2dBase
 {
-    /// <summary>
-    /// Creates a new `Mesh2d` client.
-    /// </summary>
-    public Mesh2d(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Mesh2d(ClientLease lease)
-        : base(new Mesh2dAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Mesh2d` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Mesh2d;
-
-
+    /// <summary>The generated `Mesh2d` API client bound to the stateless native bridge.</summary>
+    protected static new Mesh2dAPI Api =>
+        new Mesh2dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

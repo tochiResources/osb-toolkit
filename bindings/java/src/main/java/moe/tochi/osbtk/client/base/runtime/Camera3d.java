@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.runtime;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Camera3dAPI;
 import moe.tochi.osbtk.model.Camera3dCreateRequest;
 import moe.tochi.osbtk.model.Camera3dInput;
@@ -23,59 +24,25 @@ import moe.tochi.osbtk.client.Camera3dToScreenSpaceOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Camera3d` base client.
+ * The stateless OsbClient `Camera3d` base client.
  */
-public abstract class Camera3d implements AutoCloseable {
-    private final Camera3dAPI api;
-
+public class Camera3d {
     /**
-     * Creates a Camera3d base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Camera3d API
+     * @return the stateless API client
      */
-    protected Camera3d(Camera3dAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Camera3d` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static Camera3dAPI api() {
+        return new Camera3dAPI(configuration());
     }
 
     /**
@@ -83,7 +50,7 @@ public abstract class Camera3d implements AutoCloseable {
      *
      * @return A new 3D camera value
      */
-    public moe.tochi.osbtk.model.Camera3dInput create() throws ApiException {
+    public static moe.tochi.osbtk.model.Camera3dInput create() throws ApiException {
         return create(Camera3dCreateOptions.builder().build());
     }
 
@@ -94,7 +61,7 @@ public abstract class Camera3d implements AutoCloseable {
      *
      * @return A new 3D camera value
      */
-    public moe.tochi.osbtk.model.Camera3dInput create(Camera3dKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.Camera3dInput create(Camera3dKind kind) throws ApiException {
         return create(Camera3dCreateOptions.builder().kind(kind).build());
     }
 
@@ -105,8 +72,8 @@ public abstract class Camera3d implements AutoCloseable {
      *
      * @return A new 3D camera value
      */
-    public moe.tochi.osbtk.model.Camera3dInput create(Camera3dCreateOptions options) throws ApiException {
-        return api.create(new Camera3dCreateRequest()
+    public static moe.tochi.osbtk.model.Camera3dInput create(Camera3dCreateOptions options) throws ApiException {
+        return api().create(new Camera3dCreateRequest()
             .kind(options.kind));
     }
 
@@ -118,7 +85,7 @@ public abstract class Camera3d implements AutoCloseable {
      *
      * @return The linearized depth
      */
-    public double linearizeZ(Camera3dState camera, Double z) throws ApiException {
+    public static double linearizeZ(Camera3dState camera, Double z) throws ApiException {
         return linearizeZ(Camera3dLinearizeZOptions.builder().camera(camera).z(z).build());
     }
 
@@ -129,8 +96,8 @@ public abstract class Camera3d implements AutoCloseable {
      *
      * @return The linearized depth
      */
-    public double linearizeZ(Camera3dLinearizeZOptions options) throws ApiException {
-        return api.linearizeZ(new Camera3dLinearizeZRequest()
+    public static double linearizeZ(Camera3dLinearizeZOptions options) throws ApiException {
+        return api().linearizeZ(new Camera3dLinearizeZRequest()
             .camera(options.camera)
             .z(options.z)).getValue();
     }
@@ -143,7 +110,7 @@ public abstract class Camera3d implements AutoCloseable {
      *
      * @return The distance fade opacity
      */
-    public double opacityAt(Camera3dState camera, Double distance) throws ApiException {
+    public static double opacityAt(Camera3dState camera, Double distance) throws ApiException {
         return opacityAt(Camera3dOpacityAtOptions.builder().camera(camera).distance(distance).build());
     }
 
@@ -154,8 +121,8 @@ public abstract class Camera3d implements AutoCloseable {
      *
      * @return The distance fade opacity
      */
-    public double opacityAt(Camera3dOpacityAtOptions options) throws ApiException {
-        return api.opacityAt(new Camera3dOpacityAtRequest()
+    public static double opacityAt(Camera3dOpacityAtOptions options) throws ApiException {
+        return api().opacityAt(new Camera3dOpacityAtRequest()
             .camera(options.camera)
             .distance(options.distance)).getValue();
     }
@@ -168,7 +135,7 @@ public abstract class Camera3d implements AutoCloseable {
      *
      * @return The sampled 3D camera
      */
-    public moe.tochi.osbtk.model.Camera3dState stateAt(Camera3dInput camera, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.Camera3dState stateAt(Camera3dInput camera, Double time) throws ApiException {
         return stateAt(Camera3dStateOptions.builder().camera(camera).time(time).build());
     }
 
@@ -179,8 +146,8 @@ public abstract class Camera3d implements AutoCloseable {
      *
      * @return The sampled 3D camera
      */
-    public moe.tochi.osbtk.model.Camera3dState stateAt(Camera3dStateOptions options) throws ApiException {
-        return api.stateAt(new Camera3dStateRequest()
+    public static moe.tochi.osbtk.model.Camera3dState stateAt(Camera3dStateOptions options) throws ApiException {
+        return api().stateAt(new Camera3dStateRequest()
             .camera(options.camera)
             .time(options.time));
     }
@@ -194,7 +161,7 @@ public abstract class Camera3d implements AutoCloseable {
      *
      * @return The projected screen-space point `(x, y, depth, w)`
      */
-    public moe.tochi.osbtk.model.Vector4 toScreenSpace(Camera3dState camera, Vector3 point, Matrix4 transform) throws ApiException {
+    public static moe.tochi.osbtk.model.Vector4 toScreenSpace(Camera3dState camera, Vector3 point, Matrix4 transform) throws ApiException {
         return toScreenSpace(Camera3dToScreenSpaceOptions.builder().camera(camera).point(point).transform(transform).build());
     }
 
@@ -205,8 +172,8 @@ public abstract class Camera3d implements AutoCloseable {
      *
      * @return The projected screen-space point `(x, y, depth, w)`
      */
-    public moe.tochi.osbtk.model.Vector4 toScreenSpace(Camera3dToScreenSpaceOptions options) throws ApiException {
-        return api.toScreenSpace(new Camera3dToScreenSpaceRequest()
+    public static moe.tochi.osbtk.model.Vector4 toScreenSpace(Camera3dToScreenSpaceOptions options) throws ApiException {
+        return api().toScreenSpace(new Camera3dToScreenSpaceRequest()
             .camera(options.camera)
             .point(options.point)
             .transform(options.transform));

@@ -8,33 +8,16 @@ import moe.tochi.osbtk.api.GroupAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Group` client.
+ * The abstract OsbClient `Group` client. Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
  */
-public class Group extends moe.tochi.osbtk.client.base.runtime.Group implements AutoCloseable {
-    /**
-     * Creates a new `Group` client bound to a live native runtime.
-     */
-    public Group() {
-        this(ClientSessions.runtime(null, 640.0, 480.0), 0);
-    }
-
-    /**
-     * Creates a new `Group` client using the given API client.
-     */
-    public Group(ApiClient apiClient) {
-        this(ClientSessions.runtime(apiClient, 640.0, 480.0), 0);
-    }
-
-    /**
-     * Creates a new `Group` client bound to a handle.
-     */
-    public Group(ApiClient apiClient, int handle) {
-        this(ClientSessions.runtime(apiClient, 640.0, 480.0), handle);
-    }
-
-    private Group(ClientLease lease, int handle) {
+public abstract class Group extends moe.tochi.osbtk.client.base.runtime.Group implements AutoCloseable {
+    Group(ClientLease lease, int handle) {
         super(new GroupAPI(lease.apiClient()), handle);
         initializeClient(lease);
+    }
+
+    static Group createClient(ApiClient apiClient, int handle) {
+        return new GroupImpl(ClientSessions.runtime(apiClient, 640.0, 480.0), handle);
     }
 
     /**
@@ -56,7 +39,7 @@ public class Group extends moe.tochi.osbtk.client.base.runtime.Group implements 
      */
     @Override
     protected Sprite createSpriteClient(int layer, int sprite) {
-        return new Sprite(clientConfiguration, layer, sprite);
+        return Sprite.createClient(clientConfiguration, layer, sprite);
     }
 
     /**
@@ -68,7 +51,7 @@ public class Group extends moe.tochi.osbtk.client.base.runtime.Group implements 
      */
     @Override
     protected Animation createAnimationClient(int layer, int sprite) {
-        return new Animation(clientConfiguration, layer, sprite);
+        return Animation.createClient(clientConfiguration, layer, sprite);
     }
 
     /**
@@ -80,7 +63,7 @@ public class Group extends moe.tochi.osbtk.client.base.runtime.Group implements 
      */
     @Override
     protected Sample createSampleClient(int layer, int sample) {
-        return new Sample(clientConfiguration, layer, sample);
+        return Sample.createClient(clientConfiguration, layer, sample);
     }
 
     /**
@@ -91,7 +74,13 @@ public class Group extends moe.tochi.osbtk.client.base.runtime.Group implements 
      */
     @Override
     protected Group createGroupClient(int handle) {
-        return new Group(clientConfiguration, handle);
+        return Group.createClient(clientConfiguration, handle);
     }
 
+}
+
+class GroupImpl extends Group {
+    GroupImpl(ClientLease lease, int handle) {
+        super(lease, handle);
+    }
 }

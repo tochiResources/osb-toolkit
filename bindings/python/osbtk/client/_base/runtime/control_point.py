@@ -1,57 +1,29 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.control_point_api import ControlPointAPI
 from ....models.control_point import ControlPoint
 from ....models.control_point_value_request import ControlPointValueRequest
-from ....client_support import Disposable
 from ...options import ControlPointValueOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class ControlPoint(Disposable, ABC):
-    """The osb_client `ControlPoint` abstract base client."""
+class ControlPoint:
+    """The stateless osb_client `ControlPoint` base client."""
 
-    def __init__(self, api: ControlPointAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `ControlPoint` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "ControlPoint":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> ControlPointAPI:
+        """Returns the generated `ControlPoint` API bound to the stateless native bridge."""
+        return ControlPointAPI(cls._configuration())
 
     @overload
-    def bpm(self, controlPoint: ControlPoint) -> float:
+    @classmethod
+    def bpm(cls, controlPoint: ControlPoint) -> float:
         """Return the control point's effective beats per minute.
 
         Args:
@@ -63,7 +35,8 @@ class ControlPoint(Disposable, ABC):
         ...
 
     @overload
-    def bpm(self, options: ControlPointValueOptions) -> float:
+    @classmethod
+    def bpm(cls, options: ControlPointValueOptions) -> float:
         """Return the control point's effective beats per minute.
 
         Args:
@@ -74,17 +47,19 @@ class ControlPoint(Disposable, ABC):
         """
         ...
 
-    def bpm(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def bpm(cls, *args: object, **kwargs: object) -> float:
         """Return the control point's effective beats per minute.
 
         Returns:
             The BPM for the control point
         """
         options = args[0] if args and isinstance(args[0], ControlPointValueOptions) else ControlPointValueOptions(*args, **kwargs)
-        return self._api.bpm(ControlPointValueRequest(**to_kwargs(options))).value
+        return cls._api().bpm(ControlPointValueRequest(**to_kwargs(options))).value
 
     @overload
-    def is_inherited(self, controlPoint: ControlPoint) -> bool:
+    @classmethod
+    def is_inherited(cls, controlPoint: ControlPoint) -> bool:
         """Return whether the control point is inherited rather than a red timing point.
 
         Args:
@@ -96,7 +71,8 @@ class ControlPoint(Disposable, ABC):
         ...
 
     @overload
-    def is_inherited(self, options: ControlPointValueOptions) -> bool:
+    @classmethod
+    def is_inherited(cls, options: ControlPointValueOptions) -> bool:
         """Return whether the control point is inherited rather than a red timing point.
 
         Args:
@@ -107,11 +83,12 @@ class ControlPoint(Disposable, ABC):
         """
         ...
 
-    def is_inherited(self, *args: object, **kwargs: object) -> bool:
+    @classmethod
+    def is_inherited(cls, *args: object, **kwargs: object) -> bool:
         """Return whether the control point is inherited rather than a red timing point.
 
         Returns:
             Whether the control point is inherited
         """
         options = args[0] if args and isinstance(args[0], ControlPointValueOptions) else ControlPointValueOptions(*args, **kwargs)
-        return self._api.is_inherited(ControlPointValueRequest(**to_kwargs(options))).value
+        return cls._api().is_inherited(ControlPointValueRequest(**to_kwargs(options))).value

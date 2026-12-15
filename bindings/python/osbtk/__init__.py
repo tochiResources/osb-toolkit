@@ -72,21 +72,21 @@ class _Osb:
     storyboarding3d = Storyboarding3d
     helpers = Helpers
 
-    core = Core(STATELESS)
-    curve = Curve(STATELESS)
-    parsing = Parsing(STATELESS)
-    audio = Audio(STATELESS)
-    diagnostics = Diagnostics(STATELESS)
-    optimize = Optimize(STATELESS)
-    image = Image(STATELESS)
-    image_gen = ImageGen(STATELESS)
-    media = Media(STATELESS)
-    scene2d = Scene2d(STATELESS)
-    generator = Generator(STATELESS)
-    line2d = Line2d(STATELESS)
-    triangle2d = Triangle2d(STATELESS)
-    mesh2d = Mesh2d(STATELESS)
-    scene3d = Scene3d(STATELESS)
+    core = Core
+    curve = Curve
+    parsing = Parsing
+    diagnostics = Diagnostics
+    optimize = Optimize
+    image = Image
+    image_gen = ImageGen
+    media = Media
+    scene2d = Scene2d
+    line2d = Line2d
+    triangle2d = Triangle2d
+    mesh2d = Mesh2d
+    scene3d = Scene3d
+    generator = Generator(api_client=STATELESS)
+    audio = generator.create_audio()
 
     def version(self) -> str:
         return version()

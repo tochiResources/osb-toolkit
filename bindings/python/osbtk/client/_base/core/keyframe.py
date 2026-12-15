@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.keyframe_api import KeyframeAPI
 from ....models.channel2d import Channel2d
 from ....models.easing import Easing
@@ -27,53 +25,27 @@ from ....models.keyframe_transform_value import KeyframeTransformValue
 from ....models.storyboard_command import StoryboardCommand
 from ....models.storyboard_command_kind import StoryboardCommandKind
 from ....models.vector3 import Vector3
-from ....client_support import Disposable
 from ...options import HelperOptions, KeyframeAlignKeyframesOptions, KeyframeEaseKeyframesOptions, KeyframeFlattenOptions, KeyframeLoopKeyframesOptions, KeyframeMergeKeyframesOptions, KeyframeMirrorOptions, KeyframeOffsetKeyframesOptions, KeyframePulseOptions, KeyframeRandomizeOptions, KeyframeRepeatKeyframesOptions, KeyframeResampleKeyframesOptions, KeyframeReverseKeyframesOptions, KeyframeScaleKeyframesOptions, KeyframeScatterOptions, KeyframeSimplifyKeyframesOptions, KeyframeSmoothKeyframesOptions, KeyframeStaggerOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Keyframe(Disposable, ABC):
-    """The osb_client `Keyframe` abstract base client."""
+class Keyframe:
+    """The stateless osb_client `Keyframe` base client."""
 
-    def __init__(self, api: KeyframeAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Keyframe` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Keyframe":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> KeyframeAPI:
+        """Returns the generated `Keyframe` API bound to the stateless native bridge."""
+        return KeyframeAPI(cls._configuration())
 
     @overload
-    def align_keyframes(self) -> KeyframeTransformValue:
+    @classmethod
+    def align_keyframes(cls) -> KeyframeTransformValue:
         """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Returns:
@@ -82,7 +54,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def align_keyframes(self, beat: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def align_keyframes(cls, beat: Optional[float]) -> KeyframeTransformValue:
         """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
@@ -94,7 +67,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def align_keyframes(self, beat: Optional[float], channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def align_keyframes(cls, beat: Optional[float], channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
@@ -107,7 +81,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def align_keyframes(self, beat: Optional[float], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    @classmethod
+    def align_keyframes(cls, beat: Optional[float], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
@@ -121,7 +96,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def align_keyframes(self, beat: Optional[float], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    @classmethod
+    def align_keyframes(cls, beat: Optional[float], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
@@ -136,7 +112,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def align_keyframes(self, beat: Optional[float], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], offset: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def align_keyframes(cls, beat: Optional[float], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], offset: Optional[float]) -> KeyframeTransformValue:
         """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
@@ -152,7 +129,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def align_keyframes(self, beat: Optional[float], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], offset: Optional[float], subdivision: Optional[int]) -> KeyframeTransformValue:
+    @classmethod
+    def align_keyframes(cls, beat: Optional[float], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], offset: Optional[float], subdivision: Optional[int]) -> KeyframeTransformValue:
         """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
@@ -169,7 +147,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def align_keyframes(self, options: KeyframeAlignKeyframesOptions) -> KeyframeTransformValue:
+    @classmethod
+    def align_keyframes(cls, options: KeyframeAlignKeyframesOptions) -> KeyframeTransformValue:
         """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Args:
@@ -180,17 +159,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def align_keyframes(self, *args: object, **kwargs: object) -> KeyframeTransformValue:
+    @classmethod
+    def align_keyframes(cls, *args: object, **kwargs: object) -> KeyframeTransformValue:
         """Snap keyframe times to a beat grid with optional offset and subdivision.
 
         Returns:
             The aligned keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeAlignKeyframesOptions) else KeyframeAlignKeyframesOptions(*args, **kwargs)
-        return self._api.align_keyframes(KeyframeAlignKeyframesRequest(**to_kwargs(options))).value
+        return cls._api().align_keyframes(KeyframeAlignKeyframesRequest(**to_kwargs(options))).value
 
     @overload
-    def call(self, name: str) -> Any:
+    @classmethod
+    def call(cls, name: str) -> Any:
         """Dispatch a raw keyframe helper by name.
 
         Args:
@@ -202,7 +183,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def call(self, name: str, input: Optional[Any]) -> Any:
+    @classmethod
+    def call(cls, name: str, input: Optional[Any]) -> Any:
         """Dispatch a raw keyframe helper by name.
 
         Args:
@@ -215,7 +197,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def call(self, options: HelperOptions) -> Any:
+    @classmethod
+    def call(cls, options: HelperOptions) -> Any:
         """Dispatch a raw keyframe helper by name.
 
         Args:
@@ -226,17 +209,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def call(self, *args: object, **kwargs: object) -> Any:
+    @classmethod
+    def call(cls, *args: object, **kwargs: object) -> Any:
         """Dispatch a raw keyframe helper by name.
 
         Returns:
             The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return self._api.call(HelperRequest(**to_kwargs(options))).value
+        return cls._api().call(HelperRequest(**to_kwargs(options))).value
 
     @overload
-    def ease_keyframes(self, easing: Easing) -> KeyframeTransformValue:
+    @classmethod
+    def ease_keyframes(cls, easing: Easing) -> KeyframeTransformValue:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
@@ -248,7 +233,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def ease_keyframes(self, easing: Easing, channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def ease_keyframes(cls, easing: Easing, channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
@@ -261,7 +247,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def ease_keyframes(self, easing: Easing, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    @classmethod
+    def ease_keyframes(cls, easing: Easing, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
@@ -275,7 +262,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def ease_keyframes(self, easing: Easing, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    @classmethod
+    def ease_keyframes(cls, easing: Easing, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
@@ -290,7 +278,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def ease_keyframes(self, easing: Easing, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], samples: Optional[int]) -> KeyframeTransformValue:
+    @classmethod
+    def ease_keyframes(cls, easing: Easing, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], samples: Optional[int]) -> KeyframeTransformValue:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
@@ -306,7 +295,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def ease_keyframes(self, options: KeyframeEaseKeyframesOptions) -> KeyframeTransformValue:
+    @classmethod
+    def ease_keyframes(cls, options: KeyframeEaseKeyframesOptions) -> KeyframeTransformValue:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Args:
@@ -317,17 +307,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def ease_keyframes(self, *args: object, **kwargs: object) -> KeyframeTransformValue:
+    @classmethod
+    def ease_keyframes(cls, *args: object, **kwargs: object) -> KeyframeTransformValue:
         """Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 
         Returns:
             The re-eased keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeEaseKeyframesOptions) else KeyframeEaseKeyframesOptions(*args, **kwargs)
-        return self._api.ease_keyframes(KeyframeEaseKeyframesRequest(**to_kwargs(options))).value
+        return cls._api().ease_keyframes(KeyframeEaseKeyframesRequest(**to_kwargs(options))).value
 
     @overload
-    def flatten(self) -> KeyframeTransformValue:
+    @classmethod
+    def flatten(cls) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Returns:
@@ -336,7 +328,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def flatten(self, axis: Optional[str]) -> KeyframeTransformValue:
+    @classmethod
+    def flatten(cls, axis: Optional[str]) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
@@ -348,7 +341,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def flatten(self, axis: Optional[str], channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def flatten(cls, axis: Optional[str], channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
@@ -361,7 +355,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def flatten(self, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    @classmethod
+    def flatten(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
@@ -375,7 +370,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def flatten(self, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    @classmethod
+    def flatten(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
@@ -390,7 +386,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def flatten(self, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], mode: Optional[str]) -> KeyframeTransformValue:
+    @classmethod
+    def flatten(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], mode: Optional[str]) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
@@ -406,7 +403,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def flatten(self, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], mode: Optional[str], value: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def flatten(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], mode: Optional[str], value: Optional[float]) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
@@ -423,7 +421,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def flatten(self, options: KeyframeFlattenOptions) -> KeyframeTransformValue:
+    @classmethod
+    def flatten(cls, options: KeyframeFlattenOptions) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Args:
@@ -434,17 +433,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def flatten(self, *args: object, **kwargs: object) -> KeyframeTransformValue:
+    @classmethod
+    def flatten(cls, *args: object, **kwargs: object) -> KeyframeTransformValue:
         """Collapse a keyframe channel to a constant value using the chosen mode.
 
         Returns:
             The flattened keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeFlattenOptions) else KeyframeFlattenOptions(*args, **kwargs)
-        return self._api.flatten(KeyframeFlattenRequest(**to_kwargs(options))).value
+        return cls._api().flatten(KeyframeFlattenRequest(**to_kwargs(options))).value
 
     @overload
-    def loop_keyframes(self) -> KeyframeTransformValue:
+    @classmethod
+    def loop_keyframes(cls) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Returns:
@@ -453,7 +454,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def loop_keyframes(self, channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def loop_keyframes(cls, channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
@@ -465,7 +467,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def loop_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    @classmethod
+    def loop_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
@@ -478,7 +481,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def loop_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> KeyframeTransformValue:
+    @classmethod
+    def loop_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
@@ -492,7 +496,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def loop_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def loop_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float]) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
@@ -507,7 +512,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def loop_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    @classmethod
+    def loop_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
@@ -523,7 +529,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def loop_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float], kind: Optional[StoryboardCommandKind], pingPong: Optional[bool]) -> KeyframeTransformValue:
+    @classmethod
+    def loop_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float], kind: Optional[StoryboardCommandKind], pingPong: Optional[bool]) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
@@ -540,7 +547,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def loop_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float], kind: Optional[StoryboardCommandKind], pingPong: Optional[bool], start: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def loop_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float], kind: Optional[StoryboardCommandKind], pingPong: Optional[bool], start: Optional[float]) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
@@ -558,7 +566,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def loop_keyframes(self, options: KeyframeLoopKeyframesOptions) -> KeyframeTransformValue:
+    @classmethod
+    def loop_keyframes(cls, options: KeyframeLoopKeyframesOptions) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Args:
@@ -569,17 +578,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def loop_keyframes(self, *args: object, **kwargs: object) -> KeyframeTransformValue:
+    @classmethod
+    def loop_keyframes(cls, *args: object, **kwargs: object) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times, optionally ping-ponging copies.
 
         Returns:
             The looped keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeLoopKeyframesOptions) else KeyframeLoopKeyframesOptions(*args, **kwargs)
-        return self._api.loop_keyframes(KeyframeLoopKeyframesRequest(**to_kwargs(options))).value
+        return cls._api().loop_keyframes(KeyframeLoopKeyframesRequest(**to_kwargs(options))).value
 
     @overload
-    def merge_keyframes(self, other: Channel2d) -> KeyframeTransformValue:
+    @classmethod
+    def merge_keyframes(cls, other: Channel2d) -> KeyframeTransformValue:
         """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
@@ -591,7 +602,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def merge_keyframes(self, other: Channel2d, amount: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def merge_keyframes(cls, other: Channel2d, amount: Optional[float]) -> KeyframeTransformValue:
         """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
@@ -604,7 +616,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def merge_keyframes(self, other: Channel2d, amount: Optional[float], channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def merge_keyframes(cls, other: Channel2d, amount: Optional[float], channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
@@ -618,7 +631,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def merge_keyframes(self, other: Channel2d, amount: Optional[float], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    @classmethod
+    def merge_keyframes(cls, other: Channel2d, amount: Optional[float], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
@@ -633,7 +647,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def merge_keyframes(self, other: Channel2d, amount: Optional[float], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    @classmethod
+    def merge_keyframes(cls, other: Channel2d, amount: Optional[float], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
@@ -649,7 +664,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def merge_keyframes(self, options: KeyframeMergeKeyframesOptions) -> KeyframeTransformValue:
+    @classmethod
+    def merge_keyframes(cls, options: KeyframeMergeKeyframesOptions) -> KeyframeTransformValue:
         """Blend a second keyframe channel into the first by the requested amount.
 
         Args:
@@ -660,17 +676,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def merge_keyframes(self, *args: object, **kwargs: object) -> KeyframeTransformValue:
+    @classmethod
+    def merge_keyframes(cls, *args: object, **kwargs: object) -> KeyframeTransformValue:
         """Blend a second keyframe channel into the first by the requested amount.
 
         Returns:
             The merged keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeMergeKeyframesOptions) else KeyframeMergeKeyframesOptions(*args, **kwargs)
-        return self._api.merge_keyframes(KeyframeMergeKeyframesRequest(**to_kwargs(options))).value
+        return cls._api().merge_keyframes(KeyframeMergeKeyframesRequest(**to_kwargs(options))).value
 
     @overload
-    def mirror(self) -> KeyframeTransformValue:
+    @classmethod
+    def mirror(cls) -> KeyframeTransformValue:
         """Reflect keyframe values about a pivot value.
 
         Returns:
@@ -679,7 +697,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def mirror(self, axis: Optional[str]) -> KeyframeTransformValue:
+    @classmethod
+    def mirror(cls, axis: Optional[str]) -> KeyframeTransformValue:
         """Reflect keyframe values about a pivot value.
 
         Args:
@@ -691,7 +710,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def mirror(self, axis: Optional[str], channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def mirror(cls, axis: Optional[str], channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Reflect keyframe values about a pivot value.
 
         Args:
@@ -704,7 +724,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def mirror(self, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    @classmethod
+    def mirror(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Reflect keyframe values about a pivot value.
 
         Args:
@@ -718,7 +739,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def mirror(self, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    @classmethod
+    def mirror(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Reflect keyframe values about a pivot value.
 
         Args:
@@ -733,7 +755,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def mirror(self, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], pivot: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def mirror(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], pivot: Optional[float]) -> KeyframeTransformValue:
         """Reflect keyframe values about a pivot value.
 
         Args:
@@ -749,7 +772,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def mirror(self, options: KeyframeMirrorOptions) -> KeyframeTransformValue:
+    @classmethod
+    def mirror(cls, options: KeyframeMirrorOptions) -> KeyframeTransformValue:
         """Reflect keyframe values about a pivot value.
 
         Args:
@@ -760,17 +784,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def mirror(self, *args: object, **kwargs: object) -> KeyframeTransformValue:
+    @classmethod
+    def mirror(cls, *args: object, **kwargs: object) -> KeyframeTransformValue:
         """Reflect keyframe values about a pivot value.
 
         Returns:
             The mirrored keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeMirrorOptions) else KeyframeMirrorOptions(*args, **kwargs)
-        return self._api.mirror(KeyframeMirrorRequest(**to_kwargs(options))).value
+        return cls._api().mirror(KeyframeMirrorRequest(**to_kwargs(options))).value
 
     @overload
-    def offset_keyframes(self) -> KeyframeTransformValue:
+    @classmethod
+    def offset_keyframes(cls) -> KeyframeTransformValue:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Returns:
@@ -779,7 +805,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def offset_keyframes(self, channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def offset_keyframes(cls, channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
@@ -791,7 +818,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def offset_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    @classmethod
+    def offset_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
@@ -804,7 +832,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def offset_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], delta: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def offset_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], delta: Optional[float]) -> KeyframeTransformValue:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
@@ -818,7 +847,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def offset_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], delta: Optional[float], deltaChannel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def offset_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], delta: Optional[float], deltaChannel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
@@ -833,7 +863,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def offset_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], delta: Optional[float], deltaChannel: Optional[Channel2d], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    @classmethod
+    def offset_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], delta: Optional[float], deltaChannel: Optional[Channel2d], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
@@ -849,7 +880,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def offset_keyframes(self, options: KeyframeOffsetKeyframesOptions) -> KeyframeTransformValue:
+    @classmethod
+    def offset_keyframes(cls, options: KeyframeOffsetKeyframesOptions) -> KeyframeTransformValue:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Args:
@@ -860,17 +892,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def offset_keyframes(self, *args: object, **kwargs: object) -> KeyframeTransformValue:
+    @classmethod
+    def offset_keyframes(cls, *args: object, **kwargs: object) -> KeyframeTransformValue:
         """Offset keyframe values by a scalar delta or a delta channel.
 
         Returns:
             The offset keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeOffsetKeyframesOptions) else KeyframeOffsetKeyframesOptions(*args, **kwargs)
-        return self._api.offset_keyframes(KeyframeOffsetKeyframesRequest(**to_kwargs(options))).value
+        return cls._api().offset_keyframes(KeyframeOffsetKeyframesRequest(**to_kwargs(options))).value
 
     @overload
-    def pulse(self) -> Channel2d:
+    @classmethod
+    def pulse(cls) -> Channel2d:
         """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Returns:
@@ -879,7 +913,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def pulse(self, amplitude: Optional[float]) -> Channel2d:
+    @classmethod
+    def pulse(cls, amplitude: Optional[float]) -> Channel2d:
         """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
@@ -891,7 +926,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def pulse(self, amplitude: Optional[float], base: Optional[float]) -> Channel2d:
+    @classmethod
+    def pulse(cls, amplitude: Optional[float], base: Optional[float]) -> Channel2d:
         """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
@@ -904,7 +940,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def pulse(self, amplitude: Optional[float], base: Optional[float], duration: Optional[float]) -> Channel2d:
+    @classmethod
+    def pulse(cls, amplitude: Optional[float], base: Optional[float], duration: Optional[float]) -> Channel2d:
         """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
@@ -918,7 +955,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def pulse(self, amplitude: Optional[float], base: Optional[float], duration: Optional[float], frequency: Optional[float]) -> Channel2d:
+    @classmethod
+    def pulse(cls, amplitude: Optional[float], base: Optional[float], duration: Optional[float], frequency: Optional[float]) -> Channel2d:
         """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
@@ -933,7 +971,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def pulse(self, amplitude: Optional[float], base: Optional[float], duration: Optional[float], frequency: Optional[float], phase: Optional[float]) -> Channel2d:
+    @classmethod
+    def pulse(cls, amplitude: Optional[float], base: Optional[float], duration: Optional[float], frequency: Optional[float], phase: Optional[float]) -> Channel2d:
         """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
@@ -949,7 +988,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def pulse(self, amplitude: Optional[float], base: Optional[float], duration: Optional[float], frequency: Optional[float], phase: Optional[float], step: Optional[float]) -> Channel2d:
+    @classmethod
+    def pulse(cls, amplitude: Optional[float], base: Optional[float], duration: Optional[float], frequency: Optional[float], phase: Optional[float], step: Optional[float]) -> Channel2d:
         """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
@@ -966,7 +1006,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def pulse(self, options: KeyframePulseOptions) -> Channel2d:
+    @classmethod
+    def pulse(cls, options: KeyframePulseOptions) -> Channel2d:
         """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Args:
@@ -977,17 +1018,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def pulse(self, *args: object, **kwargs: object) -> Channel2d:
+    @classmethod
+    def pulse(cls, *args: object, **kwargs: object) -> Channel2d:
         """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 
         Returns:
             The generated pulse channel
         """
         options = args[0] if args and isinstance(args[0], KeyframePulseOptions) else KeyframePulseOptions(*args, **kwargs)
-        return self._api.pulse(KeyframePulseRequest(**to_kwargs(options))).value
+        return cls._api().pulse(KeyframePulseRequest(**to_kwargs(options))).value
 
     @overload
-    def randomize(self) -> KeyframeTransformValue:
+    @classmethod
+    def randomize(cls) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Returns:
@@ -996,7 +1039,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def randomize(self, axis: Optional[str]) -> KeyframeTransformValue:
+    @classmethod
+    def randomize(cls, axis: Optional[str]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1008,7 +1052,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def randomize(self, axis: Optional[str], channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def randomize(cls, axis: Optional[str], channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1021,7 +1066,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def randomize(self, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    @classmethod
+    def randomize(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1035,7 +1081,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def randomize(self, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    @classmethod
+    def randomize(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1050,7 +1097,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def randomize(self, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def randomize(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1066,7 +1114,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def randomize(self, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def randomize(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1083,7 +1132,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def randomize(self, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], seed: Optional[int]) -> KeyframeTransformValue:
+    @classmethod
+    def randomize(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], seed: Optional[int]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1101,7 +1151,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def randomize(self, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], seed: Optional[int], step: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def randomize(cls, axis: Optional[str], channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], max: Optional[float], min: Optional[float], seed: Optional[int], step: Optional[float]) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1120,7 +1171,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def randomize(self, options: KeyframeRandomizeOptions) -> KeyframeTransformValue:
+    @classmethod
+    def randomize(cls, options: KeyframeRandomizeOptions) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Args:
@@ -1131,17 +1183,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def randomize(self, *args: object, **kwargs: object) -> KeyframeTransformValue:
+    @classmethod
+    def randomize(cls, *args: object, **kwargs: object) -> KeyframeTransformValue:
         """Add seeded jitter to keyframe values within the requested range and step.
 
         Returns:
             The randomized keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeRandomizeOptions) else KeyframeRandomizeOptions(*args, **kwargs)
-        return self._api.randomize(KeyframeRandomizeRequest(**to_kwargs(options))).value
+        return cls._api().randomize(KeyframeRandomizeRequest(**to_kwargs(options))).value
 
     @overload
-    def repeat_keyframes(self) -> KeyframeTransformValue:
+    @classmethod
+    def repeat_keyframes(cls) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times across a time span.
 
         Returns:
@@ -1150,7 +1204,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def repeat_keyframes(self, channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def repeat_keyframes(cls, channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
@@ -1162,7 +1217,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def repeat_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    @classmethod
+    def repeat_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
@@ -1175,7 +1231,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def repeat_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> KeyframeTransformValue:
+    @classmethod
+    def repeat_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
@@ -1189,7 +1246,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def repeat_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def repeat_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float]) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
@@ -1204,7 +1262,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def repeat_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    @classmethod
+    def repeat_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
@@ -1220,7 +1279,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def repeat_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float], kind: Optional[StoryboardCommandKind], pingPong: Optional[bool]) -> KeyframeTransformValue:
+    @classmethod
+    def repeat_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float], kind: Optional[StoryboardCommandKind], pingPong: Optional[bool]) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
@@ -1237,7 +1297,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def repeat_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float], kind: Optional[StoryboardCommandKind], pingPong: Optional[bool], start: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def repeat_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], end: Optional[float], kind: Optional[StoryboardCommandKind], pingPong: Optional[bool], start: Optional[float]) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
@@ -1255,7 +1316,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def repeat_keyframes(self, options: KeyframeRepeatKeyframesOptions) -> KeyframeTransformValue:
+    @classmethod
+    def repeat_keyframes(cls, options: KeyframeRepeatKeyframesOptions) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times across a time span.
 
         Args:
@@ -1266,17 +1328,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def repeat_keyframes(self, *args: object, **kwargs: object) -> KeyframeTransformValue:
+    @classmethod
+    def repeat_keyframes(cls, *args: object, **kwargs: object) -> KeyframeTransformValue:
         """Repeat a keyframe channel several times across a time span.
 
         Returns:
             The repeated keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeRepeatKeyframesOptions) else KeyframeRepeatKeyframesOptions(*args, **kwargs)
-        return self._api.repeat_keyframes(KeyframeRepeatKeyframesRequest(**to_kwargs(options))).value
+        return cls._api().repeat_keyframes(KeyframeRepeatKeyframesRequest(**to_kwargs(options))).value
 
     @overload
-    def resample_keyframes(self) -> KeyframeTransformValue:
+    @classmethod
+    def resample_keyframes(cls) -> KeyframeTransformValue:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Returns:
@@ -1285,7 +1349,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def resample_keyframes(self, channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def resample_keyframes(cls, channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
@@ -1297,7 +1362,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def resample_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    @classmethod
+    def resample_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
@@ -1310,7 +1376,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def resample_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> KeyframeTransformValue:
+    @classmethod
+    def resample_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int]) -> KeyframeTransformValue:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
@@ -1324,7 +1391,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def resample_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    @classmethod
+    def resample_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
@@ -1339,7 +1407,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def resample_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], kind: Optional[StoryboardCommandKind], step: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def resample_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], count: Optional[int], kind: Optional[StoryboardCommandKind], step: Optional[float]) -> KeyframeTransformValue:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
@@ -1355,7 +1424,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def resample_keyframes(self, options: KeyframeResampleKeyframesOptions) -> KeyframeTransformValue:
+    @classmethod
+    def resample_keyframes(cls, options: KeyframeResampleKeyframesOptions) -> KeyframeTransformValue:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Args:
@@ -1366,17 +1436,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def resample_keyframes(self, *args: object, **kwargs: object) -> KeyframeTransformValue:
+    @classmethod
+    def resample_keyframes(cls, *args: object, **kwargs: object) -> KeyframeTransformValue:
         """Resample a keyframe channel to a fixed time step or sample count.
 
         Returns:
             The resampled keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeResampleKeyframesOptions) else KeyframeResampleKeyframesOptions(*args, **kwargs)
-        return self._api.resample_keyframes(KeyframeResampleKeyframesRequest(**to_kwargs(options))).value
+        return cls._api().resample_keyframes(KeyframeResampleKeyframesRequest(**to_kwargs(options))).value
 
     @overload
-    def reverse_keyframes(self) -> KeyframeTransformValue:
+    @classmethod
+    def reverse_keyframes(cls) -> KeyframeTransformValue:
         """Reverse keyframe timing within a time range while preserving values.
 
         Returns:
@@ -1385,7 +1457,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def reverse_keyframes(self, channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def reverse_keyframes(cls, channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Reverse keyframe timing within a time range while preserving values.
 
         Args:
@@ -1397,7 +1470,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def reverse_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    @classmethod
+    def reverse_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Reverse keyframe timing within a time range while preserving values.
 
         Args:
@@ -1410,7 +1484,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def reverse_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], end: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def reverse_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], end: Optional[float]) -> KeyframeTransformValue:
         """Reverse keyframe timing within a time range while preserving values.
 
         Args:
@@ -1424,7 +1499,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def reverse_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], end: Optional[float], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    @classmethod
+    def reverse_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], end: Optional[float], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Reverse keyframe timing within a time range while preserving values.
 
         Args:
@@ -1439,7 +1515,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def reverse_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], end: Optional[float], kind: Optional[StoryboardCommandKind], start: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def reverse_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], end: Optional[float], kind: Optional[StoryboardCommandKind], start: Optional[float]) -> KeyframeTransformValue:
         """Reverse keyframe timing within a time range while preserving values.
 
         Args:
@@ -1455,7 +1532,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def reverse_keyframes(self, options: KeyframeReverseKeyframesOptions) -> KeyframeTransformValue:
+    @classmethod
+    def reverse_keyframes(cls, options: KeyframeReverseKeyframesOptions) -> KeyframeTransformValue:
         """Reverse keyframe timing within a time range while preserving values.
 
         Args:
@@ -1466,17 +1544,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def reverse_keyframes(self, *args: object, **kwargs: object) -> KeyframeTransformValue:
+    @classmethod
+    def reverse_keyframes(cls, *args: object, **kwargs: object) -> KeyframeTransformValue:
         """Reverse keyframe timing within a time range while preserving values.
 
         Returns:
             The reversed keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeReverseKeyframesOptions) else KeyframeReverseKeyframesOptions(*args, **kwargs)
-        return self._api.reverse_keyframes(KeyframeReverseKeyframesRequest(**to_kwargs(options))).value
+        return cls._api().reverse_keyframes(KeyframeReverseKeyframesRequest(**to_kwargs(options))).value
 
     @overload
-    def scale_keyframes(self, factor: float) -> KeyframeTransformValue:
+    @classmethod
+    def scale_keyframes(cls, factor: float) -> KeyframeTransformValue:
         """Multiply keyframe values by a scaling factor.
 
         Args:
@@ -1488,7 +1568,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def scale_keyframes(self, factor: float, channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def scale_keyframes(cls, factor: float, channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Multiply keyframe values by a scaling factor.
 
         Args:
@@ -1501,7 +1582,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def scale_keyframes(self, factor: float, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    @classmethod
+    def scale_keyframes(cls, factor: float, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Multiply keyframe values by a scaling factor.
 
         Args:
@@ -1515,7 +1597,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def scale_keyframes(self, factor: float, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    @classmethod
+    def scale_keyframes(cls, factor: float, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Multiply keyframe values by a scaling factor.
 
         Args:
@@ -1530,7 +1613,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def scale_keyframes(self, options: KeyframeScaleKeyframesOptions) -> KeyframeTransformValue:
+    @classmethod
+    def scale_keyframes(cls, options: KeyframeScaleKeyframesOptions) -> KeyframeTransformValue:
         """Multiply keyframe values by a scaling factor.
 
         Args:
@@ -1541,17 +1625,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def scale_keyframes(self, *args: object, **kwargs: object) -> KeyframeTransformValue:
+    @classmethod
+    def scale_keyframes(cls, *args: object, **kwargs: object) -> KeyframeTransformValue:
         """Multiply keyframe values by a scaling factor.
 
         Returns:
             The scaled keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeScaleKeyframesOptions) else KeyframeScaleKeyframesOptions(*args, **kwargs)
-        return self._api.scale_keyframes(KeyframeScaleKeyframesRequest(**to_kwargs(options))).value
+        return cls._api().scale_keyframes(KeyframeScaleKeyframesRequest(**to_kwargs(options))).value
 
     @overload
-    def scatter(self) -> List[Vector3]:
+    @classmethod
+    def scatter(cls) -> List[Vector3]:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Returns:
@@ -1560,7 +1646,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def scatter(self, count: Optional[int]) -> List[Vector3]:
+    @classmethod
+    def scatter(cls, count: Optional[int]) -> List[Vector3]:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
@@ -1572,7 +1659,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def scatter(self, count: Optional[int], max: Optional[List[float]]) -> List[Vector3]:
+    @classmethod
+    def scatter(cls, count: Optional[int], max: Optional[List[float]]) -> List[Vector3]:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
@@ -1585,7 +1673,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def scatter(self, count: Optional[int], max: Optional[List[float]], min: Optional[List[float]]) -> List[Vector3]:
+    @classmethod
+    def scatter(cls, count: Optional[int], max: Optional[List[float]], min: Optional[List[float]]) -> List[Vector3]:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
@@ -1599,7 +1688,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def scatter(self, count: Optional[int], max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int]) -> List[Vector3]:
+    @classmethod
+    def scatter(cls, count: Optional[int], max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int]) -> List[Vector3]:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
@@ -1614,7 +1704,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def scatter(self, count: Optional[int], max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int], spread: Optional[float]) -> List[Vector3]:
+    @classmethod
+    def scatter(cls, count: Optional[int], max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int], spread: Optional[float]) -> List[Vector3]:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
@@ -1630,7 +1721,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def scatter(self, options: KeyframeScatterOptions) -> List[Vector3]:
+    @classmethod
+    def scatter(cls, options: KeyframeScatterOptions) -> List[Vector3]:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Args:
@@ -1641,17 +1733,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def scatter(self, *args: object, **kwargs: object) -> List[Vector3]:
+    @classmethod
+    def scatter(cls, *args: object, **kwargs: object) -> List[Vector3]:
         """Generate seeded scattered 3D points around a center with a spread.
 
         Returns:
             The seeded scattered 3D points
         """
         options = args[0] if args and isinstance(args[0], KeyframeScatterOptions) else KeyframeScatterOptions(*args, **kwargs)
-        return self._api.scatter(KeyframeScatterRequest(**to_kwargs(options))).value
+        return cls._api().scatter(KeyframeScatterRequest(**to_kwargs(options))).value
 
     @overload
-    def simplify_keyframes(self) -> KeyframeTransformValue:
+    @classmethod
+    def simplify_keyframes(cls) -> KeyframeTransformValue:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Returns:
@@ -1660,7 +1754,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def simplify_keyframes(self, channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def simplify_keyframes(cls, channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
@@ -1672,7 +1767,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def simplify_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    @classmethod
+    def simplify_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
@@ -1685,7 +1781,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def simplify_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], decimals: Optional[int]) -> KeyframeTransformValue:
+    @classmethod
+    def simplify_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], decimals: Optional[int]) -> KeyframeTransformValue:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
@@ -1699,7 +1796,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def simplify_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], decimals: Optional[int], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    @classmethod
+    def simplify_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], decimals: Optional[int], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
@@ -1714,7 +1812,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def simplify_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], decimals: Optional[int], kind: Optional[StoryboardCommandKind], tolerance: Optional[float]) -> KeyframeTransformValue:
+    @classmethod
+    def simplify_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], decimals: Optional[int], kind: Optional[StoryboardCommandKind], tolerance: Optional[float]) -> KeyframeTransformValue:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
@@ -1730,7 +1829,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def simplify_keyframes(self, options: KeyframeSimplifyKeyframesOptions) -> KeyframeTransformValue:
+    @classmethod
+    def simplify_keyframes(cls, options: KeyframeSimplifyKeyframesOptions) -> KeyframeTransformValue:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Args:
@@ -1741,17 +1841,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def simplify_keyframes(self, *args: object, **kwargs: object) -> KeyframeTransformValue:
+    @classmethod
+    def simplify_keyframes(cls, *args: object, **kwargs: object) -> KeyframeTransformValue:
         """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 
         Returns:
             The simplified keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeSimplifyKeyframesOptions) else KeyframeSimplifyKeyframesOptions(*args, **kwargs)
-        return self._api.simplify_keyframes(KeyframeSimplifyKeyframesRequest(**to_kwargs(options))).value
+        return cls._api().simplify_keyframes(KeyframeSimplifyKeyframesRequest(**to_kwargs(options))).value
 
     @overload
-    def smooth_keyframes(self) -> KeyframeTransformValue:
+    @classmethod
+    def smooth_keyframes(cls) -> KeyframeTransformValue:
         """Smooth keyframe values with a moving-average window.
 
         Returns:
@@ -1760,7 +1862,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def smooth_keyframes(self, channel: Optional[Channel2d]) -> KeyframeTransformValue:
+    @classmethod
+    def smooth_keyframes(cls, channel: Optional[Channel2d]) -> KeyframeTransformValue:
         """Smooth keyframe values with a moving-average window.
 
         Args:
@@ -1772,7 +1875,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def smooth_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
+    @classmethod
+    def smooth_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]]) -> KeyframeTransformValue:
         """Smooth keyframe values with a moving-average window.
 
         Args:
@@ -1785,7 +1889,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def smooth_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
+    @classmethod
+    def smooth_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind]) -> KeyframeTransformValue:
         """Smooth keyframe values with a moving-average window.
 
         Args:
@@ -1799,7 +1904,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def smooth_keyframes(self, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], window: Optional[int]) -> KeyframeTransformValue:
+    @classmethod
+    def smooth_keyframes(cls, channel: Optional[Channel2d], commands: Optional[List[StoryboardCommand]], kind: Optional[StoryboardCommandKind], window: Optional[int]) -> KeyframeTransformValue:
         """Smooth keyframe values with a moving-average window.
 
         Args:
@@ -1814,7 +1920,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def smooth_keyframes(self, options: KeyframeSmoothKeyframesOptions) -> KeyframeTransformValue:
+    @classmethod
+    def smooth_keyframes(cls, options: KeyframeSmoothKeyframesOptions) -> KeyframeTransformValue:
         """Smooth keyframe values with a moving-average window.
 
         Args:
@@ -1825,17 +1932,19 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def smooth_keyframes(self, *args: object, **kwargs: object) -> KeyframeTransformValue:
+    @classmethod
+    def smooth_keyframes(cls, *args: object, **kwargs: object) -> KeyframeTransformValue:
         """Smooth keyframe values with a moving-average window.
 
         Returns:
             The smoothed keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeSmoothKeyframesOptions) else KeyframeSmoothKeyframesOptions(*args, **kwargs)
-        return self._api.smooth_keyframes(KeyframeSmoothKeyframesRequest(**to_kwargs(options))).value
+        return cls._api().smooth_keyframes(KeyframeSmoothKeyframesRequest(**to_kwargs(options))).value
 
     @overload
-    def stagger(self, index: int, step: float) -> float:
+    @classmethod
+    def stagger(cls, index: int, step: float) -> float:
         """Return the stagger offset for an element index and step.
 
         Args:
@@ -1848,7 +1957,8 @@ class Keyframe(Disposable, ABC):
         ...
 
     @overload
-    def stagger(self, options: KeyframeStaggerOptions) -> float:
+    @classmethod
+    def stagger(cls, options: KeyframeStaggerOptions) -> float:
         """Return the stagger offset for an element index and step.
 
         Args:
@@ -1859,11 +1969,12 @@ class Keyframe(Disposable, ABC):
         """
         ...
 
-    def stagger(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def stagger(cls, *args: object, **kwargs: object) -> float:
         """Return the stagger offset for an element index and step.
 
         Returns:
             The stagger offset in milliseconds
         """
         options = args[0] if args and isinstance(args[0], KeyframeStaggerOptions) else KeyframeStaggerOptions(*args, **kwargs)
-        return self._api.stagger(KeyframeStaggerRequest(**to_kwargs(options))).value
+        return cls._api().stagger(KeyframeStaggerRequest(**to_kwargs(options))).value

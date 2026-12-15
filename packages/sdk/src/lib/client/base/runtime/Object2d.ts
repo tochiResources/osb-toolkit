@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { Object2dAPI } from '../../../api/Object2dAPI';
 import type { Node2dInput } from '../../../models/Node2dInput';
 import type { Object2dState } from '../../../models/Object2dState';
@@ -7,23 +6,17 @@ import type { Node2dAddChildOptions, Object2dStateOptions } from '../../options'
 import { isNode2dAddChildOptions, isObject2dStateOptions } from '../../options';
 
 /**
- * The abstract osbClient `Object2d` base client.
+ * The stateless osbClient `Object2d` base client.
  */
-export abstract class Object2d implements Disposable {
-    /** Creates a new `Object2d` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: Object2dAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Object2d {
+    /** The stateless native bridge configuration resolved by the `Object2d` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Object2d` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Object2d` API client bound to the stateless native bridge. */
+    protected static get api(): Object2dAPI {
+        throw new Error('osbClient `Object2d` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -34,7 +27,7 @@ export abstract class Object2d implements Disposable {
      *
      * @returns The updated 2D node
      */
-    async addChild(child: Node2dInput, node: Node2dInput): Promise<Node2dInput>;
+    static async addChild(child: Node2dInput, node: Node2dInput): Promise<Node2dInput>;
     /**
      * Append a child to a 2D object node and return the updated node.
      *
@@ -42,7 +35,7 @@ export abstract class Object2d implements Disposable {
      *
      * @returns The updated 2D node
      */
-    async addChild(options: Node2dAddChildOptions): Promise<Node2dInput>;
+    static async addChild(options: Node2dAddChildOptions): Promise<Node2dInput>;
     /**
      * Append a child to a 2D object node and return the updated node.
      *
@@ -50,7 +43,7 @@ export abstract class Object2d implements Disposable {
      *
      * @returns The updated 2D node
      */
-    async addChild(optionsOrChild?: Node2dAddChildOptions | Node2dInput, node?: Node2dInput): Promise<Node2dInput> {
+    static async addChild(optionsOrChild?: Node2dAddChildOptions | Node2dInput, node?: Node2dInput): Promise<Node2dInput> {
         const options: Node2dAddChildOptions = isNode2dAddChildOptions(optionsOrChild)
             ? optionsOrChild
             : ({ child: optionsOrChild, node: node } as Node2dAddChildOptions);
@@ -65,7 +58,7 @@ export abstract class Object2d implements Disposable {
      *
      * @returns The sampled 2D object state
      */
-    async stateAt(node: Node2dInput, time: number): Promise<Object2dState>;
+    static async stateAt(node: Node2dInput, time: number): Promise<Object2dState>;
     /**
      * Sample a 2D object node's transform, opacity and color state at a time.
      *
@@ -73,7 +66,7 @@ export abstract class Object2d implements Disposable {
      *
      * @returns The sampled 2D object state
      */
-    async stateAt(options: Object2dStateOptions): Promise<Object2dState>;
+    static async stateAt(options: Object2dStateOptions): Promise<Object2dState>;
     /**
      * Sample a 2D object node's transform, opacity and color state at a time.
      *
@@ -81,7 +74,7 @@ export abstract class Object2d implements Disposable {
      *
      * @returns The sampled 2D object state
      */
-    async stateAt(optionsOrNode?: Object2dStateOptions | Node2dInput, time?: number): Promise<Object2dState> {
+    static async stateAt(optionsOrNode?: Object2dStateOptions | Node2dInput, time?: number): Promise<Object2dState> {
         const options: Object2dStateOptions = isObject2dStateOptions(optionsOrNode)
             ? optionsOrNode
             : ({ node: optionsOrNode, time: time } as Object2dStateOptions);

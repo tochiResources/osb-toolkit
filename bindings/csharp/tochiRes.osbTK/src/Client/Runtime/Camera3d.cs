@@ -9,28 +9,14 @@ using Camera3dBase = global::tochiRes.osbTK.Client.Base.Runtime.Camera3d;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Camera3d` client.
+/// The abstract stateless OsbClient `Camera3d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Camera3d : Camera3dBase, IDisposable
+public abstract class Camera3d : Camera3dBase
 {
-    /// <summary>
-    /// Creates a new `Camera3d` client.
-    /// </summary>
-    public Camera3d(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Camera3d(ClientLease lease)
-        : base(new Camera3dAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Camera3d` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Camera3d;
-
-
+    /// <summary>The generated `Camera3d` API client bound to the stateless native bridge.</summary>
+    protected static new Camera3dAPI Api =>
+        new Camera3dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

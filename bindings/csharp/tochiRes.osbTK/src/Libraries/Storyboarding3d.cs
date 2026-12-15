@@ -27,10 +27,10 @@ public static partial class osb
         );
 
         /// <summary>Parses a `.osu` beatmap into the typed model (shared with <see cref="Storyboarding"/>).</summary>
-        public static Beatmap ParseOsu(string text) => Parsing.ParseOsu(text);
+        public static Beatmap ParseOsu(string text) => tochiRes.osbTK.Client.Core.Parsing.ParseOsu(text);
 
         /// <summary>Parses a `.osb` storyboard into a summary (shared with <see cref="Storyboarding"/>).</summary>
-        public static ParseOsbResult ParseOsb(string text) => Parsing.ParseOsb(text);
+        public static ParseOsbResult ParseOsb(string text) => tochiRes.osbTK.Client.Core.Parsing.ParseOsb(text);
 
         /// <summary>
         /// The 3D motion-graphics keyframe helpers: pure keyframe-channel

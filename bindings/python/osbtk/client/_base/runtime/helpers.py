@@ -1,57 +1,29 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.helpers_api import HelpersAPI
 from ....models.helper_request import HelperRequest
 from ....models.storyboard_command import StoryboardCommand
-from ....client_support import Disposable
 from ...options import HelperOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Helpers(Disposable, ABC):
-    """The osb_client `Helpers` abstract base client."""
+class Helpers:
+    """The stateless osb_client `Helpers` base client."""
 
-    def __init__(self, api: HelpersAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Helpers` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Helpers":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> HelpersAPI:
+        """Returns the generated `Helpers` API bound to the stateless native bridge."""
+        return HelpersAPI(cls._configuration())
 
     @overload
-    def call(self, name: str) -> Any:
+    @classmethod
+    def call(cls, name: str) -> Any:
         """Dispatch a shared motion-graphics helper by name with a raw input object.
 
         Args:
@@ -63,7 +35,8 @@ class Helpers(Disposable, ABC):
         ...
 
     @overload
-    def call(self, name: str, input: Optional[Any]) -> Any:
+    @classmethod
+    def call(cls, name: str, input: Optional[Any]) -> Any:
         """Dispatch a shared motion-graphics helper by name with a raw input object.
 
         Args:
@@ -76,7 +49,8 @@ class Helpers(Disposable, ABC):
         ...
 
     @overload
-    def call(self, options: HelperOptions) -> Any:
+    @classmethod
+    def call(cls, options: HelperOptions) -> Any:
         """Dispatch a shared motion-graphics helper by name with a raw input object.
 
         Args:
@@ -87,17 +61,19 @@ class Helpers(Disposable, ABC):
         """
         ...
 
-    def call(self, *args: object, **kwargs: object) -> Any:
+    @classmethod
+    def call(cls, *args: object, **kwargs: object) -> Any:
         """Dispatch a shared motion-graphics helper by name with a raw input object.
 
         Returns:
             The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return self._api.call(HelperRequest(**to_kwargs(options))).value
+        return cls._api().call(HelperRequest(**to_kwargs(options))).value
 
     @overload
-    def commands(self, name: str) -> List[StoryboardCommand]:
+    @classmethod
+    def commands(cls, name: str) -> List[StoryboardCommand]:
         """Dispatch a storyboard command helper such as select, shift or merge by name.
 
         Args:
@@ -109,7 +85,8 @@ class Helpers(Disposable, ABC):
         ...
 
     @overload
-    def commands(self, name: str, input: Optional[Any]) -> List[StoryboardCommand]:
+    @classmethod
+    def commands(cls, name: str, input: Optional[Any]) -> List[StoryboardCommand]:
         """Dispatch a storyboard command helper such as select, shift or merge by name.
 
         Args:
@@ -122,7 +99,8 @@ class Helpers(Disposable, ABC):
         ...
 
     @overload
-    def commands(self, options: HelperOptions) -> List[StoryboardCommand]:
+    @classmethod
+    def commands(cls, options: HelperOptions) -> List[StoryboardCommand]:
         """Dispatch a storyboard command helper such as select, shift or merge by name.
 
         Args:
@@ -133,17 +111,19 @@ class Helpers(Disposable, ABC):
         """
         ...
 
-    def commands(self, *args: object, **kwargs: object) -> List[StoryboardCommand]:
+    @classmethod
+    def commands(cls, *args: object, **kwargs: object) -> List[StoryboardCommand]:
         """Dispatch a storyboard command helper such as select, shift or merge by name.
 
         Returns:
             The transformed command list
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return self._api.commands(HelperRequest(**to_kwargs(options))).value
+        return cls._api().commands(HelperRequest(**to_kwargs(options))).value
 
     @overload
-    def keyframes(self, name: str) -> Any:
+    @classmethod
+    def keyframes(cls, name: str) -> Any:
         """Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
         Args:
@@ -155,7 +135,8 @@ class Helpers(Disposable, ABC):
         ...
 
     @overload
-    def keyframes(self, name: str, input: Optional[Any]) -> Any:
+    @classmethod
+    def keyframes(cls, name: str, input: Optional[Any]) -> Any:
         """Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
         Args:
@@ -168,7 +149,8 @@ class Helpers(Disposable, ABC):
         ...
 
     @overload
-    def keyframes(self, options: HelperOptions) -> Any:
+    @classmethod
+    def keyframes(cls, options: HelperOptions) -> Any:
         """Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
         Args:
@@ -179,11 +161,12 @@ class Helpers(Disposable, ABC):
         """
         ...
 
-    def keyframes(self, *args: object, **kwargs: object) -> Any:
+    @classmethod
+    def keyframes(cls, *args: object, **kwargs: object) -> Any:
         """Dispatch a keyframe channel helper such as flatten, scale or align by name.
 
         Returns:
             The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return self._api.keyframes(HelperRequest(**to_kwargs(options))).value
+        return cls._api().keyframes(HelperRequest(**to_kwargs(options))).value

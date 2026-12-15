@@ -11,6 +11,8 @@ export interface Operation {
   resultArray?: boolean;
   description?: string;
   responseDescription?: string;
+  /** Whether the operation requires live runtime state (`x-osbtk-runtime`). */
+  runtime: boolean;
 }
 
 export interface OptionProperty {
@@ -104,6 +106,7 @@ export function readOperations(spec: any): Map<string, Operation[]> {
         resultArray: resultSchema?.type === 'array',
         description: op.description || op.summary,
         responseDescription: op.responses?.['200']?.description,
+        runtime: op['x-osbtk-runtime'] === true,
       });
       byTag.set(tag, list);
     }
@@ -231,6 +234,25 @@ export function pascal(name: string): string {
 /** The public client class name for a contract tag. */
 export function clientName(tag: string): string {
   return tag === 'Generator' ? 'Generator' : tag;
+}
+
+/** The contract tags with any runtime-dependent operation, in sorted order. */
+export function runtimeTags(contract: Contract): Set<string> {
+  const tags = new Set<string>();
+  for (const [tag, operations] of contract.operations) {
+    if (operations.some(operation => operation.runtime)) tags.add(tag);
+  }
+  return tags;
+}
+
+/** Whether a tag has any runtime-dependent operation. */
+export function isRuntimeTag(contract: Contract, tag: string): boolean {
+  return (contract.operations.get(tag) ?? []).some(operation => operation.runtime);
+}
+
+/** Whether a tag is purely stateless (no runtime-dependent operation). */
+export function isStatelessTag(contract: Contract, tag: string): boolean {
+  return !isRuntimeTag(contract, tag);
 }
 
 export function clear(dir: string, keep?: (file: string) => boolean): void {

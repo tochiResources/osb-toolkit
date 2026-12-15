@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.CoreAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Core` client.
+ * The abstract stateless OsbClient `Core` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Core extends moe.tochi.osbtk.client.base.core.Core implements AutoCloseable {
+public abstract class Core extends moe.tochi.osbtk.client.base.core.Core {
     /**
-     * Creates a new `Core` client.
-     */
-    public Core() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Core` client using the given API client.
-     */
-    public Core(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Core(ClientLease lease) {
-        super(new CoreAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Core` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Core` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Core;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Core` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static CoreAPI api() {
+        return new CoreAPI(configuration());
+    }
 }

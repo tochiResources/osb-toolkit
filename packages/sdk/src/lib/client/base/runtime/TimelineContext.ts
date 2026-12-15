@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { TimelineContextAPI } from '../../../api/TimelineContextAPI';
 import type { Beatmap } from '../../../models/Beatmap';
 import type { MapsetInput } from '../../../models/MapsetInput';
@@ -12,23 +11,17 @@ import type { TimelineContextAddCameraOptions, TimelineContextAddSceneOptions, T
 import { isTimelineContextAddCameraOptions, isTimelineContextAddSceneOptions, isTimelineContextAssignDifficultyOptions, isTimelineContextAssignMapsetOptions, isTimelineContextCreateOptions, isTimelineContextOptions, isTimelineContextSelectDifficultyOptions, isTimelineContextSelectMapsetOptions, isTimelineContextTimeOptions } from '../../options';
 
 /**
- * The abstract osbClient `TimelineContext` base client.
+ * The stateless osbClient `TimelineContext` base client.
  */
-export abstract class TimelineContext implements Disposable {
-    /** Creates a new `TimelineContext` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: TimelineContextAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class TimelineContext {
+    /** The stateless native bridge configuration resolved by the `TimelineContext` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `TimelineContext` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `TimelineContext` API client bound to the stateless native bridge. */
+    protected static get api(): TimelineContextAPI {
+        throw new Error('osbClient `TimelineContext` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -38,7 +31,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The active beatmap selected by the timeline context
      */
-    async activeBeatmap(timeline: TimelineContextInput): Promise<OptionalBeatmapResult>;
+    static async activeBeatmap(timeline: TimelineContextInput): Promise<OptionalBeatmapResult>;
     /**
      * Return the active .osu beatmap selected by a timeline's mapset and difficulty context.
      *
@@ -46,7 +39,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The active beatmap selected by the timeline context
      */
-    async activeBeatmap(options: TimelineContextOptions): Promise<OptionalBeatmapResult>;
+    static async activeBeatmap(options: TimelineContextOptions): Promise<OptionalBeatmapResult>;
     /**
      * Return the active .osu beatmap selected by a timeline's mapset and difficulty context.
      *
@@ -54,7 +47,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The active beatmap selected by the timeline context
      */
-    async activeBeatmap(optionsOrTimeline?: TimelineContextOptions | TimelineContextInput): Promise<OptionalBeatmapResult> {
+    static async activeBeatmap(optionsOrTimeline?: TimelineContextOptions | TimelineContextInput): Promise<OptionalBeatmapResult> {
         const options: TimelineContextOptions = isTimelineContextOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineContextOptions);
@@ -69,7 +62,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the camera added
      */
-    async addCamera(camera: SceneCameraValue, timeline: TimelineContextInput): Promise<TimelineContextInput>;
+    static async addCamera(camera: SceneCameraValue, timeline: TimelineContextInput): Promise<TimelineContextInput>;
     /**
      * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
      *
@@ -77,7 +70,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the camera added
      */
-    async addCamera(options: TimelineContextAddCameraOptions): Promise<TimelineContextInput>;
+    static async addCamera(options: TimelineContextAddCameraOptions): Promise<TimelineContextInput>;
     /**
      * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
      *
@@ -85,7 +78,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the camera added
      */
-    async addCamera(optionsOrCamera?: TimelineContextAddCameraOptions | SceneCameraValue, timeline?: TimelineContextInput): Promise<TimelineContextInput> {
+    static async addCamera(optionsOrCamera?: TimelineContextAddCameraOptions | SceneCameraValue, timeline?: TimelineContextInput): Promise<TimelineContextInput> {
         const options: TimelineContextAddCameraOptions = isTimelineContextAddCameraOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, timeline: timeline } as TimelineContextAddCameraOptions);
@@ -100,7 +93,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the scene added
      */
-    async addScene(scene: SceneInput, timeline: TimelineContextInput): Promise<TimelineContextInput>;
+    static async addScene(scene: SceneInput, timeline: TimelineContextInput): Promise<TimelineContextInput>;
     /**
      * Add a scene to a timeline context; scenes may belong to worlds and timelines.
      *
@@ -108,7 +101,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the scene added
      */
-    async addScene(options: TimelineContextAddSceneOptions): Promise<TimelineContextInput>;
+    static async addScene(options: TimelineContextAddSceneOptions): Promise<TimelineContextInput>;
     /**
      * Add a scene to a timeline context; scenes may belong to worlds and timelines.
      *
@@ -116,7 +109,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the scene added
      */
-    async addScene(optionsOrScene?: TimelineContextAddSceneOptions | SceneInput, timeline?: TimelineContextInput): Promise<TimelineContextInput> {
+    static async addScene(optionsOrScene?: TimelineContextAddSceneOptions | SceneInput, timeline?: TimelineContextInput): Promise<TimelineContextInput> {
         const options: TimelineContextAddSceneOptions = isTimelineContextAddSceneOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene, timeline: timeline } as TimelineContextAddSceneOptions);
@@ -131,7 +124,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the difficulty assigned
      */
-    async assignDifficulty(beatmap: Beatmap, timeline: TimelineContextInput): Promise<TimelineContextInput>;
+    static async assignDifficulty(beatmap: Beatmap, timeline: TimelineContextInput): Promise<TimelineContextInput>;
     /**
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      *
@@ -141,7 +134,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the difficulty assigned
      */
-    async assignDifficulty(beatmap: Beatmap, timeline: TimelineContextInput, mapset: string | null): Promise<TimelineContextInput>;
+    static async assignDifficulty(beatmap: Beatmap, timeline: TimelineContextInput, mapset: string | null): Promise<TimelineContextInput>;
     /**
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      *
@@ -152,7 +145,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the difficulty assigned
      */
-    async assignDifficulty(beatmap: Beatmap, timeline: TimelineContextInput, mapset: string | null, select: boolean | null): Promise<TimelineContextInput>;
+    static async assignDifficulty(beatmap: Beatmap, timeline: TimelineContextInput, mapset: string | null, select: boolean | null): Promise<TimelineContextInput>;
     /**
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      *
@@ -160,7 +153,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the difficulty assigned
      */
-    async assignDifficulty(options: TimelineContextAssignDifficultyOptions): Promise<TimelineContextInput>;
+    static async assignDifficulty(options: TimelineContextAssignDifficultyOptions): Promise<TimelineContextInput>;
     /**
      * Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
      *
@@ -168,7 +161,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the difficulty assigned
      */
-    async assignDifficulty(optionsOrBeatmap?: TimelineContextAssignDifficultyOptions | Beatmap, timeline?: TimelineContextInput, mapset?: string | null, select?: boolean | null): Promise<TimelineContextInput> {
+    static async assignDifficulty(optionsOrBeatmap?: TimelineContextAssignDifficultyOptions | Beatmap, timeline?: TimelineContextInput, mapset?: string | null, select?: boolean | null): Promise<TimelineContextInput> {
         const options: TimelineContextAssignDifficultyOptions = isTimelineContextAssignDifficultyOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap, timeline: timeline, mapset: mapset, select: select } as TimelineContextAssignDifficultyOptions);
@@ -183,7 +176,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the mapset assigned
      */
-    async assignMapset(mapset: MapsetInput, timeline: TimelineContextInput): Promise<TimelineContextInput>;
+    static async assignMapset(mapset: MapsetInput, timeline: TimelineContextInput): Promise<TimelineContextInput>;
     /**
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      *
@@ -193,7 +186,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the mapset assigned
      */
-    async assignMapset(mapset: MapsetInput, timeline: TimelineContextInput, select: boolean | null): Promise<TimelineContextInput>;
+    static async assignMapset(mapset: MapsetInput, timeline: TimelineContextInput, select: boolean | null): Promise<TimelineContextInput>;
     /**
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      *
@@ -201,7 +194,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the mapset assigned
      */
-    async assignMapset(options: TimelineContextAssignMapsetOptions): Promise<TimelineContextInput>;
+    static async assignMapset(options: TimelineContextAssignMapsetOptions): Promise<TimelineContextInput>;
     /**
      * Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
      *
@@ -209,7 +202,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the mapset assigned
      */
-    async assignMapset(optionsOrMapset?: TimelineContextAssignMapsetOptions | MapsetInput, timeline?: TimelineContextInput, select?: boolean | null): Promise<TimelineContextInput> {
+    static async assignMapset(optionsOrMapset?: TimelineContextAssignMapsetOptions | MapsetInput, timeline?: TimelineContextInput, select?: boolean | null): Promise<TimelineContextInput> {
         const options: TimelineContextAssignMapsetOptions = isTimelineContextAssignMapsetOptions(optionsOrMapset)
             ? optionsOrMapset
             : ({ mapset: optionsOrMapset, timeline: timeline, select: select } as TimelineContextAssignMapsetOptions);
@@ -223,7 +216,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline context information
      */
-    async contextInfo(timeline: TimelineContextInput): Promise<TimelineContextInfo>;
+    static async contextInfo(timeline: TimelineContextInput): Promise<TimelineContextInfo>;
     /**
      * Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
      *
@@ -232,7 +225,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline context information
      */
-    async contextInfo(timeline: TimelineContextInput, time: number | null): Promise<TimelineContextInfo>;
+    static async contextInfo(timeline: TimelineContextInput, time: number | null): Promise<TimelineContextInfo>;
     /**
      * Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
      *
@@ -240,7 +233,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline context information
      */
-    async contextInfo(options: TimelineContextTimeOptions): Promise<TimelineContextInfo>;
+    static async contextInfo(options: TimelineContextTimeOptions): Promise<TimelineContextInfo>;
     /**
      * Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
      *
@@ -248,7 +241,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline context information
      */
-    async contextInfo(optionsOrTimeline?: TimelineContextTimeOptions | TimelineContextInput, time?: number | null): Promise<TimelineContextInfo> {
+    static async contextInfo(optionsOrTimeline?: TimelineContextTimeOptions | TimelineContextInput, time?: number | null): Promise<TimelineContextInfo> {
         const options: TimelineContextTimeOptions = isTimelineContextTimeOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline, time: time } as TimelineContextTimeOptions);
@@ -260,7 +253,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The new timeline context
      */
-    async create(): Promise<TimelineContextInput>;
+    static async create(): Promise<TimelineContextInput>;
     /**
      * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
      *
@@ -268,7 +261,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The new timeline context
      */
-    async create(endTime: number | null): Promise<TimelineContextInput>;
+    static async create(endTime: number | null): Promise<TimelineContextInput>;
     /**
      * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
      *
@@ -277,7 +270,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The new timeline context
      */
-    async create(endTime: number | null, index: number | null): Promise<TimelineContextInput>;
+    static async create(endTime: number | null, index: number | null): Promise<TimelineContextInput>;
     /**
      * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
      *
@@ -287,7 +280,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The new timeline context
      */
-    async create(endTime: number | null, index: number | null, name: string | null): Promise<TimelineContextInput>;
+    static async create(endTime: number | null, index: number | null, name: string | null): Promise<TimelineContextInput>;
     /**
      * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
      *
@@ -298,7 +291,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The new timeline context
      */
-    async create(endTime: number | null, index: number | null, name: string | null, startTime: number | null): Promise<TimelineContextInput>;
+    static async create(endTime: number | null, index: number | null, name: string | null, startTime: number | null): Promise<TimelineContextInput>;
     /**
      * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
      *
@@ -306,7 +299,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The new timeline context
      */
-    async create(options: TimelineContextCreateOptions): Promise<TimelineContextInput>;
+    static async create(options: TimelineContextCreateOptions): Promise<TimelineContextInput>;
     /**
      * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
      *
@@ -314,7 +307,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The new timeline context
      */
-    async create(optionsOrEndTime?: TimelineContextCreateOptions | number | null, index?: number | null, name?: string | null, startTime?: number | null): Promise<TimelineContextInput> {
+    static async create(optionsOrEndTime?: TimelineContextCreateOptions | number | null, index?: number | null, name?: string | null, startTime?: number | null): Promise<TimelineContextInput> {
         const options: TimelineContextCreateOptions = isTimelineContextCreateOptions(optionsOrEndTime)
             ? optionsOrEndTime
             : ({ endTime: optionsOrEndTime, index: index, name: name, startTime: startTime } as TimelineContextCreateOptions);
@@ -329,7 +322,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the difficulty selected
      */
-    async selectDifficulty(difficulty: string, timeline: TimelineContextInput): Promise<TimelineContextInput>;
+    static async selectDifficulty(difficulty: string, timeline: TimelineContextInput): Promise<TimelineContextInput>;
     /**
      * Switch a timeline's active .osu difficulty by name.
      *
@@ -339,7 +332,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the difficulty selected
      */
-    async selectDifficulty(difficulty: string, timeline: TimelineContextInput, mapset: string | null): Promise<TimelineContextInput>;
+    static async selectDifficulty(difficulty: string, timeline: TimelineContextInput, mapset: string | null): Promise<TimelineContextInput>;
     /**
      * Switch a timeline's active .osu difficulty by name.
      *
@@ -347,7 +340,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the difficulty selected
      */
-    async selectDifficulty(options: TimelineContextSelectDifficultyOptions): Promise<TimelineContextInput>;
+    static async selectDifficulty(options: TimelineContextSelectDifficultyOptions): Promise<TimelineContextInput>;
     /**
      * Switch a timeline's active .osu difficulty by name.
      *
@@ -355,7 +348,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the difficulty selected
      */
-    async selectDifficulty(optionsOrDifficulty?: TimelineContextSelectDifficultyOptions | string, timeline?: TimelineContextInput, mapset?: string | null): Promise<TimelineContextInput> {
+    static async selectDifficulty(optionsOrDifficulty?: TimelineContextSelectDifficultyOptions | string, timeline?: TimelineContextInput, mapset?: string | null): Promise<TimelineContextInput> {
         const options: TimelineContextSelectDifficultyOptions = isTimelineContextSelectDifficultyOptions(optionsOrDifficulty)
             ? optionsOrDifficulty
             : ({ difficulty: optionsOrDifficulty, timeline: timeline, mapset: mapset } as TimelineContextSelectDifficultyOptions);
@@ -370,7 +363,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the mapset selected
      */
-    async selectMapset(name: string, timeline: TimelineContextInput): Promise<TimelineContextInput>;
+    static async selectMapset(name: string, timeline: TimelineContextInput): Promise<TimelineContextInput>;
     /**
      * Switch a timeline's active mapset by name.
      *
@@ -378,7 +371,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the mapset selected
      */
-    async selectMapset(options: TimelineContextSelectMapsetOptions): Promise<TimelineContextInput>;
+    static async selectMapset(options: TimelineContextSelectMapsetOptions): Promise<TimelineContextInput>;
     /**
      * Switch a timeline's active mapset by name.
      *
@@ -386,7 +379,7 @@ export abstract class TimelineContext implements Disposable {
      *
      * @returns The timeline with the mapset selected
      */
-    async selectMapset(optionsOrName?: TimelineContextSelectMapsetOptions | string, timeline?: TimelineContextInput): Promise<TimelineContextInput> {
+    static async selectMapset(optionsOrName?: TimelineContextSelectMapsetOptions | string, timeline?: TimelineContextInput): Promise<TimelineContextInput> {
         const options: TimelineContextSelectMapsetOptions = isTimelineContextSelectMapsetOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, timeline: timeline } as TimelineContextSelectMapsetOptions);

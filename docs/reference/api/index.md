@@ -1,9 +1,10 @@
 # SDK reference
 
-The typed SDK surface, generated from the native bridge contract. The
-non-runtime `Core` classes have no handles or storyboard state; the
-runtime classes are bound to a live runtime; the libraries are the
-stateless media/image/etc. helpers.
+The typed SDK surface, generated from the native bridge contract. Tags
+without the `x-osbtk-runtime` marker are stateless static clients that
+cannot be instantiated. Only `Generator` is an explicitly initialized
+runtime client; remember to dispose or close it after use. Other runtime
+clients are abstract and returned by factory methods.
 
 Every options-based method takes the individual values positionally
 (ordered by ascending arity), then the `<X>Options` form. TypeScript, C#,

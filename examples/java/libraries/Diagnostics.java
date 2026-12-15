@@ -22,17 +22,15 @@ public final class Diagnostics {
     }
 
     public static void main(String[] args) throws Exception {
-        var diagnostics =
-                new moe.tochi.osbtk.client.libraries.Diagnostics(
-                        Examples.statelessClient());
-        Beatmap beatmap = osb.Parsing.parseOsu(Examples.OSU);
+
+        Beatmap beatmap = moe.tochi.osbtk.client.core.Parsing.parseOsu(Examples.OSU);
         Storyboard emptyStoryboard = new Storyboard().layers(List.of());
 
         System.out.println(
                 Examples.map(
-                        "osu", summary(diagnostics.diagnoseOsu(Examples.OSU)),
-                        "osb", summary(diagnostics.diagnoseOsb(Examples.OSB)),
-                        "beatmap", summary(diagnostics.diagnoseBeatmap(beatmap)),
-                        "storyboard", summary(diagnostics.diagnoseStoryboard(emptyStoryboard))));
+                        "osu", summary(moe.tochi.osbtk.client.libraries.Diagnostics.diagnoseOsu(Examples.OSU)),
+                        "osb", summary(moe.tochi.osbtk.client.libraries.Diagnostics.diagnoseOsb(Examples.OSB)),
+                        "beatmap", summary(moe.tochi.osbtk.client.libraries.Diagnostics.diagnoseBeatmap(beatmap)),
+                        "storyboard", summary(moe.tochi.osbtk.client.libraries.Diagnostics.diagnoseStoryboard(emptyStoryboard))));
     }
 }

@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { EasingAPI } from '../../api/EasingAPI';
 import { Easing as EasingBase } from '../base/core/Easing';
 
 /**
- * The osbClient `Easing` client.
+ * The abstract stateless osbClient `Easing` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Easing extends EasingBase implements Disposable {
-    /**
-     * Creates a new `Easing` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new EasingAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Easing extends EasingBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Easing` instance.
-     */
-    static instanceOf(value: unknown): value is Easing {
-        return value instanceof Easing;
+    /** The generated `Easing` API client bound to the stateless native bridge. */
+    protected static get api(): EasingAPI {
+        return new EasingAPI(this.configuration);
     }
 }

@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.scene2d_api import Scene2dAPI
 from ....models.active_item_result import ActiveItemResult
 from ....models.camera2d_input import Camera2dInput
@@ -18,53 +16,27 @@ from ....models.scene2d_time_range_request import Scene2dTimeRangeRequest
 from ....models.scene2d_time_range_result import Scene2dTimeRangeResult
 from ....models.storyboard import Storyboard
 from ....models.timeline_context_input import TimelineContextInput
-from ....client_support import Disposable
 from ...options import Scene2dActiveCameraOptions, Scene2dAddCameraOptions, Scene2dAddChildOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Scene2d(Disposable, ABC):
-    """The osb_client `Scene2d` abstract base client."""
+class Scene2d:
+    """The stateless osb_client `Scene2d` base client."""
 
-    def __init__(self, api: Scene2dAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Scene2d` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Scene2d":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> Scene2dAPI:
+        """Returns the generated `Scene2d` API bound to the stateless native bridge."""
+        return Scene2dAPI(cls._configuration())
 
     @overload
-    def active_camera(self, scene: Scene2dInput) -> ActiveItemResult:
+    @classmethod
+    def active_camera(cls, scene: Scene2dInput) -> ActiveItemResult:
         """Select a 2D scene's active camera: the active-command camera with the largest index.
 
         Args:
@@ -76,7 +48,8 @@ class Scene2d(Disposable, ABC):
         ...
 
     @overload
-    def active_camera(self, scene: Scene2dInput, time: Optional[float]) -> ActiveItemResult:
+    @classmethod
+    def active_camera(cls, scene: Scene2dInput, time: Optional[float]) -> ActiveItemResult:
         """Select a 2D scene's active camera: the active-command camera with the largest index.
 
         Args:
@@ -89,7 +62,8 @@ class Scene2d(Disposable, ABC):
         ...
 
     @overload
-    def active_camera(self, options: Scene2dActiveCameraOptions) -> ActiveItemResult:
+    @classmethod
+    def active_camera(cls, options: Scene2dActiveCameraOptions) -> ActiveItemResult:
         """Select a 2D scene's active camera: the active-command camera with the largest index.
 
         Args:
@@ -100,17 +74,19 @@ class Scene2d(Disposable, ABC):
         """
         ...
 
-    def active_camera(self, *args: object, **kwargs: object) -> ActiveItemResult:
+    @classmethod
+    def active_camera(cls, *args: object, **kwargs: object) -> ActiveItemResult:
         """Select a 2D scene's active camera: the active-command camera with the largest index.
 
         Returns:
             The active 2D scene camera selection
         """
         options = args[0] if args and isinstance(args[0], Scene2dActiveCameraOptions) else Scene2dActiveCameraOptions(*args, **kwargs)
-        return self._api.active_camera(Scene2dActiveCameraRequest(**to_kwargs(options)))
+        return cls._api().active_camera(Scene2dActiveCameraRequest(**to_kwargs(options)))
 
     @overload
-    def add_camera(self, camera: Camera2dInput, scene: Scene2dInput) -> Scene2dInput:
+    @classmethod
+    def add_camera(cls, camera: Camera2dInput, scene: Scene2dInput) -> Scene2dInput:
         """Add a 2D camera node to a scene and return the updated scene.
 
         Args:
@@ -123,7 +99,8 @@ class Scene2d(Disposable, ABC):
         ...
 
     @overload
-    def add_camera(self, options: Scene2dAddCameraOptions) -> Scene2dInput:
+    @classmethod
+    def add_camera(cls, options: Scene2dAddCameraOptions) -> Scene2dInput:
         """Add a 2D camera node to a scene and return the updated scene.
 
         Args:
@@ -134,17 +111,19 @@ class Scene2d(Disposable, ABC):
         """
         ...
 
-    def add_camera(self, *args: object, **kwargs: object) -> Scene2dInput:
+    @classmethod
+    def add_camera(cls, *args: object, **kwargs: object) -> Scene2dInput:
         """Add a 2D camera node to a scene and return the updated scene.
 
         Returns:
             The scene with the camera added
         """
         options = args[0] if args and isinstance(args[0], Scene2dAddCameraOptions) else Scene2dAddCameraOptions(*args, **kwargs)
-        return self._api.add_camera(Scene2dAddCameraRequest(**to_kwargs(options)))
+        return cls._api().add_camera(Scene2dAddCameraRequest(**to_kwargs(options)))
 
     @overload
-    def add_child(self, child: Node2dInput, scene: Scene2dInput) -> Scene2dInput:
+    @classmethod
+    def add_child(cls, child: Node2dInput, scene: Scene2dInput) -> Scene2dInput:
         """Append a child node to a 2D scene and return the updated scene.
 
         Args:
@@ -157,7 +136,8 @@ class Scene2d(Disposable, ABC):
         ...
 
     @overload
-    def add_child(self, options: Scene2dAddChildOptions) -> Scene2dInput:
+    @classmethod
+    def add_child(cls, options: Scene2dAddChildOptions) -> Scene2dInput:
         """Append a child node to a 2D scene and return the updated scene.
 
         Args:
@@ -168,17 +148,19 @@ class Scene2d(Disposable, ABC):
         """
         ...
 
-    def add_child(self, *args: object, **kwargs: object) -> Scene2dInput:
+    @classmethod
+    def add_child(cls, *args: object, **kwargs: object) -> Scene2dInput:
         """Append a child node to a 2D scene and return the updated scene.
 
         Returns:
             The updated scene
         """
         options = args[0] if args and isinstance(args[0], Scene2dAddChildOptions) else Scene2dAddChildOptions(*args, **kwargs)
-        return self._api.add_child(Scene2dAddChildRequest(**to_kwargs(options)))
+        return cls._api().add_child(Scene2dAddChildRequest(**to_kwargs(options)))
 
     @overload
-    def add_timeline(self, scene: Scene2dInput, timeline: TimelineContextInput) -> Scene2dInput:
+    @classmethod
+    def add_timeline(cls, scene: Scene2dInput, timeline: TimelineContextInput) -> Scene2dInput:
         """Add a timeline context to a 2D scene and return the updated scene.
 
         Args:
@@ -191,7 +173,8 @@ class Scene2d(Disposable, ABC):
         ...
 
     @overload
-    def add_timeline(self, options: Scene2dAddTimelineOptions) -> Scene2dInput:
+    @classmethod
+    def add_timeline(cls, options: Scene2dAddTimelineOptions) -> Scene2dInput:
         """Add a timeline context to a 2D scene and return the updated scene.
 
         Args:
@@ -202,25 +185,28 @@ class Scene2d(Disposable, ABC):
         """
         ...
 
-    def add_timeline(self, *args: object, **kwargs: object) -> Scene2dInput:
+    @classmethod
+    def add_timeline(cls, *args: object, **kwargs: object) -> Scene2dInput:
         """Add a timeline context to a 2D scene and return the updated scene.
 
         Returns:
             The scene with the timeline added
         """
         options = args[0] if args and isinstance(args[0], Scene2dAddTimelineOptions) else Scene2dAddTimelineOptions(*args, **kwargs)
-        return self._api.add_timeline(Scene2dAddTimelineRequest(**to_kwargs(options)))
+        return cls._api().add_timeline(Scene2dAddTimelineRequest(**to_kwargs(options)))
 
-    def create_camera(self) -> Camera2dInput:
+    @classmethod
+    def create_camera(cls) -> Camera2dInput:
         """Create an empty 2D camera value for a 2D scene.
 
         Returns:
             A new 2D camera value
         """
-        return self._api.create_camera()
+        return cls._api().create_camera()
 
     @overload
-    def create_node(self) -> Node2dInput:
+    @classmethod
+    def create_node(cls) -> Node2dInput:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Returns:
@@ -229,7 +215,8 @@ class Scene2d(Disposable, ABC):
         ...
 
     @overload
-    def create_node(self, layer: Optional[OsbLayer]) -> Node2dInput:
+    @classmethod
+    def create_node(cls, layer: Optional[OsbLayer]) -> Node2dInput:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Args:
@@ -241,7 +228,8 @@ class Scene2d(Disposable, ABC):
         ...
 
     @overload
-    def create_node(self, layer: Optional[OsbLayer], name: Optional[str]) -> Node2dInput:
+    @classmethod
+    def create_node(cls, layer: Optional[OsbLayer], name: Optional[str]) -> Node2dInput:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Args:
@@ -254,7 +242,8 @@ class Scene2d(Disposable, ABC):
         ...
 
     @overload
-    def create_node(self, options: Scene2dCreateNodeOptions) -> Node2dInput:
+    @classmethod
+    def create_node(cls, options: Scene2dCreateNodeOptions) -> Node2dInput:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Args:
@@ -265,17 +254,19 @@ class Scene2d(Disposable, ABC):
         """
         ...
 
-    def create_node(self, *args: object, **kwargs: object) -> Node2dInput:
+    @classmethod
+    def create_node(cls, *args: object, **kwargs: object) -> Node2dInput:
         """Create a 2D group node for a scene with an optional layer and name.
 
         Returns:
             A new group node
         """
         options = args[0] if args and isinstance(args[0], Scene2dCreateNodeOptions) else Scene2dCreateNodeOptions(*args, **kwargs)
-        return self._api.create_node(Scene2dCreateNodeRequest(**to_kwargs(options)))
+        return cls._api().create_node(Scene2dCreateNodeRequest(**to_kwargs(options)))
 
     @overload
-    def generate(self, input: Scene2dInput) -> Storyboard:
+    @classmethod
+    def generate(cls, input: Scene2dInput) -> Storyboard:
         """Bake a 2D scene of animated nodes into a storyboard model.
 
         Args:
@@ -287,7 +278,8 @@ class Scene2d(Disposable, ABC):
         ...
 
     @overload
-    def generate(self, options: Scene2dGenerateOptions) -> Storyboard:
+    @classmethod
+    def generate(cls, options: Scene2dGenerateOptions) -> Storyboard:
         """Bake a 2D scene of animated nodes into a storyboard model.
 
         Args:
@@ -298,17 +290,19 @@ class Scene2d(Disposable, ABC):
         """
         ...
 
-    def generate(self, *args: object, **kwargs: object) -> Storyboard:
+    @classmethod
+    def generate(cls, *args: object, **kwargs: object) -> Storyboard:
         """Bake a 2D scene of animated nodes into a storyboard model.
 
         Returns:
             The baked 2D storyboard
         """
         options = args[0] if args and isinstance(args[0], Scene2dGenerateOptions) else Scene2dGenerateOptions(*args, **kwargs)
-        return self._api.generate(Scene2dGenerateRequest(**to_kwargs(options)))
+        return cls._api().generate(Scene2dGenerateRequest(**to_kwargs(options)))
 
     @overload
-    def time_range(self, scene: Scene2dInput) -> Scene2dTimeRangeResult:
+    @classmethod
+    def time_range(cls, scene: Scene2dInput) -> Scene2dTimeRangeResult:
         """Return the 2D scene's keyframed time span.
 
         Args:
@@ -320,7 +314,8 @@ class Scene2d(Disposable, ABC):
         ...
 
     @overload
-    def time_range(self, options: Scene2dTimeRangeOptions) -> Scene2dTimeRangeResult:
+    @classmethod
+    def time_range(cls, options: Scene2dTimeRangeOptions) -> Scene2dTimeRangeResult:
         """Return the 2D scene's keyframed time span.
 
         Args:
@@ -331,11 +326,12 @@ class Scene2d(Disposable, ABC):
         """
         ...
 
-    def time_range(self, *args: object, **kwargs: object) -> Scene2dTimeRangeResult:
+    @classmethod
+    def time_range(cls, *args: object, **kwargs: object) -> Scene2dTimeRangeResult:
         """Return the 2D scene's keyframed time span.
 
         Returns:
             The scene's keyframed span
         """
         options = args[0] if args and isinstance(args[0], Scene2dTimeRangeOptions) else Scene2dTimeRangeOptions(*args, **kwargs)
-        return self._api.time_range(Scene2dTimeRangeRequest(**to_kwargs(options)))
+        return cls._api().time_range(Scene2dTimeRangeRequest(**to_kwargs(options)))

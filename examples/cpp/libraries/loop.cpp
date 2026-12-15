@@ -17,7 +17,7 @@ int main() {
         options.min_period = 10.0;
         options.max_period = 40.0;
         options.tolerance = 0.01;
-        examples::print_field("loop", client.loop.detect(options));
+        examples::print_field("loop", osbtk::osb_client::Loop::detect(options));
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;

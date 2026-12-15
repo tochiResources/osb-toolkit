@@ -9,28 +9,14 @@ using Object2dBase = global::tochiRes.osbTK.Client.Base.Runtime.Object2d;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Object2d` client.
+/// The abstract stateless OsbClient `Object2d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Object2d : Object2dBase, IDisposable
+public abstract class Object2d : Object2dBase
 {
-    /// <summary>
-    /// Creates a new `Object2d` client.
-    /// </summary>
-    public Object2d(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Object2d(ClientLease lease)
-        : base(new Object2dAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Object2d` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Object2d;
-
-
+    /// <summary>The generated `Object2d` API client bound to the stateless native bridge.</summary>
+    protected static new Object2dAPI Api =>
+        new Object2dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

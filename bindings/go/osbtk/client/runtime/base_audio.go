@@ -2,14 +2,14 @@ package runtime
 
 import (
 	"context"
-	"net/http"
-	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	"net/http"
 )
 
 // audioBase is the abstract generated base client for Audio.
 type audioBase struct {
-	api *osbtk.AudioService
+	api         *osbtk.AudioService
 	session     *osbtk.ClientSession
 	ownsSession bool
 	closed      bool

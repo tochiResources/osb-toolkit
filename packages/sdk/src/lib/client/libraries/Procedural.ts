@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { ProceduralAPI } from '../../api/ProceduralAPI';
 import { Procedural as ProceduralBase } from '../base/libraries/Procedural';
 
 /**
- * The osbClient `Procedural` client.
+ * The abstract stateless osbClient `Procedural` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Procedural extends ProceduralBase implements Disposable {
-    /**
-     * Creates a new `Procedural` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new ProceduralAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Procedural extends ProceduralBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Procedural` instance.
-     */
-    static instanceOf(value: unknown): value is Procedural {
-        return value instanceof Procedural;
+    /** The generated `Procedural` API client bound to the stateless native bridge. */
+    protected static get api(): ProceduralAPI {
+        return new ProceduralAPI(this.configuration);
     }
 }

@@ -13,9 +13,9 @@ use osb_sdk::osb_client::{
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Client::new();
+    let _client = Client::new();
 
-    let node = client.scene3d.create_node(Node3dCreateOptions {
+    let node = osb_sdk::osb_client::Scene3d::create_node(Node3dCreateOptions {
         layer: Some(OsbLayer::Foreground),
         name: Some("root3d".to_string()),
     })?;
@@ -27,11 +27,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ..Default::default()
     };
 
-    let scene = client.scene3d.add_child(Scene3dAddChildOptions {
+    let scene = osb_sdk::osb_client::Scene3d::add_child(Scene3dAddChildOptions {
         child: node,
         scene: Scene3dInput::default(),
     })?;
-    let scene = client.scene3d.add_child(Scene3dAddChildOptions {
+    let scene = osb_sdk::osb_client::Scene3d::add_child(Scene3dAddChildOptions {
         child: sprite,
         scene,
     })?;
@@ -50,12 +50,10 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ..scene
     };
 
-    let range = client.scene3d.time_range(Scene3dTimeRangeOptions {
+    let range = osb_sdk::osb_client::Scene3d::time_range(Scene3dTimeRangeOptions {
         scene: scene.clone(),
     })?;
-    let baked = client
-        .scene3d
-        .generate(Scene3dGenerateOptions { input: scene })?;
+    let baked = osb_sdk::osb_client::Scene3d::generate(Scene3dGenerateOptions { input: scene })?;
     let paths: Vec<&str> = baked
         .sprites
         .iter()

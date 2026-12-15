@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.WorldAPI;
 import java.util.List;
 
 /**
- * The OsbClient `World` client.
+ * The abstract stateless OsbClient `World` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class World extends moe.tochi.osbtk.client.base.runtime.World implements AutoCloseable {
+public abstract class World extends moe.tochi.osbtk.client.base.runtime.World {
     /**
-     * Creates a new `World` client.
-     */
-    public World() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `World` client using the given API client.
-     */
-    public World(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private World(ClientLease lease) {
-        super(new WorldAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `World` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `World` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof World;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `World` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static WorldAPI api() {
+        return new WorldAPI(configuration());
+    }
 }

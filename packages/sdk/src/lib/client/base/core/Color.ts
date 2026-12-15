@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { ColorAPI } from '../../../api/ColorAPI';
 import type { Channel2d } from '../../../models/Channel2d';
 import type { Color4 } from '../../../models/Color4';
@@ -8,23 +7,17 @@ import type { ColorAdjustHueOptions, ColorApplyChannelOptions, ColorApplyOptions
 import { isColorAdjustHueOptions, isColorApplyChannelOptions, isColorApplyOptions, isColorComplementOptions, isColorDarkenOptions, isColorDesaturateOptions, isColorFadeInOptions, isColorFadeOptions, isColorFadeOutOptions, isColorFromSpaceOptions, isColorGradientChannelOptions, isColorGradientOptions, isColorGrayscaleOptions, isColorInvertOptions, isColorLightenOptions, isColorMixOptions, isColorOffsetChannelOptions, isColorOffsetOptions, isColorOpacifyOptions, isColorRandomizeChannelOptions, isColorRandomizeOptions, isColorRotateHueOptions, isColorSaturateOptions, isColorScaleChannelOptions, isColorScaleOptions, isColorSetComponentOptions, isColorShadeOptions, isColorTintOptions, isColorToSpaceOptions, isColorTransparentizeOptions, isColorWithAlphaOptions, isHelperOptions } from '../../options';
 
 /**
- * The abstract osbClient `Color` base client.
+ * The stateless osbClient `Color` base client.
  */
-export abstract class Color implements Disposable {
-    /** Creates a new `Color` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: ColorAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Color {
+    /** The stateless native bridge configuration resolved by the `Color` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Color` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Color` API client bound to the stateless native bridge. */
+    protected static get api(): ColorAPI {
+        throw new Error('osbClient `Color` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -35,7 +28,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL hue rotated
      */
-    async adjustHue(color: Color4, degrees: number): Promise<Color4>;
+    static async adjustHue(color: Color4, degrees: number): Promise<Color4>;
     /**
      * Rotate a color's HSL hue by the given angle in degrees.
      *
@@ -43,7 +36,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL hue rotated
      */
-    async adjustHue(options: ColorAdjustHueOptions): Promise<Color4>;
+    static async adjustHue(options: ColorAdjustHueOptions): Promise<Color4>;
     /**
      * Rotate a color's HSL hue by the given angle in degrees.
      *
@@ -51,7 +44,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL hue rotated
      */
-    async adjustHue(optionsOrColor?: ColorAdjustHueOptions | Color4, degrees?: number): Promise<Color4> {
+    static async adjustHue(optionsOrColor?: ColorAdjustHueOptions | Color4, degrees?: number): Promise<Color4> {
         const options: ColorAdjustHueOptions = isColorAdjustHueOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, degrees: degrees } as ColorAdjustHueOptions);
@@ -66,7 +59,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color after applying the named operation
      */
-    async apply(color: Color4, op: string): Promise<Color4>;
+    static async apply(color: Color4, op: string): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -76,7 +69,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color after applying the named operation
      */
-    async apply(color: Color4, op: string, alpha: number | null): Promise<Color4>;
+    static async apply(color: Color4, op: string, alpha: number | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -87,7 +80,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color after applying the named operation
      */
-    async apply(color: Color4, op: string, alpha: number | null, amount: number | null): Promise<Color4>;
+    static async apply(color: Color4, op: string, alpha: number | null, amount: number | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -99,7 +92,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color after applying the named operation
      */
-    async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null): Promise<Color4>;
+    static async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -112,7 +105,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color after applying the named operation
      */
-    async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Promise<Color4>;
+    static async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -126,7 +119,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color after applying the named operation
      */
-    async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Promise<Color4>;
+    static async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -141,7 +134,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color after applying the named operation
      */
-    async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null): Promise<Color4>;
+    static async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -157,7 +150,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color after applying the named operation
      */
-    async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null): Promise<Color4>;
+    static async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -174,7 +167,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color after applying the named operation
      */
-    async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null, weight: number | null): Promise<Color4>;
+    static async apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null, weight: number | null): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -182,7 +175,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color after applying the named operation
      */
-    async apply(options: ColorApplyOptions): Promise<Color4>;
+    static async apply(options: ColorApplyOptions): Promise<Color4>;
     /**
      * Apply a named color operation to a single color.
      *
@@ -190,7 +183,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color after applying the named operation
      */
-    async apply(optionsOrColor?: ColorApplyOptions | Color4, op?: string, alpha?: number | null, amount?: number | null, component?: number | null, degrees?: number | null, other?: Color4 | null, space?: string | null, value?: number | null, weight?: number | null): Promise<Color4> {
+    static async apply(optionsOrColor?: ColorApplyOptions | Color4, op?: string, alpha?: number | null, amount?: number | null, component?: number | null, degrees?: number | null, other?: Color4 | null, space?: string | null, value?: number | null, weight?: number | null): Promise<Color4> {
         const options: ColorApplyOptions = isColorApplyOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, op: op, alpha: alpha, amount: amount, component: component, degrees: degrees, other: other, space: space, value: value, weight: weight } as ColorApplyOptions);
@@ -205,7 +198,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    async applyChannel(channel: Channel2d, op: string): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: string): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -215,7 +208,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    async applyChannel(channel: Channel2d, op: string, alpha: number | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: string, alpha: number | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -226,7 +219,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -238,7 +231,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -251,7 +244,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -265,7 +258,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -280,7 +273,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -296,7 +289,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -313,7 +306,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null, weight: number | null): Promise<Channel2d>;
+    static async applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null, weight: number | null): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -321,7 +314,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    async applyChannel(options: ColorApplyChannelOptions): Promise<Channel2d>;
+    static async applyChannel(options: ColorApplyChannelOptions): Promise<Channel2d>;
     /**
      * Apply a named color operation to every keyframe in a color channel.
      *
@@ -329,7 +322,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel after applying the named operation to every keyframe
      */
-    async applyChannel(optionsOrChannel?: ColorApplyChannelOptions | Channel2d, op?: string, alpha?: number | null, amount?: number | null, component?: number | null, degrees?: number | null, other?: Color4 | null, space?: string | null, value?: number | null, weight?: number | null): Promise<Channel2d> {
+    static async applyChannel(optionsOrChannel?: ColorApplyChannelOptions | Channel2d, op?: string, alpha?: number | null, amount?: number | null, component?: number | null, degrees?: number | null, other?: Color4 | null, space?: string | null, value?: number | null, weight?: number | null): Promise<Channel2d> {
         const options: ColorApplyChannelOptions = isColorApplyChannelOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, op: op, alpha: alpha, amount: amount, component: component, degrees: degrees, other: other, space: space, value: value, weight: weight } as ColorApplyChannelOptions);
@@ -343,7 +336,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color, color channel, or component tuple returned by the invoked color helper
      */
-    async call(name: string): Promise<unknown>;
+    static async call(name: string): Promise<unknown>;
     /**
      * Dispatch a raw color helper by name.
      *
@@ -352,7 +345,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color, color channel, or component tuple returned by the invoked color helper
      */
-    async call(name: string, input: unknown): Promise<unknown>;
+    static async call(name: string, input: unknown): Promise<unknown>;
     /**
      * Dispatch a raw color helper by name.
      *
@@ -360,7 +353,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color, color channel, or component tuple returned by the invoked color helper
      */
-    async call(options: HelperOptions): Promise<unknown>;
+    static async call(options: HelperOptions): Promise<unknown>;
     /**
      * Dispatch a raw color helper by name.
      *
@@ -368,7 +361,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color, color channel, or component tuple returned by the invoked color helper
      */
-    async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
+    static async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
@@ -382,7 +375,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The complementary color, 180 degrees around the hue wheel
      */
-    async complement(color: Color4): Promise<Color4>;
+    static async complement(color: Color4): Promise<Color4>;
     /**
      * Return the color with its HSL hue rotated by 180 degrees.
      *
@@ -390,7 +383,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The complementary color, 180 degrees around the hue wheel
      */
-    async complement(options: ColorComplementOptions): Promise<Color4>;
+    static async complement(options: ColorComplementOptions): Promise<Color4>;
     /**
      * Return the color with its HSL hue rotated by 180 degrees.
      *
@@ -398,7 +391,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The complementary color, 180 degrees around the hue wheel
      */
-    async complement(optionsOrColor?: ColorComplementOptions | Color4): Promise<Color4> {
+    static async complement(optionsOrColor?: ColorComplementOptions | Color4): Promise<Color4> {
         const options: ColorComplementOptions = isColorComplementOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor } as ColorComplementOptions);
@@ -413,7 +406,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL lightness reduced
      */
-    async darken(amount: number, color: Color4): Promise<Color4>;
+    static async darken(amount: number, color: Color4): Promise<Color4>;
     /**
      * Reduce a color's HSL lightness by the given amount.
      *
@@ -421,7 +414,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL lightness reduced
      */
-    async darken(options: ColorDarkenOptions): Promise<Color4>;
+    static async darken(options: ColorDarkenOptions): Promise<Color4>;
     /**
      * Reduce a color's HSL lightness by the given amount.
      *
@@ -429,7 +422,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL lightness reduced
      */
-    async darken(optionsOrAmount?: ColorDarkenOptions | number, color?: Color4): Promise<Color4> {
+    static async darken(optionsOrAmount?: ColorDarkenOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorDarkenOptions = isColorDarkenOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorDarkenOptions);
@@ -444,7 +437,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL saturation reduced
      */
-    async desaturate(amount: number, color: Color4): Promise<Color4>;
+    static async desaturate(amount: number, color: Color4): Promise<Color4>;
     /**
      * Reduce a color's HSL saturation by the given amount.
      *
@@ -452,7 +445,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL saturation reduced
      */
-    async desaturate(options: ColorDesaturateOptions): Promise<Color4>;
+    static async desaturate(options: ColorDesaturateOptions): Promise<Color4>;
     /**
      * Reduce a color's HSL saturation by the given amount.
      *
@@ -460,7 +453,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL saturation reduced
      */
-    async desaturate(optionsOrAmount?: ColorDesaturateOptions | number, color?: Color4): Promise<Color4> {
+    static async desaturate(optionsOrAmount?: ColorDesaturateOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorDesaturateOptions = isColorDesaturateOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorDesaturateOptions);
@@ -475,7 +468,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with alpha set to the requested value
      */
-    async fade(alpha: number, color: Color4): Promise<Color4>;
+    static async fade(alpha: number, color: Color4): Promise<Color4>;
     /**
      * Set a color's alpha channel to the given alpha value.
      *
@@ -483,7 +476,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with alpha set to the requested value
      */
-    async fade(options: ColorFadeOptions): Promise<Color4>;
+    static async fade(options: ColorFadeOptions): Promise<Color4>;
     /**
      * Set a color's alpha channel to the given alpha value.
      *
@@ -491,7 +484,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with alpha set to the requested value
      */
-    async fade(optionsOrAlpha?: ColorFadeOptions | number, color?: Color4): Promise<Color4> {
+    static async fade(optionsOrAlpha?: ColorFadeOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorFadeOptions = isColorFadeOptions(optionsOrAlpha)
             ? optionsOrAlpha
             : ({ alpha: optionsOrAlpha, color: color } as ColorFadeOptions);
@@ -506,7 +499,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with raised alpha
      */
-    async fadeIn(amount: number, color: Color4): Promise<Color4>;
+    static async fadeIn(amount: number, color: Color4): Promise<Color4>;
     /**
      * Raise a color's alpha channel by the given amount.
      *
@@ -514,7 +507,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with raised alpha
      */
-    async fadeIn(options: ColorFadeInOptions): Promise<Color4>;
+    static async fadeIn(options: ColorFadeInOptions): Promise<Color4>;
     /**
      * Raise a color's alpha channel by the given amount.
      *
@@ -522,7 +515,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with raised alpha
      */
-    async fadeIn(optionsOrAmount?: ColorFadeInOptions | number, color?: Color4): Promise<Color4> {
+    static async fadeIn(optionsOrAmount?: ColorFadeInOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorFadeInOptions = isColorFadeInOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorFadeInOptions);
@@ -537,7 +530,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with lowered alpha
      */
-    async fadeOut(amount: number, color: Color4): Promise<Color4>;
+    static async fadeOut(amount: number, color: Color4): Promise<Color4>;
     /**
      * Lower a color's alpha channel by the given amount.
      *
@@ -545,7 +538,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with lowered alpha
      */
-    async fadeOut(options: ColorFadeOutOptions): Promise<Color4>;
+    static async fadeOut(options: ColorFadeOutOptions): Promise<Color4>;
     /**
      * Lower a color's alpha channel by the given amount.
      *
@@ -553,7 +546,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with lowered alpha
      */
-    async fadeOut(optionsOrAmount?: ColorFadeOutOptions | number, color?: Color4): Promise<Color4> {
+    static async fadeOut(optionsOrAmount?: ColorFadeOutOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorFadeOutOptions = isColorFadeOutOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorFadeOutOptions);
@@ -567,7 +560,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color converted from the requested color space
      */
-    async fromSpace(value: number[]): Promise<Color4>;
+    static async fromSpace(value: number[]): Promise<Color4>;
     /**
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
@@ -576,7 +569,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color converted from the requested color space
      */
-    async fromSpace(value: number[], space: string | null): Promise<Color4>;
+    static async fromSpace(value: number[], space: string | null): Promise<Color4>;
     /**
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
@@ -584,7 +577,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color converted from the requested color space
      */
-    async fromSpace(options: ColorFromSpaceOptions): Promise<Color4>;
+    static async fromSpace(options: ColorFromSpaceOptions): Promise<Color4>;
     /**
      * Convert an (x, y, z, w) tuple from the chosen color space back to a color.
      *
@@ -592,7 +585,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color converted from the requested color space
      */
-    async fromSpace(optionsOrValue?: ColorFromSpaceOptions | number[], space?: string | null): Promise<Color4> {
+    static async fromSpace(optionsOrValue?: ColorFromSpaceOptions | number[], space?: string | null): Promise<Color4> {
         const options: ColorFromSpaceOptions = isColorFromSpaceOptions(optionsOrValue)
             ? optionsOrValue
             : ({ value: optionsOrValue, space: space } as ColorFromSpaceOptions);
@@ -607,7 +600,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    async gradient(stops: ColorStopInput[], t: number): Promise<Color4>;
+    static async gradient(stops: ColorStopInput[], t: number): Promise<Color4>;
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
@@ -617,7 +610,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    async gradient(stops: ColorStopInput[], t: number, repeat: boolean | null): Promise<Color4>;
+    static async gradient(stops: ColorStopInput[], t: number, repeat: boolean | null): Promise<Color4>;
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
@@ -628,7 +621,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    async gradient(stops: ColorStopInput[], t: number, repeat: boolean | null, space: string | null): Promise<Color4>;
+    static async gradient(stops: ColorStopInput[], t: number, repeat: boolean | null, space: string | null): Promise<Color4>;
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
@@ -636,7 +629,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    async gradient(options: ColorGradientOptions): Promise<Color4>;
+    static async gradient(options: ColorGradientOptions): Promise<Color4>;
     /**
      * Sample a multi-stop gradient at a normalized time in the chosen color space.
      *
@@ -644,7 +637,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color sampled from the gradient at the requested time
      */
-    async gradient(optionsOrStops?: ColorGradientOptions | ColorStopInput[], t?: number, repeat?: boolean | null, space?: string | null): Promise<Color4> {
+    static async gradient(optionsOrStops?: ColorGradientOptions | ColorStopInput[], t?: number, repeat?: boolean | null, space?: string | null): Promise<Color4> {
         const options: ColorGradientOptions = isColorGradientOptions(optionsOrStops)
             ? optionsOrStops
             : ({ stops: optionsOrStops, t: t, repeat: repeat, space: space } as ColorGradientOptions);
@@ -658,7 +651,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    async gradientChannel(stops: ColorStopInput[]): Promise<Channel2d>;
+    static async gradientChannel(stops: ColorStopInput[]): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -667,7 +660,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    async gradientChannel(stops: ColorStopInput[], count: number | null): Promise<Channel2d>;
+    static async gradientChannel(stops: ColorStopInput[], count: number | null): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -677,7 +670,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null): Promise<Channel2d>;
+    static async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -688,7 +681,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null): Promise<Channel2d>;
+    static async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -700,7 +693,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null, space: string | null): Promise<Channel2d>;
+    static async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null, space: string | null): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -713,7 +706,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null, space: string | null, start: number | null): Promise<Channel2d>;
+    static async gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null, space: string | null, start: number | null): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -721,7 +714,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    async gradientChannel(options: ColorGradientChannelOptions): Promise<Channel2d>;
+    static async gradientChannel(options: ColorGradientChannelOptions): Promise<Channel2d>;
     /**
      * Build a color keyframe channel by sampling a gradient across a time range.
      *
@@ -729,7 +722,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel sampled from the gradient over the requested range
      */
-    async gradientChannel(optionsOrStops?: ColorGradientChannelOptions | ColorStopInput[], count?: number | null, end?: number | null, repeat?: boolean | null, space?: string | null, start?: number | null): Promise<Channel2d> {
+    static async gradientChannel(optionsOrStops?: ColorGradientChannelOptions | ColorStopInput[], count?: number | null, end?: number | null, repeat?: boolean | null, space?: string | null, start?: number | null): Promise<Channel2d> {
         const options: ColorGradientChannelOptions = isColorGradientChannelOptions(optionsOrStops)
             ? optionsOrStops
             : ({ stops: optionsOrStops, count: count, end: end, repeat: repeat, space: space, start: start } as ColorGradientChannelOptions);
@@ -743,7 +736,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with HSL saturation removed
      */
-    async grayscale(color: Color4): Promise<Color4>;
+    static async grayscale(color: Color4): Promise<Color4>;
     /**
      * Drop HSL saturation to zero while preserving lightness and alpha.
      *
@@ -751,7 +744,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with HSL saturation removed
      */
-    async grayscale(options: ColorGrayscaleOptions): Promise<Color4>;
+    static async grayscale(options: ColorGrayscaleOptions): Promise<Color4>;
     /**
      * Drop HSL saturation to zero while preserving lightness and alpha.
      *
@@ -759,7 +752,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with HSL saturation removed
      */
-    async grayscale(optionsOrColor?: ColorGrayscaleOptions | Color4): Promise<Color4> {
+    static async grayscale(optionsOrColor?: ColorGrayscaleOptions | Color4): Promise<Color4> {
         const options: ColorGrayscaleOptions = isColorGrayscaleOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor } as ColorGrayscaleOptions);
@@ -773,7 +766,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with RGB channels inverted
      */
-    async invert(color: Color4): Promise<Color4>;
+    static async invert(color: Color4): Promise<Color4>;
     /**
      * Invert RGB channels while keeping alpha unchanged.
      *
@@ -781,7 +774,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with RGB channels inverted
      */
-    async invert(options: ColorInvertOptions): Promise<Color4>;
+    static async invert(options: ColorInvertOptions): Promise<Color4>;
     /**
      * Invert RGB channels while keeping alpha unchanged.
      *
@@ -789,7 +782,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with RGB channels inverted
      */
-    async invert(optionsOrColor?: ColorInvertOptions | Color4): Promise<Color4> {
+    static async invert(optionsOrColor?: ColorInvertOptions | Color4): Promise<Color4> {
         const options: ColorInvertOptions = isColorInvertOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor } as ColorInvertOptions);
@@ -804,7 +797,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL lightness raised
      */
-    async lighten(amount: number, color: Color4): Promise<Color4>;
+    static async lighten(amount: number, color: Color4): Promise<Color4>;
     /**
      * Raise a color's HSL lightness by the given amount.
      *
@@ -812,7 +805,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL lightness raised
      */
-    async lighten(options: ColorLightenOptions): Promise<Color4>;
+    static async lighten(options: ColorLightenOptions): Promise<Color4>;
     /**
      * Raise a color's HSL lightness by the given amount.
      *
@@ -820,7 +813,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL lightness raised
      */
-    async lighten(optionsOrAmount?: ColorLightenOptions | number, color?: Color4): Promise<Color4> {
+    static async lighten(optionsOrAmount?: ColorLightenOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorLightenOptions = isColorLightenOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorLightenOptions);
@@ -835,7 +828,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The blended color
      */
-    async mix(color: Color4, other: Color4): Promise<Color4>;
+    static async mix(color: Color4, other: Color4): Promise<Color4>;
     /**
      * Blend two colors using a weighted mix that accounts for alpha.
      *
@@ -845,7 +838,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The blended color
      */
-    async mix(color: Color4, other: Color4, space: string | null): Promise<Color4>;
+    static async mix(color: Color4, other: Color4, space: string | null): Promise<Color4>;
     /**
      * Blend two colors using a weighted mix that accounts for alpha.
      *
@@ -856,7 +849,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The blended color
      */
-    async mix(color: Color4, other: Color4, space: string | null, weight: number | null): Promise<Color4>;
+    static async mix(color: Color4, other: Color4, space: string | null, weight: number | null): Promise<Color4>;
     /**
      * Blend two colors using a weighted mix that accounts for alpha.
      *
@@ -864,7 +857,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The blended color
      */
-    async mix(options: ColorMixOptions): Promise<Color4>;
+    static async mix(options: ColorMixOptions): Promise<Color4>;
     /**
      * Blend two colors using a weighted mix that accounts for alpha.
      *
@@ -872,7 +865,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The blended color
      */
-    async mix(optionsOrColor?: ColorMixOptions | Color4, other?: Color4, space?: string | null, weight?: number | null): Promise<Color4> {
+    static async mix(optionsOrColor?: ColorMixOptions | Color4, other?: Color4, space?: string | null, weight?: number | null): Promise<Color4> {
         const options: ColorMixOptions = isColorMixOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, other: other, space: space, weight: weight } as ColorMixOptions);
@@ -887,7 +880,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with the component delta applied
      */
-    async offset(color: Color4, delta: number[]): Promise<Color4>;
+    static async offset(color: Color4, delta: number[]): Promise<Color4>;
     /**
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
@@ -897,7 +890,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with the component delta applied
      */
-    async offset(color: Color4, delta: number[], space: string | null): Promise<Color4>;
+    static async offset(color: Color4, delta: number[], space: string | null): Promise<Color4>;
     /**
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
@@ -905,7 +898,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with the component delta applied
      */
-    async offset(options: ColorOffsetOptions): Promise<Color4>;
+    static async offset(options: ColorOffsetOptions): Promise<Color4>;
     /**
      * Add a per-component (x, y, z, w) delta to a color in the chosen color space.
      *
@@ -913,7 +906,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with the component delta applied
      */
-    async offset(optionsOrColor?: ColorOffsetOptions | Color4, delta?: number[], space?: string | null): Promise<Color4> {
+    static async offset(optionsOrColor?: ColorOffsetOptions | Color4, delta?: number[], space?: string | null): Promise<Color4> {
         const options: ColorOffsetOptions = isColorOffsetOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, delta: delta, space: space } as ColorOffsetOptions);
@@ -928,7 +921,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with the delta applied to every keyframe
      */
-    async offsetChannel(channel: Channel2d, delta: number[]): Promise<Channel2d>;
+    static async offsetChannel(channel: Channel2d, delta: number[]): Promise<Channel2d>;
     /**
      * Offset every keyframe in a color channel by a per-component delta.
      *
@@ -938,7 +931,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with the delta applied to every keyframe
      */
-    async offsetChannel(channel: Channel2d, delta: number[], space: string | null): Promise<Channel2d>;
+    static async offsetChannel(channel: Channel2d, delta: number[], space: string | null): Promise<Channel2d>;
     /**
      * Offset every keyframe in a color channel by a per-component delta.
      *
@@ -946,7 +939,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with the delta applied to every keyframe
      */
-    async offsetChannel(options: ColorOffsetChannelOptions): Promise<Channel2d>;
+    static async offsetChannel(options: ColorOffsetChannelOptions): Promise<Channel2d>;
     /**
      * Offset every keyframe in a color channel by a per-component delta.
      *
@@ -954,7 +947,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with the delta applied to every keyframe
      */
-    async offsetChannel(optionsOrChannel?: ColorOffsetChannelOptions | Channel2d, delta?: number[], space?: string | null): Promise<Channel2d> {
+    static async offsetChannel(optionsOrChannel?: ColorOffsetChannelOptions | Channel2d, delta?: number[], space?: string | null): Promise<Channel2d> {
         const options: ColorOffsetChannelOptions = isColorOffsetChannelOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, delta: delta, space: space } as ColorOffsetChannelOptions);
@@ -969,7 +962,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with increased alpha
      */
-    async opacify(amount: number, color: Color4): Promise<Color4>;
+    static async opacify(amount: number, color: Color4): Promise<Color4>;
     /**
      * Increase a color's alpha channel by the given amount.
      *
@@ -977,7 +970,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with increased alpha
      */
-    async opacify(options: ColorOpacifyOptions): Promise<Color4>;
+    static async opacify(options: ColorOpacifyOptions): Promise<Color4>;
     /**
      * Increase a color's alpha channel by the given amount.
      *
@@ -985,7 +978,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with increased alpha
      */
-    async opacify(optionsOrAmount?: ColorOpacifyOptions | number, color?: Color4): Promise<Color4> {
+    static async opacify(optionsOrAmount?: ColorOpacifyOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorOpacifyOptions = isColorOpacifyOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorOpacifyOptions);
@@ -999,7 +992,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with seeded jitter applied
      */
-    async randomize(color: Color4): Promise<Color4>;
+    static async randomize(color: Color4): Promise<Color4>;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
@@ -1008,7 +1001,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with seeded jitter applied
      */
-    async randomize(color: Color4, max: number[] | null): Promise<Color4>;
+    static async randomize(color: Color4, max: number[] | null): Promise<Color4>;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
@@ -1018,7 +1011,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with seeded jitter applied
      */
-    async randomize(color: Color4, max: number[] | null, min: number[] | null): Promise<Color4>;
+    static async randomize(color: Color4, max: number[] | null, min: number[] | null): Promise<Color4>;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
@@ -1029,7 +1022,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with seeded jitter applied
      */
-    async randomize(color: Color4, max: number[] | null, min: number[] | null, seed: number | null): Promise<Color4>;
+    static async randomize(color: Color4, max: number[] | null, min: number[] | null, seed: number | null): Promise<Color4>;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
@@ -1041,7 +1034,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with seeded jitter applied
      */
-    async randomize(color: Color4, max: number[] | null, min: number[] | null, seed: number | null, space: string | null): Promise<Color4>;
+    static async randomize(color: Color4, max: number[] | null, min: number[] | null, seed: number | null, space: string | null): Promise<Color4>;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
@@ -1049,7 +1042,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with seeded jitter applied
      */
-    async randomize(options: ColorRandomizeOptions): Promise<Color4>;
+    static async randomize(options: ColorRandomizeOptions): Promise<Color4>;
     /**
      * Jitter a color's components within seeded per-component ranges in the chosen space.
      *
@@ -1057,7 +1050,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with seeded jitter applied
      */
-    async randomize(optionsOrColor?: ColorRandomizeOptions | Color4, max?: number[] | null, min?: number[] | null, seed?: number | null, space?: string | null): Promise<Color4> {
+    static async randomize(optionsOrColor?: ColorRandomizeOptions | Color4, max?: number[] | null, min?: number[] | null, seed?: number | null, space?: string | null): Promise<Color4> {
         const options: ColorRandomizeOptions = isColorRandomizeOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, max: max, min: min, seed: seed, space: space } as ColorRandomizeOptions);
@@ -1071,7 +1064,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    async randomizeChannel(channel: Channel2d): Promise<Channel2d>;
+    static async randomizeChannel(channel: Channel2d): Promise<Channel2d>;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
@@ -1080,7 +1073,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    async randomizeChannel(channel: Channel2d, max: number[] | null): Promise<Channel2d>;
+    static async randomizeChannel(channel: Channel2d, max: number[] | null): Promise<Channel2d>;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
@@ -1090,7 +1083,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    async randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null): Promise<Channel2d>;
+    static async randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null): Promise<Channel2d>;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
@@ -1101,7 +1094,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    async randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null, seed: number | null): Promise<Channel2d>;
+    static async randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null, seed: number | null): Promise<Channel2d>;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
@@ -1113,7 +1106,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    async randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null, seed: number | null, space: string | null): Promise<Channel2d>;
+    static async randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null, seed: number | null, space: string | null): Promise<Channel2d>;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
@@ -1121,7 +1114,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    async randomizeChannel(options: ColorRandomizeChannelOptions): Promise<Channel2d>;
+    static async randomizeChannel(options: ColorRandomizeChannelOptions): Promise<Channel2d>;
     /**
      * Jitter every keyframe of a color channel within seeded per-component ranges.
      *
@@ -1129,7 +1122,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with seeded jitter applied to every keyframe
      */
-    async randomizeChannel(optionsOrChannel?: ColorRandomizeChannelOptions | Channel2d, max?: number[] | null, min?: number[] | null, seed?: number | null, space?: string | null): Promise<Channel2d> {
+    static async randomizeChannel(optionsOrChannel?: ColorRandomizeChannelOptions | Channel2d, max?: number[] | null, min?: number[] | null, seed?: number | null, space?: string | null): Promise<Channel2d> {
         const options: ColorRandomizeChannelOptions = isColorRandomizeChannelOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, max: max, min: min, seed: seed, space: space } as ColorRandomizeChannelOptions);
@@ -1144,7 +1137,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL hue rotated
      */
-    async rotateHue(color: Color4, degrees: number): Promise<Color4>;
+    static async rotateHue(color: Color4, degrees: number): Promise<Color4>;
     /**
      * Rotate a color's HSL hue by the given angle in degrees.
      *
@@ -1152,7 +1145,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL hue rotated
      */
-    async rotateHue(options: ColorRotateHueOptions): Promise<Color4>;
+    static async rotateHue(options: ColorRotateHueOptions): Promise<Color4>;
     /**
      * Rotate a color's HSL hue by the given angle in degrees.
      *
@@ -1160,7 +1153,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL hue rotated
      */
-    async rotateHue(optionsOrColor?: ColorRotateHueOptions | Color4, degrees?: number): Promise<Color4> {
+    static async rotateHue(optionsOrColor?: ColorRotateHueOptions | Color4, degrees?: number): Promise<Color4> {
         const options: ColorRotateHueOptions = isColorRotateHueOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, degrees: degrees } as ColorRotateHueOptions);
@@ -1175,7 +1168,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL saturation raised
      */
-    async saturate(amount: number, color: Color4): Promise<Color4>;
+    static async saturate(amount: number, color: Color4): Promise<Color4>;
     /**
      * Raise a color's HSL saturation by the given amount.
      *
@@ -1183,7 +1176,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL saturation raised
      */
-    async saturate(options: ColorSaturateOptions): Promise<Color4>;
+    static async saturate(options: ColorSaturateOptions): Promise<Color4>;
     /**
      * Raise a color's HSL saturation by the given amount.
      *
@@ -1191,7 +1184,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with its HSL saturation raised
      */
-    async saturate(optionsOrAmount?: ColorSaturateOptions | number, color?: Color4): Promise<Color4> {
+    static async saturate(optionsOrAmount?: ColorSaturateOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorSaturateOptions = isColorSaturateOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorSaturateOptions);
@@ -1206,7 +1199,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with the component factors applied
      */
-    async scale(color: Color4, factor: number[]): Promise<Color4>;
+    static async scale(color: Color4, factor: number[]): Promise<Color4>;
     /**
      * Multiply a color's components by a per-component factor in the chosen color space.
      *
@@ -1216,7 +1209,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with the component factors applied
      */
-    async scale(color: Color4, factor: number[], space: string | null): Promise<Color4>;
+    static async scale(color: Color4, factor: number[], space: string | null): Promise<Color4>;
     /**
      * Multiply a color's components by a per-component factor in the chosen color space.
      *
@@ -1224,7 +1217,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with the component factors applied
      */
-    async scale(options: ColorScaleOptions): Promise<Color4>;
+    static async scale(options: ColorScaleOptions): Promise<Color4>;
     /**
      * Multiply a color's components by a per-component factor in the chosen color space.
      *
@@ -1232,7 +1225,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with the component factors applied
      */
-    async scale(optionsOrColor?: ColorScaleOptions | Color4, factor?: number[], space?: string | null): Promise<Color4> {
+    static async scale(optionsOrColor?: ColorScaleOptions | Color4, factor?: number[], space?: string | null): Promise<Color4> {
         const options: ColorScaleOptions = isColorScaleOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, factor: factor, space: space } as ColorScaleOptions);
@@ -1247,7 +1240,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with the factors applied to every keyframe
      */
-    async scaleChannel(channel: Channel2d, factor: number[]): Promise<Channel2d>;
+    static async scaleChannel(channel: Channel2d, factor: number[]): Promise<Channel2d>;
     /**
      * Multiply every keyframe of a color channel by a per-component factor.
      *
@@ -1257,7 +1250,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with the factors applied to every keyframe
      */
-    async scaleChannel(channel: Channel2d, factor: number[], space: string | null): Promise<Channel2d>;
+    static async scaleChannel(channel: Channel2d, factor: number[], space: string | null): Promise<Channel2d>;
     /**
      * Multiply every keyframe of a color channel by a per-component factor.
      *
@@ -1265,7 +1258,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with the factors applied to every keyframe
      */
-    async scaleChannel(options: ColorScaleChannelOptions): Promise<Channel2d>;
+    static async scaleChannel(options: ColorScaleChannelOptions): Promise<Channel2d>;
     /**
      * Multiply every keyframe of a color channel by a per-component factor.
      *
@@ -1273,7 +1266,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color channel with the factors applied to every keyframe
      */
-    async scaleChannel(optionsOrChannel?: ColorScaleChannelOptions | Channel2d, factor?: number[], space?: string | null): Promise<Channel2d> {
+    static async scaleChannel(optionsOrChannel?: ColorScaleChannelOptions | Channel2d, factor?: number[], space?: string | null): Promise<Channel2d> {
         const options: ColorScaleChannelOptions = isColorScaleChannelOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, factor: factor, space: space } as ColorScaleChannelOptions);
@@ -1289,7 +1282,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with the selected component replaced
      */
-    async setComponent(color: Color4, component: number, value: number): Promise<Color4>;
+    static async setComponent(color: Color4, component: number, value: number): Promise<Color4>;
     /**
      * Replace one component of a color in the chosen color space.
      *
@@ -1300,7 +1293,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with the selected component replaced
      */
-    async setComponent(color: Color4, component: number, value: number, space: string | null): Promise<Color4>;
+    static async setComponent(color: Color4, component: number, value: number, space: string | null): Promise<Color4>;
     /**
      * Replace one component of a color in the chosen color space.
      *
@@ -1308,7 +1301,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with the selected component replaced
      */
-    async setComponent(options: ColorSetComponentOptions): Promise<Color4>;
+    static async setComponent(options: ColorSetComponentOptions): Promise<Color4>;
     /**
      * Replace one component of a color in the chosen color space.
      *
@@ -1316,7 +1309,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with the selected component replaced
      */
-    async setComponent(optionsOrColor?: ColorSetComponentOptions | Color4, component?: number, value?: number, space?: string | null): Promise<Color4> {
+    static async setComponent(optionsOrColor?: ColorSetComponentOptions | Color4, component?: number, value?: number, space?: string | null): Promise<Color4> {
         const options: ColorSetComponentOptions = isColorSetComponentOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, component: component, value: value, space: space } as ColorSetComponentOptions);
@@ -1330,7 +1323,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color mixed toward black
      */
-    async shade(color: Color4): Promise<Color4>;
+    static async shade(color: Color4): Promise<Color4>;
     /**
      * Mix a color toward black by the given weight.
      *
@@ -1339,7 +1332,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color mixed toward black
      */
-    async shade(color: Color4, space: string | null): Promise<Color4>;
+    static async shade(color: Color4, space: string | null): Promise<Color4>;
     /**
      * Mix a color toward black by the given weight.
      *
@@ -1349,7 +1342,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color mixed toward black
      */
-    async shade(color: Color4, space: string | null, weight: number | null): Promise<Color4>;
+    static async shade(color: Color4, space: string | null, weight: number | null): Promise<Color4>;
     /**
      * Mix a color toward black by the given weight.
      *
@@ -1357,7 +1350,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color mixed toward black
      */
-    async shade(options: ColorShadeOptions): Promise<Color4>;
+    static async shade(options: ColorShadeOptions): Promise<Color4>;
     /**
      * Mix a color toward black by the given weight.
      *
@@ -1365,7 +1358,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color mixed toward black
      */
-    async shade(optionsOrColor?: ColorShadeOptions | Color4, space?: string | null, weight?: number | null): Promise<Color4> {
+    static async shade(optionsOrColor?: ColorShadeOptions | Color4, space?: string | null, weight?: number | null): Promise<Color4> {
         const options: ColorShadeOptions = isColorShadeOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, space: space, weight: weight } as ColorShadeOptions);
@@ -1379,7 +1372,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color mixed toward white
      */
-    async tint(color: Color4): Promise<Color4>;
+    static async tint(color: Color4): Promise<Color4>;
     /**
      * Mix a color toward white by the given weight.
      *
@@ -1388,7 +1381,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color mixed toward white
      */
-    async tint(color: Color4, space: string | null): Promise<Color4>;
+    static async tint(color: Color4, space: string | null): Promise<Color4>;
     /**
      * Mix a color toward white by the given weight.
      *
@@ -1398,7 +1391,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color mixed toward white
      */
-    async tint(color: Color4, space: string | null, weight: number | null): Promise<Color4>;
+    static async tint(color: Color4, space: string | null, weight: number | null): Promise<Color4>;
     /**
      * Mix a color toward white by the given weight.
      *
@@ -1406,7 +1399,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color mixed toward white
      */
-    async tint(options: ColorTintOptions): Promise<Color4>;
+    static async tint(options: ColorTintOptions): Promise<Color4>;
     /**
      * Mix a color toward white by the given weight.
      *
@@ -1414,7 +1407,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color mixed toward white
      */
-    async tint(optionsOrColor?: ColorTintOptions | Color4, space?: string | null, weight?: number | null): Promise<Color4> {
+    static async tint(optionsOrColor?: ColorTintOptions | Color4, space?: string | null, weight?: number | null): Promise<Color4> {
         const options: ColorTintOptions = isColorTintOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, space: space, weight: weight } as ColorTintOptions);
@@ -1428,7 +1421,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color components in the requested color space
      */
-    async toSpace(color: Color4): Promise<number[]>;
+    static async toSpace(color: Color4): Promise<number[]>;
     /**
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
@@ -1437,7 +1430,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color components in the requested color space
      */
-    async toSpace(color: Color4, space: string | null): Promise<number[]>;
+    static async toSpace(color: Color4, space: string | null): Promise<number[]>;
     /**
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
@@ -1445,7 +1438,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color components in the requested color space
      */
-    async toSpace(options: ColorToSpaceOptions): Promise<number[]>;
+    static async toSpace(options: ColorToSpaceOptions): Promise<number[]>;
     /**
      * Convert a color to an (x, y, z, w) tuple in the chosen color space.
      *
@@ -1453,7 +1446,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color components in the requested color space
      */
-    async toSpace(optionsOrColor?: ColorToSpaceOptions | Color4, space?: string | null): Promise<number[]> {
+    static async toSpace(optionsOrColor?: ColorToSpaceOptions | Color4, space?: string | null): Promise<number[]> {
         const options: ColorToSpaceOptions = isColorToSpaceOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, space: space } as ColorToSpaceOptions);
@@ -1468,7 +1461,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with decreased alpha
      */
-    async transparentize(amount: number, color: Color4): Promise<Color4>;
+    static async transparentize(amount: number, color: Color4): Promise<Color4>;
     /**
      * Decrease a color's alpha channel by the given amount.
      *
@@ -1476,7 +1469,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with decreased alpha
      */
-    async transparentize(options: ColorTransparentizeOptions): Promise<Color4>;
+    static async transparentize(options: ColorTransparentizeOptions): Promise<Color4>;
     /**
      * Decrease a color's alpha channel by the given amount.
      *
@@ -1484,7 +1477,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with decreased alpha
      */
-    async transparentize(optionsOrAmount?: ColorTransparentizeOptions | number, color?: Color4): Promise<Color4> {
+    static async transparentize(optionsOrAmount?: ColorTransparentizeOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorTransparentizeOptions = isColorTransparentizeOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorTransparentizeOptions);
@@ -1499,7 +1492,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with alpha set to the requested value
      */
-    async withAlpha(alpha: number, color: Color4): Promise<Color4>;
+    static async withAlpha(alpha: number, color: Color4): Promise<Color4>;
     /**
      * Return a color with its alpha channel set to the given value.
      *
@@ -1507,7 +1500,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with alpha set to the requested value
      */
-    async withAlpha(options: ColorWithAlphaOptions): Promise<Color4>;
+    static async withAlpha(options: ColorWithAlphaOptions): Promise<Color4>;
     /**
      * Return a color with its alpha channel set to the given value.
      *
@@ -1515,7 +1508,7 @@ export abstract class Color implements Disposable {
      *
      * @returns The color with alpha set to the requested value
      */
-    async withAlpha(optionsOrAlpha?: ColorWithAlphaOptions | number, color?: Color4): Promise<Color4> {
+    static async withAlpha(optionsOrAlpha?: ColorWithAlphaOptions | number, color?: Color4): Promise<Color4> {
         const options: ColorWithAlphaOptions = isColorWithAlphaOptions(optionsOrAlpha)
             ? optionsOrAlpha
             : ({ alpha: optionsOrAlpha, color: color } as ColorWithAlphaOptions);

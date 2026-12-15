@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { Line3dAPI } from '../../api/Line3dAPI';
 import { Line3d as Line3dBase } from '../base/runtime/Line3d';
 
 /**
- * The osbClient `Line3d` client.
+ * The abstract stateless osbClient `Line3d` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Line3d extends Line3dBase implements Disposable {
-    /**
-     * Creates a new `Line3d` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new Line3dAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Line3d extends Line3dBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Line3d` instance.
-     */
-    static instanceOf(value: unknown): value is Line3d {
-        return value instanceof Line3d;
+    /** The generated `Line3d` API client bound to the stateless native bridge. */
+    protected static get api(): Line3dAPI {
+        return new Line3dAPI(this.configuration);
     }
 }

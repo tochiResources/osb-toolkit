@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.runtime;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Mesh2dAPI;
 import moe.tochi.osbtk.model.Mesh2dCreateRequest;
 import moe.tochi.osbtk.model.Node2dInput;
@@ -11,59 +12,25 @@ import moe.tochi.osbtk.client.Mesh2dCreateOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Mesh2d` base client.
+ * The stateless OsbClient `Mesh2d` base client.
  */
-public abstract class Mesh2d implements AutoCloseable {
-    private final Mesh2dAPI api;
-
+public class Mesh2d {
     /**
-     * Creates a Mesh2d base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Mesh2d API
+     * @return the stateless API client
      */
-    protected Mesh2d(Mesh2dAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Mesh2d` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static Mesh2dAPI api() {
+        return new Mesh2dAPI(configuration());
     }
 
     /**
@@ -71,7 +38,7 @@ public abstract class Mesh2d implements AutoCloseable {
      *
      * @return A new 2D mesh node
      */
-    public moe.tochi.osbtk.model.Node2dInput create() throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput create() throws ApiException {
         return create(Mesh2dCreateOptions.builder().build());
     }
 
@@ -82,7 +49,7 @@ public abstract class Mesh2d implements AutoCloseable {
      *
      * @return A new 2D mesh node
      */
-    public moe.tochi.osbtk.model.Node2dInput create(List<Double> bitmapSize) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput create(List<Double> bitmapSize) throws ApiException {
         return create(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).build());
     }
 
@@ -94,7 +61,7 @@ public abstract class Mesh2d implements AutoCloseable {
      *
      * @return A new 2D mesh node
      */
-    public moe.tochi.osbtk.model.Node2dInput create(List<Double> bitmapSize, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput create(List<Double> bitmapSize, String name) throws ApiException {
         return create(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).build());
     }
 
@@ -107,7 +74,7 @@ public abstract class Mesh2d implements AutoCloseable {
      *
      * @return A new 2D mesh node
      */
-    public moe.tochi.osbtk.model.Node2dInput create(List<Double> bitmapSize, String name, OsbOrigin origin) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput create(List<Double> bitmapSize, String name, OsbOrigin origin) throws ApiException {
         return create(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).origin(origin).build());
     }
 
@@ -121,7 +88,7 @@ public abstract class Mesh2d implements AutoCloseable {
      *
      * @return A new 2D mesh node
      */
-    public moe.tochi.osbtk.model.Node2dInput create(List<Double> bitmapSize, String name, OsbOrigin origin, String texturePath) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput create(List<Double> bitmapSize, String name, OsbOrigin origin, String texturePath) throws ApiException {
         return create(Mesh2dCreateOptions.builder().bitmapSize(bitmapSize).name(name).origin(origin).texturePath(texturePath).build());
     }
 
@@ -132,8 +99,8 @@ public abstract class Mesh2d implements AutoCloseable {
      *
      * @return A new 2D mesh node
      */
-    public moe.tochi.osbtk.model.Node2dInput create(Mesh2dCreateOptions options) throws ApiException {
-        return api.create(new Mesh2dCreateRequest()
+    public static moe.tochi.osbtk.model.Node2dInput create(Mesh2dCreateOptions options) throws ApiException {
+        return api().create(new Mesh2dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
             .origin(options.origin)

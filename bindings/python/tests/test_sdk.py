@@ -349,7 +349,7 @@ class SdkTests(unittest.TestCase):
             easing=Easing.INQUAD, t=25.0, from_=0.0, to=100.0
         )
         self.assertEqual(to_kwargs(options)["from"], 0.0)
-        eased = OsbClientEasing(STATELESS).stretch_easing(options)
+        eased = OsbClientEasing.stretch_easing(options)
         self.assertAlmostEqual(eased, 0.0625, places=6)
 
     def test_cubic_bezier_command_easing(self) -> None:
@@ -379,7 +379,7 @@ class SdkTests(unittest.TestCase):
         from osbtk.client.options import HelperOptions
         from osbtk.libraries._client import STATELESS
 
-        scaled = Helpers(STATELESS).call(
+        scaled = Helpers.call(
             HelperOptions(
                 name="keyframe.scaleKeyframes",
                 input={

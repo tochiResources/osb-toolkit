@@ -65,7 +65,7 @@ def main() -> None:
         ),
     }
 
-    helper_client = HelpersClient(STATELESS)
+    helper_client = HelpersClient
     helper_service = {
         "call": helper_client.call(
             HelperOptions(

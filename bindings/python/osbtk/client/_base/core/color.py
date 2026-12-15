@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.color_api import ColorAPI
 from ....models.channel2d import Channel2d
 from ....models.color4 import Color4
@@ -38,53 +36,27 @@ from ....models.color_to_space_request import ColorToSpaceRequest
 from ....models.color_transparentize_request import ColorTransparentizeRequest
 from ....models.color_with_alpha_request import ColorWithAlphaRequest
 from ....models.helper_request import HelperRequest
-from ....client_support import Disposable
 from ...options import ColorAdjustHueOptions, ColorApplyChannelOptions, ColorApplyOptions, ColorComplementOptions, ColorDarkenOptions, ColorDesaturateOptions, ColorFadeInOptions, ColorFadeOptions, ColorFadeOutOptions, ColorFromSpaceOptions, ColorGradientChannelOptions, ColorGradientOptions, ColorGrayscaleOptions, ColorInvertOptions, ColorLightenOptions, ColorMixOptions, ColorOffsetChannelOptions, ColorOffsetOptions, ColorOpacifyOptions, ColorRandomizeChannelOptions, ColorRandomizeOptions, ColorRotateHueOptions, ColorSaturateOptions, ColorScaleChannelOptions, ColorScaleOptions, ColorSetComponentOptions, ColorShadeOptions, ColorTintOptions, ColorToSpaceOptions, ColorTransparentizeOptions, ColorWithAlphaOptions, HelperOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Color(Disposable, ABC):
-    """The osb_client `Color` abstract base client."""
+class Color:
+    """The stateless osb_client `Color` base client."""
 
-    def __init__(self, api: ColorAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Color` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Color":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> ColorAPI:
+        """Returns the generated `Color` API bound to the stateless native bridge."""
+        return ColorAPI(cls._configuration())
 
     @overload
-    def adjust_hue(self, color: Color4, degrees: float) -> Color4:
+    @classmethod
+    def adjust_hue(cls, color: Color4, degrees: float) -> Color4:
         """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
@@ -97,7 +69,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def adjust_hue(self, options: ColorAdjustHueOptions) -> Color4:
+    @classmethod
+    def adjust_hue(cls, options: ColorAdjustHueOptions) -> Color4:
         """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
@@ -108,17 +81,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def adjust_hue(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def adjust_hue(cls, *args: object, **kwargs: object) -> Color4:
         """Rotate a color's HSL hue by the given angle in degrees.
 
         Returns:
             The color with its HSL hue rotated
         """
         options = args[0] if args and isinstance(args[0], ColorAdjustHueOptions) else ColorAdjustHueOptions(*args, **kwargs)
-        return self._api.adjust_hue(ColorAdjustHueRequest(**to_kwargs(options))).value
+        return cls._api().adjust_hue(ColorAdjustHueRequest(**to_kwargs(options))).value
 
     @overload
-    def apply(self, color: Color4, op: str) -> Color4:
+    @classmethod
+    def apply(cls, color: Color4, op: str) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -131,7 +106,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply(self, color: Color4, op: str, alpha: Optional[float]) -> Color4:
+    @classmethod
+    def apply(cls, color: Color4, op: str, alpha: Optional[float]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -145,7 +121,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply(self, color: Color4, op: str, alpha: Optional[float], amount: Optional[float]) -> Color4:
+    @classmethod
+    def apply(cls, color: Color4, op: str, alpha: Optional[float], amount: Optional[float]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -160,7 +137,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply(self, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int]) -> Color4:
+    @classmethod
+    def apply(cls, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -176,7 +154,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply(self, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float]) -> Color4:
+    @classmethod
+    def apply(cls, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -193,7 +172,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply(self, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4]) -> Color4:
+    @classmethod
+    def apply(cls, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -211,7 +191,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply(self, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str]) -> Color4:
+    @classmethod
+    def apply(cls, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -230,7 +211,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply(self, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str], value: Optional[float]) -> Color4:
+    @classmethod
+    def apply(cls, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str], value: Optional[float]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -250,7 +232,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply(self, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str], value: Optional[float], weight: Optional[float]) -> Color4:
+    @classmethod
+    def apply(cls, color: Color4, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str], value: Optional[float], weight: Optional[float]) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -271,7 +254,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply(self, options: ColorApplyOptions) -> Color4:
+    @classmethod
+    def apply(cls, options: ColorApplyOptions) -> Color4:
         """Apply a named color operation to a single color.
 
         Args:
@@ -282,17 +266,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def apply(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def apply(cls, *args: object, **kwargs: object) -> Color4:
         """Apply a named color operation to a single color.
 
         Returns:
             The color after applying the named operation
         """
         options = args[0] if args and isinstance(args[0], ColorApplyOptions) else ColorApplyOptions(*args, **kwargs)
-        return self._api.apply(ColorApplyRequest(**to_kwargs(options))).value
+        return cls._api().apply(ColorApplyRequest(**to_kwargs(options))).value
 
     @overload
-    def apply_channel(self, channel: Channel2d, op: str) -> Channel2d:
+    @classmethod
+    def apply_channel(cls, channel: Channel2d, op: str) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -305,7 +291,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply_channel(self, channel: Channel2d, op: str, alpha: Optional[float]) -> Channel2d:
+    @classmethod
+    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -319,7 +306,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply_channel(self, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float]) -> Channel2d:
+    @classmethod
+    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -334,7 +322,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply_channel(self, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int]) -> Channel2d:
+    @classmethod
+    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -350,7 +339,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply_channel(self, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float]) -> Channel2d:
+    @classmethod
+    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -367,7 +357,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply_channel(self, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4]) -> Channel2d:
+    @classmethod
+    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -385,7 +376,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply_channel(self, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str]) -> Channel2d:
+    @classmethod
+    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -404,7 +396,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply_channel(self, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str], value: Optional[float]) -> Channel2d:
+    @classmethod
+    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str], value: Optional[float]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -424,7 +417,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply_channel(self, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str], value: Optional[float], weight: Optional[float]) -> Channel2d:
+    @classmethod
+    def apply_channel(cls, channel: Channel2d, op: str, alpha: Optional[float], amount: Optional[float], component: Optional[int], degrees: Optional[float], other: Optional[Color4], space: Optional[str], value: Optional[float], weight: Optional[float]) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -445,7 +439,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def apply_channel(self, options: ColorApplyChannelOptions) -> Channel2d:
+    @classmethod
+    def apply_channel(cls, options: ColorApplyChannelOptions) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Args:
@@ -456,17 +451,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def apply_channel(self, *args: object, **kwargs: object) -> Channel2d:
+    @classmethod
+    def apply_channel(cls, *args: object, **kwargs: object) -> Channel2d:
         """Apply a named color operation to every keyframe in a color channel.
 
         Returns:
             The color channel after applying the named operation to every keyframe
         """
         options = args[0] if args and isinstance(args[0], ColorApplyChannelOptions) else ColorApplyChannelOptions(*args, **kwargs)
-        return self._api.apply_channel(ColorApplyChannelRequest(**to_kwargs(options))).value
+        return cls._api().apply_channel(ColorApplyChannelRequest(**to_kwargs(options))).value
 
     @overload
-    def call(self, name: str) -> Any:
+    @classmethod
+    def call(cls, name: str) -> Any:
         """Dispatch a raw color helper by name.
 
         Args:
@@ -478,7 +475,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def call(self, name: str, input: Optional[Any]) -> Any:
+    @classmethod
+    def call(cls, name: str, input: Optional[Any]) -> Any:
         """Dispatch a raw color helper by name.
 
         Args:
@@ -491,7 +489,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def call(self, options: HelperOptions) -> Any:
+    @classmethod
+    def call(cls, options: HelperOptions) -> Any:
         """Dispatch a raw color helper by name.
 
         Args:
@@ -502,17 +501,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def call(self, *args: object, **kwargs: object) -> Any:
+    @classmethod
+    def call(cls, *args: object, **kwargs: object) -> Any:
         """Dispatch a raw color helper by name.
 
         Returns:
             The color, color channel, or component tuple returned by the invoked color helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return self._api.call(HelperRequest(**to_kwargs(options))).value
+        return cls._api().call(HelperRequest(**to_kwargs(options))).value
 
     @overload
-    def complement(self, color: Color4) -> Color4:
+    @classmethod
+    def complement(cls, color: Color4) -> Color4:
         """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
@@ -524,7 +525,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def complement(self, options: ColorComplementOptions) -> Color4:
+    @classmethod
+    def complement(cls, options: ColorComplementOptions) -> Color4:
         """Return the color with its HSL hue rotated by 180 degrees.
 
         Args:
@@ -535,17 +537,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def complement(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def complement(cls, *args: object, **kwargs: object) -> Color4:
         """Return the color with its HSL hue rotated by 180 degrees.
 
         Returns:
             The complementary color, 180 degrees around the hue wheel
         """
         options = args[0] if args and isinstance(args[0], ColorComplementOptions) else ColorComplementOptions(*args, **kwargs)
-        return self._api.complement(ColorComplementRequest(**to_kwargs(options))).value
+        return cls._api().complement(ColorComplementRequest(**to_kwargs(options))).value
 
     @overload
-    def darken(self, amount: float, color: Color4) -> Color4:
+    @classmethod
+    def darken(cls, amount: float, color: Color4) -> Color4:
         """Reduce a color's HSL lightness by the given amount.
 
         Args:
@@ -558,7 +562,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def darken(self, options: ColorDarkenOptions) -> Color4:
+    @classmethod
+    def darken(cls, options: ColorDarkenOptions) -> Color4:
         """Reduce a color's HSL lightness by the given amount.
 
         Args:
@@ -569,17 +574,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def darken(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def darken(cls, *args: object, **kwargs: object) -> Color4:
         """Reduce a color's HSL lightness by the given amount.
 
         Returns:
             The color with its HSL lightness reduced
         """
         options = args[0] if args and isinstance(args[0], ColorDarkenOptions) else ColorDarkenOptions(*args, **kwargs)
-        return self._api.darken(ColorDarkenRequest(**to_kwargs(options))).value
+        return cls._api().darken(ColorDarkenRequest(**to_kwargs(options))).value
 
     @overload
-    def desaturate(self, amount: float, color: Color4) -> Color4:
+    @classmethod
+    def desaturate(cls, amount: float, color: Color4) -> Color4:
         """Reduce a color's HSL saturation by the given amount.
 
         Args:
@@ -592,7 +599,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def desaturate(self, options: ColorDesaturateOptions) -> Color4:
+    @classmethod
+    def desaturate(cls, options: ColorDesaturateOptions) -> Color4:
         """Reduce a color's HSL saturation by the given amount.
 
         Args:
@@ -603,17 +611,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def desaturate(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def desaturate(cls, *args: object, **kwargs: object) -> Color4:
         """Reduce a color's HSL saturation by the given amount.
 
         Returns:
             The color with its HSL saturation reduced
         """
         options = args[0] if args and isinstance(args[0], ColorDesaturateOptions) else ColorDesaturateOptions(*args, **kwargs)
-        return self._api.desaturate(ColorDesaturateRequest(**to_kwargs(options))).value
+        return cls._api().desaturate(ColorDesaturateRequest(**to_kwargs(options))).value
 
     @overload
-    def fade(self, alpha: float, color: Color4) -> Color4:
+    @classmethod
+    def fade(cls, alpha: float, color: Color4) -> Color4:
         """Set a color's alpha channel to the given alpha value.
 
         Args:
@@ -626,7 +636,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def fade(self, options: ColorFadeOptions) -> Color4:
+    @classmethod
+    def fade(cls, options: ColorFadeOptions) -> Color4:
         """Set a color's alpha channel to the given alpha value.
 
         Args:
@@ -637,17 +648,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def fade(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def fade(cls, *args: object, **kwargs: object) -> Color4:
         """Set a color's alpha channel to the given alpha value.
 
         Returns:
             The color with alpha set to the requested value
         """
         options = args[0] if args and isinstance(args[0], ColorFadeOptions) else ColorFadeOptions(*args, **kwargs)
-        return self._api.fade(ColorFadeRequest(**to_kwargs(options))).value
+        return cls._api().fade(ColorFadeRequest(**to_kwargs(options))).value
 
     @overload
-    def fade_in(self, amount: float, color: Color4) -> Color4:
+    @classmethod
+    def fade_in(cls, amount: float, color: Color4) -> Color4:
         """Raise a color's alpha channel by the given amount.
 
         Args:
@@ -660,7 +673,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def fade_in(self, options: ColorFadeInOptions) -> Color4:
+    @classmethod
+    def fade_in(cls, options: ColorFadeInOptions) -> Color4:
         """Raise a color's alpha channel by the given amount.
 
         Args:
@@ -671,17 +685,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def fade_in(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def fade_in(cls, *args: object, **kwargs: object) -> Color4:
         """Raise a color's alpha channel by the given amount.
 
         Returns:
             The color with raised alpha
         """
         options = args[0] if args and isinstance(args[0], ColorFadeInOptions) else ColorFadeInOptions(*args, **kwargs)
-        return self._api.fade_in(ColorFadeInRequest(**to_kwargs(options))).value
+        return cls._api().fade_in(ColorFadeInRequest(**to_kwargs(options))).value
 
     @overload
-    def fade_out(self, amount: float, color: Color4) -> Color4:
+    @classmethod
+    def fade_out(cls, amount: float, color: Color4) -> Color4:
         """Lower a color's alpha channel by the given amount.
 
         Args:
@@ -694,7 +710,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def fade_out(self, options: ColorFadeOutOptions) -> Color4:
+    @classmethod
+    def fade_out(cls, options: ColorFadeOutOptions) -> Color4:
         """Lower a color's alpha channel by the given amount.
 
         Args:
@@ -705,17 +722,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def fade_out(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def fade_out(cls, *args: object, **kwargs: object) -> Color4:
         """Lower a color's alpha channel by the given amount.
 
         Returns:
             The color with lowered alpha
         """
         options = args[0] if args and isinstance(args[0], ColorFadeOutOptions) else ColorFadeOutOptions(*args, **kwargs)
-        return self._api.fade_out(ColorFadeOutRequest(**to_kwargs(options))).value
+        return cls._api().fade_out(ColorFadeOutRequest(**to_kwargs(options))).value
 
     @overload
-    def from_space(self, value: List[float]) -> Color4:
+    @classmethod
+    def from_space(cls, value: List[float]) -> Color4:
         """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
@@ -727,7 +746,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def from_space(self, value: List[float], space: Optional[str]) -> Color4:
+    @classmethod
+    def from_space(cls, value: List[float], space: Optional[str]) -> Color4:
         """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
@@ -740,7 +760,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def from_space(self, options: ColorFromSpaceOptions) -> Color4:
+    @classmethod
+    def from_space(cls, options: ColorFromSpaceOptions) -> Color4:
         """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Args:
@@ -751,17 +772,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def from_space(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def from_space(cls, *args: object, **kwargs: object) -> Color4:
         """Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
         Returns:
             The color converted from the requested color space
         """
         options = args[0] if args and isinstance(args[0], ColorFromSpaceOptions) else ColorFromSpaceOptions(*args, **kwargs)
-        return self._api.from_space(ColorFromSpaceRequest(**to_kwargs(options))).value
+        return cls._api().from_space(ColorFromSpaceRequest(**to_kwargs(options))).value
 
     @overload
-    def gradient(self, stops: List[ColorStopInput], t: float) -> Color4:
+    @classmethod
+    def gradient(cls, stops: List[ColorStopInput], t: float) -> Color4:
         """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
@@ -774,7 +797,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def gradient(self, stops: List[ColorStopInput], t: float, repeat: Optional[bool]) -> Color4:
+    @classmethod
+    def gradient(cls, stops: List[ColorStopInput], t: float, repeat: Optional[bool]) -> Color4:
         """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
@@ -788,7 +812,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def gradient(self, stops: List[ColorStopInput], t: float, repeat: Optional[bool], space: Optional[str]) -> Color4:
+    @classmethod
+    def gradient(cls, stops: List[ColorStopInput], t: float, repeat: Optional[bool], space: Optional[str]) -> Color4:
         """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
@@ -803,7 +828,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def gradient(self, options: ColorGradientOptions) -> Color4:
+    @classmethod
+    def gradient(cls, options: ColorGradientOptions) -> Color4:
         """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Args:
@@ -814,17 +840,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def gradient(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def gradient(cls, *args: object, **kwargs: object) -> Color4:
         """Sample a multi-stop gradient at a normalized time in the chosen color space.
 
         Returns:
             The color sampled from the gradient at the requested time
         """
         options = args[0] if args and isinstance(args[0], ColorGradientOptions) else ColorGradientOptions(*args, **kwargs)
-        return self._api.gradient(ColorGradientRequest(**to_kwargs(options))).value
+        return cls._api().gradient(ColorGradientRequest(**to_kwargs(options))).value
 
     @overload
-    def gradient_channel(self, stops: List[ColorStopInput]) -> Channel2d:
+    @classmethod
+    def gradient_channel(cls, stops: List[ColorStopInput]) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
@@ -836,7 +864,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def gradient_channel(self, stops: List[ColorStopInput], count: Optional[int]) -> Channel2d:
+    @classmethod
+    def gradient_channel(cls, stops: List[ColorStopInput], count: Optional[int]) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
@@ -849,7 +878,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def gradient_channel(self, stops: List[ColorStopInput], count: Optional[int], end: Optional[float]) -> Channel2d:
+    @classmethod
+    def gradient_channel(cls, stops: List[ColorStopInput], count: Optional[int], end: Optional[float]) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
@@ -863,7 +893,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def gradient_channel(self, stops: List[ColorStopInput], count: Optional[int], end: Optional[float], repeat: Optional[bool]) -> Channel2d:
+    @classmethod
+    def gradient_channel(cls, stops: List[ColorStopInput], count: Optional[int], end: Optional[float], repeat: Optional[bool]) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
@@ -878,7 +909,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def gradient_channel(self, stops: List[ColorStopInput], count: Optional[int], end: Optional[float], repeat: Optional[bool], space: Optional[str]) -> Channel2d:
+    @classmethod
+    def gradient_channel(cls, stops: List[ColorStopInput], count: Optional[int], end: Optional[float], repeat: Optional[bool], space: Optional[str]) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
@@ -894,7 +926,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def gradient_channel(self, stops: List[ColorStopInput], count: Optional[int], end: Optional[float], repeat: Optional[bool], space: Optional[str], start: Optional[float]) -> Channel2d:
+    @classmethod
+    def gradient_channel(cls, stops: List[ColorStopInput], count: Optional[int], end: Optional[float], repeat: Optional[bool], space: Optional[str], start: Optional[float]) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
@@ -911,7 +944,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def gradient_channel(self, options: ColorGradientChannelOptions) -> Channel2d:
+    @classmethod
+    def gradient_channel(cls, options: ColorGradientChannelOptions) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Args:
@@ -922,17 +956,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def gradient_channel(self, *args: object, **kwargs: object) -> Channel2d:
+    @classmethod
+    def gradient_channel(cls, *args: object, **kwargs: object) -> Channel2d:
         """Build a color keyframe channel by sampling a gradient across a time range.
 
         Returns:
             The color channel sampled from the gradient over the requested range
         """
         options = args[0] if args and isinstance(args[0], ColorGradientChannelOptions) else ColorGradientChannelOptions(*args, **kwargs)
-        return self._api.gradient_channel(ColorGradientChannelRequest(**to_kwargs(options))).value
+        return cls._api().gradient_channel(ColorGradientChannelRequest(**to_kwargs(options))).value
 
     @overload
-    def grayscale(self, color: Color4) -> Color4:
+    @classmethod
+    def grayscale(cls, color: Color4) -> Color4:
         """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
@@ -944,7 +980,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def grayscale(self, options: ColorGrayscaleOptions) -> Color4:
+    @classmethod
+    def grayscale(cls, options: ColorGrayscaleOptions) -> Color4:
         """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Args:
@@ -955,17 +992,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def grayscale(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def grayscale(cls, *args: object, **kwargs: object) -> Color4:
         """Drop HSL saturation to zero while preserving lightness and alpha.
 
         Returns:
             The color with HSL saturation removed
         """
         options = args[0] if args and isinstance(args[0], ColorGrayscaleOptions) else ColorGrayscaleOptions(*args, **kwargs)
-        return self._api.grayscale(ColorGrayscaleRequest(**to_kwargs(options))).value
+        return cls._api().grayscale(ColorGrayscaleRequest(**to_kwargs(options))).value
 
     @overload
-    def invert(self, color: Color4) -> Color4:
+    @classmethod
+    def invert(cls, color: Color4) -> Color4:
         """Invert RGB channels while keeping alpha unchanged.
 
         Args:
@@ -977,7 +1016,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def invert(self, options: ColorInvertOptions) -> Color4:
+    @classmethod
+    def invert(cls, options: ColorInvertOptions) -> Color4:
         """Invert RGB channels while keeping alpha unchanged.
 
         Args:
@@ -988,17 +1028,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def invert(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def invert(cls, *args: object, **kwargs: object) -> Color4:
         """Invert RGB channels while keeping alpha unchanged.
 
         Returns:
             The color with RGB channels inverted
         """
         options = args[0] if args and isinstance(args[0], ColorInvertOptions) else ColorInvertOptions(*args, **kwargs)
-        return self._api.invert(ColorInvertRequest(**to_kwargs(options))).value
+        return cls._api().invert(ColorInvertRequest(**to_kwargs(options))).value
 
     @overload
-    def lighten(self, amount: float, color: Color4) -> Color4:
+    @classmethod
+    def lighten(cls, amount: float, color: Color4) -> Color4:
         """Raise a color's HSL lightness by the given amount.
 
         Args:
@@ -1011,7 +1053,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def lighten(self, options: ColorLightenOptions) -> Color4:
+    @classmethod
+    def lighten(cls, options: ColorLightenOptions) -> Color4:
         """Raise a color's HSL lightness by the given amount.
 
         Args:
@@ -1022,17 +1065,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def lighten(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def lighten(cls, *args: object, **kwargs: object) -> Color4:
         """Raise a color's HSL lightness by the given amount.
 
         Returns:
             The color with its HSL lightness raised
         """
         options = args[0] if args and isinstance(args[0], ColorLightenOptions) else ColorLightenOptions(*args, **kwargs)
-        return self._api.lighten(ColorLightenRequest(**to_kwargs(options))).value
+        return cls._api().lighten(ColorLightenRequest(**to_kwargs(options))).value
 
     @overload
-    def mix(self, color: Color4, other: Color4) -> Color4:
+    @classmethod
+    def mix(cls, color: Color4, other: Color4) -> Color4:
         """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
@@ -1045,7 +1090,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def mix(self, color: Color4, other: Color4, space: Optional[str]) -> Color4:
+    @classmethod
+    def mix(cls, color: Color4, other: Color4, space: Optional[str]) -> Color4:
         """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
@@ -1059,7 +1105,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def mix(self, color: Color4, other: Color4, space: Optional[str], weight: Optional[float]) -> Color4:
+    @classmethod
+    def mix(cls, color: Color4, other: Color4, space: Optional[str], weight: Optional[float]) -> Color4:
         """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
@@ -1074,7 +1121,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def mix(self, options: ColorMixOptions) -> Color4:
+    @classmethod
+    def mix(cls, options: ColorMixOptions) -> Color4:
         """Blend two colors using a weighted mix that accounts for alpha.
 
         Args:
@@ -1085,17 +1133,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def mix(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def mix(cls, *args: object, **kwargs: object) -> Color4:
         """Blend two colors using a weighted mix that accounts for alpha.
 
         Returns:
             The blended color
         """
         options = args[0] if args and isinstance(args[0], ColorMixOptions) else ColorMixOptions(*args, **kwargs)
-        return self._api.mix(ColorMixRequest(**to_kwargs(options))).value
+        return cls._api().mix(ColorMixRequest(**to_kwargs(options))).value
 
     @overload
-    def offset(self, color: Color4, delta: List[float]) -> Color4:
+    @classmethod
+    def offset(cls, color: Color4, delta: List[float]) -> Color4:
         """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
@@ -1108,7 +1158,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def offset(self, color: Color4, delta: List[float], space: Optional[str]) -> Color4:
+    @classmethod
+    def offset(cls, color: Color4, delta: List[float], space: Optional[str]) -> Color4:
         """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
@@ -1122,7 +1173,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def offset(self, options: ColorOffsetOptions) -> Color4:
+    @classmethod
+    def offset(cls, options: ColorOffsetOptions) -> Color4:
         """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Args:
@@ -1133,17 +1185,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def offset(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def offset(cls, *args: object, **kwargs: object) -> Color4:
         """Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
         Returns:
             The color with the component delta applied
         """
         options = args[0] if args and isinstance(args[0], ColorOffsetOptions) else ColorOffsetOptions(*args, **kwargs)
-        return self._api.offset(ColorOffsetRequest(**to_kwargs(options))).value
+        return cls._api().offset(ColorOffsetRequest(**to_kwargs(options))).value
 
     @overload
-    def offset_channel(self, channel: Channel2d, delta: List[float]) -> Channel2d:
+    @classmethod
+    def offset_channel(cls, channel: Channel2d, delta: List[float]) -> Channel2d:
         """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
@@ -1156,7 +1210,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def offset_channel(self, channel: Channel2d, delta: List[float], space: Optional[str]) -> Channel2d:
+    @classmethod
+    def offset_channel(cls, channel: Channel2d, delta: List[float], space: Optional[str]) -> Channel2d:
         """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
@@ -1170,7 +1225,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def offset_channel(self, options: ColorOffsetChannelOptions) -> Channel2d:
+    @classmethod
+    def offset_channel(cls, options: ColorOffsetChannelOptions) -> Channel2d:
         """Offset every keyframe in a color channel by a per-component delta.
 
         Args:
@@ -1181,17 +1237,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def offset_channel(self, *args: object, **kwargs: object) -> Channel2d:
+    @classmethod
+    def offset_channel(cls, *args: object, **kwargs: object) -> Channel2d:
         """Offset every keyframe in a color channel by a per-component delta.
 
         Returns:
             The color channel with the delta applied to every keyframe
         """
         options = args[0] if args and isinstance(args[0], ColorOffsetChannelOptions) else ColorOffsetChannelOptions(*args, **kwargs)
-        return self._api.offset_channel(ColorOffsetChannelRequest(**to_kwargs(options))).value
+        return cls._api().offset_channel(ColorOffsetChannelRequest(**to_kwargs(options))).value
 
     @overload
-    def opacify(self, amount: float, color: Color4) -> Color4:
+    @classmethod
+    def opacify(cls, amount: float, color: Color4) -> Color4:
         """Increase a color's alpha channel by the given amount.
 
         Args:
@@ -1204,7 +1262,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def opacify(self, options: ColorOpacifyOptions) -> Color4:
+    @classmethod
+    def opacify(cls, options: ColorOpacifyOptions) -> Color4:
         """Increase a color's alpha channel by the given amount.
 
         Args:
@@ -1215,17 +1274,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def opacify(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def opacify(cls, *args: object, **kwargs: object) -> Color4:
         """Increase a color's alpha channel by the given amount.
 
         Returns:
             The color with increased alpha
         """
         options = args[0] if args and isinstance(args[0], ColorOpacifyOptions) else ColorOpacifyOptions(*args, **kwargs)
-        return self._api.opacify(ColorOpacifyRequest(**to_kwargs(options))).value
+        return cls._api().opacify(ColorOpacifyRequest(**to_kwargs(options))).value
 
     @overload
-    def randomize(self, color: Color4) -> Color4:
+    @classmethod
+    def randomize(cls, color: Color4) -> Color4:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
@@ -1237,7 +1298,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def randomize(self, color: Color4, max: Optional[List[float]]) -> Color4:
+    @classmethod
+    def randomize(cls, color: Color4, max: Optional[List[float]]) -> Color4:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
@@ -1250,7 +1312,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def randomize(self, color: Color4, max: Optional[List[float]], min: Optional[List[float]]) -> Color4:
+    @classmethod
+    def randomize(cls, color: Color4, max: Optional[List[float]], min: Optional[List[float]]) -> Color4:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
@@ -1264,7 +1327,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def randomize(self, color: Color4, max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int]) -> Color4:
+    @classmethod
+    def randomize(cls, color: Color4, max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int]) -> Color4:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
@@ -1279,7 +1343,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def randomize(self, color: Color4, max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int], space: Optional[str]) -> Color4:
+    @classmethod
+    def randomize(cls, color: Color4, max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int], space: Optional[str]) -> Color4:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
@@ -1295,7 +1360,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def randomize(self, options: ColorRandomizeOptions) -> Color4:
+    @classmethod
+    def randomize(cls, options: ColorRandomizeOptions) -> Color4:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Args:
@@ -1306,17 +1372,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def randomize(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def randomize(cls, *args: object, **kwargs: object) -> Color4:
         """Jitter a color's components within seeded per-component ranges in the chosen space.
 
         Returns:
             The color with seeded jitter applied
         """
         options = args[0] if args and isinstance(args[0], ColorRandomizeOptions) else ColorRandomizeOptions(*args, **kwargs)
-        return self._api.randomize(ColorRandomizeRequest(**to_kwargs(options))).value
+        return cls._api().randomize(ColorRandomizeRequest(**to_kwargs(options))).value
 
     @overload
-    def randomize_channel(self, channel: Channel2d) -> Channel2d:
+    @classmethod
+    def randomize_channel(cls, channel: Channel2d) -> Channel2d:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
@@ -1328,7 +1396,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def randomize_channel(self, channel: Channel2d, max: Optional[List[float]]) -> Channel2d:
+    @classmethod
+    def randomize_channel(cls, channel: Channel2d, max: Optional[List[float]]) -> Channel2d:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
@@ -1341,7 +1410,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def randomize_channel(self, channel: Channel2d, max: Optional[List[float]], min: Optional[List[float]]) -> Channel2d:
+    @classmethod
+    def randomize_channel(cls, channel: Channel2d, max: Optional[List[float]], min: Optional[List[float]]) -> Channel2d:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
@@ -1355,7 +1425,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def randomize_channel(self, channel: Channel2d, max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int]) -> Channel2d:
+    @classmethod
+    def randomize_channel(cls, channel: Channel2d, max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int]) -> Channel2d:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
@@ -1370,7 +1441,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def randomize_channel(self, channel: Channel2d, max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int], space: Optional[str]) -> Channel2d:
+    @classmethod
+    def randomize_channel(cls, channel: Channel2d, max: Optional[List[float]], min: Optional[List[float]], seed: Optional[int], space: Optional[str]) -> Channel2d:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
@@ -1386,7 +1458,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def randomize_channel(self, options: ColorRandomizeChannelOptions) -> Channel2d:
+    @classmethod
+    def randomize_channel(cls, options: ColorRandomizeChannelOptions) -> Channel2d:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Args:
@@ -1397,17 +1470,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def randomize_channel(self, *args: object, **kwargs: object) -> Channel2d:
+    @classmethod
+    def randomize_channel(cls, *args: object, **kwargs: object) -> Channel2d:
         """Jitter every keyframe of a color channel within seeded per-component ranges.
 
         Returns:
             The color channel with seeded jitter applied to every keyframe
         """
         options = args[0] if args and isinstance(args[0], ColorRandomizeChannelOptions) else ColorRandomizeChannelOptions(*args, **kwargs)
-        return self._api.randomize_channel(ColorRandomizeChannelRequest(**to_kwargs(options))).value
+        return cls._api().randomize_channel(ColorRandomizeChannelRequest(**to_kwargs(options))).value
 
     @overload
-    def rotate_hue(self, color: Color4, degrees: float) -> Color4:
+    @classmethod
+    def rotate_hue(cls, color: Color4, degrees: float) -> Color4:
         """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
@@ -1420,7 +1495,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def rotate_hue(self, options: ColorRotateHueOptions) -> Color4:
+    @classmethod
+    def rotate_hue(cls, options: ColorRotateHueOptions) -> Color4:
         """Rotate a color's HSL hue by the given angle in degrees.
 
         Args:
@@ -1431,17 +1507,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def rotate_hue(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def rotate_hue(cls, *args: object, **kwargs: object) -> Color4:
         """Rotate a color's HSL hue by the given angle in degrees.
 
         Returns:
             The color with its HSL hue rotated
         """
         options = args[0] if args and isinstance(args[0], ColorRotateHueOptions) else ColorRotateHueOptions(*args, **kwargs)
-        return self._api.rotate_hue(ColorRotateHueRequest(**to_kwargs(options))).value
+        return cls._api().rotate_hue(ColorRotateHueRequest(**to_kwargs(options))).value
 
     @overload
-    def saturate(self, amount: float, color: Color4) -> Color4:
+    @classmethod
+    def saturate(cls, amount: float, color: Color4) -> Color4:
         """Raise a color's HSL saturation by the given amount.
 
         Args:
@@ -1454,7 +1532,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def saturate(self, options: ColorSaturateOptions) -> Color4:
+    @classmethod
+    def saturate(cls, options: ColorSaturateOptions) -> Color4:
         """Raise a color's HSL saturation by the given amount.
 
         Args:
@@ -1465,17 +1544,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def saturate(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def saturate(cls, *args: object, **kwargs: object) -> Color4:
         """Raise a color's HSL saturation by the given amount.
 
         Returns:
             The color with its HSL saturation raised
         """
         options = args[0] if args and isinstance(args[0], ColorSaturateOptions) else ColorSaturateOptions(*args, **kwargs)
-        return self._api.saturate(ColorSaturateRequest(**to_kwargs(options))).value
+        return cls._api().saturate(ColorSaturateRequest(**to_kwargs(options))).value
 
     @overload
-    def scale(self, color: Color4, factor: List[float]) -> Color4:
+    @classmethod
+    def scale(cls, color: Color4, factor: List[float]) -> Color4:
         """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
@@ -1488,7 +1569,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def scale(self, color: Color4, factor: List[float], space: Optional[str]) -> Color4:
+    @classmethod
+    def scale(cls, color: Color4, factor: List[float], space: Optional[str]) -> Color4:
         """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
@@ -1502,7 +1584,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def scale(self, options: ColorScaleOptions) -> Color4:
+    @classmethod
+    def scale(cls, options: ColorScaleOptions) -> Color4:
         """Multiply a color's components by a per-component factor in the chosen color space.
 
         Args:
@@ -1513,17 +1596,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def scale(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def scale(cls, *args: object, **kwargs: object) -> Color4:
         """Multiply a color's components by a per-component factor in the chosen color space.
 
         Returns:
             The color with the component factors applied
         """
         options = args[0] if args and isinstance(args[0], ColorScaleOptions) else ColorScaleOptions(*args, **kwargs)
-        return self._api.scale(ColorScaleRequest(**to_kwargs(options))).value
+        return cls._api().scale(ColorScaleRequest(**to_kwargs(options))).value
 
     @overload
-    def scale_channel(self, channel: Channel2d, factor: List[float]) -> Channel2d:
+    @classmethod
+    def scale_channel(cls, channel: Channel2d, factor: List[float]) -> Channel2d:
         """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
@@ -1536,7 +1621,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def scale_channel(self, channel: Channel2d, factor: List[float], space: Optional[str]) -> Channel2d:
+    @classmethod
+    def scale_channel(cls, channel: Channel2d, factor: List[float], space: Optional[str]) -> Channel2d:
         """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
@@ -1550,7 +1636,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def scale_channel(self, options: ColorScaleChannelOptions) -> Channel2d:
+    @classmethod
+    def scale_channel(cls, options: ColorScaleChannelOptions) -> Channel2d:
         """Multiply every keyframe of a color channel by a per-component factor.
 
         Args:
@@ -1561,17 +1648,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def scale_channel(self, *args: object, **kwargs: object) -> Channel2d:
+    @classmethod
+    def scale_channel(cls, *args: object, **kwargs: object) -> Channel2d:
         """Multiply every keyframe of a color channel by a per-component factor.
 
         Returns:
             The color channel with the factors applied to every keyframe
         """
         options = args[0] if args and isinstance(args[0], ColorScaleChannelOptions) else ColorScaleChannelOptions(*args, **kwargs)
-        return self._api.scale_channel(ColorScaleChannelRequest(**to_kwargs(options))).value
+        return cls._api().scale_channel(ColorScaleChannelRequest(**to_kwargs(options))).value
 
     @overload
-    def set_component(self, color: Color4, component: int, value: float) -> Color4:
+    @classmethod
+    def set_component(cls, color: Color4, component: int, value: float) -> Color4:
         """Replace one component of a color in the chosen color space.
 
         Args:
@@ -1585,7 +1674,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def set_component(self, color: Color4, component: int, value: float, space: Optional[str]) -> Color4:
+    @classmethod
+    def set_component(cls, color: Color4, component: int, value: float, space: Optional[str]) -> Color4:
         """Replace one component of a color in the chosen color space.
 
         Args:
@@ -1600,7 +1690,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def set_component(self, options: ColorSetComponentOptions) -> Color4:
+    @classmethod
+    def set_component(cls, options: ColorSetComponentOptions) -> Color4:
         """Replace one component of a color in the chosen color space.
 
         Args:
@@ -1611,17 +1702,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def set_component(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def set_component(cls, *args: object, **kwargs: object) -> Color4:
         """Replace one component of a color in the chosen color space.
 
         Returns:
             The color with the selected component replaced
         """
         options = args[0] if args and isinstance(args[0], ColorSetComponentOptions) else ColorSetComponentOptions(*args, **kwargs)
-        return self._api.set_component(ColorSetComponentRequest(**to_kwargs(options))).value
+        return cls._api().set_component(ColorSetComponentRequest(**to_kwargs(options))).value
 
     @overload
-    def shade(self, color: Color4) -> Color4:
+    @classmethod
+    def shade(cls, color: Color4) -> Color4:
         """Mix a color toward black by the given weight.
 
         Args:
@@ -1633,7 +1726,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def shade(self, color: Color4, space: Optional[str]) -> Color4:
+    @classmethod
+    def shade(cls, color: Color4, space: Optional[str]) -> Color4:
         """Mix a color toward black by the given weight.
 
         Args:
@@ -1646,7 +1740,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def shade(self, color: Color4, space: Optional[str], weight: Optional[float]) -> Color4:
+    @classmethod
+    def shade(cls, color: Color4, space: Optional[str], weight: Optional[float]) -> Color4:
         """Mix a color toward black by the given weight.
 
         Args:
@@ -1660,7 +1755,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def shade(self, options: ColorShadeOptions) -> Color4:
+    @classmethod
+    def shade(cls, options: ColorShadeOptions) -> Color4:
         """Mix a color toward black by the given weight.
 
         Args:
@@ -1671,17 +1767,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def shade(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def shade(cls, *args: object, **kwargs: object) -> Color4:
         """Mix a color toward black by the given weight.
 
         Returns:
             The color mixed toward black
         """
         options = args[0] if args and isinstance(args[0], ColorShadeOptions) else ColorShadeOptions(*args, **kwargs)
-        return self._api.shade(ColorShadeRequest(**to_kwargs(options))).value
+        return cls._api().shade(ColorShadeRequest(**to_kwargs(options))).value
 
     @overload
-    def tint(self, color: Color4) -> Color4:
+    @classmethod
+    def tint(cls, color: Color4) -> Color4:
         """Mix a color toward white by the given weight.
 
         Args:
@@ -1693,7 +1791,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def tint(self, color: Color4, space: Optional[str]) -> Color4:
+    @classmethod
+    def tint(cls, color: Color4, space: Optional[str]) -> Color4:
         """Mix a color toward white by the given weight.
 
         Args:
@@ -1706,7 +1805,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def tint(self, color: Color4, space: Optional[str], weight: Optional[float]) -> Color4:
+    @classmethod
+    def tint(cls, color: Color4, space: Optional[str], weight: Optional[float]) -> Color4:
         """Mix a color toward white by the given weight.
 
         Args:
@@ -1720,7 +1820,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def tint(self, options: ColorTintOptions) -> Color4:
+    @classmethod
+    def tint(cls, options: ColorTintOptions) -> Color4:
         """Mix a color toward white by the given weight.
 
         Args:
@@ -1731,17 +1832,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def tint(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def tint(cls, *args: object, **kwargs: object) -> Color4:
         """Mix a color toward white by the given weight.
 
         Returns:
             The color mixed toward white
         """
         options = args[0] if args and isinstance(args[0], ColorTintOptions) else ColorTintOptions(*args, **kwargs)
-        return self._api.tint(ColorTintRequest(**to_kwargs(options))).value
+        return cls._api().tint(ColorTintRequest(**to_kwargs(options))).value
 
     @overload
-    def to_space(self, color: Color4) -> List[float]:
+    @classmethod
+    def to_space(cls, color: Color4) -> List[float]:
         """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
@@ -1753,7 +1856,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def to_space(self, color: Color4, space: Optional[str]) -> List[float]:
+    @classmethod
+    def to_space(cls, color: Color4, space: Optional[str]) -> List[float]:
         """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
@@ -1766,7 +1870,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def to_space(self, options: ColorToSpaceOptions) -> List[float]:
+    @classmethod
+    def to_space(cls, options: ColorToSpaceOptions) -> List[float]:
         """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Args:
@@ -1777,17 +1882,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def to_space(self, *args: object, **kwargs: object) -> List[float]:
+    @classmethod
+    def to_space(cls, *args: object, **kwargs: object) -> List[float]:
         """Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
         Returns:
             The color components in the requested color space
         """
         options = args[0] if args and isinstance(args[0], ColorToSpaceOptions) else ColorToSpaceOptions(*args, **kwargs)
-        return self._api.to_space(ColorToSpaceRequest(**to_kwargs(options))).value
+        return cls._api().to_space(ColorToSpaceRequest(**to_kwargs(options))).value
 
     @overload
-    def transparentize(self, amount: float, color: Color4) -> Color4:
+    @classmethod
+    def transparentize(cls, amount: float, color: Color4) -> Color4:
         """Decrease a color's alpha channel by the given amount.
 
         Args:
@@ -1800,7 +1907,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def transparentize(self, options: ColorTransparentizeOptions) -> Color4:
+    @classmethod
+    def transparentize(cls, options: ColorTransparentizeOptions) -> Color4:
         """Decrease a color's alpha channel by the given amount.
 
         Args:
@@ -1811,17 +1919,19 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def transparentize(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def transparentize(cls, *args: object, **kwargs: object) -> Color4:
         """Decrease a color's alpha channel by the given amount.
 
         Returns:
             The color with decreased alpha
         """
         options = args[0] if args and isinstance(args[0], ColorTransparentizeOptions) else ColorTransparentizeOptions(*args, **kwargs)
-        return self._api.transparentize(ColorTransparentizeRequest(**to_kwargs(options))).value
+        return cls._api().transparentize(ColorTransparentizeRequest(**to_kwargs(options))).value
 
     @overload
-    def with_alpha(self, alpha: float, color: Color4) -> Color4:
+    @classmethod
+    def with_alpha(cls, alpha: float, color: Color4) -> Color4:
         """Return a color with its alpha channel set to the given value.
 
         Args:
@@ -1834,7 +1944,8 @@ class Color(Disposable, ABC):
         ...
 
     @overload
-    def with_alpha(self, options: ColorWithAlphaOptions) -> Color4:
+    @classmethod
+    def with_alpha(cls, options: ColorWithAlphaOptions) -> Color4:
         """Return a color with its alpha channel set to the given value.
 
         Args:
@@ -1845,11 +1956,12 @@ class Color(Disposable, ABC):
         """
         ...
 
-    def with_alpha(self, *args: object, **kwargs: object) -> Color4:
+    @classmethod
+    def with_alpha(cls, *args: object, **kwargs: object) -> Color4:
         """Return a color with its alpha channel set to the given value.
 
         Returns:
             The color with alpha set to the requested value
         """
         options = args[0] if args and isinstance(args[0], ColorWithAlphaOptions) else ColorWithAlphaOptions(*args, **kwargs)
-        return self._api.with_alpha(ColorWithAlphaRequest(**to_kwargs(options))).value
+        return cls._api().with_alpha(ColorWithAlphaRequest(**to_kwargs(options))).value

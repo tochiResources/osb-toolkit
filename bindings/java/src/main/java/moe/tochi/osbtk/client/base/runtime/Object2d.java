@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.runtime;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Object2dAPI;
 import moe.tochi.osbtk.model.Node2dAddChildRequest;
 import moe.tochi.osbtk.model.Node2dInput;
@@ -13,59 +14,25 @@ import moe.tochi.osbtk.client.Object2dStateOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Object2d` base client.
+ * The stateless OsbClient `Object2d` base client.
  */
-public abstract class Object2d implements AutoCloseable {
-    private final Object2dAPI api;
-
+public class Object2d {
     /**
-     * Creates a Object2d base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Object2d API
+     * @return the stateless API client
      */
-    protected Object2d(Object2dAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Object2d` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static Object2dAPI api() {
+        return new Object2dAPI(configuration());
     }
 
     /**
@@ -76,7 +43,7 @@ public abstract class Object2d implements AutoCloseable {
      *
      * @return The updated 2D node
      */
-    public moe.tochi.osbtk.model.Node2dInput addChild(Node2dInput child, Node2dInput node) throws ApiException {
+    public static moe.tochi.osbtk.model.Node2dInput addChild(Node2dInput child, Node2dInput node) throws ApiException {
         return addChild(Node2dAddChildOptions.builder().child(child).node(node).build());
     }
 
@@ -87,8 +54,8 @@ public abstract class Object2d implements AutoCloseable {
      *
      * @return The updated 2D node
      */
-    public moe.tochi.osbtk.model.Node2dInput addChild(Node2dAddChildOptions options) throws ApiException {
-        return api.addChild(new Node2dAddChildRequest()
+    public static moe.tochi.osbtk.model.Node2dInput addChild(Node2dAddChildOptions options) throws ApiException {
+        return api().addChild(new Node2dAddChildRequest()
             .child(options.child)
             .node(options.node));
     }
@@ -101,7 +68,7 @@ public abstract class Object2d implements AutoCloseable {
      *
      * @return The sampled 2D object state
      */
-    public moe.tochi.osbtk.model.Object2dState stateAt(Node2dInput node, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.Object2dState stateAt(Node2dInput node, Double time) throws ApiException {
         return stateAt(Object2dStateOptions.builder().node(node).time(time).build());
     }
 
@@ -112,8 +79,8 @@ public abstract class Object2d implements AutoCloseable {
      *
      * @return The sampled 2D object state
      */
-    public moe.tochi.osbtk.model.Object2dState stateAt(Object2dStateOptions options) throws ApiException {
-        return api.stateAt(new Object2dStateRequest()
+    public static moe.tochi.osbtk.model.Object2dState stateAt(Object2dStateOptions options) throws ApiException {
+        return api().stateAt(new Object2dStateRequest()
             .node(options.node)
             .time(options.time));
     }

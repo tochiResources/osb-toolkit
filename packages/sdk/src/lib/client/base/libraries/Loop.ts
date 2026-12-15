@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { LoopAPI } from '../../../api/LoopAPI';
 import type { LoopDetectResult } from '../../../models/LoopDetectResult';
 import type { LoopSampleInput } from '../../../models/LoopSampleInput';
@@ -7,23 +6,17 @@ import type { LoopDetectOptions } from '../../options';
 import { isLoopDetectOptions } from '../../options';
 
 /**
- * The abstract osbClient `Loop` base client.
+ * The stateless osbClient `Loop` base client.
  */
-export abstract class Loop implements Disposable {
-    /** Creates a new `Loop` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: LoopAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Loop {
+    /** The stateless native bridge configuration resolved by the `Loop` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Loop` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Loop` API client bound to the stateless native bridge. */
+    protected static get api(): LoopAPI {
+        throw new Error('osbClient `Loop` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -36,7 +29,7 @@ export abstract class Loop implements Disposable {
      *
      * @returns The detected loop period, if any
      */
-    async detect(maxPeriod: number, minPeriod: number, samples: LoopSampleInput[], tolerance: number): Promise<LoopDetectResult>;
+    static async detect(maxPeriod: number, minPeriod: number, samples: LoopSampleInput[], tolerance: number): Promise<LoopDetectResult>;
     /**
      * Detect a repeating loop period in a channel or sample sequence.
      *
@@ -44,7 +37,7 @@ export abstract class Loop implements Disposable {
      *
      * @returns The detected loop period, if any
      */
-    async detect(options: LoopDetectOptions): Promise<LoopDetectResult>;
+    static async detect(options: LoopDetectOptions): Promise<LoopDetectResult>;
     /**
      * Detect a repeating loop period in a channel or sample sequence.
      *
@@ -52,7 +45,7 @@ export abstract class Loop implements Disposable {
      *
      * @returns The detected loop period, if any
      */
-    async detect(optionsOrMaxPeriod?: LoopDetectOptions | number, minPeriod?: number, samples?: LoopSampleInput[], tolerance?: number): Promise<LoopDetectResult> {
+    static async detect(optionsOrMaxPeriod?: LoopDetectOptions | number, minPeriod?: number, samples?: LoopSampleInput[], tolerance?: number): Promise<LoopDetectResult> {
         const options: LoopDetectOptions = isLoopDetectOptions(optionsOrMaxPeriod)
             ? optionsOrMaxPeriod
             : ({ maxPeriod: optionsOrMaxPeriod, minPeriod: minPeriod, samples: samples, tolerance: tolerance } as LoopDetectOptions);

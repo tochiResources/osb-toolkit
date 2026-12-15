@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { Scene2dAPI } from '../../../api/Scene2dAPI';
 import type { ActiveItemResult } from '../../../models/ActiveItemResult';
 import type { Camera2dInput } from '../../../models/Camera2dInput';
@@ -13,23 +12,17 @@ import type { Scene2dActiveCameraOptions, Scene2dAddCameraOptions, Scene2dAddChi
 import { isScene2dActiveCameraOptions, isScene2dAddCameraOptions, isScene2dAddChildOptions, isScene2dAddTimelineOptions, isScene2dCreateNodeOptions, isScene2dGenerateOptions, isScene2dTimeRangeOptions } from '../../options';
 
 /**
- * The abstract osbClient `Scene2d` base client.
+ * The stateless osbClient `Scene2d` base client.
  */
-export abstract class Scene2d implements Disposable {
-    /** Creates a new `Scene2d` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: Scene2dAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Scene2d {
+    /** The stateless native bridge configuration resolved by the `Scene2d` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Scene2d` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Scene2d` API client bound to the stateless native bridge. */
+    protected static get api(): Scene2dAPI {
+        throw new Error('osbClient `Scene2d` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -39,7 +32,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The active 2D scene camera selection
      */
-    async activeCamera(scene: Scene2dInput): Promise<ActiveItemResult>;
+    static async activeCamera(scene: Scene2dInput): Promise<ActiveItemResult>;
     /**
      * Select a 2D scene's active camera: the active-command camera with the largest index.
      *
@@ -48,7 +41,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The active 2D scene camera selection
      */
-    async activeCamera(scene: Scene2dInput, time: number | null): Promise<ActiveItemResult>;
+    static async activeCamera(scene: Scene2dInput, time: number | null): Promise<ActiveItemResult>;
     /**
      * Select a 2D scene's active camera: the active-command camera with the largest index.
      *
@@ -56,7 +49,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The active 2D scene camera selection
      */
-    async activeCamera(options: Scene2dActiveCameraOptions): Promise<ActiveItemResult>;
+    static async activeCamera(options: Scene2dActiveCameraOptions): Promise<ActiveItemResult>;
     /**
      * Select a 2D scene's active camera: the active-command camera with the largest index.
      *
@@ -64,7 +57,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The active 2D scene camera selection
      */
-    async activeCamera(optionsOrScene?: Scene2dActiveCameraOptions | Scene2dInput, time?: number | null): Promise<ActiveItemResult> {
+    static async activeCamera(optionsOrScene?: Scene2dActiveCameraOptions | Scene2dInput, time?: number | null): Promise<ActiveItemResult> {
         const options: Scene2dActiveCameraOptions = isScene2dActiveCameraOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene, time: time } as Scene2dActiveCameraOptions);
@@ -79,7 +72,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The scene with the camera added
      */
-    async addCamera(camera: Camera2dInput, scene: Scene2dInput): Promise<Scene2dInput>;
+    static async addCamera(camera: Camera2dInput, scene: Scene2dInput): Promise<Scene2dInput>;
     /**
      * Add a 2D camera node to a scene and return the updated scene.
      *
@@ -87,7 +80,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The scene with the camera added
      */
-    async addCamera(options: Scene2dAddCameraOptions): Promise<Scene2dInput>;
+    static async addCamera(options: Scene2dAddCameraOptions): Promise<Scene2dInput>;
     /**
      * Add a 2D camera node to a scene and return the updated scene.
      *
@@ -95,7 +88,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The scene with the camera added
      */
-    async addCamera(optionsOrCamera?: Scene2dAddCameraOptions | Camera2dInput, scene?: Scene2dInput): Promise<Scene2dInput> {
+    static async addCamera(optionsOrCamera?: Scene2dAddCameraOptions | Camera2dInput, scene?: Scene2dInput): Promise<Scene2dInput> {
         const options: Scene2dAddCameraOptions = isScene2dAddCameraOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, scene: scene } as Scene2dAddCameraOptions);
@@ -110,7 +103,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The updated scene
      */
-    async addChild(child: Node2dInput, scene: Scene2dInput): Promise<Scene2dInput>;
+    static async addChild(child: Node2dInput, scene: Scene2dInput): Promise<Scene2dInput>;
     /**
      * Append a child node to a 2D scene and return the updated scene.
      *
@@ -118,7 +111,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The updated scene
      */
-    async addChild(options: Scene2dAddChildOptions): Promise<Scene2dInput>;
+    static async addChild(options: Scene2dAddChildOptions): Promise<Scene2dInput>;
     /**
      * Append a child node to a 2D scene and return the updated scene.
      *
@@ -126,7 +119,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The updated scene
      */
-    async addChild(optionsOrChild?: Scene2dAddChildOptions | Node2dInput, scene?: Scene2dInput): Promise<Scene2dInput> {
+    static async addChild(optionsOrChild?: Scene2dAddChildOptions | Node2dInput, scene?: Scene2dInput): Promise<Scene2dInput> {
         const options: Scene2dAddChildOptions = isScene2dAddChildOptions(optionsOrChild)
             ? optionsOrChild
             : ({ child: optionsOrChild, scene: scene } as Scene2dAddChildOptions);
@@ -141,7 +134,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The scene with the timeline added
      */
-    async addTimeline(scene: Scene2dInput, timeline: TimelineContextInput): Promise<Scene2dInput>;
+    static async addTimeline(scene: Scene2dInput, timeline: TimelineContextInput): Promise<Scene2dInput>;
     /**
      * Add a timeline context to a 2D scene and return the updated scene.
      *
@@ -149,7 +142,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The scene with the timeline added
      */
-    async addTimeline(options: Scene2dAddTimelineOptions): Promise<Scene2dInput>;
+    static async addTimeline(options: Scene2dAddTimelineOptions): Promise<Scene2dInput>;
     /**
      * Add a timeline context to a 2D scene and return the updated scene.
      *
@@ -157,7 +150,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The scene with the timeline added
      */
-    async addTimeline(optionsOrScene?: Scene2dAddTimelineOptions | Scene2dInput, timeline?: TimelineContextInput): Promise<Scene2dInput> {
+    static async addTimeline(optionsOrScene?: Scene2dAddTimelineOptions | Scene2dInput, timeline?: TimelineContextInput): Promise<Scene2dInput> {
         const options: Scene2dAddTimelineOptions = isScene2dAddTimelineOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene, timeline: timeline } as Scene2dAddTimelineOptions);
@@ -169,7 +162,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns A new 2D camera value
      */
-    async createCamera(): Promise<Camera2dInput> {
+    static async createCamera(): Promise<Camera2dInput> {
         return this.api.createCamera();
     }
 
@@ -178,7 +171,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns A new group node
      */
-    async createNode(): Promise<Node2dInput>;
+    static async createNode(): Promise<Node2dInput>;
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
@@ -186,7 +179,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns A new group node
      */
-    async createNode(layer: OsbLayer | null): Promise<Node2dInput>;
+    static async createNode(layer: OsbLayer | null): Promise<Node2dInput>;
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
@@ -195,7 +188,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns A new group node
      */
-    async createNode(layer: OsbLayer | null, name: string | null): Promise<Node2dInput>;
+    static async createNode(layer: OsbLayer | null, name: string | null): Promise<Node2dInput>;
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
@@ -203,7 +196,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns A new group node
      */
-    async createNode(options: Scene2dCreateNodeOptions): Promise<Node2dInput>;
+    static async createNode(options: Scene2dCreateNodeOptions): Promise<Node2dInput>;
     /**
      * Create a 2D group node for a scene with an optional layer and name.
      *
@@ -211,7 +204,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns A new group node
      */
-    async createNode(optionsOrLayer?: Scene2dCreateNodeOptions | OsbLayer | null, name?: string | null): Promise<Node2dInput> {
+    static async createNode(optionsOrLayer?: Scene2dCreateNodeOptions | OsbLayer | null, name?: string | null): Promise<Node2dInput> {
         const options: Scene2dCreateNodeOptions = isScene2dCreateNodeOptions(optionsOrLayer)
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Scene2dCreateNodeOptions);
@@ -225,7 +218,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The baked 2D storyboard
      */
-    async generate(input: Scene2dInput): Promise<Storyboard>;
+    static async generate(input: Scene2dInput): Promise<Storyboard>;
     /**
      * Bake a 2D scene of animated nodes into a storyboard model.
      *
@@ -233,7 +226,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The baked 2D storyboard
      */
-    async generate(options: Scene2dGenerateOptions): Promise<Storyboard>;
+    static async generate(options: Scene2dGenerateOptions): Promise<Storyboard>;
     /**
      * Bake a 2D scene of animated nodes into a storyboard model.
      *
@@ -241,7 +234,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The baked 2D storyboard
      */
-    async generate(optionsOrInput?: Scene2dGenerateOptions | Scene2dInput): Promise<Storyboard> {
+    static async generate(optionsOrInput?: Scene2dGenerateOptions | Scene2dInput): Promise<Storyboard> {
         const options: Scene2dGenerateOptions = isScene2dGenerateOptions(optionsOrInput)
             ? optionsOrInput
             : ({ input: optionsOrInput } as Scene2dGenerateOptions);
@@ -255,7 +248,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The scene's keyframed span
      */
-    async timeRange(scene: Scene2dInput): Promise<Scene2dTimeRangeResult>;
+    static async timeRange(scene: Scene2dInput): Promise<Scene2dTimeRangeResult>;
     /**
      * Return the 2D scene's keyframed time span.
      *
@@ -263,7 +256,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The scene's keyframed span
      */
-    async timeRange(options: Scene2dTimeRangeOptions): Promise<Scene2dTimeRangeResult>;
+    static async timeRange(options: Scene2dTimeRangeOptions): Promise<Scene2dTimeRangeResult>;
     /**
      * Return the 2D scene's keyframed time span.
      *
@@ -271,7 +264,7 @@ export abstract class Scene2d implements Disposable {
      *
      * @returns The scene's keyframed span
      */
-    async timeRange(optionsOrScene?: Scene2dTimeRangeOptions | Scene2dInput): Promise<Scene2dTimeRangeResult> {
+    static async timeRange(optionsOrScene?: Scene2dTimeRangeOptions | Scene2dInput): Promise<Scene2dTimeRangeResult> {
         const options: Scene2dTimeRangeOptions = isScene2dTimeRangeOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene } as Scene2dTimeRangeOptions);

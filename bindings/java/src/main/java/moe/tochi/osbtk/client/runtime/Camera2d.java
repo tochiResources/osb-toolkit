@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.Camera2dAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Camera2d` client.
+ * The abstract stateless OsbClient `Camera2d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Camera2d extends moe.tochi.osbtk.client.base.runtime.Camera2d implements AutoCloseable {
+public abstract class Camera2d extends moe.tochi.osbtk.client.base.runtime.Camera2d {
     /**
-     * Creates a new `Camera2d` client.
-     */
-    public Camera2d() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Camera2d` client using the given API client.
-     */
-    public Camera2d(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Camera2d(ClientLease lease) {
-        super(new Camera2dAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Camera2d` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Camera2d` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Camera2d;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Camera2d` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static Camera2dAPI api() {
+        return new Camera2dAPI(configuration());
+    }
 }

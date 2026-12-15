@@ -8,33 +8,16 @@ import moe.tochi.osbtk.api.AnimationAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Animation` client.
+ * The abstract OsbClient `Animation` client. Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
  */
-public class Animation extends moe.tochi.osbtk.client.base.runtime.Animation implements AutoCloseable {
-    /**
-     * Creates a new `Animation` client bound to a live native runtime.
-     */
-    public Animation() {
-        this(ClientSessions.runtime(null, 640.0, 480.0), 0, 0);
-    }
-
-    /**
-     * Creates a new `Animation` client using the given API client.
-     */
-    public Animation(ApiClient apiClient) {
-        this(ClientSessions.runtime(apiClient, 640.0, 480.0), 0, 0);
-    }
-
-    /**
-     * Creates a new `Animation` client bound to a layer/sprite handle pair.
-     */
-    public Animation(ApiClient apiClient, int layer, int sprite) {
-        this(ClientSessions.runtime(apiClient, 640.0, 480.0), layer, sprite);
-    }
-
-    private Animation(ClientLease lease, int layer, int sprite) {
+public abstract class Animation extends moe.tochi.osbtk.client.base.runtime.Animation implements AutoCloseable {
+    Animation(ClientLease lease, int layer, int sprite) {
         super(new AnimationAPI(lease.apiClient()), layer, sprite);
         initializeClient(lease);
+    }
+
+    static Animation createClient(ApiClient apiClient, int layer, int sprite) {
+        return new AnimationImpl(ClientSessions.runtime(apiClient, 640.0, 480.0), layer, sprite);
     }
 
     /**
@@ -47,4 +30,10 @@ public class Animation extends moe.tochi.osbtk.client.base.runtime.Animation imp
         return value instanceof Animation;
     }
 
+}
+
+class AnimationImpl extends Animation {
+    AnimationImpl(ClientLease lease, int layer, int sprite) {
+        super(lease, layer, sprite);
+    }
 }

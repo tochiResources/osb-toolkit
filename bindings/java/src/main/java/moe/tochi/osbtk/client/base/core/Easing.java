@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.core;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.EasingAPI;
 import moe.tochi.osbtk.model.EasingAmplifyBezierRequest;
 import moe.tochi.osbtk.model.EasingAmplifyEasingRequest;
@@ -38,59 +39,25 @@ import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Easing` base client.
+ * The stateless OsbClient `Easing` base client.
  */
-public abstract class Easing implements AutoCloseable {
-    private final EasingAPI api;
-
+public class Easing {
     /**
-     * Creates a Easing base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Easing API
+     * @return the stateless API client
      */
-    protected Easing(EasingAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Easing` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static EasingAPI api() {
+        return new EasingAPI(configuration());
     }
 
     /**
@@ -104,7 +71,7 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The amplified cubic-bezier easing value at `t`
      */
-    public double amplifyBezier(Double t, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public static double amplifyBezier(Double t, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return amplifyBezier(EasingAmplifyBezierOptions.builder().t(t).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -120,7 +87,7 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The amplified cubic-bezier easing value at `t`
      */
-    public double amplifyBezier(Double t, Double x1, Double x2, Double y1, Double y2, Double amount) throws ApiException {
+    public static double amplifyBezier(Double t, Double x1, Double x2, Double y1, Double y2, Double amount) throws ApiException {
         return amplifyBezier(EasingAmplifyBezierOptions.builder().t(t).x1(x1).x2(x2).y1(y1).y2(y2).amount(amount).build());
     }
 
@@ -131,8 +98,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The amplified cubic-bezier easing value at `t`
      */
-    public double amplifyBezier(EasingAmplifyBezierOptions options) throws ApiException {
-        return api.amplifyBezier(new EasingAmplifyBezierRequest()
+    public static double amplifyBezier(EasingAmplifyBezierOptions options) throws ApiException {
+        return api().amplifyBezier(new EasingAmplifyBezierRequest()
             .amount(options.amount)
             .t(options.t)
             .x1(options.x1)
@@ -148,8 +115,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The amplified easing value
      */
-    public double amplifyEasing(EasingAmplifyEasingOptions options) throws ApiException {
-        return api.amplifyEasing(new EasingAmplifyEasingRequest()
+    public static double amplifyEasing(EasingAmplifyEasingOptions options) throws ApiException {
+        return api().amplifyEasing(new EasingAmplifyEasingRequest()
             .amount(options.amount)
             .easing(options.easing)
             .t(options.t)).getValue();
@@ -166,7 +133,7 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The cubic-bezier easing value at `t`
      */
-    public double bezierValue(Double t, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public static double bezierValue(Double t, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return bezierValue(EasingBezierValueOptions.builder().t(t).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -177,8 +144,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The cubic-bezier easing value at `t`
      */
-    public double bezierValue(EasingBezierValueOptions options) throws ApiException {
-        return api.bezierValue(new EasingBezierValueRequest()
+    public static double bezierValue(EasingBezierValueOptions options) throws ApiException {
+        return api().bezierValue(new EasingBezierValueRequest()
             .t(options.t)
             .x1(options.x1)
             .x2(options.x2)
@@ -193,8 +160,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The blended easing value
      */
-    public double blendEasing(EasingBlendEasingOptions options) throws ApiException {
-        return api.blendEasing(new EasingBlendEasingRequest()
+    public static double blendEasing(EasingBlendEasingOptions options) throws ApiException {
+        return api().blendEasing(new EasingBlendEasingRequest()
             .a(options.a)
             .amount(options.amount)
             .b(options.b)
@@ -208,7 +175,7 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The scalar easing value or sample list returned by the invoked easing helper
      */
-    public Object call(String name) throws ApiException {
+    public static Object call(String name) throws ApiException {
         return call(HelperOptions.builder().name(name).build());
     }
 
@@ -220,7 +187,7 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The scalar easing value or sample list returned by the invoked easing helper
      */
-    public Object call(String name, Object input) throws ApiException {
+    public static Object call(String name, Object input) throws ApiException {
         return call(HelperOptions.builder().name(name).input(input).build());
     }
 
@@ -231,8 +198,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The scalar easing value or sample list returned by the invoked easing helper
      */
-    public Object call(HelperOptions options) throws ApiException {
-        return api.call(new HelperRequest()
+    public static Object call(HelperOptions options) throws ApiException {
+        return api().call(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
     }
@@ -244,8 +211,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The composed easing value
      */
-    public double composeEasing(EasingComposeEasingOptions options) throws ApiException {
-        return api.composeEasing(new EasingComposeEasingRequest()
+    public static double composeEasing(EasingComposeEasingOptions options) throws ApiException {
+        return api().composeEasing(new EasingComposeEasingRequest()
             .inner(options.inner)
             .outer(options.outer)
             .t(options.t)).getValue();
@@ -258,8 +225,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The mirrored easing value
      */
-    public double mirrorEasing(EasingMirrorEasingOptions options) throws ApiException {
-        return api.mirrorEasing(new EasingMirrorEasingRequest()
+    public static double mirrorEasing(EasingMirrorEasingOptions options) throws ApiException {
+        return api().mirrorEasing(new EasingMirrorEasingRequest()
             .easing(options.easing)
             .t(options.t)).getValue();
     }
@@ -271,8 +238,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The ping-ponged easing value
      */
-    public double pingPongEasing(EasingPingPongEasingOptions options) throws ApiException {
-        return api.pingPongEasing(new EasingPingPongEasingRequest()
+    public static double pingPongEasing(EasingPingPongEasingOptions options) throws ApiException {
+        return api().pingPongEasing(new EasingPingPongEasingRequest()
             .easing(options.easing)
             .t(options.t)).getValue();
     }
@@ -285,7 +252,7 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The remapped easing value
      */
-    public double remapEasing(List<EasingSegmentInput> segments, Double t) throws ApiException {
+    public static double remapEasing(List<EasingSegmentInput> segments, Double t) throws ApiException {
         return remapEasing(EasingRemapEasingOptions.builder().segments(segments).t(t).build());
     }
 
@@ -296,8 +263,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The remapped easing value
      */
-    public double remapEasing(EasingRemapEasingOptions options) throws ApiException {
-        return api.remapEasing(new EasingRemapEasingRequest()
+    public static double remapEasing(EasingRemapEasingOptions options) throws ApiException {
+        return api().remapEasing(new EasingRemapEasingRequest()
             .segments(options.segments)
             .t(options.t)).getValue();
     }
@@ -309,8 +276,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The repeated easing value
      */
-    public double repeatEasing(EasingRepeatEasingOptions options) throws ApiException {
-        return api.repeatEasing(new EasingRepeatEasingRequest()
+    public static double repeatEasing(EasingRepeatEasingOptions options) throws ApiException {
+        return api().repeatEasing(new EasingRepeatEasingRequest()
             .count(options.count)
             .easing(options.easing)
             .t(options.t)).getValue();
@@ -323,8 +290,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The time-reversed easing value
      */
-    public double reverseEasing(EasingReverseEasingOptions options) throws ApiException {
-        return api.reverseEasing(new EasingReverseEasingRequest()
+    public static double reverseEasing(EasingReverseEasingOptions options) throws ApiException {
+        return api().reverseEasing(new EasingReverseEasingRequest()
             .easing(options.easing)
             .t(options.t)).getValue();
     }
@@ -339,7 +306,7 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The evenly spaced cubic-bezier samples
      */
-    public List<Double> sampleBezier(Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public static List<Double> sampleBezier(Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return sampleBezier(EasingSampleBezierOptions.builder().x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -354,7 +321,7 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The evenly spaced cubic-bezier samples
      */
-    public List<Double> sampleBezier(Double x1, Double x2, Double y1, Double y2, Integer count) throws ApiException {
+    public static List<Double> sampleBezier(Double x1, Double x2, Double y1, Double y2, Integer count) throws ApiException {
         return sampleBezier(EasingSampleBezierOptions.builder().x1(x1).x2(x2).y1(y1).y2(y2).count(count).build());
     }
 
@@ -365,8 +332,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The evenly spaced cubic-bezier samples
      */
-    public List<Double> sampleBezier(EasingSampleBezierOptions options) throws ApiException {
-        return api.sampleBezier(new EasingSampleBezierRequest()
+    public static List<Double> sampleBezier(EasingSampleBezierOptions options) throws ApiException {
+        return api().sampleBezier(new EasingSampleBezierRequest()
             .count(options.count)
             .x1(options.x1)
             .x2(options.x2)
@@ -381,8 +348,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The evenly spaced easing samples
      */
-    public List<Double> sampleEasing(EasingSampleEasingOptions options) throws ApiException {
-        return api.sampleEasing(new EasingSampleEasingRequest()
+    public static List<Double> sampleEasing(EasingSampleEasingOptions options) throws ApiException {
+        return api().sampleEasing(new EasingSampleEasingRequest()
             .count(options.count)
             .easing(options.easing)).getValue();
     }
@@ -395,7 +362,7 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The stagger offset in milliseconds
      */
-    public double staggerEasing(Integer index, Double step) throws ApiException {
+    public static double staggerEasing(Integer index, Double step) throws ApiException {
         return staggerEasing(EasingStaggerEasingOptions.builder().index(index).step(step).build());
     }
 
@@ -406,8 +373,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The stagger offset in milliseconds
      */
-    public double staggerEasing(EasingStaggerEasingOptions options) throws ApiException {
-        return api.staggerEasing(new EasingStaggerEasingRequest()
+    public static double staggerEasing(EasingStaggerEasingOptions options) throws ApiException {
+        return api().staggerEasing(new EasingStaggerEasingRequest()
             .index(options.index)
             .step(options.step)).getValue();
     }
@@ -419,8 +386,8 @@ public abstract class Easing implements AutoCloseable {
      *
      * @return The eased value over the remapped subrange
      */
-    public double stretchEasing(EasingStretchEasingOptions options) throws ApiException {
-        return api.stretchEasing(new EasingStretchEasingRequest()
+    public static double stretchEasing(EasingStretchEasingOptions options) throws ApiException {
+        return api().stretchEasing(new EasingStretchEasingRequest()
             .easing(options.easing)
             .from(options.from)
             .t(options.t)

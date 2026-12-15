@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.runtime;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Line3dAPI;
 import moe.tochi.osbtk.model.Line3dCreateRequest;
 import moe.tochi.osbtk.model.Line3dExCreateRequest;
@@ -12,59 +13,25 @@ import moe.tochi.osbtk.client.Line3dExCreateOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Line3d` base client.
+ * The stateless OsbClient `Line3d` base client.
  */
-public abstract class Line3d implements AutoCloseable {
-    private final Line3dAPI api;
-
+public class Line3d {
     /**
-     * Creates a Line3d base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Line3d API
+     * @return the stateless API client
      */
-    protected Line3d(Line3dAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Line3d` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static Line3dAPI api() {
+        return new Line3dAPI(configuration());
     }
 
     /**
@@ -74,7 +41,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput create(String texturePath) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath) throws ApiException {
         return create(Line3dCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -86,7 +53,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize) throws ApiException {
         return create(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
     }
 
@@ -99,7 +66,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
         return create(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).build());
     }
 
@@ -113,7 +80,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
         return create(Line3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).origin(origin).build());
     }
 
@@ -124,8 +91,8 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput create(Line3dCreateOptions options) throws ApiException {
-        return api.create(new Line3dCreateRequest()
+    public static moe.tochi.osbtk.model.Node3dInput create(Line3dCreateOptions options) throws ApiException {
+        return api().create(new Line3dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
             .origin(options.origin)
@@ -139,7 +106,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new extended 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createEx(String texturePath) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -151,7 +118,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new extended 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
     }
 
@@ -164,7 +131,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new extended 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).build());
     }
 
@@ -178,7 +145,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new extended 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).build());
     }
 
@@ -193,7 +160,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new extended 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).build());
     }
 
@@ -209,7 +176,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new extended 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).build());
     }
 
@@ -226,7 +193,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new extended 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).build());
     }
 
@@ -244,7 +211,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new extended 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).build());
     }
 
@@ -263,7 +230,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new extended 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).endThickness(endThickness).build());
     }
 
@@ -283,7 +250,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new extended 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).endThickness(endThickness).orientedCaps(orientedCaps).build());
     }
 
@@ -304,7 +271,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new extended 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps, Integer origin) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps, Integer origin) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).endThickness(endThickness).orientedCaps(orientedCaps).origin(origin).build());
     }
 
@@ -326,7 +293,7 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new extended 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps, Integer origin, Double startThickness) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput createEx(String texturePath, List<Double> bitmapSize, Double capOverlap, String capSprite, Double edgeOverlap, String edgeSprite, Boolean enableEndCap, Boolean enableStartCap, Double endThickness, Boolean orientedCaps, Integer origin, Double startThickness) throws ApiException {
         return createEx(Line3dExCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).capOverlap(capOverlap).capSprite(capSprite).edgeOverlap(edgeOverlap).edgeSprite(edgeSprite).enableEndCap(enableEndCap).enableStartCap(enableStartCap).endThickness(endThickness).orientedCaps(orientedCaps).origin(origin).startThickness(startThickness).build());
     }
 
@@ -337,8 +304,8 @@ public abstract class Line3d implements AutoCloseable {
      *
      * @return A new extended 3D line node
      */
-    public moe.tochi.osbtk.model.Node3dInput createEx(Line3dExCreateOptions options) throws ApiException {
-        return api.createEx(new Line3dExCreateRequest()
+    public static moe.tochi.osbtk.model.Node3dInput createEx(Line3dExCreateOptions options) throws ApiException {
+        return api().createEx(new Line3dExCreateRequest()
             .bitmapSize(options.bitmapSize)
             .capOverlap(options.capOverlap)
             .capSprite(options.capSprite)

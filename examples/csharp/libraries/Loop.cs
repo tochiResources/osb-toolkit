@@ -12,7 +12,7 @@ public static class Loop
 {
     public static void Main()
     {
-        LoopDetectResult loop = osb.Loop.Detect(
+        LoopDetectResult loop = tochiRes.osbTK.Client.Libraries.Loop.Detect(
             new LoopDetectOptions
             {
                 Samples =

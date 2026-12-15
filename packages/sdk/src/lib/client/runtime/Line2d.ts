@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { Line2dAPI } from '../../api/Line2dAPI';
 import { Line2d as Line2dBase } from '../base/runtime/Line2d';
 
 /**
- * The osbClient `Line2d` client.
+ * The abstract stateless osbClient `Line2d` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Line2d extends Line2dBase implements Disposable {
-    /**
-     * Creates a new `Line2d` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new Line2dAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Line2d extends Line2dBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Line2d` instance.
-     */
-    static instanceOf(value: unknown): value is Line2d {
-        return value instanceof Line2d;
+    /** The generated `Line2d` API client bound to the stateless native bridge. */
+    protected static get api(): Line2dAPI {
+        return new Line2dAPI(this.configuration);
     }
 }

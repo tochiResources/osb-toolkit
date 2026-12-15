@@ -25,32 +25,32 @@ int main() {
             fill.a = 255;
             shape.fill = fill;
             render.shapes.push_back(shape);
-            client.image_gen.render_shapes(render);
+            osbtk::osb_client::ImageGen::render_shapes(render);
 
             osbtk::osb_client::PathOptions info_path;
             info_path.path = shape_output;
-            const osbtk::sdk::Json info = client.media.info(info_path);
+            const osbtk::sdk::Json info = osbtk::osb_client::Media::info(info_path);
 
             const std::string frames_dir = temp.file("frames");
             std::filesystem::create_directories(frames_dir);
             osbtk::osb_client::ExtractFramesOptions extract;
             extract.input = shape_output;
             extract.output_dir = frames_dir;
-            const osbtk::sdk::Json frames = client.media.extract_frames(extract);
+            const osbtk::sdk::Json frames = osbtk::osb_client::Media::extract_frames(extract);
 
             const std::string clip_path = temp.file("clip.mp4");
             osbtk::osb_client::EncodeVideoOptions encode;
             encode.input_pattern = (temp.path / "frames" / "frame_%04d.png").string();
             encode.output = clip_path;
             encode.fps = 2.0;
-            const osbtk::sdk::Json clip = client.media.encode_video(encode);
+            const osbtk::sdk::Json clip = osbtk::osb_client::Media::encode_video(encode);
 
             const std::string audio_path = temp.file("extracted.wav");
             osbtk::osb_client::ExtractAudioOptions extract_audio;
             extract_audio.input = clip_path;
             extract_audio.output = audio_path;
             const auto audio_result = examples::attempt("Media.extractAudio", [&] {
-                client.media.extract_audio(extract_audio);
+                osbtk::osb_client::Media::extract_audio(extract_audio);
                 return true;
             });
             if (!audio_result.ok) {
@@ -65,7 +65,7 @@ int main() {
             video.height = 180;
             video.end = 0.1;
             video.fps = 2.0;
-            const osbtk::sdk::Json storyboard = client.media.export_storyboard(video);
+            const osbtk::sdk::Json storyboard = osbtk::osb_client::Media::export_storyboard(video);
 
             std::string summary = "{\"info\":" +
                 osbtk::sdk::detail::quote(info.at("format").string()) +

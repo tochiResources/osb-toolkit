@@ -26,23 +26,21 @@ public final class Easing {
     private Easing() {}
 
     public static void main(String[] args) throws Exception {
-        var easing =
-                new moe.tochi.osbtk.client.core.Easing(
-                        Examples.statelessClient());
+
         var inQuad = moe.tochi.osbtk.model.Easing.IN_QUAD;
         var outQuad = moe.tochi.osbtk.model.Easing.OUT_QUAD;
 
         Map<String, Object> results =
                 Examples.map(
                         "amplify",
-                                easing.amplifyEasing(
+                                moe.tochi.osbtk.client.core.Easing.amplifyEasing(
                                         EasingAmplifyEasingOptions.builder()
                                                 .easing(inQuad)
                                                 .t(0.5)
                                                 .amount(2.0)
                                                 .build()),
                         "amplifyBezier",
-                                easing.amplifyBezier(
+                                moe.tochi.osbtk.client.core.Easing.amplifyBezier(
                                         EasingAmplifyBezierOptions.builder()
                                                 .x1(0.42)
                                                 .y1(0.0)
@@ -52,7 +50,7 @@ public final class Easing {
                                                 .amount(2.0)
                                                 .build()),
                         "bezier",
-                                easing.bezierValue(
+                                moe.tochi.osbtk.client.core.Easing.bezierValue(
                                         EasingBezierValueOptions.builder()
                                                 .x1(0.42)
                                                 .y1(0.0)
@@ -61,7 +59,7 @@ public final class Easing {
                                                 .t(0.5)
                                                 .build()),
                         "blend",
-                                easing.blendEasing(
+                                moe.tochi.osbtk.client.core.Easing.blendEasing(
                                         EasingBlendEasingOptions.builder()
                                                 .a(inQuad)
                                                 .b(outQuad)
@@ -69,30 +67,30 @@ public final class Easing {
                                                 .amount(0.5)
                                                 .build()),
                         "call",
-                                easing.call(
-                                        "easing.reverseEasing",
+                                moe.tochi.osbtk.client.core.Easing.call(
+                                        "moe.tochi.osbtk.client.core.Easing.reverseEasing",
                                         Map.of("easing", "InQuad", "t", 0.5)),
                         "compose",
-                                easing.composeEasing(
+                                moe.tochi.osbtk.client.core.Easing.composeEasing(
                                         EasingComposeEasingOptions.builder()
                                                 .outer(outQuad)
                                                 .inner(inQuad)
                                                 .t(0.5)
                                                 .build()),
                         "mirror",
-                                easing.mirrorEasing(
+                                moe.tochi.osbtk.client.core.Easing.mirrorEasing(
                                         EasingMirrorEasingOptions.builder()
                                                 .easing(inQuad)
                                                 .t(0.25)
                                                 .build()),
                         "pingPong",
-                                easing.pingPongEasing(
+                                moe.tochi.osbtk.client.core.Easing.pingPongEasing(
                                         EasingPingPongEasingOptions.builder()
                                                 .easing(inQuad)
                                                 .t(0.75)
                                                 .build()),
                         "remap",
-                                easing.remapEasing(
+                                moe.tochi.osbtk.client.core.Easing.remapEasing(
                                         EasingRemapEasingOptions.builder()
                                                 .segments(
                                                         List.of(
@@ -111,26 +109,26 @@ public final class Easing {
                                                 .t(0.5)
                                                 .build()),
                         "repeat",
-                                easing.repeatEasing(
+                                moe.tochi.osbtk.client.core.Easing.repeatEasing(
                                         EasingRepeatEasingOptions.builder()
                                                 .easing(inQuad)
                                                 .t(1.25)
                                                 .count(2)
                                                 .build()),
                         "reverse",
-                                easing.reverseEasing(
+                                moe.tochi.osbtk.client.core.Easing.reverseEasing(
                                         EasingReverseEasingOptions.builder()
                                                 .easing(inQuad)
                                                 .t(0.25)
                                                 .build()),
                         "sample",
-                                easing.sampleEasing(
+                                moe.tochi.osbtk.client.core.Easing.sampleEasing(
                                         EasingSampleEasingOptions.builder()
                                                 .easing(inQuad)
                                                 .count(5)
                                                 .build()),
                         "sampleBezier",
-                                easing.sampleBezier(
+                                moe.tochi.osbtk.client.core.Easing.sampleBezier(
                                         EasingSampleBezierOptions.builder()
                                                 .x1(0.42)
                                                 .y1(0.0)
@@ -139,13 +137,13 @@ public final class Easing {
                                                 .count(5)
                                                 .build()),
                         "stagger",
-                                easing.staggerEasing(
+                                moe.tochi.osbtk.client.core.Easing.staggerEasing(
                                         EasingStaggerEasingOptions.builder()
                                                 .index(3)
                                                 .step(100.0)
                                                 .build()),
                         "stretch",
-                                easing.stretchEasing(
+                                moe.tochi.osbtk.client.core.Easing.stretchEasing(
                                         EasingStretchEasingOptions.builder()
                                                 .easing(inQuad)
                                                 .t(50.0)

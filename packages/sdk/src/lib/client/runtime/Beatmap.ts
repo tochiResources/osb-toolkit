@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { BeatmapAPI } from '../../api/BeatmapAPI';
 import { Beatmap as BeatmapBase } from '../base/runtime/Beatmap';
 
 /**
- * The osbClient `Beatmap` client.
+ * The abstract stateless osbClient `Beatmap` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Beatmap extends BeatmapBase implements Disposable {
-    /**
-     * Creates a new `Beatmap` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new BeatmapAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Beatmap extends BeatmapBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Beatmap` instance.
-     */
-    static instanceOf(value: unknown): value is Beatmap {
-        return value instanceof Beatmap;
+    /** The generated `Beatmap` API client bound to the stateless native bridge. */
+    protected static get api(): BeatmapAPI {
+        return new BeatmapAPI(this.configuration);
     }
 }

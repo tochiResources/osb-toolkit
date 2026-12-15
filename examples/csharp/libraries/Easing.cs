@@ -18,10 +18,10 @@ public static class Easing
     {
         var results = new
         {
-            amplify = osb.EasingHelpers.AmplifyEasing(
+            amplify = tochiRes.osbTK.Client.Core.Easing.AmplifyEasing(
                 new EasingAmplifyEasingOptions { Easing = EasingValue.InQuad, T = 0.5, Amount = 2 }
             ),
-            amplifyBezier = osb.EasingHelpers.AmplifyBezier(
+            amplifyBezier = tochiRes.osbTK.Client.Core.Easing.AmplifyBezier(
                 new EasingAmplifyBezierOptions
                 {
                     X1 = 0.42,
@@ -32,7 +32,7 @@ public static class Easing
                     Amount = 2,
                 }
             ),
-            bezier = osb.EasingHelpers.BezierValue(
+            bezier = tochiRes.osbTK.Client.Core.Easing.BezierValue(
                 new EasingBezierValueOptions
                 {
                     X1 = 0.42,
@@ -42,7 +42,7 @@ public static class Easing
                     T = 0.5,
                 }
             ),
-            blend = osb.EasingHelpers.BlendEasing(
+            blend = tochiRes.osbTK.Client.Core.Easing.BlendEasing(
                 new EasingBlendEasingOptions
                 {
                     A = EasingValue.InQuad,
@@ -51,7 +51,7 @@ public static class Easing
                     Amount = 0.5,
                 }
             ),
-            call = osb.EasingHelpers.Call(
+            call = tochiRes.osbTK.Client.Core.Easing.Call(
                 "easing.reverseEasing",
                 new JObject
                 {
@@ -59,7 +59,7 @@ public static class Easing
                     ["t"] = 0.5,
                 }
             ),
-            compose = osb.EasingHelpers.ComposeEasing(
+            compose = tochiRes.osbTK.Client.Core.Easing.ComposeEasing(
                 new EasingComposeEasingOptions
                 {
                     Outer = EasingValue.OutQuad,
@@ -67,13 +67,13 @@ public static class Easing
                     T = 0.5,
                 }
             ),
-            mirror = osb.EasingHelpers.MirrorEasing(
+            mirror = tochiRes.osbTK.Client.Core.Easing.MirrorEasing(
                 new EasingMirrorEasingOptions { Easing = EasingValue.InQuad, T = 0.25 }
             ),
-            pingPong = osb.EasingHelpers.PingPongEasing(
+            pingPong = tochiRes.osbTK.Client.Core.Easing.PingPongEasing(
                 new EasingPingPongEasingOptions { Easing = EasingValue.InQuad, T = 0.75 }
             ),
-            remap = osb.EasingHelpers.RemapEasing(
+            remap = tochiRes.osbTK.Client.Core.Easing.RemapEasing(
                 new EasingRemapEasingOptions
                 {
                     Segments =
@@ -96,7 +96,7 @@ public static class Easing
                     T = 0.5,
                 }
             ),
-            repeat = osb.EasingHelpers.RepeatEasing(
+            repeat = tochiRes.osbTK.Client.Core.Easing.RepeatEasing(
                 new EasingRepeatEasingOptions
                 {
                     Easing = EasingValue.InQuad,
@@ -104,13 +104,13 @@ public static class Easing
                     Count = 2,
                 }
             ),
-            reverse = osb.EasingHelpers.ReverseEasing(
+            reverse = tochiRes.osbTK.Client.Core.Easing.ReverseEasing(
                 new EasingReverseEasingOptions { Easing = EasingValue.InQuad, T = 0.25 }
             ),
-            sample = osb.EasingHelpers.SampleEasing(
+            sample = tochiRes.osbTK.Client.Core.Easing.SampleEasing(
                 new EasingSampleEasingOptions { Easing = EasingValue.InQuad, Count = 5 }
             ),
-            sampleBezier = osb.EasingHelpers.SampleBezier(
+            sampleBezier = tochiRes.osbTK.Client.Core.Easing.SampleBezier(
                 new EasingSampleBezierOptions
                 {
                     X1 = 0.42,
@@ -120,10 +120,10 @@ public static class Easing
                     Count = 5,
                 }
             ),
-            stagger = osb.EasingHelpers.StaggerEasing(
+            stagger = tochiRes.osbTK.Client.Core.Easing.StaggerEasing(
                 new EasingStaggerEasingOptions { Index = 3, Step = 100 }
             ),
-            stretch = osb.EasingHelpers.StretchEasing(
+            stretch = tochiRes.osbTK.Client.Core.Easing.StretchEasing(
                 new EasingStretchEasingOptions
                 {
                     Easing = EasingValue.InQuad,

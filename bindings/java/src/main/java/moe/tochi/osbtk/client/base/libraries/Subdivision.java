@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.libraries;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.SubdivisionAPI;
 import moe.tochi.osbtk.model.ProjectionContextInput;
 import moe.tochi.osbtk.model.SpriteProjectionInput;
@@ -13,59 +14,25 @@ import moe.tochi.osbtk.client.SubdivisionOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Subdivision` base client.
+ * The stateless OsbClient `Subdivision` base client.
  */
-public abstract class Subdivision implements AutoCloseable {
-    private final SubdivisionAPI api;
-
+public class Subdivision {
     /**
-     * Creates a Subdivision base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Subdivision API
+     * @return the stateless API client
      */
-    protected Subdivision(SubdivisionAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Subdivision` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static SubdivisionAPI api() {
+        return new SubdivisionAPI(configuration());
     }
 
     /**
@@ -78,7 +45,7 @@ public abstract class Subdivision implements AutoCloseable {
      *
      * @return The subdivision cells
      */
-    public moe.tochi.osbtk.model.SubdivisionResult sprite(List<Double> anchor, Vector2 bitmapSize, ProjectionContextInput context, SpriteProjectionInput projection) throws ApiException {
+    public static moe.tochi.osbtk.model.SubdivisionResult sprite(List<Double> anchor, Vector2 bitmapSize, ProjectionContextInput context, SpriteProjectionInput projection) throws ApiException {
         return sprite(SubdivisionOptions.builder().anchor(anchor).bitmapSize(bitmapSize).context(context).projection(projection).build());
     }
 
@@ -89,8 +56,8 @@ public abstract class Subdivision implements AutoCloseable {
      *
      * @return The subdivision cells
      */
-    public moe.tochi.osbtk.model.SubdivisionResult sprite(SubdivisionOptions options) throws ApiException {
-        return api.sprite(new SubdivisionRequest()
+    public static moe.tochi.osbtk.model.SubdivisionResult sprite(SubdivisionOptions options) throws ApiException {
+        return api().sprite(new SubdivisionRequest()
             .anchor(options.anchor)
             .bitmapSize(options.bitmapSize)
             .context(options.context)

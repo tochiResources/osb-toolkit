@@ -30,63 +30,61 @@ public final class Keyframe {
     private Keyframe() {}
 
     public static void main(String[] args) throws Exception {
-        var keyframe =
-                new moe.tochi.osbtk.client.core.Keyframe(
-                        Examples.statelessClient());
+
         Channel2d channel = Examples.channel();
 
         Map<String, Object> results =
                 Examples.map(
                         "align",
-                                keyframe.alignKeyframes(
+                                moe.tochi.osbtk.client.core.Keyframe.alignKeyframes(
                                         KeyframeAlignKeyframesOptions.builder()
                                                 .channel(channel)
                                                 .beat(250.0)
                                                 .build()),
                         "ease",
-                                keyframe.easeKeyframes(
+                                moe.tochi.osbtk.client.core.Keyframe.easeKeyframes(
                                         KeyframeEaseKeyframesOptions.builder()
                                                 .channel(channel)
                                                 .easing(Easing.OUT_QUAD)
                                                 .build()),
                         "flatten",
-                                keyframe.flatten(
+                                moe.tochi.osbtk.client.core.Keyframe.flatten(
                                         KeyframeFlattenOptions.builder()
                                                 .channel(channel)
                                                 .mode("mean")
                                                 .build()),
                         "loop",
-                                keyframe.loopKeyframes(
+                                moe.tochi.osbtk.client.core.Keyframe.loopKeyframes(
                                         KeyframeLoopKeyframesOptions.builder()
                                                 .channel(channel)
                                                 .count(2)
                                                 .build()),
                         "merge",
-                                keyframe.mergeKeyframes(
+                                moe.tochi.osbtk.client.core.Keyframe.mergeKeyframes(
                                         KeyframeMergeKeyframesOptions.builder()
                                                 .channel(channel)
                                                 .other(channel)
                                                 .build()),
                         "mirror",
-                                keyframe.mirror(
+                                moe.tochi.osbtk.client.core.Keyframe.mirror(
                                         KeyframeMirrorOptions.builder()
                                                 .channel(channel)
                                                 .pivot(100.0)
                                                 .build()),
                         "offset",
-                                keyframe.offsetKeyframes(
+                                moe.tochi.osbtk.client.core.Keyframe.offsetKeyframes(
                                         KeyframeOffsetKeyframesOptions.builder()
                                                 .channel(channel)
                                                 .delta(10.0)
                                                 .build()),
                         "pulse",
-                                keyframe.pulse(
+                                moe.tochi.osbtk.client.core.Keyframe.pulse(
                                         KeyframePulseOptions.builder()
                                                 .amplitude(10.0)
                                                 .frequency(2.0)
                                                 .build()),
                         "randomize",
-                                keyframe.randomize(
+                                moe.tochi.osbtk.client.core.Keyframe.randomize(
                                         KeyframeRandomizeOptions.builder()
                                                 .channel(channel)
                                                 .seed(1L)
@@ -94,47 +92,47 @@ public final class Keyframe {
                                                 .max(10.0)
                                                 .build()),
                         "repeat",
-                                keyframe.repeatKeyframes(
+                                moe.tochi.osbtk.client.core.Keyframe.repeatKeyframes(
                                         KeyframeRepeatKeyframesOptions.builder()
                                                 .channel(channel)
                                                 .count(2)
                                                 .build()),
                         "resample",
-                                keyframe.resampleKeyframes(
+                                moe.tochi.osbtk.client.core.Keyframe.resampleKeyframes(
                                         KeyframeResampleKeyframesOptions.builder()
                                                 .channel(channel)
                                                 .count(5)
                                                 .build()),
                         "reverse",
-                                keyframe.reverseKeyframes(
+                                moe.tochi.osbtk.client.core.Keyframe.reverseKeyframes(
                                         KeyframeReverseKeyframesOptions.builder().channel(channel).build()),
                         "scale",
-                                keyframe.scaleKeyframes(
+                                moe.tochi.osbtk.client.core.Keyframe.scaleKeyframes(
                                         KeyframeScaleKeyframesOptions.builder()
                                                 .channel(channel)
                                                 .factor(2.0)
                                                 .build()),
                         "scatter",
-                                keyframe.scatter(
+                                moe.tochi.osbtk.client.core.Keyframe.scatter(
                                         KeyframeScatterOptions.builder().seed(1L).count(5).build()),
                         "simplify",
-                                keyframe.simplifyKeyframes(
+                                moe.tochi.osbtk.client.core.Keyframe.simplifyKeyframes(
                                         KeyframeSimplifyKeyframesOptions.builder()
                                                 .channel(channel)
                                                 .tolerance(0.5)
                                                 .build()),
                         "smooth",
-                                keyframe.smoothKeyframes(
+                                moe.tochi.osbtk.client.core.Keyframe.smoothKeyframes(
                                         KeyframeSmoothKeyframesOptions.builder()
                                                 .channel(channel)
                                                 .window(3)
                                                 .build()),
                         "stagger",
-                                keyframe.stagger(
+                                moe.tochi.osbtk.client.core.Keyframe.stagger(
                                         KeyframeStaggerOptions.builder().index(3).step(100.0).build()),
                         "call",
-                                keyframe.call(
-                                        "keyframe.scaleKeyframes",
+                                moe.tochi.osbtk.client.core.Keyframe.call(
+                                        "moe.tochi.osbtk.client.core.Keyframe.scaleKeyframes",
                                         Map.of("channel", channel, "factor", 2.0)));
 
         System.out.println(results);

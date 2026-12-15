@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.beatmap_api import BeatmapAPI
 from ....models.beatmap import Beatmap
 from ....models.beatmap_time_request import BeatmapTimeRequest
@@ -14,53 +12,27 @@ from ....models.optional_control_point_result import OptionalControlPointResult
 from ....models.timing_points_result import TimingPointsResult
 from ....models.timing_tick_request import TimingTickRequest
 from ....models.timing_ticks_result import TimingTicksResult
-from ....client_support import Disposable
 from ...options import BeatmapTimeOptions, BeatmapValueOptions, DifficultyRangeOptions, TimingTickOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Beatmap(Disposable, ABC):
-    """The osb_client `Beatmap` abstract base client."""
+class Beatmap:
+    """The stateless osb_client `Beatmap` base client."""
 
-    def __init__(self, api: BeatmapAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Beatmap` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Beatmap":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> BeatmapAPI:
+        """Returns the generated `Beatmap` API bound to the stateless native bridge."""
+        return BeatmapAPI(cls._configuration())
 
     @overload
-    def beat_duration_at(self, beatmap: Beatmap, time: float) -> float:
+    @classmethod
+    def beat_duration_at(cls, beatmap: Beatmap, time: float) -> float:
         """Return the beat duration in milliseconds from the timing point active at a time.
 
         Args:
@@ -73,7 +45,8 @@ class Beatmap(Disposable, ABC):
         ...
 
     @overload
-    def beat_duration_at(self, options: BeatmapTimeOptions) -> float:
+    @classmethod
+    def beat_duration_at(cls, options: BeatmapTimeOptions) -> float:
         """Return the beat duration in milliseconds from the timing point active at a time.
 
         Args:
@@ -84,17 +57,19 @@ class Beatmap(Disposable, ABC):
         """
         ...
 
-    def beat_duration_at(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def beat_duration_at(cls, *args: object, **kwargs: object) -> float:
         """Return the beat duration in milliseconds from the timing point active at a time.
 
         Returns:
             The beat duration at the time
         """
         options = args[0] if args and isinstance(args[0], BeatmapTimeOptions) else BeatmapTimeOptions(*args, **kwargs)
-        return self._api.beat_duration_at(BeatmapTimeRequest(**to_kwargs(options))).value
+        return cls._api().beat_duration_at(BeatmapTimeRequest(**to_kwargs(options))).value
 
     @overload
-    def bpm_at(self, beatmap: Beatmap, time: float) -> float:
+    @classmethod
+    def bpm_at(cls, beatmap: Beatmap, time: float) -> float:
         """Return the beats per minute from the timing point active at a time.
 
         Args:
@@ -107,7 +82,8 @@ class Beatmap(Disposable, ABC):
         ...
 
     @overload
-    def bpm_at(self, options: BeatmapTimeOptions) -> float:
+    @classmethod
+    def bpm_at(cls, options: BeatmapTimeOptions) -> float:
         """Return the beats per minute from the timing point active at a time.
 
         Args:
@@ -118,17 +94,19 @@ class Beatmap(Disposable, ABC):
         """
         ...
 
-    def bpm_at(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def bpm_at(cls, *args: object, **kwargs: object) -> float:
         """Return the beats per minute from the timing point active at a time.
 
         Returns:
             The BPM at the time
         """
         options = args[0] if args and isinstance(args[0], BeatmapTimeOptions) else BeatmapTimeOptions(*args, **kwargs)
-        return self._api.bpm_at(BeatmapTimeRequest(**to_kwargs(options))).value
+        return cls._api().bpm_at(BeatmapTimeRequest(**to_kwargs(options))).value
 
     @overload
-    def control_point_at(self, beatmap: Beatmap, time: float) -> OptionalControlPointResult:
+    @classmethod
+    def control_point_at(cls, beatmap: Beatmap, time: float) -> OptionalControlPointResult:
         """Return the control point active at a time, or no result when none applies.
 
         Args:
@@ -141,7 +119,8 @@ class Beatmap(Disposable, ABC):
         ...
 
     @overload
-    def control_point_at(self, options: BeatmapTimeOptions) -> OptionalControlPointResult:
+    @classmethod
+    def control_point_at(cls, options: BeatmapTimeOptions) -> OptionalControlPointResult:
         """Return the control point active at a time, or no result when none applies.
 
         Args:
@@ -152,17 +131,19 @@ class Beatmap(Disposable, ABC):
         """
         ...
 
-    def control_point_at(self, *args: object, **kwargs: object) -> OptionalControlPointResult:
+    @classmethod
+    def control_point_at(cls, *args: object, **kwargs: object) -> OptionalControlPointResult:
         """Return the control point active at a time, or no result when none applies.
 
         Returns:
             The active control point, if any
         """
         options = args[0] if args and isinstance(args[0], BeatmapTimeOptions) else BeatmapTimeOptions(*args, **kwargs)
-        return self._api.control_point_at(BeatmapTimeRequest(**to_kwargs(options)))
+        return cls._api().control_point_at(BeatmapTimeRequest(**to_kwargs(options)))
 
     @overload
-    def control_points(self, beatmap: Beatmap) -> ControlPointsResult:
+    @classmethod
+    def control_points(cls, beatmap: Beatmap) -> ControlPointsResult:
         """Return every timing and inherited control point in playback order.
 
         Args:
@@ -174,7 +155,8 @@ class Beatmap(Disposable, ABC):
         ...
 
     @overload
-    def control_points(self, options: BeatmapValueOptions) -> ControlPointsResult:
+    @classmethod
+    def control_points(cls, options: BeatmapValueOptions) -> ControlPointsResult:
         """Return every timing and inherited control point in playback order.
 
         Args:
@@ -185,17 +167,19 @@ class Beatmap(Disposable, ABC):
         """
         ...
 
-    def control_points(self, *args: object, **kwargs: object) -> ControlPointsResult:
+    @classmethod
+    def control_points(cls, *args: object, **kwargs: object) -> ControlPointsResult:
         """Return every timing and inherited control point in playback order.
 
         Returns:
             The beatmap's control points
         """
         options = args[0] if args and isinstance(args[0], BeatmapValueOptions) else BeatmapValueOptions(*args, **kwargs)
-        return self._api.control_points(BeatmapValueRequest(**to_kwargs(options)))
+        return cls._api().control_points(BeatmapValueRequest(**to_kwargs(options)))
 
     @overload
-    def difficulty_range(self, difficulty: float, max: float, mid: float, min: float) -> float:
+    @classmethod
+    def difficulty_range(cls, difficulty: float, max: float, mid: float, min: float) -> float:
         """Scale a difficulty setting between min, mid and max across difficulty 0..10.
 
         Args:
@@ -210,7 +194,8 @@ class Beatmap(Disposable, ABC):
         ...
 
     @overload
-    def difficulty_range(self, options: DifficultyRangeOptions) -> float:
+    @classmethod
+    def difficulty_range(cls, options: DifficultyRangeOptions) -> float:
         """Scale a difficulty setting between min, mid and max across difficulty 0..10.
 
         Args:
@@ -221,17 +206,19 @@ class Beatmap(Disposable, ABC):
         """
         ...
 
-    def difficulty_range(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def difficulty_range(cls, *args: object, **kwargs: object) -> float:
         """Scale a difficulty setting between min, mid and max across difficulty 0..10.
 
         Returns:
             The scaled difficulty value
         """
         options = args[0] if args and isinstance(args[0], DifficultyRangeOptions) else DifficultyRangeOptions(*args, **kwargs)
-        return self._api.difficulty_range(DifficultyRangeRequest(**to_kwargs(options))).value
+        return cls._api().difficulty_range(DifficultyRangeRequest(**to_kwargs(options))).value
 
     @overload
-    def hit_object_count(self, beatmap: Beatmap) -> float:
+    @classmethod
+    def hit_object_count(cls, beatmap: Beatmap) -> float:
         """Return the number of hit objects in the beatmap.
 
         Args:
@@ -243,7 +230,8 @@ class Beatmap(Disposable, ABC):
         ...
 
     @overload
-    def hit_object_count(self, options: BeatmapValueOptions) -> float:
+    @classmethod
+    def hit_object_count(cls, options: BeatmapValueOptions) -> float:
         """Return the number of hit objects in the beatmap.
 
         Args:
@@ -254,17 +242,19 @@ class Beatmap(Disposable, ABC):
         """
         ...
 
-    def hit_object_count(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def hit_object_count(cls, *args: object, **kwargs: object) -> float:
         """Return the number of hit objects in the beatmap.
 
         Returns:
             The number of hit objects
         """
         options = args[0] if args and isinstance(args[0], BeatmapValueOptions) else BeatmapValueOptions(*args, **kwargs)
-        return self._api.hit_object_count(BeatmapValueRequest(**to_kwargs(options))).value
+        return cls._api().hit_object_count(BeatmapValueRequest(**to_kwargs(options))).value
 
     @overload
-    def hit_objects(self, beatmap: Beatmap) -> HitObjectsResult:
+    @classmethod
+    def hit_objects(cls, beatmap: Beatmap) -> HitObjectsResult:
         """Return the beatmap's hit objects with their geometry, timing and sample data.
 
         Args:
@@ -276,7 +266,8 @@ class Beatmap(Disposable, ABC):
         ...
 
     @overload
-    def hit_objects(self, options: BeatmapValueOptions) -> HitObjectsResult:
+    @classmethod
+    def hit_objects(cls, options: BeatmapValueOptions) -> HitObjectsResult:
         """Return the beatmap's hit objects with their geometry, timing and sample data.
 
         Args:
@@ -287,17 +278,19 @@ class Beatmap(Disposable, ABC):
         """
         ...
 
-    def hit_objects(self, *args: object, **kwargs: object) -> HitObjectsResult:
+    @classmethod
+    def hit_objects(cls, *args: object, **kwargs: object) -> HitObjectsResult:
         """Return the beatmap's hit objects with their geometry, timing and sample data.
 
         Returns:
             The beatmap's hit objects
         """
         options = args[0] if args and isinstance(args[0], BeatmapValueOptions) else BeatmapValueOptions(*args, **kwargs)
-        return self._api.hit_objects(BeatmapValueRequest(**to_kwargs(options)))
+        return cls._api().hit_objects(BeatmapValueRequest(**to_kwargs(options)))
 
     @overload
-    def info(self, beatmap: Beatmap) -> Beatmap:
+    @classmethod
+    def info(cls, beatmap: Beatmap) -> Beatmap:
         """Return the beatmap's metadata, timing points and hit objects.
 
         Args:
@@ -309,7 +302,8 @@ class Beatmap(Disposable, ABC):
         ...
 
     @overload
-    def info(self, options: BeatmapValueOptions) -> Beatmap:
+    @classmethod
+    def info(cls, options: BeatmapValueOptions) -> Beatmap:
         """Return the beatmap's metadata, timing points and hit objects.
 
         Args:
@@ -320,17 +314,19 @@ class Beatmap(Disposable, ABC):
         """
         ...
 
-    def info(self, *args: object, **kwargs: object) -> Beatmap:
+    @classmethod
+    def info(cls, *args: object, **kwargs: object) -> Beatmap:
         """Return the beatmap's metadata, timing points and hit objects.
 
         Returns:
             The beatmap model
         """
         options = args[0] if args and isinstance(args[0], BeatmapValueOptions) else BeatmapValueOptions(*args, **kwargs)
-        return self._api.info(BeatmapValueRequest(**to_kwargs(options)))
+        return cls._api().info(BeatmapValueRequest(**to_kwargs(options)))
 
     @overload
-    def timing_point_at(self, beatmap: Beatmap, time: float) -> ControlPoint:
+    @classmethod
+    def timing_point_at(cls, beatmap: Beatmap, time: float) -> ControlPoint:
         """Return the red (uninherited) timing point active at a time.
 
         Args:
@@ -343,7 +339,8 @@ class Beatmap(Disposable, ABC):
         ...
 
     @overload
-    def timing_point_at(self, options: BeatmapTimeOptions) -> ControlPoint:
+    @classmethod
+    def timing_point_at(cls, options: BeatmapTimeOptions) -> ControlPoint:
         """Return the red (uninherited) timing point active at a time.
 
         Args:
@@ -354,17 +351,19 @@ class Beatmap(Disposable, ABC):
         """
         ...
 
-    def timing_point_at(self, *args: object, **kwargs: object) -> ControlPoint:
+    @classmethod
+    def timing_point_at(cls, *args: object, **kwargs: object) -> ControlPoint:
         """Return the red (uninherited) timing point active at a time.
 
         Returns:
             The active red timing point
         """
         options = args[0] if args and isinstance(args[0], BeatmapTimeOptions) else BeatmapTimeOptions(*args, **kwargs)
-        return self._api.timing_point_at(BeatmapTimeRequest(**to_kwargs(options)))
+        return cls._api().timing_point_at(BeatmapTimeRequest(**to_kwargs(options)))
 
     @overload
-    def timing_points(self, beatmap: Beatmap) -> TimingPointsResult:
+    @classmethod
+    def timing_points(cls, beatmap: Beatmap) -> TimingPointsResult:
         """Return all red timing points in the beatmap.
 
         Args:
@@ -376,7 +375,8 @@ class Beatmap(Disposable, ABC):
         ...
 
     @overload
-    def timing_points(self, options: BeatmapValueOptions) -> TimingPointsResult:
+    @classmethod
+    def timing_points(cls, options: BeatmapValueOptions) -> TimingPointsResult:
         """Return all red timing points in the beatmap.
 
         Args:
@@ -387,17 +387,19 @@ class Beatmap(Disposable, ABC):
         """
         ...
 
-    def timing_points(self, *args: object, **kwargs: object) -> TimingPointsResult:
+    @classmethod
+    def timing_points(cls, *args: object, **kwargs: object) -> TimingPointsResult:
         """Return all red timing points in the beatmap.
 
         Returns:
             The beatmap's red timing points
         """
         options = args[0] if args and isinstance(args[0], BeatmapValueOptions) else BeatmapValueOptions(*args, **kwargs)
-        return self._api.timing_points(BeatmapValueRequest(**to_kwargs(options)))
+        return cls._api().timing_points(BeatmapValueRequest(**to_kwargs(options)))
 
     @overload
-    def timing_ticks(self, beatmap: Beatmap, endTime: float, snapDivisor: int, startTime: float) -> TimingTicksResult:
+    @classmethod
+    def timing_ticks(cls, beatmap: Beatmap, endTime: float, snapDivisor: int, startTime: float) -> TimingTicksResult:
         """Generate snap ticks across a time range using the beatmap's timing points.
 
         Args:
@@ -412,7 +414,8 @@ class Beatmap(Disposable, ABC):
         ...
 
     @overload
-    def timing_ticks(self, options: TimingTickOptions) -> TimingTicksResult:
+    @classmethod
+    def timing_ticks(cls, options: TimingTickOptions) -> TimingTicksResult:
         """Generate snap ticks across a time range using the beatmap's timing points.
 
         Args:
@@ -423,11 +426,12 @@ class Beatmap(Disposable, ABC):
         """
         ...
 
-    def timing_ticks(self, *args: object, **kwargs: object) -> TimingTicksResult:
+    @classmethod
+    def timing_ticks(cls, *args: object, **kwargs: object) -> TimingTicksResult:
         """Generate snap ticks across a time range using the beatmap's timing points.
 
         Returns:
             The timing ticks in the requested range
         """
         options = args[0] if args and isinstance(args[0], TimingTickOptions) else TimingTickOptions(*args, **kwargs)
-        return self._api.timing_ticks(TimingTickRequest(**to_kwargs(options)))
+        return cls._api().timing_ticks(TimingTickRequest(**to_kwargs(options)))

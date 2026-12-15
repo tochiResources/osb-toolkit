@@ -1,58 +1,30 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.line3d_api import Line3dAPI
 from ....models.line3d_create_request import Line3dCreateRequest
 from ....models.line3d_ex_create_request import Line3dExCreateRequest
 from ....models.node3d_input import Node3dInput
-from ....client_support import Disposable
 from ...options import Line3dCreateOptions, Line3dExCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Line3d(Disposable, ABC):
-    """The osb_client `Line3d` abstract base client."""
+class Line3d:
+    """The stateless osb_client `Line3d` base client."""
 
-    def __init__(self, api: Line3dAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Line3d` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Line3d":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> Line3dAPI:
+        """Returns the generated `Line3d` API bound to the stateless native bridge."""
+        return Line3dAPI(cls._configuration())
 
     @overload
-    def create(self, texturePath: str) -> Node3dInput:
+    @classmethod
+    def create(cls, texturePath: str) -> Node3dInput:
         """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
@@ -64,7 +36,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
+    @classmethod
+    def create(cls, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
         """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
@@ -77,7 +50,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3dInput:
+    @classmethod
+    def create(cls, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str]) -> Node3dInput:
         """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
@@ -91,7 +65,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create(self, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3dInput:
+    @classmethod
+    def create(cls, texturePath: str, bitmapSize: Optional[List[float]], name: Optional[str], origin: Optional[int]) -> Node3dInput:
         """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
@@ -106,7 +81,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create(self, options: Line3dCreateOptions) -> Node3dInput:
+    @classmethod
+    def create(cls, options: Line3dCreateOptions) -> Node3dInput:
         """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Args:
@@ -117,17 +93,19 @@ class Line3d(Disposable, ABC):
         """
         ...
 
-    def create(self, *args: object, **kwargs: object) -> Node3dInput:
+    @classmethod
+    def create(cls, *args: object, **kwargs: object) -> Node3dInput:
         """Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
         Returns:
             A new 3D line node
         """
         options = args[0] if args and isinstance(args[0], Line3dCreateOptions) else Line3dCreateOptions(*args, **kwargs)
-        return self._api.create(Line3dCreateRequest(**to_kwargs(options)))
+        return cls._api().create(Line3dCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_ex(self, texturePath: str) -> Node3dInput:
+    @classmethod
+    def create_ex(cls, texturePath: str) -> Node3dInput:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
@@ -139,7 +117,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
+    @classmethod
+    def create_ex(cls, texturePath: str, bitmapSize: Optional[List[float]]) -> Node3dInput:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
@@ -152,7 +131,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float]) -> Node3dInput:
+    @classmethod
+    def create_ex(cls, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float]) -> Node3dInput:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
@@ -166,7 +146,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str]) -> Node3dInput:
+    @classmethod
+    def create_ex(cls, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str]) -> Node3dInput:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
@@ -181,7 +162,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float]) -> Node3dInput:
+    @classmethod
+    def create_ex(cls, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float]) -> Node3dInput:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
@@ -197,7 +179,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str]) -> Node3dInput:
+    @classmethod
+    def create_ex(cls, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str]) -> Node3dInput:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
@@ -214,7 +197,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool]) -> Node3dInput:
+    @classmethod
+    def create_ex(cls, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool]) -> Node3dInput:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
@@ -232,7 +216,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool]) -> Node3dInput:
+    @classmethod
+    def create_ex(cls, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool]) -> Node3dInput:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
@@ -251,7 +236,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float]) -> Node3dInput:
+    @classmethod
+    def create_ex(cls, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float]) -> Node3dInput:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
@@ -271,7 +257,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float], orientedCaps: Optional[bool]) -> Node3dInput:
+    @classmethod
+    def create_ex(cls, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float], orientedCaps: Optional[bool]) -> Node3dInput:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
@@ -292,7 +279,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float], orientedCaps: Optional[bool], origin: Optional[int]) -> Node3dInput:
+    @classmethod
+    def create_ex(cls, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float], orientedCaps: Optional[bool], origin: Optional[int]) -> Node3dInput:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
@@ -314,7 +302,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create_ex(self, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float], orientedCaps: Optional[bool], origin: Optional[int], startThickness: Optional[float]) -> Node3dInput:
+    @classmethod
+    def create_ex(cls, texturePath: str, bitmapSize: Optional[List[float]], capOverlap: Optional[float], capSprite: Optional[str], edgeOverlap: Optional[float], edgeSprite: Optional[str], enableEndCap: Optional[bool], enableStartCap: Optional[bool], endThickness: Optional[float], orientedCaps: Optional[bool], origin: Optional[int], startThickness: Optional[float]) -> Node3dInput:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
@@ -337,7 +326,8 @@ class Line3d(Disposable, ABC):
         ...
 
     @overload
-    def create_ex(self, options: Line3dExCreateOptions) -> Node3dInput:
+    @classmethod
+    def create_ex(cls, options: Line3dExCreateOptions) -> Node3dInput:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Args:
@@ -348,11 +338,12 @@ class Line3d(Disposable, ABC):
         """
         ...
 
-    def create_ex(self, *args: object, **kwargs: object) -> Node3dInput:
+    @classmethod
+    def create_ex(cls, *args: object, **kwargs: object) -> Node3dInput:
         """Create an extended 3D line node with separate cap, edge and thickness settings.
 
         Returns:
             A new extended 3D line node
         """
         options = args[0] if args and isinstance(args[0], Line3dExCreateOptions) else Line3dExCreateOptions(*args, **kwargs)
-        return self._api.create_ex(Line3dExCreateRequest(**to_kwargs(options)))
+        return cls._api().create_ex(Line3dExCreateRequest(**to_kwargs(options)))

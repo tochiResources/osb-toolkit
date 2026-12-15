@@ -1,28 +1,26 @@
 from __future__ import annotations
 
 from ...api.text_api import TextAPI
-from ...api_client import ApiClient
 from ...client_support import ClientSessions
-from typing import Any, Optional
+from abc import ABC, abstractmethod
+from typing import Any
 from .._base.libraries.text import Text as TextBase
 
 
-class Text(TextBase):
-    """The osb_client `Text` client."""
+class Text(TextBase, ABC):
+    """The abstract stateless osb_client `Text` client. Call its class methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated."""
 
-    def __init__(self, api_client: Optional[ApiClient] = None) -> None:
-        """Creates a new `Text` client."""
-        lease = ClientSessions.stateless(api_client)
-        super().__init__(TextAPI(lease.api_client))
-        self._configuration = lease.api_client
-        self._client_lease = lease
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the shared stateless native bridge configuration."""
+        return ClientSessions.stateless_configuration()
 
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
-        return "Text"
+    @classmethod
+    def _api(cls) -> TextAPI:
+        """Returns the generated `Text` API client bound to the stateless bridge."""
+        return TextAPI(cls._configuration())
 
     @staticmethod
-    def instance_of(value: object) -> bool:
-        """Whether `value` is a `Text` client."""
-        return isinstance(value, Text)
-
+    @abstractmethod
+    def _stateless_client_marker() -> None:
+        """Marks this static stateless client as abstract so it cannot be initialized."""

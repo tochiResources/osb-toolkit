@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { DiagnosticsAPI } from '../../../api/DiagnosticsAPI';
 import type { Beatmap } from '../../../models/Beatmap';
 import type { DiagnosticReport } from '../../../models/DiagnosticReport';
@@ -8,23 +7,17 @@ import type { DiagnoseBeatmapOptions, DiagnoseStoryboardOptions, TextOptions } f
 import { isDiagnoseBeatmapOptions, isDiagnoseStoryboardOptions, isTextOptions } from '../../options';
 
 /**
- * The abstract osbClient `Diagnostics` base client.
+ * The stateless osbClient `Diagnostics` base client.
  */
-export abstract class Diagnostics implements Disposable {
-    /** Creates a new `Diagnostics` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: DiagnosticsAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Diagnostics {
+    /** The stateless native bridge configuration resolved by the `Diagnostics` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Diagnostics` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Diagnostics` API client bound to the stateless native bridge. */
+    protected static get api(): DiagnosticsAPI {
+        throw new Error('osbClient `Diagnostics` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -34,7 +27,7 @@ export abstract class Diagnostics implements Disposable {
      *
      * @returns Diagnostics for the beatmap model
      */
-    async diagnoseBeatmap(beatmap: Beatmap): Promise<DiagnosticReport>;
+    static async diagnoseBeatmap(beatmap: Beatmap): Promise<DiagnosticReport>;
     /**
      * Diagnose a beatmap model for timing, structure and metadata issues.
      *
@@ -42,7 +35,7 @@ export abstract class Diagnostics implements Disposable {
      *
      * @returns Diagnostics for the beatmap model
      */
-    async diagnoseBeatmap(options: DiagnoseBeatmapOptions): Promise<DiagnosticReport>;
+    static async diagnoseBeatmap(options: DiagnoseBeatmapOptions): Promise<DiagnosticReport>;
     /**
      * Diagnose a beatmap model for timing, structure and metadata issues.
      *
@@ -50,7 +43,7 @@ export abstract class Diagnostics implements Disposable {
      *
      * @returns Diagnostics for the beatmap model
      */
-    async diagnoseBeatmap(optionsOrBeatmap?: DiagnoseBeatmapOptions | Beatmap): Promise<DiagnosticReport> {
+    static async diagnoseBeatmap(optionsOrBeatmap?: DiagnoseBeatmapOptions | Beatmap): Promise<DiagnosticReport> {
         const options: DiagnoseBeatmapOptions = isDiagnoseBeatmapOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap } as DiagnoseBeatmapOptions);
@@ -64,7 +57,7 @@ export abstract class Diagnostics implements Disposable {
      *
      * @returns Diagnostics for an `.osb` storyboard
      */
-    async diagnoseOsb(text: string): Promise<DiagnosticReport>;
+    static async diagnoseOsb(text: string): Promise<DiagnosticReport>;
     /**
      * Diagnose .osb storyboard text for parse and authoring issues.
      *
@@ -72,7 +65,7 @@ export abstract class Diagnostics implements Disposable {
      *
      * @returns Diagnostics for an `.osb` storyboard
      */
-    async diagnoseOsb(options: TextOptions): Promise<DiagnosticReport>;
+    static async diagnoseOsb(options: TextOptions): Promise<DiagnosticReport>;
     /**
      * Diagnose .osb storyboard text for parse and authoring issues.
      *
@@ -80,7 +73,7 @@ export abstract class Diagnostics implements Disposable {
      *
      * @returns Diagnostics for an `.osb` storyboard
      */
-    async diagnoseOsb(optionsOrText?: TextOptions | string): Promise<DiagnosticReport> {
+    static async diagnoseOsb(optionsOrText?: TextOptions | string): Promise<DiagnosticReport> {
         const options: TextOptions = isTextOptions(optionsOrText)
             ? optionsOrText
             : ({ text: optionsOrText } as TextOptions);
@@ -94,7 +87,7 @@ export abstract class Diagnostics implements Disposable {
      *
      * @returns Diagnostics for an `.osu` beatmap
      */
-    async diagnoseOsu(text: string): Promise<DiagnosticReport>;
+    static async diagnoseOsu(text: string): Promise<DiagnosticReport>;
     /**
      * Diagnose .osu beatmap text for timing and structure issues.
      *
@@ -102,7 +95,7 @@ export abstract class Diagnostics implements Disposable {
      *
      * @returns Diagnostics for an `.osu` beatmap
      */
-    async diagnoseOsu(options: TextOptions): Promise<DiagnosticReport>;
+    static async diagnoseOsu(options: TextOptions): Promise<DiagnosticReport>;
     /**
      * Diagnose .osu beatmap text for timing and structure issues.
      *
@@ -110,7 +103,7 @@ export abstract class Diagnostics implements Disposable {
      *
      * @returns Diagnostics for an `.osu` beatmap
      */
-    async diagnoseOsu(optionsOrText?: TextOptions | string): Promise<DiagnosticReport> {
+    static async diagnoseOsu(optionsOrText?: TextOptions | string): Promise<DiagnosticReport> {
         const options: TextOptions = isTextOptions(optionsOrText)
             ? optionsOrText
             : ({ text: optionsOrText } as TextOptions);
@@ -124,7 +117,7 @@ export abstract class Diagnostics implements Disposable {
      *
      * @returns Diagnostics for the storyboard model
      */
-    async diagnoseStoryboard(storyboard: Storyboard): Promise<DiagnosticReport>;
+    static async diagnoseStoryboard(storyboard: Storyboard): Promise<DiagnosticReport>;
     /**
      * Diagnose a storyboard model for command, timing and overlap issues.
      *
@@ -132,7 +125,7 @@ export abstract class Diagnostics implements Disposable {
      *
      * @returns Diagnostics for the storyboard model
      */
-    async diagnoseStoryboard(options: DiagnoseStoryboardOptions): Promise<DiagnosticReport>;
+    static async diagnoseStoryboard(options: DiagnoseStoryboardOptions): Promise<DiagnosticReport>;
     /**
      * Diagnose a storyboard model for command, timing and overlap issues.
      *
@@ -140,7 +133,7 @@ export abstract class Diagnostics implements Disposable {
      *
      * @returns Diagnostics for the storyboard model
      */
-    async diagnoseStoryboard(optionsOrStoryboard?: DiagnoseStoryboardOptions | Storyboard): Promise<DiagnosticReport> {
+    static async diagnoseStoryboard(optionsOrStoryboard?: DiagnoseStoryboardOptions | Storyboard): Promise<DiagnosticReport> {
         const options: DiagnoseStoryboardOptions = isDiagnoseStoryboardOptions(optionsOrStoryboard)
             ? optionsOrStoryboard
             : ({ storyboard: optionsOrStoryboard } as DiagnoseStoryboardOptions);

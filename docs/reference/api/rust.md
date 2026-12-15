@@ -3,16 +3,16 @@
 The `osb-sdk` crate generates `crates/osb-sdk/src/osb_client.rs`: one `<X>Options`
 struct per request and one client per tag.
 
-- Stateless tags (`Core`, `Audio`, `Diagnostics`, `Helpers`, `Image`,
-  `ImageGen`, `Media`, `Optimize`, `Scene3d`) are fields on
-  `osb_client::Client`.
-- The runtime-bound superset `Generator` owns the live runtime directly (it
-  can also be created with `Generator::new(width, height)` or
-  `Generator::default()`). Its factory methods return the concrete
-  `Layer`, `Group`, `Sprite`, `Animation` and `Sample` clients, which share
-  the generator's runtime.
-- `Audio::fft` works without a runtime; `Generator::audio()` binds the same
-  client to the generator's runtime for `get_fft` and `audio_duration`.
+- Stateless tags are static unit structs whose operations are associated
+  functions (for example `Core::version()`). They have no instance state, no
+  constructor and no `Disposable` implementation, and resolve the generated API
+  against the shared stateless native bridge.
+- Only the runtime-bound superset `Generator` can be initialized explicitly
+  (with `Generator::new(width, height)` or `Generator::default()`). Remember to
+  dispose or drop it after use to release its runtime. Its factory methods return
+  the concrete `Layer`, `Group`, `Sprite`, `Animation` and `Sample` clients, and
+  its `create_audio()` factory returns an `Audio` client sharing the same runtime.
+  Other runtime clients cannot be constructed explicitly.
 - `osb_client::create_storyboard` / `create_storyboard_with` run a callback with
   a live `Generator` and drop it afterwards unless `dispose: false` is set on
   `StoryboardOptions`, including on errors and panics.

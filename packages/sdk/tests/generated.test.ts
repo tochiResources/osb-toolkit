@@ -720,3 +720,96 @@ describe('generated osbClient client coverage', () => {
     expect(missing).toEqual([]);
   });
 });
+
+describe('stateless and runtime contract classification', () => {
+  const spec = JSON.parse(
+    readFileSync(join(root, 'bindings/openapi/osbtk.openapi.json'), 'utf8')
+  ) as {
+    paths: Record<string, { post?: { operationId?: string; 'x-osbtk-runtime'?: boolean } }>;
+  };
+  const operations = Object.values(spec.paths)
+    .map(item => item.post)
+    .filter((operation): operation is NonNullable<typeof operation> =>
+      Boolean(operation?.operationId)
+    );
+  const runtimeTags = new Set(
+    operations
+      .filter(operation => operation['x-osbtk-runtime'] === true)
+      .map(operation => operation.operationId!.split('.')[0])
+  );
+
+  it('marks runtime operations explicitly and defaults stateless', () => {
+    expect(runtimeTags.has('Generator')).toBe(true);
+    expect([...runtimeTags].sort()).toEqual(
+      ['Animation', 'Audio', 'Generator', 'Group', 'Layer', 'Sample', 'Sprite'].sort()
+    );
+    expect(
+      operations.find(op => op.operationId === 'Core.version')?.['x-osbtk-runtime']
+    ).toBeUndefined();
+    expect(operations.filter(op => op['x-osbtk-runtime'] === true).length).toBeGreaterThan(100);
+  });
+
+  it('generates static stateless superset classes and abstract runtime children', () => {
+    const clientRoot = join(root, 'packages/sdk/src/lib/client');
+    for (const tag of ['Text', 'Helpers', 'Core', 'Parsing']) {
+      const publicFile = readFileSync(join(clientRoot, sectionPath(tag), `${tag}.ts`), 'utf8');
+      expect(publicFile).toContain(`export abstract class ${tag}`);
+      expect(publicFile).not.toContain('implements Disposable');
+      expect(publicFile).not.toContain('constructor(');
+      expect(publicFile).toContain('protected static get configuration');
+      expect(publicFile).toContain('protected static get api');
+      const baseFile = readFileSync(
+        join(clientRoot, 'base', sectionPath(tag), `${tag}.ts`),
+        'utf8'
+      );
+      expect(baseFile).toContain(`export class ${tag}`);
+      expect(baseFile).not.toContain('abstract class');
+      expect(baseFile).not.toContain('Disposable');
+      expect(baseFile).toContain('static async');
+    }
+    for (const tag of ['Layer', 'Group', 'Sprite', 'Animation', 'Sample', 'Audio']) {
+      const file = readFileSync(join(clientRoot, 'runtime', `${tag}.ts`), 'utf8');
+      expect(file).toContain(`export abstract class ${tag}`);
+    }
+    const generator = readFileSync(join(clientRoot, 'runtime', 'Generator.ts'), 'utf8');
+    expect(generator).toContain('export class Generator');
+    expect(generator).toContain('dispose()');
+    expect(generator).toContain('createAudio');
+    expect(generator).toContain('Remember to dispose');
+  });
+});
+
+function sectionPath(tag: string): string {
+  if (
+    [
+      'Core',
+      'Curve',
+      'Parsing',
+      'Keyframe',
+      'Timeline',
+      'Color',
+      'Command',
+      'Origin',
+      'Easing',
+    ].includes(tag)
+  ) {
+    return 'core';
+  }
+  if (
+    [
+      'Diagnostics',
+      'Image',
+      'ImageGen',
+      'Loop',
+      'Media',
+      'Optimize',
+      'Orientation',
+      'Procedural',
+      'Subdivision',
+      'Text',
+    ].includes(tag)
+  ) {
+    return 'libraries';
+  }
+  return 'runtime';
+}

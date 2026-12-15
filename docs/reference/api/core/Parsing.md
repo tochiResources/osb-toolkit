@@ -1,6 +1,8 @@
 # Parsing
 
-The osbClient `Parsing` client. Its overloads take positional values from the
+The abstract stateless osbClient `Parsing` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,8 +13,8 @@ unwrapped into ordinary values.
 Serialize a beatmap model back to .osu text.
 
 ```ts
-exportOsu(beatmap: Beatmap): ExportOsuResult
-exportOsu(options: ExportOsuOptions): ExportOsuResult
+static exportOsu(beatmap: Beatmap): ExportOsuResult
+static exportOsu(options: ExportOsuOptions): ExportOsuResult
 ```
 
 **Options — `ExportOsuOptions`**
@@ -28,8 +30,8 @@ A request to export a beatmap as `.osu` text.
 Pack the listed files into an .osz archive and return its manifest.
 
 ```ts
-exportOsz(files: string[], output: string): OszManifest
-exportOsz(options: OszExportOptions): OszManifest
+static exportOsz(files: string[], output: string): OszManifest
+static exportOsz(options: OszExportOptions): OszManifest
 ```
 
 **Options — `OszExportOptions`**
@@ -46,8 +48,8 @@ An `.osz` export request.
 Extract an .osz archive into a directory and return its manifest.
 
 ```ts
-importOsz(outputDir: string, path: string): OszManifest
-importOsz(options: OszImportOptions): OszManifest
+static importOsz(outputDir: string, path: string): OszManifest
+static importOsz(options: OszImportOptions): OszManifest
 ```
 
 **Options — `OszImportOptions`**
@@ -64,8 +66,8 @@ An `.osz` import request.
 Parse .osb storyboard text into a sprite-count summary.
 
 ```ts
-parseOsb(text: string): ParseOsbResult
-parseOsb(options: TextOptions): ParseOsbResult
+static parseOsb(text: string): ParseOsbResult
+static parseOsb(options: TextOptions): ParseOsbResult
 ```
 
 **Options — `TextOptions`**
@@ -81,8 +83,8 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 Parse .osu beatmap text into the typed beatmap model.
 
 ```ts
-parseOsu(text: string): Beatmap
-parseOsu(options: TextOptions): Beatmap
+static parseOsu(text: string): Beatmap
+static parseOsu(options: TextOptions): Beatmap
 ```
 
 **Options — `TextOptions`**
@@ -98,8 +100,8 @@ A request carrying a block of text (an effect script, `.osu` or `.osb`).
 Parse a .osu beatmap file into the typed beatmap model.
 
 ```ts
-parseOsuFile(path: string): Beatmap
-parseOsuFile(options: PathOptions): Beatmap
+static parseOsuFile(path: string): Beatmap
+static parseOsuFile(options: PathOptions): Beatmap
 ```
 
 **Options — `PathOptions`**
@@ -115,8 +117,8 @@ A request carrying a single file path.
 Simplify a polyline with Douglas-Peucker tolerance.
 
 ```ts
-simplify(points: Vector2[], tolerance: number): PointListResult
-simplify(options: SimplifyOptions): PointListResult
+static simplify(points: Vector2[], tolerance: number): PointListResult
+static simplify(options: SimplifyOptions): PointListResult
 ```
 
 **Options — `SimplifyOptions`**

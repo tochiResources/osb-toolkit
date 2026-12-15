@@ -1,5 +1,3 @@
-import { nativeConfiguration } from '../interceptor';
-import { Configuration } from '../lib';
 import {
   Color as ColorClient,
   Command as CommandClient,
@@ -12,10 +10,10 @@ import {
   Timeline as TimelineClient,
 } from '../lib/client';
 
-// The `Core` subpath: the non-runtime surface - math, curves, easing, the
-// stateless parsers/converters and the pure helper class namespaces. It mirrors
-// the runtime `client` entry and stays disjoint from the runtime by construction
-// (no handles, no storyboard state).
+// The `Core` subpath: the non-runtime static surfaces - math, curves, easing,
+// the stateless parsers/converters and the pure helper class namespaces. It
+// mirrors the runtime `client` entry and stays disjoint from the runtime by
+// construction (no handles, no storyboard state).
 export {
   Core as CoreClient,
   Curve as CurveClient,
@@ -31,68 +29,19 @@ export * from '../lib/client/options';
 export * from '../lib/models';
 export type { FetchAPI } from '../lib/runtime';
 
-/** Builds the `Core` surface over a transport (defaults to the native bridge). */
-export function createCore(configuration: Configuration = nativeConfiguration()): CoreClient {
-  return new CoreClient(configuration);
-}
+/** The default `Core` static surface bound to the stateless native bridge. */
+export const Core = CoreClient;
 
-/** Builds the `Curve` surface over a transport (defaults to the native bridge). */
-export function createCurve(configuration: Configuration = nativeConfiguration()): CurveClient {
-  return new CurveClient(configuration);
-}
+/** The default `Curve` static surface bound to the stateless native bridge. */
+export const Curve = CurveClient;
 
-/** Builds the `Parsing` surface over a transport (defaults to the native bridge). */
-export function createParsing(configuration: Configuration = nativeConfiguration()): ParsingClient {
-  return new ParsingClient(configuration);
-}
+/** The default `Parsing` static surface bound to the stateless native bridge. */
+export const Parsing = ParsingClient;
 
-/** The default `Core` surface, bound to the stateless native bridge. */
-export const Core: CoreClient = createCore();
-
-/** The default `Curve` surface, bound to the stateless native bridge. */
-export const Curve: CurveClient = createCurve();
-
-/** Builds the keyframe helper surface. */
-export function createKeyframe(
-  configuration: Configuration = nativeConfiguration()
-): KeyframeClient {
-  return new KeyframeClient(configuration);
-}
-
-/** Builds the timeline helper surface. */
-export function createTimeline(
-  configuration: Configuration = nativeConfiguration()
-): TimelineClient {
-  return new TimelineClient(configuration);
-}
-
-/** Builds the color helper surface. */
-export function createColor(configuration: Configuration = nativeConfiguration()): ColorClient {
-  return new ColorClient(configuration);
-}
-
-/** Builds the command helper surface. */
-export function createCommand(configuration: Configuration = nativeConfiguration()): CommandClient {
-  return new CommandClient(configuration);
-}
-
-/** Builds the origin helper surface. */
-export function createOrigin(configuration: Configuration = nativeConfiguration()): OriginClient {
-  return new OriginClient(configuration);
-}
-
-/** Builds the easing helper surface. */
-export function createEasing(configuration: Configuration = nativeConfiguration()): EasingClient {
-  return new EasingClient(configuration);
-}
-
-/** The default `Parsing` surface, bound to the stateless native bridge. */
-export const Parsing: ParsingClient = createParsing();
-
-/** The default pure helper classes, bound to the stateless native bridge. */
-export const CoreKeyframe: KeyframeClient = createKeyframe();
-export const CoreTimeline: TimelineClient = createTimeline();
-export const CoreColor: ColorClient = createColor();
-export const CoreCommand: CommandClient = createCommand();
-export const CoreOrigin: OriginClient = createOrigin();
-export const CoreEasing: EasingClient = createEasing();
+/** The default pure helper classes bound to the stateless native bridge. */
+export const CoreKeyframe = KeyframeClient;
+export const CoreTimeline = TimelineClient;
+export const CoreColor = ColorClient;
+export const CoreCommand = CommandClient;
+export const CoreOrigin = OriginClient;
+export const CoreEasing = EasingClient;

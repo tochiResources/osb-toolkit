@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { OptimizeAPI } from '../../api/OptimizeAPI';
 import { Optimize as OptimizeBase } from '../base/libraries/Optimize';
 
 /**
- * The osbClient `Optimize` client.
+ * The abstract stateless osbClient `Optimize` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Optimize extends OptimizeBase implements Disposable {
-    /**
-     * Creates a new `Optimize` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new OptimizeAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Optimize extends OptimizeBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Optimize` instance.
-     */
-    static instanceOf(value: unknown): value is Optimize {
-        return value instanceof Optimize;
+    /** The generated `Optimize` API client bound to the stateless native bridge. */
+    protected static get api(): OptimizeAPI {
+        return new OptimizeAPI(this.configuration);
     }
 }

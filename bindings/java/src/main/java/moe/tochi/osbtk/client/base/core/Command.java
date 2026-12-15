@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.core;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.CommandAPI;
 import moe.tochi.osbtk.model.CommandAlignCommandsRequest;
 import moe.tochi.osbtk.model.CommandApplyBezierRequest;
@@ -46,59 +47,25 @@ import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Command` base client.
+ * The stateless OsbClient `Command` base client.
  */
-public abstract class Command implements AutoCloseable {
-    private final CommandAPI api;
-
+public class Command {
     /**
-     * Creates a Command base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Command API
+     * @return the stateless API client
      */
-    protected Command(CommandAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Command` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static CommandAPI api() {
+        return new CommandAPI(configuration());
     }
 
     /**
@@ -108,7 +75,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list aligned to the beat grid and value step
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands) throws ApiException {
         return alignCommands(CommandAlignCommandsOptions.builder().commands(commands).build());
     }
 
@@ -120,7 +87,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list aligned to the beat grid and value step
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands, Double beat) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands, Double beat) throws ApiException {
         return alignCommands(CommandAlignCommandsOptions.builder().commands(commands).beat(beat).build());
     }
 
@@ -133,7 +100,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list aligned to the beat grid and value step
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands, Double beat, Double offset) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands, Double beat, Double offset) throws ApiException {
         return alignCommands(CommandAlignCommandsOptions.builder().commands(commands).beat(beat).offset(offset).build());
     }
 
@@ -147,7 +114,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list aligned to the beat grid and value step
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands, Double beat, Double offset, Integer subdivision) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands, Double beat, Double offset, Integer subdivision) throws ApiException {
         return alignCommands(CommandAlignCommandsOptions.builder().commands(commands).beat(beat).offset(offset).subdivision(subdivision).build());
     }
 
@@ -162,7 +129,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list aligned to the beat grid and value step
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands, Double beat, Double offset, Integer subdivision, Double valueStep) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(List<StoryboardCommand> commands, Double beat, Double offset, Integer subdivision, Double valueStep) throws ApiException {
         return alignCommands(CommandAlignCommandsOptions.builder().commands(commands).beat(beat).offset(offset).subdivision(subdivision).valueStep(valueStep).build());
     }
 
@@ -173,8 +140,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list aligned to the beat grid and value step
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(CommandAlignCommandsOptions options) throws ApiException {
-        return api.alignCommands(new CommandAlignCommandsRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(CommandAlignCommandsOptions options) throws ApiException {
+        return api().alignCommands(new CommandAlignCommandsRequest()
             .beat(options.beat)
             .commands(options.commands)
             .offset(options.offset)
@@ -194,7 +161,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list re-eased with the cubic-bezier curve
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> applyBezier(List<StoryboardCommand> commands, StoryboardCommandKind kind, Double x1, Double x2, Double y1, Double y2) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> applyBezier(List<StoryboardCommand> commands, StoryboardCommandKind kind, Double x1, Double x2, Double y1, Double y2) throws ApiException {
         return applyBezier(CommandApplyBezierOptions.builder().commands(commands).kind(kind).x1(x1).x2(x2).y1(y1).y2(y2).build());
     }
 
@@ -211,7 +178,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list re-eased with the cubic-bezier curve
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> applyBezier(List<StoryboardCommand> commands, StoryboardCommandKind kind, Double x1, Double x2, Double y1, Double y2, Integer samples) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> applyBezier(List<StoryboardCommand> commands, StoryboardCommandKind kind, Double x1, Double x2, Double y1, Double y2, Integer samples) throws ApiException {
         return applyBezier(CommandApplyBezierOptions.builder().commands(commands).kind(kind).x1(x1).x2(x2).y1(y1).y2(y2).samples(samples).build());
     }
 
@@ -222,8 +189,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list re-eased with the cubic-bezier curve
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> applyBezier(CommandApplyBezierOptions options) throws ApiException {
-        return api.applyBezier(new CommandApplyBezierRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> applyBezier(CommandApplyBezierOptions options) throws ApiException {
+        return api().applyBezier(new CommandApplyBezierRequest()
             .commands(options.commands)
             .kind(options.kind)
             .samples(options.samples)
@@ -242,7 +209,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list re-eased across the requested spans
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(List<StoryboardCommand> commands, Easing easing, StoryboardCommandKind kind) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(List<StoryboardCommand> commands, Easing easing, StoryboardCommandKind kind) throws ApiException {
         return applyEasing(CommandApplyEasingOptions.builder().commands(commands).easing(easing).kind(kind).build());
     }
 
@@ -256,7 +223,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list re-eased across the requested spans
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(List<StoryboardCommand> commands, Easing easing, StoryboardCommandKind kind, Integer samples) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(List<StoryboardCommand> commands, Easing easing, StoryboardCommandKind kind, Integer samples) throws ApiException {
         return applyEasing(CommandApplyEasingOptions.builder().commands(commands).easing(easing).kind(kind).samples(samples).build());
     }
 
@@ -267,8 +234,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list re-eased across the requested spans
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(CommandApplyEasingOptions options) throws ApiException {
-        return api.applyEasing(new CommandApplyEasingRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(CommandApplyEasingOptions options) throws ApiException {
+        return api().applyEasing(new CommandApplyEasingRequest()
             .commands(options.commands)
             .easing(options.easing)
             .kind(options.kind)
@@ -282,7 +249,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The transformed command list
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> call(String name) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> call(String name) throws ApiException {
         return call(HelperOptions.builder().name(name).build());
     }
 
@@ -294,7 +261,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The transformed command list
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> call(String name, Object input) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> call(String name, Object input) throws ApiException {
         return call(HelperOptions.builder().name(name).input(input).build());
     }
 
@@ -305,8 +272,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The transformed command list
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> call(HelperOptions options) throws ApiException {
-        return api.call(new HelperRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> call(HelperOptions options) throws ApiException {
+        return api().call(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
     }
@@ -318,7 +285,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with duplicated copies appended
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> duplicateCommands(List<StoryboardCommand> commands) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> duplicateCommands(List<StoryboardCommand> commands) throws ApiException {
         return duplicateCommands(CommandDuplicateCommandsOptions.builder().commands(commands).build());
     }
 
@@ -330,7 +297,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with duplicated copies appended
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> duplicateCommands(List<StoryboardCommand> commands, Integer count) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> duplicateCommands(List<StoryboardCommand> commands, Integer count) throws ApiException {
         return duplicateCommands(CommandDuplicateCommandsOptions.builder().commands(commands).count(count).build());
     }
 
@@ -343,7 +310,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with duplicated copies appended
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> duplicateCommands(List<StoryboardCommand> commands, Integer count, Double offset) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> duplicateCommands(List<StoryboardCommand> commands, Integer count, Double offset) throws ApiException {
         return duplicateCommands(CommandDuplicateCommandsOptions.builder().commands(commands).count(count).offset(offset).build());
     }
 
@@ -354,8 +321,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with duplicated copies appended
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> duplicateCommands(CommandDuplicateCommandsOptions options) throws ApiException {
-        return api.duplicateCommands(new CommandDuplicateCommandsRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> duplicateCommands(CommandDuplicateCommandsOptions options) throws ApiException {
+        return api().duplicateCommands(new CommandDuplicateCommandsRequest()
             .commands(options.commands)
             .count(options.count)
             .offset(options.offset)).getValue();
@@ -368,7 +335,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list after filtering matches
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(List<StoryboardCommand> commands) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(List<StoryboardCommand> commands) throws ApiException {
         return filterCommands(CommandFilterCommandsOptions.builder().commands(commands).build());
     }
 
@@ -380,7 +347,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list after filtering matches
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(List<StoryboardCommand> commands, Double end) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(List<StoryboardCommand> commands, Double end) throws ApiException {
         return filterCommands(CommandFilterCommandsOptions.builder().commands(commands).end(end).build());
     }
 
@@ -393,7 +360,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list after filtering matches
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind) throws ApiException {
         return filterCommands(CommandFilterCommandsOptions.builder().commands(commands).end(end).kind(kind).build());
     }
 
@@ -407,7 +374,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list after filtering matches
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind, Double start) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind, Double start) throws ApiException {
         return filterCommands(CommandFilterCommandsOptions.builder().commands(commands).end(end).kind(kind).start(start).build());
     }
 
@@ -418,8 +385,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list after filtering matches
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(CommandFilterCommandsOptions options) throws ApiException {
-        return api.filterCommands(new CommandFilterCommandsRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(CommandFilterCommandsOptions options) throws ApiException {
+        return api().filterCommands(new CommandFilterCommandsRequest()
             .commands(options.commands)
             .end(options.end)
             .kind(options.kind)
@@ -433,7 +400,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands flattened to a constant value or mode
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands) throws ApiException {
         return flattenCommands(CommandFlattenCommandsOptions.builder().commands(commands).build());
     }
 
@@ -445,7 +412,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands flattened to a constant value or mode
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return flattenCommands(CommandFlattenCommandsOptions.builder().commands(commands).kind(kind).build());
     }
 
@@ -458,7 +425,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands flattened to a constant value or mode
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode) throws ApiException {
         return flattenCommands(CommandFlattenCommandsOptions.builder().commands(commands).kind(kind).mode(mode).build());
     }
 
@@ -472,7 +439,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands flattened to a constant value or mode
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode, Double value) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode, Double value) throws ApiException {
         return flattenCommands(CommandFlattenCommandsOptions.builder().commands(commands).kind(kind).mode(mode).value(value).build());
     }
 
@@ -483,8 +450,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands flattened to a constant value or mode
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(CommandFlattenCommandsOptions options) throws ApiException {
-        return api.flattenCommands(new CommandFlattenCommandsRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(CommandFlattenCommandsOptions options) throws ApiException {
+        return api().flattenCommands(new CommandFlattenCommandsRequest()
             .commands(options.commands)
             .kind(options.kind)
             .mode(options.mode)
@@ -498,7 +465,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with scalar values mapped
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> mapCommands(List<StoryboardCommand> commands) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> mapCommands(List<StoryboardCommand> commands) throws ApiException {
         return mapCommands(CommandMapCommandsOptions.builder().commands(commands).build());
     }
 
@@ -510,7 +477,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with scalar values mapped
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> mapCommands(List<StoryboardCommand> commands, Double valueOffset) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> mapCommands(List<StoryboardCommand> commands, Double valueOffset) throws ApiException {
         return mapCommands(CommandMapCommandsOptions.builder().commands(commands).valueOffset(valueOffset).build());
     }
 
@@ -523,7 +490,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with scalar values mapped
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> mapCommands(List<StoryboardCommand> commands, Double valueOffset, Double valueScale) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> mapCommands(List<StoryboardCommand> commands, Double valueOffset, Double valueScale) throws ApiException {
         return mapCommands(CommandMapCommandsOptions.builder().commands(commands).valueOffset(valueOffset).valueScale(valueScale).build());
     }
 
@@ -534,8 +501,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with scalar values mapped
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> mapCommands(CommandMapCommandsOptions options) throws ApiException {
-        return api.mapCommands(new CommandMapCommandsRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> mapCommands(CommandMapCommandsOptions options) throws ApiException {
+        return api().mapCommands(new CommandMapCommandsRequest()
             .commands(options.commands)
             .valueOffset(options.valueOffset)
             .valueScale(options.valueScale)).getValue();
@@ -548,7 +515,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with adjacent compatible commands merged
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> mergeCommands(List<StoryboardCommand> commands) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> mergeCommands(List<StoryboardCommand> commands) throws ApiException {
         return mergeCommands(CommandMergeCommandsOptions.builder().commands(commands).build());
     }
 
@@ -560,7 +527,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with adjacent compatible commands merged
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> mergeCommands(List<StoryboardCommand> commands, Double tolerance) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> mergeCommands(List<StoryboardCommand> commands, Double tolerance) throws ApiException {
         return mergeCommands(CommandMergeCommandsOptions.builder().commands(commands).tolerance(tolerance).build());
     }
 
@@ -571,8 +538,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with adjacent compatible commands merged
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> mergeCommands(CommandMergeCommandsOptions options) throws ApiException {
-        return api.mergeCommands(new CommandMergeCommandsRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> mergeCommands(CommandMergeCommandsOptions options) throws ApiException {
+        return api().mergeCommands(new CommandMergeCommandsRequest()
             .commands(options.commands)
             .tolerance(options.tolerance)).getValue();
     }
@@ -584,7 +551,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list quantized in time and value
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> quantizeCommands(List<StoryboardCommand> commands) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> quantizeCommands(List<StoryboardCommand> commands) throws ApiException {
         return quantizeCommands(CommandQuantizeCommandsOptions.builder().commands(commands).build());
     }
 
@@ -596,7 +563,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list quantized in time and value
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> quantizeCommands(List<StoryboardCommand> commands, Double timeStep) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> quantizeCommands(List<StoryboardCommand> commands, Double timeStep) throws ApiException {
         return quantizeCommands(CommandQuantizeCommandsOptions.builder().commands(commands).timeStep(timeStep).build());
     }
 
@@ -609,7 +576,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list quantized in time and value
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> quantizeCommands(List<StoryboardCommand> commands, Double timeStep, Double valueStep) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> quantizeCommands(List<StoryboardCommand> commands, Double timeStep, Double valueStep) throws ApiException {
         return quantizeCommands(CommandQuantizeCommandsOptions.builder().commands(commands).timeStep(timeStep).valueStep(valueStep).build());
     }
 
@@ -620,8 +587,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list quantized in time and value
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> quantizeCommands(CommandQuantizeCommandsOptions options) throws ApiException {
-        return api.quantizeCommands(new CommandQuantizeCommandsRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> quantizeCommands(CommandQuantizeCommandsOptions options) throws ApiException {
+        return api().quantizeCommands(new CommandQuantizeCommandsRequest()
             .commands(options.commands)
             .timeStep(options.timeStep)
             .valueStep(options.valueStep)).getValue();
@@ -634,7 +601,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with seeded value jitter applied
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(List<StoryboardCommand> commands) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(List<StoryboardCommand> commands) throws ApiException {
         return randomizeCommands(CommandRandomizeCommandsOptions.builder().commands(commands).build());
     }
 
@@ -646,7 +613,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with seeded value jitter applied
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(List<StoryboardCommand> commands, Double max) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(List<StoryboardCommand> commands, Double max) throws ApiException {
         return randomizeCommands(CommandRandomizeCommandsOptions.builder().commands(commands).max(max).build());
     }
 
@@ -659,7 +626,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with seeded value jitter applied
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(List<StoryboardCommand> commands, Double max, Double min) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(List<StoryboardCommand> commands, Double max, Double min) throws ApiException {
         return randomizeCommands(CommandRandomizeCommandsOptions.builder().commands(commands).max(max).min(min).build());
     }
 
@@ -673,7 +640,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with seeded value jitter applied
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(List<StoryboardCommand> commands, Double max, Double min, Long seed) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(List<StoryboardCommand> commands, Double max, Double min, Long seed) throws ApiException {
         return randomizeCommands(CommandRandomizeCommandsOptions.builder().commands(commands).max(max).min(min).seed(seed).build());
     }
 
@@ -684,8 +651,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with seeded value jitter applied
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(CommandRandomizeCommandsOptions options) throws ApiException {
-        return api.randomizeCommands(new CommandRandomizeCommandsRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(CommandRandomizeCommandsOptions options) throws ApiException {
+        return api().randomizeCommands(new CommandRandomizeCommandsRequest()
             .commands(options.commands)
             .max(options.max)
             .min(options.min)
@@ -699,7 +666,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with matching commands removed
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(List<StoryboardCommand> commands) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(List<StoryboardCommand> commands) throws ApiException {
         return removeCommands(CommandRemoveCommandsOptions.builder().commands(commands).build());
     }
 
@@ -711,7 +678,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with matching commands removed
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(List<StoryboardCommand> commands, Double end) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(List<StoryboardCommand> commands, Double end) throws ApiException {
         return removeCommands(CommandRemoveCommandsOptions.builder().commands(commands).end(end).build());
     }
 
@@ -724,7 +691,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with matching commands removed
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind) throws ApiException {
         return removeCommands(CommandRemoveCommandsOptions.builder().commands(commands).end(end).kind(kind).build());
     }
 
@@ -738,7 +705,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with matching commands removed
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind, Double start) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind, Double start) throws ApiException {
         return removeCommands(CommandRemoveCommandsOptions.builder().commands(commands).end(end).kind(kind).start(start).build());
     }
 
@@ -749,8 +716,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with matching commands removed
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(CommandRemoveCommandsOptions options) throws ApiException {
-        return api.removeCommands(new CommandRemoveCommandsRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(CommandRemoveCommandsOptions options) throws ApiException {
+        return api().removeCommands(new CommandRemoveCommandsRequest()
             .commands(options.commands)
             .end(options.end)
             .kind(options.kind)
@@ -766,7 +733,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The reversed command list
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> reverseCommands(List<StoryboardCommand> commands, Double end, Double start) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> reverseCommands(List<StoryboardCommand> commands, Double end, Double start) throws ApiException {
         return reverseCommands(CommandReverseCommandsOptions.builder().commands(commands).end(end).start(start).build());
     }
 
@@ -777,8 +744,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The reversed command list
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> reverseCommands(CommandReverseCommandsOptions options) throws ApiException {
-        return api.reverseCommands(new CommandReverseCommandsRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> reverseCommands(CommandReverseCommandsOptions options) throws ApiException {
+        return api().reverseCommands(new CommandReverseCommandsRequest()
             .commands(options.commands)
             .end(options.end)
             .start(options.start)).getValue();
@@ -792,7 +759,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands with times scaled around the anchor
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> scaleCommands(List<StoryboardCommand> commands, Double factor) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> scaleCommands(List<StoryboardCommand> commands, Double factor) throws ApiException {
         return scaleCommands(CommandScaleCommandsOptions.builder().commands(commands).factor(factor).build());
     }
 
@@ -805,7 +772,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands with times scaled around the anchor
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> scaleCommands(List<StoryboardCommand> commands, Double factor, Double anchor) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> scaleCommands(List<StoryboardCommand> commands, Double factor, Double anchor) throws ApiException {
         return scaleCommands(CommandScaleCommandsOptions.builder().commands(commands).factor(factor).anchor(anchor).build());
     }
 
@@ -816,8 +783,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands with times scaled around the anchor
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> scaleCommands(CommandScaleCommandsOptions options) throws ApiException {
-        return api.scaleCommands(new CommandScaleCommandsRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> scaleCommands(CommandScaleCommandsOptions options) throws ApiException {
+        return api().scaleCommands(new CommandScaleCommandsRequest()
             .anchor(options.anchor)
             .commands(options.commands)
             .factor(options.factor)).getValue();
@@ -830,7 +797,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands matching the kind and time filter
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(List<StoryboardCommand> commands) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(List<StoryboardCommand> commands) throws ApiException {
         return selectCommands(CommandSelectCommandsOptions.builder().commands(commands).build());
     }
 
@@ -842,7 +809,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands matching the kind and time filter
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(List<StoryboardCommand> commands, Double end) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(List<StoryboardCommand> commands, Double end) throws ApiException {
         return selectCommands(CommandSelectCommandsOptions.builder().commands(commands).end(end).build());
     }
 
@@ -855,7 +822,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands matching the kind and time filter
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind) throws ApiException {
         return selectCommands(CommandSelectCommandsOptions.builder().commands(commands).end(end).kind(kind).build());
     }
 
@@ -869,7 +836,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands matching the kind and time filter
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind, Double start) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind, Double start) throws ApiException {
         return selectCommands(CommandSelectCommandsOptions.builder().commands(commands).end(end).kind(kind).start(start).build());
     }
 
@@ -880,8 +847,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands matching the kind and time filter
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(CommandSelectCommandsOptions options) throws ApiException {
-        return api.selectCommands(new CommandSelectCommandsRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(CommandSelectCommandsOptions options) throws ApiException {
+        return api().selectCommands(new CommandSelectCommandsRequest()
             .commands(options.commands)
             .end(options.end)
             .kind(options.kind)
@@ -896,7 +863,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with the easing updated
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> setEasing(List<StoryboardCommand> commands, Easing easing) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> setEasing(List<StoryboardCommand> commands, Easing easing) throws ApiException {
         return setEasing(CommandSetEasingOptions.builder().commands(commands).easing(easing).build());
     }
 
@@ -907,8 +874,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list with the easing updated
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> setEasing(CommandSetEasingOptions options) throws ApiException {
-        return api.setEasing(new CommandSetEasingRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> setEasing(CommandSetEasingOptions options) throws ApiException {
+        return api().setEasing(new CommandSetEasingRequest()
             .commands(options.commands)
             .easing(options.easing)).getValue();
     }
@@ -921,7 +888,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands with start and end times shifted
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> shiftCommands(List<StoryboardCommand> commands, Double delta) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> shiftCommands(List<StoryboardCommand> commands, Double delta) throws ApiException {
         return shiftCommands(CommandShiftCommandsOptions.builder().commands(commands).delta(delta).build());
     }
 
@@ -932,8 +899,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The commands with start and end times shifted
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> shiftCommands(CommandShiftCommandsOptions options) throws ApiException {
-        return api.shiftCommands(new CommandShiftCommandsRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> shiftCommands(CommandShiftCommandsOptions options) throws ApiException {
+        return api().shiftCommands(new CommandShiftCommandsRequest()
             .commands(options.commands)
             .delta(options.delta)).getValue();
     }
@@ -946,7 +913,7 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list split at the requested time
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> splitCommands(Double at, List<StoryboardCommand> commands) throws ApiException {
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> splitCommands(Double at, List<StoryboardCommand> commands) throws ApiException {
         return splitCommands(CommandSplitCommandsOptions.builder().at(at).commands(commands).build());
     }
 
@@ -957,8 +924,8 @@ public abstract class Command implements AutoCloseable {
      *
      * @return The command list split at the requested time
      */
-    public List<moe.tochi.osbtk.model.StoryboardCommand> splitCommands(CommandSplitCommandsOptions options) throws ApiException {
-        return api.splitCommands(new CommandSplitCommandsRequest()
+    public static List<moe.tochi.osbtk.model.StoryboardCommand> splitCommands(CommandSplitCommandsOptions options) throws ApiException {
+        return api().splitCommands(new CommandSplitCommandsRequest()
             .at(options.at)
             .commands(options.commands)).getValue();
     }

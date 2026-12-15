@@ -1,6 +1,8 @@
 # Beatmap
 
-The osbClient `Beatmap` client. Its overloads take positional values from the
+The abstract stateless osbClient `Beatmap` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,8 +13,8 @@ unwrapped into ordinary values.
 Return the beat duration in milliseconds from the timing point active at a time.
 
 ```ts
-beatDurationAt(beatmap: Beatmap, time: number): number
-beatDurationAt(options: BeatmapTimeOptions): number
+static beatDurationAt(beatmap: Beatmap, time: number): number
+static beatDurationAt(options: BeatmapTimeOptions): number
 ```
 
 **Options — `BeatmapTimeOptions`**
@@ -29,8 +31,8 @@ A timing query against a beatmap model.
 Return the beats per minute from the timing point active at a time.
 
 ```ts
-bpmAt(beatmap: Beatmap, time: number): number
-bpmAt(options: BeatmapTimeOptions): number
+static bpmAt(beatmap: Beatmap, time: number): number
+static bpmAt(options: BeatmapTimeOptions): number
 ```
 
 **Options — `BeatmapTimeOptions`**
@@ -47,8 +49,8 @@ A timing query against a beatmap model.
 Return the control point active at a time, or no result when none applies.
 
 ```ts
-controlPointAt(beatmap: Beatmap, time: number): OptionalControlPointResult
-controlPointAt(options: BeatmapTimeOptions): OptionalControlPointResult
+static controlPointAt(beatmap: Beatmap, time: number): OptionalControlPointResult
+static controlPointAt(options: BeatmapTimeOptions): OptionalControlPointResult
 ```
 
 **Options — `BeatmapTimeOptions`**
@@ -65,8 +67,8 @@ A timing query against a beatmap model.
 Return every timing and inherited control point in playback order.
 
 ```ts
-controlPoints(beatmap: Beatmap): ControlPointsResult
-controlPoints(options: BeatmapValueOptions): ControlPointsResult
+static controlPoints(beatmap: Beatmap): ControlPointsResult
+static controlPoints(options: BeatmapValueOptions): ControlPointsResult
 ```
 
 **Options — `BeatmapValueOptions`**
@@ -82,8 +84,8 @@ A request that carries a beatmap model for property inspection.
 Scale a difficulty setting between min, mid and max across difficulty 0..10.
 
 ```ts
-difficultyRange(difficulty: number, max: number, mid: number, min: number): number
-difficultyRange(options: DifficultyRangeOptions): number
+static difficultyRange(difficulty: number, max: number, mid: number, min: number): number
+static difficultyRange(options: DifficultyRangeOptions): number
 ```
 
 **Options — `DifficultyRangeOptions`**
@@ -102,8 +104,8 @@ Scale a difficulty setting between min, mid and max across difficulty 0..10.
 Return the number of hit objects in the beatmap.
 
 ```ts
-hitObjectCount(beatmap: Beatmap): number
-hitObjectCount(options: BeatmapValueOptions): number
+static hitObjectCount(beatmap: Beatmap): number
+static hitObjectCount(options: BeatmapValueOptions): number
 ```
 
 **Options — `BeatmapValueOptions`**
@@ -119,8 +121,8 @@ A request that carries a beatmap model for property inspection.
 Return the beatmap's hit objects with their geometry, timing and sample data.
 
 ```ts
-hitObjects(beatmap: Beatmap): HitObjectsResult
-hitObjects(options: BeatmapValueOptions): HitObjectsResult
+static hitObjects(beatmap: Beatmap): HitObjectsResult
+static hitObjects(options: BeatmapValueOptions): HitObjectsResult
 ```
 
 **Options — `BeatmapValueOptions`**
@@ -136,8 +138,8 @@ A request that carries a beatmap model for property inspection.
 Return the beatmap's metadata, timing points and hit objects.
 
 ```ts
-info(beatmap: Beatmap): BeatmapModel
-info(options: BeatmapValueOptions): BeatmapModel
+static info(beatmap: Beatmap): BeatmapModel
+static info(options: BeatmapValueOptions): BeatmapModel
 ```
 
 **Options — `BeatmapValueOptions`**
@@ -153,8 +155,8 @@ A request that carries a beatmap model for property inspection.
 Return the red (uninherited) timing point active at a time.
 
 ```ts
-timingPointAt(beatmap: Beatmap, time: number): ControlPoint
-timingPointAt(options: BeatmapTimeOptions): ControlPoint
+static timingPointAt(beatmap: Beatmap, time: number): ControlPoint
+static timingPointAt(options: BeatmapTimeOptions): ControlPoint
 ```
 
 **Options — `BeatmapTimeOptions`**
@@ -171,8 +173,8 @@ A timing query against a beatmap model.
 Return all red timing points in the beatmap.
 
 ```ts
-timingPoints(beatmap: Beatmap): TimingPointsResult
-timingPoints(options: BeatmapValueOptions): TimingPointsResult
+static timingPoints(beatmap: Beatmap): TimingPointsResult
+static timingPoints(options: BeatmapValueOptions): TimingPointsResult
 ```
 
 **Options — `BeatmapValueOptions`**
@@ -188,8 +190,8 @@ A request that carries a beatmap model for property inspection.
 Generate snap ticks across a time range using the beatmap's timing points.
 
 ```ts
-timingTicks(beatmap: Beatmap, endTime: number, snapDivisor: number, startTime: number): TimingTicksResult
-timingTicks(options: TimingTickOptions): TimingTicksResult
+static timingTicks(beatmap: Beatmap, endTime: number, snapDivisor: number, startTime: number): TimingTicksResult
+static timingTicks(options: TimingTickOptions): TimingTicksResult
 ```
 
 **Options — `TimingTickOptions`**

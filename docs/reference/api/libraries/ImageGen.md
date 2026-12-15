@@ -1,6 +1,8 @@
 # ImageGen
 
-The osbClient `ImageGen` client. Its overloads take positional values from the
+The abstract stateless osbClient `ImageGen` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,9 +13,9 @@ unwrapped into ordinary values.
 Pack frame images into a sprite atlas and return its frames and output metadata.
 
 ```ts
-packAtlas(maxWidth: number, output: string, paths: string[]): AtlasResult
-packAtlas(maxWidth: number, output: string, paths: string[], padding: number | null): AtlasResult
-packAtlas(options: AtlasOptions): AtlasResult
+static packAtlas(maxWidth: number, output: string, paths: string[]): AtlasResult
+static packAtlas(maxWidth: number, output: string, paths: string[], padding: number | null): AtlasResult
+static packAtlas(options: AtlasOptions): AtlasResult
 ```
 
 **Options — `AtlasOptions`**
@@ -32,10 +34,10 @@ A sprite-atlas packing request.
 Render vector shapes into an image and return its dimensions and metadata.
 
 ```ts
-renderShapes(width: number, height: number, shapes: Shape[], output: string): ImageInfo
-renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null): ImageInfo
-renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null, supersample: number | null): ImageInfo
-renderShapes(options: RenderShapesOptions): ImageInfo
+static renderShapes(width: number, height: number, shapes: Shape[], output: string): ImageInfo
+static renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null): ImageInfo
+static renderShapes(width: number, height: number, shapes: Shape[], output: string, background: RgbaColor | null, supersample: number | null): ImageInfo
+static renderShapes(options: RenderShapesOptions): ImageInfo
 ```
 
 **Options — `RenderShapesOptions`**

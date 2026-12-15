@@ -1,6 +1,8 @@
 # Color
 
-The osbClient `Color` client. Its overloads take positional values from the
+The abstract stateless osbClient `Color` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,8 +13,8 @@ unwrapped into ordinary values.
 Rotate a color's HSL hue by the given angle in degrees.
 
 ```ts
-adjustHue(color: Color4, degrees: number): Color4
-adjustHue(options: ColorAdjustHueOptions): Color4
+static adjustHue(color: Color4, degrees: number): Color4
+static adjustHue(options: ColorAdjustHueOptions): Color4
 ```
 
 **Options — `ColorAdjustHueOptions`**
@@ -29,16 +31,16 @@ Rotate a color's HSL hue by the given angle in degrees.
 Apply a named color operation to a single color.
 
 ```ts
-apply(color: Color4, op: string): Color4
-apply(color: Color4, op: string, alpha: number | null): Color4
-apply(color: Color4, op: string, alpha: number | null, amount: number | null): Color4
-apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null): Color4
-apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Color4
-apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Color4
-apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null): Color4
-apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null): Color4
-apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null, weight: number | null): Color4
-apply(options: ColorApplyOptions): Color4
+static apply(color: Color4, op: string): Color4
+static apply(color: Color4, op: string, alpha: number | null): Color4
+static apply(color: Color4, op: string, alpha: number | null, amount: number | null): Color4
+static apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null): Color4
+static apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Color4
+static apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Color4
+static apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null): Color4
+static apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null): Color4
+static apply(color: Color4, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null, weight: number | null): Color4
+static apply(options: ColorApplyOptions): Color4
 ```
 
 **Options — `ColorApplyOptions`**
@@ -63,16 +65,16 @@ Apply a named color operation to a single color.
 Apply a named color operation to every keyframe in a color channel.
 
 ```ts
-applyChannel(channel: Channel2d, op: string): Channel2d
-applyChannel(channel: Channel2d, op: string, alpha: number | null): Channel2d
-applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null): Channel2d
-applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null): Channel2d
-applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Channel2d
-applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Channel2d
-applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null): Channel2d
-applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null): Channel2d
-applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null, weight: number | null): Channel2d
-applyChannel(options: ColorApplyChannelOptions): Channel2d
+static applyChannel(channel: Channel2d, op: string): Channel2d
+static applyChannel(channel: Channel2d, op: string, alpha: number | null): Channel2d
+static applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null): Channel2d
+static applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null): Channel2d
+static applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null): Channel2d
+static applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null): Channel2d
+static applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null): Channel2d
+static applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null): Channel2d
+static applyChannel(channel: Channel2d, op: string, alpha: number | null, amount: number | null, component: number | null, degrees: number | null, other: Color4 | null, space: string | null, value: number | null, weight: number | null): Channel2d
+static applyChannel(options: ColorApplyChannelOptions): Channel2d
 ```
 
 **Options — `ColorApplyChannelOptions`**
@@ -97,9 +99,9 @@ Apply a named color operation to every keyframe in a color channel.
 Dispatch a raw color helper by name.
 
 ```ts
-call(name: string): unknown
-call(name: string, input: unknown): unknown
-call(options: HelperOptions): unknown
+static call(name: string): unknown
+static call(name: string, input: unknown): unknown
+static call(options: HelperOptions): unknown
 ```
 
 **Options — `HelperOptions`**
@@ -116,8 +118,8 @@ A motion-graphics helper call: a helper `name` plus its input.
 Return the color with its HSL hue rotated by 180 degrees.
 
 ```ts
-complement(color: Color4): Color4
-complement(options: ColorComplementOptions): Color4
+static complement(color: Color4): Color4
+static complement(options: ColorComplementOptions): Color4
 ```
 
 **Options — `ColorComplementOptions`**
@@ -133,8 +135,8 @@ Return the color with its HSL hue rotated by 180 degrees.
 Reduce a color's HSL lightness by the given amount.
 
 ```ts
-darken(amount: number, color: Color4): Color4
-darken(options: ColorDarkenOptions): Color4
+static darken(amount: number, color: Color4): Color4
+static darken(options: ColorDarkenOptions): Color4
 ```
 
 **Options — `ColorDarkenOptions`**
@@ -151,8 +153,8 @@ Reduce a color's HSL lightness by the given amount.
 Reduce a color's HSL saturation by the given amount.
 
 ```ts
-desaturate(amount: number, color: Color4): Color4
-desaturate(options: ColorDesaturateOptions): Color4
+static desaturate(amount: number, color: Color4): Color4
+static desaturate(options: ColorDesaturateOptions): Color4
 ```
 
 **Options — `ColorDesaturateOptions`**
@@ -169,8 +171,8 @@ Reduce a color's HSL saturation by the given amount.
 Set a color's alpha channel to the given alpha value.
 
 ```ts
-fade(alpha: number, color: Color4): Color4
-fade(options: ColorFadeOptions): Color4
+static fade(alpha: number, color: Color4): Color4
+static fade(options: ColorFadeOptions): Color4
 ```
 
 **Options — `ColorFadeOptions`**
@@ -187,8 +189,8 @@ Set a color's alpha channel to the given alpha value.
 Raise a color's alpha channel by the given amount.
 
 ```ts
-fadeIn(amount: number, color: Color4): Color4
-fadeIn(options: ColorFadeInOptions): Color4
+static fadeIn(amount: number, color: Color4): Color4
+static fadeIn(options: ColorFadeInOptions): Color4
 ```
 
 **Options — `ColorFadeInOptions`**
@@ -205,8 +207,8 @@ Raise a color's alpha channel by the given amount.
 Lower a color's alpha channel by the given amount.
 
 ```ts
-fadeOut(amount: number, color: Color4): Color4
-fadeOut(options: ColorFadeOutOptions): Color4
+static fadeOut(amount: number, color: Color4): Color4
+static fadeOut(options: ColorFadeOutOptions): Color4
 ```
 
 **Options — `ColorFadeOutOptions`**
@@ -223,9 +225,9 @@ Lower a color's alpha channel by the given amount.
 Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 
 ```ts
-fromSpace(value: number[]): Color4
-fromSpace(value: number[], space: string | null): Color4
-fromSpace(options: ColorFromSpaceOptions): Color4
+static fromSpace(value: number[]): Color4
+static fromSpace(value: number[], space: string | null): Color4
+static fromSpace(options: ColorFromSpaceOptions): Color4
 ```
 
 **Options — `ColorFromSpaceOptions`**
@@ -242,10 +244,10 @@ Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 Sample a multi-stop gradient at a normalized time in the chosen color space.
 
 ```ts
-gradient(stops: ColorStopInput[], t: number): Color4
-gradient(stops: ColorStopInput[], t: number, repeat: boolean | null): Color4
-gradient(stops: ColorStopInput[], t: number, repeat: boolean | null, space: string | null): Color4
-gradient(options: ColorGradientOptions): Color4
+static gradient(stops: ColorStopInput[], t: number): Color4
+static gradient(stops: ColorStopInput[], t: number, repeat: boolean | null): Color4
+static gradient(stops: ColorStopInput[], t: number, repeat: boolean | null, space: string | null): Color4
+static gradient(options: ColorGradientOptions): Color4
 ```
 
 **Options — `ColorGradientOptions`**
@@ -264,13 +266,13 @@ Sample a multi-stop gradient at a normalized time in the chosen color space.
 Build a color keyframe channel by sampling a gradient across a time range.
 
 ```ts
-gradientChannel(stops: ColorStopInput[]): Channel2d
-gradientChannel(stops: ColorStopInput[], count: number | null): Channel2d
-gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null): Channel2d
-gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null): Channel2d
-gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null, space: string | null): Channel2d
-gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null, space: string | null, start: number | null): Channel2d
-gradientChannel(options: ColorGradientChannelOptions): Channel2d
+static gradientChannel(stops: ColorStopInput[]): Channel2d
+static gradientChannel(stops: ColorStopInput[], count: number | null): Channel2d
+static gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null): Channel2d
+static gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null): Channel2d
+static gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null, space: string | null): Channel2d
+static gradientChannel(stops: ColorStopInput[], count: number | null, end: number | null, repeat: boolean | null, space: string | null, start: number | null): Channel2d
+static gradientChannel(options: ColorGradientChannelOptions): Channel2d
 ```
 
 **Options — `ColorGradientChannelOptions`**
@@ -291,8 +293,8 @@ Build a color keyframe channel by sampling a gradient across a time range.
 Drop HSL saturation to zero while preserving lightness and alpha.
 
 ```ts
-grayscale(color: Color4): Color4
-grayscale(options: ColorGrayscaleOptions): Color4
+static grayscale(color: Color4): Color4
+static grayscale(options: ColorGrayscaleOptions): Color4
 ```
 
 **Options — `ColorGrayscaleOptions`**
@@ -308,8 +310,8 @@ Drop HSL saturation to zero while preserving lightness and alpha.
 Invert RGB channels while keeping alpha unchanged.
 
 ```ts
-invert(color: Color4): Color4
-invert(options: ColorInvertOptions): Color4
+static invert(color: Color4): Color4
+static invert(options: ColorInvertOptions): Color4
 ```
 
 **Options — `ColorInvertOptions`**
@@ -325,8 +327,8 @@ Invert RGB channels while keeping alpha unchanged.
 Raise a color's HSL lightness by the given amount.
 
 ```ts
-lighten(amount: number, color: Color4): Color4
-lighten(options: ColorLightenOptions): Color4
+static lighten(amount: number, color: Color4): Color4
+static lighten(options: ColorLightenOptions): Color4
 ```
 
 **Options — `ColorLightenOptions`**
@@ -343,10 +345,10 @@ Raise a color's HSL lightness by the given amount.
 Blend two colors using a weighted mix that accounts for alpha.
 
 ```ts
-mix(color: Color4, other: Color4): Color4
-mix(color: Color4, other: Color4, space: string | null): Color4
-mix(color: Color4, other: Color4, space: string | null, weight: number | null): Color4
-mix(options: ColorMixOptions): Color4
+static mix(color: Color4, other: Color4): Color4
+static mix(color: Color4, other: Color4, space: string | null): Color4
+static mix(color: Color4, other: Color4, space: string | null, weight: number | null): Color4
+static mix(options: ColorMixOptions): Color4
 ```
 
 **Options — `ColorMixOptions`**
@@ -365,9 +367,9 @@ Blend two colors using a weighted mix that accounts for alpha.
 Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 
 ```ts
-offset(color: Color4, delta: number[]): Color4
-offset(color: Color4, delta: number[], space: string | null): Color4
-offset(options: ColorOffsetOptions): Color4
+static offset(color: Color4, delta: number[]): Color4
+static offset(color: Color4, delta: number[], space: string | null): Color4
+static offset(options: ColorOffsetOptions): Color4
 ```
 
 **Options — `ColorOffsetOptions`**
@@ -385,9 +387,9 @@ Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 Offset every keyframe in a color channel by a per-component delta.
 
 ```ts
-offsetChannel(channel: Channel2d, delta: number[]): Channel2d
-offsetChannel(channel: Channel2d, delta: number[], space: string | null): Channel2d
-offsetChannel(options: ColorOffsetChannelOptions): Channel2d
+static offsetChannel(channel: Channel2d, delta: number[]): Channel2d
+static offsetChannel(channel: Channel2d, delta: number[], space: string | null): Channel2d
+static offsetChannel(options: ColorOffsetChannelOptions): Channel2d
 ```
 
 **Options — `ColorOffsetChannelOptions`**
@@ -405,8 +407,8 @@ Offset every keyframe in a color channel by a per-component delta.
 Increase a color's alpha channel by the given amount.
 
 ```ts
-opacify(amount: number, color: Color4): Color4
-opacify(options: ColorOpacifyOptions): Color4
+static opacify(amount: number, color: Color4): Color4
+static opacify(options: ColorOpacifyOptions): Color4
 ```
 
 **Options — `ColorOpacifyOptions`**
@@ -423,12 +425,12 @@ Increase a color's alpha channel by the given amount.
 Jitter a color's components within seeded per-component ranges in the chosen space.
 
 ```ts
-randomize(color: Color4): Color4
-randomize(color: Color4, max: number[] | null): Color4
-randomize(color: Color4, max: number[] | null, min: number[] | null): Color4
-randomize(color: Color4, max: number[] | null, min: number[] | null, seed: number | null): Color4
-randomize(color: Color4, max: number[] | null, min: number[] | null, seed: number | null, space: string | null): Color4
-randomize(options: ColorRandomizeOptions): Color4
+static randomize(color: Color4): Color4
+static randomize(color: Color4, max: number[] | null): Color4
+static randomize(color: Color4, max: number[] | null, min: number[] | null): Color4
+static randomize(color: Color4, max: number[] | null, min: number[] | null, seed: number | null): Color4
+static randomize(color: Color4, max: number[] | null, min: number[] | null, seed: number | null, space: string | null): Color4
+static randomize(options: ColorRandomizeOptions): Color4
 ```
 
 **Options — `ColorRandomizeOptions`**
@@ -448,12 +450,12 @@ Jitter a color's components within seeded per-component ranges in the chosen spa
 Jitter every keyframe of a color channel within seeded per-component ranges.
 
 ```ts
-randomizeChannel(channel: Channel2d): Channel2d
-randomizeChannel(channel: Channel2d, max: number[] | null): Channel2d
-randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null): Channel2d
-randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null, seed: number | null): Channel2d
-randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null, seed: number | null, space: string | null): Channel2d
-randomizeChannel(options: ColorRandomizeChannelOptions): Channel2d
+static randomizeChannel(channel: Channel2d): Channel2d
+static randomizeChannel(channel: Channel2d, max: number[] | null): Channel2d
+static randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null): Channel2d
+static randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null, seed: number | null): Channel2d
+static randomizeChannel(channel: Channel2d, max: number[] | null, min: number[] | null, seed: number | null, space: string | null): Channel2d
+static randomizeChannel(options: ColorRandomizeChannelOptions): Channel2d
 ```
 
 **Options — `ColorRandomizeChannelOptions`**
@@ -473,8 +475,8 @@ Jitter every keyframe of a color channel within seeded per-component ranges.
 Rotate a color's HSL hue by the given angle in degrees.
 
 ```ts
-rotateHue(color: Color4, degrees: number): Color4
-rotateHue(options: ColorRotateHueOptions): Color4
+static rotateHue(color: Color4, degrees: number): Color4
+static rotateHue(options: ColorRotateHueOptions): Color4
 ```
 
 **Options — `ColorRotateHueOptions`**
@@ -491,8 +493,8 @@ Rotate a color's HSL hue by the given angle in degrees.
 Raise a color's HSL saturation by the given amount.
 
 ```ts
-saturate(amount: number, color: Color4): Color4
-saturate(options: ColorSaturateOptions): Color4
+static saturate(amount: number, color: Color4): Color4
+static saturate(options: ColorSaturateOptions): Color4
 ```
 
 **Options — `ColorSaturateOptions`**
@@ -509,9 +511,9 @@ Raise a color's HSL saturation by the given amount.
 Multiply a color's components by a per-component factor in the chosen color space.
 
 ```ts
-scale(color: Color4, factor: number[]): Color4
-scale(color: Color4, factor: number[], space: string | null): Color4
-scale(options: ColorScaleOptions): Color4
+static scale(color: Color4, factor: number[]): Color4
+static scale(color: Color4, factor: number[], space: string | null): Color4
+static scale(options: ColorScaleOptions): Color4
 ```
 
 **Options — `ColorScaleOptions`**
@@ -529,9 +531,9 @@ Multiply a color's components by a per-component factor in the chosen color spac
 Multiply every keyframe of a color channel by a per-component factor.
 
 ```ts
-scaleChannel(channel: Channel2d, factor: number[]): Channel2d
-scaleChannel(channel: Channel2d, factor: number[], space: string | null): Channel2d
-scaleChannel(options: ColorScaleChannelOptions): Channel2d
+static scaleChannel(channel: Channel2d, factor: number[]): Channel2d
+static scaleChannel(channel: Channel2d, factor: number[], space: string | null): Channel2d
+static scaleChannel(options: ColorScaleChannelOptions): Channel2d
 ```
 
 **Options — `ColorScaleChannelOptions`**
@@ -549,9 +551,9 @@ Multiply every keyframe of a color channel by a per-component factor.
 Replace one component of a color in the chosen color space.
 
 ```ts
-setComponent(color: Color4, component: number, value: number): Color4
-setComponent(color: Color4, component: number, value: number, space: string | null): Color4
-setComponent(options: ColorSetComponentOptions): Color4
+static setComponent(color: Color4, component: number, value: number): Color4
+static setComponent(color: Color4, component: number, value: number, space: string | null): Color4
+static setComponent(options: ColorSetComponentOptions): Color4
 ```
 
 **Options — `ColorSetComponentOptions`**
@@ -570,10 +572,10 @@ Replace one component of a color in the chosen color space.
 Mix a color toward black by the given weight.
 
 ```ts
-shade(color: Color4): Color4
-shade(color: Color4, space: string | null): Color4
-shade(color: Color4, space: string | null, weight: number | null): Color4
-shade(options: ColorShadeOptions): Color4
+static shade(color: Color4): Color4
+static shade(color: Color4, space: string | null): Color4
+static shade(color: Color4, space: string | null, weight: number | null): Color4
+static shade(options: ColorShadeOptions): Color4
 ```
 
 **Options — `ColorShadeOptions`**
@@ -591,10 +593,10 @@ Mix a color toward black by the given weight.
 Mix a color toward white by the given weight.
 
 ```ts
-tint(color: Color4): Color4
-tint(color: Color4, space: string | null): Color4
-tint(color: Color4, space: string | null, weight: number | null): Color4
-tint(options: ColorTintOptions): Color4
+static tint(color: Color4): Color4
+static tint(color: Color4, space: string | null): Color4
+static tint(color: Color4, space: string | null, weight: number | null): Color4
+static tint(options: ColorTintOptions): Color4
 ```
 
 **Options — `ColorTintOptions`**
@@ -612,9 +614,9 @@ Mix a color toward white by the given weight.
 Convert a color to an (x, y, z, w) tuple in the chosen color space.
 
 ```ts
-toSpace(color: Color4): number[]
-toSpace(color: Color4, space: string | null): number[]
-toSpace(options: ColorToSpaceOptions): number[]
+static toSpace(color: Color4): number[]
+static toSpace(color: Color4, space: string | null): number[]
+static toSpace(options: ColorToSpaceOptions): number[]
 ```
 
 **Options — `ColorToSpaceOptions`**
@@ -631,8 +633,8 @@ Convert a color to an (x, y, z, w) tuple in the chosen color space.
 Decrease a color's alpha channel by the given amount.
 
 ```ts
-transparentize(amount: number, color: Color4): Color4
-transparentize(options: ColorTransparentizeOptions): Color4
+static transparentize(amount: number, color: Color4): Color4
+static transparentize(options: ColorTransparentizeOptions): Color4
 ```
 
 **Options — `ColorTransparentizeOptions`**
@@ -649,8 +651,8 @@ Decrease a color's alpha channel by the given amount.
 Return a color with its alpha channel set to the given value.
 
 ```ts
-withAlpha(alpha: number, color: Color4): Color4
-withAlpha(options: ColorWithAlphaOptions): Color4
+static withAlpha(alpha: number, color: Color4): Color4
+static withAlpha(options: ColorWithAlphaOptions): Color4
 ```
 
 **Options — `ColorWithAlphaOptions`**

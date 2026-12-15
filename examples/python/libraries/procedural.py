@@ -57,7 +57,7 @@ def main() -> None:
                     ],
                 )
             )
-            procedural = Procedural(STATELESS)
+            procedural = Procedural
             return procedural.generate(
                 SpriteGenerateOptions(
                     anchor=[0.5, 0.5],

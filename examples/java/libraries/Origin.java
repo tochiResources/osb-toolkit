@@ -17,8 +17,7 @@ public final class Origin {
     private Origin() {}
 
     public static void main(String[] args) throws Exception {
-        var origin =
-                new moe.tochi.osbtk.client.core.Origin(Examples.statelessClient());
+
 
         Map<String, Object> results =
                 Examples.map(
@@ -26,8 +25,8 @@ public final class Origin {
                                 Examples.attempt(
                                         "Origin.call",
                                         () ->
-                                                origin.call(
-                                                        "origin.resolveAnchor",
+                                                moe.tochi.osbtk.client.core.Origin.call(
+                                                        "moe.tochi.osbtk.client.core.Origin.resolveAnchor",
                                                         Map.of(
                                                                 "origin",
                                                                 "Centre",
@@ -38,14 +37,14 @@ public final class Origin {
                                                                 "height",
                                                                 100.0))),
                         "getOriginVector",
-                                origin.getOriginVector(
+                                moe.tochi.osbtk.client.core.Origin.getOriginVector(
                                         OriginGetOriginVectorOptions.builder()
                                                 .origin(OsbOrigin.CENTRE)
                                                 .width(100.0)
                                                 .height(100.0)
                                                 .build()),
                         "inScreenBounds",
-                                origin.inScreenBounds(
+                                moe.tochi.osbtk.client.core.Origin.inScreenBounds(
                                         OriginInScreenBoundsOptions.builder()
                                                 .position(new Vector2().x(427.0).y(240.0))
                                                 .size(new Vector2().x(100.0).y(100.0))
@@ -53,7 +52,7 @@ public final class Origin {
                                                 .origin(new Vector2().x(50.0).y(50.0))
                                                 .build()),
                         "resolveAnchor",
-                                origin.resolveAnchor(
+                                moe.tochi.osbtk.client.core.Origin.resolveAnchor(
                                         OriginResolveAnchorOptions.builder()
                                                 .origin(OsbOrigin.CENTRE)
                                                 .anchor(new Vector2().x(10.0).y(-5.0))
@@ -61,7 +60,7 @@ public final class Origin {
                                                 .height(100.0)
                                                 .build()),
                         "resolveAnchor3d",
-                                origin.resolveAnchor3d(
+                                moe.tochi.osbtk.client.core.Origin.resolveAnchor3d(
                                         OriginResolveAnchor3dOptions.builder()
                                                 .origin(OsbOrigin.CENTRE)
                                                 .anchor(new Vector3().x(10.0).y(-5.0).z(42.0))

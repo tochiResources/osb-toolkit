@@ -1,28 +1,21 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { Mesh3dAPI } from '../../../api/Mesh3dAPI';
 import type { Node3dInput } from '../../../models/Node3dInput';
 import type { Mesh3dCreateOptions } from '../../options';
 import { isMesh3dCreateOptions } from '../../options';
 
 /**
- * The abstract osbClient `Mesh3d` base client.
+ * The stateless osbClient `Mesh3d` base client.
  */
-export abstract class Mesh3d implements Disposable {
-    /** Creates a new `Mesh3d` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: Mesh3dAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Mesh3d {
+    /** The stateless native bridge configuration resolved by the `Mesh3d` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Mesh3d` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Mesh3d` API client bound to the stateless native bridge. */
+    protected static get api(): Mesh3dAPI {
+        throw new Error('osbClient `Mesh3d` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -30,7 +23,7 @@ export abstract class Mesh3d implements Disposable {
      *
      * @returns A new 3D mesh node
      */
-    async create(): Promise<Node3dInput>;
+    static async create(): Promise<Node3dInput>;
     /**
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
@@ -38,7 +31,7 @@ export abstract class Mesh3d implements Disposable {
      *
      * @returns A new 3D mesh node
      */
-    async create(name: string | null): Promise<Node3dInput>;
+    static async create(name: string | null): Promise<Node3dInput>;
     /**
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
@@ -46,7 +39,7 @@ export abstract class Mesh3d implements Disposable {
      *
      * @returns A new 3D mesh node
      */
-    async create(options: Mesh3dCreateOptions): Promise<Node3dInput>;
+    static async create(options: Mesh3dCreateOptions): Promise<Node3dInput>;
     /**
      * Create a 3D mesh node with optional name, texture, origin and bitmap size.
      *
@@ -54,7 +47,7 @@ export abstract class Mesh3d implements Disposable {
      *
      * @returns A new 3D mesh node
      */
-    async create(optionsOrName?: Mesh3dCreateOptions | string | null): Promise<Node3dInput> {
+    static async create(optionsOrName?: Mesh3dCreateOptions | string | null): Promise<Node3dInput> {
         const options: Mesh3dCreateOptions = isMesh3dCreateOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName } as Mesh3dCreateOptions);

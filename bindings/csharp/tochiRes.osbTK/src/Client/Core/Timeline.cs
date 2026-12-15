@@ -9,28 +9,14 @@ using TimelineBase = global::tochiRes.osbTK.Client.Base.Core.Timeline;
 namespace tochiRes.osbTK.Client.Core;
 
 /// <summary>
-/// The OsbClient `Timeline` client.
+/// The abstract stateless OsbClient `Timeline` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Timeline : TimelineBase, IDisposable
+public abstract class Timeline : TimelineBase
 {
-    /// <summary>
-    /// Creates a new `Timeline` client.
-    /// </summary>
-    public Timeline(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Timeline(ClientLease lease)
-        : base(new TimelineAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Timeline` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Timeline;
-
-
+    /// <summary>The generated `Timeline` API client bound to the stateless native bridge.</summary>
+    protected static new TimelineAPI Api =>
+        new TimelineAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

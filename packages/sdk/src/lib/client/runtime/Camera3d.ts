@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { Camera3dAPI } from '../../api/Camera3dAPI';
 import { Camera3d as Camera3dBase } from '../base/runtime/Camera3d';
 
 /**
- * The osbClient `Camera3d` client.
+ * The abstract stateless osbClient `Camera3d` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Camera3d extends Camera3dBase implements Disposable {
-    /**
-     * Creates a new `Camera3d` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new Camera3dAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Camera3d extends Camera3dBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Camera3d` instance.
-     */
-    static instanceOf(value: unknown): value is Camera3d {
-        return value instanceof Camera3d;
+    /** The generated `Camera3d` API client bound to the stateless native bridge. */
+    protected static get api(): Camera3dAPI {
+        return new Camera3dAPI(this.configuration);
     }
 }

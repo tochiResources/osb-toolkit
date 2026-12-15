@@ -2,40 +2,17 @@ package core
 
 import (
 	"context"
-	"net/http"
-	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	"net/http"
 )
 
-// commandBase is the abstract generated base client for Command.
-type commandBase struct {
-	api *osbtk.CommandService
-	session     *osbtk.ClientSession
-	ownsSession bool
-	closed      bool
-}
+// commandBase is the stateless generated base client for Command.
+type commandBase struct{}
 
-func newCommandBase(api *osbtk.CommandService, session *osbtk.ClientSession, owns bool) *commandBase {
-	return &commandBase{api: api, session: session, ownsSession: owns}
-}
-
-// Close releases this client's native bridge if it owns one.
-func (c *commandBase) Close() {
-	if c.closed {
-		return
-	}
-	c.closed = true
-	if c.ownsSession && c.session != nil {
-		c.session.Close()
-	}
-}
-
-// Closed reports whether this client has been closed.
-func (c *commandBase) Closed() bool {
-	if c.closed {
-		return true
-	}
-	return c.session != nil && c.session.Closed()
+// api returns the generated Command service bound to the shared stateless native bridge.
+func (c commandBase) api() *osbtk.CommandService {
+	return osbtk.StatelessAPI().CommandAPI
 }
 
 // AlignCommands: Snap command times to a beat grid and quantize scalar values to a step.
@@ -44,7 +21,7 @@ func (c *commandBase) Closed() bool {
 // options: Snap command times to a beat grid and quantize scalar values to a step.
 //
 // returns: The command list aligned to the beat grid and value step
-func (c *commandBase) AlignCommands(ctx context.Context, options osbClient.CommandAlignCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) AlignCommands(ctx context.Context, options osbClient.CommandAlignCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandAlignCommandsRequest(options.Commands)
 	if options.Beat != nil {
 		body.SetBeat(*options.Beat)
@@ -58,7 +35,7 @@ func (c *commandBase) AlignCommands(ctx context.Context, options osbClient.Comma
 	if options.ValueStep != nil {
 		body.SetValueStep(*options.ValueStep)
 	}
-	value, resp, err := c.api.AlignCommands(ctx).CommandAlignCommandsRequest(*body).Execute()
+	value, resp, err := c.api().AlignCommands(ctx).CommandAlignCommandsRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -71,12 +48,12 @@ func (c *commandBase) AlignCommands(ctx context.Context, options osbClient.Comma
 // options: Re-ease command spans using a cubic-bezier control curve.
 //
 // returns: The command list re-eased with the cubic-bezier curve
-func (c *commandBase) ApplyBezier(ctx context.Context, options osbClient.CommandApplyBezierOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) ApplyBezier(ctx context.Context, options osbClient.CommandApplyBezierOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandApplyBezierRequest(options.Commands, options.Kind, options.X1, options.X2, options.Y1, options.Y2)
 	if options.Samples != nil {
 		body.SetSamples(*options.Samples)
 	}
-	value, resp, err := c.api.ApplyBezier(ctx).CommandApplyBezierRequest(*body).Execute()
+	value, resp, err := c.api().ApplyBezier(ctx).CommandApplyBezierRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -89,12 +66,12 @@ func (c *commandBase) ApplyBezier(ctx context.Context, options osbClient.Command
 // options: Re-ease command spans using the requested easing function.
 //
 // returns: The command list re-eased across the requested spans
-func (c *commandBase) ApplyEasing(ctx context.Context, options osbClient.CommandApplyEasingOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) ApplyEasing(ctx context.Context, options osbClient.CommandApplyEasingOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandApplyEasingRequest(options.Commands, options.Easing, options.Kind)
 	if options.Samples != nil {
 		body.SetSamples(*options.Samples)
 	}
-	value, resp, err := c.api.ApplyEasing(ctx).CommandApplyEasingRequest(*body).Execute()
+	value, resp, err := c.api().ApplyEasing(ctx).CommandApplyEasingRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -107,12 +84,12 @@ func (c *commandBase) ApplyEasing(ctx context.Context, options osbClient.Command
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
 // returns: The transformed command list
-func (c *commandBase) Call(ctx context.Context, options osbClient.HelperOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) Call(ctx context.Context, options osbClient.HelperOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
 		body.SetInput(options.Input)
 	}
-	value, resp, err := c.api.Call(ctx).HelperRequest(*body).Execute()
+	value, resp, err := c.api().Call(ctx).HelperRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -125,7 +102,7 @@ func (c *commandBase) Call(ctx context.Context, options osbClient.HelperOptions)
 // options: Clone a command set several times, shifting each copy by an offset in milliseconds.
 //
 // returns: The command list with duplicated copies appended
-func (c *commandBase) DuplicateCommands(ctx context.Context, options osbClient.CommandDuplicateCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) DuplicateCommands(ctx context.Context, options osbClient.CommandDuplicateCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandDuplicateCommandsRequest(options.Commands)
 	if options.Count != nil {
 		body.SetCount(*options.Count)
@@ -133,7 +110,7 @@ func (c *commandBase) DuplicateCommands(ctx context.Context, options osbClient.C
 	if options.Offset != nil {
 		body.SetOffset(*options.Offset)
 	}
-	value, resp, err := c.api.DuplicateCommands(ctx).CommandDuplicateCommandsRequest(*body).Execute()
+	value, resp, err := c.api().DuplicateCommands(ctx).CommandDuplicateCommandsRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -146,7 +123,7 @@ func (c *commandBase) DuplicateCommands(ctx context.Context, options osbClient.C
 // options: Keep only commands matching the kind or time range.
 //
 // returns: The command list after filtering matches
-func (c *commandBase) FilterCommands(ctx context.Context, options osbClient.CommandFilterCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) FilterCommands(ctx context.Context, options osbClient.CommandFilterCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandFilterCommandsRequest(options.Commands)
 	if options.End != nil {
 		body.SetEnd(*options.End)
@@ -157,7 +134,7 @@ func (c *commandBase) FilterCommands(ctx context.Context, options osbClient.Comm
 	if options.Start != nil {
 		body.SetStart(*options.Start)
 	}
-	value, resp, err := c.api.FilterCommands(ctx).CommandFilterCommandsRequest(*body).Execute()
+	value, resp, err := c.api().FilterCommands(ctx).CommandFilterCommandsRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -170,7 +147,7 @@ func (c *commandBase) FilterCommands(ctx context.Context, options osbClient.Comm
 // options: Collapse commands to a single constant span using the chosen flatten mode.
 //
 // returns: The commands flattened to a constant value or mode
-func (c *commandBase) FlattenCommands(ctx context.Context, options osbClient.CommandFlattenCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) FlattenCommands(ctx context.Context, options osbClient.CommandFlattenCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandFlattenCommandsRequest(options.Commands)
 	if options.Kind != nil {
 		body.SetKind(*options.Kind)
@@ -181,7 +158,7 @@ func (c *commandBase) FlattenCommands(ctx context.Context, options osbClient.Com
 	if options.Value != nil {
 		body.SetValue(*options.Value)
 	}
-	value, resp, err := c.api.FlattenCommands(ctx).CommandFlattenCommandsRequest(*body).Execute()
+	value, resp, err := c.api().FlattenCommands(ctx).CommandFlattenCommandsRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -194,7 +171,7 @@ func (c *commandBase) FlattenCommands(ctx context.Context, options osbClient.Com
 // options: Map scalar command values through a scale and offset transform.
 //
 // returns: The command list with scalar values mapped
-func (c *commandBase) MapCommands(ctx context.Context, options osbClient.CommandMapCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) MapCommands(ctx context.Context, options osbClient.CommandMapCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandMapCommandsRequest(options.Commands)
 	if options.ValueOffset != nil {
 		body.SetValueOffset(*options.ValueOffset)
@@ -202,7 +179,7 @@ func (c *commandBase) MapCommands(ctx context.Context, options osbClient.Command
 	if options.ValueScale != nil {
 		body.SetValueScale(*options.ValueScale)
 	}
-	value, resp, err := c.api.MapCommands(ctx).CommandMapCommandsRequest(*body).Execute()
+	value, resp, err := c.api().MapCommands(ctx).CommandMapCommandsRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -215,12 +192,12 @@ func (c *commandBase) MapCommands(ctx context.Context, options osbClient.Command
 // options: Merge adjacent continuous commands of the same kind within a tolerance.
 //
 // returns: The command list with adjacent compatible commands merged
-func (c *commandBase) MergeCommands(ctx context.Context, options osbClient.CommandMergeCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) MergeCommands(ctx context.Context, options osbClient.CommandMergeCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandMergeCommandsRequest(options.Commands)
 	if options.Tolerance != nil {
 		body.SetTolerance(*options.Tolerance)
 	}
-	value, resp, err := c.api.MergeCommands(ctx).CommandMergeCommandsRequest(*body).Execute()
+	value, resp, err := c.api().MergeCommands(ctx).CommandMergeCommandsRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -233,7 +210,7 @@ func (c *commandBase) MergeCommands(ctx context.Context, options osbClient.Comma
 // options: Round command times and scalar values to the requested steps.
 //
 // returns: The command list quantized in time and value
-func (c *commandBase) QuantizeCommands(ctx context.Context, options osbClient.CommandQuantizeCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) QuantizeCommands(ctx context.Context, options osbClient.CommandQuantizeCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandQuantizeCommandsRequest(options.Commands)
 	if options.TimeStep != nil {
 		body.SetTimeStep(*options.TimeStep)
@@ -241,7 +218,7 @@ func (c *commandBase) QuantizeCommands(ctx context.Context, options osbClient.Co
 	if options.ValueStep != nil {
 		body.SetValueStep(*options.ValueStep)
 	}
-	value, resp, err := c.api.QuantizeCommands(ctx).CommandQuantizeCommandsRequest(*body).Execute()
+	value, resp, err := c.api().QuantizeCommands(ctx).CommandQuantizeCommandsRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -254,7 +231,7 @@ func (c *commandBase) QuantizeCommands(ctx context.Context, options osbClient.Co
 // options: Add seeded jitter to command endpoint values within a range.
 //
 // returns: The command list with seeded value jitter applied
-func (c *commandBase) RandomizeCommands(ctx context.Context, options osbClient.CommandRandomizeCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) RandomizeCommands(ctx context.Context, options osbClient.CommandRandomizeCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandRandomizeCommandsRequest(options.Commands)
 	if options.Max != nil {
 		body.SetMax(*options.Max)
@@ -265,7 +242,7 @@ func (c *commandBase) RandomizeCommands(ctx context.Context, options osbClient.C
 	if options.Seed != nil {
 		body.SetSeed(*options.Seed)
 	}
-	value, resp, err := c.api.RandomizeCommands(ctx).CommandRandomizeCommandsRequest(*body).Execute()
+	value, resp, err := c.api().RandomizeCommands(ctx).CommandRandomizeCommandsRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -278,7 +255,7 @@ func (c *commandBase) RandomizeCommands(ctx context.Context, options osbClient.C
 // options: Remove commands matching the kind or time range.
 //
 // returns: The command list with matching commands removed
-func (c *commandBase) RemoveCommands(ctx context.Context, options osbClient.CommandRemoveCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) RemoveCommands(ctx context.Context, options osbClient.CommandRemoveCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandRemoveCommandsRequest(options.Commands)
 	if options.End != nil {
 		body.SetEnd(*options.End)
@@ -289,7 +266,7 @@ func (c *commandBase) RemoveCommands(ctx context.Context, options osbClient.Comm
 	if options.Start != nil {
 		body.SetStart(*options.Start)
 	}
-	value, resp, err := c.api.RemoveCommands(ctx).CommandRemoveCommandsRequest(*body).Execute()
+	value, resp, err := c.api().RemoveCommands(ctx).CommandRemoveCommandsRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -302,9 +279,9 @@ func (c *commandBase) RemoveCommands(ctx context.Context, options osbClient.Comm
 // options: Reverse command order and values in time about a span.
 //
 // returns: The reversed command list
-func (c *commandBase) ReverseCommands(ctx context.Context, options osbClient.CommandReverseCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) ReverseCommands(ctx context.Context, options osbClient.CommandReverseCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandReverseCommandsRequest(options.Commands, options.End, options.Start)
-	value, resp, err := c.api.ReverseCommands(ctx).CommandReverseCommandsRequest(*body).Execute()
+	value, resp, err := c.api().ReverseCommands(ctx).CommandReverseCommandsRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -317,12 +294,12 @@ func (c *commandBase) ReverseCommands(ctx context.Context, options osbClient.Com
 // options: Scale command times about an anchor by a factor.
 //
 // returns: The commands with times scaled around the anchor
-func (c *commandBase) ScaleCommands(ctx context.Context, options osbClient.CommandScaleCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) ScaleCommands(ctx context.Context, options osbClient.CommandScaleCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandScaleCommandsRequest(options.Commands, options.Factor)
 	if options.Anchor != nil {
 		body.SetAnchor(*options.Anchor)
 	}
-	value, resp, err := c.api.ScaleCommands(ctx).CommandScaleCommandsRequest(*body).Execute()
+	value, resp, err := c.api().ScaleCommands(ctx).CommandScaleCommandsRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -335,7 +312,7 @@ func (c *commandBase) ScaleCommands(ctx context.Context, options osbClient.Comma
 // options: Select commands matching a kind and/or time range without mutating the input.
 //
 // returns: The commands matching the kind and time filter
-func (c *commandBase) SelectCommands(ctx context.Context, options osbClient.CommandSelectCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) SelectCommands(ctx context.Context, options osbClient.CommandSelectCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandSelectCommandsRequest(options.Commands)
 	if options.End != nil {
 		body.SetEnd(*options.End)
@@ -346,7 +323,7 @@ func (c *commandBase) SelectCommands(ctx context.Context, options osbClient.Comm
 	if options.Start != nil {
 		body.SetStart(*options.Start)
 	}
-	value, resp, err := c.api.SelectCommands(ctx).CommandSelectCommandsRequest(*body).Execute()
+	value, resp, err := c.api().SelectCommands(ctx).CommandSelectCommandsRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -359,9 +336,9 @@ func (c *commandBase) SelectCommands(ctx context.Context, options osbClient.Comm
 // options: Set the easing function on every command in the set.
 //
 // returns: The command list with the easing updated
-func (c *commandBase) SetEasing(ctx context.Context, options osbClient.CommandSetEasingOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) SetEasing(ctx context.Context, options osbClient.CommandSetEasingOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandSetEasingRequest(options.Commands, options.Easing)
-	value, resp, err := c.api.SetEasing(ctx).CommandSetEasingRequest(*body).Execute()
+	value, resp, err := c.api().SetEasing(ctx).CommandSetEasingRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -374,9 +351,9 @@ func (c *commandBase) SetEasing(ctx context.Context, options osbClient.CommandSe
 // options: Shift every command's start and end time by a delta in milliseconds.
 //
 // returns: The commands with start and end times shifted
-func (c *commandBase) ShiftCommands(ctx context.Context, options osbClient.CommandShiftCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) ShiftCommands(ctx context.Context, options osbClient.CommandShiftCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandShiftCommandsRequest(options.Commands, options.Delta)
-	value, resp, err := c.api.ShiftCommands(ctx).CommandShiftCommandsRequest(*body).Execute()
+	value, resp, err := c.api().ShiftCommands(ctx).CommandShiftCommandsRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -389,9 +366,9 @@ func (c *commandBase) ShiftCommands(ctx context.Context, options osbClient.Comma
 // options: Split commands spanning a time into two linear pieces.
 //
 // returns: The command list split at the requested time
-func (c *commandBase) SplitCommands(ctx context.Context, options osbClient.CommandSplitCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
+func (c commandBase) SplitCommands(ctx context.Context, options osbClient.CommandSplitCommandsOptions) ([]osbtk.StoryboardCommand, *http.Response, error) {
 	body := osbtk.NewCommandSplitCommandsRequest(options.At, options.Commands)
-	value, resp, err := c.api.SplitCommands(ctx).CommandSplitCommandsRequest(*body).Execute()
+	value, resp, err := c.api().SplitCommands(ctx).CommandSplitCommandsRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}

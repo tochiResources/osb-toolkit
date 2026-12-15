@@ -871,10 +871,39 @@ pub fn openapi() -> utoipa::openapi::OpenApi {
 }
 
 /// The OpenAPI document serialized as pretty JSON.
+///
+/// Runtime-dependent operations are explicitly marked with the
+/// `x-osbtk-runtime: true` extension; every unmarked operation is stateless.
 pub fn openapi_json() -> String {
-    openapi()
-        .to_pretty_json()
-        .unwrap_or_else(|_| "{}".to_string())
+    let mut value = serde_json::to_value(openapi()).unwrap_or(serde_json::Value::Null);
+    mark_runtime_operations(&mut value);
+    serde_json::to_string_pretty(&value).unwrap_or_else(|_| "{}".to_string())
+}
+
+fn mark_runtime_operations(document: &mut serde_json::Value) {
+    let Some(paths) = document
+        .get_mut("paths")
+        .and_then(|value| value.as_object_mut())
+    else {
+        return;
+    };
+    for (path, item) in paths {
+        let Some(operation) = item.get_mut("post").and_then(|value| value.as_object_mut()) else {
+            continue;
+        };
+        let operation_id = operation
+            .get("operationId")
+            .and_then(|value| value.as_str())
+            .unwrap_or("");
+        let runtime = path.starts_with("/runtime/")
+            || matches!(
+                operation_id,
+                "Audio.audioDuration" | "Audio.getFft" | "Audio.getFftFrequency"
+            );
+        if runtime {
+            operation.insert("x-osbtk-runtime".to_string(), serde_json::Value::Bool(true));
+        }
+    }
 }
 
 #[cfg(test)]
@@ -983,6 +1012,42 @@ mod tests {
                 operation_id,
                 "{operation_id} does not match its path"
             );
+        }
+    }
+
+    #[test]
+    fn runtime_operations_are_explicitly_marked_and_default_stateless() {
+        let value: serde_json::Value = serde_json::from_str(&openapi_json()).unwrap();
+        let marked = |id: &str| {
+            value["paths"]
+                .as_object()
+                .unwrap()
+                .values()
+                .find_map(|item| {
+                    let op = &item["post"];
+                    (op["operationId"].as_str() == Some(id)).then(|| op.clone())
+                })
+                .and_then(|op| op.get("x-osbtk-runtime").and_then(|v| v.as_bool()))
+                .unwrap_or(false)
+        };
+        for id in [
+            "Generator.getLayer",
+            "Layer.createSprite",
+            "Sprite.command",
+            "Audio.audioDuration",
+            "Audio.getFft",
+            "Audio.getFftFrequency",
+        ] {
+            assert!(marked(id), "missing runtime marker on {id}");
+        }
+        for id in [
+            "Core.version",
+            "Text.layout",
+            "Helpers.call",
+            "Audio.fft",
+            "Scene2d.generate",
+        ] {
+            assert!(!marked(id), "unexpected runtime marker on {id}");
         }
     }
 

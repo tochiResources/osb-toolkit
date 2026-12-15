@@ -41,7 +41,7 @@ public class SdkTests
         Storyboard storyboard = Entry.GeneratorClient.GenerateScene(scene);
         Assert.NotEmpty(storyboard.Layers);
 
-        Node3dInput mesh = Entry.Object3d.ParseObj(
+        Node3dInput mesh = tochiRes.osbTK.Client.Runtime.Object3d.ParseObj(
             "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n"
         );
         Assert.Equal(Node3dKind.Mesh, mesh.Kind);
@@ -54,14 +54,14 @@ public class SdkTests
             },
             lineHeight: 10
         );
-        TextLayoutResult layout = Entry.Text.Layout(atlas, "a");
+        TextLayoutResult layout = tochiRes.osbTK.Client.Libraries.Text.Layout(atlas, "a");
         Assert.Single(layout.Glyphs);
     }
 
     [Fact]
     public void ParsesABeatmapIntoTheTypedModel()
     {
-        Beatmap beatmap = Entry.Parsing.ParseOsu(
+        Beatmap beatmap = tochiRes.osbTK.Client.Core.Parsing.ParseOsu(
             "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"
                 + "[TimingPoints]\n0,500,4,2,1,100,1,0\n"
                 + "[HitObjects]\n256,192,1000,1,0\n"
@@ -72,7 +72,7 @@ public class SdkTests
     }
 
     [Fact]
-    public void AppliesEasing() => Assert.Equal(0.25, Entry.Core.ApplyEasing(Easing.InQuad, 0.5), 6);
+    public void AppliesEasing() => Assert.Equal(0.25, tochiRes.osbTK.Client.Core.Core.ApplyEasing(Easing.InQuad, 0.5), 6);
 
     [Fact]
     public void DrivesTheStoryboardThroughTheGeneratedClient()
@@ -202,7 +202,7 @@ public class SdkTests
         Assert.Equal(first, second);
 
         Assert.Equal(1000.0, sb.GetFftFrequency(new FftFrequencyOptions { CustomFrequency = 1000 }));
-        using Client.Runtime.Audio audio = new();
+        using Client.Runtime.Audio audio = sb.CreateAudio();
         Assert.Equal(2000.0, audio.GetFftFrequency(new FftFrequencyOptions { CustomFrequency = 2000 }));
         FftResult fft = sb.GetFft(
             new GetFftOptions
@@ -258,14 +258,14 @@ public class SdkTests
                 new(time: 100, value: new List<double> { 2 }),
             }
         );
-        KeyframeTransformValue scaled = Entry.Keyframe.ScaleKeyframes(
+        KeyframeTransformValue scaled = tochiRes.osbTK.Client.Core.Keyframe.ScaleKeyframes(
             new KeyframeScaleKeyframesOptions { Channel = channel, Factor = 3 }
         );
         Channel2d scaledChannel = (Channel2d)scaled.ActualInstance;
         Assert.Equal(3.0, scaledChannel.Keys[0].Value[0]);
         Assert.Equal(6.0, scaledChannel.Keys[1].Value[0]);
 
-        KeyframeTransformValue flattened = Entry.Keyframe.Flatten(
+        KeyframeTransformValue flattened = tochiRes.osbTK.Client.Core.Keyframe.Flatten(
             new KeyframeFlattenOptions
             {
                 Channel = new Channel2d(
@@ -288,13 +288,13 @@ public class SdkTests
                     + "\"end\":{\"kind\":\"scalar\",\"value\":1}}]"
             )
             .ToObject<List<StoryboardCommand>>()!;
-        List<StoryboardCommand> shifted = Entry.Command.ShiftCommands(
+        List<StoryboardCommand> shifted = tochiRes.osbTK.Client.Core.Command.ShiftCommands(
             new CommandShiftCommandsOptions { Commands = commands, Delta = 100 }
         );
         Assert.Equal(100.0, shifted[0].StartTime);
         Assert.Equal(200.0, shifted[0].EndTime);
 
-        Color4 lightened = Entry.Color.Lighten(
+        Color4 lightened = tochiRes.osbTK.Client.Core.Color.Lighten(
             new ColorLightenOptions
             {
                 Color = new Color4(1, 0.5, 0.5, 0.5),
@@ -303,7 +303,7 @@ public class SdkTests
         );
         Assert.True(lightened.R > 0.5);
 
-        Vector2 anchor = Entry.Origin.ResolveAnchor(
+        Vector2 anchor = tochiRes.osbTK.Client.Core.Origin.ResolveAnchor(
             new OriginResolveAnchorOptions
             {
                 Origin = OsbOrigin.Centre,
@@ -315,7 +315,7 @@ public class SdkTests
         Assert.Equal(60.0, anchor.X);
         Assert.Equal(45.0, anchor.Y);
 
-        double eased = Entry.EasingHelpers.StretchEasing(
+        double eased = tochiRes.osbTK.Client.Core.Easing.StretchEasing(
             new EasingStretchEasingOptions
             {
                 Easing = Easing.InQuad,
@@ -326,7 +326,7 @@ public class SdkTests
         );
         Assert.Equal(0.25, eased, 6);
 
-        TimelineTree timeline = Entry.Timeline.Shift(
+        TimelineTree timeline = tochiRes.osbTK.Client.Core.Timeline.Shift(
             new TimelineShiftOptions
             {
                 Timeline = new TimelineTree(
@@ -546,7 +546,7 @@ public class SdkTests
     [Fact]
     public void BakesATyped2dScene()
     {
-        Node2dInput root = Entry.Scene2d.CreateNode(new Scene2dCreateNodeOptions { Name = "root" });
+        Node2dInput root = tochiRes.osbTK.Client.Runtime.Scene2d.CreateNode(new Scene2dCreateNodeOptions { Name = "root" });
         Node2dInput sprite = Entry.GeneratorClient
             .CreateSprite(
                 new GeneratorSpriteCreateOptions
@@ -557,8 +557,8 @@ public class SdkTests
                 }
             )
             .Node2d!;
-        Scene2dInput withSprite = Entry.Scene2d.AddChild(sprite, new Scene2dInput(root: root));
-        Node2dInput line = Entry.Line2d.Create(
+        Scene2dInput withSprite = tochiRes.osbTK.Client.Runtime.Scene2d.AddChild(sprite, new Scene2dInput(root: root));
+        Node2dInput line = tochiRes.osbTK.Client.Runtime.Line2d.Create(
             new Line2dCreateOptions
             {
                 TexturePath = "sb/line.png",
@@ -567,7 +567,7 @@ public class SdkTests
             }
         );
         Assert.NotNull(line.Line);
-        Node2dInput triangle = Entry.Triangle2d.Create(
+        Node2dInput triangle = tochiRes.osbTK.Client.Runtime.Triangle2d.Create(
             new Triangle2dCreateOptions
             {
                 TexturePath = "sb/tri.png",
@@ -576,7 +576,7 @@ public class SdkTests
             }
         );
         Assert.NotNull(triangle.Triangle);
-        Node2dInput mesh = Entry.Mesh2d.Create(
+        Node2dInput mesh = tochiRes.osbTK.Client.Runtime.Mesh2d.Create(
             new Mesh2dCreateOptions
             {
                 TexturePath = "sb/mesh.png",
@@ -591,12 +591,12 @@ public class SdkTests
             new Vector2 { X = 0, Y = 100 },
         ];
         mesh.Mesh.Faces = [new MeshFaceInput { Indices = [0, 1, 2] }];
-        Scene2dInput withLine = Entry.Scene2d.AddChild(line, withSprite);
-        Scene2dInput withTriangle = Entry.Scene2d.AddChild(triangle, withLine);
-        Scene2dInput scene = Entry.Scene2d.AddChild(mesh, withTriangle);
-        Scene2dTimeRangeResult range = Entry.Scene2d.TimeRange(scene);
+        Scene2dInput withLine = tochiRes.osbTK.Client.Runtime.Scene2d.AddChild(line, withSprite);
+        Scene2dInput withTriangle = tochiRes.osbTK.Client.Runtime.Scene2d.AddChild(triangle, withLine);
+        Scene2dInput scene = tochiRes.osbTK.Client.Runtime.Scene2d.AddChild(mesh, withTriangle);
+        Scene2dTimeRangeResult range = tochiRes.osbTK.Client.Runtime.Scene2d.TimeRange(scene);
         Assert.NotNull(range);
-        Storyboard storyboard = Entry.Scene2d.Generate(scene);
+        Storyboard storyboard = tochiRes.osbTK.Client.Runtime.Scene2d.Generate(scene);
         Assert.Equal(6, storyboard.Layers.SelectMany(layer => layer.Sprites).Count());
     }
 
@@ -608,7 +608,7 @@ public class SdkTests
         foreach (JToken testCase in (JArray)corpus["cases"]!)
         {
             Scene3dInput scene = testCase["input"]!.ToObject<Scene3dInput>()!;
-            BakedStoryboard baked = Entry.Scene3d.Generate(scene);
+            BakedStoryboard baked = tochiRes.osbTK.Client.Runtime.Scene3d.Generate(scene);
             IReadOnlyList<BakedSprite> sprites = baked.Sprites;
             JToken expect = testCase["expect"]!;
 
@@ -629,7 +629,7 @@ public class SdkTests
     [Fact]
     public void BakesATypedSceneAndEvaluatesCustomEasing()
     {
-        Node3dInput node = Entry.Scene3d.CreateNode();
+        Node3dInput node = tochiRes.osbTK.Client.Runtime.Scene3d.CreateNode();
         Node3dInput sprite = Entry.GeneratorClient
             .CreateSprite(
                 new GeneratorSpriteCreateOptions
@@ -646,16 +646,16 @@ public class SdkTests
             options: new BakeOptionsInput(endTime: 0)
         );
         Assert.NotNull(node);
-        Assert.Single(Entry.Scene3d.AddChild(sprite, new Scene3dInput(nodes: [])).Nodes);
-        Assert.NotNull(Entry.Scene3d.TimeRange(scene));
-        BakedStoryboard baked = Entry.Scene3d.Generate(scene);
+        Assert.Single(tochiRes.osbTK.Client.Runtime.Scene3d.AddChild(sprite, new Scene3dInput(nodes: [])).Nodes);
+        Assert.NotNull(tochiRes.osbTK.Client.Runtime.Scene3d.TimeRange(scene));
+        BakedStoryboard baked = tochiRes.osbTK.Client.Runtime.Scene3d.Generate(scene);
         Assert.Single(baked.Sprites);
         Assert.Equal("sb/dot.png", baked.Sprites[0].SpritePath);
         Assert.NotEmpty(baked.Sprites[0].Commands);
 
         CubicBezierEasing ease = new() { X1 = 0.42, Y1 = 0.0, X2 = 0.58, Y2 = 1.0 };
-        Assert.Equal(0.0, Entry.Core.EasingValue(0.0, null, ease), 6);
-        Assert.Equal(1.0, Entry.Core.EasingValue(1.0, null, ease), 6);
+        Assert.Equal(0.0, tochiRes.osbTK.Client.Core.Core.EasingValue(0.0, null, ease), 6);
+        Assert.Equal(1.0, tochiRes.osbTK.Client.Core.Core.EasingValue(1.0, null, ease), 6);
     }
 
     [Fact]
@@ -665,16 +665,16 @@ public class SdkTests
             kind: CurveKind.Linear,
             points: [new Vector2 { X = 0, Y = 0 }, new Vector2 { X = 100, Y = 0 }]
         );
-        Assert.Equal(100.0, Entry.Curve.Length(curve), 6);
-        Assert.Equal(50.0, Entry.Curve.Point(curve, 0.5).X, 6);
-        Assert.Equal(3, Entry.Curve.Sample(3, curve).Points.Count);
-        Assert.Equal(100.0, Entry.Curve.BoundingBox(curve).Max.X, 6);
-        Assert.Equal(0.0, Entry.Curve.Normal(curve, 0.5).X, 6);
-        Assert.Equal(0.0, Entry.Curve.Curvature(curve, 0.5), 6);
-        Assert.Equal(10.0, Entry.Curve.DistanceTo(curve, new Vector2 { X = 50, Y = 10 }), 6);
-        Assert.Equal(2, Entry.Curve.Offset(curve, 5.0).Points.Count);
+        Assert.Equal(100.0, tochiRes.osbTK.Client.Core.Curve.Length(curve), 6);
+        Assert.Equal(50.0, tochiRes.osbTK.Client.Core.Curve.Point(curve, 0.5).X, 6);
+        Assert.Equal(3, tochiRes.osbTK.Client.Core.Curve.Sample(3, curve).Points.Count);
+        Assert.Equal(100.0, tochiRes.osbTK.Client.Core.Curve.BoundingBox(curve).Max.X, 6);
+        Assert.Equal(0.0, tochiRes.osbTK.Client.Core.Curve.Normal(curve, 0.5).X, 6);
+        Assert.Equal(0.0, tochiRes.osbTK.Client.Core.Curve.Curvature(curve, 0.5), 6);
+        Assert.Equal(10.0, tochiRes.osbTK.Client.Core.Curve.DistanceTo(curve, new Vector2 { X = 50, Y = 10 }), 6);
+        Assert.Equal(2, tochiRes.osbTK.Client.Core.Curve.Offset(curve, 5.0).Points.Count);
 
-        PointListResult simplified = Entry.Parsing.Simplify(
+        PointListResult simplified = tochiRes.osbTK.Client.Core.Parsing.Simplify(
             [
                 new Vector2 { X = 0, Y = 0 },
                 new Vector2 { X = 1, Y = 0.05 },
@@ -685,9 +685,9 @@ public class SdkTests
         );
         Assert.Equal(2, simplified.Points.Count);
 
-        Assert.Equal(3, Entry.Curve.Arc(new Vector2 { X = 0, Y = 0 }, 10, 0, 180, 3).Points.Count);
-        Assert.Equal(4, Entry.Curve.Ellipse(new Vector2 { X = 0, Y = 0 }, 4, 2, 4).Points.Count);
-        Vector2 hit = Entry.Curve.LineIntersect(
+        Assert.Equal(3, tochiRes.osbTK.Client.Core.Curve.Arc(new Vector2 { X = 0, Y = 0 }, 10, 0, 180, 3).Points.Count);
+        Assert.Equal(4, tochiRes.osbTK.Client.Core.Curve.Ellipse(new Vector2 { X = 0, Y = 0 }, 4, 2, 4).Points.Count);
+        Vector2 hit = tochiRes.osbTK.Client.Core.Curve.LineIntersect(
             new Vector2 { X = 0, Y = 0 },
             new Vector2 { X = 10, Y = 10 },
             new Vector2 { X = 0, Y = 10 },
@@ -699,12 +699,12 @@ public class SdkTests
     [Fact]
     public void DiagnosesArtifacts()
     {
-        DiagnosticReport report = Entry.Diagnostics.DiagnoseOsu(
+        DiagnosticReport report = tochiRes.osbTK.Client.Libraries.Diagnostics.DiagnoseOsu(
             "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"
         );
         Assert.True(report.ErrorCount >= 1);
 
-        DiagnosticReport osb = Entry.Diagnostics.DiagnoseOsb(
+        DiagnosticReport osb = tochiRes.osbTK.Client.Libraries.Diagnostics.DiagnoseOsb(
             "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n"
         );
         Assert.Empty(osb.Diagnostics);
@@ -713,7 +713,7 @@ public class SdkTests
     [Fact]
     public void OptimizesStoryboards()
     {
-        OptimizeResult result = Entry.Optimize.OptimizeOsb(
+        OptimizeResult result = tochiRes.osbTK.Client.Libraries.Optimize.OptimizeOsb(
             new OptimizeOptionsInput(deduplicate: true),
             "[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n F,0,0,100,0,1\n"
         );
@@ -723,13 +723,13 @@ public class SdkTests
 
     [Fact]
     public void SurfacesImageErrors() =>
-        Assert.Throws<osbTKException>(() => Entry.Image.Info("does-not-exist.png"));
+        Assert.Throws<osbTKException>(() => tochiRes.osbTK.Client.Libraries.Image.Info("does-not-exist.png"));
 
     [Fact]
     public void RendersShapes()
     {
         string output = Path.Combine(Path.GetTempPath(), "osbtk-csharp-render.png");
-        ImageInfo info = Entry.ImageGen.RenderShapes(
+        ImageInfo info = tochiRes.osbTK.Client.Libraries.ImageGen.RenderShapes(
             32,
             32,
             [
@@ -748,7 +748,7 @@ public class SdkTests
 
     [Fact]
     public void SurfacesMediaErrors() =>
-        Assert.Throws<osbTKException>(() => Entry.Media.Info("does-not-exist.mp4"));
+        Assert.Throws<osbTKException>(() => tochiRes.osbTK.Client.Libraries.Media.Info("does-not-exist.mp4"));
 
     [Fact]
     public void ScopesAndDisposesTheRuntimeWithCreateStoryboard()
@@ -1050,7 +1050,7 @@ public class SdkTests
                 """{"channel":{"keys":[{"time":0,"value":[1,2]},{"time":100,"value":[3,4]}]},"factor":2}"""
             ),
         };
-        JObject result = JObject.FromObject(Entry.HelpersClient.Call(options));
+        JObject result = JObject.FromObject(tochiRes.osbTK.Client.Runtime.Helpers.Call(options));
         Assert.Equal(6.0, result["keys"]![1]!["value"]![0]!.Value<double>(), 6);
         Assert.Equal(8.0, result["keys"]![1]!["value"]![1]!.Value<double>(), 6);
     }
@@ -1058,10 +1058,10 @@ public class SdkTests
     [Fact]
     public void ComputesOriginVectorsAndScreenBounds()
     {
-        Vector2 origin = Entry.Core.GetOriginVector(OsbOrigin.Centre, 100, 100);
+        Vector2 origin = tochiRes.osbTK.Client.Core.Core.GetOriginVector(OsbOrigin.Centre, 100, 100);
         Assert.Equal(50.0, origin.X, 6);
         Assert.True(
-            Entry.Core.InScreenBounds(
+            tochiRes.osbTK.Client.Core.Core.InScreenBounds(
                 new Vector2 { X = 427, Y = 240 },
                 new Vector2 { X = 100, Y = 100 },
                 0,
@@ -1180,7 +1180,7 @@ public class SdkTests
         File.WriteAllText(path, RichOsu);
         try
         {
-            Beatmap beatmap = Entry.Parsing.ParseOsuFile(path);
+            Beatmap beatmap = tochiRes.osbTK.Client.Core.Parsing.ParseOsuFile(path);
             Assert.Equal(42, beatmap.Id);
             Assert.Equal(5, beatmap.HpDrainRate);
             Assert.Equal(new List<double> { 1000, 2500 }, beatmap.Bookmarks);
@@ -1222,11 +1222,11 @@ public class SdkTests
                 mode: SpriteOrientationInputOneOf.ModeEnum.Legacy
             )
         );
-        ResolvedSpriteOutput resolved = Entry.Orientation.Resolve(context, orientation);
+        ResolvedSpriteOutput resolved = tochiRes.osbTK.Client.Libraries.Orientation.Resolve(context, orientation);
         Assert.True(double.IsFinite(resolved.Rotation));
         Assert.Equal(1, resolved.Scale.X, 6);
 
-        LoopDetectResult loop = Entry.Loop.Detect(
+        LoopDetectResult loop = tochiRes.osbTK.Client.Libraries.Loop.Detect(
             new LoopDetectOptions
             {
                 Samples = new List<LoopSampleInput>
@@ -1248,15 +1248,15 @@ public class SdkTests
     [Fact]
     public void QueriesBeatmapViewsAndMapsetContext()
     {
-        Beatmap beatmap = Entry.Parsing.ParseOsu(RichOsu);
-        Assert.Equal(6.0, Entry.BeatmapClient.DifficultyRange(5, 10, 6, 4), 6);
-        Assert.Equal(120.0, Entry.BeatmapClient.BpmAt(beatmap, 100), 6);
-        Assert.Equal(500.0, Entry.BeatmapClient.BeatDurationAt(beatmap, 100), 6);
-        Assert.Equal("Test", Entry.BeatmapClient.Info(beatmap).Title);
-        Assert.Single(Entry.BeatmapClient.HitObjects(beatmap).HitObjects);
-        Assert.Equal(2, Entry.BeatmapClient.ControlPoints(beatmap).ControlPoints.Count);
-        Assert.Single(Entry.BeatmapClient.TimingPoints(beatmap).TimingPoints);
-        Assert.True(Entry.BeatmapClient.TimingTicks(beatmap, 1000, 4, 0).Ticks.Count >= 5);
+        Beatmap beatmap = tochiRes.osbTK.Client.Core.Parsing.ParseOsu(RichOsu);
+        Assert.Equal(6.0, tochiRes.osbTK.Client.Runtime.Beatmap.DifficultyRange(5, 10, 6, 4), 6);
+        Assert.Equal(120.0, tochiRes.osbTK.Client.Runtime.Beatmap.BpmAt(beatmap, 100), 6);
+        Assert.Equal(500.0, tochiRes.osbTK.Client.Runtime.Beatmap.BeatDurationAt(beatmap, 100), 6);
+        Assert.Equal("Test", tochiRes.osbTK.Client.Runtime.Beatmap.Info(beatmap).Title);
+        Assert.Single(tochiRes.osbTK.Client.Runtime.Beatmap.HitObjects(beatmap).HitObjects);
+        Assert.Equal(2, tochiRes.osbTK.Client.Runtime.Beatmap.ControlPoints(beatmap).ControlPoints.Count);
+        Assert.Single(tochiRes.osbTK.Client.Runtime.Beatmap.TimingPoints(beatmap).TimingPoints);
+        Assert.True(tochiRes.osbTK.Client.Runtime.Beatmap.TimingTicks(beatmap, 1000, 4, 0).Ticks.Count >= 5);
 
         string dir = Path.Combine(Path.GetTempPath(), $"osbtk-mapset-{Guid.NewGuid():N}");
         using Client.Runtime.Generator sb = new();
@@ -1298,8 +1298,8 @@ public class SdkTests
             nearClip: new List<Keyframe1> { new(0, 1) },
             position: new List<Keyframe3> { new(0, new List<double> { 0, 0, 5 }) }
         );
-        Camera3dState state = Entry.Camera3d.StateAt(cameraInput, 0);
-        Vector4 projected = Entry.Camera3d.ToScreenSpace(
+        Camera3dState state = tochiRes.osbTK.Client.Runtime.Camera3d.StateAt(cameraInput, 0);
+        Vector4 projected = tochiRes.osbTK.Client.Runtime.Camera3d.ToScreenSpace(
             new Camera3dToScreenSpaceOptions
             {
                 Camera = state,
@@ -1310,10 +1310,10 @@ public class SdkTests
         Assert.Equal(427.0, projected.X, 0);
         Assert.Equal(240.0, projected.Y, 0);
         double expected = (2 * 1.0) / (10 + 1 - 0.5 * (10 - 1));
-        Assert.Equal(expected, Entry.Camera3d.LinearizeZ(state, 0.5), 6);
-        Assert.Equal(1.0, Entry.Camera3d.OpacityAt(state, 5), 6);
+        Assert.Equal(expected, tochiRes.osbTK.Client.Runtime.Camera3d.LinearizeZ(state, 0.5), 6);
+        Assert.Equal(1.0, tochiRes.osbTK.Client.Runtime.Camera3d.OpacityAt(state, 5), 6);
 
-        Node3dInput extended = Entry.Line3d.CreateEx(
+        Node3dInput extended = tochiRes.osbTK.Client.Runtime.Line3d.CreateEx(
             new Line3dExCreateOptions
             {
                 TexturePath = "sb/body.png",
@@ -1338,11 +1338,11 @@ public class SdkTests
             sorter: SorterType.ByIndex,
             sprite: "sb/dot.png"
         );
-        Object3dState objectState = Entry.Object3d.StateAt(node, 500);
+        Object3dState objectState = tochiRes.osbTK.Client.Runtime.Object3d.StateAt(node, 500);
         Assert.Equal(500, objectState.Time);
         Assert.Equal(0.5, objectState.RotationXyz.X, 6);
         Assert.Equal(0.4667, objectState.RotationBefore.X, 3);
-        Object3dState flipped = Entry.Object3d.RotationFlip(objectState, true);
+        Object3dState flipped = tochiRes.osbTK.Client.Runtime.Object3d.RotationFlip(objectState, true);
         Assert.Equal(-0.5, flipped.RotationXyz.X, 6);
     }
 
@@ -1397,7 +1397,7 @@ public class SdkTests
             splitText.Split('\n').Count(line => line.StartsWith("Sprite,"))
         );
 
-        string exported = Entry.Optimize.ExportOsb(
+        string exported = tochiRes.osbTK.Client.Libraries.Optimize.ExportOsb(
             new ExportOsbOptions
             {
                 Text = "osu file format v14\n\n[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",10.26,40.74\n M,0,0,100.4,10.55,20.45,30.25,40.75\n",

@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.TimelineAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Timeline` client.
+ * The abstract stateless OsbClient `Timeline` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Timeline extends moe.tochi.osbtk.client.base.core.Timeline implements AutoCloseable {
+public abstract class Timeline extends moe.tochi.osbtk.client.base.core.Timeline {
     /**
-     * Creates a new `Timeline` client.
-     */
-    public Timeline() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Timeline` client using the given API client.
-     */
-    public Timeline(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Timeline(ClientLease lease) {
-        super(new TimelineAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Timeline` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Timeline` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Timeline;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Timeline` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static TimelineAPI api() {
+        return new TimelineAPI(configuration());
+    }
 }

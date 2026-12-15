@@ -14,8 +14,7 @@ public final class Loop {
     private Loop() {}
 
     public static void main(String[] args) throws Exception {
-        var loop =
-                new moe.tochi.osbtk.client.libraries.Loop(Examples.statelessClient());
+
         List<LoopSampleInput> samples =
                 List.of(
                         new LoopSampleInput().time(0.0).value(0.0),
@@ -24,7 +23,7 @@ public final class Loop {
                         new LoopSampleInput().time(30.0).value(0.5),
                         new LoopSampleInput().time(40.0).value(0.0));
         LoopDetectResult result =
-                loop.detect(
+                moe.tochi.osbtk.client.libraries.Loop.detect(
                         LoopDetectOptions.builder()
                                 .samples(samples)
                                 .minPeriod(10.0)

@@ -140,24 +140,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     // Inspect the live model and helper-created handles.
     let storyboard = generator.storyboard()?;
     let sprite_count = generator.sprite_count()?;
-    let client = OsbClient::new();
+    let _client = OsbClient::new();
 
     // Lossless `.osb` export from the live model, then diagnose and parse it.
-    let exported = client
-        .optimize
-        .optimize_storyboard(OptimizeStoryboardOptions {
+    let exported = osb_sdk::osb_client::Optimize::optimize_storyboard(OptimizeStoryboardOptions {
             storyboard,
             options: OptimizeOptionsInput::default(),
             export_settings: None,
         })?;
     let report = diagnostics::diagnose_osb(&exported.osb)?;
-    let parsed = client.parsing.parse_osb(TextOptions {
+    let parsed = osb_sdk::osb_client::Parsing::parse_osb(TextOptions {
         text: exported.osb.clone(),
     })?;
 
     // Round-trip `.osu` text through the parser/exporter, and load it into the
     // live generator context.
-    let beatmap = client.parsing.parse_osu(TextOptions {
+    let beatmap = osb_sdk::osb_client::Parsing::parse_osu(TextOptions {
         text: OSU.to_string(),
     })?;
     let loaded = generator.sb().load_beatmap(OSU)?;

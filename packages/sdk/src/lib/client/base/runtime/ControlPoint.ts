@@ -1,26 +1,19 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { ControlPointAPI } from '../../../api/ControlPointAPI';
 import type { ControlPointValueOptions } from '../../options';
 
 /**
- * The abstract osbClient `ControlPoint` base client.
+ * The stateless osbClient `ControlPoint` base client.
  */
-export abstract class ControlPoint implements Disposable {
-    /** Creates a new `ControlPoint` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: ControlPointAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class ControlPoint {
+    /** The stateless native bridge configuration resolved by the `ControlPoint` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `ControlPoint` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `ControlPoint` API client bound to the stateless native bridge. */
+    protected static get api(): ControlPointAPI {
+        throw new Error('osbClient `ControlPoint` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -28,7 +21,7 @@ export abstract class ControlPoint implements Disposable {
      *
      * @returns The BPM for the control point
      */
-    async bpm(options: ControlPointValueOptions): Promise<number> {
+    static async bpm(options: ControlPointValueOptions): Promise<number> {
         return (await this.api.bpm(options)).value;
     }
 
@@ -37,7 +30,7 @@ export abstract class ControlPoint implements Disposable {
      *
      * @returns Whether the control point is inherited
      */
-    async isInherited(options: ControlPointValueOptions): Promise<boolean> {
+    static async isInherited(options: ControlPointValueOptions): Promise<boolean> {
         return (await this.api.isInherited(options)).value;
     }
 }

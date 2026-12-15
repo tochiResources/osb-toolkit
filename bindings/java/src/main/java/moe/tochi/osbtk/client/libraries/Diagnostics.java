@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.DiagnosticsAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Diagnostics` client.
+ * The abstract stateless OsbClient `Diagnostics` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Diagnostics extends moe.tochi.osbtk.client.base.libraries.Diagnostics implements AutoCloseable {
+public abstract class Diagnostics extends moe.tochi.osbtk.client.base.libraries.Diagnostics {
     /**
-     * Creates a new `Diagnostics` client.
-     */
-    public Diagnostics() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Diagnostics` client using the given API client.
-     */
-    public Diagnostics(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Diagnostics(ClientLease lease) {
-        super(new DiagnosticsAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Diagnostics` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Diagnostics` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Diagnostics;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Diagnostics` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static DiagnosticsAPI api() {
+        return new DiagnosticsAPI(configuration());
+    }
 }

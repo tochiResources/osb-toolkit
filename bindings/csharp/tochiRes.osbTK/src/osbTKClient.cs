@@ -85,11 +85,19 @@ internal sealed class ClientLease : IDisposable
 internal static class ClientSessions
 {
     private static readonly ConditionalWeakTable<Configuration, ClientSession> RuntimeSessions = new();
+    private static readonly Configuration StatelessConfigurationValue = new();
+    private static readonly osbTKTransport StatelessTransportValue = new();
+
+    /// <summary>The shared configuration wired to the stateless native bridge.</summary>
+    internal static Configuration StatelessConfiguration => StatelessConfigurationValue;
+
+    /// <summary>The shared transport wired to the stateless native bridge.</summary>
+    internal static osbTKTransport StatelessTransport => StatelessTransportValue;
 
     internal static ClientLease Stateless(Configuration? configuration = null)
     {
-        Configuration resolved = configuration ?? new Configuration();
-        return new ClientLease(new ClientSession(resolved, new osbTKTransport()), false);
+        Configuration resolved = configuration ?? StatelessConfigurationValue;
+        return new ClientLease(new ClientSession(resolved, StatelessTransportValue), false);
     }
 
     internal static ClientLease Runtime(

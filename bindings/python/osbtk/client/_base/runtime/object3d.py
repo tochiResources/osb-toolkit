@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.object3d_api import Object3dAPI
 from ....models.node3d_add_child_request import Node3dAddChildRequest
 from ....models.node3d_input import Node3dInput
@@ -11,53 +9,27 @@ from ....models.object3d_state import Object3dState
 from ....models.object3d_state_request import Object3dStateRequest
 from ....models.parse_bytes_request import ParseBytesRequest
 from ....models.parse_obj_request import ParseObjRequest
-from ....client_support import Disposable
 from ...options import Node3dAddChildOptions, Object3dRotationFlipOptions, Object3dStateOptions, ParseBytesOptions, ParseObjOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Object3d(Disposable, ABC):
-    """The osb_client `Object3d` abstract base client."""
+class Object3d:
+    """The stateless osb_client `Object3d` base client."""
 
-    def __init__(self, api: Object3dAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Object3d` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Object3d":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> Object3dAPI:
+        """Returns the generated `Object3d` API bound to the stateless native bridge."""
+        return Object3dAPI(cls._configuration())
 
     @overload
-    def add_child(self, child: Node3dInput, node: Node3dInput) -> Node3dInput:
+    @classmethod
+    def add_child(cls, child: Node3dInput, node: Node3dInput) -> Node3dInput:
         """Append a child to a 3D object node and return the updated node.
 
         Args:
@@ -70,7 +42,8 @@ class Object3d(Disposable, ABC):
         ...
 
     @overload
-    def add_child(self, options: Node3dAddChildOptions) -> Node3dInput:
+    @classmethod
+    def add_child(cls, options: Node3dAddChildOptions) -> Node3dInput:
         """Append a child to a 3D object node and return the updated node.
 
         Args:
@@ -81,17 +54,19 @@ class Object3d(Disposable, ABC):
         """
         ...
 
-    def add_child(self, *args: object, **kwargs: object) -> Node3dInput:
+    @classmethod
+    def add_child(cls, *args: object, **kwargs: object) -> Node3dInput:
         """Append a child to a 3D object node and return the updated node.
 
         Returns:
             The updated 3D node
         """
         options = args[0] if args and isinstance(args[0], Node3dAddChildOptions) else Node3dAddChildOptions(*args, **kwargs)
-        return self._api.add_child(Node3dAddChildRequest(**to_kwargs(options)))
+        return cls._api().add_child(Node3dAddChildRequest(**to_kwargs(options)))
 
     @overload
-    def parse_gltf(self, bytes: List[int]) -> Node3dInput:
+    @classmethod
+    def parse_gltf(cls, bytes: List[int]) -> Node3dInput:
         """Parse a glTF binary or text mesh into a 3D mesh node.
 
         Args:
@@ -103,7 +78,8 @@ class Object3d(Disposable, ABC):
         ...
 
     @overload
-    def parse_gltf(self, bytes: List[int], parseOptions: Optional[ObjParseOptionsInput]) -> Node3dInput:
+    @classmethod
+    def parse_gltf(cls, bytes: List[int], parseOptions: Optional[ObjParseOptionsInput]) -> Node3dInput:
         """Parse a glTF binary or text mesh into a 3D mesh node.
 
         Args:
@@ -116,7 +92,8 @@ class Object3d(Disposable, ABC):
         ...
 
     @overload
-    def parse_gltf(self, options: ParseBytesOptions) -> Node3dInput:
+    @classmethod
+    def parse_gltf(cls, options: ParseBytesOptions) -> Node3dInput:
         """Parse a glTF binary or text mesh into a 3D mesh node.
 
         Args:
@@ -127,17 +104,19 @@ class Object3d(Disposable, ABC):
         """
         ...
 
-    def parse_gltf(self, *args: object, **kwargs: object) -> Node3dInput:
+    @classmethod
+    def parse_gltf(cls, *args: object, **kwargs: object) -> Node3dInput:
         """Parse a glTF binary or text mesh into a 3D mesh node.
 
         Returns:
             The parsed mesh node
         """
         options = args[0] if args and isinstance(args[0], ParseBytesOptions) else ParseBytesOptions(*args, **kwargs)
-        return self._api.parse_gltf(ParseBytesRequest(**to_kwargs(options)))
+        return cls._api().parse_gltf(ParseBytesRequest(**to_kwargs(options)))
 
     @overload
-    def parse_obj(self, text: str) -> Node3dInput:
+    @classmethod
+    def parse_obj(cls, text: str) -> Node3dInput:
         """Parse Wavefront OBJ text into a 3D mesh node.
 
         Args:
@@ -149,7 +128,8 @@ class Object3d(Disposable, ABC):
         ...
 
     @overload
-    def parse_obj(self, text: str, parseOptions: Optional[ObjParseOptionsInput]) -> Node3dInput:
+    @classmethod
+    def parse_obj(cls, text: str, parseOptions: Optional[ObjParseOptionsInput]) -> Node3dInput:
         """Parse Wavefront OBJ text into a 3D mesh node.
 
         Args:
@@ -162,7 +142,8 @@ class Object3d(Disposable, ABC):
         ...
 
     @overload
-    def parse_obj(self, options: ParseObjOptions) -> Node3dInput:
+    @classmethod
+    def parse_obj(cls, options: ParseObjOptions) -> Node3dInput:
         """Parse Wavefront OBJ text into a 3D mesh node.
 
         Args:
@@ -173,17 +154,19 @@ class Object3d(Disposable, ABC):
         """
         ...
 
-    def parse_obj(self, *args: object, **kwargs: object) -> Node3dInput:
+    @classmethod
+    def parse_obj(cls, *args: object, **kwargs: object) -> Node3dInput:
         """Parse Wavefront OBJ text into a 3D mesh node.
 
         Returns:
             The parsed mesh node
         """
         options = args[0] if args and isinstance(args[0], ParseObjOptions) else ParseObjOptions(*args, **kwargs)
-        return self._api.parse_obj(ParseObjRequest(**to_kwargs(options)))
+        return cls._api().parse_obj(ParseObjRequest(**to_kwargs(options)))
 
     @overload
-    def parse_stl(self, bytes: List[int]) -> Node3dInput:
+    @classmethod
+    def parse_stl(cls, bytes: List[int]) -> Node3dInput:
         """Parse binary or text STL mesh data into a 3D mesh node.
 
         Args:
@@ -195,7 +178,8 @@ class Object3d(Disposable, ABC):
         ...
 
     @overload
-    def parse_stl(self, bytes: List[int], parseOptions: Optional[ObjParseOptionsInput]) -> Node3dInput:
+    @classmethod
+    def parse_stl(cls, bytes: List[int], parseOptions: Optional[ObjParseOptionsInput]) -> Node3dInput:
         """Parse binary or text STL mesh data into a 3D mesh node.
 
         Args:
@@ -208,7 +192,8 @@ class Object3d(Disposable, ABC):
         ...
 
     @overload
-    def parse_stl(self, options: ParseBytesOptions) -> Node3dInput:
+    @classmethod
+    def parse_stl(cls, options: ParseBytesOptions) -> Node3dInput:
         """Parse binary or text STL mesh data into a 3D mesh node.
 
         Args:
@@ -219,17 +204,19 @@ class Object3d(Disposable, ABC):
         """
         ...
 
-    def parse_stl(self, *args: object, **kwargs: object) -> Node3dInput:
+    @classmethod
+    def parse_stl(cls, *args: object, **kwargs: object) -> Node3dInput:
         """Parse binary or text STL mesh data into a 3D mesh node.
 
         Returns:
             The parsed mesh node
         """
         options = args[0] if args and isinstance(args[0], ParseBytesOptions) else ParseBytesOptions(*args, **kwargs)
-        return self._api.parse_stl(ParseBytesRequest(**to_kwargs(options)))
+        return cls._api().parse_stl(ParseBytesRequest(**to_kwargs(options)))
 
     @overload
-    def rotation_flip(self, state: Object3dState) -> Object3dState:
+    @classmethod
+    def rotation_flip(cls, state: Object3dState) -> Object3dState:
         """Apply a rotation-flip operation to a sampled 3D object state.
 
         Args:
@@ -241,7 +228,8 @@ class Object3d(Disposable, ABC):
         ...
 
     @overload
-    def rotation_flip(self, state: Object3dState, flip: Optional[bool]) -> Object3dState:
+    @classmethod
+    def rotation_flip(cls, state: Object3dState, flip: Optional[bool]) -> Object3dState:
         """Apply a rotation-flip operation to a sampled 3D object state.
 
         Args:
@@ -254,7 +242,8 @@ class Object3d(Disposable, ABC):
         ...
 
     @overload
-    def rotation_flip(self, options: Object3dRotationFlipOptions) -> Object3dState:
+    @classmethod
+    def rotation_flip(cls, options: Object3dRotationFlipOptions) -> Object3dState:
         """Apply a rotation-flip operation to a sampled 3D object state.
 
         Args:
@@ -265,17 +254,19 @@ class Object3d(Disposable, ABC):
         """
         ...
 
-    def rotation_flip(self, *args: object, **kwargs: object) -> Object3dState:
+    @classmethod
+    def rotation_flip(cls, *args: object, **kwargs: object) -> Object3dState:
         """Apply a rotation-flip operation to a sampled 3D object state.
 
         Returns:
             The updated 3D object state
         """
         options = args[0] if args and isinstance(args[0], Object3dRotationFlipOptions) else Object3dRotationFlipOptions(*args, **kwargs)
-        return self._api.rotation_flip(Object3dRotationFlipRequest(**to_kwargs(options)))
+        return cls._api().rotation_flip(Object3dRotationFlipRequest(**to_kwargs(options)))
 
     @overload
-    def state_at(self, node: Node3dInput, time: float) -> Object3dState:
+    @classmethod
+    def state_at(cls, node: Node3dInput, time: float) -> Object3dState:
         """Sample a 3D object node's world transform, opacity and depth state at a time.
 
         Args:
@@ -288,7 +279,8 @@ class Object3d(Disposable, ABC):
         ...
 
     @overload
-    def state_at(self, options: Object3dStateOptions) -> Object3dState:
+    @classmethod
+    def state_at(cls, options: Object3dStateOptions) -> Object3dState:
         """Sample a 3D object node's world transform, opacity and depth state at a time.
 
         Args:
@@ -299,11 +291,12 @@ class Object3d(Disposable, ABC):
         """
         ...
 
-    def state_at(self, *args: object, **kwargs: object) -> Object3dState:
+    @classmethod
+    def state_at(cls, *args: object, **kwargs: object) -> Object3dState:
         """Sample a 3D object node's world transform, opacity and depth state at a time.
 
         Returns:
             The sampled 3D object state
         """
         options = args[0] if args and isinstance(args[0], Object3dStateOptions) else Object3dStateOptions(*args, **kwargs)
-        return self._api.state_at(Object3dStateRequest(**to_kwargs(options)))
+        return cls._api().state_at(Object3dStateRequest(**to_kwargs(options)))

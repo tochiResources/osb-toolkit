@@ -1,6 +1,8 @@
 # Curve
 
-The osbClient `Curve` client. Its overloads take positional values from the
+The abstract stateless osbClient `Curve` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,9 +13,9 @@ unwrapped into ordinary values.
 Sample points along a circular arc defined by center, radius and sweep angle.
 
 ```ts
-arc(center: Vector2, radius: number, startAngle: number, sweepAngle: number): PointListResult
-arc(center: Vector2, radius: number, startAngle: number, sweepAngle: number, count: number | null): PointListResult
-arc(options: ArcOptions): PointListResult
+static arc(center: Vector2, radius: number, startAngle: number, sweepAngle: number): PointListResult
+static arc(center: Vector2, radius: number, startAngle: number, sweepAngle: number, count: number | null): PointListResult
+static arc(options: ArcOptions): PointListResult
 ```
 
 **Options — `ArcOptions`**
@@ -33,8 +35,8 @@ A circular-arc sampling request.
 Combine two closed contours with a boolean polygon operation.
 
 ```ts
-boolean(clip: Vector2[], operation: BooleanOperation, subject: Vector2[]): ContourListResult
-boolean(options: BooleanOptions): ContourListResult
+static boolean(clip: Vector2[], operation: BooleanOperation, subject: Vector2[]): ContourListResult
+static boolean(options: BooleanOptions): ContourListResult
 ```
 
 **Options — `BooleanOptions`**
@@ -52,8 +54,8 @@ A polygon boolean request.
 Return the axis-aligned bounding box of a curve or polyline.
 
 ```ts
-boundingBox(curve: CurveSpec): Box2
-boundingBox(options: CurveOptions): Box2
+static boundingBox(curve: CurveSpec): Box2
+static boundingBox(options: CurveOptions): Box2
 ```
 
 **Options — `CurveOptions`**
@@ -69,9 +71,9 @@ A curve query.
 Return the signed curvature of the curve at parameter t.
 
 ```ts
-curvature(curve: CurveSpec, t: number): number
-curvature(curve: CurveSpec, t: number, byArcLength: boolean | null): number
-curvature(options: CurvePointOptions): number
+static curvature(curve: CurveSpec, t: number): number
+static curvature(curve: CurveSpec, t: number, byArcLength: boolean | null): number
+static curvature(options: CurvePointOptions): number
 ```
 
 **Options — `CurvePointOptions`**
@@ -89,8 +91,8 @@ A curve query at a parametric or arc-length position.
 Return the shortest distance from a point to the curve.
 
 ```ts
-distanceTo(curve: CurveSpec, point: Vector2): number
-distanceTo(options: CurveDistanceOptions): number
+static distanceTo(curve: CurveSpec, point: Vector2): number
+static distanceTo(options: CurveDistanceOptions): number
 ```
 
 **Options — `CurveDistanceOptions`**
@@ -107,9 +109,9 @@ A curve hit-test request.
 Sample points around an ellipse defined by center and radii.
 
 ```ts
-ellipse(center: Vector2, radiusX: number, radiusY: number): PointListResult
-ellipse(center: Vector2, radiusX: number, radiusY: number, count: number | null): PointListResult
-ellipse(options: EllipseOptions): PointListResult
+static ellipse(center: Vector2, radiusX: number, radiusY: number): PointListResult
+static ellipse(center: Vector2, radiusX: number, radiusY: number, count: number | null): PointListResult
+static ellipse(options: EllipseOptions): PointListResult
 ```
 
 **Options — `EllipseOptions`**
@@ -128,8 +130,8 @@ An ellipse sampling request.
 Fit cubic Bezier segments to a polyline within a tolerance.
 
 ```ts
-fit(points: Vector2[], tolerance: number): FitResult
-fit(options: FitOptions): FitResult
+static fit(points: Vector2[], tolerance: number): FitResult
+static fit(options: FitOptions): FitResult
 ```
 
 **Options — `FitOptions`**
@@ -146,8 +148,8 @@ A curve-fitting request: approximate a polyline with cubic Béziers.
 Flatten a curve into a polyline of points.
 
 ```ts
-flatten(curve: CurveSpec): PointListResult
-flatten(options: CurveOptions): PointListResult
+static flatten(curve: CurveSpec): PointListResult
+static flatten(options: CurveOptions): PointListResult
 ```
 
 **Options — `CurveOptions`**
@@ -163,8 +165,8 @@ A curve query.
 Return the arc length of the curve.
 
 ```ts
-length(curve: CurveSpec): number
-length(options: CurveOptions): number
+static length(curve: CurveSpec): number
+static length(options: CurveOptions): number
 ```
 
 **Options — `CurveOptions`**
@@ -180,8 +182,8 @@ A curve query.
 Return the intersection of two line segments, or null when they do not cross.
 
 ```ts
-lineIntersect(a1: Vector2, a2: Vector2, b1: Vector2, b2: Vector2): Vector2 | null
-lineIntersect(options: LineIntersectOptions): Vector2 | null
+static lineIntersect(a1: Vector2, a2: Vector2, b1: Vector2, b2: Vector2): Vector2 | null
+static lineIntersect(options: LineIntersectOptions): Vector2 | null
 ```
 
 **Options — `LineIntersectOptions`**
@@ -200,9 +202,9 @@ A line-segment intersection request.
 Return the unit normal vector at parameter t.
 
 ```ts
-normal(curve: CurveSpec, t: number): Vector2
-normal(curve: CurveSpec, t: number, byArcLength: boolean | null): Vector2
-normal(options: CurvePointOptions): Vector2
+static normal(curve: CurveSpec, t: number): Vector2
+static normal(curve: CurveSpec, t: number, byArcLength: boolean | null): Vector2
+static normal(options: CurvePointOptions): Vector2
 ```
 
 **Options — `CurvePointOptions`**
@@ -220,8 +222,8 @@ A curve query at a parametric or arc-length position.
 Offset a curve along its normal by a distance.
 
 ```ts
-offset(curve: CurveSpec, distance: number): PointListResult
-offset(options: CurveOffsetOptions): PointListResult
+static offset(curve: CurveSpec, distance: number): PointListResult
+static offset(options: CurveOffsetOptions): PointListResult
 ```
 
 **Options — `CurveOffsetOptions`**
@@ -238,9 +240,9 @@ A curve offset request.
 Evaluate the curve at t parametrically or by arc length.
 
 ```ts
-point(curve: CurveSpec, t: number): Vector2
-point(curve: CurveSpec, t: number, byArcLength: boolean | null): Vector2
-point(options: CurvePointOptions): Vector2
+static point(curve: CurveSpec, t: number): Vector2
+static point(curve: CurveSpec, t: number, byArcLength: boolean | null): Vector2
+static point(options: CurvePointOptions): Vector2
 ```
 
 **Options — `CurvePointOptions`**
@@ -258,9 +260,9 @@ A curve query at a parametric or arc-length position.
 Sample evenly spaced points along the curve.
 
 ```ts
-sample(count: number, curve: CurveSpec): PointListResult
-sample(count: number, curve: CurveSpec, byArcLength: boolean | null): PointListResult
-sample(options: CurveSampleOptions): PointListResult
+static sample(count: number, curve: CurveSpec): PointListResult
+static sample(count: number, curve: CurveSpec, byArcLength: boolean | null): PointListResult
+static sample(options: CurveSampleOptions): PointListResult
 ```
 
 **Options — `CurveSampleOptions`**
@@ -278,9 +280,9 @@ A curve sampling request.
 Build the closed outline of a stroked polyline with the given width.
 
 ```ts
-stroke(points: Vector2[], width: number): PointListResult
-stroke(points: Vector2[], width: number, closed: boolean | null): PointListResult
-stroke(options: StrokeOptions): PointListResult
+static stroke(points: Vector2[], width: number): PointListResult
+static stroke(points: Vector2[], width: number, closed: boolean | null): PointListResult
+static stroke(options: StrokeOptions): PointListResult
 ```
 
 **Options — `StrokeOptions`**
@@ -298,9 +300,9 @@ A polyline stroking request.
 Return the unit tangent vector at parameter t.
 
 ```ts
-tangent(curve: CurveSpec, t: number): Vector2
-tangent(curve: CurveSpec, t: number, byArcLength: boolean | null): Vector2
-tangent(options: CurvePointOptions): Vector2
+static tangent(curve: CurveSpec, t: number): Vector2
+static tangent(curve: CurveSpec, t: number, byArcLength: boolean | null): Vector2
+static tangent(options: CurvePointOptions): Vector2
 ```
 
 **Options — `CurvePointOptions`**

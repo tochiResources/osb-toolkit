@@ -24,7 +24,6 @@ const cppOsbClientTags = [
   'Command',
   'Origin',
   'Easing',
-  'Audio',
   'Beatmap',
   'Camera2d',
   'Camera3d',
@@ -73,7 +72,15 @@ const cppLegacyOsbClientTags = new Set([
 ]);
 
 /** The handle-bound runtime tags; their clients are bound to a `Runtime`. */
-const cppRuntimeTags = ['Generator', 'Layer', 'Group', 'Sprite', 'Animation', 'Sample'] as const;
+const cppRuntimeTags = [
+  'Generator',
+  'Layer',
+  'Group',
+  'Sprite',
+  'Animation',
+  'Sample',
+  'Audio',
+] as const;
 
 /** The C++ member order inside each `<X>Options` struct. */
 const fieldOrder: Record<string, string[]> = {
@@ -930,14 +937,6 @@ function indent(text: string, spaces: number): string {
     .join('\n');
 }
 
-function cppClassName(tag: string): string {
-  return tag === 'Generator' ? 'Generator' : tag;
-}
-
-function cppFieldName(tag: string): string {
-  return snake(tag);
-}
-
 function cppType(property: OptionProperty): string {
   const schema = property.schema;
   const inner = schema?.oneOf?.find((part: any) => part.type !== 'null') ?? schema;
@@ -1394,49 +1393,21 @@ function cppRuntimeBody(tag: string, op: Operation): string {
   }
 }
 
-function cppBaseFields(tag: string): string {
+function cppStatelessImpl(tag: string): { impl?: string; curve?: boolean } {
   switch (tag) {
     case 'Core':
-      return '    const Library* library_;\n    sdk::Client impl_;';
+      return { impl: 'sdk::Client' };
     case 'Parsing':
-      return '    const Library* library_;\n    sdk::Storyboarding impl_;\n    sdk::Curve curve_;';
-    case 'Audio':
-      return '    const Library* library_;\n    std::shared_ptr<RuntimeBridge> bridge_;\n    sdk::Runtime* sb_ = nullptr;';
+      return { impl: 'sdk::Storyboarding', curve: true };
     case 'Helpers':
-      return '    const Library* library_;\n    sdk::Scene3d::Helpers impl_;';
+      return { impl: 'sdk::Scene3d::Helpers' };
     case 'ImageGen':
-      return '    const Library* library_;\n    sdk::ImageGen impl_;';
+      return { impl: 'sdk::ImageGen' };
     case 'Scene2d':
     case 'Scene3d':
-      return '    const Library* library_;';
+      return {};
     default:
-      if (cppLegacyOsbClientTags.has(tag))
-        return `    const Library* library_;\n    sdk::${tag} impl_;`;
-      return '    const Library* library_;';
-  }
-}
-
-function cppBaseConstructor(tag: string): string {
-  switch (tag) {
-    case 'Core':
-      return '    explicit CoreBase(const Library& library) : library_(&library), impl_(library) {}';
-    case 'Audio':
-      return '    explicit AudioBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge = nullptr) : library_(&library), bridge_(std::move(bridge)), sb_(bridge_ ? &bridge_->runtime : nullptr) {}';
-    case 'Parsing':
-      return '    explicit ParsingBase(const Library& library) : library_(&library), impl_(library), curve_(library) {}';
-    case 'Helpers':
-      return '    explicit HelpersBase(const Library& library) : library_(&library), impl_(library) {}';
-    case 'ImageGen':
-      return '    explicit ImageGenBase(const Library& library) : library_(&library), impl_(library) {}';
-    case 'Scene2d':
-      return '    explicit Scene2dBase(const Library& library) : library_(&library) {}';
-    case 'Scene3d':
-      return '    explicit Scene3dBase(const Library& library) : library_(&library) {}';
-    default:
-      if (cppLegacyOsbClientTags.has(tag)) {
-        return `    explicit ${tag}Base(const Library& library) : library_(&library), impl_(library) {}`;
-      }
-      return `    explicit ${tag}Base(const Library& library) : library_(&library) {}`;
+      return cppLegacyOsbClientTags.has(tag) ? { impl: `sdk::${tag}` } : {};
   }
 }
 
@@ -1572,6 +1543,13 @@ function cppMethodInfo(
   } catch {
     body = runtime ? genericRuntimeBody(tag, op, option) : genericOsbClientBody(tag, op, option);
   }
+  if (!runtime) {
+    body = body
+      .replace(/\*library_\b/g, 'configuration()')
+      .replace(/\blibrary_\b/g, '&configuration()')
+      .replace(/\bimpl_\./g, 'impl().')
+      .replace(/\bcurve_\./g, 'curve().');
+  }
   const doc = op.description
     ? `${op.description
         .split('\n')
@@ -1584,7 +1562,7 @@ function cppMethodInfo(
   } else if ((option?.properties.length ?? 0) > 0) {
     params = `const ${option!.name}& options`;
   }
-  return { result, name, params, isConst: !runtime, doc, body };
+  return { result, name, params, isConst: false, doc, body };
 }
 
 function cppRuntimeHooks(tag: string): string {
@@ -1629,7 +1607,7 @@ function emitBaseClass(
   const methods = operations
     .map(op => {
       const info = cppMethodInfo(tag, op, optionFor(contract, op), runtime);
-      return `${info.doc}    ${info.result} ${info.name}(${info.params})${info.isConst ? ' const' : ''};`;
+      return `${info.doc}    ${runtime ? '' : 'static '}${info.result} ${info.name}(${info.params})${info.isConst ? ' const' : ''};`;
     })
     .join('\n\n');
   const hooks = runtime ? cppRuntimeHooks(tag) : '';
@@ -1638,6 +1616,8 @@ function emitBaseClass(
       ? `
     /// The audio client bound to this generator's live runtime.
     Audio audio() const;
+    /// Creates an audio client sharing this generator's runtime bridge.
+    Audio create_audio() const;
     /// The underlying low-level runtime for raw requests and transactions.
     sdk::Runtime& native() const { return *sb_; }
     /// Resolve or create a layer by name.
@@ -1685,20 +1665,15 @@ function emitBaseClass(
     int handle() const { return handle_; }`
           : '';
   if (!runtime) {
-    return `/// The abstract osb_client \`${tag}\` base client.
+    const helper = cppStatelessImpl(tag);
+    return `/// The stateless osb_client \`${tag}\` base client.
 class ${tag}Base {
 public:
-    /// Destroys the base client.
-    virtual ~${tag}Base() = default;
-    /// Whether this is a concrete superset client.
-    virtual bool is_client_superset() const = 0;
-    /// Releases this client's native bridge.
-    void dispose() {}
 ${methods}
 
 protected:
-${cppBaseConstructor(tag)}
-${cppBaseFields(tag)}
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }${helper.curve ? `\n    /// A stateless curve helper bound to the shared bridge.\n    static sdk::Curve curve() { return sdk::Curve(configuration()); }` : ''}${helper.impl ? `\n    /// A stateless ${helper.impl} helper bound to the shared bridge.\n    static ${helper.impl} impl() { return ${helper.impl}(configuration()); }` : ''}
 };`;
   }
   let constructor: string;
@@ -1723,6 +1698,12 @@ ${cppBaseFields(tag)}
       break;
     case 'Generator':
       constructor = `    GeneratorBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge)
+        : library_(&library), bridge_(std::move(bridge)), sb_(&bridge_->runtime) {}`;
+      fields =
+        '    const Library* library_;\n    std::shared_ptr<RuntimeBridge> bridge_;\n    sdk::Runtime* sb_;';
+      break;
+    case 'Audio':
+      constructor = `    AudioBase(const Library& library, std::shared_ptr<RuntimeBridge> bridge)
         : library_(&library), bridge_(std::move(bridge)), sb_(&bridge_->runtime) {}`;
       fields =
         '    const Library* library_;\n    std::shared_ptr<RuntimeBridge> bridge_;\n    sdk::Runtime* sb_;';
@@ -1758,29 +1739,28 @@ ${fields}
 
 function emitPublicClass(tag: string, runtime: boolean): string {
   if (!runtime) {
-    const statelessCtor =
-      tag === 'Audio'
-        ? `    /// Binds the audio client to a stateless library.
-    explicit Audio(const Library& library) : detail::AudioBase(library) {}
-    /// Binds the audio client to a library and shared runtime bridge.
-    Audio(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge)
-        : detail::AudioBase(library, std::move(bridge)) {}`
-        : `    /// Binds the client to a stateless library.
-    explicit ${tag}(const Library& library) : detail::${tag}Base(library) {}`;
-    return `/// The osb_client \`${tag}\` client.
+    return `/// The abstract stateless osb_client \`${tag}\` client. Call its static methods directly; it cannot be initialized explicitly.
 class ${tag} : public detail::${tag}Base {
 public:
-${statelessCtor}
-    /// Whether this is a concrete superset client.
-    bool is_client_superset() const override { return true; }
-};`;
+    /// Pure virtual destructor so the stateless client cannot be instantiated.
+    virtual ~${tag}() = 0;
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline ${tag}::~${tag}() = default;`;
   }
   let ctor: string;
   switch (tag) {
     case 'Generator':
-      ctor = `    /// Creates a generator client bound to a live native runtime.
+      ctor = `    /// Creates a generator client bound to a live native runtime. Remember to dispose it after use when initialized explicitly.
     explicit Generator(const Library& library, double width = 640.0, double height = 480.0)
         : detail::GeneratorBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height)) {}`;
+      break;
+    case 'Audio':
+      ctor = `    /// Creates an audio client sharing a generator runtime bridge.
+    Audio(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge)
+        : detail::AudioBase(library, std::move(bridge)) {}`;
       break;
     case 'Sprite':
     case 'Animation':
@@ -1834,14 +1814,40 @@ ${statelessCtor}
     Sample create_sample_client(int layer, int sample) override { return Sample(*library_, bridge_, layer, sample); }`;
       break;
   }
-  return `/// The osb_client \`${tag}\` client.
+  const friendClasses = [
+    'Generator',
+    'Layer',
+    'Group',
+    'Sample',
+    'Animation',
+    'Sprite',
+    'Audio',
+    'detail::GeneratorBase',
+    'detail::LayerBase',
+    'detail::GroupBase',
+    'detail::SampleBase',
+    'detail::SpriteBase',
+    'detail::AnimationBase',
+    'detail::AudioBase',
+  ].filter(name => name !== tag);
+  const friends =
+    tag === 'Generator'
+      ? ''
+      : `
+private:
+${friendClasses.map(name => `    friend class ${name};`).join('\n')}
+${ctor}
+`;
+  const classDoc =
+    tag === 'Generator'
+      ? `The osb_client \`Generator\` client. This is the only runtime client initialized explicitly. Remember to dispose it after use to release its native runtime.`
+      : `The osb_client \`${tag}\` client. Obtain an instance from the \`Generator\` or another runtime factory; it cannot be initialized explicitly.`;
+  return `/// ${classDoc}
 class ${tag} : public detail::${tag}Base {
 public:
-${ctor}
-    /// Whether this is a concrete superset client.
+${tag === 'Generator' ? `${ctor}\n` : ''}    /// Whether this is a concrete superset client.
     bool is_client_superset() const override { return true; }
-${hooks ? `\n${hooks}` : ''}
-};`;
+${hooks ? `\n${hooks}` : ''}${friends}\n};`;
 }
 
 function emitBaseDefinitions(
@@ -1858,6 +1864,10 @@ function emitBaseDefinitions(
     .join('\n\n');
   if (tag !== 'Generator') return methods;
   const overloads = `inline Audio GeneratorBase::audio() const {
+    return Audio(*library_, bridge_);
+}
+
+inline Audio GeneratorBase::create_audio() const {
     return Audio(*library_, bridge_);
 }
 
@@ -2028,12 +2038,12 @@ export function emitCppOsbClient(): void {
     ),
   ].join('\n\n');
 
-  const runtimeOrder = ['Sprite', 'Animation', 'Sample', 'Group', 'Layer', 'Generator'];
+  const runtimeOrder = ['Sprite', 'Animation', 'Sample', 'Group', 'Layer', 'Audio', 'Generator'];
   const allTags = [
     ...cppOsbClientTags.map(tag => ({ tag, runtime: false })),
     ...runtimeOrder.map(tag => ({ tag, runtime: true })),
   ];
-  const forwardDecls = ['Audio', ...runtimeOrder]
+  const forwardDecls = runtimeOrder
     .map(tag => `/// Forward declaration of the public \`${tag}\` client.\nclass ${tag};`)
     .join('\n');
   const baseText = allTags
@@ -2050,16 +2060,6 @@ export function emitCppOsbClient(): void {
       emitBaseDefinitions(tag, contract.operations.get(tag) ?? [], contract, runtime)
     )
     .join('\n\n');
-
-  const composition = cppOsbClientTags
-    .map((tag, index) => `${index === 0 ? '' : '          '}${cppFieldName(tag)}(library)`)
-    .join(',\n');
-  const members = cppOsbClientTags
-    .map(
-      tag =>
-        `    /// The osb_client \`${tag}\` client.\n    ${cppClassName(tag)} ${cppFieldName(tag)};`
-    )
-    .join('\n');
 
   const text = `// <auto-generated/>
 // Generated from the OpenAPI contract by scripts/generate-openapi/osb_client/cpp.ts; do not edit.
@@ -2178,6 +2178,22 @@ struct RuntimeBridge {
     RuntimeBridge(const Library& library, double width, double height) : runtime(library, width, height) {}
 };
 
+inline const Library*& stateless_library_slot() {
+    static const Library* value = nullptr;
+    return value;
+}
+
+inline void set_stateless_library(const Library& library) {
+    stateless_library_slot() = &library;
+}
+
+inline const Library& stateless_library() {
+    if (stateless_library_slot() == nullptr) {
+        throw std::runtime_error("osbtk: stateless native bridge is not configured; construct an osb_client::Client first");
+    }
+    return *stateless_library_slot();
+}
+
 } // namespace detail
 
 ${modelText}
@@ -2239,14 +2255,13 @@ auto create_storyboard(const Library& library, Callback&& callback)
     return create_storyboard(library, sdk::StoryboardOptions{}, std::forward<Callback>(callback));
 }
 
-/// The composed stateless osb_client.
+/// Configures the shared stateless native bridge from an explicit library.
 class Client {
 public:
-    /// Binds every stateless osb_client to a shared library.
-    explicit Client(const Library& library)
-        : ${composition} {}
-
-${members}
+    /// Binds the stateless native bridge to the given library.
+    explicit Client(const Library& library) {
+        detail::set_stateless_library(library);
+    }
 };
 
 } // namespace osbtk::osb_client

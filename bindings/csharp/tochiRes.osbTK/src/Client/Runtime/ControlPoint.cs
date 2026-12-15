@@ -9,28 +9,14 @@ using ControlPointBase = global::tochiRes.osbTK.Client.Base.Runtime.ControlPoint
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `ControlPoint` client.
+/// The abstract stateless OsbClient `ControlPoint` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class ControlPoint : ControlPointBase, IDisposable
+public abstract class ControlPoint : ControlPointBase
 {
-    /// <summary>
-    /// Creates a new `ControlPoint` client.
-    /// </summary>
-    public ControlPoint(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private ControlPoint(ClientLease lease)
-        : base(new ControlPointAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `ControlPoint` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is ControlPoint;
-
-
+    /// <summary>The generated `ControlPoint` API client bound to the stateless native bridge.</summary>
+    protected static new ControlPointAPI Api =>
+        new ControlPointAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

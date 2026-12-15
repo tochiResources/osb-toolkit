@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { ColorAPI } from '../../api/ColorAPI';
 import { Color as ColorBase } from '../base/core/Color';
 
 /**
- * The osbClient `Color` client.
+ * The abstract stateless osbClient `Color` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Color extends ColorBase implements Disposable {
-    /**
-     * Creates a new `Color` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new ColorAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Color extends ColorBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Color` instance.
-     */
-    static instanceOf(value: unknown): value is Color {
-        return value instanceof Color;
+    /** The generated `Color` API client bound to the stateless native bridge. */
+    protected static get api(): ColorAPI {
+        return new ColorAPI(this.configuration);
     }
 }

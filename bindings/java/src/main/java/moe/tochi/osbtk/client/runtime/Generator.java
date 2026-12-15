@@ -8,25 +8,25 @@ import moe.tochi.osbtk.api.GeneratorAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Generator` client.
+ * The OsbClient `Generator` client. This is the only runtime client initialized explicitly. Remember to call `close()` after use to release its native runtime.
  */
 public class Generator extends moe.tochi.osbtk.client.base.runtime.Generator implements AutoCloseable {
     /**
-     * Creates a new `Generator` client bound to a live native runtime.
+     * Creates a new `Generator` client bound to a live native runtime. Remember to close or dispose this generator after use when you initialize it explicitly.
      */
     public Generator() {
         this(ClientSessions.runtime(null, 640.0, 480.0));
     }
 
     /**
-     * Creates a new `Generator` client with the given storyboard resolution.
+     * Creates a new `Generator` client with the given storyboard resolution. Remember to close or dispose this generator after use when you initialize it explicitly.
      */
     public Generator(double width, double height) {
         this(ClientSessions.runtime(null, width, height));
     }
 
     /**
-     * Creates a new `Generator` client using the given API client.
+     * Creates a new `Generator` client using the given API client. Remember to close or dispose this generator after use when you initialize it explicitly.
      */
     public Generator(ApiClient apiClient) {
         this(ClientSessions.runtime(apiClient, 640.0, 480.0));
@@ -55,7 +55,7 @@ public class Generator extends moe.tochi.osbtk.client.base.runtime.Generator imp
      */
     @Override
     protected Layer createLayerClient(int handle) {
-        return new Layer(clientConfiguration, handle);
+        return Layer.createClient(clientConfiguration, handle);
     }
 
     /**
@@ -66,7 +66,7 @@ public class Generator extends moe.tochi.osbtk.client.base.runtime.Generator imp
      */
     @Override
     protected Group createGroupClient(int handle) {
-        return new Group(clientConfiguration, handle);
+        return Group.createClient(clientConfiguration, handle);
     }
 
     /**
@@ -78,7 +78,16 @@ public class Generator extends moe.tochi.osbtk.client.base.runtime.Generator imp
      */
     @Override
     protected Sprite createSpriteClient(int layer, int sprite) {
-        return new Sprite(clientConfiguration, layer, sprite);
+        return Sprite.createClient(clientConfiguration, layer, sprite);
+    }
+
+    /**
+     * Creates an audio client sharing this generator's runtime bridge.
+     *
+     * @return the bound audio client
+     */
+    public Audio createAudio() {
+        return Audio.createClient(clientConfiguration);
     }
 
     /**
@@ -89,7 +98,7 @@ public class Generator extends moe.tochi.osbtk.client.base.runtime.Generator imp
      * @return the public sprite client
      */
     public Sprite sprite(int layer, int sprite) {
-        return new Sprite(clientConfiguration, layer, sprite);
+        return Sprite.createClient(clientConfiguration, layer, sprite);
     }
 
 }

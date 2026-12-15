@@ -21,7 +21,7 @@ public static class Procedural
                 "Procedural.generate",
                 () =>
                 {
-                    osb.ImageGen.RenderShapes(
+                    tochiRes.osbTK.Client.Libraries.ImageGen.RenderShapes(
                         new RenderShapesOptions
                         {
                             Width = 32,
@@ -44,7 +44,7 @@ public static class Procedural
                             ],
                         }
                     );
-                    return osb.Procedural.Generate(
+                    return tochiRes.osbTK.Client.Libraries.Procedural.Generate(
                         new SpriteGenerateOptions
                         {
                             Anchor = [0.5, 0.5],

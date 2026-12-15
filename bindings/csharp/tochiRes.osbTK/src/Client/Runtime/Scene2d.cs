@@ -9,28 +9,14 @@ using Scene2dBase = global::tochiRes.osbTK.Client.Base.Runtime.Scene2d;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Scene2d` client.
+/// The abstract stateless OsbClient `Scene2d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Scene2d : Scene2dBase, IDisposable
+public abstract class Scene2d : Scene2dBase
 {
-    /// <summary>
-    /// Creates a new `Scene2d` client.
-    /// </summary>
-    public Scene2d(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Scene2d(ClientLease lease)
-        : base(new Scene2dAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Scene2d` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Scene2d;
-
-
+    /// <summary>The generated `Scene2d` API client bound to the stateless native bridge.</summary>
+    protected static new Scene2dAPI Api =>
+        new Scene2dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.world_api import WorldAPI
 from ....models.active_item_result import ActiveItemResult
 from ....models.bake_options_input import BakeOptionsInput
@@ -24,53 +22,27 @@ from ....models.world_request import WorldRequest
 from ....models.world_space_input import WorldSpaceInput
 from ....models.world_space_result import WorldSpaceResult
 from ....models.world_time_request import WorldTimeRequest
-from ....client_support import Disposable
 from ...options import WorldAddCameraOptions, WorldAddSceneOptions, WorldAddTimelineOptions, WorldCreateOptions, WorldDistanceOptions, WorldGenerateOptions, WorldOptions, WorldTimeOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class World(Disposable, ABC):
-    """The osb_client `World` abstract base client."""
+class World:
+    """The stateless osb_client `World` base client."""
 
-    def __init__(self, api: WorldAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `World` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "World":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> WorldAPI:
+        """Returns the generated `World` API bound to the stateless native bridge."""
+        return WorldAPI(cls._configuration())
 
     @overload
-    def active_camera(self, world: WorldInput) -> ActiveItemResult:
+    @classmethod
+    def active_camera(cls, world: WorldInput) -> ActiveItemResult:
         """Select the active world camera: the active-command camera with the largest index.
 
         Args:
@@ -82,7 +54,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def active_camera(self, world: WorldInput, time: Optional[float]) -> ActiveItemResult:
+    @classmethod
+    def active_camera(cls, world: WorldInput, time: Optional[float]) -> ActiveItemResult:
         """Select the active world camera: the active-command camera with the largest index.
 
         Args:
@@ -95,7 +68,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def active_camera(self, options: WorldTimeOptions) -> ActiveItemResult:
+    @classmethod
+    def active_camera(cls, options: WorldTimeOptions) -> ActiveItemResult:
         """Select the active world camera: the active-command camera with the largest index.
 
         Args:
@@ -106,17 +80,19 @@ class World(Disposable, ABC):
         """
         ...
 
-    def active_camera(self, *args: object, **kwargs: object) -> ActiveItemResult:
+    @classmethod
+    def active_camera(cls, *args: object, **kwargs: object) -> ActiveItemResult:
         """Select the active world camera: the active-command camera with the largest index.
 
         Returns:
             The active world camera selection
         """
         options = args[0] if args and isinstance(args[0], WorldTimeOptions) else WorldTimeOptions(*args, **kwargs)
-        return self._api.active_camera(WorldTimeRequest(**to_kwargs(options)))
+        return cls._api().active_camera(WorldTimeRequest(**to_kwargs(options)))
 
     @overload
-    def active_scene(self, world: WorldInput) -> ActiveItemResult:
+    @classmethod
+    def active_scene(cls, world: WorldInput) -> ActiveItemResult:
         """Select the active world scene: the active-command scene with the largest index.
 
         Args:
@@ -128,7 +104,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def active_scene(self, world: WorldInput, time: Optional[float]) -> ActiveItemResult:
+    @classmethod
+    def active_scene(cls, world: WorldInput, time: Optional[float]) -> ActiveItemResult:
         """Select the active world scene: the active-command scene with the largest index.
 
         Args:
@@ -141,7 +118,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def active_scene(self, options: WorldTimeOptions) -> ActiveItemResult:
+    @classmethod
+    def active_scene(cls, options: WorldTimeOptions) -> ActiveItemResult:
         """Select the active world scene: the active-command scene with the largest index.
 
         Args:
@@ -152,17 +130,19 @@ class World(Disposable, ABC):
         """
         ...
 
-    def active_scene(self, *args: object, **kwargs: object) -> ActiveItemResult:
+    @classmethod
+    def active_scene(cls, *args: object, **kwargs: object) -> ActiveItemResult:
         """Select the active world scene: the active-command scene with the largest index.
 
         Returns:
             The active world scene selection
         """
         options = args[0] if args and isinstance(args[0], WorldTimeOptions) else WorldTimeOptions(*args, **kwargs)
-        return self._api.active_scene(WorldTimeRequest(**to_kwargs(options)))
+        return cls._api().active_scene(WorldTimeRequest(**to_kwargs(options)))
 
     @overload
-    def active_timeline(self, world: WorldInput) -> ActiveItemResult:
+    @classmethod
+    def active_timeline(cls, world: WorldInput) -> ActiveItemResult:
         """Select the active world timeline: the active-command timeline with the largest index.
 
         Args:
@@ -174,7 +154,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def active_timeline(self, world: WorldInput, time: Optional[float]) -> ActiveItemResult:
+    @classmethod
+    def active_timeline(cls, world: WorldInput, time: Optional[float]) -> ActiveItemResult:
         """Select the active world timeline: the active-command timeline with the largest index.
 
         Args:
@@ -187,7 +168,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def active_timeline(self, options: WorldTimeOptions) -> ActiveItemResult:
+    @classmethod
+    def active_timeline(cls, options: WorldTimeOptions) -> ActiveItemResult:
         """Select the active world timeline: the active-command timeline with the largest index.
 
         Args:
@@ -198,17 +180,19 @@ class World(Disposable, ABC):
         """
         ...
 
-    def active_timeline(self, *args: object, **kwargs: object) -> ActiveItemResult:
+    @classmethod
+    def active_timeline(cls, *args: object, **kwargs: object) -> ActiveItemResult:
         """Select the active world timeline: the active-command timeline with the largest index.
 
         Returns:
             The active world timeline selection
         """
         options = args[0] if args and isinstance(args[0], WorldTimeOptions) else WorldTimeOptions(*args, **kwargs)
-        return self._api.active_timeline(WorldTimeRequest(**to_kwargs(options)))
+        return cls._api().active_timeline(WorldTimeRequest(**to_kwargs(options)))
 
     @overload
-    def add_camera(self, camera: SceneCameraValue, world: WorldInput) -> WorldInput:
+    @classmethod
+    def add_camera(cls, camera: SceneCameraValue, world: WorldInput) -> WorldInput:
         """Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
 
         Args:
@@ -221,7 +205,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def add_camera(self, options: WorldAddCameraOptions) -> WorldInput:
+    @classmethod
+    def add_camera(cls, options: WorldAddCameraOptions) -> WorldInput:
         """Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
 
         Args:
@@ -232,17 +217,19 @@ class World(Disposable, ABC):
         """
         ...
 
-    def add_camera(self, *args: object, **kwargs: object) -> WorldInput:
+    @classmethod
+    def add_camera(cls, *args: object, **kwargs: object) -> WorldInput:
         """Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
 
         Returns:
             The world with the camera added
         """
         options = args[0] if args and isinstance(args[0], WorldAddCameraOptions) else WorldAddCameraOptions(*args, **kwargs)
-        return self._api.add_camera(WorldAddCameraRequest(**to_kwargs(options)))
+        return cls._api().add_camera(WorldAddCameraRequest(**to_kwargs(options)))
 
     @overload
-    def add_scene(self, scene: SceneInput, world: WorldInput) -> WorldInput:
+    @classmethod
+    def add_scene(cls, scene: SceneInput, world: WorldInput) -> WorldInput:
         """Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
 
         Args:
@@ -255,7 +242,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def add_scene(self, options: WorldAddSceneOptions) -> WorldInput:
+    @classmethod
+    def add_scene(cls, options: WorldAddSceneOptions) -> WorldInput:
         """Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
 
         Args:
@@ -266,17 +254,19 @@ class World(Disposable, ABC):
         """
         ...
 
-    def add_scene(self, *args: object, **kwargs: object) -> WorldInput:
+    @classmethod
+    def add_scene(cls, *args: object, **kwargs: object) -> WorldInput:
         """Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
 
         Returns:
             The world with the scene added
         """
         options = args[0] if args and isinstance(args[0], WorldAddSceneOptions) else WorldAddSceneOptions(*args, **kwargs)
-        return self._api.add_scene(WorldAddSceneRequest(**to_kwargs(options)))
+        return cls._api().add_scene(WorldAddSceneRequest(**to_kwargs(options)))
 
     @overload
-    def add_timeline(self, timeline: TimelineContextInput, world: WorldInput) -> WorldInput:
+    @classmethod
+    def add_timeline(cls, timeline: TimelineContextInput, world: WorldInput) -> WorldInput:
         """Add a timeline context to a world; timelines may only belong to worlds and scenes.
 
         Args:
@@ -289,7 +279,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def add_timeline(self, options: WorldAddTimelineOptions) -> WorldInput:
+    @classmethod
+    def add_timeline(cls, options: WorldAddTimelineOptions) -> WorldInput:
         """Add a timeline context to a world; timelines may only belong to worlds and scenes.
 
         Args:
@@ -300,17 +291,19 @@ class World(Disposable, ABC):
         """
         ...
 
-    def add_timeline(self, *args: object, **kwargs: object) -> WorldInput:
+    @classmethod
+    def add_timeline(cls, *args: object, **kwargs: object) -> WorldInput:
         """Add a timeline context to a world; timelines may only belong to worlds and scenes.
 
         Returns:
             The world with the timeline added
         """
         options = args[0] if args and isinstance(args[0], WorldAddTimelineOptions) else WorldAddTimelineOptions(*args, **kwargs)
-        return self._api.add_timeline(WorldAddTimelineRequest(**to_kwargs(options)))
+        return cls._api().add_timeline(WorldAddTimelineRequest(**to_kwargs(options)))
 
     @overload
-    def create(self) -> WorldInput:
+    @classmethod
+    def create(cls) -> WorldInput:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Returns:
@@ -319,7 +312,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def create(self, kind: Optional[SceneKind]) -> WorldInput:
+    @classmethod
+    def create(cls, kind: Optional[SceneKind]) -> WorldInput:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Args:
@@ -331,7 +325,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def create(self, kind: Optional[SceneKind], name: Optional[str]) -> WorldInput:
+    @classmethod
+    def create(cls, kind: Optional[SceneKind], name: Optional[str]) -> WorldInput:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Args:
@@ -344,7 +339,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def create(self, kind: Optional[SceneKind], name: Optional[str], space: Optional[WorldSpaceInput]) -> WorldInput:
+    @classmethod
+    def create(cls, kind: Optional[SceneKind], name: Optional[str], space: Optional[WorldSpaceInput]) -> WorldInput:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Args:
@@ -358,7 +354,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def create(self, options: WorldCreateOptions) -> WorldInput:
+    @classmethod
+    def create(cls, options: WorldCreateOptions) -> WorldInput:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Args:
@@ -369,17 +366,19 @@ class World(Disposable, ABC):
         """
         ...
 
-    def create(self, *args: object, **kwargs: object) -> WorldInput:
+    @classmethod
+    def create(cls, *args: object, **kwargs: object) -> WorldInput:
         """Create an empty world value with its default 10x-50x scene-space configuration.
 
         Returns:
             The new world value
         """
         options = args[0] if args and isinstance(args[0], WorldCreateOptions) else WorldCreateOptions(*args, **kwargs)
-        return self._api.create(WorldCreateRequest(**to_kwargs(options)))
+        return cls._api().create(WorldCreateRequest(**to_kwargs(options)))
 
     @overload
-    def dof_at(self, distance: float, world: WorldInput) -> WorldDofResult:
+    @classmethod
+    def dof_at(cls, distance: float, world: WorldInput) -> WorldDofResult:
         """Sample world-space depth-of-field opacity and blur for a camera distance.
 
         Args:
@@ -392,7 +391,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def dof_at(self, options: WorldDistanceOptions) -> WorldDofResult:
+    @classmethod
+    def dof_at(cls, options: WorldDistanceOptions) -> WorldDofResult:
         """Sample world-space depth-of-field opacity and blur for a camera distance.
 
         Args:
@@ -403,17 +403,19 @@ class World(Disposable, ABC):
         """
         ...
 
-    def dof_at(self, *args: object, **kwargs: object) -> WorldDofResult:
+    @classmethod
+    def dof_at(cls, *args: object, **kwargs: object) -> WorldDofResult:
         """Sample world-space depth-of-field opacity and blur for a camera distance.
 
         Returns:
             The world-space DOF sample
         """
         options = args[0] if args and isinstance(args[0], WorldDistanceOptions) else WorldDistanceOptions(*args, **kwargs)
-        return self._api.dof_at(WorldDistanceRequest(**to_kwargs(options)))
+        return cls._api().dof_at(WorldDistanceRequest(**to_kwargs(options)))
 
     @overload
-    def generate(self, world: WorldInput) -> Storyboard:
+    @classmethod
+    def generate(cls, world: WorldInput) -> Storyboard:
         """Bake a world's active scenes and cameras through its world space into a storyboard model.
 
         Args:
@@ -425,7 +427,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def generate(self, world: WorldInput, options: Optional[BakeOptionsInput]) -> Storyboard:
+    @classmethod
+    def generate(cls, world: WorldInput, options: Optional[BakeOptionsInput]) -> Storyboard:
         """Bake a world's active scenes and cameras through its world space into a storyboard model.
 
         Args:
@@ -438,7 +441,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def generate(self, options: WorldGenerateOptions) -> Storyboard:
+    @classmethod
+    def generate(cls, options: WorldGenerateOptions) -> Storyboard:
         """Bake a world's active scenes and cameras through its world space into a storyboard model.
 
         Args:
@@ -449,17 +453,19 @@ class World(Disposable, ABC):
         """
         ...
 
-    def generate(self, *args: object, **kwargs: object) -> Storyboard:
+    @classmethod
+    def generate(cls, *args: object, **kwargs: object) -> Storyboard:
         """Bake a world's active scenes and cameras through its world space into a storyboard model.
 
         Returns:
             The baked storyboard model
         """
         options = args[0] if args and isinstance(args[0], WorldGenerateOptions) else WorldGenerateOptions(*args, **kwargs)
-        return self._api.generate(WorldGenerateRequest(**to_kwargs(options)))
+        return cls._api().generate(WorldGenerateRequest(**to_kwargs(options)))
 
     @overload
-    def lod_at(self, distance: float, world: WorldInput) -> LodSampleResult:
+    @classmethod
+    def lod_at(cls, distance: float, world: WorldInput) -> LodSampleResult:
         """Select the world-space LOD level for a distance in world units.
 
         Args:
@@ -472,7 +478,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def lod_at(self, options: WorldDistanceOptions) -> LodSampleResult:
+    @classmethod
+    def lod_at(cls, options: WorldDistanceOptions) -> LodSampleResult:
         """Select the world-space LOD level for a distance in world units.
 
         Args:
@@ -483,17 +490,19 @@ class World(Disposable, ABC):
         """
         ...
 
-    def lod_at(self, *args: object, **kwargs: object) -> LodSampleResult:
+    @classmethod
+    def lod_at(cls, *args: object, **kwargs: object) -> LodSampleResult:
         """Select the world-space LOD level for a distance in world units.
 
         Returns:
             The selected LOD level and detail scale
         """
         options = args[0] if args and isinstance(args[0], WorldDistanceOptions) else WorldDistanceOptions(*args, **kwargs)
-        return self._api.lod_at(WorldDistanceRequest(**to_kwargs(options)))
+        return cls._api().lod_at(WorldDistanceRequest(**to_kwargs(options)))
 
     @overload
-    def space(self, world: WorldInput) -> WorldSpaceResult:
+    @classmethod
+    def space(cls, world: WorldInput) -> WorldSpaceResult:
         """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
 
         Args:
@@ -505,7 +514,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def space(self, options: WorldOptions) -> WorldSpaceResult:
+    @classmethod
+    def space(cls, options: WorldOptions) -> WorldSpaceResult:
         """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
 
         Args:
@@ -516,17 +526,19 @@ class World(Disposable, ABC):
         """
         ...
 
-    def space(self, *args: object, **kwargs: object) -> WorldSpaceResult:
+    @classmethod
+    def space(cls, *args: object, **kwargs: object) -> WorldSpaceResult:
         """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
 
         Returns:
             The resolved world space
         """
         options = args[0] if args and isinstance(args[0], WorldOptions) else WorldOptions(*args, **kwargs)
-        return self._api.space(WorldRequest(**to_kwargs(options)))
+        return cls._api().space(WorldRequest(**to_kwargs(options)))
 
     @overload
-    def time_range(self, world: WorldInput) -> TimeRangeResult:
+    @classmethod
+    def time_range(cls, world: WorldInput) -> TimeRangeResult:
         """Return the keyframed time span across a world's scenes, cameras and timelines.
 
         Args:
@@ -538,7 +550,8 @@ class World(Disposable, ABC):
         ...
 
     @overload
-    def time_range(self, options: WorldOptions) -> TimeRangeResult:
+    @classmethod
+    def time_range(cls, options: WorldOptions) -> TimeRangeResult:
         """Return the keyframed time span across a world's scenes, cameras and timelines.
 
         Args:
@@ -549,11 +562,12 @@ class World(Disposable, ABC):
         """
         ...
 
-    def time_range(self, *args: object, **kwargs: object) -> TimeRangeResult:
+    @classmethod
+    def time_range(cls, *args: object, **kwargs: object) -> TimeRangeResult:
         """Return the keyframed time span across a world's scenes, cameras and timelines.
 
         Returns:
             The world's keyframed span
         """
         options = args[0] if args and isinstance(args[0], WorldOptions) else WorldOptions(*args, **kwargs)
-        return self._api.time_range(WorldRequest(**to_kwargs(options)))
+        return cls._api().time_range(WorldRequest(**to_kwargs(options)))

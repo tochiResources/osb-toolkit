@@ -85,13 +85,11 @@ public final class Helpers {
                                         "scene3d.orbit",
                                         Map.of("radius", 10.0, "count", 5)));
 
-        var helperClient =
-                new moe.tochi.osbtk.client.runtime.Helpers(
-                        Examples.statelessClient());
+
         Map<String, Object> helperService =
                 Examples.map(
                         "call",
-                                helperClient.call(
+                                moe.tochi.osbtk.client.runtime.Helpers.call(
                                         "easing.stretchEasing",
                                         Map.of(
                                                 "easing",
@@ -103,11 +101,11 @@ public final class Helpers {
                                                 "to",
                                                 100.0)),
                         "commands",
-                                helperClient.commands(
+                                moe.tochi.osbtk.client.runtime.Helpers.commands(
                                         "command.shiftCommands",
                                         Map.of("commands", commands, "delta", 50.0)),
                         "keyframes",
-                                helperClient.keyframes(
+                                moe.tochi.osbtk.client.runtime.Helpers.keyframes(
                                         "keyframe.scaleKeyframes",
                                         Map.of("channel", channel, "factor", 2.0)));
 

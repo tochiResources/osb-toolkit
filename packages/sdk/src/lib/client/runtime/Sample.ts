@@ -1,23 +1,20 @@
 import type { Configuration } from '../../runtime';
 import {
     registerClientLifecycle,
-    resolveRuntimeConfiguration,
     type Disposable,
 } from '../../bridge';
 import { SampleAPI } from '../../api/SampleAPI';
 import { Sample as SampleBase } from '../base/runtime/Sample';
 
 /**
- * The osbClient `Sample` client.
+ * The abstract osbClient `Sample` client.
+ *
+ * Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
  */
-export class Sample extends SampleBase implements Disposable {
-    /**
-     * Creates a new `Sample` client.
-     */
-    constructor(configuration?: Configuration, layer = 0, sample = 0) {
-        const resolved = resolveRuntimeConfiguration(configuration);
-        super(resolved.configuration, new SampleAPI(resolved.configuration), layer, sample);
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Sample extends SampleBase implements Disposable {
+    protected constructor(configuration: Configuration, layer = 0, sample = 0) {
+        super(configuration, new SampleAPI(configuration), layer, sample);
+        registerClientLifecycle(this, () => {});
     }
 
     /**
@@ -28,6 +25,14 @@ export class Sample extends SampleBase implements Disposable {
     }
 
     protected createSampleClient(layer: number, sample: number): Sample {
-        return new Sample(this.configuration, layer, sample);
+        return new SampleImpl(this.configuration, layer, sample);
+    }
+}
+
+/** Internal concrete `Sample` implementation returned by the superset factories. */
+export class SampleImpl extends Sample {
+    /** Creates the concrete `Sample` implementation sharing the parent runtime configuration. */
+    constructor(configuration: Configuration, layer = 0, sample = 0) {
+        super(configuration, layer, sample);
     }
 }

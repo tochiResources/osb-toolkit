@@ -24,7 +24,7 @@ int main() {
             fill.a = 255;
             shape.fill = fill;
             render.shapes.push_back(shape);
-            client.image_gen.render_shapes(render);
+            osbtk::osb_client::ImageGen::render_shapes(render);
 
             // The generated C++ option struct stores `projection` as a string;
             // use the raw bridge request so the tagged JSON object is preserved.

@@ -9,23 +9,18 @@ using AudioBase = global::tochiRes.osbTK.Client.Base.Runtime.Audio;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Audio` client.
+/// The abstract OsbClient `Audio` client. Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
 /// </summary>
-public class Audio : AudioBase, IDisposable
+public abstract class Audio : AudioBase, IDisposable
 {
-    /// <summary>
-    /// Creates a new `Audio` client.
-    /// </summary>
-    public Audio(Configuration configuration = null)
-        : this(ClientSessions.Runtime(configuration))
-    {
-    }
-
     private Audio(ClientLease lease)
         : base(new AudioAPI(lease.Transport, lease.Transport, lease.Configuration))
     {
         InitializeClient(lease.Configuration, lease);
     }
+
+    internal static Audio CreateClient(Configuration configuration = null) =>
+        new AudioImpl(ClientSessions.Runtime(configuration));
 
     /// <summary>
     /// Returns whether `value` is a `Audio` instance.
@@ -33,4 +28,12 @@ public class Audio : AudioBase, IDisposable
     public static bool InstanceOf(object value) => value is Audio;
 
 
+
+    private sealed class AudioImpl : Audio
+    {
+        internal AudioImpl(ClientLease lease)
+            : base(lease)
+        {
+        }
+    }
 }

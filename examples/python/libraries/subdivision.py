@@ -24,7 +24,7 @@ def main() -> None:
     projection = SpriteProjectionInput.from_json(
         json.dumps({"mode": "grid", "slicesX": 2, "slicesY": 2})
     )
-    subdivision = Subdivision(STATELESS)
+    subdivision = Subdivision
     subdivided = attempt(
         "Subdivision.sprite",
         lambda: subdivision.sprite(

@@ -24,7 +24,7 @@ def main() -> None:
     orientation_input = SpriteOrientationInput.from_json(
         json.dumps({"mode": "legacy", "axis": "unitX"})
     )
-    orientation = Orientation(STATELESS)
+    orientation = Orientation
     resolved = orientation.resolve(
         OrientationResolveOptions(
             orientation=orientation_input,

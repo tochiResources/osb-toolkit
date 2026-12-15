@@ -48,7 +48,7 @@ def fade_command(
 
 
 def main() -> None:
-    command_client = CommandClient(STATELESS)
+    command_client = CommandClient
     commands = [
         fade_command(0, 100, 0, 1),
         fade_command(200, 300, 1, 0),

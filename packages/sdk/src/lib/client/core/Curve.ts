@@ -1,29 +1,28 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { CurveAPI } from '../../api/CurveAPI';
 import { Curve as CurveBase } from '../base/core/Curve';
 
 /**
- * The osbClient `Curve` client.
+ * The abstract stateless osbClient `Curve` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Curve extends CurveBase implements Disposable {
-    /**
-     * Creates a new `Curve` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new CurveAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Curve extends CurveBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
+    }
+
+    /** The generated `Curve` API client bound to the stateless native bridge. */
+    protected static get api(): CurveAPI {
+        return new CurveAPI(this.configuration);
     }
 
     /**
-     * Returns whether `value` is a `Curve` instance.
+     * Return the arc length of the curve.
+     *
+     * @returns The curve's arc length
      */
-    static instanceOf(value: unknown): value is Curve {
-        return value instanceof Curve;
-    }
+    static readonly length: typeof CurveBase.length = CurveBase.length;
 }

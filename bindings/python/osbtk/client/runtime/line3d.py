@@ -1,28 +1,26 @@
 from __future__ import annotations
 
 from ...api.line3d_api import Line3dAPI
-from ...api_client import ApiClient
 from ...client_support import ClientSessions
-from typing import Any, Optional
+from abc import ABC, abstractmethod
+from typing import Any
 from .._base.runtime.line3d import Line3d as Line3dBase
 
 
-class Line3d(Line3dBase):
-    """The osb_client `Line3d` client."""
+class Line3d(Line3dBase, ABC):
+    """The abstract stateless osb_client `Line3d` client. Call its class methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated."""
 
-    def __init__(self, api_client: Optional[ApiClient] = None) -> None:
-        """Creates a new `Line3d` client."""
-        lease = ClientSessions.stateless(api_client)
-        super().__init__(Line3dAPI(lease.api_client))
-        self._configuration = lease.api_client
-        self._client_lease = lease
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the shared stateless native bridge configuration."""
+        return ClientSessions.stateless_configuration()
 
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
-        return "Line3d"
+    @classmethod
+    def _api(cls) -> Line3dAPI:
+        """Returns the generated `Line3d` API client bound to the stateless bridge."""
+        return Line3dAPI(cls._configuration())
 
     @staticmethod
-    def instance_of(value: object) -> bool:
-        """Whether `value` is a `Line3d` client."""
-        return isinstance(value, Line3d)
-
+    @abstractmethod
+    def _stateless_client_marker() -> None:
+        """Marks this static stateless client as abstract so it cannot be initialized."""

@@ -2,40 +2,17 @@ package core
 
 import (
 	"context"
-	"net/http"
-	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	"net/http"
 )
 
-// colorBase is the abstract generated base client for Color.
-type colorBase struct {
-	api *osbtk.ColorService
-	session     *osbtk.ClientSession
-	ownsSession bool
-	closed      bool
-}
+// colorBase is the stateless generated base client for Color.
+type colorBase struct{}
 
-func newColorBase(api *osbtk.ColorService, session *osbtk.ClientSession, owns bool) *colorBase {
-	return &colorBase{api: api, session: session, ownsSession: owns}
-}
-
-// Close releases this client's native bridge if it owns one.
-func (c *colorBase) Close() {
-	if c.closed {
-		return
-	}
-	c.closed = true
-	if c.ownsSession && c.session != nil {
-		c.session.Close()
-	}
-}
-
-// Closed reports whether this client has been closed.
-func (c *colorBase) Closed() bool {
-	if c.closed {
-		return true
-	}
-	return c.session != nil && c.session.Closed()
+// api returns the generated Color service bound to the shared stateless native bridge.
+func (c colorBase) api() *osbtk.ColorService {
+	return osbtk.StatelessAPI().ColorAPI
 }
 
 // AdjustHue: Rotate a color's HSL hue by the given angle in degrees.
@@ -44,9 +21,9 @@ func (c *colorBase) Closed() bool {
 // options: Rotate a color's HSL hue by the given angle in degrees.
 //
 // returns: The color with its HSL hue rotated
-func (c *colorBase) AdjustHue(ctx context.Context, options osbClient.ColorAdjustHueOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) AdjustHue(ctx context.Context, options osbClient.ColorAdjustHueOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorAdjustHueRequest(options.Color, options.Degrees)
-	value, resp, err := c.api.AdjustHue(ctx).ColorAdjustHueRequest(*body).Execute()
+	value, resp, err := c.api().AdjustHue(ctx).ColorAdjustHueRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -60,7 +37,7 @@ func (c *colorBase) AdjustHue(ctx context.Context, options osbClient.ColorAdjust
 // options: Apply a named color operation to a single color.
 //
 // returns: The color after applying the named operation
-func (c *colorBase) Apply(ctx context.Context, options osbClient.ColorApplyOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Apply(ctx context.Context, options osbClient.ColorApplyOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorApplyRequest(options.Color, options.Op)
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -86,7 +63,7 @@ func (c *colorBase) Apply(ctx context.Context, options osbClient.ColorApplyOptio
 	if options.Weight != nil {
 		body.SetWeight(*options.Weight)
 	}
-	value, resp, err := c.api.Apply(ctx).ColorApplyRequest(*body).Execute()
+	value, resp, err := c.api().Apply(ctx).ColorApplyRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -100,7 +77,7 @@ func (c *colorBase) Apply(ctx context.Context, options osbClient.ColorApplyOptio
 // options: Apply a named color operation to every keyframe in a color channel.
 //
 // returns: The color channel after applying the named operation to every keyframe
-func (c *colorBase) ApplyChannel(ctx context.Context, options osbClient.ColorApplyChannelOptions) (*osbtk.Channel2d, *http.Response, error) {
+func (c colorBase) ApplyChannel(ctx context.Context, options osbClient.ColorApplyChannelOptions) (*osbtk.Channel2d, *http.Response, error) {
 	body := osbtk.NewColorApplyChannelRequest(options.Channel, options.Op)
 	if options.Alpha != nil {
 		body.SetAlpha(*options.Alpha)
@@ -126,7 +103,7 @@ func (c *colorBase) ApplyChannel(ctx context.Context, options osbClient.ColorApp
 	if options.Weight != nil {
 		body.SetWeight(*options.Weight)
 	}
-	value, resp, err := c.api.ApplyChannel(ctx).ColorApplyChannelRequest(*body).Execute()
+	value, resp, err := c.api().ApplyChannel(ctx).ColorApplyChannelRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -140,12 +117,12 @@ func (c *colorBase) ApplyChannel(ctx context.Context, options osbClient.ColorApp
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
 // returns: The color, color channel, or component tuple returned by the invoked color helper
-func (c *colorBase) Call(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
+func (c colorBase) Call(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
 		body.SetInput(options.Input)
 	}
-	value, resp, err := c.api.Call(ctx).HelperRequest(*body).Execute()
+	value, resp, err := c.api().Call(ctx).HelperRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -158,9 +135,9 @@ func (c *colorBase) Call(ctx context.Context, options osbClient.HelperOptions) (
 // options: Return the color with its HSL hue rotated by 180 degrees.
 //
 // returns: The complementary color, 180 degrees around the hue wheel
-func (c *colorBase) Complement(ctx context.Context, options osbClient.ColorComplementOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Complement(ctx context.Context, options osbClient.ColorComplementOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorComplementRequest(options.Color)
-	value, resp, err := c.api.Complement(ctx).ColorComplementRequest(*body).Execute()
+	value, resp, err := c.api().Complement(ctx).ColorComplementRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -174,9 +151,9 @@ func (c *colorBase) Complement(ctx context.Context, options osbClient.ColorCompl
 // options: Reduce a color's HSL lightness by the given amount.
 //
 // returns: The color with its HSL lightness reduced
-func (c *colorBase) Darken(ctx context.Context, options osbClient.ColorDarkenOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Darken(ctx context.Context, options osbClient.ColorDarkenOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorDarkenRequest(options.Amount, options.Color)
-	value, resp, err := c.api.Darken(ctx).ColorDarkenRequest(*body).Execute()
+	value, resp, err := c.api().Darken(ctx).ColorDarkenRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -190,9 +167,9 @@ func (c *colorBase) Darken(ctx context.Context, options osbClient.ColorDarkenOpt
 // options: Reduce a color's HSL saturation by the given amount.
 //
 // returns: The color with its HSL saturation reduced
-func (c *colorBase) Desaturate(ctx context.Context, options osbClient.ColorDesaturateOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Desaturate(ctx context.Context, options osbClient.ColorDesaturateOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorDesaturateRequest(options.Amount, options.Color)
-	value, resp, err := c.api.Desaturate(ctx).ColorDesaturateRequest(*body).Execute()
+	value, resp, err := c.api().Desaturate(ctx).ColorDesaturateRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -206,9 +183,9 @@ func (c *colorBase) Desaturate(ctx context.Context, options osbClient.ColorDesat
 // options: Set a color's alpha channel to the given alpha value.
 //
 // returns: The color with alpha set to the requested value
-func (c *colorBase) Fade(ctx context.Context, options osbClient.ColorFadeOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Fade(ctx context.Context, options osbClient.ColorFadeOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorFadeRequest(options.Alpha, options.Color)
-	value, resp, err := c.api.Fade(ctx).ColorFadeRequest(*body).Execute()
+	value, resp, err := c.api().Fade(ctx).ColorFadeRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -222,9 +199,9 @@ func (c *colorBase) Fade(ctx context.Context, options osbClient.ColorFadeOptions
 // options: Raise a color's alpha channel by the given amount.
 //
 // returns: The color with raised alpha
-func (c *colorBase) FadeIn(ctx context.Context, options osbClient.ColorFadeInOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) FadeIn(ctx context.Context, options osbClient.ColorFadeInOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorFadeInRequest(options.Amount, options.Color)
-	value, resp, err := c.api.FadeIn(ctx).ColorFadeInRequest(*body).Execute()
+	value, resp, err := c.api().FadeIn(ctx).ColorFadeInRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -238,9 +215,9 @@ func (c *colorBase) FadeIn(ctx context.Context, options osbClient.ColorFadeInOpt
 // options: Lower a color's alpha channel by the given amount.
 //
 // returns: The color with lowered alpha
-func (c *colorBase) FadeOut(ctx context.Context, options osbClient.ColorFadeOutOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) FadeOut(ctx context.Context, options osbClient.ColorFadeOutOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorFadeOutRequest(options.Amount, options.Color)
-	value, resp, err := c.api.FadeOut(ctx).ColorFadeOutRequest(*body).Execute()
+	value, resp, err := c.api().FadeOut(ctx).ColorFadeOutRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -254,12 +231,12 @@ func (c *colorBase) FadeOut(ctx context.Context, options osbClient.ColorFadeOutO
 // options: Convert an (x, y, z, w) tuple from the chosen color space back to a color.
 //
 // returns: The color converted from the requested color space
-func (c *colorBase) FromSpace(ctx context.Context, options osbClient.ColorFromSpaceOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) FromSpace(ctx context.Context, options osbClient.ColorFromSpaceOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorFromSpaceRequest(options.Value)
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
 	}
-	value, resp, err := c.api.FromSpace(ctx).ColorFromSpaceRequest(*body).Execute()
+	value, resp, err := c.api().FromSpace(ctx).ColorFromSpaceRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -273,7 +250,7 @@ func (c *colorBase) FromSpace(ctx context.Context, options osbClient.ColorFromSp
 // options: Sample a multi-stop gradient at a normalized time in the chosen color space.
 //
 // returns: The color sampled from the gradient at the requested time
-func (c *colorBase) Gradient(ctx context.Context, options osbClient.ColorGradientOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Gradient(ctx context.Context, options osbClient.ColorGradientOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorGradientRequest(options.Stops, options.T)
 	if options.Repeat != nil {
 		body.SetRepeat(*options.Repeat)
@@ -281,7 +258,7 @@ func (c *colorBase) Gradient(ctx context.Context, options osbClient.ColorGradien
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
 	}
-	value, resp, err := c.api.Gradient(ctx).ColorGradientRequest(*body).Execute()
+	value, resp, err := c.api().Gradient(ctx).ColorGradientRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -295,7 +272,7 @@ func (c *colorBase) Gradient(ctx context.Context, options osbClient.ColorGradien
 // options: Build a color keyframe channel by sampling a gradient across a time range.
 //
 // returns: The color channel sampled from the gradient over the requested range
-func (c *colorBase) GradientChannel(ctx context.Context, options osbClient.ColorGradientChannelOptions) (*osbtk.Channel2d, *http.Response, error) {
+func (c colorBase) GradientChannel(ctx context.Context, options osbClient.ColorGradientChannelOptions) (*osbtk.Channel2d, *http.Response, error) {
 	body := osbtk.NewColorGradientChannelRequest(options.Stops)
 	if options.Count != nil {
 		body.SetCount(*options.Count)
@@ -312,7 +289,7 @@ func (c *colorBase) GradientChannel(ctx context.Context, options osbClient.Color
 	if options.Start != nil {
 		body.SetStart(*options.Start)
 	}
-	value, resp, err := c.api.GradientChannel(ctx).ColorGradientChannelRequest(*body).Execute()
+	value, resp, err := c.api().GradientChannel(ctx).ColorGradientChannelRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -326,9 +303,9 @@ func (c *colorBase) GradientChannel(ctx context.Context, options osbClient.Color
 // options: Drop HSL saturation to zero while preserving lightness and alpha.
 //
 // returns: The color with HSL saturation removed
-func (c *colorBase) Grayscale(ctx context.Context, options osbClient.ColorGrayscaleOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Grayscale(ctx context.Context, options osbClient.ColorGrayscaleOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorGrayscaleRequest(options.Color)
-	value, resp, err := c.api.Grayscale(ctx).ColorGrayscaleRequest(*body).Execute()
+	value, resp, err := c.api().Grayscale(ctx).ColorGrayscaleRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -342,9 +319,9 @@ func (c *colorBase) Grayscale(ctx context.Context, options osbClient.ColorGraysc
 // options: Invert RGB channels while keeping alpha unchanged.
 //
 // returns: The color with RGB channels inverted
-func (c *colorBase) Invert(ctx context.Context, options osbClient.ColorInvertOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Invert(ctx context.Context, options osbClient.ColorInvertOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorInvertRequest(options.Color)
-	value, resp, err := c.api.Invert(ctx).ColorInvertRequest(*body).Execute()
+	value, resp, err := c.api().Invert(ctx).ColorInvertRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -358,9 +335,9 @@ func (c *colorBase) Invert(ctx context.Context, options osbClient.ColorInvertOpt
 // options: Raise a color's HSL lightness by the given amount.
 //
 // returns: The color with its HSL lightness raised
-func (c *colorBase) Lighten(ctx context.Context, options osbClient.ColorLightenOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Lighten(ctx context.Context, options osbClient.ColorLightenOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorLightenRequest(options.Amount, options.Color)
-	value, resp, err := c.api.Lighten(ctx).ColorLightenRequest(*body).Execute()
+	value, resp, err := c.api().Lighten(ctx).ColorLightenRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -374,7 +351,7 @@ func (c *colorBase) Lighten(ctx context.Context, options osbClient.ColorLightenO
 // options: Blend two colors using a weighted mix that accounts for alpha.
 //
 // returns: The blended color
-func (c *colorBase) Mix(ctx context.Context, options osbClient.ColorMixOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Mix(ctx context.Context, options osbClient.ColorMixOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorMixRequest(options.Color, options.Other)
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
@@ -382,7 +359,7 @@ func (c *colorBase) Mix(ctx context.Context, options osbClient.ColorMixOptions) 
 	if options.Weight != nil {
 		body.SetWeight(*options.Weight)
 	}
-	value, resp, err := c.api.Mix(ctx).ColorMixRequest(*body).Execute()
+	value, resp, err := c.api().Mix(ctx).ColorMixRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -396,12 +373,12 @@ func (c *colorBase) Mix(ctx context.Context, options osbClient.ColorMixOptions) 
 // options: Add a per-component (x, y, z, w) delta to a color in the chosen color space.
 //
 // returns: The color with the component delta applied
-func (c *colorBase) Offset(ctx context.Context, options osbClient.ColorOffsetOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Offset(ctx context.Context, options osbClient.ColorOffsetOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorOffsetRequest(options.Color, options.Delta)
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
 	}
-	value, resp, err := c.api.Offset(ctx).ColorOffsetRequest(*body).Execute()
+	value, resp, err := c.api().Offset(ctx).ColorOffsetRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -415,12 +392,12 @@ func (c *colorBase) Offset(ctx context.Context, options osbClient.ColorOffsetOpt
 // options: Offset every keyframe in a color channel by a per-component delta.
 //
 // returns: The color channel with the delta applied to every keyframe
-func (c *colorBase) OffsetChannel(ctx context.Context, options osbClient.ColorOffsetChannelOptions) (*osbtk.Channel2d, *http.Response, error) {
+func (c colorBase) OffsetChannel(ctx context.Context, options osbClient.ColorOffsetChannelOptions) (*osbtk.Channel2d, *http.Response, error) {
 	body := osbtk.NewColorOffsetChannelRequest(options.Channel, options.Delta)
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
 	}
-	value, resp, err := c.api.OffsetChannel(ctx).ColorOffsetChannelRequest(*body).Execute()
+	value, resp, err := c.api().OffsetChannel(ctx).ColorOffsetChannelRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -434,9 +411,9 @@ func (c *colorBase) OffsetChannel(ctx context.Context, options osbClient.ColorOf
 // options: Increase a color's alpha channel by the given amount.
 //
 // returns: The color with increased alpha
-func (c *colorBase) Opacify(ctx context.Context, options osbClient.ColorOpacifyOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Opacify(ctx context.Context, options osbClient.ColorOpacifyOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorOpacifyRequest(options.Amount, options.Color)
-	value, resp, err := c.api.Opacify(ctx).ColorOpacifyRequest(*body).Execute()
+	value, resp, err := c.api().Opacify(ctx).ColorOpacifyRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -450,7 +427,7 @@ func (c *colorBase) Opacify(ctx context.Context, options osbClient.ColorOpacifyO
 // options: Jitter a color's components within seeded per-component ranges in the chosen space.
 //
 // returns: The color with seeded jitter applied
-func (c *colorBase) Randomize(ctx context.Context, options osbClient.ColorRandomizeOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Randomize(ctx context.Context, options osbClient.ColorRandomizeOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorRandomizeRequest(options.Color)
 	if options.Max != nil {
 		body.SetMax(options.Max)
@@ -464,7 +441,7 @@ func (c *colorBase) Randomize(ctx context.Context, options osbClient.ColorRandom
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
 	}
-	value, resp, err := c.api.Randomize(ctx).ColorRandomizeRequest(*body).Execute()
+	value, resp, err := c.api().Randomize(ctx).ColorRandomizeRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -478,7 +455,7 @@ func (c *colorBase) Randomize(ctx context.Context, options osbClient.ColorRandom
 // options: Jitter every keyframe of a color channel within seeded per-component ranges.
 //
 // returns: The color channel with seeded jitter applied to every keyframe
-func (c *colorBase) RandomizeChannel(ctx context.Context, options osbClient.ColorRandomizeChannelOptions) (*osbtk.Channel2d, *http.Response, error) {
+func (c colorBase) RandomizeChannel(ctx context.Context, options osbClient.ColorRandomizeChannelOptions) (*osbtk.Channel2d, *http.Response, error) {
 	body := osbtk.NewColorRandomizeChannelRequest(options.Channel)
 	if options.Max != nil {
 		body.SetMax(options.Max)
@@ -492,7 +469,7 @@ func (c *colorBase) RandomizeChannel(ctx context.Context, options osbClient.Colo
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
 	}
-	value, resp, err := c.api.RandomizeChannel(ctx).ColorRandomizeChannelRequest(*body).Execute()
+	value, resp, err := c.api().RandomizeChannel(ctx).ColorRandomizeChannelRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -506,9 +483,9 @@ func (c *colorBase) RandomizeChannel(ctx context.Context, options osbClient.Colo
 // options: Rotate a color's HSL hue by the given angle in degrees.
 //
 // returns: The color with its HSL hue rotated
-func (c *colorBase) RotateHue(ctx context.Context, options osbClient.ColorRotateHueOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) RotateHue(ctx context.Context, options osbClient.ColorRotateHueOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorRotateHueRequest(options.Color, options.Degrees)
-	value, resp, err := c.api.RotateHue(ctx).ColorRotateHueRequest(*body).Execute()
+	value, resp, err := c.api().RotateHue(ctx).ColorRotateHueRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -522,9 +499,9 @@ func (c *colorBase) RotateHue(ctx context.Context, options osbClient.ColorRotate
 // options: Raise a color's HSL saturation by the given amount.
 //
 // returns: The color with its HSL saturation raised
-func (c *colorBase) Saturate(ctx context.Context, options osbClient.ColorSaturateOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Saturate(ctx context.Context, options osbClient.ColorSaturateOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorSaturateRequest(options.Amount, options.Color)
-	value, resp, err := c.api.Saturate(ctx).ColorSaturateRequest(*body).Execute()
+	value, resp, err := c.api().Saturate(ctx).ColorSaturateRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -538,12 +515,12 @@ func (c *colorBase) Saturate(ctx context.Context, options osbClient.ColorSaturat
 // options: Multiply a color's components by a per-component factor in the chosen color space.
 //
 // returns: The color with the component factors applied
-func (c *colorBase) Scale(ctx context.Context, options osbClient.ColorScaleOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Scale(ctx context.Context, options osbClient.ColorScaleOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorScaleRequest(options.Color, options.Factor)
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
 	}
-	value, resp, err := c.api.Scale(ctx).ColorScaleRequest(*body).Execute()
+	value, resp, err := c.api().Scale(ctx).ColorScaleRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -557,12 +534,12 @@ func (c *colorBase) Scale(ctx context.Context, options osbClient.ColorScaleOptio
 // options: Multiply every keyframe of a color channel by a per-component factor.
 //
 // returns: The color channel with the factors applied to every keyframe
-func (c *colorBase) ScaleChannel(ctx context.Context, options osbClient.ColorScaleChannelOptions) (*osbtk.Channel2d, *http.Response, error) {
+func (c colorBase) ScaleChannel(ctx context.Context, options osbClient.ColorScaleChannelOptions) (*osbtk.Channel2d, *http.Response, error) {
 	body := osbtk.NewColorScaleChannelRequest(options.Channel, options.Factor)
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
 	}
-	value, resp, err := c.api.ScaleChannel(ctx).ColorScaleChannelRequest(*body).Execute()
+	value, resp, err := c.api().ScaleChannel(ctx).ColorScaleChannelRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -576,12 +553,12 @@ func (c *colorBase) ScaleChannel(ctx context.Context, options osbClient.ColorSca
 // options: Replace one component of a color in the chosen color space.
 //
 // returns: The color with the selected component replaced
-func (c *colorBase) SetComponent(ctx context.Context, options osbClient.ColorSetComponentOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) SetComponent(ctx context.Context, options osbClient.ColorSetComponentOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorSetComponentRequest(options.Color, options.Component, options.Value)
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
 	}
-	value, resp, err := c.api.SetComponent(ctx).ColorSetComponentRequest(*body).Execute()
+	value, resp, err := c.api().SetComponent(ctx).ColorSetComponentRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -595,7 +572,7 @@ func (c *colorBase) SetComponent(ctx context.Context, options osbClient.ColorSet
 // options: Mix a color toward black by the given weight.
 //
 // returns: The color mixed toward black
-func (c *colorBase) Shade(ctx context.Context, options osbClient.ColorShadeOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Shade(ctx context.Context, options osbClient.ColorShadeOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorShadeRequest(options.Color)
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
@@ -603,7 +580,7 @@ func (c *colorBase) Shade(ctx context.Context, options osbClient.ColorShadeOptio
 	if options.Weight != nil {
 		body.SetWeight(*options.Weight)
 	}
-	value, resp, err := c.api.Shade(ctx).ColorShadeRequest(*body).Execute()
+	value, resp, err := c.api().Shade(ctx).ColorShadeRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -617,7 +594,7 @@ func (c *colorBase) Shade(ctx context.Context, options osbClient.ColorShadeOptio
 // options: Mix a color toward white by the given weight.
 //
 // returns: The color mixed toward white
-func (c *colorBase) Tint(ctx context.Context, options osbClient.ColorTintOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Tint(ctx context.Context, options osbClient.ColorTintOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorTintRequest(options.Color)
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
@@ -625,7 +602,7 @@ func (c *colorBase) Tint(ctx context.Context, options osbClient.ColorTintOptions
 	if options.Weight != nil {
 		body.SetWeight(*options.Weight)
 	}
-	value, resp, err := c.api.Tint(ctx).ColorTintRequest(*body).Execute()
+	value, resp, err := c.api().Tint(ctx).ColorTintRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -639,12 +616,12 @@ func (c *colorBase) Tint(ctx context.Context, options osbClient.ColorTintOptions
 // options: Convert a color to an (x, y, z, w) tuple in the chosen color space.
 //
 // returns: The color components in the requested color space
-func (c *colorBase) ToSpace(ctx context.Context, options osbClient.ColorToSpaceOptions) ([]float64, *http.Response, error) {
+func (c colorBase) ToSpace(ctx context.Context, options osbClient.ColorToSpaceOptions) ([]float64, *http.Response, error) {
 	body := osbtk.NewColorToSpaceRequest(options.Color)
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
 	}
-	value, resp, err := c.api.ToSpace(ctx).ColorToSpaceRequest(*body).Execute()
+	value, resp, err := c.api().ToSpace(ctx).ColorToSpaceRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -657,9 +634,9 @@ func (c *colorBase) ToSpace(ctx context.Context, options osbClient.ColorToSpaceO
 // options: Decrease a color's alpha channel by the given amount.
 //
 // returns: The color with decreased alpha
-func (c *colorBase) Transparentize(ctx context.Context, options osbClient.ColorTransparentizeOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) Transparentize(ctx context.Context, options osbClient.ColorTransparentizeOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorTransparentizeRequest(options.Amount, options.Color)
-	value, resp, err := c.api.Transparentize(ctx).ColorTransparentizeRequest(*body).Execute()
+	value, resp, err := c.api().Transparentize(ctx).ColorTransparentizeRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -673,9 +650,9 @@ func (c *colorBase) Transparentize(ctx context.Context, options osbClient.ColorT
 // options: Return a color with its alpha channel set to the given value.
 //
 // returns: The color with alpha set to the requested value
-func (c *colorBase) WithAlpha(ctx context.Context, options osbClient.ColorWithAlphaOptions) (*osbtk.Color4, *http.Response, error) {
+func (c colorBase) WithAlpha(ctx context.Context, options osbClient.ColorWithAlphaOptions) (*osbtk.Color4, *http.Response, error) {
 	body := osbtk.NewColorWithAlphaRequest(options.Alpha, options.Color)
-	value, resp, err := c.api.WithAlpha(ctx).ColorWithAlphaRequest(*body).Execute()
+	value, resp, err := c.api().WithAlpha(ctx).ColorWithAlphaRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}

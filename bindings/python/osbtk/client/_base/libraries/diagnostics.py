@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.diagnostics_api import DiagnosticsAPI
 from ....models.beatmap import Beatmap
 from ....models.diagnose_beatmap_request import DiagnoseBeatmapRequest
@@ -9,53 +7,27 @@ from ....models.diagnose_storyboard_request import DiagnoseStoryboardRequest
 from ....models.diagnostic_report import DiagnosticReport
 from ....models.storyboard import Storyboard
 from ....models.text_request import TextRequest
-from ....client_support import Disposable
 from ...options import DiagnoseBeatmapOptions, DiagnoseStoryboardOptions, TextOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Diagnostics(Disposable, ABC):
-    """The osb_client `Diagnostics` abstract base client."""
+class Diagnostics:
+    """The stateless osb_client `Diagnostics` base client."""
 
-    def __init__(self, api: DiagnosticsAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Diagnostics` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Diagnostics":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> DiagnosticsAPI:
+        """Returns the generated `Diagnostics` API bound to the stateless native bridge."""
+        return DiagnosticsAPI(cls._configuration())
 
     @overload
-    def diagnose_beatmap(self, beatmap: Beatmap) -> DiagnosticReport:
+    @classmethod
+    def diagnose_beatmap(cls, beatmap: Beatmap) -> DiagnosticReport:
         """Diagnose a beatmap model for timing, structure and metadata issues.
 
         Args:
@@ -67,7 +39,8 @@ class Diagnostics(Disposable, ABC):
         ...
 
     @overload
-    def diagnose_beatmap(self, options: DiagnoseBeatmapOptions) -> DiagnosticReport:
+    @classmethod
+    def diagnose_beatmap(cls, options: DiagnoseBeatmapOptions) -> DiagnosticReport:
         """Diagnose a beatmap model for timing, structure and metadata issues.
 
         Args:
@@ -78,17 +51,19 @@ class Diagnostics(Disposable, ABC):
         """
         ...
 
-    def diagnose_beatmap(self, *args: object, **kwargs: object) -> DiagnosticReport:
+    @classmethod
+    def diagnose_beatmap(cls, *args: object, **kwargs: object) -> DiagnosticReport:
         """Diagnose a beatmap model for timing, structure and metadata issues.
 
         Returns:
             Diagnostics for the beatmap model
         """
         options = args[0] if args and isinstance(args[0], DiagnoseBeatmapOptions) else DiagnoseBeatmapOptions(*args, **kwargs)
-        return self._api.diagnose_beatmap(DiagnoseBeatmapRequest(**to_kwargs(options)))
+        return cls._api().diagnose_beatmap(DiagnoseBeatmapRequest(**to_kwargs(options)))
 
     @overload
-    def diagnose_osb(self, text: str) -> DiagnosticReport:
+    @classmethod
+    def diagnose_osb(cls, text: str) -> DiagnosticReport:
         """Diagnose .osb storyboard text for parse and authoring issues.
 
         Args:
@@ -100,7 +75,8 @@ class Diagnostics(Disposable, ABC):
         ...
 
     @overload
-    def diagnose_osb(self, options: TextOptions) -> DiagnosticReport:
+    @classmethod
+    def diagnose_osb(cls, options: TextOptions) -> DiagnosticReport:
         """Diagnose .osb storyboard text for parse and authoring issues.
 
         Args:
@@ -111,17 +87,19 @@ class Diagnostics(Disposable, ABC):
         """
         ...
 
-    def diagnose_osb(self, *args: object, **kwargs: object) -> DiagnosticReport:
+    @classmethod
+    def diagnose_osb(cls, *args: object, **kwargs: object) -> DiagnosticReport:
         """Diagnose .osb storyboard text for parse and authoring issues.
 
         Returns:
             Diagnostics for an `.osb` storyboard
         """
         options = args[0] if args and isinstance(args[0], TextOptions) else TextOptions(*args, **kwargs)
-        return self._api.diagnose_osb(TextRequest(**to_kwargs(options)))
+        return cls._api().diagnose_osb(TextRequest(**to_kwargs(options)))
 
     @overload
-    def diagnose_osu(self, text: str) -> DiagnosticReport:
+    @classmethod
+    def diagnose_osu(cls, text: str) -> DiagnosticReport:
         """Diagnose .osu beatmap text for timing and structure issues.
 
         Args:
@@ -133,7 +111,8 @@ class Diagnostics(Disposable, ABC):
         ...
 
     @overload
-    def diagnose_osu(self, options: TextOptions) -> DiagnosticReport:
+    @classmethod
+    def diagnose_osu(cls, options: TextOptions) -> DiagnosticReport:
         """Diagnose .osu beatmap text for timing and structure issues.
 
         Args:
@@ -144,17 +123,19 @@ class Diagnostics(Disposable, ABC):
         """
         ...
 
-    def diagnose_osu(self, *args: object, **kwargs: object) -> DiagnosticReport:
+    @classmethod
+    def diagnose_osu(cls, *args: object, **kwargs: object) -> DiagnosticReport:
         """Diagnose .osu beatmap text for timing and structure issues.
 
         Returns:
             Diagnostics for an `.osu` beatmap
         """
         options = args[0] if args and isinstance(args[0], TextOptions) else TextOptions(*args, **kwargs)
-        return self._api.diagnose_osu(TextRequest(**to_kwargs(options)))
+        return cls._api().diagnose_osu(TextRequest(**to_kwargs(options)))
 
     @overload
-    def diagnose_storyboard(self, storyboard: Storyboard) -> DiagnosticReport:
+    @classmethod
+    def diagnose_storyboard(cls, storyboard: Storyboard) -> DiagnosticReport:
         """Diagnose a storyboard model for command, timing and overlap issues.
 
         Args:
@@ -166,7 +147,8 @@ class Diagnostics(Disposable, ABC):
         ...
 
     @overload
-    def diagnose_storyboard(self, options: DiagnoseStoryboardOptions) -> DiagnosticReport:
+    @classmethod
+    def diagnose_storyboard(cls, options: DiagnoseStoryboardOptions) -> DiagnosticReport:
         """Diagnose a storyboard model for command, timing and overlap issues.
 
         Args:
@@ -177,11 +159,12 @@ class Diagnostics(Disposable, ABC):
         """
         ...
 
-    def diagnose_storyboard(self, *args: object, **kwargs: object) -> DiagnosticReport:
+    @classmethod
+    def diagnose_storyboard(cls, *args: object, **kwargs: object) -> DiagnosticReport:
         """Diagnose a storyboard model for command, timing and overlap issues.
 
         Returns:
             Diagnostics for the storyboard model
         """
         options = args[0] if args and isinstance(args[0], DiagnoseStoryboardOptions) else DiagnoseStoryboardOptions(*args, **kwargs)
-        return self._api.diagnose_storyboard(DiagnoseStoryboardRequest(**to_kwargs(options)))
+        return cls._api().diagnose_storyboard(DiagnoseStoryboardRequest(**to_kwargs(options)))

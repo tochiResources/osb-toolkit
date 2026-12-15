@@ -261,7 +261,7 @@ public abstract class Sprite : IDisposable
     public SpriteClient Command(CommandOptions options)
     {
         api.Command(new Model.CommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, options.EndValue, options.Kind, this.layer, options.Parameter, this.sprite, options.Start, options.StartTime, options.StartValue));
-        return this is SpriteClient self ? self : new SpriteClient(ClientConfiguration, layer, sprite);
+        return this is SpriteClient self ? self : SpriteClient.CreateClient(ClientConfiguration, layer, sprite);
     }
 
     /// <summary>
@@ -282,7 +282,7 @@ public abstract class Sprite : IDisposable
     public SpriteClient EndGroup()
     {
         api.EndGroup(new Model.HandleRequest(this.layer, this.sprite));
-        return this is SpriteClient self ? self : new SpriteClient(ClientConfiguration, layer, sprite);
+        return this is SpriteClient self ? self : SpriteClient.CreateClient(ClientConfiguration, layer, sprite);
     }
 
     /// <summary>
@@ -357,7 +357,7 @@ public abstract class Sprite : IDisposable
     public SpriteClient SetExclude(SpriteExcludeOptions options)
     {
         api.SetExclude(new Model.SpriteExcludeRequest(options.Exclude, this.layer, this.sprite));
-        return this is SpriteClient self ? self : new SpriteClient(ClientConfiguration, layer, sprite);
+        return this is SpriteClient self ? self : SpriteClient.CreateClient(ClientConfiguration, layer, sprite);
     }
 
     /// <summary>
@@ -570,7 +570,7 @@ public abstract class Sprite : IDisposable
     public SpriteClient SetName(SpriteNameOptions options)
     {
         api.SetName(new Model.SpriteNameRequest(this.layer, options.Name, this.sprite));
-        return this is SpriteClient self ? self : new SpriteClient(ClientConfiguration, layer, sprite);
+        return this is SpriteClient self ? self : SpriteClient.CreateClient(ClientConfiguration, layer, sprite);
     }
 
     /// <summary>
@@ -588,7 +588,7 @@ public abstract class Sprite : IDisposable
     public SpriteClient StartLoopGroup(StartLoopGroupOptions options)
     {
         api.StartLoopGroup(new Model.StartLoopGroupRequest(options.Count, this.layer, this.sprite, options.StartTime));
-        return this is SpriteClient self ? self : new SpriteClient(ClientConfiguration, layer, sprite);
+        return this is SpriteClient self ? self : SpriteClient.CreateClient(ClientConfiguration, layer, sprite);
     }
 
     /// <summary>
@@ -608,7 +608,7 @@ public abstract class Sprite : IDisposable
     public SpriteClient StartTriggerGroup(StartTriggerGroupOptions options)
     {
         api.StartTriggerGroup(new Model.StartTriggerGroupRequest(options.EndTime, options.Group, this.layer, options.Name, this.sprite, options.StartTime));
-        return this is SpriteClient self ? self : new SpriteClient(ClientConfiguration, layer, sprite);
+        return this is SpriteClient self ? self : SpriteClient.CreateClient(ClientConfiguration, layer, sprite);
     }
 
     /// <summary>

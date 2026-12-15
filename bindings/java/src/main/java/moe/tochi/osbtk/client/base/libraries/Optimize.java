@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.libraries;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.OptimizeAPI;
 import moe.tochi.osbtk.model.ExportOsbRequest;
 import moe.tochi.osbtk.model.ExportSettingsInput;
@@ -22,59 +23,25 @@ import moe.tochi.osbtk.client.OptimizeStoryboardOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Optimize` base client.
+ * The stateless OsbClient `Optimize` base client.
  */
-public abstract class Optimize implements AutoCloseable {
-    private final OptimizeAPI api;
-
+public class Optimize {
     /**
-     * Creates a Optimize base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Optimize API
+     * @return the stateless API client
      */
-    protected Optimize(OptimizeAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Optimize` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static OptimizeAPI api() {
+        return new OptimizeAPI(configuration());
     }
 
     /**
@@ -84,7 +51,7 @@ public abstract class Optimize implements AutoCloseable {
      *
      * @return The exported `.osb` text
      */
-    public String exportOsb(String text) throws ApiException {
+    public static String exportOsb(String text) throws ApiException {
         return exportOsb(ExportOsbOptions.builder().text(text).build());
     }
 
@@ -96,7 +63,7 @@ public abstract class Optimize implements AutoCloseable {
      *
      * @return The exported `.osb` text
      */
-    public String exportOsb(String text, ExportSettingsInput exportSettings) throws ApiException {
+    public static String exportOsb(String text, ExportSettingsInput exportSettings) throws ApiException {
         return exportOsb(ExportOsbOptions.builder().text(text).exportSettings(exportSettings).build());
     }
 
@@ -107,8 +74,8 @@ public abstract class Optimize implements AutoCloseable {
      *
      * @return The exported `.osb` text
      */
-    public String exportOsb(ExportOsbOptions options) throws ApiException {
-        return api.exportOsb(new ExportOsbRequest()
+    public static String exportOsb(ExportOsbOptions options) throws ApiException {
+        return api().exportOsb(new ExportOsbRequest()
             .exportSettings(options.exportSettings)
             .text(options.text)).getValue();
     }
@@ -120,7 +87,7 @@ public abstract class Optimize implements AutoCloseable {
      *
      * @return The exported `.osb` text
      */
-    public String exportStoryboard(Storyboard storyboard) throws ApiException {
+    public static String exportStoryboard(Storyboard storyboard) throws ApiException {
         return exportStoryboard(ExportStoryboardOptions.builder().storyboard(storyboard).build());
     }
 
@@ -132,7 +99,7 @@ public abstract class Optimize implements AutoCloseable {
      *
      * @return The exported `.osb` text
      */
-    public String exportStoryboard(Storyboard storyboard, ExportSettingsInput exportSettings) throws ApiException {
+    public static String exportStoryboard(Storyboard storyboard, ExportSettingsInput exportSettings) throws ApiException {
         return exportStoryboard(ExportStoryboardOptions.builder().storyboard(storyboard).exportSettings(exportSettings).build());
     }
 
@@ -143,8 +110,8 @@ public abstract class Optimize implements AutoCloseable {
      *
      * @return The exported `.osb` text
      */
-    public String exportStoryboard(ExportStoryboardOptions options) throws ApiException {
-        return api.exportStoryboard(new ExportStoryboardRequest()
+    public static String exportStoryboard(ExportStoryboardOptions options) throws ApiException {
+        return api().exportStoryboard(new ExportStoryboardRequest()
             .exportSettings(options.exportSettings)
             .storyboard(options.storyboard)).getValue();
     }
@@ -157,7 +124,7 @@ public abstract class Optimize implements AutoCloseable {
      *
      * @return The optimized `.osb` text and stats
      */
-    public moe.tochi.osbtk.model.OptimizeResult optimizeOsb(OptimizeOptionsInput options, String text) throws ApiException {
+    public static moe.tochi.osbtk.model.OptimizeResult optimizeOsb(OptimizeOptionsInput options, String text) throws ApiException {
         return optimizeOsb(OptimizeOptions.builder().options(options).text(text).build());
     }
 
@@ -170,7 +137,7 @@ public abstract class Optimize implements AutoCloseable {
      *
      * @return The optimized `.osb` text and stats
      */
-    public moe.tochi.osbtk.model.OptimizeResult optimizeOsb(OptimizeOptionsInput options, String text, ExportSettingsInput exportSettings) throws ApiException {
+    public static moe.tochi.osbtk.model.OptimizeResult optimizeOsb(OptimizeOptionsInput options, String text, ExportSettingsInput exportSettings) throws ApiException {
         return optimizeOsb(OptimizeOptions.builder().options(options).text(text).exportSettings(exportSettings).build());
     }
 
@@ -181,8 +148,8 @@ public abstract class Optimize implements AutoCloseable {
      *
      * @return The optimized `.osb` text and stats
      */
-    public moe.tochi.osbtk.model.OptimizeResult optimizeOsb(OptimizeOptions options) throws ApiException {
-        return api.optimizeOsb(new OptimizeRequest()
+    public static moe.tochi.osbtk.model.OptimizeResult optimizeOsb(OptimizeOptions options) throws ApiException {
+        return api().optimizeOsb(new OptimizeRequest()
             .exportSettings(options.exportSettings)
             .options(options.options)
             .text(options.text));
@@ -195,7 +162,7 @@ public abstract class Optimize implements AutoCloseable {
      *
      * @return The optimized `.osu` text and stats
      */
-    public moe.tochi.osbtk.model.OptimizeOsuResult optimizeOsu(String text) throws ApiException {
+    public static moe.tochi.osbtk.model.OptimizeOsuResult optimizeOsu(String text) throws ApiException {
         return optimizeOsu(OptimizeOsuOptions.builder().text(text).build());
     }
 
@@ -206,8 +173,8 @@ public abstract class Optimize implements AutoCloseable {
      *
      * @return The optimized `.osu` text and stats
      */
-    public moe.tochi.osbtk.model.OptimizeOsuResult optimizeOsu(OptimizeOsuOptions options) throws ApiException {
-        return api.optimizeOsu(new OptimizeOsuRequest()
+    public static moe.tochi.osbtk.model.OptimizeOsuResult optimizeOsu(OptimizeOsuOptions options) throws ApiException {
+        return api().optimizeOsu(new OptimizeOsuRequest()
             .text(options.text));
     }
 
@@ -219,7 +186,7 @@ public abstract class Optimize implements AutoCloseable {
      *
      * @return The optimized `.osb` text and stats
      */
-    public moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(OptimizeOptionsInput options, Storyboard storyboard) throws ApiException {
+    public static moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(OptimizeOptionsInput options, Storyboard storyboard) throws ApiException {
         return optimizeStoryboard(OptimizeStoryboardOptions.builder().options(options).storyboard(storyboard).build());
     }
 
@@ -232,7 +199,7 @@ public abstract class Optimize implements AutoCloseable {
      *
      * @return The optimized `.osb` text and stats
      */
-    public moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(OptimizeOptionsInput options, Storyboard storyboard, ExportSettingsInput exportSettings) throws ApiException {
+    public static moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(OptimizeOptionsInput options, Storyboard storyboard, ExportSettingsInput exportSettings) throws ApiException {
         return optimizeStoryboard(OptimizeStoryboardOptions.builder().options(options).storyboard(storyboard).exportSettings(exportSettings).build());
     }
 
@@ -243,8 +210,8 @@ public abstract class Optimize implements AutoCloseable {
      *
      * @return The optimized `.osb` text and stats
      */
-    public moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(OptimizeStoryboardOptions options) throws ApiException {
-        return api.optimizeStoryboard(new OptimizeStoryboardRequest()
+    public static moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(OptimizeStoryboardOptions options) throws ApiException {
+        return api().optimizeStoryboard(new OptimizeStoryboardRequest()
             .exportSettings(options.exportSettings)
             .options(options.options)
             .storyboard(options.storyboard));

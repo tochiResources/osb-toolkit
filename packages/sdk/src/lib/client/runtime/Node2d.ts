@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { Node2dAPI } from '../../api/Node2dAPI';
 import { Node2d as Node2dBase } from '../base/runtime/Node2d';
 
 /**
- * The osbClient `Node2d` client.
+ * The abstract stateless osbClient `Node2d` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Node2d extends Node2dBase implements Disposable {
-    /**
-     * Creates a new `Node2d` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new Node2dAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Node2d extends Node2dBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Node2d` instance.
-     */
-    static instanceOf(value: unknown): value is Node2d {
-        return value instanceof Node2d;
+    /** The generated `Node2d` API client bound to the stateless native bridge. */
+    protected static get api(): Node2dAPI {
+        return new Node2dAPI(this.configuration);
     }
 }

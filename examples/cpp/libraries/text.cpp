@@ -13,8 +13,8 @@ int main() {
             R"({"A":{"sprite":"sb/a.png","advance":12,"width":10,"height":12},)"
             R"("B":{"sprite":"sb/b.png","advance":11,"width":10,"height":12}})";
 
-        const osbtk::sdk::Json layout = client.text.layout(options);
-        const osbtk::sdk::Json plane = client.text.plane(options);
+        const osbtk::sdk::Json layout = osbtk::osb_client::Text::layout(options);
+        const osbtk::sdk::Json plane = osbtk::osb_client::Text::plane(options);
         examples::print_field("layout", static_cast<int>(layout.at("glyphs").array().size()));
         if (const auto* kind = plane.find("kind"); kind != nullptr) {
             examples::print_field("plane", kind->string());

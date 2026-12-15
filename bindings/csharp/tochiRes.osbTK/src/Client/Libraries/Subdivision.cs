@@ -9,28 +9,14 @@ using SubdivisionBase = global::tochiRes.osbTK.Client.Base.Libraries.Subdivision
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The OsbClient `Subdivision` client.
+/// The abstract stateless OsbClient `Subdivision` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Subdivision : SubdivisionBase, IDisposable
+public abstract class Subdivision : SubdivisionBase
 {
-    /// <summary>
-    /// Creates a new `Subdivision` client.
-    /// </summary>
-    public Subdivision(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Subdivision(ClientLease lease)
-        : base(new SubdivisionAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Subdivision` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Subdivision;
-
-
+    /// <summary>The generated `Subdivision` API client bound to the stateless native bridge.</summary>
+    protected static new SubdivisionAPI Api =>
+        new SubdivisionAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

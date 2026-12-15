@@ -9,28 +9,14 @@ using Line2dBase = global::tochiRes.osbTK.Client.Base.Runtime.Line2d;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Line2d` client.
+/// The abstract stateless OsbClient `Line2d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Line2d : Line2dBase, IDisposable
+public abstract class Line2d : Line2dBase
 {
-    /// <summary>
-    /// Creates a new `Line2d` client.
-    /// </summary>
-    public Line2d(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Line2d(ClientLease lease)
-        : base(new Line2dAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Line2d` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Line2d;
-
-
+    /// <summary>The generated `Line2d` API client bound to the stateless native bridge.</summary>
+    protected static new Line2dAPI Api =>
+        new Line2dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

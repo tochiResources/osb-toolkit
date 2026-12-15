@@ -68,18 +68,27 @@ class ClientSessions:
         weakref.WeakKeyDictionary()
     )
 
+    _stateless_configuration: Any = None
+
+    @staticmethod
+    def stateless_configuration() -> Any:
+        """Returns the shared stateless native bridge configuration."""
+        if ClientSessions._stateless_configuration is None:
+            from osbtk._native import exec as native_exec
+            from osbtk.api_client import ApiClient
+            from osbtk.bridge import BridgeRestClient
+
+            client = ApiClient()
+            client.rest_client = BridgeRestClient(native_exec)
+            ClientSessions._stateless_configuration = client
+        return ClientSessions._stateless_configuration
+
     @staticmethod
     def stateless(api_client: Any = None) -> ClientLease:
         """Returns a stateless bridge lease, creating a native client if needed."""
         if api_client is not None:
             return ClientLease(api_client)
-        from osbtk._native import exec as native_exec
-        from osbtk.api_client import ApiClient
-        from osbtk.bridge import BridgeRestClient
-
-        client = ApiClient()
-        client.rest_client = BridgeRestClient(native_exec)
-        return ClientLease(client)
+        return ClientLease(ClientSessions.stateless_configuration())
 
     @staticmethod
     def runtime(

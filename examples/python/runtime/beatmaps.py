@@ -58,7 +58,7 @@ def main() -> None:
         timing_point_at = generator.timing_point_at(TimeOptions(time=1000))
         control_point_at = generator.control_point_at(TimeOptions(time=1000))
 
-        beatmap_client = BeatmapClient(STATELESS)
+        beatmap_client = BeatmapClient
         beatmap_info = beatmap_client.info(BeatmapValueOptions(beatmap=beatmap))
         beatmap_difficulty = beatmap_client.difficulty_range(
             DifficultyRangeOptions(difficulty=5, max=10, mid=6, min=4)
@@ -96,7 +96,7 @@ def main() -> None:
             )
         )
 
-        control_point_client = ControlPointClient(STATELESS)
+        control_point_client = ControlPointClient
         control_point = beatmap.timing_points[0]
         cp_bpm = control_point_client.bpm(
             ControlPointValueOptions(controlPoint=control_point)

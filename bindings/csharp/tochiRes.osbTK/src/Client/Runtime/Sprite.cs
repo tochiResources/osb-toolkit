@@ -9,23 +9,18 @@ using SpriteBase = global::tochiRes.osbTK.Client.Base.Runtime.Sprite;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Sprite` client.
+/// The abstract OsbClient `Sprite` client. Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
 /// </summary>
-public class Sprite : SpriteBase, IDisposable
+public abstract class Sprite : SpriteBase, IDisposable
 {
-    /// <summary>
-    /// Creates a new `Sprite` client.
-    /// </summary>
-    public Sprite(Configuration configuration = null, int layer = 0, int sprite = 0)
-        : this(ClientSessions.Runtime(configuration), layer, sprite)
-    {
-    }
-
     private Sprite(ClientLease lease, int layer, int sprite)
         : base(new SpriteAPI(lease.Transport, lease.Transport, lease.Configuration), layer, sprite)
     {
         InitializeClient(lease.Configuration, lease);
     }
+
+    internal static Sprite CreateClient(Configuration configuration = null, int layer = 0, int sprite = 0) =>
+        new SpriteImpl(ClientSessions.Runtime(configuration), layer, sprite);
 
     /// <summary>
     /// Returns whether `value` is a `Sprite` instance.
@@ -515,4 +510,12 @@ public class Sprite : SpriteBase, IDisposable
     /// Whether the sprite is vertically flipped at `time`.
     /// </summary>
     public bool FlipVAt(double time) => StateAt(time).FlipV;
+
+    private sealed class SpriteImpl : Sprite
+    {
+        internal SpriteImpl(ClientLease lease, int layer, int sprite)
+            : base(lease, layer, sprite)
+        {
+        }
+    }
 }

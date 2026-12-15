@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.Mesh3dAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Mesh3d` client.
+ * The abstract stateless OsbClient `Mesh3d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Mesh3d extends moe.tochi.osbtk.client.base.runtime.Mesh3d implements AutoCloseable {
+public abstract class Mesh3d extends moe.tochi.osbtk.client.base.runtime.Mesh3d {
     /**
-     * Creates a new `Mesh3d` client.
-     */
-    public Mesh3d() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Mesh3d` client using the given API client.
-     */
-    public Mesh3d(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Mesh3d(ClientLease lease) {
-        super(new Mesh3dAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Mesh3d` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Mesh3d` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Mesh3d;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Mesh3d` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static Mesh3dAPI api() {
+        return new Mesh3dAPI(configuration());
+    }
 }

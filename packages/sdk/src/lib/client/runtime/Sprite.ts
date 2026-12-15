@@ -1,23 +1,20 @@
 import type { Configuration } from '../../runtime';
 import {
     registerClientLifecycle,
-    resolveRuntimeConfiguration,
     type Disposable,
 } from '../../bridge';
 import { SpriteAPI } from '../../api/SpriteAPI';
 import { Sprite as SpriteBase } from '../base/runtime/Sprite';
 
 /**
- * The osbClient `Sprite` client.
+ * The abstract osbClient `Sprite` client.
+ *
+ * Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
  */
-export class Sprite extends SpriteBase implements Disposable {
-    /**
-     * Creates a new `Sprite` client.
-     */
-    constructor(configuration?: Configuration, layer = 0, sprite = 0) {
-        const resolved = resolveRuntimeConfiguration(configuration);
-        super(resolved.configuration, new SpriteAPI(resolved.configuration), layer, sprite);
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Sprite extends SpriteBase implements Disposable {
+    protected constructor(configuration: Configuration, layer = 0, sprite = 0) {
+        super(configuration, new SpriteAPI(configuration), layer, sprite);
+        registerClientLifecycle(this, () => {});
     }
 
     /**
@@ -30,5 +27,13 @@ export class Sprite extends SpriteBase implements Disposable {
     /** Whether `value` is a sprite or animation client. */
     static [Symbol.hasInstance](value: unknown): boolean {
         return value instanceof SpriteBase;
+    }
+}
+
+/** Internal concrete `Sprite` implementation returned by the superset factories. */
+export class SpriteImpl extends Sprite {
+    /** Creates the concrete `Sprite` implementation sharing the parent runtime configuration. */
+    constructor(configuration: Configuration, layer = 0, sprite = 0) {
+        super(configuration, layer, sprite);
     }
 }

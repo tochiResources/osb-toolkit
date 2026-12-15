@@ -34,9 +34,7 @@ public final class Command {
     private Command() {}
 
     public static void main(String[] args) throws Exception {
-        var command =
-                new moe.tochi.osbtk.client.core.Command(
-                        Examples.statelessClient());
+
         String raw =
                 "[{\"kind\":\"fade\",\"startTime\":0,\"endTime\":100,\"easing\":\"None\","
                         + "\"start\":{\"kind\":\"scalar\",\"value\":0},\"end\":{\"kind\":\"scalar\",\"value\":1}},"
@@ -49,7 +47,7 @@ public final class Command {
         Map<String, Object> results =
                 Examples.map(
                         "align",
-                                command.alignCommands(
+                                moe.tochi.osbtk.client.core.Command.alignCommands(
                                         CommandAlignCommandsOptions.builder().commands(commands)
                                                 .beat(500.0)
                                                 .offset(0.0)
@@ -57,7 +55,7 @@ public final class Command {
                                                 .valueStep(0.0)
                                                 .build()),
                         "applyBezier",
-                                command.applyBezier(
+                                moe.tochi.osbtk.client.core.Command.applyBezier(
                                         CommandApplyBezierOptions.builder().commands(commands)
                                                 .kind(StoryboardCommandKind.FADE)
                                                 .x1(0.42)
@@ -67,61 +65,61 @@ public final class Command {
                                                 .samples(4)
                                                 .build()),
                         "applyEasing",
-                                command.applyEasing(
+                                moe.tochi.osbtk.client.core.Command.applyEasing(
                                         CommandApplyEasingOptions.builder().commands(commands)
                                                 .kind(StoryboardCommandKind.FADE)
                                                 .easing(Easing.OUT_QUAD)
                                                 .samples(4)
                                                 .build()),
                         "call",
-                                command.call(
-                                        "command.shiftCommands",
+                                moe.tochi.osbtk.client.core.Command.call(
+                                        "moe.tochi.osbtk.client.core.Command.shiftCommands",
                                         Map.of("commands", commands, "delta", 50.0)),
                         "duplicate",
-                                command.duplicateCommands(
+                                moe.tochi.osbtk.client.core.Command.duplicateCommands(
                                         CommandDuplicateCommandsOptions.builder().commands(commands).offset(1000.0).count(2).build()),
                         "filter",
-                                command.filterCommands(
+                                moe.tochi.osbtk.client.core.Command.filterCommands(
                                         CommandFilterCommandsOptions.builder().commands(commands)
                                                 .kind(StoryboardCommandKind.FADE)
                                                 .start(0.0)
                                                 .end(150.0)
                                                 .build()),
                         "flatten",
-                                command.flattenCommands(
+                                moe.tochi.osbtk.client.core.Command.flattenCommands(
                                         CommandFlattenCommandsOptions.builder().commands(commands).mode("mean").build()),
                         "map",
-                                command.mapCommands(
+                                moe.tochi.osbtk.client.core.Command.mapCommands(
                                         CommandMapCommandsOptions.builder().commands(commands)
                                                 .valueScale(2.0)
                                                 .valueOffset(0.0)
                                                 .build()),
                         "merge",
-                                command.mergeCommands(
+                                moe.tochi.osbtk.client.core.Command.mergeCommands(
                                         CommandMergeCommandsOptions.builder().commands(commands).tolerance(0.0).build()),
                         "quantize",
-                                command.quantizeCommands(
+                                moe.tochi.osbtk.client.core.Command.quantizeCommands(
                                         CommandQuantizeCommandsOptions.builder().commands(commands).timeStep(50.0).valueStep(0.1).build()),
                         "randomize",
-                                command.randomizeCommands(
+                                moe.tochi.osbtk.client.core.Command.randomizeCommands(
                                         CommandRandomizeCommandsOptions.builder().commands(commands).seed(1L).min(0.0).max(1.0).build()),
                         "remove",
-                                command.removeCommands(
+                                moe.tochi.osbtk.client.core.Command.removeCommands(
                                         CommandRemoveCommandsOptions.builder().commands(commands)
                                                 .kind(StoryboardCommandKind.FADE)
                                                 .start(0.0)
                                                 .end(100.0)
                                                 .build()),
-                        "reverse", command.reverseCommands(CommandReverseCommandsOptions.builder().commands(commands).start(0.0).end(300.0).build()),
+                        "reverse", moe.tochi.osbtk.client.core.Command.reverseCommands(CommandReverseCommandsOptions.builder().commands(commands).start(0.0).end(300.0).build()),
                         "scale",
-                                command.scaleCommands(
+                                moe.tochi.osbtk.client.core.Command.scaleCommands(
                                         CommandScaleCommandsOptions.builder().commands(commands).factor(2.0).anchor(0.0).build()),
                         "select",
-                                command.selectCommands(CommandSelectCommandsOptions.builder().commands(commands).start(150.0).build()),
+                                moe.tochi.osbtk.client.core.Command.selectCommands(CommandSelectCommandsOptions.builder().commands(commands).start(150.0).build()),
                         "setEasing",
-                                command.setEasing(CommandSetEasingOptions.builder().commands(commands).easing(Easing.OUT_QUAD).build()),
-                        "shift", command.shiftCommands(CommandShiftCommandsOptions.builder().commands(commands).delta(100.0).build()),
-                        "split", command.splitCommands(CommandSplitCommandsOptions.builder().commands(commands).at(150.0).build()));
+                                moe.tochi.osbtk.client.core.Command.setEasing(CommandSetEasingOptions.builder().commands(commands).easing(Easing.OUT_QUAD).build()),
+                        "shift", moe.tochi.osbtk.client.core.Command.shiftCommands(CommandShiftCommandsOptions.builder().commands(commands).delta(100.0).build()),
+                        "split", moe.tochi.osbtk.client.core.Command.splitCommands(CommandSplitCommandsOptions.builder().commands(commands).at(150.0).build()));
 
         System.out.println(results);
     }

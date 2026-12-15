@@ -2,40 +2,17 @@ package core
 
 import (
 	"context"
-	"net/http"
-	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	"net/http"
 )
 
-// keyframeBase is the abstract generated base client for Keyframe.
-type keyframeBase struct {
-	api *osbtk.KeyframeService
-	session     *osbtk.ClientSession
-	ownsSession bool
-	closed      bool
-}
+// keyframeBase is the stateless generated base client for Keyframe.
+type keyframeBase struct{}
 
-func newKeyframeBase(api *osbtk.KeyframeService, session *osbtk.ClientSession, owns bool) *keyframeBase {
-	return &keyframeBase{api: api, session: session, ownsSession: owns}
-}
-
-// Close releases this client's native bridge if it owns one.
-func (c *keyframeBase) Close() {
-	if c.closed {
-		return
-	}
-	c.closed = true
-	if c.ownsSession && c.session != nil {
-		c.session.Close()
-	}
-}
-
-// Closed reports whether this client has been closed.
-func (c *keyframeBase) Closed() bool {
-	if c.closed {
-		return true
-	}
-	return c.session != nil && c.session.Closed()
+// api returns the generated Keyframe service bound to the shared stateless native bridge.
+func (c keyframeBase) api() *osbtk.KeyframeService {
+	return osbtk.StatelessAPI().KeyframeAPI
 }
 
 // AlignKeyframes: Snap keyframe times to a beat grid with optional offset and subdivision.
@@ -44,7 +21,7 @@ func (c *keyframeBase) Closed() bool {
 // options: Snap keyframe times to a beat grid with optional offset and subdivision.
 //
 // returns: The aligned keyframe channel or command list
-func (c *keyframeBase) AlignKeyframes(ctx context.Context, options osbClient.KeyframeAlignKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
+func (c keyframeBase) AlignKeyframes(ctx context.Context, options osbClient.KeyframeAlignKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
 	body := osbtk.NewKeyframeAlignKeyframesRequest()
 	if options.Beat != nil {
 		body.SetBeat(*options.Beat)
@@ -64,7 +41,7 @@ func (c *keyframeBase) AlignKeyframes(ctx context.Context, options osbClient.Key
 	if options.Subdivision != nil {
 		body.SetSubdivision(*options.Subdivision)
 	}
-	value, resp, err := c.api.AlignKeyframes(ctx).KeyframeAlignKeyframesRequest(*body).Execute()
+	value, resp, err := c.api().AlignKeyframes(ctx).KeyframeAlignKeyframesRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -78,12 +55,12 @@ func (c *keyframeBase) AlignKeyframes(ctx context.Context, options osbClient.Key
 // options: A motion-graphics helper call: a helper `name` plus its input.
 //
 // returns: The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
-func (c *keyframeBase) Call(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
+func (c keyframeBase) Call(ctx context.Context, options osbClient.HelperOptions) (any, *http.Response, error) {
 	body := osbtk.NewHelperRequest(options.Name)
 	if options.Input != nil {
 		body.SetInput(options.Input)
 	}
-	value, resp, err := c.api.Call(ctx).HelperRequest(*body).Execute()
+	value, resp, err := c.api().Call(ctx).HelperRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -96,7 +73,7 @@ func (c *keyframeBase) Call(ctx context.Context, options osbClient.HelperOptions
 // options: Re-ease keyframe spans by inserting intermediate samples for the requested easing.
 //
 // returns: The re-eased keyframe channel or command list
-func (c *keyframeBase) EaseKeyframes(ctx context.Context, options osbClient.KeyframeEaseKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
+func (c keyframeBase) EaseKeyframes(ctx context.Context, options osbClient.KeyframeEaseKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
 	body := osbtk.NewKeyframeEaseKeyframesRequest(options.Easing)
 	if options.Channel != nil {
 		body.SetChannel(*options.Channel)
@@ -110,7 +87,7 @@ func (c *keyframeBase) EaseKeyframes(ctx context.Context, options osbClient.Keyf
 	if options.Samples != nil {
 		body.SetSamples(*options.Samples)
 	}
-	value, resp, err := c.api.EaseKeyframes(ctx).KeyframeEaseKeyframesRequest(*body).Execute()
+	value, resp, err := c.api().EaseKeyframes(ctx).KeyframeEaseKeyframesRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -124,7 +101,7 @@ func (c *keyframeBase) EaseKeyframes(ctx context.Context, options osbClient.Keyf
 // options: Collapse a keyframe channel to a constant value using the chosen mode.
 //
 // returns: The flattened keyframe channel or command list
-func (c *keyframeBase) Flatten(ctx context.Context, options osbClient.KeyframeFlattenOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
+func (c keyframeBase) Flatten(ctx context.Context, options osbClient.KeyframeFlattenOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
 	body := osbtk.NewKeyframeFlattenRequest()
 	if options.Axis != nil {
 		body.SetAxis(*options.Axis)
@@ -144,7 +121,7 @@ func (c *keyframeBase) Flatten(ctx context.Context, options osbClient.KeyframeFl
 	if options.Value != nil {
 		body.SetValue(*options.Value)
 	}
-	value, resp, err := c.api.Flatten(ctx).KeyframeFlattenRequest(*body).Execute()
+	value, resp, err := c.api().Flatten(ctx).KeyframeFlattenRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -158,7 +135,7 @@ func (c *keyframeBase) Flatten(ctx context.Context, options osbClient.KeyframeFl
 // options: Repeat a keyframe channel several times, optionally ping-ponging copies.
 //
 // returns: The looped keyframe channel or command list
-func (c *keyframeBase) LoopKeyframes(ctx context.Context, options osbClient.KeyframeLoopKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
+func (c keyframeBase) LoopKeyframes(ctx context.Context, options osbClient.KeyframeLoopKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
 	body := osbtk.NewKeyframeLoopKeyframesRequest()
 	if options.Channel != nil {
 		body.SetChannel(*options.Channel)
@@ -181,7 +158,7 @@ func (c *keyframeBase) LoopKeyframes(ctx context.Context, options osbClient.Keyf
 	if options.Start != nil {
 		body.SetStart(*options.Start)
 	}
-	value, resp, err := c.api.LoopKeyframes(ctx).KeyframeLoopKeyframesRequest(*body).Execute()
+	value, resp, err := c.api().LoopKeyframes(ctx).KeyframeLoopKeyframesRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -195,7 +172,7 @@ func (c *keyframeBase) LoopKeyframes(ctx context.Context, options osbClient.Keyf
 // options: Blend a second keyframe channel into the first by the requested amount.
 //
 // returns: The merged keyframe channel or command list
-func (c *keyframeBase) MergeKeyframes(ctx context.Context, options osbClient.KeyframeMergeKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
+func (c keyframeBase) MergeKeyframes(ctx context.Context, options osbClient.KeyframeMergeKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
 	body := osbtk.NewKeyframeMergeKeyframesRequest(options.Other)
 	if options.Amount != nil {
 		body.SetAmount(*options.Amount)
@@ -209,7 +186,7 @@ func (c *keyframeBase) MergeKeyframes(ctx context.Context, options osbClient.Key
 	if options.Kind != nil {
 		body.SetKind(*options.Kind)
 	}
-	value, resp, err := c.api.MergeKeyframes(ctx).KeyframeMergeKeyframesRequest(*body).Execute()
+	value, resp, err := c.api().MergeKeyframes(ctx).KeyframeMergeKeyframesRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -223,7 +200,7 @@ func (c *keyframeBase) MergeKeyframes(ctx context.Context, options osbClient.Key
 // options: Reflect keyframe values about a pivot value.
 //
 // returns: The mirrored keyframe channel or command list
-func (c *keyframeBase) Mirror(ctx context.Context, options osbClient.KeyframeMirrorOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
+func (c keyframeBase) Mirror(ctx context.Context, options osbClient.KeyframeMirrorOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
 	body := osbtk.NewKeyframeMirrorRequest()
 	if options.Axis != nil {
 		body.SetAxis(*options.Axis)
@@ -240,7 +217,7 @@ func (c *keyframeBase) Mirror(ctx context.Context, options osbClient.KeyframeMir
 	if options.Pivot != nil {
 		body.SetPivot(*options.Pivot)
 	}
-	value, resp, err := c.api.Mirror(ctx).KeyframeMirrorRequest(*body).Execute()
+	value, resp, err := c.api().Mirror(ctx).KeyframeMirrorRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -254,7 +231,7 @@ func (c *keyframeBase) Mirror(ctx context.Context, options osbClient.KeyframeMir
 // options: Offset keyframe values by a scalar delta or a delta channel.
 //
 // returns: The offset keyframe channel or command list
-func (c *keyframeBase) OffsetKeyframes(ctx context.Context, options osbClient.KeyframeOffsetKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
+func (c keyframeBase) OffsetKeyframes(ctx context.Context, options osbClient.KeyframeOffsetKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
 	body := osbtk.NewKeyframeOffsetKeyframesRequest()
 	if options.Channel != nil {
 		body.SetChannel(*options.Channel)
@@ -271,7 +248,7 @@ func (c *keyframeBase) OffsetKeyframes(ctx context.Context, options osbClient.Ke
 	if options.Kind != nil {
 		body.SetKind(*options.Kind)
 	}
-	value, resp, err := c.api.OffsetKeyframes(ctx).KeyframeOffsetKeyframesRequest(*body).Execute()
+	value, resp, err := c.api().OffsetKeyframes(ctx).KeyframeOffsetKeyframesRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -285,7 +262,7 @@ func (c *keyframeBase) OffsetKeyframes(ctx context.Context, options osbClient.Ke
 // options: Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
 //
 // returns: The generated pulse channel
-func (c *keyframeBase) Pulse(ctx context.Context, options osbClient.KeyframePulseOptions) (*osbtk.Channel2d, *http.Response, error) {
+func (c keyframeBase) Pulse(ctx context.Context, options osbClient.KeyframePulseOptions) (*osbtk.Channel2d, *http.Response, error) {
 	body := osbtk.NewKeyframePulseRequest()
 	if options.Amplitude != nil {
 		body.SetAmplitude(*options.Amplitude)
@@ -305,7 +282,7 @@ func (c *keyframeBase) Pulse(ctx context.Context, options osbClient.KeyframePuls
 	if options.Step != nil {
 		body.SetStep(*options.Step)
 	}
-	value, resp, err := c.api.Pulse(ctx).KeyframePulseRequest(*body).Execute()
+	value, resp, err := c.api().Pulse(ctx).KeyframePulseRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -319,7 +296,7 @@ func (c *keyframeBase) Pulse(ctx context.Context, options osbClient.KeyframePuls
 // options: Add seeded jitter to keyframe values within the requested range and step.
 //
 // returns: The randomized keyframe channel or command list
-func (c *keyframeBase) Randomize(ctx context.Context, options osbClient.KeyframeRandomizeOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
+func (c keyframeBase) Randomize(ctx context.Context, options osbClient.KeyframeRandomizeOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
 	body := osbtk.NewKeyframeRandomizeRequest()
 	if options.Axis != nil {
 		body.SetAxis(*options.Axis)
@@ -345,7 +322,7 @@ func (c *keyframeBase) Randomize(ctx context.Context, options osbClient.Keyframe
 	if options.Step != nil {
 		body.SetStep(*options.Step)
 	}
-	value, resp, err := c.api.Randomize(ctx).KeyframeRandomizeRequest(*body).Execute()
+	value, resp, err := c.api().Randomize(ctx).KeyframeRandomizeRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -359,7 +336,7 @@ func (c *keyframeBase) Randomize(ctx context.Context, options osbClient.Keyframe
 // options: Repeat a keyframe channel several times across a time span.
 //
 // returns: The repeated keyframe channel or command list
-func (c *keyframeBase) RepeatKeyframes(ctx context.Context, options osbClient.KeyframeRepeatKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
+func (c keyframeBase) RepeatKeyframes(ctx context.Context, options osbClient.KeyframeRepeatKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
 	body := osbtk.NewKeyframeRepeatKeyframesRequest()
 	if options.Channel != nil {
 		body.SetChannel(*options.Channel)
@@ -382,7 +359,7 @@ func (c *keyframeBase) RepeatKeyframes(ctx context.Context, options osbClient.Ke
 	if options.Start != nil {
 		body.SetStart(*options.Start)
 	}
-	value, resp, err := c.api.RepeatKeyframes(ctx).KeyframeRepeatKeyframesRequest(*body).Execute()
+	value, resp, err := c.api().RepeatKeyframes(ctx).KeyframeRepeatKeyframesRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -396,7 +373,7 @@ func (c *keyframeBase) RepeatKeyframes(ctx context.Context, options osbClient.Ke
 // options: Resample a keyframe channel to a fixed time step or sample count.
 //
 // returns: The resampled keyframe channel or command list
-func (c *keyframeBase) ResampleKeyframes(ctx context.Context, options osbClient.KeyframeResampleKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
+func (c keyframeBase) ResampleKeyframes(ctx context.Context, options osbClient.KeyframeResampleKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
 	body := osbtk.NewKeyframeResampleKeyframesRequest()
 	if options.Channel != nil {
 		body.SetChannel(*options.Channel)
@@ -413,7 +390,7 @@ func (c *keyframeBase) ResampleKeyframes(ctx context.Context, options osbClient.
 	if options.Step != nil {
 		body.SetStep(*options.Step)
 	}
-	value, resp, err := c.api.ResampleKeyframes(ctx).KeyframeResampleKeyframesRequest(*body).Execute()
+	value, resp, err := c.api().ResampleKeyframes(ctx).KeyframeResampleKeyframesRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -427,7 +404,7 @@ func (c *keyframeBase) ResampleKeyframes(ctx context.Context, options osbClient.
 // options: Reverse keyframe timing within a time range while preserving values.
 //
 // returns: The reversed keyframe channel or command list
-func (c *keyframeBase) ReverseKeyframes(ctx context.Context, options osbClient.KeyframeReverseKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
+func (c keyframeBase) ReverseKeyframes(ctx context.Context, options osbClient.KeyframeReverseKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
 	body := osbtk.NewKeyframeReverseKeyframesRequest()
 	if options.Channel != nil {
 		body.SetChannel(*options.Channel)
@@ -444,7 +421,7 @@ func (c *keyframeBase) ReverseKeyframes(ctx context.Context, options osbClient.K
 	if options.Start != nil {
 		body.SetStart(*options.Start)
 	}
-	value, resp, err := c.api.ReverseKeyframes(ctx).KeyframeReverseKeyframesRequest(*body).Execute()
+	value, resp, err := c.api().ReverseKeyframes(ctx).KeyframeReverseKeyframesRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -458,7 +435,7 @@ func (c *keyframeBase) ReverseKeyframes(ctx context.Context, options osbClient.K
 // options: Multiply keyframe values by a scaling factor.
 //
 // returns: The scaled keyframe channel or command list
-func (c *keyframeBase) ScaleKeyframes(ctx context.Context, options osbClient.KeyframeScaleKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
+func (c keyframeBase) ScaleKeyframes(ctx context.Context, options osbClient.KeyframeScaleKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
 	body := osbtk.NewKeyframeScaleKeyframesRequest(options.Factor)
 	if options.Channel != nil {
 		body.SetChannel(*options.Channel)
@@ -469,7 +446,7 @@ func (c *keyframeBase) ScaleKeyframes(ctx context.Context, options osbClient.Key
 	if options.Kind != nil {
 		body.SetKind(*options.Kind)
 	}
-	value, resp, err := c.api.ScaleKeyframes(ctx).KeyframeScaleKeyframesRequest(*body).Execute()
+	value, resp, err := c.api().ScaleKeyframes(ctx).KeyframeScaleKeyframesRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -483,7 +460,7 @@ func (c *keyframeBase) ScaleKeyframes(ctx context.Context, options osbClient.Key
 // options: Generate seeded scattered 3D points around a center with a spread.
 //
 // returns: The seeded scattered 3D points
-func (c *keyframeBase) Scatter(ctx context.Context, options osbClient.KeyframeScatterOptions) ([]osbtk.Vector3, *http.Response, error) {
+func (c keyframeBase) Scatter(ctx context.Context, options osbClient.KeyframeScatterOptions) ([]osbtk.Vector3, *http.Response, error) {
 	body := osbtk.NewKeyframeScatterRequest()
 	if options.Count != nil {
 		body.SetCount(*options.Count)
@@ -500,7 +477,7 @@ func (c *keyframeBase) Scatter(ctx context.Context, options osbClient.KeyframeSc
 	if options.Spread != nil {
 		body.SetSpread(*options.Spread)
 	}
-	value, resp, err := c.api.Scatter(ctx).KeyframeScatterRequest(*body).Execute()
+	value, resp, err := c.api().Scatter(ctx).KeyframeScatterRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -513,7 +490,7 @@ func (c *keyframeBase) Scatter(ctx context.Context, options osbClient.KeyframeSc
 // options: Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
 //
 // returns: The simplified keyframe channel or command list
-func (c *keyframeBase) SimplifyKeyframes(ctx context.Context, options osbClient.KeyframeSimplifyKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
+func (c keyframeBase) SimplifyKeyframes(ctx context.Context, options osbClient.KeyframeSimplifyKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
 	body := osbtk.NewKeyframeSimplifyKeyframesRequest()
 	if options.Channel != nil {
 		body.SetChannel(*options.Channel)
@@ -530,7 +507,7 @@ func (c *keyframeBase) SimplifyKeyframes(ctx context.Context, options osbClient.
 	if options.Tolerance != nil {
 		body.SetTolerance(*options.Tolerance)
 	}
-	value, resp, err := c.api.SimplifyKeyframes(ctx).KeyframeSimplifyKeyframesRequest(*body).Execute()
+	value, resp, err := c.api().SimplifyKeyframes(ctx).KeyframeSimplifyKeyframesRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -544,7 +521,7 @@ func (c *keyframeBase) SimplifyKeyframes(ctx context.Context, options osbClient.
 // options: Smooth keyframe values with a moving-average window.
 //
 // returns: The smoothed keyframe channel or command list
-func (c *keyframeBase) SmoothKeyframes(ctx context.Context, options osbClient.KeyframeSmoothKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
+func (c keyframeBase) SmoothKeyframes(ctx context.Context, options osbClient.KeyframeSmoothKeyframesOptions) (*osbtk.KeyframeTransformValue, *http.Response, error) {
 	body := osbtk.NewKeyframeSmoothKeyframesRequest()
 	if options.Channel != nil {
 		body.SetChannel(*options.Channel)
@@ -558,7 +535,7 @@ func (c *keyframeBase) SmoothKeyframes(ctx context.Context, options osbClient.Ke
 	if options.Window != nil {
 		body.SetWindow(*options.Window)
 	}
-	value, resp, err := c.api.SmoothKeyframes(ctx).KeyframeSmoothKeyframesRequest(*body).Execute()
+	value, resp, err := c.api().SmoothKeyframes(ctx).KeyframeSmoothKeyframesRequest(*body).Execute()
 	if err != nil {
 		return nil, resp, err
 	}
@@ -572,9 +549,9 @@ func (c *keyframeBase) SmoothKeyframes(ctx context.Context, options osbClient.Ke
 // options: Return the stagger offset for an element index and step.
 //
 // returns: The stagger offset in milliseconds
-func (c *keyframeBase) Stagger(ctx context.Context, options osbClient.KeyframeStaggerOptions) (float64, *http.Response, error) {
+func (c keyframeBase) Stagger(ctx context.Context, options osbClient.KeyframeStaggerOptions) (float64, *http.Response, error) {
 	body := osbtk.NewKeyframeStaggerRequest(options.Index, options.Step)
-	value, resp, err := c.api.Stagger(ctx).KeyframeStaggerRequest(*body).Execute()
+	value, resp, err := c.api().Stagger(ctx).KeyframeStaggerRequest(*body).Execute()
 	if err != nil {
 		return 0, resp, err
 	}

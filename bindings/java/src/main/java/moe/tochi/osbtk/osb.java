@@ -114,25 +114,6 @@ public final class osb {
     }
 
     /**
-     * The non-runtime `Core` surface: the native version, easing and the
-     * origin math.
-     */
-    public static final moe.tochi.osbtk.client.core.Core Core =
-            new moe.tochi.osbtk.client.core.Core(statelessClient());
-
-    /** The curve library: length, sampling, tangents and intersections. */
-    public static final moe.tochi.osbtk.client.core.Curve Curve =
-            new moe.tochi.osbtk.client.core.Curve(statelessClient());
-
-    /** The parsing library: `.osu`/`.osb` parsing and simplification. */
-    public static final moe.tochi.osbtk.client.core.Parsing Parsing =
-            new moe.tochi.osbtk.client.core.Parsing(statelessClient());
-
-    /** The OsbClient generated {@code Helpers} client; the hand-written {@link Helpers} facade stays available. */
-    public static final moe.tochi.osbtk.client.runtime.Helpers HelpersClient =
-            new moe.tochi.osbtk.client.runtime.Helpers(statelessClient());
-
-    /**
      * The shared motion-graphics helpers: one {@code helper} op namespaced
      * by library ({@code keyframe.*}, {@code scene3d.*}, {@code command.*},
      * {@code origin.*}). The keyframe helpers work for 2D and 3D (the Z axis is
@@ -870,7 +851,7 @@ public final class osb {
     /** The audio library: FFT. */
     public static final class Audio {
         private static final moe.tochi.osbtk.client.runtime.Audio CLIENT =
-                new moe.tochi.osbtk.client.runtime.Audio(statelessClient());
+                new moe.tochi.osbtk.client.runtime.Generator(statelessClient()).createAudio();
 
         private Audio() {}
 
@@ -887,51 +868,47 @@ public final class osb {
 
     /** The 2D scene library: bake a scene into a storyboard. */
     public static final class Scene2d {
-        private static final moe.tochi.osbtk.client.runtime.Scene2d CLIENT =
-                new moe.tochi.osbtk.client.runtime.Scene2d(statelessClient());
 
         private Scene2d() {}
 
         /** Bakes a 2D scene into a storyboard. */
         public static Storyboard generate(Scene2dInput scene) throws ApiException {
-            return CLIENT.generate(scene);
+            return moe.tochi.osbtk.client.runtime.Scene2d.generate(scene);
         }
 
         /** Creates an empty group node. */
         public static moe.tochi.osbtk.model.Node2dInput createNode(
                 moe.tochi.osbtk.model.OsbLayer layer, String name) throws ApiException {
-            return CLIENT.createNode(layer, name);
+            return moe.tochi.osbtk.client.runtime.Scene2d.createNode(layer, name);
         }
 
         /** Appends a child node to a scene's root. */
         public static Scene2dInput addChild(
                 moe.tochi.osbtk.model.Node2dInput child, Scene2dInput scene) throws ApiException {
-            return CLIENT.addChild(child, scene);
+            return moe.tochi.osbtk.client.runtime.Scene2d.addChild(child, scene);
         }
 
         /** Reads a scene's keyframed span. */
         public static moe.tochi.osbtk.model.Scene2dTimeRangeResult timeRange(
                 Scene2dInput scene) throws ApiException {
-            return CLIENT.timeRange(scene);
+            return moe.tochi.osbtk.client.runtime.Scene2d.timeRange(scene);
         }
     }
 
     /** The 2D line value library. */
     public static final class Line2d {
-        private static final moe.tochi.osbtk.client.runtime.Line2d CLIENT =
-                new moe.tochi.osbtk.client.runtime.Line2d(statelessClient());
 
         private Line2d() {}
 
         /** Creates a 2D line node. */
         public static moe.tochi.osbtk.model.Node2dInput create(String texturePath) throws ApiException {
-            return CLIENT.create(texturePath);
+            return moe.tochi.osbtk.client.runtime.Line2d.create(texturePath);
         }
 
         /** Creates a 2D line node. */
         public static moe.tochi.osbtk.model.Node2dInput create(
                 String texturePath, java.util.List<Double> bitmapSize) throws ApiException {
-            return CLIENT.create(texturePath, bitmapSize);
+            return moe.tochi.osbtk.client.runtime.Line2d.create(texturePath, bitmapSize);
         }
 
         /** Creates a 2D line node. */
@@ -940,32 +917,30 @@ public final class osb {
                 java.util.List<Double> bitmapSize,
                 moe.tochi.osbtk.model.OsbOrigin origin)
                 throws ApiException {
-            return CLIENT.create(texturePath, bitmapSize, origin);
+            return moe.tochi.osbtk.client.runtime.Line2d.create(texturePath, bitmapSize, origin);
         }
 
         /** Creates a 2D line node. */
         public static moe.tochi.osbtk.model.Node2dInput create(
                 moe.tochi.osbtk.client.Line2dCreateOptions options) throws ApiException {
-            return CLIENT.create(options);
+            return moe.tochi.osbtk.client.runtime.Line2d.create(options);
         }
     }
 
     /** The 2D triangle value library. */
     public static final class Triangle2d {
-        private static final moe.tochi.osbtk.client.runtime.Triangle2d CLIENT =
-                new moe.tochi.osbtk.client.runtime.Triangle2d(statelessClient());
 
         private Triangle2d() {}
 
         /** Creates a 2D triangle node. */
         public static moe.tochi.osbtk.model.Node2dInput create(String texturePath) throws ApiException {
-            return CLIENT.create(texturePath);
+            return moe.tochi.osbtk.client.runtime.Triangle2d.create(texturePath);
         }
 
         /** Creates a 2D triangle node. */
         public static moe.tochi.osbtk.model.Node2dInput create(
                 String texturePath, java.util.List<Double> bitmapSize) throws ApiException {
-            return CLIENT.create(texturePath, bitmapSize);
+            return moe.tochi.osbtk.client.runtime.Triangle2d.create(texturePath, bitmapSize);
         }
 
         /** Creates a 2D triangle node. */
@@ -974,26 +949,24 @@ public final class osb {
                 java.util.List<Double> bitmapSize,
                 moe.tochi.osbtk.model.OsbOrigin origin)
                 throws ApiException {
-            return CLIENT.create(texturePath, bitmapSize, origin);
+            return moe.tochi.osbtk.client.runtime.Triangle2d.create(texturePath, bitmapSize, origin);
         }
 
         /** Creates a 2D triangle node. */
         public static moe.tochi.osbtk.model.Node2dInput create(
                 moe.tochi.osbtk.client.Triangle2dCreateOptions options) throws ApiException {
-            return CLIENT.create(options);
+            return moe.tochi.osbtk.client.runtime.Triangle2d.create(options);
         }
     }
 
     /** The 2D mesh value library. */
     public static final class Mesh2d {
-        private static final moe.tochi.osbtk.client.runtime.Mesh2d CLIENT =
-                new moe.tochi.osbtk.client.runtime.Mesh2d(statelessClient());
 
         private Mesh2d() {}
 
         /** Creates a 2D mesh node. */
         public static moe.tochi.osbtk.model.Node2dInput create(String texturePath) throws ApiException {
-            return CLIENT.create(
+            return moe.tochi.osbtk.client.runtime.Mesh2d.create(
                     moe.tochi.osbtk.client.Mesh2dCreateOptions.builder()
                             .texturePath(texturePath)
                             .build());
@@ -1002,37 +975,35 @@ public final class osb {
         /** Creates a 2D mesh node. */
         public static moe.tochi.osbtk.model.Node2dInput create(
                 moe.tochi.osbtk.client.Mesh2dCreateOptions options) throws ApiException {
-            return CLIENT.create(options);
+            return moe.tochi.osbtk.client.runtime.Mesh2d.create(options);
         }
     }
 
     /** The 3D scene library: generate 2D command spans from a scene. */
     public static final class Scene3d {
-        private static final moe.tochi.osbtk.client.runtime.Scene3d CLIENT =
-                new moe.tochi.osbtk.client.runtime.Scene3d(statelessClient());
 
         private Scene3d() {}
 
         /** Generates a 3D scene into a 2D storyboard. */
         public static BakedStoryboard generate(Scene3dInput scene) throws ApiException {
-            return CLIENT.generate(scene);
+            return moe.tochi.osbtk.client.runtime.Scene3d.generate(scene);
         }
 
         /** Creates an empty 3D node. */
         public static moe.tochi.osbtk.model.Node3dInput createNode() throws ApiException {
-            return CLIENT.createNode();
+            return moe.tochi.osbtk.client.runtime.Scene3d.createNode();
         }
 
         /** Appends a child node to a scene's root list. */
         public static Scene3dInput addChild(
                 moe.tochi.osbtk.model.Node3dInput child, Scene3dInput scene) throws ApiException {
-            return CLIENT.addChild(child, scene);
+            return moe.tochi.osbtk.client.runtime.Scene3d.addChild(child, scene);
         }
 
         /** Reads a scene's keyframed span. */
         public static moe.tochi.osbtk.model.Scene3dTimeRangeResult timeRange(
                 Scene3dInput scene) throws ApiException {
-            return CLIENT.timeRange(scene);
+            return moe.tochi.osbtk.client.runtime.Scene3d.timeRange(scene);
         }
     }
 
@@ -1048,12 +1019,12 @@ public final class osb {
 
         /** Parses a `.osu` beatmap (shared with {@link Storyboarding}). */
         public static Beatmap parseOsu(String text) throws ApiException {
-            return Parsing.parseOsu(text);
+            return moe.tochi.osbtk.client.core.Parsing.parseOsu(text);
         }
 
         /** Parses a `.osb` storyboard (shared with {@link Storyboarding}). */
         public static ParseOsbResult parseOsb(String text) throws ApiException {
-            return Parsing.parseOsb(text);
+            return moe.tochi.osbtk.client.core.Parsing.parseOsb(text);
         }
 
         /**
@@ -1338,72 +1309,64 @@ public final class osb {
 
     /** The diagnostics library: storyboard and mapset analysis. */
     public static final class Diagnostics {
-        private static final moe.tochi.osbtk.client.libraries.Diagnostics CLIENT =
-                new moe.tochi.osbtk.client.libraries.Diagnostics(statelessClient());
 
         private Diagnostics() {}
 
         /** Diagnoses an `.osb` storyboard. */
         public static DiagnosticReport diagnoseOsb(String text) throws ApiException {
-            return CLIENT.diagnoseOsb(text);
+            return moe.tochi.osbtk.client.libraries.Diagnostics.diagnoseOsb(text);
         }
 
         /** Diagnoses an `.osu` beatmap. */
         public static DiagnosticReport diagnoseOsu(String text) throws ApiException {
-            return CLIENT.diagnoseOsu(text);
+            return moe.tochi.osbtk.client.libraries.Diagnostics.diagnoseOsu(text);
         }
     }
 
     /** The optimization library: storyboard optimization and `.osb` round-trip. */
     public static final class Optimize {
-        private static final moe.tochi.osbtk.client.libraries.Optimize CLIENT =
-                new moe.tochi.osbtk.client.libraries.Optimize(statelessClient());
 
         private Optimize() {}
 
         /** Optimizes an `.osb` storyboard, returning the text and stats. */
         public static OptimizeResult optimizeOsb(String text, OptimizeOptionsInput options)
                 throws ApiException {
-            return CLIENT.optimizeOsb(options, text);
+            return moe.tochi.osbtk.client.libraries.Optimize.optimizeOsb(options, text);
         }
     }
 
     /** The image library: decode/encode and processing. */
     public static final class Image {
-        private static final moe.tochi.osbtk.client.libraries.Image CLIENT =
-                new moe.tochi.osbtk.client.libraries.Image(statelessClient());
 
         private Image() {}
 
         /** Reads image metadata. */
         public static ImageInfo info(String path) throws ApiException {
-            return CLIENT.info(path);
+            return moe.tochi.osbtk.client.libraries.Image.info(path);
         }
 
         /** Processes an image (read, apply options, write). */
         public static ImageInfo process(String path, String output, ImageOptions options)
                 throws ApiException {
-            return CLIENT.process(options, output, path);
+            return moe.tochi.osbtk.client.libraries.Image.process(options, output, path);
         }
     }
 
     /** The image-generation library: draw primitive shapes. */
     public static final class ImageGen {
-        private static final moe.tochi.osbtk.client.libraries.ImageGen CLIENT =
-                new moe.tochi.osbtk.client.libraries.ImageGen(statelessClient());
 
         private ImageGen() {}
 
         /** Renders primitive shapes to a new image. */
         public static ImageInfo renderShapes(RenderShapesRequest request) throws ApiException {
             if (request.getBackground() == null) {
-                return CLIENT.renderShapes(
+                return moe.tochi.osbtk.client.libraries.ImageGen.renderShapes(
                         request.getWidth(),
                         request.getHeight(),
                         request.getShapes(),
                         request.getOutput());
             }
-            return CLIENT.renderShapes(
+            return moe.tochi.osbtk.client.libraries.ImageGen.renderShapes(
                     request.getWidth(),
                     request.getHeight(),
                     request.getShapes(),
@@ -1414,19 +1377,17 @@ public final class osb {
 
     /** The media library: probing, frame extraction/encoding and audio. */
     public static final class Media {
-        private static final moe.tochi.osbtk.client.libraries.Media CLIENT =
-                new moe.tochi.osbtk.client.libraries.Media(statelessClient());
 
         private Media() {}
 
         /** Probes a media file. */
         public static MediaInfo info(String path) throws ApiException {
-            return CLIENT.info(path);
+            return moe.tochi.osbtk.client.libraries.Media.info(path);
         }
 
         /** Extracts frames from a video into a directory. */
         public static FrameResult extractFrames(ExtractFramesRequest request) throws ApiException {
-            return CLIENT.extractFrames(
+            return moe.tochi.osbtk.client.libraries.Media.extractFrames(
                     moe.tochi.osbtk.client.ExtractFramesOptions.builder()
                             .input(request.getInput())
                             .outputDir(request.getOutputDir())
@@ -1442,7 +1403,7 @@ public final class osb {
 
         /** Encodes an image sequence into a video. */
         public static MediaInfo encodeVideo(EncodeVideoRequest request) throws ApiException {
-            return CLIENT.encodeVideo(
+            return moe.tochi.osbtk.client.libraries.Media.encodeVideo(
                     moe.tochi.osbtk.client.EncodeVideoOptions.builder()
                             .inputPattern(request.getInputPattern())
                             .output(request.getOutput())
@@ -1455,7 +1416,7 @@ public final class osb {
 
         /** Extracts the audio track of a media file. */
         public static void extractAudio(ExtractAudioRequest request) throws ApiException {
-            CLIENT.extractAudio(request.getInput(), request.getOutput());
+            moe.tochi.osbtk.client.libraries.Media.extractAudio(request.getInput(), request.getOutput());
         }
     }
 

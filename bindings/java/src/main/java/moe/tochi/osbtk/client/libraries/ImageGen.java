@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.ImageGenAPI;
 import java.util.List;
 
 /**
- * The OsbClient `ImageGen` client.
+ * The abstract stateless OsbClient `ImageGen` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class ImageGen extends moe.tochi.osbtk.client.base.libraries.ImageGen implements AutoCloseable {
+public abstract class ImageGen extends moe.tochi.osbtk.client.base.libraries.ImageGen {
     /**
-     * Creates a new `ImageGen` client.
-     */
-    public ImageGen() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `ImageGen` client using the given API client.
-     */
-    public ImageGen(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private ImageGen(ClientLease lease) {
-        super(new ImageGenAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `ImageGen` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `ImageGen` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof ImageGen;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `ImageGen` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static ImageGenAPI api() {
+        return new ImageGenAPI(configuration());
+    }
 }

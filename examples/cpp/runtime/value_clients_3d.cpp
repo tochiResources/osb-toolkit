@@ -19,11 +19,11 @@ int main() {
 
                 osbtk::osb_client::Triangle3dCreateOptions triangle_options;
                 triangle_options.texture_path = "sb/tri3d.png";
-                const osbtk::sdk::Json triangle3d = client.triangle3d.create(triangle_options);
+                const osbtk::sdk::Json triangle3d = osbtk::osb_client::Triangle3d::create(triangle_options);
 
                 osbtk::osb_client::Line3dCreateOptions line_options;
                 line_options.texture_path = "sb/body3d.png";
-                const osbtk::sdk::Json line3d_node = client.line3d.create(line_options);
+                const osbtk::sdk::Json line3d_node = osbtk::osb_client::Line3d::create(line_options);
 
                 osbtk::osb_client::Line3dExCreateOptions line_ex_options;
                 line_ex_options.texture_path = "sb/body3d.png";
@@ -32,16 +32,16 @@ int main() {
                 line_ex_options.start_thickness = 1.0;
                 line_ex_options.end_thickness = 3.0;
                 line_ex_options.oriented_caps = true;
-                const osbtk::sdk::Json line3d_ex = client.line3d.create_ex(line_ex_options);
+                const osbtk::sdk::Json line3d_ex = osbtk::osb_client::Line3d::create_ex(line_ex_options);
 
                 osbtk::osb_client::Mesh3dCreateOptions mesh_options;
                 mesh_options.name = "mesh";
-                const osbtk::sdk::Json mesh3d = client.mesh3d.create(mesh_options);
+                const osbtk::sdk::Json mesh3d = osbtk::osb_client::Mesh3d::create(mesh_options);
 
                 osbtk::osb_client::Node3dCreateOptions node_options;
                 node_options.layer = osbtk::sdk::OsbLayer::Foreground;
                 node_options.name = "root3d";
-                const osbtk::sdk::Json node3d = client.node3d.create(node_options);
+                const osbtk::sdk::Json node3d = osbtk::osb_client::Node3d::create(node_options);
 
                 osbtk::osb_client::Node3dInput root;
                 root.kind = "group";
@@ -56,39 +56,39 @@ int main() {
                 osbtk::osb_client::Node3dAddChildOptions add_child;
                 add_child.node = root;
                 add_child.child = child;
-                const osbtk::sdk::Json node3d_with_child = client.node3d.add_child(add_child);
+                const osbtk::sdk::Json node3d_with_child = osbtk::osb_client::Node3d::add_child(add_child);
 
                 osbtk::osb_client::Node3dInput root_with_child = root;
                 root_with_child.children = std::vector<osbtk::osb_client::Node3dInput>{child};
                 osbtk::osb_client::Node3dTimeRangeOptions range_options;
                 range_options.node = root_with_child;
-                const osbtk::sdk::Json node3d_range = client.node3d.time_range(range_options);
+                const osbtk::sdk::Json node3d_range = osbtk::osb_client::Node3d::time_range(range_options);
 
                 osbtk::osb_client::Node3dAddChildOptions object_add_child;
                 object_add_child.node = root;
                 object_add_child.child = child;
                 const osbtk::sdk::Json object3d_with_child =
-                    client.object3d.add_child(object_add_child);
+                    osbtk::osb_client::Object3d::add_child(object_add_child);
 
                 osbtk::osb_client::Object3dStateOptions state_options;
                 state_options.node = root_with_child;
                 state_options.time = 0.0;
-                const osbtk::sdk::Json object3d_state_json = client.object3d.state_at(state_options);
+                const osbtk::sdk::Json object3d_state_json = osbtk::osb_client::Object3d::state_at(state_options);
                 const osbtk::osb_client::Object3dState object3d_state =
                     examples::parse_object3d_state(object3d_state_json);
                 osbtk::osb_client::Object3dRotationFlipOptions flip_options;
                 flip_options.state = object3d_state;
                 flip_options.flip = true;
-                const osbtk::sdk::Json flipped = client.object3d.rotation_flip(flip_options);
+                const osbtk::sdk::Json flipped = osbtk::osb_client::Object3d::rotation_flip(flip_options);
 
                 osbtk::osb_client::ParseObjOptions obj_options;
                 obj_options.text = "v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n";
-                const osbtk::sdk::Json parsed_obj = client.object3d.parse_obj(obj_options);
+                const osbtk::sdk::Json parsed_obj = osbtk::osb_client::Object3d::parse_obj(obj_options);
 
                 const auto parsed_stl = examples::attempt("Object3d.parseStl", [&] {
                     osbtk::osb_client::ParseBytesOptions options;
                     options.bytes = {0};
-                    return client.object3d.parse_stl(options);
+                    return osbtk::osb_client::Object3d::parse_stl(options);
                 });
 
                 const std::string gltf_json = R"({
@@ -108,7 +108,7 @@ int main() {
                     for (const char character : gltf_json) {
                         options.bytes.push_back(static_cast<unsigned char>(character));
                     }
-                    return client.object3d.parse_gltf(options);
+                    return osbtk::osb_client::Object3d::parse_gltf(options);
                 });
 
                 examples::print_field("sprite", sprite3d.find("kind") != nullptr);

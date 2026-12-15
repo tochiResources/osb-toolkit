@@ -9,28 +9,14 @@ using ProceduralBase = global::tochiRes.osbTK.Client.Base.Libraries.Procedural;
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The OsbClient `Procedural` client.
+/// The abstract stateless OsbClient `Procedural` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Procedural : ProceduralBase, IDisposable
+public abstract class Procedural : ProceduralBase
 {
-    /// <summary>
-    /// Creates a new `Procedural` client.
-    /// </summary>
-    public Procedural(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Procedural(ClientLease lease)
-        : base(new ProceduralAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Procedural` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Procedural;
-
-
+    /// <summary>The generated `Procedural` API client bound to the stateless native bridge.</summary>
+    protected static new ProceduralAPI Api =>
+        new ProceduralAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

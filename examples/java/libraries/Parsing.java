@@ -33,29 +33,29 @@ public final class Parsing {
             Path oszDir = root.resolve("osz");
             Files.createDirectories(oszDir);
 
-            Beatmap beatmap = osb.Parsing.parseOsu(Examples.OSU);
+            Beatmap beatmap = moe.tochi.osbtk.client.core.Parsing.parseOsu(Examples.OSU);
             Object parsedFile =
                     Examples.attempt(
                             "Parsing.parseOsuFile",
                             () -> {
-                                Beatmap parsed = osb.Parsing.parseOsuFile(osuPath.toString());
+                                Beatmap parsed = moe.tochi.osbtk.client.core.Parsing.parseOsuFile(osuPath.toString());
                                 return parsed.getTitle();
                             });
-            ParseOsbResult parsedOsb = osb.Parsing.parseOsb(Examples.OSB);
+            ParseOsbResult parsedOsb = moe.tochi.osbtk.client.core.Parsing.parseOsb(Examples.OSB);
             PointListResult simplified =
-                    osb.Parsing.simplify(
+                    moe.tochi.osbtk.client.core.Parsing.simplify(
                             List.of(
                                     new Vector2().x(0.0).y(0.0),
                                     new Vector2().x(1.0).y(0.05),
                                     new Vector2().x(2.0).y(0.0)),
                             0.1);
-            ExportOsuResult exportedOsu = osb.Parsing.exportOsu(beatmap);
+            ExportOsuResult exportedOsu = moe.tochi.osbtk.client.core.Parsing.exportOsu(beatmap);
             Object exportArchive =
                     archiveSummary(
                             Examples.attempt(
                                     "Parsing.exportOsz",
                                     () ->
-                                            osb.Parsing.exportOsz(
+                                            moe.tochi.osbtk.client.core.Parsing.exportOsz(
                                                     List.of(osuPath.toString()),
                                                     oszPath.toString())));
             Object importArchive =
@@ -63,7 +63,7 @@ public final class Parsing {
                             Examples.attempt(
                                     "Parsing.importOsz",
                                     () ->
-                                            osb.Parsing.importOsz(
+                                            moe.tochi.osbtk.client.core.Parsing.importOsz(
                                                     oszDir.toString(), oszPath.toString())));
 
             System.out.println(

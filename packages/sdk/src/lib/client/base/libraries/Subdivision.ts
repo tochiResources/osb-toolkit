@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { SubdivisionAPI } from '../../../api/SubdivisionAPI';
 import type { ProjectionContextInput } from '../../../models/ProjectionContextInput';
 import type { SpriteProjectionInput } from '../../../models/SpriteProjectionInput';
@@ -9,23 +8,17 @@ import type { SubdivisionOptions } from '../../options';
 import { isSubdivisionOptions } from '../../options';
 
 /**
- * The abstract osbClient `Subdivision` base client.
+ * The stateless osbClient `Subdivision` base client.
  */
-export abstract class Subdivision implements Disposable {
-    /** Creates a new `Subdivision` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: SubdivisionAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Subdivision {
+    /** The stateless native bridge configuration resolved by the `Subdivision` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Subdivision` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Subdivision` API client bound to the stateless native bridge. */
+    protected static get api(): SubdivisionAPI {
+        throw new Error('osbClient `Subdivision` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -38,7 +31,7 @@ export abstract class Subdivision implements Disposable {
      *
      * @returns The subdivision cells
      */
-    async sprite(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, projection: SpriteProjectionInput): Promise<SubdivisionResult>;
+    static async sprite(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, projection: SpriteProjectionInput): Promise<SubdivisionResult>;
     /**
      * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
@@ -46,7 +39,7 @@ export abstract class Subdivision implements Disposable {
      *
      * @returns The subdivision cells
      */
-    async sprite(options: SubdivisionOptions): Promise<SubdivisionResult>;
+    static async sprite(options: SubdivisionOptions): Promise<SubdivisionResult>;
     /**
      * Subdivide a sprite into cells across a grid for rendering or spatial indexing.
      *
@@ -54,7 +47,7 @@ export abstract class Subdivision implements Disposable {
      *
      * @returns The subdivision cells
      */
-    async sprite(optionsOrAnchor?: SubdivisionOptions | number[], bitmapSize?: Vector2, context?: ProjectionContextInput, projection?: SpriteProjectionInput): Promise<SubdivisionResult> {
+    static async sprite(optionsOrAnchor?: SubdivisionOptions | number[], bitmapSize?: Vector2, context?: ProjectionContextInput, projection?: SpriteProjectionInput): Promise<SubdivisionResult> {
         const options: SubdivisionOptions = isSubdivisionOptions(optionsOrAnchor)
             ? optionsOrAnchor
             : ({ anchor: optionsOrAnchor, bitmapSize: bitmapSize, context: context, projection: projection } as SubdivisionOptions);

@@ -2,6 +2,7 @@
 
 using tochiRes.osbTK;
 using tochiRes.osbTK.Client;
+using tochiRes.osbTK.Client.Runtime;
 using tochiRes.osbTK.Model;
 
 using static tochiRes.osbTK.osb;
@@ -56,10 +57,10 @@ public static class ValueClients2d
             new Node2dAddChildOptions { Child = sprite2d, Node = node2d }
         );
         TimeRangeResult node2dRange = Node2d.TimeRange(node2dWithChild);
-        Node2dInput object2dWithChild = osb.Object2d.AddChild(
+        Node2dInput object2dWithChild = tochiRes.osbTK.Client.Runtime.Object2d.AddChild(
             new Node2dAddChildOptions { Child = sprite2d, Node = node2d }
         );
-        Object2dState object2dState = osb.Object2d.StateAt(
+        Object2dState object2dState = tochiRes.osbTK.Client.Runtime.Object2d.StateAt(
             new Object2dStateOptions { Node = object2dWithChild, Time = 0 }
         );
 

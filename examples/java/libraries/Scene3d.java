@@ -19,10 +19,8 @@ public final class Scene3d {
     private Scene3d() {}
 
     public static void main(String[] args) throws Exception {
-        var scene3d =
-                new moe.tochi.osbtk.client.runtime.Scene3d(
-                        Examples.statelessClient());
-        Node3dInput node = scene3d.createNode(OsbLayer.FOREGROUND, "root3d");
+
+        Node3dInput node = moe.tochi.osbtk.client.runtime.Scene3d.createNode(OsbLayer.FOREGROUND, "root3d");
         var generator =
                 new moe.tochi.osbtk.client.runtime.Generator(
                         Examples.statelessClient());
@@ -34,19 +32,19 @@ public final class Scene3d {
                                         .origin3d(4)
                                         .build())
                         .getNode3d();
-        Node3dInput line = scene3d.createLine("sb/line3d.png");
-        Node3dInput triangle = scene3d.createTriangle("sb/tri3d.png");
-        Node3dInput mesh = scene3d.createMesh("mesh3d");
-        Camera3dInput camera = scene3d.createCamera();
+        Node3dInput line = moe.tochi.osbtk.client.runtime.Scene3d.createLine("sb/line3d.png");
+        Node3dInput triangle = moe.tochi.osbtk.client.runtime.Scene3d.createTriangle("sb/tri3d.png");
+        Node3dInput mesh = moe.tochi.osbtk.client.runtime.Scene3d.createMesh("mesh3d");
+        Camera3dInput camera = moe.tochi.osbtk.client.runtime.Scene3d.createCamera();
 
         Scene3dInput scene =
-                scene3d.addChild(
+                moe.tochi.osbtk.client.runtime.Scene3d.addChild(
                         sprite, new Scene3dInput().nodes(List.of(node)).camera(camera));
-        scene = scene3d.addChild(line, scene);
-        scene = scene3d.addChild(triangle, scene);
-        Scene3dInput complete = scene3d.addChild(mesh, scene);
-        BakedStoryboard baked = scene3d.generate(complete);
-        Scene3dTimeRangeResult range = scene3d.timeRange(complete);
+        scene = moe.tochi.osbtk.client.runtime.Scene3d.addChild(line, scene);
+        scene = moe.tochi.osbtk.client.runtime.Scene3d.addChild(triangle, scene);
+        Scene3dInput complete = moe.tochi.osbtk.client.runtime.Scene3d.addChild(mesh, scene);
+        BakedStoryboard baked = moe.tochi.osbtk.client.runtime.Scene3d.generate(complete);
+        Scene3dTimeRangeResult range = moe.tochi.osbtk.client.runtime.Scene3d.timeRange(complete);
 
         System.out.println(
                 Examples.map(

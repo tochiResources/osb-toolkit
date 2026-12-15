@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { Mesh2dAPI } from '../../../api/Mesh2dAPI';
 import type { Node2dInput } from '../../../models/Node2dInput';
 import type { OsbOrigin } from '../../../models/OsbOrigin';
@@ -7,23 +6,17 @@ import type { Mesh2dCreateOptions } from '../../options';
 import { isMesh2dCreateOptions } from '../../options';
 
 /**
- * The abstract osbClient `Mesh2d` base client.
+ * The stateless osbClient `Mesh2d` base client.
  */
-export abstract class Mesh2d implements Disposable {
-    /** Creates a new `Mesh2d` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: Mesh2dAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Mesh2d {
+    /** The stateless native bridge configuration resolved by the `Mesh2d` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Mesh2d` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Mesh2d` API client bound to the stateless native bridge. */
+    protected static get api(): Mesh2dAPI {
+        throw new Error('osbClient `Mesh2d` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -31,7 +24,7 @@ export abstract class Mesh2d implements Disposable {
      *
      * @returns A new 2D mesh node
      */
-    async create(): Promise<Node2dInput>;
+    static async create(): Promise<Node2dInput>;
     /**
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
@@ -39,7 +32,7 @@ export abstract class Mesh2d implements Disposable {
      *
      * @returns A new 2D mesh node
      */
-    async create(bitmapSize: number[] | null): Promise<Node2dInput>;
+    static async create(bitmapSize: number[] | null): Promise<Node2dInput>;
     /**
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
@@ -48,7 +41,7 @@ export abstract class Mesh2d implements Disposable {
      *
      * @returns A new 2D mesh node
      */
-    async create(bitmapSize: number[] | null, name: string | null): Promise<Node2dInput>;
+    static async create(bitmapSize: number[] | null, name: string | null): Promise<Node2dInput>;
     /**
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
@@ -58,7 +51,7 @@ export abstract class Mesh2d implements Disposable {
      *
      * @returns A new 2D mesh node
      */
-    async create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null): Promise<Node2dInput>;
+    static async create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null): Promise<Node2dInput>;
     /**
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
@@ -69,7 +62,7 @@ export abstract class Mesh2d implements Disposable {
      *
      * @returns A new 2D mesh node
      */
-    async create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null, texturePath: string | null): Promise<Node2dInput>;
+    static async create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null, texturePath: string | null): Promise<Node2dInput>;
     /**
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
@@ -77,7 +70,7 @@ export abstract class Mesh2d implements Disposable {
      *
      * @returns A new 2D mesh node
      */
-    async create(options: Mesh2dCreateOptions): Promise<Node2dInput>;
+    static async create(options: Mesh2dCreateOptions): Promise<Node2dInput>;
     /**
      * Create a 2D mesh node with optional texture, origin and bitmap size.
      *
@@ -85,7 +78,7 @@ export abstract class Mesh2d implements Disposable {
      *
      * @returns A new 2D mesh node
      */
-    async create(optionsOrBitmapSize?: Mesh2dCreateOptions | number[] | null, name?: string | null, origin?: OsbOrigin | null, texturePath?: string | null): Promise<Node2dInput> {
+    static async create(optionsOrBitmapSize?: Mesh2dCreateOptions | number[] | null, name?: string | null, origin?: OsbOrigin | null, texturePath?: string | null): Promise<Node2dInput> {
         const options: Mesh2dCreateOptions = isMesh2dCreateOptions(optionsOrBitmapSize)
             ? optionsOrBitmapSize
             : ({ bitmapSize: optionsOrBitmapSize, name: name, origin: origin, texturePath: texturePath } as Mesh2dCreateOptions);

@@ -21,24 +21,22 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let osz_path = root.join("map.osz");
     let osz_dir = root.join("osz");
     io::create_dir_all(&osz_dir)?;
-    let client = Client::new();
+    let _client = Client::new();
 
-    let beatmap = client.parsing.parse_osu(TextOptions {
+    let beatmap = osb_sdk::osb_client::Parsing::parse_osu(TextOptions {
         text: OSU.to_string(),
     })?;
     let audio = beatmap.audio_filename.clone();
     let parsed_file = attempt("Parsing.parseOsuFile", || {
         let text = io::read_string(&osu_path).map_err(|error| error.to_string())?;
-        client
-            .parsing
-            .parse_osu(TextOptions { text })
+        osb_sdk::osb_client::Parsing::parse_osu(TextOptions { text })
             .map(|beatmap| beatmap.title)
             .map_err(|error| error.to_string())
     });
-    let parsed_osb = client.parsing.parse_osb(TextOptions {
+    let parsed_osb = osb_sdk::osb_client::Parsing::parse_osb(TextOptions {
         text: OSB.to_string(),
     })?;
-    let simplified = client.parsing.simplify(SimplifyOptions {
+    let simplified = osb_sdk::osb_client::Parsing::simplify(SimplifyOptions {
         points: vec![
             helpers::v2(0.0, 0.0),
             helpers::v2(1.0, 0.05),
@@ -46,15 +44,13 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         ],
         tolerance: 0.1,
     })?;
-    let exported_osu = client.parsing.export_osu(ExportOsuOptions { beatmap })?;
+    let exported_osu = osb_sdk::osb_client::Parsing::export_osu(ExportOsuOptions { beatmap })?;
 
     let osz_path_text = osz_path.to_string_lossy().to_string();
     let osz_dir_text = osz_dir.to_string_lossy().to_string();
     let osu_path_text = osu_path.to_string_lossy().to_string();
     let export_archive = attempt("Parsing.exportOsz", || {
-        client
-            .parsing
-            .export_osz(OszExportOptions {
+        osb_sdk::osb_client::Parsing::export_osz(OszExportOptions {
                 output: osz_path_text.clone(),
                 files: vec![osu_path_text],
             })
@@ -62,9 +58,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             .map_err(|error| error.to_string())
     });
     let import_archive = attempt("Parsing.importOsz", || {
-        client
-            .parsing
-            .import_osz(OszImportOptions {
+        osb_sdk::osb_client::Parsing::import_osz(OszImportOptions {
                 path: osz_path_text,
                 output_dir: osz_dir_text,
             })

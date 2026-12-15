@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { Camera2dAPI } from '../../api/Camera2dAPI';
 import { Camera2d as Camera2dBase } from '../base/runtime/Camera2d';
 
 /**
- * The osbClient `Camera2d` client.
+ * The abstract stateless osbClient `Camera2d` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Camera2d extends Camera2dBase implements Disposable {
-    /**
-     * Creates a new `Camera2d` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new Camera2dAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Camera2d extends Camera2dBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Camera2d` instance.
-     */
-    static instanceOf(value: unknown): value is Camera2d {
-        return value instanceof Camera2d;
+    /** The generated `Camera2d` API client bound to the stateless native bridge. */
+    protected static get api(): Camera2dAPI {
+        return new Camera2dAPI(this.configuration);
     }
 }

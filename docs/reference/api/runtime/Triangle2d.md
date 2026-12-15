@@ -1,6 +1,8 @@
 # Triangle2d
 
-The osbClient `Triangle2d` client. Its overloads take positional values from the
+The abstract stateless osbClient `Triangle2d` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,10 +13,10 @@ unwrapped into ordinary values.
 Create a 2D triangle node with optional texture, origin and bitmap size.
 
 ```ts
-create(texturePath: string): Node2dInput
-create(texturePath: string, bitmapSize: number[] | null): Node2dInput
-create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Node2dInput
-create(options: Triangle2dCreateOptions): Node2dInput
+static create(texturePath: string): Node2dInput
+static create(texturePath: string, bitmapSize: number[] | null): Node2dInput
+static create(texturePath: string, bitmapSize: number[] | null, origin: OsbOrigin | null): Node2dInput
+static create(options: Triangle2dCreateOptions): Node2dInput
 ```
 
 **Options — `Triangle2dCreateOptions`**

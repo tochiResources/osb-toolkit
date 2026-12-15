@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.MediaAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Media` client.
+ * The abstract stateless OsbClient `Media` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Media extends moe.tochi.osbtk.client.base.libraries.Media implements AutoCloseable {
+public abstract class Media extends moe.tochi.osbtk.client.base.libraries.Media {
     /**
-     * Creates a new `Media` client.
-     */
-    public Media() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Media` client using the given API client.
-     */
-    public Media(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Media(ClientLease lease) {
-        super(new MediaAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Media` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Media` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Media;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Media` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static MediaAPI api() {
+        return new MediaAPI(configuration());
+    }
 }

@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { TextAPI } from '../../../api/TextAPI';
 import type { GlyphAtlasInput } from '../../../models/GlyphAtlasInput';
 import type { Node3dInput } from '../../../models/Node3dInput';
@@ -9,23 +8,17 @@ import type { TextLayoutOptions } from '../../options';
 import { isTextLayoutOptions } from '../../options';
 
 /**
- * The abstract osbClient `Text` base client.
+ * The stateless osbClient `Text` base client.
  */
-export abstract class Text implements Disposable {
-    /** Creates a new `Text` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: TextAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Text {
+    /** The stateless native bridge configuration resolved by the `Text` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Text` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Text` API client bound to the stateless native bridge. */
+    protected static get api(): TextAPI {
+        throw new Error('osbClient `Text` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -36,7 +29,7 @@ export abstract class Text implements Disposable {
      *
      * @returns The laid-out glyphs
      */
-    async layout(atlas: GlyphAtlasInput, text: string): Promise<TextLayoutResult>;
+    static async layout(atlas: GlyphAtlasInput, text: string): Promise<TextLayoutResult>;
     /**
      * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
@@ -46,7 +39,7 @@ export abstract class Text implements Disposable {
      *
      * @returns The laid-out glyphs
      */
-    async layout(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): Promise<TextLayoutResult>;
+    static async layout(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): Promise<TextLayoutResult>;
     /**
      * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
@@ -54,7 +47,7 @@ export abstract class Text implements Disposable {
      *
      * @returns The laid-out glyphs
      */
-    async layout(options: TextLayoutOptions): Promise<TextLayoutResult>;
+    static async layout(options: TextLayoutOptions): Promise<TextLayoutResult>;
     /**
      * Lay out text against a bitmap glyph atlas and return positioned glyphs.
      *
@@ -62,7 +55,7 @@ export abstract class Text implements Disposable {
      *
      * @returns The laid-out glyphs
      */
-    async layout(optionsOrAtlas?: TextLayoutOptions | GlyphAtlasInput, text?: string, layoutOptions?: TextOptionsInput): Promise<TextLayoutResult> {
+    static async layout(optionsOrAtlas?: TextLayoutOptions | GlyphAtlasInput, text?: string, layoutOptions?: TextOptionsInput): Promise<TextLayoutResult> {
         const options: TextLayoutOptions = isTextLayoutOptions(optionsOrAtlas)
             ? optionsOrAtlas
             : ({ atlas: optionsOrAtlas, text: text, layoutOptions: layoutOptions } as TextLayoutOptions);
@@ -77,7 +70,7 @@ export abstract class Text implements Disposable {
      *
      * @returns A text node ready for a scene
      */
-    async plane(atlas: GlyphAtlasInput, text: string): Promise<Node3dInput>;
+    static async plane(atlas: GlyphAtlasInput, text: string): Promise<Node3dInput>;
     /**
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
@@ -87,7 +80,7 @@ export abstract class Text implements Disposable {
      *
      * @returns A text node ready for a scene
      */
-    async plane(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): Promise<Node3dInput>;
+    static async plane(atlas: GlyphAtlasInput, text: string, layoutOptions: TextOptionsInput): Promise<Node3dInput>;
     /**
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
@@ -95,7 +88,7 @@ export abstract class Text implements Disposable {
      *
      * @returns A text node ready for a scene
      */
-    async plane(options: TextLayoutOptions): Promise<Node3dInput>;
+    static async plane(options: TextLayoutOptions): Promise<Node3dInput>;
     /**
      * Create a 3D text node ready to add to a scene from laid-out glyphs.
      *
@@ -103,7 +96,7 @@ export abstract class Text implements Disposable {
      *
      * @returns A text node ready for a scene
      */
-    async plane(optionsOrAtlas?: TextLayoutOptions | GlyphAtlasInput, text?: string, layoutOptions?: TextOptionsInput): Promise<Node3dInput> {
+    static async plane(optionsOrAtlas?: TextLayoutOptions | GlyphAtlasInput, text?: string, layoutOptions?: TextOptionsInput): Promise<Node3dInput> {
         const options: TextLayoutOptions = isTextLayoutOptions(optionsOrAtlas)
             ? optionsOrAtlas
             : ({ atlas: optionsOrAtlas, text: text, layoutOptions: layoutOptions } as TextLayoutOptions);

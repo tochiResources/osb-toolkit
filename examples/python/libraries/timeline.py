@@ -19,7 +19,7 @@ from osbtk.client.options import HelperOptions, TimelineAddOptions, TimelineAllC
 
 
 def main() -> None:
-    timeline_client = Timeline(STATELESS)
+    timeline_client = Timeline
     channel = {
         "keys": [
             {"time": 0, "value": [0, 0]},

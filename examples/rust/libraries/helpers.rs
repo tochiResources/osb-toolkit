@@ -75,9 +75,9 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .len(),
     });
 
-    let client = OsbClient::new();
+    let _client = OsbClient::new();
     let helper_service = json!({
-        "call": client.helpers.call(HelperOptions {
+        "call": osb_sdk::osb_client::Helpers::call(HelperOptions {
             name: "easing.stretchEasing".to_string(),
             input: Some(json!({
                 "easing": Easing::InQuad,
@@ -86,14 +86,14 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 "to": 100.0,
             })),
         })?,
-        "commands": client.helpers.commands(HelperOptions {
+        "commands": osb_sdk::osb_client::Helpers::commands(HelperOptions {
             name: "command.shiftCommands".to_string(),
             input: Some(json!({
                 "commands": commands_input,
                 "delta": 50.0,
             })),
         })?,
-        "keyframes": client.helpers.keyframes(HelperOptions {
+        "keyframes": osb_sdk::osb_client::Helpers::keyframes(HelperOptions {
             name: "keyframe.scaleKeyframes".to_string(),
             input: Some(json!({
                 "channel": channel,

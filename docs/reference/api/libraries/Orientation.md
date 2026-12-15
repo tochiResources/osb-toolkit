@@ -1,6 +1,8 @@
 # Orientation
 
-The osbClient `Orientation` client. Its overloads take positional values from the
+The abstract stateless osbClient `Orientation` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,8 +13,8 @@ unwrapped into ordinary values.
 Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
 
 ```ts
-resolve(context: ProjectionContextInput, orientation: SpriteOrientationInput): ResolvedSpriteOutput
-resolve(options: OrientationResolveOptions): ResolvedSpriteOutput
+static resolve(context: ProjectionContextInput, orientation: SpriteOrientationInput): ResolvedSpriteOutput
+static resolve(options: OrientationResolveOptions): ResolvedSpriteOutput
 ```
 
 **Options — `OrientationResolveOptions`**

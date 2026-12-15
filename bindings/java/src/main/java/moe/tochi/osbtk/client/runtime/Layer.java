@@ -8,33 +8,16 @@ import moe.tochi.osbtk.api.LayerAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Layer` client.
+ * The abstract OsbClient `Layer` client. Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
  */
-public class Layer extends moe.tochi.osbtk.client.base.runtime.Layer implements AutoCloseable {
-    /**
-     * Creates a new `Layer` client bound to a live native runtime.
-     */
-    public Layer() {
-        this(ClientSessions.runtime(null, 640.0, 480.0), 0);
-    }
-
-    /**
-     * Creates a new `Layer` client using the given API client.
-     */
-    public Layer(ApiClient apiClient) {
-        this(ClientSessions.runtime(apiClient, 640.0, 480.0), 0);
-    }
-
-    /**
-     * Creates a new `Layer` client bound to a handle.
-     */
-    public Layer(ApiClient apiClient, int handle) {
-        this(ClientSessions.runtime(apiClient, 640.0, 480.0), handle);
-    }
-
-    private Layer(ClientLease lease, int handle) {
+public abstract class Layer extends moe.tochi.osbtk.client.base.runtime.Layer implements AutoCloseable {
+    Layer(ClientLease lease, int handle) {
         super(new LayerAPI(lease.apiClient()), handle);
         initializeClient(lease);
+    }
+
+    static Layer createClient(ApiClient apiClient, int handle) {
+        return new LayerImpl(ClientSessions.runtime(apiClient, 640.0, 480.0), handle);
     }
 
     /**
@@ -56,7 +39,7 @@ public class Layer extends moe.tochi.osbtk.client.base.runtime.Layer implements 
      */
     @Override
     protected Sprite createSpriteClient(int layer, int sprite) {
-        return new Sprite(clientConfiguration, layer, sprite);
+        return Sprite.createClient(clientConfiguration, layer, sprite);
     }
 
     /**
@@ -68,7 +51,7 @@ public class Layer extends moe.tochi.osbtk.client.base.runtime.Layer implements 
      */
     @Override
     protected Animation createAnimationClient(int layer, int sprite) {
-        return new Animation(clientConfiguration, layer, sprite);
+        return Animation.createClient(clientConfiguration, layer, sprite);
     }
 
     /**
@@ -80,7 +63,7 @@ public class Layer extends moe.tochi.osbtk.client.base.runtime.Layer implements 
      */
     @Override
     protected Sample createSampleClient(int layer, int sample) {
-        return new Sample(clientConfiguration, layer, sample);
+        return Sample.createClient(clientConfiguration, layer, sample);
     }
 
     /**
@@ -91,7 +74,13 @@ public class Layer extends moe.tochi.osbtk.client.base.runtime.Layer implements 
      */
     @Override
     protected Group createGroupClient(int handle) {
-        return new Group(clientConfiguration, handle);
+        return Group.createClient(clientConfiguration, handle);
     }
 
+}
+
+class LayerImpl extends Layer {
+    LayerImpl(ClientLease lease, int handle) {
+        super(lease, handle);
+    }
 }

@@ -1,16 +1,19 @@
 # C++ osb_client header
 
 `bindings/cpp/osbtk_osb_client.hpp` is generated from the contract alongside
-`osbtk_sdk.hpp`. It contains the `<X>Options` structs, abstract `detail::<X>Base`
-clients and the public concrete `<X>` superset clients.
+`osbtk_sdk.hpp`. It contains the `<X>Options` structs, static stateless
+`detail::<X>Base` implementations and the public `<X>` classes.
 
-- Stateless clients (`Core`, `Audio`, `Diagnostics`, `Optimize`, `Image`,
-  `ImageGen`, `Media`, `Scene3d`, `Helpers`) are members of
-  `osbtk::osb_client::Client`.
-- `osbtk::osb_client::Generator` owns a live runtime bridge and exposes the
-  generator operations directly. `get_layer`/`get_sprite` return concrete
-  `Layer`/`Sprite` clients, and its factory-created `Layer`, `Group`,
-  `Sprite`, `Animation` and `Sample` clients share its runtime bridge.
+- Constructing `osbtk::osb_client::Client client(library)` configures the shared
+  stateless native bridge. Stateless classes are abstract and resolve the
+  generated API against that bridge; call their static operations directly, for
+  example `osbtk::osb_client::Text::layout(options)`. They have no disposal.
+- `osbtk::osb_client::Generator` is the only runtime client that can be
+  initialized explicitly. Remember to dispose it after use to release its
+  native runtime. Its `get_layer`/`get_sprite` factories return concrete
+  `Layer`/`Sprite` clients, and `create_audio()` returns an `Audio` client bound
+  to the same runtime bridge. Other runtime clients cannot be initialized
+  explicitly; obtain them from factory methods.
 - Complex request options are typed structs (`ImageOptions`, `Shape`,
   `RgbaColor`, `ExtractFramesOptions`, ...). Only the contract's free-form
   values stay JSON strings (command `start_json`/`end_json`, helper
@@ -22,6 +25,7 @@ clients and the public concrete `<X>` superset clients.
 
 ```cpp
 osbtk::Library library(path);
+osbtk::osb_client::Client client(library);
 osbtk::osb_client::create_storyboard(library, [](osbtk::osb_client::Generator& sb) {
     osbtk::osb_client::Layer layer = sb.get_layer("Foreground");
     osbtk::osb_client::Sprite sprite =

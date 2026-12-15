@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.OrientationAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Orientation` client.
+ * The abstract stateless OsbClient `Orientation` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Orientation extends moe.tochi.osbtk.client.base.libraries.Orientation implements AutoCloseable {
+public abstract class Orientation extends moe.tochi.osbtk.client.base.libraries.Orientation {
     /**
-     * Creates a new `Orientation` client.
-     */
-    public Orientation() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Orientation` client using the given API client.
-     */
-    public Orientation(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Orientation(ClientLease lease) {
-        super(new OrientationAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Orientation` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Orientation` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Orientation;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Orientation` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static OrientationAPI api() {
+        return new OrientationAPI(configuration());
+    }
 }

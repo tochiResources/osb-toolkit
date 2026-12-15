@@ -27,18 +27,14 @@ public final class Media {
             Path framesDir = root.resolve("frames");
             Path clipPath = root.resolve("clip.mp4");
             Path audioPath = root.resolve("extracted.wav");
-            var media =
-                    new moe.tochi.osbtk.client.libraries.Media(
-                            Examples.statelessClient());
-            var imageGen =
-                    new moe.tochi.osbtk.client.libraries.ImageGen(
-                            Examples.statelessClient());
+
+
 
             Object rendered =
                     Examples.attempt(
                             "ImageGen.renderShapes",
                             () ->
-                                    imageGen
+                                    moe.tochi.osbtk.client.libraries.ImageGen
                                             .renderShapes(
                                                     RenderShapesOptions.builder()
                                                             .width(32)
@@ -69,13 +65,13 @@ public final class Media {
             Object info =
                     Examples.attempt(
                             "Media.info",
-                            () -> media.info(shapeOutput.toString()).getFormat());
+                            () -> moe.tochi.osbtk.client.libraries.Media.info(shapeOutput.toString()).getFormat());
             Object frames =
                     Examples.attempt(
                             "Media.extractFrames",
                             () -> {
                                 Files.createDirectories(framesDir);
-                                return media.extractFrames(
+                                return moe.tochi.osbtk.client.libraries.Media.extractFrames(
                                                 ExtractFramesOptions.builder()
                                                         .input(shapeOutput.toString())
                                                         .outputDir(framesDir.toString())
@@ -86,7 +82,7 @@ public final class Media {
                     Examples.attempt(
                             "Media.encodeVideo",
                             () ->
-                                    media.encodeVideo(
+                                    moe.tochi.osbtk.client.libraries.Media.encodeVideo(
                                                     EncodeVideoOptions.builder()
                                                             .inputPattern(
                                                                     framesDir
@@ -101,7 +97,7 @@ public final class Media {
                     Examples.attempt(
                             "Media.extractAudio",
                             () -> {
-                                media.extractAudio(clipPath.toString(), audioPath.toString());
+                                moe.tochi.osbtk.client.libraries.Media.extractAudio(clipPath.toString(), audioPath.toString());
                                 return Examples.map("status", "ok");
                             });
             if (!(audio instanceof java.util.Map)) {
@@ -111,7 +107,7 @@ public final class Media {
                     Examples.attempt(
                             "Media.exportStoryboard",
                             () ->
-                                    media.exportStoryboard(
+                                    moe.tochi.osbtk.client.libraries.Media.exportStoryboard(
                                                     StoryboardVideoOptions.builder()
                                                             .text(Examples.OSB)
                                                             .resourceDir(root.toString())

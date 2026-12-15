@@ -101,43 +101,43 @@ export interface Client {
   /** The audio library: FFT and the loaded audio. */
   audio: Audio;
   /** The diagnostics library: storyboard and mapset analysis. */
-  diagnostics: Diagnostics;
+  diagnostics: typeof Diagnostics;
   /** The optimization library: storyboard optimization and `.osb` round-trip. */
-  optimize: Optimize;
+  optimize: typeof Optimize;
   /** The 3D sprite orientation resolver. */
-  orientation: Orientation;
+  orientation: typeof Orientation;
   /** The signal loop detector. */
-  loop: Loop;
+  loop: typeof Loop;
   /** The image library: decode/encode and processing. */
-  image: Image;
+  image: typeof Image;
   /** The image-generation library: draw primitive shapes. */
-  imageGen: ImageGen;
+  imageGen: typeof ImageGen;
   /** The media library: probing, frame extraction/encoding and audio. */
-  media: Media;
+  media: typeof Media;
   /** The 2D scene library: bake a `Scene2d` into a storyboard. */
-  scene2d: Scene2d;
+  scene2d: typeof Scene2d;
   /** The 2D line value library. */
-  line2d: Line2d;
+  line2d: typeof Line2d;
   /** The 2D triangle value library. */
-  triangle2d: Triangle2d;
+  triangle2d: typeof Triangle2d;
   /** The 2D mesh value library. */
-  mesh2d: Mesh2d;
+  mesh2d: typeof Mesh2d;
   /** The 3D scene library: generate 2D command spans from a `Scene3d`. */
-  scene3d: Scene3d;
+  scene3d: typeof Scene3d;
   /** The world container library: host scenes, cameras and timelines. */
-  world: World;
+  world: typeof World;
   /** The timeline context library: switchable mapsets and difficulties. */
-  timelineContext: TimelineContext;
+  timelineContext: typeof TimelineContext;
   /** The 2D object-value library. */
-  object2d: Object2d;
+  object2d: typeof Object2d;
   /** The 3D object-value library (including the parser). */
-  object3d: Object3d;
+  object3d: typeof Object3d;
   /** The sprite subdivision service. */
-  subdivision: Subdivision;
+  subdivision: typeof Subdivision;
   /** The procedural sprite service. */
-  procedural: Procedural;
+  procedural: typeof Procedural;
   /** The glyph-atlas text layout service. */
-  text: Text;
+  text: typeof Text;
   /** The file-operations library (`osb-core`): the toolkit's filesystem API. */
   io: IO;
 }
@@ -148,30 +148,31 @@ export interface Client {
  * instead.
  */
 export function createClient(configuration: Configuration = nativeConfiguration()): Client {
+  const generator = new Generator(configuration);
   return {
     version: (): string => native.version(),
     helpers: createHelpers(new HelpersAPI(configuration)),
-    generator: new Generator(configuration),
-    audio: new Audio(configuration),
-    diagnostics: new Diagnostics(configuration),
-    optimize: new Optimize(configuration),
-    orientation: new Orientation(configuration),
-    loop: new Loop(configuration),
-    image: new Image(configuration),
-    imageGen: new ImageGen(configuration),
-    media: new Media(configuration),
-    scene2d: new Scene2d(configuration),
-    line2d: new Line2d(configuration),
-    triangle2d: new Triangle2d(configuration),
-    mesh2d: new Mesh2d(configuration),
-    scene3d: new Scene3d(configuration),
-    world: new World(configuration),
-    timelineContext: new TimelineContext(configuration),
-    object2d: new Object2d(configuration),
-    object3d: new Object3d(configuration),
-    subdivision: new Subdivision(configuration),
-    procedural: new Procedural(configuration),
-    text: new Text(configuration),
+    generator,
+    audio: generator.createAudio(),
+    diagnostics: Diagnostics,
+    optimize: Optimize,
+    orientation: Orientation,
+    loop: Loop,
+    image: Image,
+    imageGen: ImageGen,
+    media: Media,
+    scene2d: Scene2d,
+    line2d: Line2d,
+    triangle2d: Triangle2d,
+    mesh2d: Mesh2d,
+    scene3d: Scene3d,
+    world: World,
+    timelineContext: TimelineContext,
+    object2d: Object2d,
+    object3d: Object3d,
+    subdivision: Subdivision,
+    procedural: Procedural,
+    text: Text,
     io: createIO(),
   };
 }

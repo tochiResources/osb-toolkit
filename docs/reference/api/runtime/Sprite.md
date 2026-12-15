@@ -1,6 +1,8 @@
 # Sprite
 
-The osbClient `Sprite` client. Its overloads take positional values from the
+The abstract runtime osbClient `Sprite` client. Obtain an instance from a `Generator` or another runtime factory; it cannot be initialized explicitly.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 

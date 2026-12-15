@@ -22,17 +22,17 @@ public static class Curve
                 new Vector2(100, 0),
             ]
         );
-        Box2 bounds = osb.Curve.BoundingBox(line);
-        double length = osb.Curve.Length(line);
-        Vector2 point = osb.Curve.Point(line, 0.5);
-        Vector2 tangent = osb.Curve.Tangent(line, 0.5);
-        Vector2 normal = osb.Curve.Normal(line, 0.5);
-        double curvature = osb.Curve.Curvature(line, 0.5);
-        PointListResult sample = osb.Curve.Sample(9, line);
-        PointListResult flatten = osb.Curve.Flatten(line);
-        double distance = osb.Curve.DistanceTo(line, new Vector2(50, 20));
-        PointListResult offset = osb.Curve.Offset(line, 4);
-        PointListResult arc = osb.Curve.Arc(
+        Box2 bounds = tochiRes.osbTK.Client.Core.Curve.BoundingBox(line);
+        double length = tochiRes.osbTK.Client.Core.Curve.Length(line);
+        Vector2 point = tochiRes.osbTK.Client.Core.Curve.Point(line, 0.5);
+        Vector2 tangent = tochiRes.osbTK.Client.Core.Curve.Tangent(line, 0.5);
+        Vector2 normal = tochiRes.osbTK.Client.Core.Curve.Normal(line, 0.5);
+        double curvature = tochiRes.osbTK.Client.Core.Curve.Curvature(line, 0.5);
+        PointListResult sample = tochiRes.osbTK.Client.Core.Curve.Sample(9, line);
+        PointListResult flatten = tochiRes.osbTK.Client.Core.Curve.Flatten(line);
+        double distance = tochiRes.osbTK.Client.Core.Curve.DistanceTo(line, new Vector2(50, 20));
+        PointListResult offset = tochiRes.osbTK.Client.Core.Curve.Offset(line, 4);
+        PointListResult arc = tochiRes.osbTK.Client.Core.Curve.Arc(
             new ArcOptions
             {
                 Center = new Vector2(0, 0),
@@ -42,7 +42,7 @@ public static class Curve
                 Count = 9,
             }
         );
-        PointListResult ellipse = osb.Curve.Ellipse(
+        PointListResult ellipse = tochiRes.osbTK.Client.Core.Curve.Ellipse(
             new EllipseOptions
             {
                 Center = new Vector2(0, 0),
@@ -51,7 +51,7 @@ public static class Curve
                 Count = 12,
             }
         );
-        Vector2 intersection = osb.Curve.LineIntersect(
+        Vector2 intersection = tochiRes.osbTK.Client.Core.Curve.LineIntersect(
             new LineIntersectOptions
             {
                 A1 = new Vector2(0, 0),
@@ -60,8 +60,8 @@ public static class Curve
                 B2 = new Vector2(10, 0),
             }
         );
-        FitResult fit = osb.Curve.Fit(new FitOptions { Points = sample.Points, Tolerance = 0.5 });
-        PointListResult stroke = osb.Curve.Stroke(
+        FitResult fit = tochiRes.osbTK.Client.Core.Curve.Fit(new FitOptions { Points = sample.Points, Tolerance = 0.5 });
+        PointListResult stroke = tochiRes.osbTK.Client.Core.Curve.Stroke(
             new StrokeOptions
             {
                 Points =
@@ -74,7 +74,7 @@ public static class Curve
                 Closed = false,
             }
         );
-        ContourListResult boolean = osb.Curve.Boolean(
+        ContourListResult boolean = tochiRes.osbTK.Client.Core.Curve.Boolean(
             new BooleanOptions
             {
                 Subject = Square(0),

@@ -1,6 +1,8 @@
 # Easing
 
-The osbClient `Easing` client. Its overloads take positional values from the
+The abstract stateless osbClient `Easing` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,9 +13,9 @@ unwrapped into ordinary values.
 Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
 ```ts
-amplifyBezier(t: number, x1: number, x2: number, y1: number, y2: number): number
-amplifyBezier(t: number, x1: number, x2: number, y1: number, y2: number, amount: number | null): number
-amplifyBezier(options: EasingAmplifyBezierOptions): number
+static amplifyBezier(t: number, x1: number, x2: number, y1: number, y2: number): number
+static amplifyBezier(t: number, x1: number, x2: number, y1: number, y2: number, amount: number | null): number
+static amplifyBezier(options: EasingAmplifyBezierOptions): number
 ```
 
 **Options — `EasingAmplifyBezierOptions`**
@@ -34,8 +36,8 @@ Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
 ```ts
-amplifyEasing(amount: number, easing: Easing, t: number): number
-amplifyEasing(options: EasingAmplifyEasingOptions): number
+static amplifyEasing(amount: number, easing: Easing, t: number): number
+static amplifyEasing(options: EasingAmplifyEasingOptions): number
 ```
 
 **Options — `EasingAmplifyEasingOptions`**
@@ -53,8 +55,8 @@ Strengthen or relax an easing curve toward linear while keeping its endpoints fi
 Evaluate a cubic-bezier easing curve at normalized time t.
 
 ```ts
-bezierValue(t: number, x1: number, x2: number, y1: number, y2: number): number
-bezierValue(options: EasingBezierValueOptions): number
+static bezierValue(t: number, x1: number, x2: number, y1: number, y2: number): number
+static bezierValue(options: EasingBezierValueOptions): number
 ```
 
 **Options — `EasingBezierValueOptions`**
@@ -74,9 +76,9 @@ Evaluate a cubic-bezier easing curve at normalized time t.
 Blend the outputs of two easing functions by an amount in 0..1.
 
 ```ts
-blendEasing(a: Easing, b: Easing, t: number): number
-blendEasing(a: Easing, b: Easing, t: number, amount: number | null): number
-blendEasing(options: EasingBlendEasingOptions): number
+static blendEasing(a: Easing, b: Easing, t: number): number
+static blendEasing(a: Easing, b: Easing, t: number, amount: number | null): number
+static blendEasing(options: EasingBlendEasingOptions): number
 ```
 
 **Options — `EasingBlendEasingOptions`**
@@ -95,9 +97,9 @@ Blend the outputs of two easing functions by an amount in 0..1.
 Dispatch a raw easing helper by name.
 
 ```ts
-call(name: string): unknown
-call(name: string, input: unknown): unknown
-call(options: HelperOptions): unknown
+static call(name: string): unknown
+static call(name: string, input: unknown): unknown
+static call(options: HelperOptions): unknown
 ```
 
 **Options — `HelperOptions`**
@@ -114,8 +116,8 @@ A motion-graphics helper call: a helper `name` plus its input.
 Compose two easing functions as outer(inner(t)).
 
 ```ts
-composeEasing(inner: Easing, outer: Easing, t: number): number
-composeEasing(options: EasingComposeEasingOptions): number
+static composeEasing(inner: Easing, outer: Easing, t: number): number
+static composeEasing(options: EasingComposeEasingOptions): number
 ```
 
 **Options — `EasingComposeEasingOptions`**
@@ -133,8 +135,8 @@ Compose two easing functions as outer(inner(t)).
 Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
 ```ts
-mirrorEasing(easing: Easing, t: number): number
-mirrorEasing(options: EasingMirrorEasingOptions): number
+static mirrorEasing(easing: Easing, t: number): number
+static mirrorEasing(options: EasingMirrorEasingOptions): number
 ```
 
 **Options — `EasingMirrorEasingOptions`**
@@ -151,8 +153,8 @@ Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 Run an easing forward over the first half and backward over the second.
 
 ```ts
-pingPongEasing(easing: Easing, t: number): number
-pingPongEasing(options: EasingPingPongEasingOptions): number
+static pingPongEasing(easing: Easing, t: number): number
+static pingPongEasing(options: EasingPingPongEasingOptions): number
 ```
 
 **Options — `EasingPingPongEasingOptions`**
@@ -169,8 +171,8 @@ Run an easing forward over the first half and backward over the second.
 Evaluate a piecewise easing remap defined by segments.
 
 ```ts
-remapEasing(segments: EasingSegmentInput[], t: number): number
-remapEasing(options: EasingRemapEasingOptions): number
+static remapEasing(segments: EasingSegmentInput[], t: number): number
+static remapEasing(options: EasingRemapEasingOptions): number
 ```
 
 **Options — `EasingRemapEasingOptions`**
@@ -187,9 +189,9 @@ Evaluate a piecewise easing remap defined by segments.
 Tile an easing function a number of times across normalized time.
 
 ```ts
-repeatEasing(easing: Easing, t: number): number
-repeatEasing(easing: Easing, t: number, count: number | null): number
-repeatEasing(options: EasingRepeatEasingOptions): number
+static repeatEasing(easing: Easing, t: number): number
+static repeatEasing(easing: Easing, t: number, count: number | null): number
+static repeatEasing(options: EasingRepeatEasingOptions): number
 ```
 
 **Options — `EasingRepeatEasingOptions`**
@@ -207,8 +209,8 @@ Tile an easing function a number of times across normalized time.
 Time-reverse an easing function while keeping the endpoints fixed.
 
 ```ts
-reverseEasing(easing: Easing, t: number): number
-reverseEasing(options: EasingReverseEasingOptions): number
+static reverseEasing(easing: Easing, t: number): number
+static reverseEasing(options: EasingReverseEasingOptions): number
 ```
 
 **Options — `EasingReverseEasingOptions`**
@@ -225,9 +227,9 @@ Time-reverse an easing function while keeping the endpoints fixed.
 Sample a cubic-bezier easing curve into a list of values.
 
 ```ts
-sampleBezier(x1: number, x2: number, y1: number, y2: number): number[]
-sampleBezier(x1: number, x2: number, y1: number, y2: number, count: number | null): number[]
-sampleBezier(options: EasingSampleBezierOptions): number[]
+static sampleBezier(x1: number, x2: number, y1: number, y2: number): number[]
+static sampleBezier(x1: number, x2: number, y1: number, y2: number, count: number | null): number[]
+static sampleBezier(options: EasingSampleBezierOptions): number[]
 ```
 
 **Options — `EasingSampleBezierOptions`**
@@ -247,9 +249,9 @@ Sample a cubic-bezier easing curve into a list of values.
 Sample a named easing function into a list of evenly spaced values.
 
 ```ts
-sampleEasing(easing: Easing): number[]
-sampleEasing(easing: Easing, count: number | null): number[]
-sampleEasing(options: EasingSampleEasingOptions): number[]
+static sampleEasing(easing: Easing): number[]
+static sampleEasing(easing: Easing, count: number | null): number[]
+static sampleEasing(options: EasingSampleEasingOptions): number[]
 ```
 
 **Options — `EasingSampleEasingOptions`**
@@ -266,8 +268,8 @@ Sample a named easing function into a list of evenly spaced values.
 Return the stagger offset for an element index and step.
 
 ```ts
-staggerEasing(index: number, step: number): number
-staggerEasing(options: EasingStaggerEasingOptions): number
+static staggerEasing(index: number, step: number): number
+static staggerEasing(options: EasingStaggerEasingOptions): number
 ```
 
 **Options — `EasingStaggerEasingOptions`**
@@ -284,8 +286,8 @@ Return the stagger offset for an element index and step.
 Evaluate an easing over a subrange by remapping normalized time before applying it.
 
 ```ts
-stretchEasing(easing: Easing, from: number, t: number, to: number): number
-stretchEasing(options: EasingStretchEasingOptions): number
+static stretchEasing(easing: Easing, from: number, t: number, to: number): number
+static stretchEasing(options: EasingStretchEasingOptions): number
 ```
 
 **Options — `EasingStretchEasingOptions`**

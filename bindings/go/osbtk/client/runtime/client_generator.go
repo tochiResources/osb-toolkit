@@ -4,7 +4,7 @@ import (
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 )
 
-// Generator is the OsbClient high-level client.
+// Generator is the runtime OsbClient client. Remember to close it after use when initialized explicitly.
 type Generator struct {
 	*generatorBase
 }
@@ -13,7 +13,7 @@ func newGeneratorFromSession(session *osbtk.ClientSession, owns bool) *Generator
 	return &Generator{generatorBase: newGeneratorBase(session.API.GeneratorAPI, session, owns)}
 }
 
-// NewGenerator creates a Generator client bound to a live native runtime.
+// NewGenerator creates a Generator client bound to a live native runtime. Remember to close it after use when initialized explicitly.
 func NewGenerator(configuration *osbtk.Configuration, size ...float64) (*Generator, error) {
 	width, height := 640.0, 480.0
 	if len(size) > 0 {

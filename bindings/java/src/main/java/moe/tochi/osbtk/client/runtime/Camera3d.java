@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.Camera3dAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Camera3d` client.
+ * The abstract stateless OsbClient `Camera3d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Camera3d extends moe.tochi.osbtk.client.base.runtime.Camera3d implements AutoCloseable {
+public abstract class Camera3d extends moe.tochi.osbtk.client.base.runtime.Camera3d {
     /**
-     * Creates a new `Camera3d` client.
-     */
-    public Camera3d() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Camera3d` client using the given API client.
-     */
-    public Camera3d(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Camera3d(ClientLease lease) {
-        super(new Camera3dAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Camera3d` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Camera3d` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Camera3d;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Camera3d` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static Camera3dAPI api() {
+        return new Camera3dAPI(configuration());
+    }
 }

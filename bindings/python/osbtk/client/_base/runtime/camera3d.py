@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.camera3d_api import Camera3dAPI
 from ....models.camera3d_create_request import Camera3dCreateRequest
 from ....models.camera3d_input import Camera3dInput
@@ -14,53 +12,27 @@ from ....models.camera3d_to_screen_space_request import Camera3dToScreenSpaceReq
 from ....models.matrix4 import Matrix4
 from ....models.vector3 import Vector3
 from ....models.vector4 import Vector4
-from ....client_support import Disposable
 from ...options import Camera3dCreateOptions, Camera3dLinearizeZOptions, Camera3dOpacityAtOptions, Camera3dStateOptions, Camera3dToScreenSpaceOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Camera3d(Disposable, ABC):
-    """The osb_client `Camera3d` abstract base client."""
+class Camera3d:
+    """The stateless osb_client `Camera3d` base client."""
 
-    def __init__(self, api: Camera3dAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Camera3d` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Camera3d":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> Camera3dAPI:
+        """Returns the generated `Camera3d` API bound to the stateless native bridge."""
+        return Camera3dAPI(cls._configuration())
 
     @overload
-    def create(self) -> Camera3dInput:
+    @classmethod
+    def create(cls) -> Camera3dInput:
         """Create an empty 3D camera value of the requested kind.
 
         Returns:
@@ -69,7 +41,8 @@ class Camera3d(Disposable, ABC):
         ...
 
     @overload
-    def create(self, kind: Optional[Camera3dKind]) -> Camera3dInput:
+    @classmethod
+    def create(cls, kind: Optional[Camera3dKind]) -> Camera3dInput:
         """Create an empty 3D camera value of the requested kind.
 
         Args:
@@ -81,7 +54,8 @@ class Camera3d(Disposable, ABC):
         ...
 
     @overload
-    def create(self, options: Camera3dCreateOptions) -> Camera3dInput:
+    @classmethod
+    def create(cls, options: Camera3dCreateOptions) -> Camera3dInput:
         """Create an empty 3D camera value of the requested kind.
 
         Args:
@@ -92,17 +66,19 @@ class Camera3d(Disposable, ABC):
         """
         ...
 
-    def create(self, *args: object, **kwargs: object) -> Camera3dInput:
+    @classmethod
+    def create(cls, *args: object, **kwargs: object) -> Camera3dInput:
         """Create an empty 3D camera value of the requested kind.
 
         Returns:
             A new 3D camera value
         """
         options = args[0] if args and isinstance(args[0], Camera3dCreateOptions) else Camera3dCreateOptions(*args, **kwargs)
-        return self._api.create(Camera3dCreateRequest(**to_kwargs(options)))
+        return cls._api().create(Camera3dCreateRequest(**to_kwargs(options)))
 
     @overload
-    def linearize_z(self, camera: Camera3dState, z: float) -> float:
+    @classmethod
+    def linearize_z(cls, camera: Camera3dState, z: float) -> float:
         """Linearize a normalized device depth value through the camera's clip planes.
 
         Args:
@@ -115,7 +91,8 @@ class Camera3d(Disposable, ABC):
         ...
 
     @overload
-    def linearize_z(self, options: Camera3dLinearizeZOptions) -> float:
+    @classmethod
+    def linearize_z(cls, options: Camera3dLinearizeZOptions) -> float:
         """Linearize a normalized device depth value through the camera's clip planes.
 
         Args:
@@ -126,17 +103,19 @@ class Camera3d(Disposable, ABC):
         """
         ...
 
-    def linearize_z(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def linearize_z(cls, *args: object, **kwargs: object) -> float:
         """Linearize a normalized device depth value through the camera's clip planes.
 
         Returns:
             The linearized depth
         """
         options = args[0] if args and isinstance(args[0], Camera3dLinearizeZOptions) else Camera3dLinearizeZOptions(*args, **kwargs)
-        return self._api.linearize_z(Camera3dLinearizeZRequest(**to_kwargs(options))).value
+        return cls._api().linearize_z(Camera3dLinearizeZRequest(**to_kwargs(options))).value
 
     @overload
-    def opacity_at(self, camera: Camera3dState, distance: float) -> float:
+    @classmethod
+    def opacity_at(cls, camera: Camera3dState, distance: float) -> float:
         """Evaluate the camera's near/far distance fade opacity at a depth.
 
         Args:
@@ -149,7 +128,8 @@ class Camera3d(Disposable, ABC):
         ...
 
     @overload
-    def opacity_at(self, options: Camera3dOpacityAtOptions) -> float:
+    @classmethod
+    def opacity_at(cls, options: Camera3dOpacityAtOptions) -> float:
         """Evaluate the camera's near/far distance fade opacity at a depth.
 
         Args:
@@ -160,17 +140,19 @@ class Camera3d(Disposable, ABC):
         """
         ...
 
-    def opacity_at(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def opacity_at(cls, *args: object, **kwargs: object) -> float:
         """Evaluate the camera's near/far distance fade opacity at a depth.
 
         Returns:
             The distance fade opacity
         """
         options = args[0] if args and isinstance(args[0], Camera3dOpacityAtOptions) else Camera3dOpacityAtOptions(*args, **kwargs)
-        return self._api.opacity_at(Camera3dOpacityAtRequest(**to_kwargs(options))).value
+        return cls._api().opacity_at(Camera3dOpacityAtRequest(**to_kwargs(options))).value
 
     @overload
-    def state_at(self, camera: Camera3dInput, time: float) -> Camera3dState:
+    @classmethod
+    def state_at(cls, camera: Camera3dInput, time: float) -> Camera3dState:
         """Sample a 3D camera's projection and view state at a time.
 
         Args:
@@ -183,7 +165,8 @@ class Camera3d(Disposable, ABC):
         ...
 
     @overload
-    def state_at(self, options: Camera3dStateOptions) -> Camera3dState:
+    @classmethod
+    def state_at(cls, options: Camera3dStateOptions) -> Camera3dState:
         """Sample a 3D camera's projection and view state at a time.
 
         Args:
@@ -194,17 +177,19 @@ class Camera3d(Disposable, ABC):
         """
         ...
 
-    def state_at(self, *args: object, **kwargs: object) -> Camera3dState:
+    @classmethod
+    def state_at(cls, *args: object, **kwargs: object) -> Camera3dState:
         """Sample a 3D camera's projection and view state at a time.
 
         Returns:
             The sampled 3D camera
         """
         options = args[0] if args and isinstance(args[0], Camera3dStateOptions) else Camera3dStateOptions(*args, **kwargs)
-        return self._api.state_at(Camera3dStateRequest(**to_kwargs(options)))
+        return cls._api().state_at(Camera3dStateRequest(**to_kwargs(options)))
 
     @overload
-    def to_screen_space(self, camera: Camera3dState, point: Vector3, transform: Matrix4) -> Vector4:
+    @classmethod
+    def to_screen_space(cls, camera: Camera3dState, point: Vector3, transform: Matrix4) -> Vector4:
         """Project a 3D point through the camera into screen-space x, y, depth and w.
 
         Args:
@@ -218,7 +203,8 @@ class Camera3d(Disposable, ABC):
         ...
 
     @overload
-    def to_screen_space(self, options: Camera3dToScreenSpaceOptions) -> Vector4:
+    @classmethod
+    def to_screen_space(cls, options: Camera3dToScreenSpaceOptions) -> Vector4:
         """Project a 3D point through the camera into screen-space x, y, depth and w.
 
         Args:
@@ -229,11 +215,12 @@ class Camera3d(Disposable, ABC):
         """
         ...
 
-    def to_screen_space(self, *args: object, **kwargs: object) -> Vector4:
+    @classmethod
+    def to_screen_space(cls, *args: object, **kwargs: object) -> Vector4:
         """Project a 3D point through the camera into screen-space x, y, depth and w.
 
         Returns:
             The projected screen-space point `(x, y, depth, w)`
         """
         options = args[0] if args and isinstance(args[0], Camera3dToScreenSpaceOptions) else Camera3dToScreenSpaceOptions(*args, **kwargs)
-        return self._api.to_screen_space(Camera3dToScreenSpaceRequest(**to_kwargs(options)))
+        return cls._api().to_screen_space(Camera3dToScreenSpaceRequest(**to_kwargs(options)))

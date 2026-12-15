@@ -9,23 +9,18 @@ using SampleBase = global::tochiRes.osbTK.Client.Base.Runtime.Sample;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Sample` client.
+/// The abstract OsbClient `Sample` client. Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
 /// </summary>
-public class Sample : SampleBase, IDisposable
+public abstract class Sample : SampleBase, IDisposable
 {
-    /// <summary>
-    /// Creates a new `Sample` client.
-    /// </summary>
-    public Sample(Configuration configuration = null, int layer = 0, int sample = 0)
-        : this(ClientSessions.Runtime(configuration), layer, sample)
-    {
-    }
-
     private Sample(ClientLease lease, int layer, int sample)
         : base(new SampleAPI(lease.Transport, lease.Transport, lease.Configuration), layer, sample)
     {
         InitializeClient(lease.Configuration, lease);
     }
+
+    internal static Sample CreateClient(Configuration configuration = null, int layer = 0, int sample = 0) =>
+        new SampleImpl(ClientSessions.Runtime(configuration), layer, sample);
 
     /// <summary>
     /// Returns whether `value` is a `Sample` instance.
@@ -33,5 +28,13 @@ public class Sample : SampleBase, IDisposable
     public static bool InstanceOf(object value) => value is Sample;
 
     /// <summary>Creates the public sample client for a layer/sample handle pair.</summary>
-    protected override Sample CreateSampleClient(int layer, int sample) => new Sample(ClientConfiguration, layer, sample);
+    protected override Sample CreateSampleClient(int layer, int sample) => Sample.CreateClient(ClientConfiguration, layer, sample);
+
+    private sealed class SampleImpl : Sample
+    {
+        internal SampleImpl(ClientLease lease, int layer, int sample)
+            : base(lease, layer, sample)
+        {
+        }
+    }
 }

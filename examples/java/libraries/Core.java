@@ -17,25 +17,24 @@ public final class Core {
     private Core() {}
 
     public static void main(String[] args) throws Exception {
-        var core =
-                new moe.tochi.osbtk.client.core.Core(Examples.statelessClient());
-        String version = core.version();
-        double eased = core.applyEasing(Easing.IN_QUAD, 0.5);
+
+        String version = moe.tochi.osbtk.client.core.Core.version();
+        double eased = moe.tochi.osbtk.client.core.Core.applyEasing(Easing.IN_QUAD, 0.5);
         double customEased =
-                core.easingValue(
+                moe.tochi.osbtk.client.core.Core.easingValue(
                         EasingValueOptions.builder()
                                 .t(0.5)
                                 .cubicBezier(new CubicBezierEasing(0.42, 0.0, 0.58, 1.0))
                                 .build());
-        Vector2 originVector = core.getOriginVector(OsbOrigin.CENTRE, 100.0, 100.0);
+        Vector2 originVector = moe.tochi.osbtk.client.core.Core.getOriginVector(OsbOrigin.CENTRE, 100.0, 100.0);
         boolean inBounds =
-                core.inScreenBounds(
+                moe.tochi.osbtk.client.core.Core.inScreenBounds(
                         new Vector2().x(427.0).y(240.0),
                         new Vector2().x(100.0).y(100.0),
                         0.0,
                         originVector);
         MathResult math =
-                core.math(
+                moe.tochi.osbtk.client.core.Core.math(
                         "vec2.add",
                         List.of(new Vector2().x(1.0).y(2.0), new Vector2().x(3.0).y(4.0)));
 

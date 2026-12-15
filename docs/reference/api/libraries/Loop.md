@@ -1,6 +1,8 @@
 # Loop
 
-The osbClient `Loop` client. Its overloads take positional values from the
+The abstract stateless osbClient `Loop` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,8 +13,8 @@ unwrapped into ordinary values.
 Detect a repeating loop period in a channel or sample sequence.
 
 ```ts
-detect(maxPeriod: number, minPeriod: number, samples: LoopSampleInput[], tolerance: number): LoopDetectResult
-detect(options: LoopDetectOptions): LoopDetectResult
+static detect(maxPeriod: number, minPeriod: number, samples: LoopSampleInput[], tolerance: number): LoopDetectResult
+static detect(options: LoopDetectOptions): LoopDetectResult
 ```
 
 **Options — `LoopDetectOptions`**

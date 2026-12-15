@@ -11,11 +11,11 @@ use osb_sdk::osb_client::{Client, TextOptions};
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Client::new();
-    let osu = client.diagnostics.diagnose_osu(TextOptions {
+    let _client = Client::new();
+    let osu = osb_sdk::osb_client::Diagnostics::diagnose_osu(TextOptions {
         text: OSU.to_string(),
     })?;
-    let osb = client.diagnostics.diagnose_osb(TextOptions {
+    let osb = osb_sdk::osb_client::Diagnostics::diagnose_osb(TextOptions {
         text: OSB.to_string(),
     })?;
 

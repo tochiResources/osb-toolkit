@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.Mesh2dAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Mesh2d` client.
+ * The abstract stateless OsbClient `Mesh2d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Mesh2d extends moe.tochi.osbtk.client.base.runtime.Mesh2d implements AutoCloseable {
+public abstract class Mesh2d extends moe.tochi.osbtk.client.base.runtime.Mesh2d {
     /**
-     * Creates a new `Mesh2d` client.
-     */
-    public Mesh2d() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Mesh2d` client using the given API client.
-     */
-    public Mesh2d(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Mesh2d(ClientLease lease) {
-        super(new Mesh2dAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Mesh2d` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Mesh2d` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Mesh2d;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Mesh2d` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static Mesh2dAPI api() {
+        return new Mesh2dAPI(configuration());
+    }
 }

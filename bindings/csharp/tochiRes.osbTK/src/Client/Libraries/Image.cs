@@ -9,28 +9,14 @@ using ImageBase = global::tochiRes.osbTK.Client.Base.Libraries.Image;
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The OsbClient `Image` client.
+/// The abstract stateless OsbClient `Image` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Image : ImageBase, IDisposable
+public abstract class Image : ImageBase
 {
-    /// <summary>
-    /// Creates a new `Image` client.
-    /// </summary>
-    public Image(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Image(ClientLease lease)
-        : base(new ImageAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Image` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Image;
-
-
+    /// <summary>The generated `Image` API client bound to the stateless native bridge.</summary>
+    protected static new ImageAPI Api =>
+        new ImageAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

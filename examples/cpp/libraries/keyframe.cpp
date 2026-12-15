@@ -5,7 +5,6 @@ int main() {
     try {
         examples::Library lib(examples::find_library());
         osbtk::osb_client::Client client(lib);
-        auto& keyframe = client.keyframe;
 
         const osbtk::osb_client::Channel2d channel = {
             {osbtk::osb_client::Keyframe2d{std::nullopt, 0.0, {0.0, 0.0}},
@@ -14,94 +13,94 @@ int main() {
         osbtk::osb_client::KeyframeAlignKeyframesOptions align;
         align.channel = channel;
         align.beat = 250.0;
-        examples::print_field("align", keyframe.align_keyframes(align));
+        examples::print_field("align", osbtk::osb_client::Keyframe::align_keyframes(align));
 
         osbtk::osb_client::KeyframeEaseKeyframesOptions ease;
         ease.channel = channel;
         ease.easing = "OutQuad";
-        examples::print_field("ease", keyframe.ease_keyframes(ease));
+        examples::print_field("ease", osbtk::osb_client::Keyframe::ease_keyframes(ease));
 
         osbtk::osb_client::KeyframeFlattenOptions flatten;
         flatten.channel = channel;
         flatten.mode = "mean";
-        examples::print_field("flatten", keyframe.flatten(flatten));
+        examples::print_field("flatten", osbtk::osb_client::Keyframe::flatten(flatten));
 
         osbtk::osb_client::KeyframeLoopKeyframesOptions loop;
         loop.channel = channel;
         loop.count = 2;
-        examples::print_field("loop", keyframe.loop_keyframes(loop));
+        examples::print_field("loop", osbtk::osb_client::Keyframe::loop_keyframes(loop));
 
         osbtk::osb_client::KeyframeMergeKeyframesOptions merge;
         merge.channel = channel;
         merge.other = channel;
-        examples::print_field("merge", keyframe.merge_keyframes(merge));
+        examples::print_field("merge", osbtk::osb_client::Keyframe::merge_keyframes(merge));
 
         osbtk::osb_client::KeyframeMirrorOptions mirror;
         mirror.channel = channel;
         mirror.pivot = 100.0;
-        examples::print_field("mirror", keyframe.mirror(mirror));
+        examples::print_field("mirror", osbtk::osb_client::Keyframe::mirror(mirror));
 
         osbtk::osb_client::KeyframeOffsetKeyframesOptions offset;
         offset.channel = channel;
         offset.delta = 10.0;
-        examples::print_field("offset", keyframe.offset_keyframes(offset));
+        examples::print_field("offset", osbtk::osb_client::Keyframe::offset_keyframes(offset));
 
         osbtk::osb_client::KeyframePulseOptions pulse;
         pulse.amplitude = 10.0;
         pulse.frequency = 2.0;
-        examples::print_field("pulse", keyframe.pulse(pulse));
+        examples::print_field("pulse", osbtk::osb_client::Keyframe::pulse(pulse));
 
         osbtk::osb_client::KeyframeRandomizeOptions randomize;
         randomize.channel = channel;
         randomize.seed = 1;
         randomize.min = 0.0;
         randomize.max = 10.0;
-        examples::print_field("randomize", keyframe.randomize(randomize));
+        examples::print_field("randomize", osbtk::osb_client::Keyframe::randomize(randomize));
 
         osbtk::osb_client::KeyframeRepeatKeyframesOptions repeat;
         repeat.channel = channel;
         repeat.count = 2;
-        examples::print_field("repeat", keyframe.repeat_keyframes(repeat));
+        examples::print_field("repeat", osbtk::osb_client::Keyframe::repeat_keyframes(repeat));
 
         osbtk::osb_client::KeyframeResampleKeyframesOptions resample;
         resample.channel = channel;
         resample.count = 5;
-        examples::print_field("resample", keyframe.resample_keyframes(resample));
+        examples::print_field("resample", osbtk::osb_client::Keyframe::resample_keyframes(resample));
 
         osbtk::osb_client::KeyframeReverseKeyframesOptions reverse;
         reverse.channel = channel;
-        examples::print_field("reverse", keyframe.reverse_keyframes(reverse));
+        examples::print_field("reverse", osbtk::osb_client::Keyframe::reverse_keyframes(reverse));
 
         osbtk::osb_client::KeyframeScaleKeyframesOptions scale;
         scale.channel = channel;
         scale.factor = 2.0;
-        examples::print_field("scale", keyframe.scale_keyframes(scale));
+        examples::print_field("scale", osbtk::osb_client::Keyframe::scale_keyframes(scale));
 
         osbtk::osb_client::KeyframeScatterOptions scatter;
         scatter.seed = 1;
         scatter.count = 5;
-        examples::print_field("scatter", keyframe.scatter(scatter));
+        examples::print_field("scatter", osbtk::osb_client::Keyframe::scatter(scatter));
 
         osbtk::osb_client::KeyframeSimplifyKeyframesOptions simplify;
         simplify.channel = channel;
         simplify.tolerance = 0.5;
-        examples::print_field("simplify", keyframe.simplify_keyframes(simplify));
+        examples::print_field("simplify", osbtk::osb_client::Keyframe::simplify_keyframes(simplify));
 
         osbtk::osb_client::KeyframeSmoothKeyframesOptions smooth;
         smooth.channel = channel;
         smooth.window = 3;
-        examples::print_field("smooth", keyframe.smooth_keyframes(smooth));
+        examples::print_field("smooth", osbtk::osb_client::Keyframe::smooth_keyframes(smooth));
 
         osbtk::osb_client::KeyframeStaggerOptions stagger;
         stagger.index = 3;
         stagger.step = 100.0;
-        examples::print_field("stagger", keyframe.stagger(stagger));
+        examples::print_field("stagger", osbtk::osb_client::Keyframe::stagger(stagger));
 
         osbtk::osb_client::HelperOptions call;
-        call.name = "keyframe.scaleKeyframes";
+        call.name = "osbtk::osb_client::Keyframe::scaleKeyframes";
         call.input_json =
             "{\"channel\":" + osbtk::osb_client::json(channel) + ",\"factor\":2}";
-        examples::print_field("call", keyframe.call(call));
+        examples::print_field("call", osbtk::osb_client::Keyframe::call(call));
     } catch (const std::exception& error) {
         std::cerr << "FAIL: " << error.what() << "\n";
         return 1;

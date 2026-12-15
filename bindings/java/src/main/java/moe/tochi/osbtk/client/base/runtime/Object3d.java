@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.runtime;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Object3dAPI;
 import moe.tochi.osbtk.model.Node3dAddChildRequest;
 import moe.tochi.osbtk.model.Node3dInput;
@@ -20,59 +21,25 @@ import moe.tochi.osbtk.client.ParseObjOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Object3d` base client.
+ * The stateless OsbClient `Object3d` base client.
  */
-public abstract class Object3d implements AutoCloseable {
-    private final Object3dAPI api;
-
+public class Object3d {
     /**
-     * Creates a Object3d base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Object3d API
+     * @return the stateless API client
      */
-    protected Object3d(Object3dAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Object3d` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static Object3dAPI api() {
+        return new Object3dAPI(configuration());
     }
 
     /**
@@ -83,7 +50,7 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The updated 3D node
      */
-    public moe.tochi.osbtk.model.Node3dInput addChild(Node3dInput child, Node3dInput node) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput addChild(Node3dInput child, Node3dInput node) throws ApiException {
         return addChild(Node3dAddChildOptions.builder().child(child).node(node).build());
     }
 
@@ -94,8 +61,8 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The updated 3D node
      */
-    public moe.tochi.osbtk.model.Node3dInput addChild(Node3dAddChildOptions options) throws ApiException {
-        return api.addChild(new Node3dAddChildRequest()
+    public static moe.tochi.osbtk.model.Node3dInput addChild(Node3dAddChildOptions options) throws ApiException {
+        return api().addChild(new Node3dAddChildRequest()
             .child(options.child)
             .node(options.node));
     }
@@ -107,7 +74,7 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The parsed mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput parseGltf(List<Integer> bytes) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput parseGltf(List<Integer> bytes) throws ApiException {
         return parseGltf(ParseBytesOptions.builder().bytes(bytes).build());
     }
 
@@ -119,7 +86,7 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The parsed mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput parseGltf(List<Integer> bytes, ObjParseOptionsInput parseOptions) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput parseGltf(List<Integer> bytes, ObjParseOptionsInput parseOptions) throws ApiException {
         return parseGltf(ParseBytesOptions.builder().bytes(bytes).parseOptions(parseOptions).build());
     }
 
@@ -130,8 +97,8 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The parsed mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput parseGltf(ParseBytesOptions options) throws ApiException {
-        return api.parseGltf(new ParseBytesRequest()
+    public static moe.tochi.osbtk.model.Node3dInput parseGltf(ParseBytesOptions options) throws ApiException {
+        return api().parseGltf(new ParseBytesRequest()
             .bytes(options.bytes)
             .parseOptions(options.parseOptions));
     }
@@ -143,7 +110,7 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The parsed mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput parseObj(String text) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput parseObj(String text) throws ApiException {
         return parseObj(ParseObjOptions.builder().text(text).build());
     }
 
@@ -155,7 +122,7 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The parsed mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput parseObj(String text, ObjParseOptionsInput parseOptions) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput parseObj(String text, ObjParseOptionsInput parseOptions) throws ApiException {
         return parseObj(ParseObjOptions.builder().text(text).parseOptions(parseOptions).build());
     }
 
@@ -166,8 +133,8 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The parsed mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput parseObj(ParseObjOptions options) throws ApiException {
-        return api.parseObj(new ParseObjRequest()
+    public static moe.tochi.osbtk.model.Node3dInput parseObj(ParseObjOptions options) throws ApiException {
+        return api().parseObj(new ParseObjRequest()
             .parseOptions(options.parseOptions)
             .text(options.text));
     }
@@ -179,7 +146,7 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The parsed mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput parseStl(List<Integer> bytes) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput parseStl(List<Integer> bytes) throws ApiException {
         return parseStl(ParseBytesOptions.builder().bytes(bytes).build());
     }
 
@@ -191,7 +158,7 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The parsed mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput parseStl(List<Integer> bytes, ObjParseOptionsInput parseOptions) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput parseStl(List<Integer> bytes, ObjParseOptionsInput parseOptions) throws ApiException {
         return parseStl(ParseBytesOptions.builder().bytes(bytes).parseOptions(parseOptions).build());
     }
 
@@ -202,8 +169,8 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The parsed mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput parseStl(ParseBytesOptions options) throws ApiException {
-        return api.parseStl(new ParseBytesRequest()
+    public static moe.tochi.osbtk.model.Node3dInput parseStl(ParseBytesOptions options) throws ApiException {
+        return api().parseStl(new ParseBytesRequest()
             .bytes(options.bytes)
             .parseOptions(options.parseOptions));
     }
@@ -215,7 +182,7 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The updated 3D object state
      */
-    public moe.tochi.osbtk.model.Object3dState rotationFlip(Object3dState state) throws ApiException {
+    public static moe.tochi.osbtk.model.Object3dState rotationFlip(Object3dState state) throws ApiException {
         return rotationFlip(Object3dRotationFlipOptions.builder().state(state).build());
     }
 
@@ -227,7 +194,7 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The updated 3D object state
      */
-    public moe.tochi.osbtk.model.Object3dState rotationFlip(Object3dState state, Boolean flip) throws ApiException {
+    public static moe.tochi.osbtk.model.Object3dState rotationFlip(Object3dState state, Boolean flip) throws ApiException {
         return rotationFlip(Object3dRotationFlipOptions.builder().state(state).flip(flip).build());
     }
 
@@ -238,8 +205,8 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The updated 3D object state
      */
-    public moe.tochi.osbtk.model.Object3dState rotationFlip(Object3dRotationFlipOptions options) throws ApiException {
-        return api.rotationFlip(new Object3dRotationFlipRequest()
+    public static moe.tochi.osbtk.model.Object3dState rotationFlip(Object3dRotationFlipOptions options) throws ApiException {
+        return api().rotationFlip(new Object3dRotationFlipRequest()
             .flip(options.flip)
             .state(options.state));
     }
@@ -252,7 +219,7 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The sampled 3D object state
      */
-    public moe.tochi.osbtk.model.Object3dState stateAt(Node3dInput node, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.Object3dState stateAt(Node3dInput node, Double time) throws ApiException {
         return stateAt(Object3dStateOptions.builder().node(node).time(time).build());
     }
 
@@ -263,8 +230,8 @@ public abstract class Object3d implements AutoCloseable {
      *
      * @return The sampled 3D object state
      */
-    public moe.tochi.osbtk.model.Object3dState stateAt(Object3dStateOptions options) throws ApiException {
-        return api.stateAt(new Object3dStateRequest()
+    public static moe.tochi.osbtk.model.Object3dState stateAt(Object3dStateOptions options) throws ApiException {
+        return api().stateAt(new Object3dStateRequest()
             .node(options.node)
             .time(options.time));
     }

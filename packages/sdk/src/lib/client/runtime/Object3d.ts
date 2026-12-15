@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { Object3dAPI } from '../../api/Object3dAPI';
 import { Object3d as Object3dBase } from '../base/runtime/Object3d';
 
 /**
- * The osbClient `Object3d` client.
+ * The abstract stateless osbClient `Object3d` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Object3d extends Object3dBase implements Disposable {
-    /**
-     * Creates a new `Object3d` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new Object3dAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Object3d extends Object3dBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Object3d` instance.
-     */
-    static instanceOf(value: unknown): value is Object3d {
-        return value instanceof Object3d;
+    /** The generated `Object3d` API client bound to the stateless native bridge. */
+    protected static get api(): Object3dAPI {
+        return new Object3dAPI(this.configuration);
     }
 }

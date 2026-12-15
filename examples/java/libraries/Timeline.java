@@ -27,88 +27,86 @@ public final class Timeline {
     private Timeline() {}
 
     public static void main(String[] args) throws Exception {
-        var timelineClient =
-                new moe.tochi.osbtk.client.core.Timeline(
-                        Examples.statelessClient());
+
         Channel2d channel = Examples.channel();
         TimelineTree timeline = Examples.timeline();
 
         Map<String, Object> results =
                 Examples.map(
                         "add",
-                                timelineClient.add(
+                                moe.tochi.osbtk.client.core.Timeline.add(
                                         TimelineAddOptions.builder()
                                                 .timeline(timeline)
                                                 .channel(channel)
                                                 .start(500.0)
                                                 .build()),
                         "allClips",
-                                timelineClient.allClips(
+                                moe.tochi.osbtk.client.core.Timeline.allClips(
                                         TimelineAllClipsOptions.builder().timeline(timeline).build()),
                         "childCount",
-                                timelineClient.childCount(
+                                moe.tochi.osbtk.client.core.Timeline.childCount(
                                         TimelineChildCountOptions.builder().timeline(timeline).build()),
                         "clipCount",
-                                timelineClient.clipCount(
+                                moe.tochi.osbtk.client.core.Timeline.clipCount(
                                         TimelineClipCountOptions.builder().timeline(timeline).build()),
                         "duration",
-                                timelineClient.duration(
+                                moe.tochi.osbtk.client.core.Timeline.duration(
                                         TimelineDurationOptions.builder().timeline(timeline).build()),
                         "flush",
-                                timelineClient.flush(
+                                moe.tochi.osbtk.client.core.Timeline.flush(
                                         TimelineFlushOptions.builder().timeline(timeline).build()),
                         "group",
-                                timelineClient.group(
+                                moe.tochi.osbtk.client.core.Timeline.group(
                                         TimelineGroupOptions.builder()
                                                 .timeline(timeline)
                                                 .child(timeline)
                                                 .build()),
                         "merge",
-                                timelineClient.merge(
+                                moe.tochi.osbtk.client.core.Timeline.merge(
                                         TimelineMergeOptions.builder()
                                                 .timeline(timeline)
                                                 .other(timeline)
                                                 .build()),
-                        "create", timelineClient.newOp(),
+                        "create", moe.tochi.osbtk.client.core.Timeline.newOp(),
                         "repeat",
-                                timelineClient.repeat(
+                                moe.tochi.osbtk.client.core.Timeline.repeat(
                                         TimelineRepeatOptions.builder()
                                                 .timeline(timeline)
                                                 .count(2)
                                                 .build()),
                         "reverse",
-                                timelineClient.reverse(
+                                moe.tochi.osbtk.client.core.Timeline.reverse(
                                         TimelineReverseOptions.builder().timeline(timeline).build()),
                         "scale",
-                                timelineClient.scale(
+                                moe.tochi.osbtk.client.core.Timeline.scale(
                                         TimelineScaleOptions.builder()
                                                 .timeline(timeline)
                                                 .factor(2.0)
                                                 .build()),
                         "shift",
-                                timelineClient.shift(
+                                moe.tochi.osbtk.client.core.Timeline.shift(
                                         TimelineShiftOptions.builder()
                                                 .timeline(timeline)
                                                 .delta(100.0)
                                                 .build()),
                         "slice",
-                                timelineClient.slice(
+                                moe.tochi.osbtk.client.core.Timeline.slice(
                                         TimelineSliceOptions.builder()
                                                 .timeline(timeline)
                                                 .start(0.0)
                                                 .end(100.0)
                                                 .build()),
                         "stagger",
-                                timelineClient.stagger(
+                                moe.tochi.osbtk.client.core.Timeline.stagger(
                                         TimelineStaggerOptions.builder()
                                                 .timeline(timeline)
                                                 .step(100.0)
                                                 .build()),
                         "timeRange",
-                                timelineClient.timeRange(
+                                moe.tochi.osbtk.client.core.Timeline.timeRange(
                                         TimelineTimeRangeOptions.builder().timeline(timeline).build()),
                         "call",
-                                timelineClient.call(
+                                moe.tochi.osbtk.client.core.Timeline.call(
                                         "timeline.durationOf", Map.of("timeline", timeline)));
 
         System.out.println(results);

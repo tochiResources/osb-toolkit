@@ -1,6 +1,8 @@
 # Object2d
 
-The osbClient `Object2d` client. Its overloads take positional values from the
+The abstract stateless osbClient `Object2d` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,8 +13,8 @@ unwrapped into ordinary values.
 Append a child to a 2D object node and return the updated node.
 
 ```ts
-addChild(child: Node2dInput, node: Node2dInput): Node2dInput
-addChild(options: Node2dAddChildOptions): Node2dInput
+static addChild(child: Node2dInput, node: Node2dInput): Node2dInput
+static addChild(options: Node2dAddChildOptions): Node2dInput
 ```
 
 **Options — `Node2dAddChildOptions`**
@@ -29,8 +31,8 @@ Append a child node to a 2D group node and return the updated node.
 Sample a 2D object node's transform, opacity and color state at a time.
 
 ```ts
-stateAt(node: Node2dInput, time: number): Object2dState
-stateAt(options: Object2dStateOptions): Object2dState
+static stateAt(node: Node2dInput, time: number): Object2dState
+static stateAt(options: Object2dStateOptions): Object2dState
 ```
 
 **Options — `Object2dStateOptions`**

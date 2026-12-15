@@ -13,9 +13,7 @@ public final class Subdivision {
     private Subdivision() {}
 
     public static void main(String[] args) throws Exception {
-        var subdivision =
-                new moe.tochi.osbtk.client.libraries.Subdivision(
-                        Examples.statelessClient());
+
         SpriteProjectionInput projection =
                 new SpriteProjectionInput(
                         new SpriteProjectionInputOneOf2()
@@ -26,7 +24,7 @@ public final class Subdivision {
                 Examples.attempt(
                         "Subdivision.sprite",
                         () ->
-                                subdivision
+                                moe.tochi.osbtk.client.libraries.Subdivision
                                         .sprite(
                                                 List.of(0.5, 0.5),
                                                 new Vector2().x(100.0).y(100.0),

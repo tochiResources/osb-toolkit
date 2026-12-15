@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.core;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.KeyframeAPI;
 import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.Easing;
@@ -49,59 +50,25 @@ import moe.tochi.osbtk.client.KeyframeStaggerOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Keyframe` base client.
+ * The stateless OsbClient `Keyframe` base client.
  */
-public abstract class Keyframe implements AutoCloseable {
-    private final KeyframeAPI api;
-
+public class Keyframe {
     /**
-     * Creates a Keyframe base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Keyframe API
+     * @return the stateless API client
      */
-    protected Keyframe(KeyframeAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Keyframe` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static KeyframeAPI api() {
+        return new KeyframeAPI(configuration());
     }
 
     /**
@@ -109,7 +76,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The aligned keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes() throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes() throws ApiException {
         return alignKeyframes(KeyframeAlignKeyframesOptions.builder().build());
     }
 
@@ -120,7 +87,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The aligned keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat) throws ApiException {
         return alignKeyframes(KeyframeAlignKeyframesOptions.builder().beat(beat).build());
     }
 
@@ -132,7 +99,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The aligned keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel) throws ApiException {
         return alignKeyframes(KeyframeAlignKeyframesOptions.builder().beat(beat).channel(channel).build());
     }
 
@@ -145,7 +112,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The aligned keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return alignKeyframes(KeyframeAlignKeyframesOptions.builder().beat(beat).channel(channel).commands(commands).build());
     }
 
@@ -159,7 +126,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The aligned keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return alignKeyframes(KeyframeAlignKeyframesOptions.builder().beat(beat).channel(channel).commands(commands).kind(kind).build());
     }
 
@@ -174,7 +141,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The aligned keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double offset) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double offset) throws ApiException {
         return alignKeyframes(KeyframeAlignKeyframesOptions.builder().beat(beat).channel(channel).commands(commands).kind(kind).offset(offset).build());
     }
 
@@ -190,7 +157,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The aligned keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double offset, Integer subdivision) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(Double beat, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double offset, Integer subdivision) throws ApiException {
         return alignKeyframes(KeyframeAlignKeyframesOptions.builder().beat(beat).channel(channel).commands(commands).kind(kind).offset(offset).subdivision(subdivision).build());
     }
 
@@ -201,8 +168,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The aligned keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(KeyframeAlignKeyframesOptions options) throws ApiException {
-        return api.alignKeyframes(new KeyframeAlignKeyframesRequest()
+    public static moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(KeyframeAlignKeyframesOptions options) throws ApiException {
+        return api().alignKeyframes(new KeyframeAlignKeyframesRequest()
             .beat(options.beat)
             .channel(options.channel)
             .commands(options.commands)
@@ -218,7 +185,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    public Object call(String name) throws ApiException {
+    public static Object call(String name) throws ApiException {
         return call(HelperOptions.builder().name(name).build());
     }
 
@@ -230,7 +197,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    public Object call(String name, Object input) throws ApiException {
+    public static Object call(String name, Object input) throws ApiException {
         return call(HelperOptions.builder().name(name).input(input).build());
     }
 
@@ -241,8 +208,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    public Object call(HelperOptions options) throws ApiException {
-        return api.call(new HelperRequest()
+    public static Object call(HelperOptions options) throws ApiException {
+        return api().call(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
     }
@@ -254,7 +221,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The re-eased keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).build());
     }
 
@@ -266,7 +233,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The re-eased keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).build());
     }
 
@@ -279,7 +246,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The re-eased keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).build());
     }
 
@@ -293,7 +260,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The re-eased keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).kind(kind).build());
     }
 
@@ -308,7 +275,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The re-eased keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Integer samples) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(Easing easing, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Integer samples) throws ApiException {
         return easeKeyframes(KeyframeEaseKeyframesOptions.builder().easing(easing).channel(channel).commands(commands).kind(kind).samples(samples).build());
     }
 
@@ -319,8 +286,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The re-eased keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(KeyframeEaseKeyframesOptions options) throws ApiException {
-        return api.easeKeyframes(new KeyframeEaseKeyframesRequest()
+    public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(KeyframeEaseKeyframesOptions options) throws ApiException {
+        return api().easeKeyframes(new KeyframeEaseKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .easing(options.easing)
@@ -333,7 +300,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The flattened keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue flatten() throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten() throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().build());
     }
 
@@ -344,7 +311,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The flattened keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).build());
     }
 
@@ -356,7 +323,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The flattened keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).build());
     }
 
@@ -369,7 +336,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The flattened keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).commands(commands).build());
     }
 
@@ -383,7 +350,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The flattened keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).build());
     }
 
@@ -398,7 +365,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The flattened keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).mode(mode).build());
     }
 
@@ -414,7 +381,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The flattened keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode, Double value) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, String mode, Double value) throws ApiException {
         return flatten(KeyframeFlattenOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).mode(mode).value(value).build());
     }
 
@@ -425,8 +392,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The flattened keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue flatten(KeyframeFlattenOptions options) throws ApiException {
-        return api.flatten(new KeyframeFlattenRequest()
+    public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(KeyframeFlattenOptions options) throws ApiException {
+        return api().flatten(new KeyframeFlattenRequest()
             .axis(options.axis)
             .channel(options.channel)
             .commands(options.commands)
@@ -440,7 +407,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The looped keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes() throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes() throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().build());
     }
 
@@ -451,7 +418,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The looped keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel) throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().channel(channel).build());
     }
 
@@ -463,7 +430,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The looped keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().channel(channel).commands(commands).build());
     }
 
@@ -476,7 +443,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The looped keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count) throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().channel(channel).commands(commands).count(count).build());
     }
 
@@ -490,7 +457,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The looped keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end) throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).build());
     }
 
@@ -505,7 +472,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The looped keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind) throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).kind(kind).build());
     }
 
@@ -521,7 +488,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The looped keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind, Boolean pingPong) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind, Boolean pingPong) throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).kind(kind).pingPong(pingPong).build());
     }
 
@@ -538,7 +505,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The looped keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind, Boolean pingPong, Double start) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind, Boolean pingPong, Double start) throws ApiException {
         return loopKeyframes(KeyframeLoopKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).kind(kind).pingPong(pingPong).start(start).build());
     }
 
@@ -549,8 +516,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The looped keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(KeyframeLoopKeyframesOptions options) throws ApiException {
-        return api.loopKeyframes(new KeyframeLoopKeyframesRequest()
+    public static moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(KeyframeLoopKeyframesOptions options) throws ApiException {
+        return api().loopKeyframes(new KeyframeLoopKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .count(options.count)
@@ -567,7 +534,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The merged keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other) throws ApiException {
         return mergeKeyframes(KeyframeMergeKeyframesOptions.builder().other(other).build());
     }
 
@@ -579,7 +546,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The merged keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other, Double amount) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other, Double amount) throws ApiException {
         return mergeKeyframes(KeyframeMergeKeyframesOptions.builder().other(other).amount(amount).build());
     }
 
@@ -592,7 +559,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The merged keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other, Double amount, Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other, Double amount, Channel2d channel) throws ApiException {
         return mergeKeyframes(KeyframeMergeKeyframesOptions.builder().other(other).amount(amount).channel(channel).build());
     }
 
@@ -606,7 +573,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The merged keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other, Double amount, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other, Double amount, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return mergeKeyframes(KeyframeMergeKeyframesOptions.builder().other(other).amount(amount).channel(channel).commands(commands).build());
     }
 
@@ -621,7 +588,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The merged keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other, Double amount, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(Channel2d other, Double amount, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return mergeKeyframes(KeyframeMergeKeyframesOptions.builder().other(other).amount(amount).channel(channel).commands(commands).kind(kind).build());
     }
 
@@ -632,8 +599,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The merged keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(KeyframeMergeKeyframesOptions options) throws ApiException {
-        return api.mergeKeyframes(new KeyframeMergeKeyframesRequest()
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(KeyframeMergeKeyframesOptions options) throws ApiException {
+        return api().mergeKeyframes(new KeyframeMergeKeyframesRequest()
             .amount(options.amount)
             .channel(options.channel)
             .commands(options.commands)
@@ -646,7 +613,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The mirrored keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue mirror() throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror() throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().build());
     }
 
@@ -657,7 +624,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The mirrored keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).build());
     }
 
@@ -669,7 +636,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The mirrored keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).channel(channel).build());
     }
 
@@ -682,7 +649,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The mirrored keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).channel(channel).commands(commands).build());
     }
 
@@ -696,7 +663,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The mirrored keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).build());
     }
 
@@ -711,7 +678,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The mirrored keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double pivot) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double pivot) throws ApiException {
         return mirror(KeyframeMirrorOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).pivot(pivot).build());
     }
 
@@ -722,8 +689,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The mirrored keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue mirror(KeyframeMirrorOptions options) throws ApiException {
-        return api.mirror(new KeyframeMirrorRequest()
+    public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(KeyframeMirrorOptions options) throws ApiException {
+        return api().mirror(new KeyframeMirrorRequest()
             .axis(options.axis)
             .channel(options.channel)
             .commands(options.commands)
@@ -736,7 +703,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The offset keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes() throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes() throws ApiException {
         return offsetKeyframes(KeyframeOffsetKeyframesOptions.builder().build());
     }
 
@@ -747,7 +714,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The offset keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel) throws ApiException {
         return offsetKeyframes(KeyframeOffsetKeyframesOptions.builder().channel(channel).build());
     }
 
@@ -759,7 +726,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The offset keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return offsetKeyframes(KeyframeOffsetKeyframesOptions.builder().channel(channel).commands(commands).build());
     }
 
@@ -772,7 +739,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The offset keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double delta) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double delta) throws ApiException {
         return offsetKeyframes(KeyframeOffsetKeyframesOptions.builder().channel(channel).commands(commands).delta(delta).build());
     }
 
@@ -786,7 +753,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The offset keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double delta, Channel2d deltaChannel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double delta, Channel2d deltaChannel) throws ApiException {
         return offsetKeyframes(KeyframeOffsetKeyframesOptions.builder().channel(channel).commands(commands).delta(delta).deltaChannel(deltaChannel).build());
     }
 
@@ -801,7 +768,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The offset keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double delta, Channel2d deltaChannel, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double delta, Channel2d deltaChannel, StoryboardCommandKind kind) throws ApiException {
         return offsetKeyframes(KeyframeOffsetKeyframesOptions.builder().channel(channel).commands(commands).delta(delta).deltaChannel(deltaChannel).kind(kind).build());
     }
 
@@ -812,8 +779,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The offset keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(KeyframeOffsetKeyframesOptions options) throws ApiException {
-        return api.offsetKeyframes(new KeyframeOffsetKeyframesRequest()
+    public static moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(KeyframeOffsetKeyframesOptions options) throws ApiException {
+        return api().offsetKeyframes(new KeyframeOffsetKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .delta(options.delta)
@@ -826,7 +793,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The generated pulse channel
      */
-    public moe.tochi.osbtk.model.Channel2d pulse() throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d pulse() throws ApiException {
         return pulse(KeyframePulseOptions.builder().build());
     }
 
@@ -837,7 +804,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The generated pulse channel
      */
-    public moe.tochi.osbtk.model.Channel2d pulse(Double amplitude) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d pulse(Double amplitude) throws ApiException {
         return pulse(KeyframePulseOptions.builder().amplitude(amplitude).build());
     }
 
@@ -849,7 +816,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The generated pulse channel
      */
-    public moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base) throws ApiException {
         return pulse(KeyframePulseOptions.builder().amplitude(amplitude).base(base).build());
     }
 
@@ -862,7 +829,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The generated pulse channel
      */
-    public moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base, Double duration) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base, Double duration) throws ApiException {
         return pulse(KeyframePulseOptions.builder().amplitude(amplitude).base(base).duration(duration).build());
     }
 
@@ -876,7 +843,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The generated pulse channel
      */
-    public moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base, Double duration, Double frequency) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base, Double duration, Double frequency) throws ApiException {
         return pulse(KeyframePulseOptions.builder().amplitude(amplitude).base(base).duration(duration).frequency(frequency).build());
     }
 
@@ -891,7 +858,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The generated pulse channel
      */
-    public moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base, Double duration, Double frequency, Double phase) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base, Double duration, Double frequency, Double phase) throws ApiException {
         return pulse(KeyframePulseOptions.builder().amplitude(amplitude).base(base).duration(duration).frequency(frequency).phase(phase).build());
     }
 
@@ -907,7 +874,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The generated pulse channel
      */
-    public moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base, Double duration, Double frequency, Double phase, Double step) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d pulse(Double amplitude, Double base, Double duration, Double frequency, Double phase, Double step) throws ApiException {
         return pulse(KeyframePulseOptions.builder().amplitude(amplitude).base(base).duration(duration).frequency(frequency).phase(phase).step(step).build());
     }
 
@@ -918,8 +885,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The generated pulse channel
      */
-    public moe.tochi.osbtk.model.Channel2d pulse(KeyframePulseOptions options) throws ApiException {
-        return api.pulse(new KeyframePulseRequest()
+    public static moe.tochi.osbtk.model.Channel2d pulse(KeyframePulseOptions options) throws ApiException {
+        return api().pulse(new KeyframePulseRequest()
             .amplitude(options.amplitude)
             .base(options.base)
             .duration(options.duration)
@@ -933,7 +900,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The randomized keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue randomize() throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize() throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().build());
     }
 
@@ -944,7 +911,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The randomized keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).build());
     }
 
@@ -956,7 +923,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The randomized keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).build());
     }
 
@@ -969,7 +936,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The randomized keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).build());
     }
 
@@ -983,7 +950,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The randomized keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).build());
     }
 
@@ -998,7 +965,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The randomized keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).max(max).build());
     }
 
@@ -1014,7 +981,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The randomized keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).max(max).min(min).build());
     }
 
@@ -1031,7 +998,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The randomized keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).max(max).min(min).seed(seed).build());
     }
 
@@ -1049,7 +1016,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The randomized keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed, Double step) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(String axis, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Double max, Double min, Long seed, Double step) throws ApiException {
         return randomize(KeyframeRandomizeOptions.builder().axis(axis).channel(channel).commands(commands).kind(kind).max(max).min(min).seed(seed).step(step).build());
     }
 
@@ -1060,8 +1027,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The randomized keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue randomize(KeyframeRandomizeOptions options) throws ApiException {
-        return api.randomize(new KeyframeRandomizeRequest()
+    public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(KeyframeRandomizeOptions options) throws ApiException {
+        return api().randomize(new KeyframeRandomizeRequest()
             .axis(options.axis)
             .channel(options.channel)
             .commands(options.commands)
@@ -1077,7 +1044,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The repeated keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes() throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes() throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().build());
     }
 
@@ -1088,7 +1055,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The repeated keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel) throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().channel(channel).build());
     }
 
@@ -1100,7 +1067,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The repeated keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().channel(channel).commands(commands).build());
     }
 
@@ -1113,7 +1080,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The repeated keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count) throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().channel(channel).commands(commands).count(count).build());
     }
 
@@ -1127,7 +1094,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The repeated keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end) throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).build());
     }
 
@@ -1142,7 +1109,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The repeated keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind) throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).kind(kind).build());
     }
 
@@ -1158,7 +1125,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The repeated keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind, Boolean pingPong) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind, Boolean pingPong) throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).kind(kind).pingPong(pingPong).build());
     }
 
@@ -1175,7 +1142,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The repeated keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind, Boolean pingPong, Double start) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, Double end, StoryboardCommandKind kind, Boolean pingPong, Double start) throws ApiException {
         return repeatKeyframes(KeyframeRepeatKeyframesOptions.builder().channel(channel).commands(commands).count(count).end(end).kind(kind).pingPong(pingPong).start(start).build());
     }
 
@@ -1186,8 +1153,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The repeated keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(KeyframeRepeatKeyframesOptions options) throws ApiException {
-        return api.repeatKeyframes(new KeyframeRepeatKeyframesRequest()
+    public static moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(KeyframeRepeatKeyframesOptions options) throws ApiException {
+        return api().repeatKeyframes(new KeyframeRepeatKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .count(options.count)
@@ -1202,7 +1169,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The resampled keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes() throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes() throws ApiException {
         return resampleKeyframes(KeyframeResampleKeyframesOptions.builder().build());
     }
 
@@ -1213,7 +1180,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The resampled keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel) throws ApiException {
         return resampleKeyframes(KeyframeResampleKeyframesOptions.builder().channel(channel).build());
     }
 
@@ -1225,7 +1192,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The resampled keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return resampleKeyframes(KeyframeResampleKeyframesOptions.builder().channel(channel).commands(commands).build());
     }
 
@@ -1238,7 +1205,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The resampled keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count) throws ApiException {
         return resampleKeyframes(KeyframeResampleKeyframesOptions.builder().channel(channel).commands(commands).count(count).build());
     }
 
@@ -1252,7 +1219,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The resampled keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, StoryboardCommandKind kind) throws ApiException {
         return resampleKeyframes(KeyframeResampleKeyframesOptions.builder().channel(channel).commands(commands).count(count).kind(kind).build());
     }
 
@@ -1267,7 +1234,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The resampled keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, StoryboardCommandKind kind, Double step) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer count, StoryboardCommandKind kind, Double step) throws ApiException {
         return resampleKeyframes(KeyframeResampleKeyframesOptions.builder().channel(channel).commands(commands).count(count).kind(kind).step(step).build());
     }
 
@@ -1278,8 +1245,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The resampled keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(KeyframeResampleKeyframesOptions options) throws ApiException {
-        return api.resampleKeyframes(new KeyframeResampleKeyframesRequest()
+    public static moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(KeyframeResampleKeyframesOptions options) throws ApiException {
+        return api().resampleKeyframes(new KeyframeResampleKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .count(options.count)
@@ -1292,7 +1259,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The reversed keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes() throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes() throws ApiException {
         return reverseKeyframes(KeyframeReverseKeyframesOptions.builder().build());
     }
 
@@ -1303,7 +1270,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The reversed keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel) throws ApiException {
         return reverseKeyframes(KeyframeReverseKeyframesOptions.builder().channel(channel).build());
     }
 
@@ -1315,7 +1282,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The reversed keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return reverseKeyframes(KeyframeReverseKeyframesOptions.builder().channel(channel).commands(commands).build());
     }
 
@@ -1328,7 +1295,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The reversed keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double end) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double end) throws ApiException {
         return reverseKeyframes(KeyframeReverseKeyframesOptions.builder().channel(channel).commands(commands).end(end).build());
     }
 
@@ -1342,7 +1309,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The reversed keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind) throws ApiException {
         return reverseKeyframes(KeyframeReverseKeyframesOptions.builder().channel(channel).commands(commands).end(end).kind(kind).build());
     }
 
@@ -1357,7 +1324,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The reversed keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind, Double start) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(Channel2d channel, List<StoryboardCommand> commands, Double end, StoryboardCommandKind kind, Double start) throws ApiException {
         return reverseKeyframes(KeyframeReverseKeyframesOptions.builder().channel(channel).commands(commands).end(end).kind(kind).start(start).build());
     }
 
@@ -1368,8 +1335,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The reversed keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(KeyframeReverseKeyframesOptions options) throws ApiException {
-        return api.reverseKeyframes(new KeyframeReverseKeyframesRequest()
+    public static moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(KeyframeReverseKeyframesOptions options) throws ApiException {
+        return api().reverseKeyframes(new KeyframeReverseKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .end(options.end)
@@ -1384,7 +1351,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The scaled keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(Double factor) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(Double factor) throws ApiException {
         return scaleKeyframes(KeyframeScaleKeyframesOptions.builder().factor(factor).build());
     }
 
@@ -1396,7 +1363,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The scaled keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(Double factor, Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(Double factor, Channel2d channel) throws ApiException {
         return scaleKeyframes(KeyframeScaleKeyframesOptions.builder().factor(factor).channel(channel).build());
     }
 
@@ -1409,7 +1376,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The scaled keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(Double factor, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(Double factor, Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return scaleKeyframes(KeyframeScaleKeyframesOptions.builder().factor(factor).channel(channel).commands(commands).build());
     }
 
@@ -1423,7 +1390,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The scaled keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(Double factor, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(Double factor, Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return scaleKeyframes(KeyframeScaleKeyframesOptions.builder().factor(factor).channel(channel).commands(commands).kind(kind).build());
     }
 
@@ -1434,8 +1401,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The scaled keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(KeyframeScaleKeyframesOptions options) throws ApiException {
-        return api.scaleKeyframes(new KeyframeScaleKeyframesRequest()
+    public static moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(KeyframeScaleKeyframesOptions options) throws ApiException {
+        return api().scaleKeyframes(new KeyframeScaleKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .factor(options.factor)
@@ -1447,7 +1414,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The seeded scattered 3D points
      */
-    public List<moe.tochi.osbtk.model.Vector3> scatter() throws ApiException {
+    public static List<moe.tochi.osbtk.model.Vector3> scatter() throws ApiException {
         return scatter(KeyframeScatterOptions.builder().build());
     }
 
@@ -1458,7 +1425,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The seeded scattered 3D points
      */
-    public List<moe.tochi.osbtk.model.Vector3> scatter(Integer count) throws ApiException {
+    public static List<moe.tochi.osbtk.model.Vector3> scatter(Integer count) throws ApiException {
         return scatter(KeyframeScatterOptions.builder().count(count).build());
     }
 
@@ -1470,7 +1437,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The seeded scattered 3D points
      */
-    public List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max) throws ApiException {
+    public static List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max) throws ApiException {
         return scatter(KeyframeScatterOptions.builder().count(count).max(max).build());
     }
 
@@ -1483,7 +1450,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The seeded scattered 3D points
      */
-    public List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max, List<Double> min) throws ApiException {
+    public static List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max, List<Double> min) throws ApiException {
         return scatter(KeyframeScatterOptions.builder().count(count).max(max).min(min).build());
     }
 
@@ -1497,7 +1464,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The seeded scattered 3D points
      */
-    public List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max, List<Double> min, Long seed) throws ApiException {
+    public static List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max, List<Double> min, Long seed) throws ApiException {
         return scatter(KeyframeScatterOptions.builder().count(count).max(max).min(min).seed(seed).build());
     }
 
@@ -1512,7 +1479,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The seeded scattered 3D points
      */
-    public List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max, List<Double> min, Long seed, Double spread) throws ApiException {
+    public static List<moe.tochi.osbtk.model.Vector3> scatter(Integer count, List<Double> max, List<Double> min, Long seed, Double spread) throws ApiException {
         return scatter(KeyframeScatterOptions.builder().count(count).max(max).min(min).seed(seed).spread(spread).build());
     }
 
@@ -1523,8 +1490,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The seeded scattered 3D points
      */
-    public List<moe.tochi.osbtk.model.Vector3> scatter(KeyframeScatterOptions options) throws ApiException {
-        return api.scatter(new KeyframeScatterRequest()
+    public static List<moe.tochi.osbtk.model.Vector3> scatter(KeyframeScatterOptions options) throws ApiException {
+        return api().scatter(new KeyframeScatterRequest()
             .count(options.count)
             .max(options.max)
             .min(options.min)
@@ -1537,7 +1504,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The simplified keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes() throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes() throws ApiException {
         return simplifyKeyframes(KeyframeSimplifyKeyframesOptions.builder().build());
     }
 
@@ -1548,7 +1515,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The simplified keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel) throws ApiException {
         return simplifyKeyframes(KeyframeSimplifyKeyframesOptions.builder().channel(channel).build());
     }
 
@@ -1560,7 +1527,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The simplified keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return simplifyKeyframes(KeyframeSimplifyKeyframesOptions.builder().channel(channel).commands(commands).build());
     }
 
@@ -1573,7 +1540,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The simplified keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer decimals) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer decimals) throws ApiException {
         return simplifyKeyframes(KeyframeSimplifyKeyframesOptions.builder().channel(channel).commands(commands).decimals(decimals).build());
     }
 
@@ -1587,7 +1554,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The simplified keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer decimals, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer decimals, StoryboardCommandKind kind) throws ApiException {
         return simplifyKeyframes(KeyframeSimplifyKeyframesOptions.builder().channel(channel).commands(commands).decimals(decimals).kind(kind).build());
     }
 
@@ -1602,7 +1569,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The simplified keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer decimals, StoryboardCommandKind kind, Double tolerance) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(Channel2d channel, List<StoryboardCommand> commands, Integer decimals, StoryboardCommandKind kind, Double tolerance) throws ApiException {
         return simplifyKeyframes(KeyframeSimplifyKeyframesOptions.builder().channel(channel).commands(commands).decimals(decimals).kind(kind).tolerance(tolerance).build());
     }
 
@@ -1613,8 +1580,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The simplified keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(KeyframeSimplifyKeyframesOptions options) throws ApiException {
-        return api.simplifyKeyframes(new KeyframeSimplifyKeyframesRequest()
+    public static moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(KeyframeSimplifyKeyframesOptions options) throws ApiException {
+        return api().simplifyKeyframes(new KeyframeSimplifyKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .decimals(options.decimals)
@@ -1627,7 +1594,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The smoothed keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes() throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes() throws ApiException {
         return smoothKeyframes(KeyframeSmoothKeyframesOptions.builder().build());
     }
 
@@ -1638,7 +1605,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The smoothed keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(Channel2d channel) throws ApiException {
         return smoothKeyframes(KeyframeSmoothKeyframesOptions.builder().channel(channel).build());
     }
 
@@ -1650,7 +1617,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The smoothed keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(Channel2d channel, List<StoryboardCommand> commands) throws ApiException {
         return smoothKeyframes(KeyframeSmoothKeyframesOptions.builder().channel(channel).commands(commands).build());
     }
 
@@ -1663,7 +1630,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The smoothed keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind) throws ApiException {
         return smoothKeyframes(KeyframeSmoothKeyframesOptions.builder().channel(channel).commands(commands).kind(kind).build());
     }
 
@@ -1677,7 +1644,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The smoothed keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Integer window) throws ApiException {
+    public static moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(Channel2d channel, List<StoryboardCommand> commands, StoryboardCommandKind kind, Integer window) throws ApiException {
         return smoothKeyframes(KeyframeSmoothKeyframesOptions.builder().channel(channel).commands(commands).kind(kind).window(window).build());
     }
 
@@ -1688,8 +1655,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The smoothed keyframe channel or command list
      */
-    public moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(KeyframeSmoothKeyframesOptions options) throws ApiException {
-        return api.smoothKeyframes(new KeyframeSmoothKeyframesRequest()
+    public static moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(KeyframeSmoothKeyframesOptions options) throws ApiException {
+        return api().smoothKeyframes(new KeyframeSmoothKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .kind(options.kind)
@@ -1704,7 +1671,7 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The stagger offset in milliseconds
      */
-    public double stagger(Integer index, Double step) throws ApiException {
+    public static double stagger(Integer index, Double step) throws ApiException {
         return stagger(KeyframeStaggerOptions.builder().index(index).step(step).build());
     }
 
@@ -1715,8 +1682,8 @@ public abstract class Keyframe implements AutoCloseable {
      *
      * @return The stagger offset in milliseconds
      */
-    public double stagger(KeyframeStaggerOptions options) throws ApiException {
-        return api.stagger(new KeyframeStaggerRequest()
+    public static double stagger(KeyframeStaggerOptions options) throws ApiException {
+        return api().stagger(new KeyframeStaggerRequest()
             .index(options.index)
             .step(options.step)).getValue();
     }

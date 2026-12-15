@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { CoreAPI } from '../../../api/CoreAPI';
 import type { CubicBezierEasing } from '../../../models/CubicBezierEasing';
 import type { Easing } from '../../../models/Easing';
@@ -10,23 +9,17 @@ import type { ApplyEasingOptions, EasingValueOptions, GetOriginVectorOptions, In
 import { isApplyEasingOptions, isEasingValueOptions, isGetOriginVectorOptions, isInScreenBoundsOptions, isMathOptions } from '../../options';
 
 /**
- * The abstract osbClient `Core` base client.
+ * The stateless osbClient `Core` base client.
  */
-export abstract class Core implements Disposable {
-    /** Creates a new `Core` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: CoreAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Core {
+    /** The stateless native bridge configuration resolved by the `Core` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Core` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Core` API client bound to the stateless native bridge. */
+    protected static get api(): CoreAPI {
+        throw new Error('osbClient `Core` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -37,7 +30,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The eased value at `t`
      */
-    async applyEasing(easing: Easing, t: number): Promise<number>;
+    static async applyEasing(easing: Easing, t: number): Promise<number>;
     /**
      * Evaluate a named easing function at a normalized time in 0..1.
      *
@@ -45,7 +38,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The eased value at `t`
      */
-    async applyEasing(options: ApplyEasingOptions): Promise<number>;
+    static async applyEasing(options: ApplyEasingOptions): Promise<number>;
     /**
      * Evaluate a named easing function at a normalized time in 0..1.
      *
@@ -53,7 +46,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The eased value at `t`
      */
-    async applyEasing(optionsOrEasing?: ApplyEasingOptions | Easing, t?: number): Promise<number> {
+    static async applyEasing(optionsOrEasing?: ApplyEasingOptions | Easing, t?: number): Promise<number> {
         const options: ApplyEasingOptions = isApplyEasingOptions(optionsOrEasing)
             ? optionsOrEasing
             : ({ easing: optionsOrEasing, t: t } as ApplyEasingOptions);
@@ -67,7 +60,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The eased value at `t` for the named or cubic-bezier easing
      */
-    async easingValue(t: number): Promise<number>;
+    static async easingValue(t: number): Promise<number>;
     /**
      * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
@@ -76,7 +69,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The eased value at `t` for the named or cubic-bezier easing
      */
-    async easingValue(t: number, easing: Easing | null): Promise<number>;
+    static async easingValue(t: number, easing: Easing | null): Promise<number>;
     /**
      * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
@@ -86,7 +79,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The eased value at `t` for the named or cubic-bezier easing
      */
-    async easingValue(t: number, easing: Easing | null, cubicBezier: CubicBezierEasing | null): Promise<number>;
+    static async easingValue(t: number, easing: Easing | null, cubicBezier: CubicBezierEasing | null): Promise<number>;
     /**
      * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
@@ -94,7 +87,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The eased value at `t` for the named or cubic-bezier easing
      */
-    async easingValue(options: EasingValueOptions): Promise<number>;
+    static async easingValue(options: EasingValueOptions): Promise<number>;
     /**
      * Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
      *
@@ -102,7 +95,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The eased value at `t` for the named or cubic-bezier easing
      */
-    async easingValue(optionsOrT?: EasingValueOptions | number, easing?: Easing | null, cubicBezier?: CubicBezierEasing | null): Promise<number> {
+    static async easingValue(optionsOrT?: EasingValueOptions | number, easing?: Easing | null, cubicBezier?: CubicBezierEasing | null): Promise<number> {
         const options: EasingValueOptions = isEasingValueOptions(optionsOrT)
             ? optionsOrT
             : ({ t: optionsOrT, easing: easing, cubicBezier: cubicBezier } as EasingValueOptions);
@@ -118,7 +111,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The anchor offset for the origin
      */
-    async getOriginVector(origin: OsbOrigin, width: number, height: number): Promise<Vector2>;
+    static async getOriginVector(origin: OsbOrigin, width: number, height: number): Promise<Vector2>;
     /**
      * Return the anchor offset vector for an osu! origin at the given image size.
      *
@@ -126,7 +119,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The anchor offset for the origin
      */
-    async getOriginVector(options: GetOriginVectorOptions): Promise<Vector2>;
+    static async getOriginVector(options: GetOriginVectorOptions): Promise<Vector2>;
     /**
      * Return the anchor offset vector for an osu! origin at the given image size.
      *
@@ -134,7 +127,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The anchor offset for the origin
      */
-    async getOriginVector(optionsOrOrigin?: GetOriginVectorOptions | OsbOrigin, width?: number, height?: number): Promise<Vector2> {
+    static async getOriginVector(optionsOrOrigin?: GetOriginVectorOptions | OsbOrigin, width?: number, height?: number): Promise<Vector2> {
         const options: GetOriginVectorOptions = isGetOriginVectorOptions(optionsOrOrigin)
             ? optionsOrOrigin
             : ({ origin: optionsOrOrigin, width: width, height: height } as GetOriginVectorOptions);
@@ -151,7 +144,7 @@ export abstract class Core implements Disposable {
      *
      * @returns Whether the sprite's bounds intersect the screen
      */
-    async inScreenBounds(position: Vector2, size: Vector2, rotation: number, origin: Vector2): Promise<boolean>;
+    static async inScreenBounds(position: Vector2, size: Vector2, rotation: number, origin: Vector2): Promise<boolean>;
     /**
      * Check whether a rotated sprite's bounds intersect the screen.
      *
@@ -159,7 +152,7 @@ export abstract class Core implements Disposable {
      *
      * @returns Whether the sprite's bounds intersect the screen
      */
-    async inScreenBounds(options: InScreenBoundsOptions): Promise<boolean>;
+    static async inScreenBounds(options: InScreenBoundsOptions): Promise<boolean>;
     /**
      * Check whether a rotated sprite's bounds intersect the screen.
      *
@@ -167,7 +160,7 @@ export abstract class Core implements Disposable {
      *
      * @returns Whether the sprite's bounds intersect the screen
      */
-    async inScreenBounds(optionsOrPosition?: InScreenBoundsOptions | Vector2, size?: Vector2, rotation?: number, origin?: Vector2): Promise<boolean> {
+    static async inScreenBounds(optionsOrPosition?: InScreenBoundsOptions | Vector2, size?: Vector2, rotation?: number, origin?: Vector2): Promise<boolean> {
         const options: InScreenBoundsOptions = isInScreenBoundsOptions(optionsOrPosition)
             ? optionsOrPosition
             : ({ position: optionsOrPosition, size: size, rotation: rotation, origin: origin } as InScreenBoundsOptions);
@@ -181,7 +174,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The stateless math result
      */
-    async math(name: string): Promise<MathResult>;
+    static async math(name: string): Promise<MathResult>;
     /**
      * Evaluate a scalar or vector math operation through the stateless math surface.
      *
@@ -190,7 +183,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The stateless math result
      */
-    async math(name: string, args: unknown[]): Promise<MathResult>;
+    static async math(name: string, args: unknown[]): Promise<MathResult>;
     /**
      * Evaluate a scalar or vector math operation through the stateless math surface.
      *
@@ -198,7 +191,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The stateless math result
      */
-    async math(options: MathOptions): Promise<MathResult>;
+    static async math(options: MathOptions): Promise<MathResult>;
     /**
      * Evaluate a scalar or vector math operation through the stateless math surface.
      *
@@ -206,7 +199,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The stateless math result
      */
-    async math(optionsOrName?: MathOptions | string, args?: unknown[]): Promise<MathResult> {
+    static async math(optionsOrName?: MathOptions | string, args?: unknown[]): Promise<MathResult> {
         const options: MathOptions = isMathOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, args: args } as MathOptions);
@@ -218,7 +211,7 @@ export abstract class Core implements Disposable {
      *
      * @returns The runtime version
      */
-    async version(): Promise<string> {
+    static async version(): Promise<string> {
         return (await this.api.version()).version;
     }
 }

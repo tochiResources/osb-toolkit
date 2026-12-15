@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { Mesh2dAPI } from '../../api/Mesh2dAPI';
 import { Mesh2d as Mesh2dBase } from '../base/runtime/Mesh2d';
 
 /**
- * The osbClient `Mesh2d` client.
+ * The abstract stateless osbClient `Mesh2d` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Mesh2d extends Mesh2dBase implements Disposable {
-    /**
-     * Creates a new `Mesh2d` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new Mesh2dAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Mesh2d extends Mesh2dBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Mesh2d` instance.
-     */
-    static instanceOf(value: unknown): value is Mesh2d {
-        return value instanceof Mesh2d;
+    /** The generated `Mesh2d` API client bound to the stateless native bridge. */
+    protected static get api(): Mesh2dAPI {
+        return new Mesh2dAPI(this.configuration);
     }
 }

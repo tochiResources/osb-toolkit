@@ -9,28 +9,14 @@ using CoreBase = global::tochiRes.osbTK.Client.Base.Core.Core;
 namespace tochiRes.osbTK.Client.Core;
 
 /// <summary>
-/// The OsbClient `Core` client.
+/// The abstract stateless OsbClient `Core` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Core : CoreBase, IDisposable
+public abstract class Core : CoreBase
 {
-    /// <summary>
-    /// Creates a new `Core` client.
-    /// </summary>
-    public Core(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Core(ClientLease lease)
-        : base(new CoreAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Core` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Core;
-
-
+    /// <summary>The generated `Core` API client bound to the stateless native bridge.</summary>
+    protected static new CoreAPI Api =>
+        new CoreAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

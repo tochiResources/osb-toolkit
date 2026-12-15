@@ -9,28 +9,14 @@ using Triangle3dBase = global::tochiRes.osbTK.Client.Base.Runtime.Triangle3d;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Triangle3d` client.
+/// The abstract stateless OsbClient `Triangle3d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Triangle3d : Triangle3dBase, IDisposable
+public abstract class Triangle3d : Triangle3dBase
 {
-    /// <summary>
-    /// Creates a new `Triangle3d` client.
-    /// </summary>
-    public Triangle3d(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Triangle3d(ClientLease lease)
-        : base(new Triangle3dAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Triangle3d` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Triangle3d;
-
-
+    /// <summary>The generated `Triangle3d` API client bound to the stateless native bridge.</summary>
+    protected static new Triangle3dAPI Api =>
+        new Triangle3dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.core_api import CoreAPI
 from ....models.apply_easing_request import ApplyEasingRequest
 from ....models.cubic_bezier_easing import CubicBezierEasing
@@ -13,53 +11,27 @@ from ....models.math_request import MathRequest
 from ....models.math_result import MathResult
 from ....models.osb_origin import OsbOrigin
 from ....models.vector2 import Vector2
-from ....client_support import Disposable
 from ...options import ApplyEasingOptions, EasingValueOptions, GetOriginVectorOptions, InScreenBoundsOptions, MathOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Core(Disposable, ABC):
-    """The osb_client `Core` abstract base client."""
+class Core:
+    """The stateless osb_client `Core` base client."""
 
-    def __init__(self, api: CoreAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Core` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Core":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> CoreAPI:
+        """Returns the generated `Core` API bound to the stateless native bridge."""
+        return CoreAPI(cls._configuration())
 
     @overload
-    def apply_easing(self, easing: Easing, t: float) -> float:
+    @classmethod
+    def apply_easing(cls, easing: Easing, t: float) -> float:
         """Evaluate a named easing function at a normalized time in 0..1.
 
         Args:
@@ -72,7 +44,8 @@ class Core(Disposable, ABC):
         ...
 
     @overload
-    def apply_easing(self, options: ApplyEasingOptions) -> float:
+    @classmethod
+    def apply_easing(cls, options: ApplyEasingOptions) -> float:
         """Evaluate a named easing function at a normalized time in 0..1.
 
         Args:
@@ -83,17 +56,19 @@ class Core(Disposable, ABC):
         """
         ...
 
-    def apply_easing(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def apply_easing(cls, *args: object, **kwargs: object) -> float:
         """Evaluate a named easing function at a normalized time in 0..1.
 
         Returns:
             The eased value at `t`
         """
         options = args[0] if args and isinstance(args[0], ApplyEasingOptions) else ApplyEasingOptions(*args, **kwargs)
-        return self._api.apply_easing(ApplyEasingRequest(**to_kwargs(options))).value
+        return cls._api().apply_easing(ApplyEasingRequest(**to_kwargs(options))).value
 
     @overload
-    def easing_value(self, t: float) -> float:
+    @classmethod
+    def easing_value(cls, t: float) -> float:
         """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         Args:
@@ -105,7 +80,8 @@ class Core(Disposable, ABC):
         ...
 
     @overload
-    def easing_value(self, t: float, easing: Optional[Easing]) -> float:
+    @classmethod
+    def easing_value(cls, t: float, easing: Optional[Easing]) -> float:
         """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         Args:
@@ -118,7 +94,8 @@ class Core(Disposable, ABC):
         ...
 
     @overload
-    def easing_value(self, t: float, easing: Optional[Easing], cubicBezier: Optional[CubicBezierEasing]) -> float:
+    @classmethod
+    def easing_value(cls, t: float, easing: Optional[Easing], cubicBezier: Optional[CubicBezierEasing]) -> float:
         """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         Args:
@@ -132,7 +109,8 @@ class Core(Disposable, ABC):
         ...
 
     @overload
-    def easing_value(self, options: EasingValueOptions) -> float:
+    @classmethod
+    def easing_value(cls, options: EasingValueOptions) -> float:
         """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         Args:
@@ -143,17 +121,19 @@ class Core(Disposable, ABC):
         """
         ...
 
-    def easing_value(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def easing_value(cls, *args: object, **kwargs: object) -> float:
         """Evaluate a named easing or cubic-bezier curve at a normalized time in 0..1.
 
         Returns:
             The eased value at `t` for the named or cubic-bezier easing
         """
         options = args[0] if args and isinstance(args[0], EasingValueOptions) else EasingValueOptions(*args, **kwargs)
-        return self._api.easing_value(EasingValueRequest(**to_kwargs(options))).value
+        return cls._api().easing_value(EasingValueRequest(**to_kwargs(options))).value
 
     @overload
-    def get_origin_vector(self, origin: OsbOrigin, width: float, height: float) -> Vector2:
+    @classmethod
+    def get_origin_vector(cls, origin: OsbOrigin, width: float, height: float) -> Vector2:
         """Return the anchor offset vector for an osu! origin at the given image size.
 
         Args:
@@ -167,7 +147,8 @@ class Core(Disposable, ABC):
         ...
 
     @overload
-    def get_origin_vector(self, options: GetOriginVectorOptions) -> Vector2:
+    @classmethod
+    def get_origin_vector(cls, options: GetOriginVectorOptions) -> Vector2:
         """Return the anchor offset vector for an osu! origin at the given image size.
 
         Args:
@@ -178,17 +159,19 @@ class Core(Disposable, ABC):
         """
         ...
 
-    def get_origin_vector(self, *args: object, **kwargs: object) -> Vector2:
+    @classmethod
+    def get_origin_vector(cls, *args: object, **kwargs: object) -> Vector2:
         """Return the anchor offset vector for an osu! origin at the given image size.
 
         Returns:
             The anchor offset for the origin
         """
         options = args[0] if args and isinstance(args[0], GetOriginVectorOptions) else GetOriginVectorOptions(*args, **kwargs)
-        return self._api.get_origin_vector(GetOriginVectorRequest(**to_kwargs(options)))
+        return cls._api().get_origin_vector(GetOriginVectorRequest(**to_kwargs(options)))
 
     @overload
-    def in_screen_bounds(self, position: Vector2, size: Vector2, rotation: float, origin: Vector2) -> bool:
+    @classmethod
+    def in_screen_bounds(cls, position: Vector2, size: Vector2, rotation: float, origin: Vector2) -> bool:
         """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
@@ -203,7 +186,8 @@ class Core(Disposable, ABC):
         ...
 
     @overload
-    def in_screen_bounds(self, options: InScreenBoundsOptions) -> bool:
+    @classmethod
+    def in_screen_bounds(cls, options: InScreenBoundsOptions) -> bool:
         """Check whether a rotated sprite's bounds intersect the screen.
 
         Args:
@@ -214,17 +198,19 @@ class Core(Disposable, ABC):
         """
         ...
 
-    def in_screen_bounds(self, *args: object, **kwargs: object) -> bool:
+    @classmethod
+    def in_screen_bounds(cls, *args: object, **kwargs: object) -> bool:
         """Check whether a rotated sprite's bounds intersect the screen.
 
         Returns:
             Whether the sprite's bounds intersect the screen
         """
         options = args[0] if args and isinstance(args[0], InScreenBoundsOptions) else InScreenBoundsOptions(*args, **kwargs)
-        return self._api.in_screen_bounds(InScreenBoundsRequest(**to_kwargs(options))).value
+        return cls._api().in_screen_bounds(InScreenBoundsRequest(**to_kwargs(options))).value
 
     @overload
-    def math(self, name: str) -> MathResult:
+    @classmethod
+    def math(cls, name: str) -> MathResult:
         """Evaluate a scalar or vector math operation through the stateless math surface.
 
         Args:
@@ -236,7 +222,8 @@ class Core(Disposable, ABC):
         ...
 
     @overload
-    def math(self, name: str, args: Optional[List[Any]]) -> MathResult:
+    @classmethod
+    def math(cls, name: str, args: Optional[List[Any]]) -> MathResult:
         """Evaluate a scalar or vector math operation through the stateless math surface.
 
         Args:
@@ -249,7 +236,8 @@ class Core(Disposable, ABC):
         ...
 
     @overload
-    def math(self, options: MathOptions) -> MathResult:
+    @classmethod
+    def math(cls, options: MathOptions) -> MathResult:
         """Evaluate a scalar or vector math operation through the stateless math surface.
 
         Args:
@@ -260,19 +248,21 @@ class Core(Disposable, ABC):
         """
         ...
 
-    def math(self, *args: object, **kwargs: object) -> MathResult:
+    @classmethod
+    def math(cls, *args: object, **kwargs: object) -> MathResult:
         """Evaluate a scalar or vector math operation through the stateless math surface.
 
         Returns:
             The stateless math result
         """
         options = args[0] if args and isinstance(args[0], MathOptions) else MathOptions(*args, **kwargs)
-        return self._api.math(MathRequest(**to_kwargs(options)))
+        return cls._api().math(MathRequest(**to_kwargs(options)))
 
-    def version(self) -> str:
+    @classmethod
+    def version(cls) -> str:
         """Return the native osbTK engine version string.
 
         Returns:
             The runtime version
         """
-        return self._api.version().version
+        return cls._api().version().version

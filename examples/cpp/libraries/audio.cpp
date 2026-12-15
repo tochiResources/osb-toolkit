@@ -13,7 +13,8 @@ int main() {
             osbtk::osb_client::FftOptions options;
             options.path = wav_path;
             options.magnitudes = 4;
-            return client.audio.fft(options);
+            osbtk::osb_client::Generator generator(lib);
+            return generator.create_audio().fft(options);
         });
         if (audio_fft.ok) {
             examples::print_field(

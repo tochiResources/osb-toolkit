@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.timeline_api import TimelineAPI
 from ....models.channel2d import Channel2d
 from ....models.helper_request import HelperRequest
@@ -23,53 +21,27 @@ from ....models.timeline_slice_request import TimelineSliceRequest
 from ....models.timeline_stagger_request import TimelineStaggerRequest
 from ....models.timeline_time_range_request import TimelineTimeRangeRequest
 from ....models.timeline_tree import TimelineTree
-from ....client_support import Disposable
 from ...options import HelperOptions, TimelineAddOptions, TimelineAllClipsOptions, TimelineChildCountOptions, TimelineClipCountOptions, TimelineDurationOptions, TimelineFlushOptions, TimelineGroupOptions, TimelineMergeOptions, TimelineRepeatOptions, TimelineReverseOptions, TimelineScaleOptions, TimelineShiftOptions, TimelineSliceOptions, TimelineStaggerOptions, TimelineTimeRangeOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Timeline(Disposable, ABC):
-    """The osb_client `Timeline` abstract base client."""
+class Timeline:
+    """The stateless osb_client `Timeline` base client."""
 
-    def __init__(self, api: TimelineAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Timeline` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Timeline":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> TimelineAPI:
+        """Returns the generated `Timeline` API bound to the stateless native bridge."""
+        return TimelineAPI(cls._configuration())
 
     @overload
-    def add(self, channel: Channel2d, timeline: TimelineTree) -> TimelineTree:
+    @classmethod
+    def add(cls, channel: Channel2d, timeline: TimelineTree) -> TimelineTree:
         """Add a keyframe channel clip to a timeline at a start time.
 
         Args:
@@ -82,7 +54,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def add(self, channel: Channel2d, timeline: TimelineTree, start: Optional[float]) -> TimelineTree:
+    @classmethod
+    def add(cls, channel: Channel2d, timeline: TimelineTree, start: Optional[float]) -> TimelineTree:
         """Add a keyframe channel clip to a timeline at a start time.
 
         Args:
@@ -96,7 +69,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def add(self, options: TimelineAddOptions) -> TimelineTree:
+    @classmethod
+    def add(cls, options: TimelineAddOptions) -> TimelineTree:
         """Add a keyframe channel clip to a timeline at a start time.
 
         Args:
@@ -107,17 +81,19 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def add(self, *args: object, **kwargs: object) -> TimelineTree:
+    @classmethod
+    def add(cls, *args: object, **kwargs: object) -> TimelineTree:
         """Add a keyframe channel clip to a timeline at a start time.
 
         Returns:
             The timeline with the clip added
         """
         options = args[0] if args and isinstance(args[0], TimelineAddOptions) else TimelineAddOptions(*args, **kwargs)
-        return self._api.add(TimelineAddRequest(**to_kwargs(options))).value
+        return cls._api().add(TimelineAddRequest(**to_kwargs(options))).value
 
     @overload
-    def all_clips(self, timeline: TimelineTree) -> List[TimelineClipItem]:
+    @classmethod
+    def all_clips(cls, timeline: TimelineTree) -> List[TimelineClipItem]:
         """Return every clip in a timeline tree in shared time coordinates.
 
         Args:
@@ -129,7 +105,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def all_clips(self, options: TimelineAllClipsOptions) -> List[TimelineClipItem]:
+    @classmethod
+    def all_clips(cls, options: TimelineAllClipsOptions) -> List[TimelineClipItem]:
         """Return every clip in a timeline tree in shared time coordinates.
 
         Args:
@@ -140,17 +117,19 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def all_clips(self, *args: object, **kwargs: object) -> List[TimelineClipItem]:
+    @classmethod
+    def all_clips(cls, *args: object, **kwargs: object) -> List[TimelineClipItem]:
         """Return every clip in a timeline tree in shared time coordinates.
 
         Returns:
             Every timeline clip in shared time coordinates
         """
         options = args[0] if args and isinstance(args[0], TimelineAllClipsOptions) else TimelineAllClipsOptions(*args, **kwargs)
-        return self._api.all_clips(TimelineAllClipsRequest(**to_kwargs(options))).value
+        return cls._api().all_clips(TimelineAllClipsRequest(**to_kwargs(options))).value
 
     @overload
-    def call(self, name: str) -> Any:
+    @classmethod
+    def call(cls, name: str) -> Any:
         """Dispatch a raw timeline helper by name.
 
         Args:
@@ -162,7 +141,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def call(self, name: str, input: Optional[Any]) -> Any:
+    @classmethod
+    def call(cls, name: str, input: Optional[Any]) -> Any:
         """Dispatch a raw timeline helper by name.
 
         Args:
@@ -175,7 +155,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def call(self, options: HelperOptions) -> Any:
+    @classmethod
+    def call(cls, options: HelperOptions) -> Any:
         """Dispatch a raw timeline helper by name.
 
         Args:
@@ -186,17 +167,19 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def call(self, *args: object, **kwargs: object) -> Any:
+    @classmethod
+    def call(cls, *args: object, **kwargs: object) -> Any:
         """Dispatch a raw timeline helper by name.
 
         Returns:
             The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return self._api.call(HelperRequest(**to_kwargs(options))).value
+        return cls._api().call(HelperRequest(**to_kwargs(options))).value
 
     @overload
-    def child_count(self, timeline: TimelineTree) -> float:
+    @classmethod
+    def child_count(cls, timeline: TimelineTree) -> float:
         """Return the number of direct child timelines.
 
         Args:
@@ -208,7 +191,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def child_count(self, options: TimelineChildCountOptions) -> float:
+    @classmethod
+    def child_count(cls, options: TimelineChildCountOptions) -> float:
         """Return the number of direct child timelines.
 
         Args:
@@ -219,17 +203,19 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def child_count(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def child_count(cls, *args: object, **kwargs: object) -> float:
         """Return the number of direct child timelines.
 
         Returns:
             The number of direct child timelines
         """
         options = args[0] if args and isinstance(args[0], TimelineChildCountOptions) else TimelineChildCountOptions(*args, **kwargs)
-        return self._api.child_count(TimelineChildCountRequest(**to_kwargs(options))).value
+        return cls._api().child_count(TimelineChildCountRequest(**to_kwargs(options))).value
 
     @overload
-    def clip_count(self, timeline: TimelineTree) -> float:
+    @classmethod
+    def clip_count(cls, timeline: TimelineTree) -> float:
         """Return the total number of clips across a timeline tree.
 
         Args:
@@ -241,7 +227,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def clip_count(self, options: TimelineClipCountOptions) -> float:
+    @classmethod
+    def clip_count(cls, options: TimelineClipCountOptions) -> float:
         """Return the total number of clips across a timeline tree.
 
         Args:
@@ -252,17 +239,19 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def clip_count(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def clip_count(cls, *args: object, **kwargs: object) -> float:
         """Return the total number of clips across a timeline tree.
 
         Returns:
             The total number of clips in the timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineClipCountOptions) else TimelineClipCountOptions(*args, **kwargs)
-        return self._api.clip_count(TimelineClipCountRequest(**to_kwargs(options))).value
+        return cls._api().clip_count(TimelineClipCountRequest(**to_kwargs(options))).value
 
     @overload
-    def duration(self, timeline: TimelineTree) -> float:
+    @classmethod
+    def duration(cls, timeline: TimelineTree) -> float:
         """Return a timeline tree's latest clip end time.
 
         Args:
@@ -274,7 +263,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def duration(self, options: TimelineDurationOptions) -> float:
+    @classmethod
+    def duration(cls, options: TimelineDurationOptions) -> float:
         """Return a timeline tree's latest clip end time.
 
         Args:
@@ -285,17 +275,19 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def duration(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def duration(cls, *args: object, **kwargs: object) -> float:
         """Return a timeline tree's latest clip end time.
 
         Returns:
             The latest clip end time in milliseconds
         """
         options = args[0] if args and isinstance(args[0], TimelineDurationOptions) else TimelineDurationOptions(*args, **kwargs)
-        return self._api.duration(TimelineDurationRequest(**to_kwargs(options))).value
+        return cls._api().duration(TimelineDurationRequest(**to_kwargs(options))).value
 
     @overload
-    def flush(self, timeline: TimelineTree) -> TimelineTree:
+    @classmethod
+    def flush(cls, timeline: TimelineTree) -> TimelineTree:
         """Flatten a timeline tree and resolve every clip to absolute time.
 
         Args:
@@ -307,7 +299,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def flush(self, options: TimelineFlushOptions) -> TimelineTree:
+    @classmethod
+    def flush(cls, options: TimelineFlushOptions) -> TimelineTree:
         """Flatten a timeline tree and resolve every clip to absolute time.
 
         Args:
@@ -318,17 +311,19 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def flush(self, *args: object, **kwargs: object) -> TimelineTree:
+    @classmethod
+    def flush(cls, *args: object, **kwargs: object) -> TimelineTree:
         """Flatten a timeline tree and resolve every clip to absolute time.
 
         Returns:
             The flattened timeline tree with absolute clip times
         """
         options = args[0] if args and isinstance(args[0], TimelineFlushOptions) else TimelineFlushOptions(*args, **kwargs)
-        return self._api.flush(TimelineFlushRequest(**to_kwargs(options))).value
+        return cls._api().flush(TimelineFlushRequest(**to_kwargs(options))).value
 
     @overload
-    def group(self, timeline: TimelineTree) -> TimelineTree:
+    @classmethod
+    def group(cls, timeline: TimelineTree) -> TimelineTree:
         """Add a child timeline group and return the updated timeline.
 
         Args:
@@ -340,7 +335,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def group(self, timeline: TimelineTree, child: Optional[TimelineTree]) -> TimelineTree:
+    @classmethod
+    def group(cls, timeline: TimelineTree, child: Optional[TimelineTree]) -> TimelineTree:
         """Add a child timeline group and return the updated timeline.
 
         Args:
@@ -353,7 +349,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def group(self, options: TimelineGroupOptions) -> TimelineTree:
+    @classmethod
+    def group(cls, options: TimelineGroupOptions) -> TimelineTree:
         """Add a child timeline group and return the updated timeline.
 
         Args:
@@ -364,17 +361,19 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def group(self, *args: object, **kwargs: object) -> TimelineTree:
+    @classmethod
+    def group(cls, *args: object, **kwargs: object) -> TimelineTree:
         """Add a child timeline group and return the updated timeline.
 
         Returns:
             The timeline with the child group added
         """
         options = args[0] if args and isinstance(args[0], TimelineGroupOptions) else TimelineGroupOptions(*args, **kwargs)
-        return self._api.group(TimelineGroupRequest(**to_kwargs(options))).value
+        return cls._api().group(TimelineGroupRequest(**to_kwargs(options))).value
 
     @overload
-    def merge(self, other: TimelineTree, timeline: TimelineTree) -> TimelineTree:
+    @classmethod
+    def merge(cls, other: TimelineTree, timeline: TimelineTree) -> TimelineTree:
         """Overlay another timeline's clips and children onto a timeline.
 
         Args:
@@ -387,7 +386,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def merge(self, options: TimelineMergeOptions) -> TimelineTree:
+    @classmethod
+    def merge(cls, options: TimelineMergeOptions) -> TimelineTree:
         """Overlay another timeline's clips and children onto a timeline.
 
         Args:
@@ -398,25 +398,28 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def merge(self, *args: object, **kwargs: object) -> TimelineTree:
+    @classmethod
+    def merge(cls, *args: object, **kwargs: object) -> TimelineTree:
         """Overlay another timeline's clips and children onto a timeline.
 
         Returns:
             The timeline with the other tree overlaid
         """
         options = args[0] if args and isinstance(args[0], TimelineMergeOptions) else TimelineMergeOptions(*args, **kwargs)
-        return self._api.merge(TimelineMergeRequest(**to_kwargs(options))).value
+        return cls._api().merge(TimelineMergeRequest(**to_kwargs(options))).value
 
-    def new(self) -> TimelineTree:
+    @classmethod
+    def new(cls) -> TimelineTree:
         """Create an empty timeline model.
 
         Returns:
             An empty timeline tree
         """
-        return self._api.new({}).value
+        return cls._api().new({}).value
 
     @overload
-    def repeat(self, timeline: TimelineTree) -> TimelineTree:
+    @classmethod
+    def repeat(cls, timeline: TimelineTree) -> TimelineTree:
         """Tile a timeline several times, optionally ping-ponging alternate copies.
 
         Args:
@@ -428,7 +431,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def repeat(self, timeline: TimelineTree, count: Optional[int]) -> TimelineTree:
+    @classmethod
+    def repeat(cls, timeline: TimelineTree, count: Optional[int]) -> TimelineTree:
         """Tile a timeline several times, optionally ping-ponging alternate copies.
 
         Args:
@@ -441,7 +445,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def repeat(self, timeline: TimelineTree, count: Optional[int], pingPong: Optional[bool]) -> TimelineTree:
+    @classmethod
+    def repeat(cls, timeline: TimelineTree, count: Optional[int], pingPong: Optional[bool]) -> TimelineTree:
         """Tile a timeline several times, optionally ping-ponging alternate copies.
 
         Args:
@@ -455,7 +460,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def repeat(self, options: TimelineRepeatOptions) -> TimelineTree:
+    @classmethod
+    def repeat(cls, options: TimelineRepeatOptions) -> TimelineTree:
         """Tile a timeline several times, optionally ping-ponging alternate copies.
 
         Args:
@@ -466,17 +472,19 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def repeat(self, *args: object, **kwargs: object) -> TimelineTree:
+    @classmethod
+    def repeat(cls, *args: object, **kwargs: object) -> TimelineTree:
         """Tile a timeline several times, optionally ping-ponging alternate copies.
 
         Returns:
             The repeated timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineRepeatOptions) else TimelineRepeatOptions(*args, **kwargs)
-        return self._api.repeat(TimelineRepeatRequest(**to_kwargs(options))).value
+        return cls._api().repeat(TimelineRepeatRequest(**to_kwargs(options))).value
 
     @overload
-    def reverse(self, timeline: TimelineTree) -> TimelineTree:
+    @classmethod
+    def reverse(cls, timeline: TimelineTree) -> TimelineTree:
         """Reverse a timeline in time about a start and end time.
 
         Args:
@@ -488,7 +496,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def reverse(self, timeline: TimelineTree, end: Optional[float]) -> TimelineTree:
+    @classmethod
+    def reverse(cls, timeline: TimelineTree, end: Optional[float]) -> TimelineTree:
         """Reverse a timeline in time about a start and end time.
 
         Args:
@@ -501,7 +510,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def reverse(self, timeline: TimelineTree, end: Optional[float], start: Optional[float]) -> TimelineTree:
+    @classmethod
+    def reverse(cls, timeline: TimelineTree, end: Optional[float], start: Optional[float]) -> TimelineTree:
         """Reverse a timeline in time about a start and end time.
 
         Args:
@@ -515,7 +525,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def reverse(self, options: TimelineReverseOptions) -> TimelineTree:
+    @classmethod
+    def reverse(cls, options: TimelineReverseOptions) -> TimelineTree:
         """Reverse a timeline in time about a start and end time.
 
         Args:
@@ -526,17 +537,19 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def reverse(self, *args: object, **kwargs: object) -> TimelineTree:
+    @classmethod
+    def reverse(cls, *args: object, **kwargs: object) -> TimelineTree:
         """Reverse a timeline in time about a start and end time.
 
         Returns:
             The time-reversed timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineReverseOptions) else TimelineReverseOptions(*args, **kwargs)
-        return self._api.reverse(TimelineReverseRequest(**to_kwargs(options))).value
+        return cls._api().reverse(TimelineReverseRequest(**to_kwargs(options))).value
 
     @overload
-    def scale(self, factor: float, timeline: TimelineTree) -> TimelineTree:
+    @classmethod
+    def scale(cls, factor: float, timeline: TimelineTree) -> TimelineTree:
         """Scale a timeline in time about an anchor by a factor.
 
         Args:
@@ -549,7 +562,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def scale(self, factor: float, timeline: TimelineTree, anchor: Optional[float]) -> TimelineTree:
+    @classmethod
+    def scale(cls, factor: float, timeline: TimelineTree, anchor: Optional[float]) -> TimelineTree:
         """Scale a timeline in time about an anchor by a factor.
 
         Args:
@@ -563,7 +577,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def scale(self, options: TimelineScaleOptions) -> TimelineTree:
+    @classmethod
+    def scale(cls, options: TimelineScaleOptions) -> TimelineTree:
         """Scale a timeline in time about an anchor by a factor.
 
         Args:
@@ -574,17 +589,19 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def scale(self, *args: object, **kwargs: object) -> TimelineTree:
+    @classmethod
+    def scale(cls, *args: object, **kwargs: object) -> TimelineTree:
         """Scale a timeline in time about an anchor by a factor.
 
         Returns:
             The time-scaled timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineScaleOptions) else TimelineScaleOptions(*args, **kwargs)
-        return self._api.scale(TimelineScaleRequest(**to_kwargs(options))).value
+        return cls._api().scale(TimelineScaleRequest(**to_kwargs(options))).value
 
     @overload
-    def shift(self, delta: float, timeline: TimelineTree) -> TimelineTree:
+    @classmethod
+    def shift(cls, delta: float, timeline: TimelineTree) -> TimelineTree:
         """Shift a timeline and its children by a delta in milliseconds.
 
         Args:
@@ -597,7 +614,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def shift(self, options: TimelineShiftOptions) -> TimelineTree:
+    @classmethod
+    def shift(cls, options: TimelineShiftOptions) -> TimelineTree:
         """Shift a timeline and its children by a delta in milliseconds.
 
         Args:
@@ -608,17 +626,19 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def shift(self, *args: object, **kwargs: object) -> TimelineTree:
+    @classmethod
+    def shift(cls, *args: object, **kwargs: object) -> TimelineTree:
         """Shift a timeline and its children by a delta in milliseconds.
 
         Returns:
             The shifted timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineShiftOptions) else TimelineShiftOptions(*args, **kwargs)
-        return self._api.shift(TimelineShiftRequest(**to_kwargs(options))).value
+        return cls._api().shift(TimelineShiftRequest(**to_kwargs(options))).value
 
     @overload
-    def slice(self, start: float, timeline: TimelineTree) -> TimelineTree:
+    @classmethod
+    def slice(cls, start: float, timeline: TimelineTree) -> TimelineTree:
         """Extract a sub-timeline over a time range and rebase it to zero.
 
         Args:
@@ -631,7 +651,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def slice(self, start: float, timeline: TimelineTree, end: Optional[float]) -> TimelineTree:
+    @classmethod
+    def slice(cls, start: float, timeline: TimelineTree, end: Optional[float]) -> TimelineTree:
         """Extract a sub-timeline over a time range and rebase it to zero.
 
         Args:
@@ -645,7 +666,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def slice(self, options: TimelineSliceOptions) -> TimelineTree:
+    @classmethod
+    def slice(cls, options: TimelineSliceOptions) -> TimelineTree:
         """Extract a sub-timeline over a time range and rebase it to zero.
 
         Args:
@@ -656,17 +678,19 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def slice(self, *args: object, **kwargs: object) -> TimelineTree:
+    @classmethod
+    def slice(cls, *args: object, **kwargs: object) -> TimelineTree:
         """Extract a sub-timeline over a time range and rebase it to zero.
 
         Returns:
             The sliced sub-timeline rebased to zero
         """
         options = args[0] if args and isinstance(args[0], TimelineSliceOptions) else TimelineSliceOptions(*args, **kwargs)
-        return self._api.slice(TimelineSliceRequest(**to_kwargs(options))).value
+        return cls._api().slice(TimelineSliceRequest(**to_kwargs(options))).value
 
     @overload
-    def stagger(self, step: float, timeline: TimelineTree) -> TimelineTree:
+    @classmethod
+    def stagger(cls, step: float, timeline: TimelineTree) -> TimelineTree:
         """Offset each clip in a timeline by an index times a step.
 
         Args:
@@ -679,7 +703,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def stagger(self, options: TimelineStaggerOptions) -> TimelineTree:
+    @classmethod
+    def stagger(cls, options: TimelineStaggerOptions) -> TimelineTree:
         """Offset each clip in a timeline by an index times a step.
 
         Args:
@@ -690,17 +715,19 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def stagger(self, *args: object, **kwargs: object) -> TimelineTree:
+    @classmethod
+    def stagger(cls, *args: object, **kwargs: object) -> TimelineTree:
         """Offset each clip in a timeline by an index times a step.
 
         Returns:
             The staggered timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineStaggerOptions) else TimelineStaggerOptions(*args, **kwargs)
-        return self._api.stagger(TimelineStaggerRequest(**to_kwargs(options))).value
+        return cls._api().stagger(TimelineStaggerRequest(**to_kwargs(options))).value
 
     @overload
-    def time_range(self, timeline: TimelineTree) -> TimeRangeResult | None:
+    @classmethod
+    def time_range(cls, timeline: TimelineTree) -> TimeRangeResult | None:
         """Return a timeline's occupied start and end time, or null when empty.
 
         Args:
@@ -712,7 +739,8 @@ class Timeline(Disposable, ABC):
         ...
 
     @overload
-    def time_range(self, options: TimelineTimeRangeOptions) -> TimeRangeResult | None:
+    @classmethod
+    def time_range(cls, options: TimelineTimeRangeOptions) -> TimeRangeResult | None:
         """Return a timeline's occupied start and end time, or null when empty.
 
         Args:
@@ -723,11 +751,12 @@ class Timeline(Disposable, ABC):
         """
         ...
 
-    def time_range(self, *args: object, **kwargs: object) -> TimeRangeResult | None:
+    @classmethod
+    def time_range(cls, *args: object, **kwargs: object) -> TimeRangeResult | None:
         """Return a timeline's occupied start and end time, or null when empty.
 
         Returns:
             The occupied start and end time, or `null` when empty
         """
         options = args[0] if args and isinstance(args[0], TimelineTimeRangeOptions) else TimelineTimeRangeOptions(*args, **kwargs)
-        return self._api.time_range(TimelineTimeRangeRequest(**to_kwargs(options))).value
+        return cls._api().time_range(TimelineTimeRangeRequest(**to_kwargs(options))).value

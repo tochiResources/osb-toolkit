@@ -9,28 +9,14 @@ using Scene3dBase = global::tochiRes.osbTK.Client.Base.Runtime.Scene3d;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Scene3d` client.
+/// The abstract stateless OsbClient `Scene3d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Scene3d : Scene3dBase, IDisposable
+public abstract class Scene3d : Scene3dBase
 {
-    /// <summary>
-    /// Creates a new `Scene3d` client.
-    /// </summary>
-    public Scene3d(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Scene3d(ClientLease lease)
-        : base(new Scene3dAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Scene3d` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Scene3d;
-
-
+    /// <summary>The generated `Scene3d` API client bound to the stateless native bridge.</summary>
+    protected static new Scene3dAPI Api =>
+        new Scene3dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

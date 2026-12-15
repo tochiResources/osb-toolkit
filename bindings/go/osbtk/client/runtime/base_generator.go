@@ -2,14 +2,14 @@ package runtime
 
 import (
 	"context"
-	"net/http"
-	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	"net/http"
 )
 
 // generatorBase is the abstract generated base client for Generator.
 type generatorBase struct {
-	api *osbtk.GeneratorService
+	api         *osbtk.GeneratorService
 	session     *osbtk.ClientSession
 	ownsSession bool
 	closed      bool
@@ -41,6 +41,11 @@ func (c *generatorBase) Closed() bool {
 // Sprite creates a Sprite client bound to a layer/sprite handle pair on this runtime.
 func (c *generatorBase) Sprite(layer, sprite int32) *Sprite {
 	return newSpriteFromSession(c.session, layer, sprite, false)
+}
+
+// CreateAudio creates an audio client sharing this generator's runtime bridge.
+func (c *generatorBase) CreateAudio() *Audio {
+	return newAudioFromSession(c.session, false)
 }
 
 // ActiveContext: Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.

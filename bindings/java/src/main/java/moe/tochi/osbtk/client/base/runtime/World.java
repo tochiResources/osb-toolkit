@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.runtime;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.WorldAPI;
 import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.BakeOptionsInput;
@@ -36,59 +37,25 @@ import moe.tochi.osbtk.client.WorldTimeOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `World` base client.
+ * The stateless OsbClient `World` base client.
  */
-public abstract class World implements AutoCloseable {
-    private final WorldAPI api;
-
+public class World {
     /**
-     * Creates a World base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the World API
+     * @return the stateless API client
      */
-    protected World(WorldAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `World` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static WorldAPI api() {
+        return new WorldAPI(configuration());
     }
 
     /**
@@ -98,7 +65,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The active world camera selection
      */
-    public moe.tochi.osbtk.model.ActiveItemResult activeCamera(WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(WorldInput world) throws ApiException {
         return activeCamera(WorldTimeOptions.builder().world(world).build());
     }
 
@@ -110,7 +77,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The active world camera selection
      */
-    public moe.tochi.osbtk.model.ActiveItemResult activeCamera(WorldInput world, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(WorldInput world, Double time) throws ApiException {
         return activeCamera(WorldTimeOptions.builder().world(world).time(time).build());
     }
 
@@ -121,8 +88,8 @@ public abstract class World implements AutoCloseable {
      *
      * @return The active world camera selection
      */
-    public moe.tochi.osbtk.model.ActiveItemResult activeCamera(WorldTimeOptions options) throws ApiException {
-        return api.activeCamera(new WorldTimeRequest()
+    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(WorldTimeOptions options) throws ApiException {
+        return api().activeCamera(new WorldTimeRequest()
             .time(options.time)
             .world(options.world));
     }
@@ -134,7 +101,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The active world scene selection
      */
-    public moe.tochi.osbtk.model.ActiveItemResult activeScene(WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeScene(WorldInput world) throws ApiException {
         return activeScene(WorldTimeOptions.builder().world(world).build());
     }
 
@@ -146,7 +113,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The active world scene selection
      */
-    public moe.tochi.osbtk.model.ActiveItemResult activeScene(WorldInput world, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeScene(WorldInput world, Double time) throws ApiException {
         return activeScene(WorldTimeOptions.builder().world(world).time(time).build());
     }
 
@@ -157,8 +124,8 @@ public abstract class World implements AutoCloseable {
      *
      * @return The active world scene selection
      */
-    public moe.tochi.osbtk.model.ActiveItemResult activeScene(WorldTimeOptions options) throws ApiException {
-        return api.activeScene(new WorldTimeRequest()
+    public static moe.tochi.osbtk.model.ActiveItemResult activeScene(WorldTimeOptions options) throws ApiException {
+        return api().activeScene(new WorldTimeRequest()
             .time(options.time)
             .world(options.world));
     }
@@ -170,7 +137,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The active world timeline selection
      */
-    public moe.tochi.osbtk.model.ActiveItemResult activeTimeline(WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeTimeline(WorldInput world) throws ApiException {
         return activeTimeline(WorldTimeOptions.builder().world(world).build());
     }
 
@@ -182,7 +149,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The active world timeline selection
      */
-    public moe.tochi.osbtk.model.ActiveItemResult activeTimeline(WorldInput world, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.ActiveItemResult activeTimeline(WorldInput world, Double time) throws ApiException {
         return activeTimeline(WorldTimeOptions.builder().world(world).time(time).build());
     }
 
@@ -193,8 +160,8 @@ public abstract class World implements AutoCloseable {
      *
      * @return The active world timeline selection
      */
-    public moe.tochi.osbtk.model.ActiveItemResult activeTimeline(WorldTimeOptions options) throws ApiException {
-        return api.activeTimeline(new WorldTimeRequest()
+    public static moe.tochi.osbtk.model.ActiveItemResult activeTimeline(WorldTimeOptions options) throws ApiException {
+        return api().activeTimeline(new WorldTimeRequest()
             .time(options.time)
             .world(options.world));
     }
@@ -207,7 +174,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The world with the camera added
      */
-    public moe.tochi.osbtk.model.WorldInput addCamera(SceneCameraValue camera, WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.WorldInput addCamera(SceneCameraValue camera, WorldInput world) throws ApiException {
         return addCamera(WorldAddCameraOptions.builder().camera(camera).world(world).build());
     }
 
@@ -218,8 +185,8 @@ public abstract class World implements AutoCloseable {
      *
      * @return The world with the camera added
      */
-    public moe.tochi.osbtk.model.WorldInput addCamera(WorldAddCameraOptions options) throws ApiException {
-        return api.addCamera(new WorldAddCameraRequest()
+    public static moe.tochi.osbtk.model.WorldInput addCamera(WorldAddCameraOptions options) throws ApiException {
+        return api().addCamera(new WorldAddCameraRequest()
             .camera(options.camera)
             .world(options.world));
     }
@@ -232,7 +199,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The world with the scene added
      */
-    public moe.tochi.osbtk.model.WorldInput addScene(SceneInput scene, WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.WorldInput addScene(SceneInput scene, WorldInput world) throws ApiException {
         return addScene(WorldAddSceneOptions.builder().scene(scene).world(world).build());
     }
 
@@ -243,8 +210,8 @@ public abstract class World implements AutoCloseable {
      *
      * @return The world with the scene added
      */
-    public moe.tochi.osbtk.model.WorldInput addScene(WorldAddSceneOptions options) throws ApiException {
-        return api.addScene(new WorldAddSceneRequest()
+    public static moe.tochi.osbtk.model.WorldInput addScene(WorldAddSceneOptions options) throws ApiException {
+        return api().addScene(new WorldAddSceneRequest()
             .scene(options.scene)
             .world(options.world));
     }
@@ -257,7 +224,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The world with the timeline added
      */
-    public moe.tochi.osbtk.model.WorldInput addTimeline(TimelineContextInput timeline, WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.WorldInput addTimeline(TimelineContextInput timeline, WorldInput world) throws ApiException {
         return addTimeline(WorldAddTimelineOptions.builder().timeline(timeline).world(world).build());
     }
 
@@ -268,8 +235,8 @@ public abstract class World implements AutoCloseable {
      *
      * @return The world with the timeline added
      */
-    public moe.tochi.osbtk.model.WorldInput addTimeline(WorldAddTimelineOptions options) throws ApiException {
-        return api.addTimeline(new WorldAddTimelineRequest()
+    public static moe.tochi.osbtk.model.WorldInput addTimeline(WorldAddTimelineOptions options) throws ApiException {
+        return api().addTimeline(new WorldAddTimelineRequest()
             .timeline(options.timeline)
             .world(options.world));
     }
@@ -279,7 +246,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The new world value
      */
-    public moe.tochi.osbtk.model.WorldInput create() throws ApiException {
+    public static moe.tochi.osbtk.model.WorldInput create() throws ApiException {
         return create(WorldCreateOptions.builder().build());
     }
 
@@ -290,7 +257,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The new world value
      */
-    public moe.tochi.osbtk.model.WorldInput create(SceneKind kind) throws ApiException {
+    public static moe.tochi.osbtk.model.WorldInput create(SceneKind kind) throws ApiException {
         return create(WorldCreateOptions.builder().kind(kind).build());
     }
 
@@ -302,7 +269,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The new world value
      */
-    public moe.tochi.osbtk.model.WorldInput create(SceneKind kind, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.WorldInput create(SceneKind kind, String name) throws ApiException {
         return create(WorldCreateOptions.builder().kind(kind).name(name).build());
     }
 
@@ -315,7 +282,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The new world value
      */
-    public moe.tochi.osbtk.model.WorldInput create(SceneKind kind, String name, WorldSpaceInput space) throws ApiException {
+    public static moe.tochi.osbtk.model.WorldInput create(SceneKind kind, String name, WorldSpaceInput space) throws ApiException {
         return create(WorldCreateOptions.builder().kind(kind).name(name).space(space).build());
     }
 
@@ -326,8 +293,8 @@ public abstract class World implements AutoCloseable {
      *
      * @return The new world value
      */
-    public moe.tochi.osbtk.model.WorldInput create(WorldCreateOptions options) throws ApiException {
-        return api.create(new WorldCreateRequest()
+    public static moe.tochi.osbtk.model.WorldInput create(WorldCreateOptions options) throws ApiException {
+        return api().create(new WorldCreateRequest()
             .kind(options.kind)
             .name(options.name)
             .space(options.space));
@@ -341,7 +308,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The world-space DOF sample
      */
-    public moe.tochi.osbtk.model.WorldDofResult dofAt(Double distance, WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.WorldDofResult dofAt(Double distance, WorldInput world) throws ApiException {
         return dofAt(WorldDistanceOptions.builder().distance(distance).world(world).build());
     }
 
@@ -352,8 +319,8 @@ public abstract class World implements AutoCloseable {
      *
      * @return The world-space DOF sample
      */
-    public moe.tochi.osbtk.model.WorldDofResult dofAt(WorldDistanceOptions options) throws ApiException {
-        return api.dofAt(new WorldDistanceRequest()
+    public static moe.tochi.osbtk.model.WorldDofResult dofAt(WorldDistanceOptions options) throws ApiException {
+        return api().dofAt(new WorldDistanceRequest()
             .distance(options.distance)
             .world(options.world));
     }
@@ -365,7 +332,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The baked storyboard model
      */
-    public moe.tochi.osbtk.model.Storyboard generate(WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.Storyboard generate(WorldInput world) throws ApiException {
         return generate(WorldGenerateOptions.builder().world(world).build());
     }
 
@@ -377,7 +344,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The baked storyboard model
      */
-    public moe.tochi.osbtk.model.Storyboard generate(WorldInput world, BakeOptionsInput options) throws ApiException {
+    public static moe.tochi.osbtk.model.Storyboard generate(WorldInput world, BakeOptionsInput options) throws ApiException {
         return generate(WorldGenerateOptions.builder().world(world).options(options).build());
     }
 
@@ -388,8 +355,8 @@ public abstract class World implements AutoCloseable {
      *
      * @return The baked storyboard model
      */
-    public moe.tochi.osbtk.model.Storyboard generate(WorldGenerateOptions options) throws ApiException {
-        return api.generate(new WorldGenerateRequest()
+    public static moe.tochi.osbtk.model.Storyboard generate(WorldGenerateOptions options) throws ApiException {
+        return api().generate(new WorldGenerateRequest()
             .options(options.options)
             .world(options.world));
     }
@@ -402,7 +369,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The selected LOD level and detail scale
      */
-    public moe.tochi.osbtk.model.LodSampleResult lodAt(Double distance, WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.LodSampleResult lodAt(Double distance, WorldInput world) throws ApiException {
         return lodAt(WorldDistanceOptions.builder().distance(distance).world(world).build());
     }
 
@@ -413,8 +380,8 @@ public abstract class World implements AutoCloseable {
      *
      * @return The selected LOD level and detail scale
      */
-    public moe.tochi.osbtk.model.LodSampleResult lodAt(WorldDistanceOptions options) throws ApiException {
-        return api.lodAt(new WorldDistanceRequest()
+    public static moe.tochi.osbtk.model.LodSampleResult lodAt(WorldDistanceOptions options) throws ApiException {
+        return api().lodAt(new WorldDistanceRequest()
             .distance(options.distance)
             .world(options.world));
     }
@@ -426,7 +393,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The resolved world space
      */
-    public moe.tochi.osbtk.model.WorldSpaceResult space(WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.WorldSpaceResult space(WorldInput world) throws ApiException {
         return space(WorldOptions.builder().world(world).build());
     }
 
@@ -437,8 +404,8 @@ public abstract class World implements AutoCloseable {
      *
      * @return The resolved world space
      */
-    public moe.tochi.osbtk.model.WorldSpaceResult space(WorldOptions options) throws ApiException {
-        return api.space(new WorldRequest()
+    public static moe.tochi.osbtk.model.WorldSpaceResult space(WorldOptions options) throws ApiException {
+        return api().space(new WorldRequest()
             .world(options.world));
     }
 
@@ -449,7 +416,7 @@ public abstract class World implements AutoCloseable {
      *
      * @return The world's keyframed span
      */
-    public moe.tochi.osbtk.model.TimeRangeResult timeRange(WorldInput world) throws ApiException {
+    public static moe.tochi.osbtk.model.TimeRangeResult timeRange(WorldInput world) throws ApiException {
         return timeRange(WorldOptions.builder().world(world).build());
     }
 
@@ -460,8 +427,8 @@ public abstract class World implements AutoCloseable {
      *
      * @return The world's keyframed span
      */
-    public moe.tochi.osbtk.model.TimeRangeResult timeRange(WorldOptions options) throws ApiException {
-        return api.timeRange(new WorldRequest()
+    public static moe.tochi.osbtk.model.TimeRangeResult timeRange(WorldOptions options) throws ApiException {
+        return api().timeRange(new WorldRequest()
             .world(options.world));
     }
 }

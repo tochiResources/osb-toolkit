@@ -1,6 +1,8 @@
 # Line3d
 
-The osbClient `Line3d` client. Its overloads take positional values from the
+The abstract stateless osbClient `Line3d` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,11 +13,11 @@ unwrapped into ordinary values.
 Create a 3D line node referencing a line texture with optional origin and bitmap size.
 
 ```ts
-create(texturePath: string): Node3dInput
-create(texturePath: string, bitmapSize: number[] | null): Node3dInput
-create(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3dInput
-create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3dInput
-create(options: Line3dCreateOptions): Node3dInput
+static create(texturePath: string): Node3dInput
+static create(texturePath: string, bitmapSize: number[] | null): Node3dInput
+static create(texturePath: string, bitmapSize: number[] | null, name: string | null): Node3dInput
+static create(texturePath: string, bitmapSize: number[] | null, name: string | null, origin: number | null): Node3dInput
+static create(options: Line3dCreateOptions): Node3dInput
 ```
 
 **Options — `Line3dCreateOptions`**
@@ -34,19 +36,19 @@ Create a 3D line node referencing a line texture with optional origin and bitmap
 Create an extended 3D line node with separate cap, edge and thickness settings.
 
 ```ts
-createEx(texturePath: string): Node3dInput
-createEx(texturePath: string, bitmapSize: number[] | null): Node3dInput
-createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null): Node3dInput
-createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null): Node3dInput
-createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null): Node3dInput
-createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null): Node3dInput
-createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null): Node3dInput
-createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null): Node3dInput
-createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null): Node3dInput
-createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null): Node3dInput
-createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null, origin: number | null): Node3dInput
-createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null, origin: number | null, startThickness: number | null): Node3dInput
-createEx(options: Line3dExCreateOptions): Node3dInput
+static createEx(texturePath: string): Node3dInput
+static createEx(texturePath: string, bitmapSize: number[] | null): Node3dInput
+static createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null): Node3dInput
+static createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null): Node3dInput
+static createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null): Node3dInput
+static createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null): Node3dInput
+static createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null): Node3dInput
+static createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null): Node3dInput
+static createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null): Node3dInput
+static createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null): Node3dInput
+static createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null, origin: number | null): Node3dInput
+static createEx(texturePath: string, bitmapSize: number[] | null, capOverlap: number | null, capSprite: string | null, edgeOverlap: number | null, edgeSprite: string | null, enableEndCap: boolean | null, enableStartCap: boolean | null, endThickness: number | null, orientedCaps: boolean | null, origin: number | null, startThickness: number | null): Node3dInput
+static createEx(options: Line3dExCreateOptions): Node3dInput
 ```
 
 **Options — `Line3dExCreateOptions`**

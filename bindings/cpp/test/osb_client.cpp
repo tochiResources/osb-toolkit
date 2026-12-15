@@ -41,42 +41,42 @@ int main() {
     osbtk::Library lib(path);
     osbtk::osb_client::Client client(lib);
 
-    if (client.core.version().empty()) {
+    if (osbtk::osb_client::Core::version().empty()) {
         return fail("client version");
     }
-    if (std::abs(client.core.apply_easing({"InQuad", 0.5}) - 0.25) > 1e-6) {
+    if (std::abs(osbtk::osb_client::Core::apply_easing({"InQuad", 0.5}) - 0.25) > 1e-6) {
         return fail("client easing");
     }
     osbtk::osb_client::EasingValueOptions bezier_easing;
     bezier_easing.t = 1.0;
     bezier_easing.cubic_bezier = osbtk::sdk::CubicBezierEasing(0.42, 0.0, 0.58, 1.0);
-    if (std::abs(client.core.easing_value(bezier_easing) - 1.0) > 1e-6) {
+    if (std::abs(osbtk::osb_client::Core::easing_value(bezier_easing) - 1.0) > 1e-6) {
         return fail("client cubic bezier");
     }
 
     osbtk::sdk::CurveSpec curve;
     curve.kind = osbtk::sdk::CurveKind::Linear;
     curve.points = {{0.0, 0.0}, {100.0, 0.0}};
-    if (std::abs(client.curve.length({curve}) - 100.0) > 1e-6) {
+    if (std::abs(osbtk::osb_client::Curve::length({curve}) - 100.0) > 1e-6) {
         return fail("client curve length");
     }
-    if (std::abs(client.curve.point({curve, 0.5, false}).x - 50.0) > 1e-6) {
+    if (std::abs(osbtk::osb_client::Curve::point({curve, 0.5, false}).x - 50.0) > 1e-6) {
         return fail("client curve point");
     }
-    if (client.curve.sample({3, curve, false}).points.size() != 3) {
+    if (osbtk::osb_client::Curve::sample({3, curve, false}).points.size() != 3) {
         return fail("client curve sample");
     }
-    if (client.curve.arc({0.0, 0.0, 10.0, 0.0, 180.0, 3}).points.size() != 3) {
+    if (osbtk::osb_client::Curve::arc({0.0, 0.0, 10.0, 0.0, 180.0, 3}).points.size() != 3) {
         return fail("client curve arc");
     }
 
     osbtk::sdk::Beatmap beatmap =
-        client.parsing.parse_osu({"osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"});
+        osbtk::osb_client::Parsing::parse_osu({"osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"});
     if (beatmap.audio_filename != "song.mp3") {
         return fail("client parse");
     }
     osbtk::sdk::Vector2 origin =
-        client.core.get_origin_vector({osbtk::sdk::OsbOrigin::Centre, 100.0, 100.0});
+        osbtk::osb_client::Core::get_origin_vector({osbtk::sdk::OsbOrigin::Centre, 100.0, 100.0});
     if (std::abs(origin.x - 50.0) > 1e-6) {
         return fail("client origin");
     }
@@ -181,7 +181,7 @@ int main() {
     stretch.t = 50.0;
     stretch.from = 0.0;
     stretch.to = 100.0;
-    if (std::abs(client.easing.stretch_easing(stretch) - 0.25) > 1e-6) {
+    if (std::abs(osbtk::osb_client::Easing::stretch_easing(stretch) - 0.25) > 1e-6) {
         return fail("client easing helper client");
     }
 
@@ -190,7 +190,7 @@ int main() {
         {osbtk::osb_client::Keyframe2d{std::nullopt, 0.0, {1.0, 2.0}},
          osbtk::osb_client::Keyframe2d{std::nullopt, 100.0, {3.0, 4.0}}}};
     scale.factor = 2.0;
-    osbtk::sdk::Json scaled_channel = client.keyframe.scale_keyframes(scale);
+    osbtk::sdk::Json scaled_channel = osbtk::osb_client::Keyframe::scale_keyframes(scale);
     if (scaled_channel.at("keys").array()[1].at("value").array()[0].number() != 6.0) {
         return fail("client keyframe helper client");
     }
@@ -202,17 +202,17 @@ int main() {
     control_point.speed_multiplier = 1.0;
     control_point.sample_set = "None";
     control_point.timing_change = true;
-    if (std::abs(client.control_point.bpm({control_point}) - 120.0) > 1e-6 ||
-        client.control_point.is_inherited({control_point})) {
+    if (std::abs(osbtk::osb_client::ControlPoint::bpm({control_point}) - 120.0) > 1e-6 ||
+        osbtk::osb_client::ControlPoint::is_inherited({control_point})) {
         return fail("client control point client");
     }
-    osbtk::osb_client::BeatmapModel beatmap_model = client.parsing.parse_osu(
+    osbtk::osb_client::BeatmapModel beatmap_model = osbtk::osb_client::Parsing::parse_osu(
         {"osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"
          "[TimingPoints]\n0,500,4,2,1,100,1,0\n"
          "[HitObjects]\n256,192,1000,1,0\n"});
-    if (std::abs(client.beatmap.beat_duration_at({beatmap_model, 1000.0}) - 500.0) > 1e-6 ||
-        client.beatmap.info({beatmap_model}).audio_filename != "song.mp3" ||
-        client.beatmap.hit_object_count({beatmap_model}) != 1.0) {
+    if (std::abs(osbtk::osb_client::Beatmap::beat_duration_at({beatmap_model, 1000.0}) - 500.0) > 1e-6 ||
+        osbtk::osb_client::Beatmap::info({beatmap_model}).audio_filename != "song.mp3" ||
+        osbtk::osb_client::Beatmap::hit_object_count({beatmap_model}) != 1.0) {
         return fail("client beatmap client");
     }
     osbtk::osb_client::Group child = layer.create_group();
@@ -224,7 +224,7 @@ int main() {
         return fail("client runtime discard sprite");
     }
 
-    osbtk::sdk::Json baked = client.scene3d.generate(
+    osbtk::sdk::Json baked = osbtk::osb_client::Scene3d::generate(
         {"{\"nodes\":[{\"sprite\":\"sb/dot.png\"}],\"camera\":{\"position\":[{\"time\":0,\"value\":[0,0,5]}]}}"});
     if (baked.find("sprites") == nullptr || baked.at("sprites").array().size() != 1) {
         return fail("client scene3d generate");
@@ -240,7 +240,7 @@ int main() {
         return fail("client generator scene2d create sprite");
     }
 
-    osbtk::sdk::Json scene2d = client.scene2d.generate(
+    osbtk::sdk::Json scene2d = osbtk::osb_client::Scene2d::generate(
         {R"({"root":{"children":[{"sprite":{"texturePath":"sb/dot.png","origin":"Centre"}}]},"startTime":0,"endTime":100})"});
     if (scene2d.find("layers") == nullptr) {
         return fail("client scene2d generate");
@@ -249,7 +249,7 @@ int main() {
     osbtk::osb_client::Scene2dCreateNodeOptions node_options;
     node_options.name = "group";
     node_options.layer = osbtk::sdk::OsbLayer::Overlay;
-    osbtk::sdk::Json group = client.scene2d.create_node(node_options);
+    osbtk::sdk::Json group = osbtk::osb_client::Scene2d::create_node(node_options);
     if (group.at("name").string() != "group" || group.at("layer").string() != "Overlay") {
         return fail("client scene2d create node");
     }
@@ -268,7 +268,7 @@ int main() {
         return fail("client generator scene3d create sprite content");
     }
 
-    osbtk::sdk::Json embedded = client.scene3d.generate(
+    osbtk::sdk::Json embedded = osbtk::osb_client::Scene3d::generate(
         {R"({"nodes":[{"sprite":"sb/3d.png","scene2d":{"root":{"children":[{"sprite":{"texturePath":"sb/2d.png","origin":"Centre"}}]}}}],"camera":{"position":[{"time":0,"value":[0,0,5]}]},"options":{"endTime":0}})"});
     const std::vector<osbtk::sdk::Json>& sprites = embedded.at("sprites").array();
     bool saw3d = false;
@@ -295,7 +295,7 @@ int main() {
     fill.a = 255;
     rect.fill = fill;
     shapes.shapes.push_back(rect);
-    osbtk::sdk::Json rendered = client.image_gen.render_shapes(shapes);
+    osbtk::sdk::Json rendered = osbtk::osb_client::ImageGen::render_shapes(shapes);
     if (rendered.at("width").number() != 32) {
         return fail("client render shapes");
     }
@@ -304,26 +304,26 @@ int main() {
     process.path = shapes.output;
     process.output = (fs::temp_directory_path() / "osbtk_osb_client_processed.png").string();
     process.options.grayscale = true;
-    client.image.process(process);
-    osbtk::sdk::Json processed = client.image.info({process.output});
+    osbtk::osb_client::Image::process(process);
+    osbtk::sdk::Json processed = osbtk::osb_client::Image::info({process.output});
     if (processed.at("format").string() != "PNG") {
         return fail("client image process");
     }
 
-    osbtk::sdk::Json report = client.diagnostics.diagnose_osu(
+    osbtk::sdk::Json report = osbtk::osb_client::Diagnostics::diagnose_osu(
         {"osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"});
     if (report.find("errorCount") == nullptr || report.at("errorCount").number() < 1) {
         return fail("client diagnostics");
     }
 
-    osbtk::sdk::Json optimized = client.optimize.optimize_osb(
+    osbtk::sdk::Json optimized = osbtk::osb_client::Optimize::optimize_osb(
         {"[Events]\nSprite,Foreground,Centre,\"sb/dot.png\",320,240\n F,0,0,100,0,1\n F,0,0,100,0,1\n",
          true});
     if (optimized.at("stats").at("deduplicated").number() != 1) {
         return fail("client optimize");
     }
 
-    osbtk::sdk::Json scaled = client.helpers.call(
+    osbtk::sdk::Json scaled = osbtk::osb_client::Helpers::call(
         {"keyframe.scaleKeyframes",
          "{\"channel\":{\"keys\":[{\"time\":0,\"value\":[1,2]},"
          "{\"time\":100,\"value\":[3,4]}]},\"factor\":2}"});

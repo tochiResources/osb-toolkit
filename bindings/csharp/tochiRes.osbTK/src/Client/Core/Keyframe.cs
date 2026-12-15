@@ -9,28 +9,14 @@ using KeyframeBase = global::tochiRes.osbTK.Client.Base.Core.Keyframe;
 namespace tochiRes.osbTK.Client.Core;
 
 /// <summary>
-/// The OsbClient `Keyframe` client.
+/// The abstract stateless OsbClient `Keyframe` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Keyframe : KeyframeBase, IDisposable
+public abstract class Keyframe : KeyframeBase
 {
-    /// <summary>
-    /// Creates a new `Keyframe` client.
-    /// </summary>
-    public Keyframe(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Keyframe(ClientLease lease)
-        : base(new KeyframeAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Keyframe` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Keyframe;
-
-
+    /// <summary>The generated `Keyframe` API client bound to the stateless native bridge.</summary>
+    protected static new KeyframeAPI Api =>
+        new KeyframeAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

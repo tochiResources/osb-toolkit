@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.runtime;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Mesh3dAPI;
 import moe.tochi.osbtk.model.Mesh3dCreateRequest;
 import moe.tochi.osbtk.model.Node3dInput;
@@ -10,59 +11,25 @@ import moe.tochi.osbtk.client.Mesh3dCreateOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Mesh3d` base client.
+ * The stateless OsbClient `Mesh3d` base client.
  */
-public abstract class Mesh3d implements AutoCloseable {
-    private final Mesh3dAPI api;
-
+public class Mesh3d {
     /**
-     * Creates a Mesh3d base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Mesh3d API
+     * @return the stateless API client
      */
-    protected Mesh3d(Mesh3dAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Mesh3d` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static Mesh3dAPI api() {
+        return new Mesh3dAPI(configuration());
     }
 
     /**
@@ -70,7 +37,7 @@ public abstract class Mesh3d implements AutoCloseable {
      *
      * @return A new 3D mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput create() throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput create() throws ApiException {
         return create(Mesh3dCreateOptions.builder().build());
     }
 
@@ -81,7 +48,7 @@ public abstract class Mesh3d implements AutoCloseable {
      *
      * @return A new 3D mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput create(String name) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput create(String name) throws ApiException {
         return create(Mesh3dCreateOptions.builder().name(name).build());
     }
 
@@ -92,8 +59,8 @@ public abstract class Mesh3d implements AutoCloseable {
      *
      * @return A new 3D mesh node
      */
-    public moe.tochi.osbtk.model.Node3dInput create(Mesh3dCreateOptions options) throws ApiException {
-        return api.create(new Mesh3dCreateRequest()
+    public static moe.tochi.osbtk.model.Node3dInput create(Mesh3dCreateOptions options) throws ApiException {
+        return api().create(new Mesh3dCreateRequest()
             .name(options.name));
     }
 }

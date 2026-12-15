@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.core;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.ColorAPI;
 import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.Color4;
@@ -74,59 +75,25 @@ import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Color` base client.
+ * The stateless OsbClient `Color` base client.
  */
-public abstract class Color implements AutoCloseable {
-    private final ColorAPI api;
-
+public class Color {
     /**
-     * Creates a Color base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Color API
+     * @return the stateless API client
      */
-    protected Color(ColorAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Color` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static ColorAPI api() {
+        return new ColorAPI(configuration());
     }
 
     /**
@@ -137,7 +104,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with its HSL hue rotated
      */
-    public moe.tochi.osbtk.model.Color4 adjustHue(Color4 color, Double degrees) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 adjustHue(Color4 color, Double degrees) throws ApiException {
         return adjustHue(ColorAdjustHueOptions.builder().color(color).degrees(degrees).build());
     }
 
@@ -148,8 +115,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with its HSL hue rotated
      */
-    public moe.tochi.osbtk.model.Color4 adjustHue(ColorAdjustHueOptions options) throws ApiException {
-        return api.adjustHue(new ColorAdjustHueRequest()
+    public static moe.tochi.osbtk.model.Color4 adjustHue(ColorAdjustHueOptions options) throws ApiException {
+        return api().adjustHue(new ColorAdjustHueRequest()
             .color(options.color)
             .degrees(options.degrees)).getValue();
     }
@@ -162,7 +129,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color after applying the named operation
      */
-    public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 apply(Color4 color, String op) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).build());
     }
 
@@ -175,7 +142,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color after applying the named operation
      */
-    public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).build());
     }
 
@@ -189,7 +156,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color after applying the named operation
      */
-    public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).amount(amount).build());
     }
 
@@ -204,7 +171,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color after applying the named operation
      */
-    public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).amount(amount).component(component).build());
     }
 
@@ -220,7 +187,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color after applying the named operation
      */
-    public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).build());
     }
 
@@ -237,7 +204,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color after applying the named operation
      */
-    public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).build());
     }
 
@@ -255,7 +222,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color after applying the named operation
      */
-    public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).space(space).build());
     }
 
@@ -274,7 +241,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color after applying the named operation
      */
-    public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).space(space).value(value).build());
     }
 
@@ -294,7 +261,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color after applying the named operation
      */
-    public moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value, Double weight) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 apply(Color4 color, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value, Double weight) throws ApiException {
         return apply(ColorApplyOptions.builder().color(color).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).space(space).value(value).weight(weight).build());
     }
 
@@ -305,8 +272,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color after applying the named operation
      */
-    public moe.tochi.osbtk.model.Color4 apply(ColorApplyOptions options) throws ApiException {
-        return api.apply(new ColorApplyRequest()
+    public static moe.tochi.osbtk.model.Color4 apply(ColorApplyOptions options) throws ApiException {
+        return api().apply(new ColorApplyRequest()
             .alpha(options.alpha)
             .amount(options.amount)
             .color(options.color)
@@ -327,7 +294,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel after applying the named operation to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).build());
     }
 
@@ -340,7 +307,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel after applying the named operation to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).build());
     }
 
@@ -354,7 +321,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel after applying the named operation to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).amount(amount).build());
     }
 
@@ -369,7 +336,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel after applying the named operation to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).amount(amount).component(component).build());
     }
 
@@ -385,7 +352,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel after applying the named operation to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).build());
     }
 
@@ -402,7 +369,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel after applying the named operation to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).build());
     }
 
@@ -420,7 +387,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel after applying the named operation to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).space(space).build());
     }
 
@@ -439,7 +406,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel after applying the named operation to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).space(space).value(value).build());
     }
 
@@ -459,7 +426,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel after applying the named operation to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value, Double weight) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d applyChannel(Channel2d channel, String op, Double alpha, Double amount, Integer component, Double degrees, Color4 other, String space, Double value, Double weight) throws ApiException {
         return applyChannel(ColorApplyChannelOptions.builder().channel(channel).op(op).alpha(alpha).amount(amount).component(component).degrees(degrees).other(other).space(space).value(value).weight(weight).build());
     }
 
@@ -470,8 +437,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel after applying the named operation to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d applyChannel(ColorApplyChannelOptions options) throws ApiException {
-        return api.applyChannel(new ColorApplyChannelRequest()
+    public static moe.tochi.osbtk.model.Channel2d applyChannel(ColorApplyChannelOptions options) throws ApiException {
+        return api().applyChannel(new ColorApplyChannelRequest()
             .alpha(options.alpha)
             .amount(options.amount)
             .channel(options.channel)
@@ -491,7 +458,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color, color channel, or component tuple returned by the invoked color helper
      */
-    public Object call(String name) throws ApiException {
+    public static Object call(String name) throws ApiException {
         return call(HelperOptions.builder().name(name).build());
     }
 
@@ -503,7 +470,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color, color channel, or component tuple returned by the invoked color helper
      */
-    public Object call(String name, Object input) throws ApiException {
+    public static Object call(String name, Object input) throws ApiException {
         return call(HelperOptions.builder().name(name).input(input).build());
     }
 
@@ -514,8 +481,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color, color channel, or component tuple returned by the invoked color helper
      */
-    public Object call(HelperOptions options) throws ApiException {
-        return api.call(new HelperRequest()
+    public static Object call(HelperOptions options) throws ApiException {
+        return api().call(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
     }
@@ -527,7 +494,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The complementary color, 180 degrees around the hue wheel
      */
-    public moe.tochi.osbtk.model.Color4 complement(Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 complement(Color4 color) throws ApiException {
         return complement(ColorComplementOptions.builder().color(color).build());
     }
 
@@ -538,8 +505,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The complementary color, 180 degrees around the hue wheel
      */
-    public moe.tochi.osbtk.model.Color4 complement(ColorComplementOptions options) throws ApiException {
-        return api.complement(new ColorComplementRequest()
+    public static moe.tochi.osbtk.model.Color4 complement(ColorComplementOptions options) throws ApiException {
+        return api().complement(new ColorComplementRequest()
             .color(options.color)).getValue();
     }
 
@@ -551,7 +518,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with its HSL lightness reduced
      */
-    public moe.tochi.osbtk.model.Color4 darken(Double amount, Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 darken(Double amount, Color4 color) throws ApiException {
         return darken(ColorDarkenOptions.builder().amount(amount).color(color).build());
     }
 
@@ -562,8 +529,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with its HSL lightness reduced
      */
-    public moe.tochi.osbtk.model.Color4 darken(ColorDarkenOptions options) throws ApiException {
-        return api.darken(new ColorDarkenRequest()
+    public static moe.tochi.osbtk.model.Color4 darken(ColorDarkenOptions options) throws ApiException {
+        return api().darken(new ColorDarkenRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -576,7 +543,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with its HSL saturation reduced
      */
-    public moe.tochi.osbtk.model.Color4 desaturate(Double amount, Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 desaturate(Double amount, Color4 color) throws ApiException {
         return desaturate(ColorDesaturateOptions.builder().amount(amount).color(color).build());
     }
 
@@ -587,8 +554,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with its HSL saturation reduced
      */
-    public moe.tochi.osbtk.model.Color4 desaturate(ColorDesaturateOptions options) throws ApiException {
-        return api.desaturate(new ColorDesaturateRequest()
+    public static moe.tochi.osbtk.model.Color4 desaturate(ColorDesaturateOptions options) throws ApiException {
+        return api().desaturate(new ColorDesaturateRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -601,7 +568,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with alpha set to the requested value
      */
-    public moe.tochi.osbtk.model.Color4 fade(Double alpha, Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 fade(Double alpha, Color4 color) throws ApiException {
         return fade(ColorFadeOptions.builder().alpha(alpha).color(color).build());
     }
 
@@ -612,8 +579,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with alpha set to the requested value
      */
-    public moe.tochi.osbtk.model.Color4 fade(ColorFadeOptions options) throws ApiException {
-        return api.fade(new ColorFadeRequest()
+    public static moe.tochi.osbtk.model.Color4 fade(ColorFadeOptions options) throws ApiException {
+        return api().fade(new ColorFadeRequest()
             .alpha(options.alpha)
             .color(options.color)).getValue();
     }
@@ -626,7 +593,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with raised alpha
      */
-    public moe.tochi.osbtk.model.Color4 fadeIn(Double amount, Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 fadeIn(Double amount, Color4 color) throws ApiException {
         return fadeIn(ColorFadeInOptions.builder().amount(amount).color(color).build());
     }
 
@@ -637,8 +604,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with raised alpha
      */
-    public moe.tochi.osbtk.model.Color4 fadeIn(ColorFadeInOptions options) throws ApiException {
-        return api.fadeIn(new ColorFadeInRequest()
+    public static moe.tochi.osbtk.model.Color4 fadeIn(ColorFadeInOptions options) throws ApiException {
+        return api().fadeIn(new ColorFadeInRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -651,7 +618,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with lowered alpha
      */
-    public moe.tochi.osbtk.model.Color4 fadeOut(Double amount, Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 fadeOut(Double amount, Color4 color) throws ApiException {
         return fadeOut(ColorFadeOutOptions.builder().amount(amount).color(color).build());
     }
 
@@ -662,8 +629,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with lowered alpha
      */
-    public moe.tochi.osbtk.model.Color4 fadeOut(ColorFadeOutOptions options) throws ApiException {
-        return api.fadeOut(new ColorFadeOutRequest()
+    public static moe.tochi.osbtk.model.Color4 fadeOut(ColorFadeOutOptions options) throws ApiException {
+        return api().fadeOut(new ColorFadeOutRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -675,7 +642,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color converted from the requested color space
      */
-    public moe.tochi.osbtk.model.Color4 fromSpace(List<Double> value) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 fromSpace(List<Double> value) throws ApiException {
         return fromSpace(ColorFromSpaceOptions.builder().value(value).build());
     }
 
@@ -687,7 +654,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color converted from the requested color space
      */
-    public moe.tochi.osbtk.model.Color4 fromSpace(List<Double> value, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 fromSpace(List<Double> value, String space) throws ApiException {
         return fromSpace(ColorFromSpaceOptions.builder().value(value).space(space).build());
     }
 
@@ -698,8 +665,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color converted from the requested color space
      */
-    public moe.tochi.osbtk.model.Color4 fromSpace(ColorFromSpaceOptions options) throws ApiException {
-        return api.fromSpace(new ColorFromSpaceRequest()
+    public static moe.tochi.osbtk.model.Color4 fromSpace(ColorFromSpaceOptions options) throws ApiException {
+        return api().fromSpace(new ColorFromSpaceRequest()
             .space(options.space)
             .value(options.value)).getValue();
     }
@@ -712,7 +679,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color sampled from the gradient at the requested time
      */
-    public moe.tochi.osbtk.model.Color4 gradient(List<ColorStopInput> stops, Double t) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 gradient(List<ColorStopInput> stops, Double t) throws ApiException {
         return gradient(ColorGradientOptions.builder().stops(stops).t(t).build());
     }
 
@@ -725,7 +692,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color sampled from the gradient at the requested time
      */
-    public moe.tochi.osbtk.model.Color4 gradient(List<ColorStopInput> stops, Double t, Boolean repeat) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 gradient(List<ColorStopInput> stops, Double t, Boolean repeat) throws ApiException {
         return gradient(ColorGradientOptions.builder().stops(stops).t(t).repeat(repeat).build());
     }
 
@@ -739,7 +706,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color sampled from the gradient at the requested time
      */
-    public moe.tochi.osbtk.model.Color4 gradient(List<ColorStopInput> stops, Double t, Boolean repeat, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 gradient(List<ColorStopInput> stops, Double t, Boolean repeat, String space) throws ApiException {
         return gradient(ColorGradientOptions.builder().stops(stops).t(t).repeat(repeat).space(space).build());
     }
 
@@ -750,8 +717,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color sampled from the gradient at the requested time
      */
-    public moe.tochi.osbtk.model.Color4 gradient(ColorGradientOptions options) throws ApiException {
-        return api.gradient(new ColorGradientRequest()
+    public static moe.tochi.osbtk.model.Color4 gradient(ColorGradientOptions options) throws ApiException {
+        return api().gradient(new ColorGradientRequest()
             .repeat(options.repeat)
             .space(options.space)
             .stops(options.stops)
@@ -765,7 +732,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel sampled from the gradient over the requested range
      */
-    public moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).build());
     }
 
@@ -777,7 +744,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel sampled from the gradient over the requested range
      */
-    public moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).build());
     }
 
@@ -790,7 +757,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel sampled from the gradient over the requested range
      */
-    public moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).end(end).build());
     }
 
@@ -804,7 +771,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel sampled from the gradient over the requested range
      */
-    public moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end, Boolean repeat) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end, Boolean repeat) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).end(end).repeat(repeat).build());
     }
 
@@ -819,7 +786,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel sampled from the gradient over the requested range
      */
-    public moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end, Boolean repeat, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end, Boolean repeat, String space) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).end(end).repeat(repeat).space(space).build());
     }
 
@@ -835,7 +802,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel sampled from the gradient over the requested range
      */
-    public moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end, Boolean repeat, String space, Double start) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d gradientChannel(List<ColorStopInput> stops, Integer count, Double end, Boolean repeat, String space, Double start) throws ApiException {
         return gradientChannel(ColorGradientChannelOptions.builder().stops(stops).count(count).end(end).repeat(repeat).space(space).start(start).build());
     }
 
@@ -846,8 +813,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel sampled from the gradient over the requested range
      */
-    public moe.tochi.osbtk.model.Channel2d gradientChannel(ColorGradientChannelOptions options) throws ApiException {
-        return api.gradientChannel(new ColorGradientChannelRequest()
+    public static moe.tochi.osbtk.model.Channel2d gradientChannel(ColorGradientChannelOptions options) throws ApiException {
+        return api().gradientChannel(new ColorGradientChannelRequest()
             .count(options.count)
             .end(options.end)
             .repeat(options.repeat)
@@ -863,7 +830,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with HSL saturation removed
      */
-    public moe.tochi.osbtk.model.Color4 grayscale(Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 grayscale(Color4 color) throws ApiException {
         return grayscale(ColorGrayscaleOptions.builder().color(color).build());
     }
 
@@ -874,8 +841,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with HSL saturation removed
      */
-    public moe.tochi.osbtk.model.Color4 grayscale(ColorGrayscaleOptions options) throws ApiException {
-        return api.grayscale(new ColorGrayscaleRequest()
+    public static moe.tochi.osbtk.model.Color4 grayscale(ColorGrayscaleOptions options) throws ApiException {
+        return api().grayscale(new ColorGrayscaleRequest()
             .color(options.color)).getValue();
     }
 
@@ -886,7 +853,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with RGB channels inverted
      */
-    public moe.tochi.osbtk.model.Color4 invert(Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 invert(Color4 color) throws ApiException {
         return invert(ColorInvertOptions.builder().color(color).build());
     }
 
@@ -897,8 +864,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with RGB channels inverted
      */
-    public moe.tochi.osbtk.model.Color4 invert(ColorInvertOptions options) throws ApiException {
-        return api.invert(new ColorInvertRequest()
+    public static moe.tochi.osbtk.model.Color4 invert(ColorInvertOptions options) throws ApiException {
+        return api().invert(new ColorInvertRequest()
             .color(options.color)).getValue();
     }
 
@@ -910,7 +877,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with its HSL lightness raised
      */
-    public moe.tochi.osbtk.model.Color4 lighten(Double amount, Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 lighten(Double amount, Color4 color) throws ApiException {
         return lighten(ColorLightenOptions.builder().amount(amount).color(color).build());
     }
 
@@ -921,8 +888,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with its HSL lightness raised
      */
-    public moe.tochi.osbtk.model.Color4 lighten(ColorLightenOptions options) throws ApiException {
-        return api.lighten(new ColorLightenRequest()
+    public static moe.tochi.osbtk.model.Color4 lighten(ColorLightenOptions options) throws ApiException {
+        return api().lighten(new ColorLightenRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -935,7 +902,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The blended color
      */
-    public moe.tochi.osbtk.model.Color4 mix(Color4 color, Color4 other) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 mix(Color4 color, Color4 other) throws ApiException {
         return mix(ColorMixOptions.builder().color(color).other(other).build());
     }
 
@@ -948,7 +915,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The blended color
      */
-    public moe.tochi.osbtk.model.Color4 mix(Color4 color, Color4 other, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 mix(Color4 color, Color4 other, String space) throws ApiException {
         return mix(ColorMixOptions.builder().color(color).other(other).space(space).build());
     }
 
@@ -962,7 +929,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The blended color
      */
-    public moe.tochi.osbtk.model.Color4 mix(Color4 color, Color4 other, String space, Double weight) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 mix(Color4 color, Color4 other, String space, Double weight) throws ApiException {
         return mix(ColorMixOptions.builder().color(color).other(other).space(space).weight(weight).build());
     }
 
@@ -973,8 +940,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The blended color
      */
-    public moe.tochi.osbtk.model.Color4 mix(ColorMixOptions options) throws ApiException {
-        return api.mix(new ColorMixRequest()
+    public static moe.tochi.osbtk.model.Color4 mix(ColorMixOptions options) throws ApiException {
+        return api().mix(new ColorMixRequest()
             .color(options.color)
             .other(options.other)
             .space(options.space)
@@ -989,7 +956,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with the component delta applied
      */
-    public moe.tochi.osbtk.model.Color4 offset(Color4 color, List<Double> delta) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 offset(Color4 color, List<Double> delta) throws ApiException {
         return offset(ColorOffsetOptions.builder().color(color).delta(delta).build());
     }
 
@@ -1002,7 +969,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with the component delta applied
      */
-    public moe.tochi.osbtk.model.Color4 offset(Color4 color, List<Double> delta, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 offset(Color4 color, List<Double> delta, String space) throws ApiException {
         return offset(ColorOffsetOptions.builder().color(color).delta(delta).space(space).build());
     }
 
@@ -1013,8 +980,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with the component delta applied
      */
-    public moe.tochi.osbtk.model.Color4 offset(ColorOffsetOptions options) throws ApiException {
-        return api.offset(new ColorOffsetRequest()
+    public static moe.tochi.osbtk.model.Color4 offset(ColorOffsetOptions options) throws ApiException {
+        return api().offset(new ColorOffsetRequest()
             .color(options.color)
             .delta(options.delta)
             .space(options.space)).getValue();
@@ -1028,7 +995,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel with the delta applied to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d offsetChannel(Channel2d channel, List<Double> delta) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d offsetChannel(Channel2d channel, List<Double> delta) throws ApiException {
         return offsetChannel(ColorOffsetChannelOptions.builder().channel(channel).delta(delta).build());
     }
 
@@ -1041,7 +1008,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel with the delta applied to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d offsetChannel(Channel2d channel, List<Double> delta, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d offsetChannel(Channel2d channel, List<Double> delta, String space) throws ApiException {
         return offsetChannel(ColorOffsetChannelOptions.builder().channel(channel).delta(delta).space(space).build());
     }
 
@@ -1052,8 +1019,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel with the delta applied to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d offsetChannel(ColorOffsetChannelOptions options) throws ApiException {
-        return api.offsetChannel(new ColorOffsetChannelRequest()
+    public static moe.tochi.osbtk.model.Channel2d offsetChannel(ColorOffsetChannelOptions options) throws ApiException {
+        return api().offsetChannel(new ColorOffsetChannelRequest()
             .channel(options.channel)
             .delta(options.delta)
             .space(options.space)).getValue();
@@ -1067,7 +1034,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with increased alpha
      */
-    public moe.tochi.osbtk.model.Color4 opacify(Double amount, Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 opacify(Double amount, Color4 color) throws ApiException {
         return opacify(ColorOpacifyOptions.builder().amount(amount).color(color).build());
     }
 
@@ -1078,8 +1045,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with increased alpha
      */
-    public moe.tochi.osbtk.model.Color4 opacify(ColorOpacifyOptions options) throws ApiException {
-        return api.opacify(new ColorOpacifyRequest()
+    public static moe.tochi.osbtk.model.Color4 opacify(ColorOpacifyOptions options) throws ApiException {
+        return api().opacify(new ColorOpacifyRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -1091,7 +1058,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with seeded jitter applied
      */
-    public moe.tochi.osbtk.model.Color4 randomize(Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 randomize(Color4 color) throws ApiException {
         return randomize(ColorRandomizeOptions.builder().color(color).build());
     }
 
@@ -1103,7 +1070,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with seeded jitter applied
      */
-    public moe.tochi.osbtk.model.Color4 randomize(Color4 color, List<Double> max) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 randomize(Color4 color, List<Double> max) throws ApiException {
         return randomize(ColorRandomizeOptions.builder().color(color).max(max).build());
     }
 
@@ -1116,7 +1083,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with seeded jitter applied
      */
-    public moe.tochi.osbtk.model.Color4 randomize(Color4 color, List<Double> max, List<Double> min) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 randomize(Color4 color, List<Double> max, List<Double> min) throws ApiException {
         return randomize(ColorRandomizeOptions.builder().color(color).max(max).min(min).build());
     }
 
@@ -1130,7 +1097,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with seeded jitter applied
      */
-    public moe.tochi.osbtk.model.Color4 randomize(Color4 color, List<Double> max, List<Double> min, Long seed) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 randomize(Color4 color, List<Double> max, List<Double> min, Long seed) throws ApiException {
         return randomize(ColorRandomizeOptions.builder().color(color).max(max).min(min).seed(seed).build());
     }
 
@@ -1145,7 +1112,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with seeded jitter applied
      */
-    public moe.tochi.osbtk.model.Color4 randomize(Color4 color, List<Double> max, List<Double> min, Long seed, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 randomize(Color4 color, List<Double> max, List<Double> min, Long seed, String space) throws ApiException {
         return randomize(ColorRandomizeOptions.builder().color(color).max(max).min(min).seed(seed).space(space).build());
     }
 
@@ -1156,8 +1123,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with seeded jitter applied
      */
-    public moe.tochi.osbtk.model.Color4 randomize(ColorRandomizeOptions options) throws ApiException {
-        return api.randomize(new ColorRandomizeRequest()
+    public static moe.tochi.osbtk.model.Color4 randomize(ColorRandomizeOptions options) throws ApiException {
+        return api().randomize(new ColorRandomizeRequest()
             .color(options.color)
             .max(options.max)
             .min(options.min)
@@ -1172,7 +1139,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel with seeded jitter applied to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel) throws ApiException {
         return randomizeChannel(ColorRandomizeChannelOptions.builder().channel(channel).build());
     }
 
@@ -1184,7 +1151,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel with seeded jitter applied to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel, List<Double> max) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel, List<Double> max) throws ApiException {
         return randomizeChannel(ColorRandomizeChannelOptions.builder().channel(channel).max(max).build());
     }
 
@@ -1197,7 +1164,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel with seeded jitter applied to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel, List<Double> max, List<Double> min) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel, List<Double> max, List<Double> min) throws ApiException {
         return randomizeChannel(ColorRandomizeChannelOptions.builder().channel(channel).max(max).min(min).build());
     }
 
@@ -1211,7 +1178,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel with seeded jitter applied to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel, List<Double> max, List<Double> min, Long seed) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel, List<Double> max, List<Double> min, Long seed) throws ApiException {
         return randomizeChannel(ColorRandomizeChannelOptions.builder().channel(channel).max(max).min(min).seed(seed).build());
     }
 
@@ -1226,7 +1193,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel with seeded jitter applied to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel, List<Double> max, List<Double> min, Long seed, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d randomizeChannel(Channel2d channel, List<Double> max, List<Double> min, Long seed, String space) throws ApiException {
         return randomizeChannel(ColorRandomizeChannelOptions.builder().channel(channel).max(max).min(min).seed(seed).space(space).build());
     }
 
@@ -1237,8 +1204,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel with seeded jitter applied to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d randomizeChannel(ColorRandomizeChannelOptions options) throws ApiException {
-        return api.randomizeChannel(new ColorRandomizeChannelRequest()
+    public static moe.tochi.osbtk.model.Channel2d randomizeChannel(ColorRandomizeChannelOptions options) throws ApiException {
+        return api().randomizeChannel(new ColorRandomizeChannelRequest()
             .channel(options.channel)
             .max(options.max)
             .min(options.min)
@@ -1254,7 +1221,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with its HSL hue rotated
      */
-    public moe.tochi.osbtk.model.Color4 rotateHue(Color4 color, Double degrees) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 rotateHue(Color4 color, Double degrees) throws ApiException {
         return rotateHue(ColorRotateHueOptions.builder().color(color).degrees(degrees).build());
     }
 
@@ -1265,8 +1232,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with its HSL hue rotated
      */
-    public moe.tochi.osbtk.model.Color4 rotateHue(ColorRotateHueOptions options) throws ApiException {
-        return api.rotateHue(new ColorRotateHueRequest()
+    public static moe.tochi.osbtk.model.Color4 rotateHue(ColorRotateHueOptions options) throws ApiException {
+        return api().rotateHue(new ColorRotateHueRequest()
             .color(options.color)
             .degrees(options.degrees)).getValue();
     }
@@ -1279,7 +1246,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with its HSL saturation raised
      */
-    public moe.tochi.osbtk.model.Color4 saturate(Double amount, Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 saturate(Double amount, Color4 color) throws ApiException {
         return saturate(ColorSaturateOptions.builder().amount(amount).color(color).build());
     }
 
@@ -1290,8 +1257,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with its HSL saturation raised
      */
-    public moe.tochi.osbtk.model.Color4 saturate(ColorSaturateOptions options) throws ApiException {
-        return api.saturate(new ColorSaturateRequest()
+    public static moe.tochi.osbtk.model.Color4 saturate(ColorSaturateOptions options) throws ApiException {
+        return api().saturate(new ColorSaturateRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -1304,7 +1271,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with the component factors applied
      */
-    public moe.tochi.osbtk.model.Color4 scale(Color4 color, List<Double> factor) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 scale(Color4 color, List<Double> factor) throws ApiException {
         return scale(ColorScaleOptions.builder().color(color).factor(factor).build());
     }
 
@@ -1317,7 +1284,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with the component factors applied
      */
-    public moe.tochi.osbtk.model.Color4 scale(Color4 color, List<Double> factor, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 scale(Color4 color, List<Double> factor, String space) throws ApiException {
         return scale(ColorScaleOptions.builder().color(color).factor(factor).space(space).build());
     }
 
@@ -1328,8 +1295,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with the component factors applied
      */
-    public moe.tochi.osbtk.model.Color4 scale(ColorScaleOptions options) throws ApiException {
-        return api.scale(new ColorScaleRequest()
+    public static moe.tochi.osbtk.model.Color4 scale(ColorScaleOptions options) throws ApiException {
+        return api().scale(new ColorScaleRequest()
             .color(options.color)
             .factor(options.factor)
             .space(options.space)).getValue();
@@ -1343,7 +1310,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel with the factors applied to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d scaleChannel(Channel2d channel, List<Double> factor) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d scaleChannel(Channel2d channel, List<Double> factor) throws ApiException {
         return scaleChannel(ColorScaleChannelOptions.builder().channel(channel).factor(factor).build());
     }
 
@@ -1356,7 +1323,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel with the factors applied to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d scaleChannel(Channel2d channel, List<Double> factor, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Channel2d scaleChannel(Channel2d channel, List<Double> factor, String space) throws ApiException {
         return scaleChannel(ColorScaleChannelOptions.builder().channel(channel).factor(factor).space(space).build());
     }
 
@@ -1367,8 +1334,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color channel with the factors applied to every keyframe
      */
-    public moe.tochi.osbtk.model.Channel2d scaleChannel(ColorScaleChannelOptions options) throws ApiException {
-        return api.scaleChannel(new ColorScaleChannelRequest()
+    public static moe.tochi.osbtk.model.Channel2d scaleChannel(ColorScaleChannelOptions options) throws ApiException {
+        return api().scaleChannel(new ColorScaleChannelRequest()
             .channel(options.channel)
             .factor(options.factor)
             .space(options.space)).getValue();
@@ -1383,7 +1350,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with the selected component replaced
      */
-    public moe.tochi.osbtk.model.Color4 setComponent(Color4 color, Integer component, Double value) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 setComponent(Color4 color, Integer component, Double value) throws ApiException {
         return setComponent(ColorSetComponentOptions.builder().color(color).component(component).value(value).build());
     }
 
@@ -1397,7 +1364,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with the selected component replaced
      */
-    public moe.tochi.osbtk.model.Color4 setComponent(Color4 color, Integer component, Double value, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 setComponent(Color4 color, Integer component, Double value, String space) throws ApiException {
         return setComponent(ColorSetComponentOptions.builder().color(color).component(component).value(value).space(space).build());
     }
 
@@ -1408,8 +1375,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with the selected component replaced
      */
-    public moe.tochi.osbtk.model.Color4 setComponent(ColorSetComponentOptions options) throws ApiException {
-        return api.setComponent(new ColorSetComponentRequest()
+    public static moe.tochi.osbtk.model.Color4 setComponent(ColorSetComponentOptions options) throws ApiException {
+        return api().setComponent(new ColorSetComponentRequest()
             .color(options.color)
             .component(options.component)
             .space(options.space)
@@ -1423,7 +1390,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color mixed toward black
      */
-    public moe.tochi.osbtk.model.Color4 shade(Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 shade(Color4 color) throws ApiException {
         return shade(ColorShadeOptions.builder().color(color).build());
     }
 
@@ -1435,7 +1402,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color mixed toward black
      */
-    public moe.tochi.osbtk.model.Color4 shade(Color4 color, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 shade(Color4 color, String space) throws ApiException {
         return shade(ColorShadeOptions.builder().color(color).space(space).build());
     }
 
@@ -1448,7 +1415,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color mixed toward black
      */
-    public moe.tochi.osbtk.model.Color4 shade(Color4 color, String space, Double weight) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 shade(Color4 color, String space, Double weight) throws ApiException {
         return shade(ColorShadeOptions.builder().color(color).space(space).weight(weight).build());
     }
 
@@ -1459,8 +1426,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color mixed toward black
      */
-    public moe.tochi.osbtk.model.Color4 shade(ColorShadeOptions options) throws ApiException {
-        return api.shade(new ColorShadeRequest()
+    public static moe.tochi.osbtk.model.Color4 shade(ColorShadeOptions options) throws ApiException {
+        return api().shade(new ColorShadeRequest()
             .color(options.color)
             .space(options.space)
             .weight(options.weight)).getValue();
@@ -1473,7 +1440,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color mixed toward white
      */
-    public moe.tochi.osbtk.model.Color4 tint(Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 tint(Color4 color) throws ApiException {
         return tint(ColorTintOptions.builder().color(color).build());
     }
 
@@ -1485,7 +1452,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color mixed toward white
      */
-    public moe.tochi.osbtk.model.Color4 tint(Color4 color, String space) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 tint(Color4 color, String space) throws ApiException {
         return tint(ColorTintOptions.builder().color(color).space(space).build());
     }
 
@@ -1498,7 +1465,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color mixed toward white
      */
-    public moe.tochi.osbtk.model.Color4 tint(Color4 color, String space, Double weight) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 tint(Color4 color, String space, Double weight) throws ApiException {
         return tint(ColorTintOptions.builder().color(color).space(space).weight(weight).build());
     }
 
@@ -1509,8 +1476,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color mixed toward white
      */
-    public moe.tochi.osbtk.model.Color4 tint(ColorTintOptions options) throws ApiException {
-        return api.tint(new ColorTintRequest()
+    public static moe.tochi.osbtk.model.Color4 tint(ColorTintOptions options) throws ApiException {
+        return api().tint(new ColorTintRequest()
             .color(options.color)
             .space(options.space)
             .weight(options.weight)).getValue();
@@ -1523,7 +1490,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color components in the requested color space
      */
-    public List<Double> toSpace(Color4 color) throws ApiException {
+    public static List<Double> toSpace(Color4 color) throws ApiException {
         return toSpace(ColorToSpaceOptions.builder().color(color).build());
     }
 
@@ -1535,7 +1502,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color components in the requested color space
      */
-    public List<Double> toSpace(Color4 color, String space) throws ApiException {
+    public static List<Double> toSpace(Color4 color, String space) throws ApiException {
         return toSpace(ColorToSpaceOptions.builder().color(color).space(space).build());
     }
 
@@ -1546,8 +1513,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color components in the requested color space
      */
-    public List<Double> toSpace(ColorToSpaceOptions options) throws ApiException {
-        return api.toSpace(new ColorToSpaceRequest()
+    public static List<Double> toSpace(ColorToSpaceOptions options) throws ApiException {
+        return api().toSpace(new ColorToSpaceRequest()
             .color(options.color)
             .space(options.space)).getValue();
     }
@@ -1560,7 +1527,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with decreased alpha
      */
-    public moe.tochi.osbtk.model.Color4 transparentize(Double amount, Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 transparentize(Double amount, Color4 color) throws ApiException {
         return transparentize(ColorTransparentizeOptions.builder().amount(amount).color(color).build());
     }
 
@@ -1571,8 +1538,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with decreased alpha
      */
-    public moe.tochi.osbtk.model.Color4 transparentize(ColorTransparentizeOptions options) throws ApiException {
-        return api.transparentize(new ColorTransparentizeRequest()
+    public static moe.tochi.osbtk.model.Color4 transparentize(ColorTransparentizeOptions options) throws ApiException {
+        return api().transparentize(new ColorTransparentizeRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -1585,7 +1552,7 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with alpha set to the requested value
      */
-    public moe.tochi.osbtk.model.Color4 withAlpha(Double alpha, Color4 color) throws ApiException {
+    public static moe.tochi.osbtk.model.Color4 withAlpha(Double alpha, Color4 color) throws ApiException {
         return withAlpha(ColorWithAlphaOptions.builder().alpha(alpha).color(color).build());
     }
 
@@ -1596,8 +1563,8 @@ public abstract class Color implements AutoCloseable {
      *
      * @return The color with alpha set to the requested value
      */
-    public moe.tochi.osbtk.model.Color4 withAlpha(ColorWithAlphaOptions options) throws ApiException {
-        return api.withAlpha(new ColorWithAlphaRequest()
+    public static moe.tochi.osbtk.model.Color4 withAlpha(ColorWithAlphaOptions options) throws ApiException {
+        return api().withAlpha(new ColorWithAlphaRequest()
             .alpha(options.alpha)
             .color(options.color)).getValue();
     }

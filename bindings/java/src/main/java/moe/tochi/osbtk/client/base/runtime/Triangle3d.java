@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.runtime;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Triangle3dAPI;
 import moe.tochi.osbtk.model.Node3dInput;
 import moe.tochi.osbtk.model.Triangle3dCreateRequest;
@@ -10,59 +11,25 @@ import moe.tochi.osbtk.client.Triangle3dCreateOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Triangle3d` base client.
+ * The stateless OsbClient `Triangle3d` base client.
  */
-public abstract class Triangle3d implements AutoCloseable {
-    private final Triangle3dAPI api;
-
+public class Triangle3d {
     /**
-     * Creates a Triangle3d base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Triangle3d API
+     * @return the stateless API client
      */
-    protected Triangle3d(Triangle3dAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Triangle3d` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static Triangle3dAPI api() {
+        return new Triangle3dAPI(configuration());
     }
 
     /**
@@ -72,7 +39,7 @@ public abstract class Triangle3d implements AutoCloseable {
      *
      * @return A new 3D triangle node
      */
-    public moe.tochi.osbtk.model.Node3dInput create(String texturePath) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath) throws ApiException {
         return create(Triangle3dCreateOptions.builder().texturePath(texturePath).build());
     }
 
@@ -84,7 +51,7 @@ public abstract class Triangle3d implements AutoCloseable {
      *
      * @return A new 3D triangle node
      */
-    public moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize) throws ApiException {
         return create(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).build());
     }
 
@@ -97,7 +64,7 @@ public abstract class Triangle3d implements AutoCloseable {
      *
      * @return A new 3D triangle node
      */
-    public moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, String name) throws ApiException {
         return create(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).build());
     }
 
@@ -111,7 +78,7 @@ public abstract class Triangle3d implements AutoCloseable {
      *
      * @return A new 3D triangle node
      */
-    public moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
+    public static moe.tochi.osbtk.model.Node3dInput create(String texturePath, List<Double> bitmapSize, String name, Integer origin) throws ApiException {
         return create(Triangle3dCreateOptions.builder().texturePath(texturePath).bitmapSize(bitmapSize).name(name).origin(origin).build());
     }
 
@@ -122,8 +89,8 @@ public abstract class Triangle3d implements AutoCloseable {
      *
      * @return A new 3D triangle node
      */
-    public moe.tochi.osbtk.model.Node3dInput create(Triangle3dCreateOptions options) throws ApiException {
-        return api.create(new Triangle3dCreateRequest()
+    public static moe.tochi.osbtk.model.Node3dInput create(Triangle3dCreateOptions options) throws ApiException {
+        return api().create(new Triangle3dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
             .origin(options.origin)

@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.libraries;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.ImageGenAPI;
 import moe.tochi.osbtk.model.AtlasRequest;
 import moe.tochi.osbtk.model.AtlasResult;
@@ -15,59 +16,25 @@ import moe.tochi.osbtk.client.RenderShapesOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `ImageGen` base client.
+ * The stateless OsbClient `ImageGen` base client.
  */
-public abstract class ImageGen implements AutoCloseable {
-    private final ImageGenAPI api;
-
+public class ImageGen {
     /**
-     * Creates a ImageGen base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the ImageGen API
+     * @return the stateless API client
      */
-    protected ImageGen(ImageGenAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `ImageGen` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static ImageGenAPI api() {
+        return new ImageGenAPI(configuration());
     }
 
     /**
@@ -79,7 +46,7 @@ public abstract class ImageGen implements AutoCloseable {
      *
      * @return The packed atlas
      */
-    public moe.tochi.osbtk.model.AtlasResult packAtlas(Integer maxWidth, String output, List<String> paths) throws ApiException {
+    public static moe.tochi.osbtk.model.AtlasResult packAtlas(Integer maxWidth, String output, List<String> paths) throws ApiException {
         return packAtlas(AtlasOptions.builder().maxWidth(maxWidth).output(output).paths(paths).build());
     }
 
@@ -93,7 +60,7 @@ public abstract class ImageGen implements AutoCloseable {
      *
      * @return The packed atlas
      */
-    public moe.tochi.osbtk.model.AtlasResult packAtlas(Integer maxWidth, String output, List<String> paths, Integer padding) throws ApiException {
+    public static moe.tochi.osbtk.model.AtlasResult packAtlas(Integer maxWidth, String output, List<String> paths, Integer padding) throws ApiException {
         return packAtlas(AtlasOptions.builder().maxWidth(maxWidth).output(output).paths(paths).padding(padding).build());
     }
 
@@ -104,8 +71,8 @@ public abstract class ImageGen implements AutoCloseable {
      *
      * @return The packed atlas
      */
-    public moe.tochi.osbtk.model.AtlasResult packAtlas(AtlasOptions options) throws ApiException {
-        return api.packAtlas(new AtlasRequest()
+    public static moe.tochi.osbtk.model.AtlasResult packAtlas(AtlasOptions options) throws ApiException {
+        return api().packAtlas(new AtlasRequest()
             .maxWidth(options.maxWidth)
             .output(options.output)
             .padding(options.padding)
@@ -122,7 +89,7 @@ public abstract class ImageGen implements AutoCloseable {
      *
      * @return The rendered image's metadata
      */
-    public moe.tochi.osbtk.model.ImageInfo renderShapes(Integer width, Integer height, List<Shape> shapes, String output) throws ApiException {
+    public static moe.tochi.osbtk.model.ImageInfo renderShapes(Integer width, Integer height, List<Shape> shapes, String output) throws ApiException {
         return renderShapes(RenderShapesOptions.builder().width(width).height(height).shapes(shapes).output(output).build());
     }
 
@@ -137,7 +104,7 @@ public abstract class ImageGen implements AutoCloseable {
      *
      * @return The rendered image's metadata
      */
-    public moe.tochi.osbtk.model.ImageInfo renderShapes(Integer width, Integer height, List<Shape> shapes, String output, RgbaColor background) throws ApiException {
+    public static moe.tochi.osbtk.model.ImageInfo renderShapes(Integer width, Integer height, List<Shape> shapes, String output, RgbaColor background) throws ApiException {
         return renderShapes(RenderShapesOptions.builder().width(width).height(height).shapes(shapes).output(output).background(background).build());
     }
 
@@ -153,7 +120,7 @@ public abstract class ImageGen implements AutoCloseable {
      *
      * @return The rendered image's metadata
      */
-    public moe.tochi.osbtk.model.ImageInfo renderShapes(Integer width, Integer height, List<Shape> shapes, String output, RgbaColor background, Integer supersample) throws ApiException {
+    public static moe.tochi.osbtk.model.ImageInfo renderShapes(Integer width, Integer height, List<Shape> shapes, String output, RgbaColor background, Integer supersample) throws ApiException {
         return renderShapes(RenderShapesOptions.builder().width(width).height(height).shapes(shapes).output(output).background(background).supersample(supersample).build());
     }
 
@@ -164,8 +131,8 @@ public abstract class ImageGen implements AutoCloseable {
      *
      * @return The rendered image's metadata
      */
-    public moe.tochi.osbtk.model.ImageInfo renderShapes(RenderShapesOptions options) throws ApiException {
-        return api.renderShapes(new RenderShapesRequest()
+    public static moe.tochi.osbtk.model.ImageInfo renderShapes(RenderShapesOptions options) throws ApiException {
+        return api().renderShapes(new RenderShapesRequest()
             .background(options.background)
             .height(options.height)
             .output(options.output)

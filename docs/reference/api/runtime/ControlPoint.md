@@ -1,6 +1,8 @@
 # ControlPoint
 
-The osbClient `ControlPoint` client. Its overloads take positional values from the
+The abstract stateless osbClient `ControlPoint` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,8 +13,8 @@ unwrapped into ordinary values.
 Return the control point's effective beats per minute.
 
 ```ts
-bpm(controlPoint: ControlPoint): number
-bpm(options: ControlPointValueOptions): number
+static bpm(controlPoint: ControlPoint): number
+static bpm(options: ControlPointValueOptions): number
 ```
 
 **Options — `ControlPointValueOptions`**
@@ -28,8 +30,8 @@ A property query against a control point.
 Return whether the control point is inherited rather than a red timing point.
 
 ```ts
-isInherited(controlPoint: ControlPoint): boolean
-isInherited(options: ControlPointValueOptions): boolean
+static isInherited(controlPoint: ControlPoint): boolean
+static isInherited(options: ControlPointValueOptions): boolean
 ```
 
 **Options — `ControlPointValueOptions`**

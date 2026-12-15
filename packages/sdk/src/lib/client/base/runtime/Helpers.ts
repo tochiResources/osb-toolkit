@@ -1,28 +1,21 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { HelpersAPI } from '../../../api/HelpersAPI';
 import type { StoryboardCommand } from '../../../models/StoryboardCommand';
 import type { HelperOptions } from '../../options';
 import { isHelperOptions } from '../../options';
 
 /**
- * The abstract osbClient `Helpers` base client.
+ * The stateless osbClient `Helpers` base client.
  */
-export abstract class Helpers implements Disposable {
-    /** Creates a new `Helpers` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: HelpersAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Helpers {
+    /** The stateless native bridge configuration resolved by the `Helpers` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Helpers` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Helpers` API client bound to the stateless native bridge. */
+    protected static get api(): HelpersAPI {
+        throw new Error('osbClient `Helpers` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -32,7 +25,7 @@ export abstract class Helpers implements Disposable {
      *
      * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
      */
-    async call(name: string): Promise<unknown>;
+    static async call(name: string): Promise<unknown>;
     /**
      * Dispatch a shared motion-graphics helper by name with a raw input object.
      *
@@ -41,7 +34,7 @@ export abstract class Helpers implements Disposable {
      *
      * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
      */
-    async call(name: string, input: unknown): Promise<unknown>;
+    static async call(name: string, input: unknown): Promise<unknown>;
     /**
      * Dispatch a shared motion-graphics helper by name with a raw input object.
      *
@@ -49,7 +42,7 @@ export abstract class Helpers implements Disposable {
      *
      * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
      */
-    async call(options: HelperOptions): Promise<unknown>;
+    static async call(options: HelperOptions): Promise<unknown>;
     /**
      * Dispatch a shared motion-graphics helper by name with a raw input object.
      *
@@ -57,7 +50,7 @@ export abstract class Helpers implements Disposable {
      *
      * @returns The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
      */
-    async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
+    static async call(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
@@ -71,7 +64,7 @@ export abstract class Helpers implements Disposable {
      *
      * @returns The transformed command list
      */
-    async commands(name: string): Promise<StoryboardCommand[]>;
+    static async commands(name: string): Promise<StoryboardCommand[]>;
     /**
      * Dispatch a storyboard command helper such as select, shift or merge by name.
      *
@@ -80,7 +73,7 @@ export abstract class Helpers implements Disposable {
      *
      * @returns The transformed command list
      */
-    async commands(name: string, input: unknown): Promise<StoryboardCommand[]>;
+    static async commands(name: string, input: unknown): Promise<StoryboardCommand[]>;
     /**
      * Dispatch a storyboard command helper such as select, shift or merge by name.
      *
@@ -88,7 +81,7 @@ export abstract class Helpers implements Disposable {
      *
      * @returns The transformed command list
      */
-    async commands(options: HelperOptions): Promise<StoryboardCommand[]>;
+    static async commands(options: HelperOptions): Promise<StoryboardCommand[]>;
     /**
      * Dispatch a storyboard command helper such as select, shift or merge by name.
      *
@@ -96,7 +89,7 @@ export abstract class Helpers implements Disposable {
      *
      * @returns The transformed command list
      */
-    async commands(optionsOrName?: HelperOptions | string, input?: unknown): Promise<StoryboardCommand[]> {
+    static async commands(optionsOrName?: HelperOptions | string, input?: unknown): Promise<StoryboardCommand[]> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
@@ -110,7 +103,7 @@ export abstract class Helpers implements Disposable {
      *
      * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    async keyframes(name: string): Promise<unknown>;
+    static async keyframes(name: string): Promise<unknown>;
     /**
      * Dispatch a keyframe channel helper such as flatten, scale or align by name.
      *
@@ -119,7 +112,7 @@ export abstract class Helpers implements Disposable {
      *
      * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    async keyframes(name: string, input: unknown): Promise<unknown>;
+    static async keyframes(name: string, input: unknown): Promise<unknown>;
     /**
      * Dispatch a keyframe channel helper such as flatten, scale or align by name.
      *
@@ -127,7 +120,7 @@ export abstract class Helpers implements Disposable {
      *
      * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    async keyframes(options: HelperOptions): Promise<unknown>;
+    static async keyframes(options: HelperOptions): Promise<unknown>;
     /**
      * Dispatch a keyframe channel helper such as flatten, scale or align by name.
      *
@@ -135,7 +128,7 @@ export abstract class Helpers implements Disposable {
      *
      * @returns The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
-    async keyframes(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
+    static async keyframes(optionsOrName?: HelperOptions | string, input?: unknown): Promise<unknown> {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);

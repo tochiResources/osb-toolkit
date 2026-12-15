@@ -20,7 +20,7 @@ from osbtk.models import Easing
 
 
 def main() -> None:
-    keyframe = Keyframe(STATELESS)
+    keyframe = Keyframe
     channel = {
         "keys": [
             {"time": 0, "value": [0, 0]},

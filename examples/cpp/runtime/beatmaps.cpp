@@ -43,43 +43,43 @@ int main() {
                 const osbtk::sdk::Json control_point_at =
                     generator.control_point_at(osbtk::osb_client::TimeOptions{1000.0});
 
-                const osbtk::sdk::Beatmap parsed = client.parsing.parse_osu(osu_text);
+                const osbtk::sdk::Beatmap parsed = osbtk::osb_client::Parsing::parse_osu(osu_text);
                 osbtk::osb_client::BeatmapModel model = parsed;
                 osbtk::osb_client::BeatmapValueOptions value_options;
                 value_options.beatmap = model;
-                const osbtk::sdk::Beatmap beatmap_info = client.beatmap.info(value_options);
+                const osbtk::sdk::Beatmap beatmap_info = osbtk::osb_client::Beatmap::info(value_options);
 
                 osbtk::osb_client::DifficultyRangeOptions difficulty;
                 difficulty.difficulty = 5.0;
                 difficulty.min = 4.0;
                 difficulty.mid = 6.0;
                 difficulty.max = 10.0;
-                const double beatmap_difficulty = client.beatmap.difficulty_range(difficulty);
+                const double beatmap_difficulty = osbtk::osb_client::Beatmap::difficulty_range(difficulty);
 
                 osbtk::osb_client::BeatmapTimeOptions time_options;
                 time_options.beatmap = model;
                 time_options.time = 1000.0;
-                const double bpm_at = client.beatmap.bpm_at(time_options);
-                const double beat_duration_at = client.beatmap.beat_duration_at(time_options);
-                const osbtk::sdk::Json beatmap_control_point = client.beatmap.control_point_at(time_options);
-                const osbtk::sdk::Json beatmap_control_points = client.beatmap.control_points(value_options);
-                const osbtk::sdk::Json beatmap_timing_point = client.beatmap.timing_point_at(time_options);
-                const osbtk::sdk::Json beatmap_timing_points = client.beatmap.timing_points(value_options);
-                const osbtk::sdk::Json beatmap_hit_objects = client.beatmap.hit_objects(value_options);
-                const double hit_object_count = client.beatmap.hit_object_count(value_options);
+                const double bpm_at = osbtk::osb_client::Beatmap::bpm_at(time_options);
+                const double beat_duration_at = osbtk::osb_client::Beatmap::beat_duration_at(time_options);
+                const osbtk::sdk::Json beatmap_control_point = osbtk::osb_client::Beatmap::control_point_at(time_options);
+                const osbtk::sdk::Json beatmap_control_points = osbtk::osb_client::Beatmap::control_points(value_options);
+                const osbtk::sdk::Json beatmap_timing_point = osbtk::osb_client::Beatmap::timing_point_at(time_options);
+                const osbtk::sdk::Json beatmap_timing_points = osbtk::osb_client::Beatmap::timing_points(value_options);
+                const osbtk::sdk::Json beatmap_hit_objects = osbtk::osb_client::Beatmap::hit_objects(value_options);
+                const double hit_object_count = osbtk::osb_client::Beatmap::hit_object_count(value_options);
                 osbtk::osb_client::TimingTickOptions beatmap_ticks_options;
                 beatmap_ticks_options.beatmap = model;
                 beatmap_ticks_options.start_time = 0.0;
                 beatmap_ticks_options.end_time = 1000.0;
                 beatmap_ticks_options.snap_divisor = 4;
                 const osbtk::sdk::Json beatmap_ticks =
-                    client.beatmap.timing_ticks(beatmap_ticks_options);
+                    osbtk::osb_client::Beatmap::timing_ticks(beatmap_ticks_options);
 
                 osbtk::osb_client::ControlPointValueOptions control_point_options;
                 control_point_options.control_point = osbtk::osb_client::ControlPointModel(
                     parsed.timing_points.at(0));
-                const double cp_bpm = client.control_point.bpm(control_point_options);
-                const bool cp_inherited = client.control_point.is_inherited(control_point_options);
+                const double cp_bpm = osbtk::osb_client::ControlPoint::bpm(control_point_options);
+                const bool cp_inherited = osbtk::osb_client::ControlPoint::is_inherited(control_point_options);
 
                 examples::print_field("loaded", loaded.at("hitObjects").number());
                 if (loaded_file.ok) {

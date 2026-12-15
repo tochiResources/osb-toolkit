@@ -1,28 +1,26 @@
 from __future__ import annotations
 
 from ...api.control_point_api import ControlPointAPI
-from ...api_client import ApiClient
 from ...client_support import ClientSessions
-from typing import Any, Optional
+from abc import ABC, abstractmethod
+from typing import Any
 from .._base.runtime.control_point import ControlPoint as ControlPointBase
 
 
-class ControlPoint(ControlPointBase):
-    """The osb_client `ControlPoint` client."""
+class ControlPoint(ControlPointBase, ABC):
+    """The abstract stateless osb_client `ControlPoint` client. Call its class methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated."""
 
-    def __init__(self, api_client: Optional[ApiClient] = None) -> None:
-        """Creates a new `ControlPoint` client."""
-        lease = ClientSessions.stateless(api_client)
-        super().__init__(ControlPointAPI(lease.api_client))
-        self._configuration = lease.api_client
-        self._client_lease = lease
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the shared stateless native bridge configuration."""
+        return ClientSessions.stateless_configuration()
 
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
-        return "ControlPoint"
+    @classmethod
+    def _api(cls) -> ControlPointAPI:
+        """Returns the generated `ControlPoint` API client bound to the stateless bridge."""
+        return ControlPointAPI(cls._configuration())
 
     @staticmethod
-    def instance_of(value: object) -> bool:
-        """Whether `value` is a `ControlPoint` client."""
-        return isinstance(value, ControlPoint)
-
+    @abstractmethod
+    def _stateless_client_marker() -> None:
+        """Marks this static stateless client as abstract so it cannot be initialized."""

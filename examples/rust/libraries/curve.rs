@@ -17,75 +17,75 @@ use osb_sdk::osb_client::{
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Client::new();
+    let _client = Client::new();
     let line = CurveSpec::new(
         CurveKind::Bezier,
         vec![v2(0.0, 0.0), v2(25.0, 50.0), v2(75.0, 50.0), v2(100.0, 0.0)],
     );
 
-    let bounds = client.curve.bounding_box(CurveOptions {
+    let bounds = osb_sdk::osb_client::Curve::bounding_box(CurveOptions {
         curve: line.clone(),
     })?;
-    let length = client.curve.length(CurveOptions {
+    let length = osb_sdk::osb_client::Curve::length(CurveOptions {
         curve: line.clone(),
     })?;
-    let point = client.curve.point(CurvePointOptions {
-        curve: line.clone(),
-        t: 0.5,
-        by_arc_length: None,
-    })?;
-    let tangent = client.curve.tangent(CurvePointOptions {
+    let point = osb_sdk::osb_client::Curve::point(CurvePointOptions {
         curve: line.clone(),
         t: 0.5,
         by_arc_length: None,
     })?;
-    let normal = client.curve.normal(CurvePointOptions {
+    let tangent = osb_sdk::osb_client::Curve::tangent(CurvePointOptions {
         curve: line.clone(),
         t: 0.5,
         by_arc_length: None,
     })?;
-    let curvature = client.curve.curvature(CurvePointOptions {
+    let normal = osb_sdk::osb_client::Curve::normal(CurvePointOptions {
         curve: line.clone(),
         t: 0.5,
         by_arc_length: None,
     })?;
-    let sample = client.curve.sample(CurveSampleOptions {
+    let curvature = osb_sdk::osb_client::Curve::curvature(CurvePointOptions {
+        curve: line.clone(),
+        t: 0.5,
+        by_arc_length: None,
+    })?;
+    let sample = osb_sdk::osb_client::Curve::sample(CurveSampleOptions {
         curve: line.clone(),
         count: 9,
         by_arc_length: None,
     })?;
-    let distance = client.curve.distance_to(CurveDistanceOptions {
+    let distance = osb_sdk::osb_client::Curve::distance_to(CurveDistanceOptions {
         curve: line.clone(),
         point: v2(50.0, 20.0),
     })?;
-    let offset = client.curve.offset(CurveOffsetOptions {
+    let offset = osb_sdk::osb_client::Curve::offset(CurveOffsetOptions {
         curve: line.clone(),
         distance: 4.0,
     })?;
-    let arc = client.curve.arc(osb_sdk::osb_client::ArcOptions {
+    let arc = osb_sdk::osb_client::Curve::arc(osb_sdk::osb_client::ArcOptions {
         center: v2(0.0, 0.0),
         radius: 20.0,
         start_angle: 0.0,
         sweep_angle: 180.0,
         count: Some(9),
     })?;
-    let ellipse = client.curve.ellipse(EllipseOptions {
+    let ellipse = osb_sdk::osb_client::Curve::ellipse(EllipseOptions {
         center: v2(0.0, 0.0),
         radius_x: 20.0,
         radius_y: 10.0,
         count: Some(12),
     })?;
-    let intersection = client.curve.line_intersect(LineIntersectOptions {
+    let intersection = osb_sdk::osb_client::Curve::line_intersect(LineIntersectOptions {
         a1: v2(0.0, 0.0),
         a2: v2(10.0, 10.0),
         b1: v2(0.0, 10.0),
         b2: v2(10.0, 0.0),
     })?;
-    let fit = client.curve.fit(FitOptions {
+    let fit = osb_sdk::osb_client::Curve::fit(FitOptions {
         points: sample.points.clone(),
         tolerance: 0.5,
     })?;
-    let stroke = client.curve.stroke(StrokeOptions {
+    let stroke = osb_sdk::osb_client::Curve::stroke(StrokeOptions {
         points: vec![v2(0.0, 0.0), v2(10.0, 0.0), v2(10.0, 10.0)],
         width: 2.0,
         closed: Some(false),
@@ -98,7 +98,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             v2(x, 10.0),
         ]
     };
-    let boolean = client.curve.boolean(BooleanOptions {
+    let boolean = osb_sdk::osb_client::Curve::boolean(BooleanOptions {
         subject: square(0.0),
         clip: square(5.0),
         operation: BooleanOperation::Intersection,

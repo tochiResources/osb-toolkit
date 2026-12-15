@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.runtime;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.TimelineContextAPI;
 import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.MapsetInput;
@@ -32,59 +33,25 @@ import moe.tochi.osbtk.client.TimelineContextTimeOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `TimelineContext` base client.
+ * The stateless OsbClient `TimelineContext` base client.
  */
-public abstract class TimelineContext implements AutoCloseable {
-    private final TimelineContextAPI api;
-
+public class TimelineContext {
     /**
-     * Creates a TimelineContext base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the TimelineContext API
+     * @return the stateless API client
      */
-    protected TimelineContext(TimelineContextAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `TimelineContext` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static TimelineContextAPI api() {
+        return new TimelineContextAPI(configuration());
     }
 
     /**
@@ -94,7 +61,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The active beatmap selected by the timeline context
      */
-    public moe.tochi.osbtk.model.OptionalBeatmapResult activeBeatmap(TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.OptionalBeatmapResult activeBeatmap(TimelineContextInput timeline) throws ApiException {
         return activeBeatmap(TimelineContextOptions.builder().timeline(timeline).build());
     }
 
@@ -105,8 +72,8 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The active beatmap selected by the timeline context
      */
-    public moe.tochi.osbtk.model.OptionalBeatmapResult activeBeatmap(TimelineContextOptions options) throws ApiException {
-        return api.activeBeatmap(new TimelineContextRequest()
+    public static moe.tochi.osbtk.model.OptionalBeatmapResult activeBeatmap(TimelineContextOptions options) throws ApiException {
+        return api().activeBeatmap(new TimelineContextRequest()
             .timeline(options.timeline));
     }
 
@@ -118,7 +85,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the camera added
      */
-    public moe.tochi.osbtk.model.TimelineContextInput addCamera(SceneCameraValue camera, TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput addCamera(SceneCameraValue camera, TimelineContextInput timeline) throws ApiException {
         return addCamera(TimelineContextAddCameraOptions.builder().camera(camera).timeline(timeline).build());
     }
 
@@ -129,8 +96,8 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the camera added
      */
-    public moe.tochi.osbtk.model.TimelineContextInput addCamera(TimelineContextAddCameraOptions options) throws ApiException {
-        return api.addCamera(new TimelineContextAddCameraRequest()
+    public static moe.tochi.osbtk.model.TimelineContextInput addCamera(TimelineContextAddCameraOptions options) throws ApiException {
+        return api().addCamera(new TimelineContextAddCameraRequest()
             .camera(options.camera)
             .timeline(options.timeline));
     }
@@ -143,7 +110,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the scene added
      */
-    public moe.tochi.osbtk.model.TimelineContextInput addScene(SceneInput scene, TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput addScene(SceneInput scene, TimelineContextInput timeline) throws ApiException {
         return addScene(TimelineContextAddSceneOptions.builder().scene(scene).timeline(timeline).build());
     }
 
@@ -154,8 +121,8 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the scene added
      */
-    public moe.tochi.osbtk.model.TimelineContextInput addScene(TimelineContextAddSceneOptions options) throws ApiException {
-        return api.addScene(new TimelineContextAddSceneRequest()
+    public static moe.tochi.osbtk.model.TimelineContextInput addScene(TimelineContextAddSceneOptions options) throws ApiException {
+        return api().addScene(new TimelineContextAddSceneRequest()
             .scene(options.scene)
             .timeline(options.timeline));
     }
@@ -168,7 +135,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the difficulty assigned
      */
-    public moe.tochi.osbtk.model.TimelineContextInput assignDifficulty(Beatmap beatmap, TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput assignDifficulty(Beatmap beatmap, TimelineContextInput timeline) throws ApiException {
         return assignDifficulty(TimelineContextAssignDifficultyOptions.builder().beatmap(beatmap).timeline(timeline).build());
     }
 
@@ -181,7 +148,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the difficulty assigned
      */
-    public moe.tochi.osbtk.model.TimelineContextInput assignDifficulty(Beatmap beatmap, TimelineContextInput timeline, String mapset) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput assignDifficulty(Beatmap beatmap, TimelineContextInput timeline, String mapset) throws ApiException {
         return assignDifficulty(TimelineContextAssignDifficultyOptions.builder().beatmap(beatmap).timeline(timeline).mapset(mapset).build());
     }
 
@@ -195,7 +162,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the difficulty assigned
      */
-    public moe.tochi.osbtk.model.TimelineContextInput assignDifficulty(Beatmap beatmap, TimelineContextInput timeline, String mapset, Boolean select) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput assignDifficulty(Beatmap beatmap, TimelineContextInput timeline, String mapset, Boolean select) throws ApiException {
         return assignDifficulty(TimelineContextAssignDifficultyOptions.builder().beatmap(beatmap).timeline(timeline).mapset(mapset).select(select).build());
     }
 
@@ -206,8 +173,8 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the difficulty assigned
      */
-    public moe.tochi.osbtk.model.TimelineContextInput assignDifficulty(TimelineContextAssignDifficultyOptions options) throws ApiException {
-        return api.assignDifficulty(new TimelineContextAssignDifficultyRequest()
+    public static moe.tochi.osbtk.model.TimelineContextInput assignDifficulty(TimelineContextAssignDifficultyOptions options) throws ApiException {
+        return api().assignDifficulty(new TimelineContextAssignDifficultyRequest()
             .beatmap(options.beatmap)
             .mapset(options.mapset)
             .select(options.select)
@@ -222,7 +189,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the mapset assigned
      */
-    public moe.tochi.osbtk.model.TimelineContextInput assignMapset(MapsetInput mapset, TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput assignMapset(MapsetInput mapset, TimelineContextInput timeline) throws ApiException {
         return assignMapset(TimelineContextAssignMapsetOptions.builder().mapset(mapset).timeline(timeline).build());
     }
 
@@ -235,7 +202,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the mapset assigned
      */
-    public moe.tochi.osbtk.model.TimelineContextInput assignMapset(MapsetInput mapset, TimelineContextInput timeline, Boolean select) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput assignMapset(MapsetInput mapset, TimelineContextInput timeline, Boolean select) throws ApiException {
         return assignMapset(TimelineContextAssignMapsetOptions.builder().mapset(mapset).timeline(timeline).select(select).build());
     }
 
@@ -246,8 +213,8 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the mapset assigned
      */
-    public moe.tochi.osbtk.model.TimelineContextInput assignMapset(TimelineContextAssignMapsetOptions options) throws ApiException {
-        return api.assignMapset(new TimelineContextAssignMapsetRequest()
+    public static moe.tochi.osbtk.model.TimelineContextInput assignMapset(TimelineContextAssignMapsetOptions options) throws ApiException {
+        return api().assignMapset(new TimelineContextAssignMapsetRequest()
             .mapset(options.mapset)
             .select(options.select)
             .timeline(options.timeline));
@@ -260,7 +227,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline context information
      */
-    public moe.tochi.osbtk.model.TimelineContextInfo contextInfo(TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInfo contextInfo(TimelineContextInput timeline) throws ApiException {
         return contextInfo(TimelineContextTimeOptions.builder().timeline(timeline).build());
     }
 
@@ -272,7 +239,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline context information
      */
-    public moe.tochi.osbtk.model.TimelineContextInfo contextInfo(TimelineContextInput timeline, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInfo contextInfo(TimelineContextInput timeline, Double time) throws ApiException {
         return contextInfo(TimelineContextTimeOptions.builder().timeline(timeline).time(time).build());
     }
 
@@ -283,8 +250,8 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline context information
      */
-    public moe.tochi.osbtk.model.TimelineContextInfo contextInfo(TimelineContextTimeOptions options) throws ApiException {
-        return api.contextInfo(new TimelineContextTimeRequest()
+    public static moe.tochi.osbtk.model.TimelineContextInfo contextInfo(TimelineContextTimeOptions options) throws ApiException {
+        return api().contextInfo(new TimelineContextTimeRequest()
             .time(options.time)
             .timeline(options.timeline));
     }
@@ -294,7 +261,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The new timeline context
      */
-    public moe.tochi.osbtk.model.TimelineContextInput create() throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput create() throws ApiException {
         return create(TimelineContextCreateOptions.builder().build());
     }
 
@@ -305,7 +272,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The new timeline context
      */
-    public moe.tochi.osbtk.model.TimelineContextInput create(Double endTime) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput create(Double endTime) throws ApiException {
         return create(TimelineContextCreateOptions.builder().endTime(endTime).build());
     }
 
@@ -317,7 +284,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The new timeline context
      */
-    public moe.tochi.osbtk.model.TimelineContextInput create(Double endTime, Long index) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput create(Double endTime, Long index) throws ApiException {
         return create(TimelineContextCreateOptions.builder().endTime(endTime).index(index).build());
     }
 
@@ -330,7 +297,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The new timeline context
      */
-    public moe.tochi.osbtk.model.TimelineContextInput create(Double endTime, Long index, String name) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput create(Double endTime, Long index, String name) throws ApiException {
         return create(TimelineContextCreateOptions.builder().endTime(endTime).index(index).name(name).build());
     }
 
@@ -344,7 +311,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The new timeline context
      */
-    public moe.tochi.osbtk.model.TimelineContextInput create(Double endTime, Long index, String name, Double startTime) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput create(Double endTime, Long index, String name, Double startTime) throws ApiException {
         return create(TimelineContextCreateOptions.builder().endTime(endTime).index(index).name(name).startTime(startTime).build());
     }
 
@@ -355,8 +322,8 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The new timeline context
      */
-    public moe.tochi.osbtk.model.TimelineContextInput create(TimelineContextCreateOptions options) throws ApiException {
-        return api.create(new TimelineContextCreateRequest()
+    public static moe.tochi.osbtk.model.TimelineContextInput create(TimelineContextCreateOptions options) throws ApiException {
+        return api().create(new TimelineContextCreateRequest()
             .endTime(options.endTime)
             .index(options.index)
             .name(options.name)
@@ -371,7 +338,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the difficulty selected
      */
-    public moe.tochi.osbtk.model.TimelineContextInput selectDifficulty(String difficulty, TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput selectDifficulty(String difficulty, TimelineContextInput timeline) throws ApiException {
         return selectDifficulty(TimelineContextSelectDifficultyOptions.builder().difficulty(difficulty).timeline(timeline).build());
     }
 
@@ -384,7 +351,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the difficulty selected
      */
-    public moe.tochi.osbtk.model.TimelineContextInput selectDifficulty(String difficulty, TimelineContextInput timeline, String mapset) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput selectDifficulty(String difficulty, TimelineContextInput timeline, String mapset) throws ApiException {
         return selectDifficulty(TimelineContextSelectDifficultyOptions.builder().difficulty(difficulty).timeline(timeline).mapset(mapset).build());
     }
 
@@ -395,8 +362,8 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the difficulty selected
      */
-    public moe.tochi.osbtk.model.TimelineContextInput selectDifficulty(TimelineContextSelectDifficultyOptions options) throws ApiException {
-        return api.selectDifficulty(new TimelineContextSelectDifficultyRequest()
+    public static moe.tochi.osbtk.model.TimelineContextInput selectDifficulty(TimelineContextSelectDifficultyOptions options) throws ApiException {
+        return api().selectDifficulty(new TimelineContextSelectDifficultyRequest()
             .difficulty(options.difficulty)
             .mapset(options.mapset)
             .timeline(options.timeline));
@@ -410,7 +377,7 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the mapset selected
      */
-    public moe.tochi.osbtk.model.TimelineContextInput selectMapset(String name, TimelineContextInput timeline) throws ApiException {
+    public static moe.tochi.osbtk.model.TimelineContextInput selectMapset(String name, TimelineContextInput timeline) throws ApiException {
         return selectMapset(TimelineContextSelectMapsetOptions.builder().name(name).timeline(timeline).build());
     }
 
@@ -421,8 +388,8 @@ public abstract class TimelineContext implements AutoCloseable {
      *
      * @return The timeline with the mapset selected
      */
-    public moe.tochi.osbtk.model.TimelineContextInput selectMapset(TimelineContextSelectMapsetOptions options) throws ApiException {
-        return api.selectMapset(new TimelineContextSelectMapsetRequest()
+    public static moe.tochi.osbtk.model.TimelineContextInput selectMapset(TimelineContextSelectMapsetOptions options) throws ApiException {
+        return api().selectMapset(new TimelineContextSelectMapsetRequest()
             .name(options.name)
             .timeline(options.timeline));
     }

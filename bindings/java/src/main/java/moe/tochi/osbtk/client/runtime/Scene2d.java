@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.Scene2dAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Scene2d` client.
+ * The abstract stateless OsbClient `Scene2d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Scene2d extends moe.tochi.osbtk.client.base.runtime.Scene2d implements AutoCloseable {
+public abstract class Scene2d extends moe.tochi.osbtk.client.base.runtime.Scene2d {
     /**
-     * Creates a new `Scene2d` client.
-     */
-    public Scene2d() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Scene2d` client using the given API client.
-     */
-    public Scene2d(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Scene2d(ClientLease lease) {
-        super(new Scene2dAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Scene2d` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Scene2d` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Scene2d;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Scene2d` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static Scene2dAPI api() {
+        return new Scene2dAPI(configuration());
+    }
 }

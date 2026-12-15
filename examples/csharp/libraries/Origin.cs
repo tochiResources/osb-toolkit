@@ -19,7 +19,7 @@ public static class Origin
             call = ExampleHelpers.Attempt(
                 "Origin.call",
                 () =>
-                    osb.Origin.Call(
+                    tochiRes.osbTK.Client.Core.Origin.Call(
                         "origin.resolveAnchor",
                         new JObject
                         {
@@ -30,7 +30,7 @@ public static class Origin
                         }
                     )
             ),
-            getOriginVector = osb.Origin.GetOriginVector(
+            getOriginVector = tochiRes.osbTK.Client.Core.Origin.GetOriginVector(
                 new OriginGetOriginVectorOptions
                 {
                     Origin = OsbOrigin.Centre,
@@ -38,7 +38,7 @@ public static class Origin
                     Height = 100,
                 }
             ),
-            inScreenBounds = osb.Origin.InScreenBounds(
+            inScreenBounds = tochiRes.osbTK.Client.Core.Origin.InScreenBounds(
                 new OriginInScreenBoundsOptions
                 {
                     Position = new Vector2(427, 240),
@@ -47,7 +47,7 @@ public static class Origin
                     Origin = new Vector2(50, 50),
                 }
             ),
-            resolveAnchor = osb.Origin.ResolveAnchor(
+            resolveAnchor = tochiRes.osbTK.Client.Core.Origin.ResolveAnchor(
                 new OriginResolveAnchorOptions
                 {
                     Origin = OsbOrigin.Centre,
@@ -56,7 +56,7 @@ public static class Origin
                     Height = 100,
                 }
             ),
-            resolveAnchor3d = osb.Origin.ResolveAnchor3d(
+            resolveAnchor3d = tochiRes.osbTK.Client.Core.Origin.ResolveAnchor3d(
                 new OriginResolveAnchor3dOptions
                 {
                     Origin = OsbOrigin.Centre,

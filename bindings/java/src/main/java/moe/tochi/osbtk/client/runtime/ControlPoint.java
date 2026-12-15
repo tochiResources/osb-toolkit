@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.ControlPointAPI;
 import java.util.List;
 
 /**
- * The OsbClient `ControlPoint` client.
+ * The abstract stateless OsbClient `ControlPoint` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class ControlPoint extends moe.tochi.osbtk.client.base.runtime.ControlPoint implements AutoCloseable {
+public abstract class ControlPoint extends moe.tochi.osbtk.client.base.runtime.ControlPoint {
     /**
-     * Creates a new `ControlPoint` client.
-     */
-    public ControlPoint() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `ControlPoint` client using the given API client.
-     */
-    public ControlPoint(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private ControlPoint(ClientLease lease) {
-        super(new ControlPointAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `ControlPoint` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `ControlPoint` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof ControlPoint;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `ControlPoint` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static ControlPointAPI api() {
+        return new ControlPointAPI(configuration());
+    }
 }

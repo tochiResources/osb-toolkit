@@ -1,6 +1,8 @@
 # Origin
 
-The osbClient `Origin` client. Its overloads take positional values from the
+The abstract stateless osbClient `Origin` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,9 +13,9 @@ unwrapped into ordinary values.
 Dispatch a raw origin helper by name.
 
 ```ts
-call(name: string): unknown
-call(name: string, input: unknown): unknown
-call(options: HelperOptions): unknown
+static call(name: string): unknown
+static call(name: string, input: unknown): unknown
+static call(options: HelperOptions): unknown
 ```
 
 **Options — `HelperOptions`**
@@ -30,8 +32,8 @@ A motion-graphics helper call: a helper `name` plus its input.
 Return an anchor origin's offset vector for an image size.
 
 ```ts
-getOriginVector(height: number, origin: OsbOrigin, width: number): Vector2
-getOriginVector(options: OriginGetOriginVectorOptions): Vector2
+static getOriginVector(height: number, origin: OsbOrigin, width: number): Vector2
+static getOriginVector(options: OriginGetOriginVectorOptions): Vector2
 ```
 
 **Options — `OriginGetOriginVectorOptions`**
@@ -49,8 +51,8 @@ Return an anchor origin's offset vector for an image size.
 Check whether a rotated sprite's bounds intersect the screen.
 
 ```ts
-inScreenBounds(origin: Vector2, position: Vector2, rotation: number, size: Vector2): boolean
-inScreenBounds(options: OriginInScreenBoundsOptions): boolean
+static inScreenBounds(origin: Vector2, position: Vector2, rotation: number, size: Vector2): boolean
+static inScreenBounds(options: OriginInScreenBoundsOptions): boolean
 ```
 
 **Options — `OriginInScreenBoundsOptions`**
@@ -69,8 +71,8 @@ Check whether a rotated sprite's bounds intersect the screen.
 Resolve a 2D anchor point relative to an image size and origin.
 
 ```ts
-resolveAnchor(anchor: Vector2, height: number, origin: OsbOrigin, width: number): Vector2
-resolveAnchor(options: OriginResolveAnchorOptions): Vector2
+static resolveAnchor(anchor: Vector2, height: number, origin: OsbOrigin, width: number): Vector2
+static resolveAnchor(options: OriginResolveAnchorOptions): Vector2
 ```
 
 **Options — `OriginResolveAnchorOptions`**
@@ -89,8 +91,8 @@ Resolve a 2D anchor point relative to an image size and origin.
 Resolve a 3D anchor point relative to an image size and origin.
 
 ```ts
-resolveAnchor3d(anchor: Vector3, height: number, origin: OsbOrigin, width: number): Vector3
-resolveAnchor3d(options: OriginResolveAnchor3dOptions): Vector3
+static resolveAnchor3d(anchor: Vector3, height: number, origin: OsbOrigin, width: number): Vector3
+static resolveAnchor3d(options: OriginResolveAnchor3dOptions): Vector3
 ```
 
 **Options — `OriginResolveAnchor3dOptions`**

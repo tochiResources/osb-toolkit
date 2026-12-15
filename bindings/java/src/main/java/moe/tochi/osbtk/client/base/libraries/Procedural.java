@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.libraries;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.ProceduralAPI;
 import moe.tochi.osbtk.model.ProjectionContextInput;
 import moe.tochi.osbtk.model.SpriteGenerateRequest;
@@ -13,59 +14,25 @@ import moe.tochi.osbtk.client.SpriteGenerateOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Procedural` base client.
+ * The stateless OsbClient `Procedural` base client.
  */
-public abstract class Procedural implements AutoCloseable {
-    private final ProceduralAPI api;
-
+public class Procedural {
     /**
-     * Creates a Procedural base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Procedural API
+     * @return the stateless API client
      */
-    protected Procedural(ProceduralAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Procedural` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static ProceduralAPI api() {
+        return new ProceduralAPI(configuration());
     }
 
     /**
@@ -80,7 +47,7 @@ public abstract class Procedural implements AutoCloseable {
      *
      * @return The generated sprite manifest
      */
-    public moe.tochi.osbtk.model.SpriteManifestResult generate(List<Double> anchor, Vector2 bitmapSize, ProjectionContextInput context, String outDir, SpriteProjectionInput projection, String sourcePath) throws ApiException {
+    public static moe.tochi.osbtk.model.SpriteManifestResult generate(List<Double> anchor, Vector2 bitmapSize, ProjectionContextInput context, String outDir, SpriteProjectionInput projection, String sourcePath) throws ApiException {
         return generate(SpriteGenerateOptions.builder().anchor(anchor).bitmapSize(bitmapSize).context(context).outDir(outDir).projection(projection).sourcePath(sourcePath).build());
     }
 
@@ -91,8 +58,8 @@ public abstract class Procedural implements AutoCloseable {
      *
      * @return The generated sprite manifest
      */
-    public moe.tochi.osbtk.model.SpriteManifestResult generate(SpriteGenerateOptions options) throws ApiException {
-        return api.generate(new SpriteGenerateRequest()
+    public static moe.tochi.osbtk.model.SpriteManifestResult generate(SpriteGenerateOptions options) throws ApiException {
+        return api().generate(new SpriteGenerateRequest()
             .anchor(options.anchor)
             .bitmapSize(options.bitmapSize)
             .context(options.context)

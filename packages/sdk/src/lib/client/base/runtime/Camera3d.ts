@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { Camera3dAPI } from '../../../api/Camera3dAPI';
 import type { Camera3dInput } from '../../../models/Camera3dInput';
 import type { Camera3dKind } from '../../../models/Camera3dKind';
@@ -11,23 +10,17 @@ import type { Camera3dCreateOptions, Camera3dLinearizeZOptions, Camera3dOpacityA
 import { isCamera3dCreateOptions, isCamera3dLinearizeZOptions, isCamera3dOpacityAtOptions, isCamera3dStateOptions, isCamera3dToScreenSpaceOptions } from '../../options';
 
 /**
- * The abstract osbClient `Camera3d` base client.
+ * The stateless osbClient `Camera3d` base client.
  */
-export abstract class Camera3d implements Disposable {
-    /** Creates a new `Camera3d` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: Camera3dAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Camera3d {
+    /** The stateless native bridge configuration resolved by the `Camera3d` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Camera3d` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Camera3d` API client bound to the stateless native bridge. */
+    protected static get api(): Camera3dAPI {
+        throw new Error('osbClient `Camera3d` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -35,7 +28,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns A new 3D camera value
      */
-    async create(): Promise<Camera3dInput>;
+    static async create(): Promise<Camera3dInput>;
     /**
      * Create an empty 3D camera value of the requested kind.
      *
@@ -43,7 +36,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns A new 3D camera value
      */
-    async create(kind: Camera3dKind | null): Promise<Camera3dInput>;
+    static async create(kind: Camera3dKind | null): Promise<Camera3dInput>;
     /**
      * Create an empty 3D camera value of the requested kind.
      *
@@ -51,7 +44,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns A new 3D camera value
      */
-    async create(options: Camera3dCreateOptions): Promise<Camera3dInput>;
+    static async create(options: Camera3dCreateOptions): Promise<Camera3dInput>;
     /**
      * Create an empty 3D camera value of the requested kind.
      *
@@ -59,7 +52,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns A new 3D camera value
      */
-    async create(optionsOrKind?: Camera3dCreateOptions | Camera3dKind | null): Promise<Camera3dInput> {
+    static async create(optionsOrKind?: Camera3dCreateOptions | Camera3dKind | null): Promise<Camera3dInput> {
         const options: Camera3dCreateOptions = isCamera3dCreateOptions(optionsOrKind)
             ? optionsOrKind
             : ({ kind: optionsOrKind } as Camera3dCreateOptions);
@@ -74,7 +67,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns The linearized depth
      */
-    async linearizeZ(camera: Camera3dState, z: number): Promise<number>;
+    static async linearizeZ(camera: Camera3dState, z: number): Promise<number>;
     /**
      * Linearize a normalized device depth value through the camera's clip planes.
      *
@@ -82,7 +75,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns The linearized depth
      */
-    async linearizeZ(options: Camera3dLinearizeZOptions): Promise<number>;
+    static async linearizeZ(options: Camera3dLinearizeZOptions): Promise<number>;
     /**
      * Linearize a normalized device depth value through the camera's clip planes.
      *
@@ -90,7 +83,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns The linearized depth
      */
-    async linearizeZ(optionsOrCamera?: Camera3dLinearizeZOptions | Camera3dState, z?: number): Promise<number> {
+    static async linearizeZ(optionsOrCamera?: Camera3dLinearizeZOptions | Camera3dState, z?: number): Promise<number> {
         const options: Camera3dLinearizeZOptions = isCamera3dLinearizeZOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, z: z } as Camera3dLinearizeZOptions);
@@ -105,7 +98,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns The distance fade opacity
      */
-    async opacityAt(camera: Camera3dState, distance: number): Promise<number>;
+    static async opacityAt(camera: Camera3dState, distance: number): Promise<number>;
     /**
      * Evaluate the camera's near/far distance fade opacity at a depth.
      *
@@ -113,7 +106,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns The distance fade opacity
      */
-    async opacityAt(options: Camera3dOpacityAtOptions): Promise<number>;
+    static async opacityAt(options: Camera3dOpacityAtOptions): Promise<number>;
     /**
      * Evaluate the camera's near/far distance fade opacity at a depth.
      *
@@ -121,7 +114,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns The distance fade opacity
      */
-    async opacityAt(optionsOrCamera?: Camera3dOpacityAtOptions | Camera3dState, distance?: number): Promise<number> {
+    static async opacityAt(optionsOrCamera?: Camera3dOpacityAtOptions | Camera3dState, distance?: number): Promise<number> {
         const options: Camera3dOpacityAtOptions = isCamera3dOpacityAtOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, distance: distance } as Camera3dOpacityAtOptions);
@@ -136,7 +129,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns The sampled 3D camera
      */
-    async stateAt(camera: Camera3dInput, time: number): Promise<Camera3dState>;
+    static async stateAt(camera: Camera3dInput, time: number): Promise<Camera3dState>;
     /**
      * Sample a 3D camera's projection and view state at a time.
      *
@@ -144,7 +137,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns The sampled 3D camera
      */
-    async stateAt(options: Camera3dStateOptions): Promise<Camera3dState>;
+    static async stateAt(options: Camera3dStateOptions): Promise<Camera3dState>;
     /**
      * Sample a 3D camera's projection and view state at a time.
      *
@@ -152,7 +145,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns The sampled 3D camera
      */
-    async stateAt(optionsOrCamera?: Camera3dStateOptions | Camera3dInput, time?: number): Promise<Camera3dState> {
+    static async stateAt(optionsOrCamera?: Camera3dStateOptions | Camera3dInput, time?: number): Promise<Camera3dState> {
         const options: Camera3dStateOptions = isCamera3dStateOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, time: time } as Camera3dStateOptions);
@@ -168,7 +161,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns The projected screen-space point `(x, y, depth, w)`
      */
-    async toScreenSpace(camera: Camera3dState, point: Vector3, transform: Matrix4): Promise<Vector4>;
+    static async toScreenSpace(camera: Camera3dState, point: Vector3, transform: Matrix4): Promise<Vector4>;
     /**
      * Project a 3D point through the camera into screen-space x, y, depth and w.
      *
@@ -176,7 +169,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns The projected screen-space point `(x, y, depth, w)`
      */
-    async toScreenSpace(options: Camera3dToScreenSpaceOptions): Promise<Vector4>;
+    static async toScreenSpace(options: Camera3dToScreenSpaceOptions): Promise<Vector4>;
     /**
      * Project a 3D point through the camera into screen-space x, y, depth and w.
      *
@@ -184,7 +177,7 @@ export abstract class Camera3d implements Disposable {
      *
      * @returns The projected screen-space point `(x, y, depth, w)`
      */
-    async toScreenSpace(optionsOrCamera?: Camera3dToScreenSpaceOptions | Camera3dState, point?: Vector3, transform?: Matrix4): Promise<Vector4> {
+    static async toScreenSpace(optionsOrCamera?: Camera3dToScreenSpaceOptions | Camera3dState, point?: Vector3, transform?: Matrix4): Promise<Vector4> {
         const options: Camera3dToScreenSpaceOptions = isCamera3dToScreenSpaceOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, point: point, transform: transform } as Camera3dToScreenSpaceOptions);

@@ -14,23 +14,23 @@ use osb_sdk::osb_client::{
 use serde_json::json;
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
-    let client = Client::new();
-    let version = client.core.version()?;
-    let eased = client.core.apply_easing(ApplyEasingOptions {
+    let _client = Client::new();
+    let version = osb_sdk::osb_client::Core::version()?;
+    let eased = osb_sdk::osb_client::Core::apply_easing(ApplyEasingOptions {
         easing: Easing::InQuad,
         t: 0.5,
     })?;
-    let custom_eased = client.core.easing_value(EasingValueOptions {
+    let custom_eased = osb_sdk::osb_client::Core::easing_value(EasingValueOptions {
         t: 0.5,
         easing: None,
         cubic_bezier: Some(osb_sdk::models::CubicBezierEasing::new(0.42, 0.0, 0.58, 1.0)),
     })?;
-    let origin_vector = client.core.get_origin_vector(GetOriginVectorOptions {
+    let origin_vector = osb_sdk::osb_client::Core::get_origin_vector(GetOriginVectorOptions {
         origin: OsbOrigin::Centre,
         width: 100.0,
         height: 100.0,
     })?;
-    let in_bounds = client.core.in_screen_bounds(InScreenBoundsOptions {
+    let in_bounds = osb_sdk::osb_client::Core::in_screen_bounds(InScreenBoundsOptions {
         position: v2(427.0, 240.0),
         size: v2(100.0, 100.0),
         rotation: 0.0,

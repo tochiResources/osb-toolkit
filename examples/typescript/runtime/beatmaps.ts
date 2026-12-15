@@ -5,13 +5,7 @@
 
 import { join } from 'node:path';
 
-import {
-  BeatmapClient,
-  ControlPointClient,
-  createStoryboard,
-  nativeConfiguration,
-  osb,
-} from '@tochii/osb-sdk-js';
+import { BeatmapClient, ControlPointClient, createStoryboard, osb } from '@tochii/osb-sdk-js';
 
 import { OSU, attempt, createTempRoot } from '../shared/helpers';
 
@@ -41,8 +35,7 @@ async function main(): Promise<void> {
       const timingPointAt = await sb.timingPointAt(1000);
       const controlPointAt = await sb.controlPointAt(1000);
 
-      const configuration = nativeConfiguration();
-      const beatmapClient = new BeatmapClient(configuration);
+      const beatmapClient = BeatmapClient;
       const beatmapInfo = await beatmapClient.info({ beatmap });
       const beatmapDifficulty = await beatmapClient.difficultyRange({
         difficulty: 5,
@@ -65,7 +58,7 @@ async function main(): Promise<void> {
         snapDivisor: 4,
       });
 
-      const controlPointClient = new ControlPointClient(configuration);
+      const controlPointClient = ControlPointClient;
       const controlPoint = beatmap.timingPoints[0]!;
       const cpBpm = await controlPointClient.bpm({ controlPoint });
       const cpInherited = await controlPointClient.isInherited({ controlPoint });

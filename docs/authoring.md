@@ -44,8 +44,10 @@ const custom = await createStoryboard({ width: 800, height: 600 }, async sb => {
 ```
 
 Explicit `new Generator(...)` / `sb.dispose()` remains available for hosts
-that need to manage the runtime lifetime themselves. The public `Generator`
-owns the runtime bridge and its factory-created clients share it.
+that need to manage the runtime lifetime themselves. `Generator` is the only
+runtime client that can be initialized explicitly; remember to dispose it after
+use. The public `Generator` owns the runtime bridge and its factory-created
+clients share it.
 
 ## `.osb` parsing and export
 
@@ -86,7 +88,9 @@ The same operations are `Parsing.ParseOsb` / `Optimize.OptimizeOsb` (C#),
 `osb.Parsing.parseOsb` / `osb.Optimize.optimizeOsb` (Java),
 `osb.parsing.parse_osb` / `osb.optimize.optimize_osb` (Python),
 `Parsing.ParseOsb` / `Optimize.OptimizeOsb` (Go), and
-`parsing().parse_osb` / `optimize().optimize_osb` (C++).
+`Parsing::parse_osb` / `Optimize::optimize_osb` (C++). Stateless clients are
+static and cannot be instantiated; runtime clients other than `Generator` come
+from factory methods.
 
 ## Rust
 
@@ -133,7 +137,8 @@ let storyboard = create_storyboard(|sb| {
 
 `create_storyboard_with(osb_sdk::StoryboardOptions { width: 800.0, height: 600.0, ..Default::default() }, |sb| ...)`
 passes non-default options; set `dispose: false` to leave the runtime alive.
-`Generator::new(width, height)` creates the same superset generator directly.
+`Generator::new(width, height)` creates the same superset generator directly;
+remember to dispose or drop it after use when initialized explicitly.
 
 For `.osb` text use `Optimize::optimize_osb` (lossless when every option is
 false) and `Parsing::parse_osb`/`parse_osu` for input. The runtime's scene bake
@@ -206,6 +211,8 @@ The public superset `Generator` owns the runtime in every SDK (C#
 Python `osbtk.Generator`, Go `client/runtime.Generator`, Rust
 `osb_client::Generator`, C++ `osbtk::osb_client::Generator`); create it directly
 for hosts that manage the lifetime themselves and dispose/close it afterwards.
+Stateless clients are static and cannot be initialized; only `Generator` is
+explicitly constructible among runtime clients.
 Read the built model with `Storyboard`/`storyboard()`; parse and export with each
 SDK's `Parsing` and `Optimize` clients.
 

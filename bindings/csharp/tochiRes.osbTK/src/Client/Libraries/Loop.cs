@@ -9,28 +9,14 @@ using LoopBase = global::tochiRes.osbTK.Client.Base.Libraries.Loop;
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The OsbClient `Loop` client.
+/// The abstract stateless OsbClient `Loop` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Loop : LoopBase, IDisposable
+public abstract class Loop : LoopBase
 {
-    /// <summary>
-    /// Creates a new `Loop` client.
-    /// </summary>
-    public Loop(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Loop(ClientLease lease)
-        : base(new LoopAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Loop` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Loop;
-
-
+    /// <summary>The generated `Loop` API client bound to the stateless native bridge.</summary>
+    protected static new LoopAPI Api =>
+        new LoopAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

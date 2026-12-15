@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { TimelineAPI } from '../../api/TimelineAPI';
 import { Timeline as TimelineBase } from '../base/core/Timeline';
 
 /**
- * The osbClient `Timeline` client.
+ * The abstract stateless osbClient `Timeline` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Timeline extends TimelineBase implements Disposable {
-    /**
-     * Creates a new `Timeline` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new TimelineAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Timeline extends TimelineBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Timeline` instance.
-     */
-    static instanceOf(value: unknown): value is Timeline {
-        return value instanceof Timeline;
+    /** The generated `Timeline` API client bound to the stateless native bridge. */
+    protected static get api(): TimelineAPI {
+        return new TimelineAPI(this.configuration);
     }
 }

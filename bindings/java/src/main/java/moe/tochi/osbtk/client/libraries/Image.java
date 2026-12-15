@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.ImageAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Image` client.
+ * The abstract stateless OsbClient `Image` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Image extends moe.tochi.osbtk.client.base.libraries.Image implements AutoCloseable {
+public abstract class Image extends moe.tochi.osbtk.client.base.libraries.Image {
     /**
-     * Creates a new `Image` client.
-     */
-    public Image() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Image` client using the given API client.
-     */
-    public Image(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Image(ClientLease lease) {
-        super(new ImageAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Image` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Image` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Image;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Image` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static ImageAPI api() {
+        return new ImageAPI(configuration());
+    }
 }

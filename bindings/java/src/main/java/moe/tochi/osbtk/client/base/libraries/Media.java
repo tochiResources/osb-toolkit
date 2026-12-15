@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.libraries;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.MediaAPI;
 import moe.tochi.osbtk.model.EncodeVideoRequest;
 import moe.tochi.osbtk.model.ExtractAudioRequest;
@@ -19,59 +20,25 @@ import moe.tochi.osbtk.client.StoryboardVideoOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Media` base client.
+ * The stateless OsbClient `Media` base client.
  */
-public abstract class Media implements AutoCloseable {
-    private final MediaAPI api;
-
+public class Media {
     /**
-     * Creates a Media base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Media API
+     * @return the stateless API client
      */
-    protected Media(MediaAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Media` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static MediaAPI api() {
+        return new MediaAPI(configuration());
     }
 
     /**
@@ -83,7 +50,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The encoded video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps) throws ApiException {
         return encodeVideo(EncodeVideoOptions.builder().inputPattern(inputPattern).output(output).fps(fps).build());
     }
 
@@ -97,7 +64,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The encoded video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps, String codec) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps, String codec) throws ApiException {
         return encodeVideo(EncodeVideoOptions.builder().inputPattern(inputPattern).output(output).fps(fps).codec(codec).build());
     }
 
@@ -112,7 +79,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The encoded video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps, String codec, Integer crf) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps, String codec, Integer crf) throws ApiException {
         return encodeVideo(EncodeVideoOptions.builder().inputPattern(inputPattern).output(output).fps(fps).codec(codec).crf(crf).build());
     }
 
@@ -128,7 +95,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The encoded video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps, String codec, Integer crf, String pixelFormat) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo encodeVideo(String inputPattern, String output, Double fps, String codec, Integer crf, String pixelFormat) throws ApiException {
         return encodeVideo(EncodeVideoOptions.builder().inputPattern(inputPattern).output(output).fps(fps).codec(codec).crf(crf).pixelFormat(pixelFormat).build());
     }
 
@@ -139,8 +106,8 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The encoded video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo encodeVideo(EncodeVideoOptions options) throws ApiException {
-        return api.encodeVideo(new EncodeVideoRequest()
+    public static moe.tochi.osbtk.model.MediaInfo encodeVideo(EncodeVideoOptions options) throws ApiException {
+        return api().encodeVideo(new EncodeVideoRequest()
             .codec(options.codec)
             .crf(options.crf)
             .fps(options.fps)
@@ -160,7 +127,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The exported video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width) throws ApiException {
         return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).build());
     }
 
@@ -176,7 +143,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The exported video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath) throws ApiException {
         return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).build());
     }
 
@@ -193,7 +160,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The exported video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf) throws ApiException {
         return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).build());
     }
 
@@ -211,7 +178,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The exported video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end) throws ApiException {
         return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).build());
     }
 
@@ -230,7 +197,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The exported video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps) throws ApiException {
         return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).build());
     }
 
@@ -250,7 +217,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The exported video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat) throws ApiException {
         return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).build());
     }
 
@@ -271,7 +238,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The exported video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX) throws ApiException {
         return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).resolutionX(resolutionX).build());
     }
 
@@ -293,7 +260,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The exported video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX, Double resolutionY) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX, Double resolutionY) throws ApiException {
         return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).resolutionX(resolutionX).resolutionY(resolutionY).build());
     }
 
@@ -316,7 +283,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The exported video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX, Double resolutionY, Double start) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(Integer height, String output, String resourceDir, String text, Integer width, String audioPath, Integer crf, Double end, Double fps, String pixelFormat, Double resolutionX, Double resolutionY, Double start) throws ApiException {
         return exportStoryboard(StoryboardVideoOptions.builder().height(height).output(output).resourceDir(resourceDir).text(text).width(width).audioPath(audioPath).crf(crf).end(end).fps(fps).pixelFormat(pixelFormat).resolutionX(resolutionX).resolutionY(resolutionY).start(start).build());
     }
 
@@ -327,8 +294,8 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The exported video's metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo exportStoryboard(StoryboardVideoOptions options) throws ApiException {
-        return api.exportStoryboard(new StoryboardVideoRequest()
+    public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(StoryboardVideoOptions options) throws ApiException {
+        return api().exportStoryboard(new StoryboardVideoRequest()
             .audioPath(options.audioPath)
             .crf(options.crf)
             .end(options.end)
@@ -350,7 +317,7 @@ public abstract class Media implements AutoCloseable {
      * @param input The input media path.
      * @param output The output audio path (its extension selects the format).
      */
-    public void extractAudio(String input, String output) throws ApiException {
+    public static void extractAudio(String input, String output) throws ApiException {
         extractAudio(ExtractAudioOptions.builder().input(input).output(output).build());
     }
 
@@ -359,8 +326,8 @@ public abstract class Media implements AutoCloseable {
      *
      * @param options An audio-extraction request (media -> audio file).
      */
-    public void extractAudio(ExtractAudioOptions options) throws ApiException {
-        api.extractAudio(new ExtractAudioRequest()
+    public static void extractAudio(ExtractAudioOptions options) throws ApiException {
+        api().extractAudio(new ExtractAudioRequest()
             .input(options.input)
             .output(options.output));
     }
@@ -373,7 +340,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The extracted frame count
      */
-    public moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir) throws ApiException {
+    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir) throws ApiException {
         return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).build());
     }
 
@@ -386,7 +353,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The extracted frame count
      */
-    public moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count) throws ApiException {
+    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count) throws ApiException {
         return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).build());
     }
 
@@ -400,7 +367,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The extracted frame count
      */
-    public moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end) throws ApiException {
+    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end) throws ApiException {
         return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).build());
     }
 
@@ -415,7 +382,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The extracted frame count
      */
-    public moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps) throws ApiException {
+    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps) throws ApiException {
         return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).build());
     }
 
@@ -431,7 +398,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The extracted frame count
      */
-    public moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height) throws ApiException {
+    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height) throws ApiException {
         return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).build());
     }
 
@@ -448,7 +415,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The extracted frame count
      */
-    public moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat) throws ApiException {
+    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat) throws ApiException {
         return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).pixelFormat(pixelFormat).build());
     }
 
@@ -466,7 +433,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The extracted frame count
      */
-    public moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat, Double start) throws ApiException {
+    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat, Double start) throws ApiException {
         return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).pixelFormat(pixelFormat).start(start).build());
     }
 
@@ -485,7 +452,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The extracted frame count
      */
-    public moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat, Double start, Integer width) throws ApiException {
+    public static moe.tochi.osbtk.model.FrameResult extractFrames(String input, String outputDir, Integer count, Double end, Double fps, Integer height, String pixelFormat, Double start, Integer width) throws ApiException {
         return extractFrames(ExtractFramesOptions.builder().input(input).outputDir(outputDir).count(count).end(end).fps(fps).height(height).pixelFormat(pixelFormat).start(start).width(width).build());
     }
 
@@ -496,8 +463,8 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The extracted frame count
      */
-    public moe.tochi.osbtk.model.FrameResult extractFrames(ExtractFramesOptions options) throws ApiException {
-        return api.extractFrames(new ExtractFramesRequest()
+    public static moe.tochi.osbtk.model.FrameResult extractFrames(ExtractFramesOptions options) throws ApiException {
+        return api().extractFrames(new ExtractFramesRequest()
             .count(options.count)
             .end(options.end)
             .fps(options.fps)
@@ -516,7 +483,7 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The media metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo info(String path) throws ApiException {
+    public static moe.tochi.osbtk.model.MediaInfo info(String path) throws ApiException {
         return info(PathOptions.builder().path(path).build());
     }
 
@@ -527,8 +494,8 @@ public abstract class Media implements AutoCloseable {
      *
      * @return The media metadata
      */
-    public moe.tochi.osbtk.model.MediaInfo info(PathOptions options) throws ApiException {
-        return api.info(new PathRequest()
+    public static moe.tochi.osbtk.model.MediaInfo info(PathOptions options) throws ApiException {
+        return api().info(new PathRequest()
             .path(options.path));
     }
 }

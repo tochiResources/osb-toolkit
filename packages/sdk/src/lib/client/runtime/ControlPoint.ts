@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { ControlPointAPI } from '../../api/ControlPointAPI';
 import { ControlPoint as ControlPointBase } from '../base/runtime/ControlPoint';
 
 /**
- * The osbClient `ControlPoint` client.
+ * The abstract stateless osbClient `ControlPoint` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class ControlPoint extends ControlPointBase implements Disposable {
-    /**
-     * Creates a new `ControlPoint` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new ControlPointAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class ControlPoint extends ControlPointBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `ControlPoint` instance.
-     */
-    static instanceOf(value: unknown): value is ControlPoint {
-        return value instanceof ControlPoint;
+    /** The generated `ControlPoint` API client bound to the stateless native bridge. */
+    protected static get api(): ControlPointAPI {
+        return new ControlPointAPI(this.configuration);
     }
 }

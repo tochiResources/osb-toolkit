@@ -1,6 +1,8 @@
 # Procedural
 
-The osbClient `Procedural` client. Its overloads take positional values from the
+The abstract stateless osbClient `Procedural` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,8 +13,8 @@ unwrapped into ordinary values.
 Generate procedural sprite resources and return the manifest of written files.
 
 ```ts
-generate(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, outDir: string, projection: SpriteProjectionInput, sourcePath: string): SpriteManifestResult
-generate(options: SpriteGenerateOptions): SpriteManifestResult
+static generate(anchor: number[], bitmapSize: Vector2, context: ProjectionContextInput, outDir: string, projection: SpriteProjectionInput, sourcePath: string): SpriteManifestResult
+static generate(options: SpriteGenerateOptions): SpriteManifestResult
 ```
 
 **Options — `SpriteGenerateOptions`**

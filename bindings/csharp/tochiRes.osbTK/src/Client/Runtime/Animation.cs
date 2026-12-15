@@ -9,23 +9,18 @@ using AnimationBase = global::tochiRes.osbTK.Client.Base.Runtime.Animation;
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `Animation` client.
+/// The abstract OsbClient `Animation` client. Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
 /// </summary>
-public class Animation : AnimationBase, IDisposable
+public abstract class Animation : AnimationBase, IDisposable
 {
-    /// <summary>
-    /// Creates a new `Animation` client.
-    /// </summary>
-    public Animation(Configuration configuration = null, int layer = 0, int sprite = 0)
-        : this(ClientSessions.Runtime(configuration), layer, sprite)
-    {
-    }
-
     private Animation(ClientLease lease, int layer, int sprite)
         : base(new AnimationAPI(lease.Transport, lease.Transport, lease.Configuration), new SpriteAPI(lease.Transport, lease.Transport, lease.Configuration), layer, sprite)
     {
         InitializeClient(lease.Configuration, lease);
     }
+
+    internal static Animation CreateClient(Configuration configuration = null, int layer = 0, int sprite = 0) =>
+        new AnimationImpl(ClientSessions.Runtime(configuration), layer, sprite);
 
     /// <summary>
     /// Returns whether `value` is a `Animation` instance.
@@ -515,4 +510,12 @@ public class Animation : AnimationBase, IDisposable
     /// Whether the sprite is vertically flipped at `time`.
     /// </summary>
     public bool FlipVAt(double time) => StateAt(time).FlipV;
+
+    private sealed class AnimationImpl : Animation
+    {
+        internal AnimationImpl(ClientLease lease, int layer, int sprite)
+            : base(lease, layer, sprite)
+        {
+        }
+    }
 }

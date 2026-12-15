@@ -1,28 +1,26 @@
 from __future__ import annotations
 
 from ...api.keyframe_api import KeyframeAPI
-from ...api_client import ApiClient
 from ...client_support import ClientSessions
-from typing import Any, Optional
+from abc import ABC, abstractmethod
+from typing import Any
 from .._base.core.keyframe import Keyframe as KeyframeBase
 
 
-class Keyframe(KeyframeBase):
-    """The osb_client `Keyframe` client."""
+class Keyframe(KeyframeBase, ABC):
+    """The abstract stateless osb_client `Keyframe` client. Call its class methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated."""
 
-    def __init__(self, api_client: Optional[ApiClient] = None) -> None:
-        """Creates a new `Keyframe` client."""
-        lease = ClientSessions.stateless(api_client)
-        super().__init__(KeyframeAPI(lease.api_client))
-        self._configuration = lease.api_client
-        self._client_lease = lease
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the shared stateless native bridge configuration."""
+        return ClientSessions.stateless_configuration()
 
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
-        return "Keyframe"
+    @classmethod
+    def _api(cls) -> KeyframeAPI:
+        """Returns the generated `Keyframe` API client bound to the stateless bridge."""
+        return KeyframeAPI(cls._configuration())
 
     @staticmethod
-    def instance_of(value: object) -> bool:
-        """Whether `value` is a `Keyframe` client."""
-        return isinstance(value, Keyframe)
-
+    @abstractmethod
+    def _stateless_client_marker() -> None:
+        """Marks this static stateless client as abstract so it cannot be initialized."""

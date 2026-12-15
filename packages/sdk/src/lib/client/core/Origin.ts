@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { OriginAPI } from '../../api/OriginAPI';
 import { Origin as OriginBase } from '../base/core/Origin';
 
 /**
- * The osbClient `Origin` client.
+ * The abstract stateless osbClient `Origin` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Origin extends OriginBase implements Disposable {
-    /**
-     * Creates a new `Origin` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new OriginAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Origin extends OriginBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Origin` instance.
-     */
-    static instanceOf(value: unknown): value is Origin {
-        return value instanceof Origin;
+    /** The generated `Origin` API client bound to the stateless native bridge. */
+    protected static get api(): OriginAPI {
+        return new OriginAPI(this.configuration);
     }
 }

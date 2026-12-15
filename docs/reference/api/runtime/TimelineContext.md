@@ -1,6 +1,8 @@
 # TimelineContext
 
-The osbClient `TimelineContext` client. Its overloads take positional values from the
+The abstract stateless osbClient `TimelineContext` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,8 +13,8 @@ unwrapped into ordinary values.
 Return the active .osu beatmap selected by a timeline's mapset and difficulty context.
 
 ```ts
-activeBeatmap(timeline: TimelineContextInput): OptionalBeatmapResult
-activeBeatmap(options: TimelineContextOptions): OptionalBeatmapResult
+static activeBeatmap(timeline: TimelineContextInput): OptionalBeatmapResult
+static activeBeatmap(options: TimelineContextOptions): OptionalBeatmapResult
 ```
 
 **Options — `TimelineContextOptions`**
@@ -28,8 +30,8 @@ A timeline inspection request.
 Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
 
 ```ts
-addCamera(camera: SceneCameraValue, timeline: TimelineContextInput): TimelineContextInput
-addCamera(options: TimelineContextAddCameraOptions): TimelineContextInput
+static addCamera(camera: SceneCameraValue, timeline: TimelineContextInput): TimelineContextInput
+static addCamera(options: TimelineContextAddCameraOptions): TimelineContextInput
 ```
 
 **Options — `TimelineContextAddCameraOptions`**
@@ -46,8 +48,8 @@ Wire request for `TimelineContext.addCamera` with its payload fields.
 Add a scene to a timeline context; scenes may belong to worlds and timelines.
 
 ```ts
-addScene(scene: SceneInput, timeline: TimelineContextInput): TimelineContextInput
-addScene(options: TimelineContextAddSceneOptions): TimelineContextInput
+static addScene(scene: SceneInput, timeline: TimelineContextInput): TimelineContextInput
+static addScene(options: TimelineContextAddSceneOptions): TimelineContextInput
 ```
 
 **Options — `TimelineContextAddSceneOptions`**
@@ -64,10 +66,10 @@ Wire request for `TimelineContext.addScene` with its payload fields.
 Assign an .osu beatmap difficulty to a mapset on a timeline and optionally activate it.
 
 ```ts
-assignDifficulty(beatmap: Beatmap, timeline: TimelineContextInput): TimelineContextInput
-assignDifficulty(beatmap: Beatmap, timeline: TimelineContextInput, mapset: string | null): TimelineContextInput
-assignDifficulty(beatmap: Beatmap, timeline: TimelineContextInput, mapset: string | null, select: boolean | null): TimelineContextInput
-assignDifficulty(options: TimelineContextAssignDifficultyOptions): TimelineContextInput
+static assignDifficulty(beatmap: Beatmap, timeline: TimelineContextInput): TimelineContextInput
+static assignDifficulty(beatmap: Beatmap, timeline: TimelineContextInput, mapset: string | null): TimelineContextInput
+static assignDifficulty(beatmap: Beatmap, timeline: TimelineContextInput, mapset: string | null, select: boolean | null): TimelineContextInput
+static assignDifficulty(options: TimelineContextAssignDifficultyOptions): TimelineContextInput
 ```
 
 **Options — `TimelineContextAssignDifficultyOptions`**
@@ -86,9 +88,9 @@ Wire request for `TimelineContext.assignDifficulty` with its payload fields.
 Assign a named mapset with its .osu difficulties to a timeline and optionally activate it.
 
 ```ts
-assignMapset(mapset: MapsetInput, timeline: TimelineContextInput): TimelineContextInput
-assignMapset(mapset: MapsetInput, timeline: TimelineContextInput, select: boolean | null): TimelineContextInput
-assignMapset(options: TimelineContextAssignMapsetOptions): TimelineContextInput
+static assignMapset(mapset: MapsetInput, timeline: TimelineContextInput): TimelineContextInput
+static assignMapset(mapset: MapsetInput, timeline: TimelineContextInput, select: boolean | null): TimelineContextInput
+static assignMapset(options: TimelineContextAssignMapsetOptions): TimelineContextInput
 ```
 
 **Options — `TimelineContextAssignMapsetOptions`**
@@ -106,9 +108,9 @@ Wire request for `TimelineContext.assignMapset` with its payload fields.
 Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
 
 ```ts
-contextInfo(timeline: TimelineContextInput): TimelineContextInfo
-contextInfo(timeline: TimelineContextInput, time: number | null): TimelineContextInfo
-contextInfo(options: TimelineContextTimeOptions): TimelineContextInfo
+static contextInfo(timeline: TimelineContextInput): TimelineContextInfo
+static contextInfo(timeline: TimelineContextInput, time: number | null): TimelineContextInfo
+static contextInfo(options: TimelineContextTimeOptions): TimelineContextInfo
 ```
 
 **Options — `TimelineContextTimeOptions`**
@@ -125,12 +127,12 @@ A timeline context info query at a time.
 Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
 
 ```ts
-create(): TimelineContextInput
-create(endTime: number | null): TimelineContextInput
-create(endTime: number | null, index: number | null): TimelineContextInput
-create(endTime: number | null, index: number | null, name: string | null): TimelineContextInput
-create(endTime: number | null, index: number | null, name: string | null, startTime: number | null): TimelineContextInput
-create(options: TimelineContextCreateOptions): TimelineContextInput
+static create(): TimelineContextInput
+static create(endTime: number | null): TimelineContextInput
+static create(endTime: number | null, index: number | null): TimelineContextInput
+static create(endTime: number | null, index: number | null, name: string | null): TimelineContextInput
+static create(endTime: number | null, index: number | null, name: string | null, startTime: number | null): TimelineContextInput
+static create(options: TimelineContextCreateOptions): TimelineContextInput
 ```
 
 **Options — `TimelineContextCreateOptions`**
@@ -149,9 +151,9 @@ Wire request for `TimelineContext.create` with its payload fields.
 Switch a timeline's active .osu difficulty by name.
 
 ```ts
-selectDifficulty(difficulty: string, timeline: TimelineContextInput): TimelineContextInput
-selectDifficulty(difficulty: string, timeline: TimelineContextInput, mapset: string | null): TimelineContextInput
-selectDifficulty(options: TimelineContextSelectDifficultyOptions): TimelineContextInput
+static selectDifficulty(difficulty: string, timeline: TimelineContextInput): TimelineContextInput
+static selectDifficulty(difficulty: string, timeline: TimelineContextInput, mapset: string | null): TimelineContextInput
+static selectDifficulty(options: TimelineContextSelectDifficultyOptions): TimelineContextInput
 ```
 
 **Options — `TimelineContextSelectDifficultyOptions`**
@@ -169,8 +171,8 @@ Wire request for `TimelineContext.selectDifficulty` with its payload fields.
 Switch a timeline's active mapset by name.
 
 ```ts
-selectMapset(name: string, timeline: TimelineContextInput): TimelineContextInput
-selectMapset(options: TimelineContextSelectMapsetOptions): TimelineContextInput
+static selectMapset(name: string, timeline: TimelineContextInput): TimelineContextInput
+static selectMapset(options: TimelineContextSelectMapsetOptions): TimelineContextInput
 ```
 
 **Options — `TimelineContextSelectMapsetOptions`**

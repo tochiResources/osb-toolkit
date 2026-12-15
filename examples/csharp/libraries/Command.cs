@@ -20,7 +20,7 @@ public static class Command
 
         var results = new
         {
-            align = osb.Command.AlignCommands(
+            align = tochiRes.osbTK.Client.Core.Command.AlignCommands(
                 new CommandAlignCommandsOptions
                 {
                     Commands = commands,
@@ -30,7 +30,7 @@ public static class Command
                     ValueStep = 0,
                 }
             ),
-            applyBezier = osb.Command.ApplyBezier(
+            applyBezier = tochiRes.osbTK.Client.Core.Command.ApplyBezier(
                 new CommandApplyBezierOptions
                 {
                     Commands = commands,
@@ -42,7 +42,7 @@ public static class Command
                     Samples = 4,
                 }
             ),
-            applyEasing = osb.Command.ApplyEasing(
+            applyEasing = tochiRes.osbTK.Client.Core.Command.ApplyEasing(
                 new CommandApplyEasingOptions
                 {
                     Commands = commands,
@@ -51,7 +51,7 @@ public static class Command
                     Samples = 4,
                 }
             ),
-            call = osb.Command.Call(
+            call = tochiRes.osbTK.Client.Core.Command.Call(
                 "command.shiftCommands",
                 new JObject
                 {
@@ -59,7 +59,7 @@ public static class Command
                     ["delta"] = 50,
                 }
             ),
-            duplicate = osb.Command.DuplicateCommands(
+            duplicate = tochiRes.osbTK.Client.Core.Command.DuplicateCommands(
                 new CommandDuplicateCommandsOptions
                 {
                     Commands = commands,
@@ -67,7 +67,7 @@ public static class Command
                     Count = 2,
                 }
             ),
-            filter = osb.Command.FilterCommands(
+            filter = tochiRes.osbTK.Client.Core.Command.FilterCommands(
                 new CommandFilterCommandsOptions
                 {
                     Commands = commands,
@@ -76,10 +76,10 @@ public static class Command
                     End = 150,
                 }
             ),
-            flatten = osb.Command.FlattenCommands(
+            flatten = tochiRes.osbTK.Client.Core.Command.FlattenCommands(
                 new CommandFlattenCommandsOptions { Commands = commands, Mode = "mean" }
             ),
-            map = osb.Command.MapCommands(
+            map = tochiRes.osbTK.Client.Core.Command.MapCommands(
                 new CommandMapCommandsOptions
                 {
                     Commands = commands,
@@ -87,10 +87,10 @@ public static class Command
                     ValueOffset = 0,
                 }
             ),
-            merge = osb.Command.MergeCommands(
+            merge = tochiRes.osbTK.Client.Core.Command.MergeCommands(
                 new CommandMergeCommandsOptions { Commands = commands, Tolerance = 0 }
             ),
-            quantize = osb.Command.QuantizeCommands(
+            quantize = tochiRes.osbTK.Client.Core.Command.QuantizeCommands(
                 new CommandQuantizeCommandsOptions
                 {
                     Commands = commands,
@@ -98,7 +98,7 @@ public static class Command
                     ValueStep = 0.1,
                 }
             ),
-            randomize = osb.Command.RandomizeCommands(
+            randomize = tochiRes.osbTK.Client.Core.Command.RandomizeCommands(
                 new CommandRandomizeCommandsOptions
                 {
                     Commands = commands,
@@ -107,7 +107,7 @@ public static class Command
                     Max = 1,
                 }
             ),
-            remove = osb.Command.RemoveCommands(
+            remove = tochiRes.osbTK.Client.Core.Command.RemoveCommands(
                 new CommandRemoveCommandsOptions
                 {
                     Commands = commands,
@@ -116,7 +116,7 @@ public static class Command
                     End = 100,
                 }
             ),
-            reverse = osb.Command.ReverseCommands(
+            reverse = tochiRes.osbTK.Client.Core.Command.ReverseCommands(
                 new CommandReverseCommandsOptions
                 {
                     Commands = commands,
@@ -124,7 +124,7 @@ public static class Command
                     End = 300,
                 }
             ),
-            scale = osb.Command.ScaleCommands(
+            scale = tochiRes.osbTK.Client.Core.Command.ScaleCommands(
                 new CommandScaleCommandsOptions
                 {
                     Commands = commands,
@@ -132,20 +132,20 @@ public static class Command
                     Anchor = 0,
                 }
             ),
-            select = osb.Command.SelectCommands(
+            select = tochiRes.osbTK.Client.Core.Command.SelectCommands(
                 new CommandSelectCommandsOptions { Commands = commands, Start = 150 }
             ),
-            setEasing = osb.Command.SetEasing(
+            setEasing = tochiRes.osbTK.Client.Core.Command.SetEasing(
                 new CommandSetEasingOptions
                 {
                     Commands = commands,
                     Easing = EasingValue.OutQuad,
                 }
             ),
-            shift = osb.Command.ShiftCommands(
+            shift = tochiRes.osbTK.Client.Core.Command.ShiftCommands(
                 new CommandShiftCommandsOptions { Commands = commands, Delta = 100 }
             ),
-            split = osb.Command.SplitCommands(
+            split = tochiRes.osbTK.Client.Core.Command.SplitCommands(
                 new CommandSplitCommandsOptions { Commands = commands, At = 150 }
             ),
         };

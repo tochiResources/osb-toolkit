@@ -3,6 +3,7 @@ package moe.tochi.osbtk.client.base.runtime;
 import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
+import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Camera2dAPI;
 import moe.tochi.osbtk.model.Camera2dInput;
 import moe.tochi.osbtk.model.Camera2dState;
@@ -11,59 +12,25 @@ import moe.tochi.osbtk.client.Camera2dStateOptions;
 import java.util.List;
 
 /**
- * The abstract OsbClient `Camera2d` base client.
+ * The stateless OsbClient `Camera2d` base client.
  */
-public abstract class Camera2d implements AutoCloseable {
-    private final Camera2dAPI api;
-
+public class Camera2d {
     /**
-     * Creates a Camera2d base client.
+     * Returns the stateless native bridge configuration resolved by the superset.
      *
-     * @param api the Camera2d API
+     * @return the stateless API client
      */
-    protected Camera2d(Camera2dAPI api) {
-        this.api = api;
-    }
-
-    private ClientLease clientLease;
-    private boolean clientClosed;
-
-    /**
-     * The API client used to construct child clients.
-     */
-    protected ApiClient clientConfiguration;
-
-    /**
-     * Registers the bridge session owned by this client.
-     *
-     * @param lease the client lease
-     */
-    protected void initializeClient(ClientLease lease) {
-        this.clientLease = lease;
-        this.clientConfiguration = lease.apiClient();
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
     /**
-     * Whether this client has been closed.
+     * Returns the generated `Camera2d` API client bound to the stateless native bridge.
      *
-     * @return true when closed
+     * @return the generated API client
      */
-    public boolean isClosed() {
-        return clientClosed;
-    }
-
-    /**
-     * Releases the native bridge session owned by this client.
-     */
-    @Override
-    public void close() {
-        if (clientClosed) {
-            return;
-        }
-        clientClosed = true;
-        if (clientLease != null) {
-            clientLease.close();
-        }
+    protected static Camera2dAPI api() {
+        return new Camera2dAPI(configuration());
     }
 
     /**
@@ -71,8 +38,8 @@ public abstract class Camera2d implements AutoCloseable {
      *
      * @return A new 2D camera value
      */
-    public moe.tochi.osbtk.model.Camera2dInput create() throws ApiException {
-        return api.create();
+    public static moe.tochi.osbtk.model.Camera2dInput create() throws ApiException {
+        return api().create();
     }
 
     /**
@@ -83,7 +50,7 @@ public abstract class Camera2d implements AutoCloseable {
      *
      * @return The sampled 2D camera
      */
-    public moe.tochi.osbtk.model.Camera2dState stateAt(Camera2dInput camera, Double time) throws ApiException {
+    public static moe.tochi.osbtk.model.Camera2dState stateAt(Camera2dInput camera, Double time) throws ApiException {
         return stateAt(Camera2dStateOptions.builder().camera(camera).time(time).build());
     }
 
@@ -94,8 +61,8 @@ public abstract class Camera2d implements AutoCloseable {
      *
      * @return The sampled 2D camera
      */
-    public moe.tochi.osbtk.model.Camera2dState stateAt(Camera2dStateOptions options) throws ApiException {
-        return api.stateAt(new Camera2dStateRequest()
+    public static moe.tochi.osbtk.model.Camera2dState stateAt(Camera2dStateOptions options) throws ApiException {
+        return api().stateAt(new Camera2dStateRequest()
             .camera(options.camera)
             .time(options.time));
     }

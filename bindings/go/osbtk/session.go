@@ -4,6 +4,7 @@ import (
 	"errors"
 	"net/http"
 	goruntime "runtime"
+	"sync"
 )
 
 // ClientSession owns the generated ClientAPI and, for a runtime-bound client,
@@ -97,4 +98,19 @@ func (session *ClientSession) Close() {
 // Closed reports whether the session's native runtime has been released.
 func (session *ClientSession) Closed() bool {
 	return session == nil || session.closed
+}
+
+var (
+	statelessOnce sync.Once
+	statelessAPI  *ClientAPI
+)
+
+// StatelessAPI returns the shared generated API client wired to the stateless
+// native bridge. Generated stateless clients resolve their API dynamically
+// through this bridge.
+func StatelessAPI() *ClientAPI {
+	statelessOnce.Do(func() {
+		statelessAPI = NewStatelessSession(nil).API
+	})
+	return statelessAPI
 }

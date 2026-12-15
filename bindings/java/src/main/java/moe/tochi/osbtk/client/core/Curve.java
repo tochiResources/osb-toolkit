@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.CurveAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Curve` client.
+ * The abstract stateless OsbClient `Curve` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Curve extends moe.tochi.osbtk.client.base.core.Curve implements AutoCloseable {
+public abstract class Curve extends moe.tochi.osbtk.client.base.core.Curve {
     /**
-     * Creates a new `Curve` client.
-     */
-    public Curve() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Curve` client using the given API client.
-     */
-    public Curve(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Curve(ClientLease lease) {
-        super(new CurveAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Curve` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Curve` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Curve;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Curve` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static CurveAPI api() {
+        return new CurveAPI(configuration());
+    }
 }

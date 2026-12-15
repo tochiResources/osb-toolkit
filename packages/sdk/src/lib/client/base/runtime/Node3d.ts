@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { Node3dAPI } from '../../../api/Node3dAPI';
 import type { Node3dInput } from '../../../models/Node3dInput';
 import type { OsbLayer } from '../../../models/OsbLayer';
@@ -8,23 +7,17 @@ import type { Node3dAddChildOptions, Node3dCreateOptions, Node3dTimeRangeOptions
 import { isNode3dAddChildOptions, isNode3dCreateOptions, isNode3dTimeRangeOptions } from '../../options';
 
 /**
- * The abstract osbClient `Node3d` base client.
+ * The stateless osbClient `Node3d` base client.
  */
-export abstract class Node3d implements Disposable {
-    /** Creates a new `Node3d` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: Node3dAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Node3d {
+    /** The stateless native bridge configuration resolved by the `Node3d` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Node3d` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Node3d` API client bound to the stateless native bridge. */
+    protected static get api(): Node3dAPI {
+        throw new Error('osbClient `Node3d` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -35,7 +28,7 @@ export abstract class Node3d implements Disposable {
      *
      * @returns The updated 3D node
      */
-    async addChild(child: Node3dInput, node: Node3dInput): Promise<Node3dInput>;
+    static async addChild(child: Node3dInput, node: Node3dInput): Promise<Node3dInput>;
     /**
      * Append a child node to a 3D group node and return the updated node.
      *
@@ -43,7 +36,7 @@ export abstract class Node3d implements Disposable {
      *
      * @returns The updated 3D node
      */
-    async addChild(options: Node3dAddChildOptions): Promise<Node3dInput>;
+    static async addChild(options: Node3dAddChildOptions): Promise<Node3dInput>;
     /**
      * Append a child node to a 3D group node and return the updated node.
      *
@@ -51,7 +44,7 @@ export abstract class Node3d implements Disposable {
      *
      * @returns The updated 3D node
      */
-    async addChild(optionsOrChild?: Node3dAddChildOptions | Node3dInput, node?: Node3dInput): Promise<Node3dInput> {
+    static async addChild(optionsOrChild?: Node3dAddChildOptions | Node3dInput, node?: Node3dInput): Promise<Node3dInput> {
         const options: Node3dAddChildOptions = isNode3dAddChildOptions(optionsOrChild)
             ? optionsOrChild
             : ({ child: optionsOrChild, node: node } as Node3dAddChildOptions);
@@ -63,7 +56,7 @@ export abstract class Node3d implements Disposable {
      *
      * @returns An empty 3D group node
      */
-    async create(): Promise<Node3dInput>;
+    static async create(): Promise<Node3dInput>;
     /**
      * Create an empty 3D group node with an optional name and layer.
      *
@@ -71,7 +64,7 @@ export abstract class Node3d implements Disposable {
      *
      * @returns An empty 3D group node
      */
-    async create(layer: OsbLayer | null): Promise<Node3dInput>;
+    static async create(layer: OsbLayer | null): Promise<Node3dInput>;
     /**
      * Create an empty 3D group node with an optional name and layer.
      *
@@ -80,7 +73,7 @@ export abstract class Node3d implements Disposable {
      *
      * @returns An empty 3D group node
      */
-    async create(layer: OsbLayer | null, name: string | null): Promise<Node3dInput>;
+    static async create(layer: OsbLayer | null, name: string | null): Promise<Node3dInput>;
     /**
      * Create an empty 3D group node with an optional name and layer.
      *
@@ -88,7 +81,7 @@ export abstract class Node3d implements Disposable {
      *
      * @returns An empty 3D group node
      */
-    async create(options: Node3dCreateOptions): Promise<Node3dInput>;
+    static async create(options: Node3dCreateOptions): Promise<Node3dInput>;
     /**
      * Create an empty 3D group node with an optional name and layer.
      *
@@ -96,7 +89,7 @@ export abstract class Node3d implements Disposable {
      *
      * @returns An empty 3D group node
      */
-    async create(optionsOrLayer?: Node3dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node3dInput> {
+    static async create(optionsOrLayer?: Node3dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node3dInput> {
         const options: Node3dCreateOptions = isNode3dCreateOptions(optionsOrLayer)
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Node3dCreateOptions);
@@ -110,7 +103,7 @@ export abstract class Node3d implements Disposable {
      *
      * @returns The node's keyframed span
      */
-    async timeRange(node: Node3dInput): Promise<TimeRangeResult>;
+    static async timeRange(node: Node3dInput): Promise<TimeRangeResult>;
     /**
      * Return the 3D node subtree's keyframed time span.
      *
@@ -118,7 +111,7 @@ export abstract class Node3d implements Disposable {
      *
      * @returns The node's keyframed span
      */
-    async timeRange(options: Node3dTimeRangeOptions): Promise<TimeRangeResult>;
+    static async timeRange(options: Node3dTimeRangeOptions): Promise<TimeRangeResult>;
     /**
      * Return the 3D node subtree's keyframed time span.
      *
@@ -126,7 +119,7 @@ export abstract class Node3d implements Disposable {
      *
      * @returns The node's keyframed span
      */
-    async timeRange(optionsOrNode?: Node3dTimeRangeOptions | Node3dInput): Promise<TimeRangeResult> {
+    static async timeRange(optionsOrNode?: Node3dTimeRangeOptions | Node3dInput): Promise<TimeRangeResult> {
         const options: Node3dTimeRangeOptions = isNode3dTimeRangeOptions(optionsOrNode)
             ? optionsOrNode
             : ({ node: optionsOrNode } as Node3dTimeRangeOptions);

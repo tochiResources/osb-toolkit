@@ -12,7 +12,7 @@ public static class Orientation
 {
     public static void Main()
     {
-        ResolvedSpriteOutput orientation = osb.Orientation.Resolve(
+        ResolvedSpriteOutput orientation = tochiRes.osbTK.Client.Libraries.Orientation.Resolve(
             new OrientationResolveOptions
             {
                 Orientation = new SpriteOrientationInput(

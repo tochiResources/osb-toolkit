@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.Line2dAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Line2d` client.
+ * The abstract stateless OsbClient `Line2d` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Line2d extends moe.tochi.osbtk.client.base.runtime.Line2d implements AutoCloseable {
+public abstract class Line2d extends moe.tochi.osbtk.client.base.runtime.Line2d {
     /**
-     * Creates a new `Line2d` client.
-     */
-    public Line2d() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Line2d` client using the given API client.
-     */
-    public Line2d(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Line2d(ClientLease lease) {
-        super(new Line2dAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Line2d` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Line2d` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Line2d;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Line2d` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static Line2dAPI api() {
+        return new Line2dAPI(configuration());
+    }
 }

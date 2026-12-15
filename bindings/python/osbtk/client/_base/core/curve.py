@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.curve_api import CurveAPI
 from ....models.arc_request import ArcRequest
 from ....models.boolean_operation import BooleanOperation
@@ -21,53 +19,27 @@ from ....models.line_intersect_request import LineIntersectRequest
 from ....models.point_list_result import PointListResult
 from ....models.stroke_request import StrokeRequest
 from ....models.vector2 import Vector2
-from ....client_support import Disposable
 from ...options import ArcOptions, BooleanOptions, CurveDistanceOptions, CurveOffsetOptions, CurveOptions, CurvePointOptions, CurveSampleOptions, EllipseOptions, FitOptions, LineIntersectOptions, StrokeOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Curve(Disposable, ABC):
-    """The osb_client `Curve` abstract base client."""
+class Curve:
+    """The stateless osb_client `Curve` base client."""
 
-    def __init__(self, api: CurveAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Curve` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Curve":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> CurveAPI:
+        """Returns the generated `Curve` API bound to the stateless native bridge."""
+        return CurveAPI(cls._configuration())
 
     @overload
-    def arc(self, center: Vector2, radius: float, startAngle: float, sweepAngle: float) -> PointListResult:
+    @classmethod
+    def arc(cls, center: Vector2, radius: float, startAngle: float, sweepAngle: float) -> PointListResult:
         """Sample points along a circular arc defined by center, radius and sweep angle.
 
         Args:
@@ -82,7 +54,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def arc(self, center: Vector2, radius: float, startAngle: float, sweepAngle: float, count: Optional[int]) -> PointListResult:
+    @classmethod
+    def arc(cls, center: Vector2, radius: float, startAngle: float, sweepAngle: float, count: Optional[int]) -> PointListResult:
         """Sample points along a circular arc defined by center, radius and sweep angle.
 
         Args:
@@ -98,7 +71,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def arc(self, options: ArcOptions) -> PointListResult:
+    @classmethod
+    def arc(cls, options: ArcOptions) -> PointListResult:
         """Sample points along a circular arc defined by center, radius and sweep angle.
 
         Args:
@@ -109,17 +83,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def arc(self, *args: object, **kwargs: object) -> PointListResult:
+    @classmethod
+    def arc(cls, *args: object, **kwargs: object) -> PointListResult:
         """Sample points along a circular arc defined by center, radius and sweep angle.
 
         Returns:
             Points along a circular arc
         """
         options = args[0] if args and isinstance(args[0], ArcOptions) else ArcOptions(*args, **kwargs)
-        return self._api.arc(ArcRequest(**to_kwargs(options)))
+        return cls._api().arc(ArcRequest(**to_kwargs(options)))
 
     @overload
-    def boolean(self, clip: List[Vector2], operation: BooleanOperation, subject: List[Vector2]) -> ContourListResult:
+    @classmethod
+    def boolean(cls, clip: List[Vector2], operation: BooleanOperation, subject: List[Vector2]) -> ContourListResult:
         """Combine two closed contours with a boolean polygon operation.
 
         Args:
@@ -133,7 +109,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def boolean(self, options: BooleanOptions) -> ContourListResult:
+    @classmethod
+    def boolean(cls, options: BooleanOptions) -> ContourListResult:
         """Combine two closed contours with a boolean polygon operation.
 
         Args:
@@ -144,17 +121,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def boolean(self, *args: object, **kwargs: object) -> ContourListResult:
+    @classmethod
+    def boolean(cls, *args: object, **kwargs: object) -> ContourListResult:
         """Combine two closed contours with a boolean polygon operation.
 
         Returns:
             The resulting contours
         """
         options = args[0] if args and isinstance(args[0], BooleanOptions) else BooleanOptions(*args, **kwargs)
-        return self._api.boolean(BooleanRequest(**to_kwargs(options)))
+        return cls._api().boolean(BooleanRequest(**to_kwargs(options)))
 
     @overload
-    def bounding_box(self, curve: CurveSpec) -> Box2:
+    @classmethod
+    def bounding_box(cls, curve: CurveSpec) -> Box2:
         """Return the axis-aligned bounding box of a curve or polyline.
 
         Args:
@@ -166,7 +145,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def bounding_box(self, options: CurveOptions) -> Box2:
+    @classmethod
+    def bounding_box(cls, options: CurveOptions) -> Box2:
         """Return the axis-aligned bounding box of a curve or polyline.
 
         Args:
@@ -177,17 +157,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def bounding_box(self, *args: object, **kwargs: object) -> Box2:
+    @classmethod
+    def bounding_box(cls, *args: object, **kwargs: object) -> Box2:
         """Return the axis-aligned bounding box of a curve or polyline.
 
         Returns:
             The curve's axis-aligned bounding box
         """
         options = args[0] if args and isinstance(args[0], CurveOptions) else CurveOptions(*args, **kwargs)
-        return self._api.bounding_box(CurveRequest(**to_kwargs(options)))
+        return cls._api().bounding_box(CurveRequest(**to_kwargs(options)))
 
     @overload
-    def curvature(self, curve: CurveSpec, t: float) -> float:
+    @classmethod
+    def curvature(cls, curve: CurveSpec, t: float) -> float:
         """Return the signed curvature of the curve at parameter t.
 
         Args:
@@ -200,7 +182,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def curvature(self, curve: CurveSpec, t: float, byArcLength: Optional[bool]) -> float:
+    @classmethod
+    def curvature(cls, curve: CurveSpec, t: float, byArcLength: Optional[bool]) -> float:
         """Return the signed curvature of the curve at parameter t.
 
         Args:
@@ -214,7 +197,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def curvature(self, options: CurvePointOptions) -> float:
+    @classmethod
+    def curvature(cls, options: CurvePointOptions) -> float:
         """Return the signed curvature of the curve at parameter t.
 
         Args:
@@ -225,17 +209,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def curvature(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def curvature(cls, *args: object, **kwargs: object) -> float:
         """Return the signed curvature of the curve at parameter t.
 
         Returns:
             The curvature at `t`
         """
         options = args[0] if args and isinstance(args[0], CurvePointOptions) else CurvePointOptions(*args, **kwargs)
-        return self._api.curvature(CurvePointRequest(**to_kwargs(options))).value
+        return cls._api().curvature(CurvePointRequest(**to_kwargs(options))).value
 
     @overload
-    def distance_to(self, curve: CurveSpec, point: Vector2) -> float:
+    @classmethod
+    def distance_to(cls, curve: CurveSpec, point: Vector2) -> float:
         """Return the shortest distance from a point to the curve.
 
         Args:
@@ -248,7 +234,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def distance_to(self, options: CurveDistanceOptions) -> float:
+    @classmethod
+    def distance_to(cls, options: CurveDistanceOptions) -> float:
         """Return the shortest distance from a point to the curve.
 
         Args:
@@ -259,17 +246,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def distance_to(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def distance_to(cls, *args: object, **kwargs: object) -> float:
         """Return the shortest distance from a point to the curve.
 
         Returns:
             The distance from a point to the curve
         """
         options = args[0] if args and isinstance(args[0], CurveDistanceOptions) else CurveDistanceOptions(*args, **kwargs)
-        return self._api.distance_to(CurveDistanceRequest(**to_kwargs(options))).value
+        return cls._api().distance_to(CurveDistanceRequest(**to_kwargs(options))).value
 
     @overload
-    def ellipse(self, center: Vector2, radiusX: float, radiusY: float) -> PointListResult:
+    @classmethod
+    def ellipse(cls, center: Vector2, radiusX: float, radiusY: float) -> PointListResult:
         """Sample points around an ellipse defined by center and radii.
 
         Args:
@@ -283,7 +272,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def ellipse(self, center: Vector2, radiusX: float, radiusY: float, count: Optional[int]) -> PointListResult:
+    @classmethod
+    def ellipse(cls, center: Vector2, radiusX: float, radiusY: float, count: Optional[int]) -> PointListResult:
         """Sample points around an ellipse defined by center and radii.
 
         Args:
@@ -298,7 +288,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def ellipse(self, options: EllipseOptions) -> PointListResult:
+    @classmethod
+    def ellipse(cls, options: EllipseOptions) -> PointListResult:
         """Sample points around an ellipse defined by center and radii.
 
         Args:
@@ -309,17 +300,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def ellipse(self, *args: object, **kwargs: object) -> PointListResult:
+    @classmethod
+    def ellipse(cls, *args: object, **kwargs: object) -> PointListResult:
         """Sample points around an ellipse defined by center and radii.
 
         Returns:
             Points around an ellipse
         """
         options = args[0] if args and isinstance(args[0], EllipseOptions) else EllipseOptions(*args, **kwargs)
-        return self._api.ellipse(EllipseRequest(**to_kwargs(options)))
+        return cls._api().ellipse(EllipseRequest(**to_kwargs(options)))
 
     @overload
-    def fit(self, points: List[Vector2], tolerance: float) -> FitResult:
+    @classmethod
+    def fit(cls, points: List[Vector2], tolerance: float) -> FitResult:
         """Fit cubic Bezier segments to a polyline within a tolerance.
 
         Args:
@@ -332,7 +325,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def fit(self, options: FitOptions) -> FitResult:
+    @classmethod
+    def fit(cls, options: FitOptions) -> FitResult:
         """Fit cubic Bezier segments to a polyline within a tolerance.
 
         Args:
@@ -343,17 +337,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def fit(self, *args: object, **kwargs: object) -> FitResult:
+    @classmethod
+    def fit(cls, *args: object, **kwargs: object) -> FitResult:
         """Fit cubic Bezier segments to a polyline within a tolerance.
 
         Returns:
             The fitted cubic Bézier segments
         """
         options = args[0] if args and isinstance(args[0], FitOptions) else FitOptions(*args, **kwargs)
-        return self._api.fit(FitRequest(**to_kwargs(options)))
+        return cls._api().fit(FitRequest(**to_kwargs(options)))
 
     @overload
-    def flatten(self, curve: CurveSpec) -> PointListResult:
+    @classmethod
+    def flatten(cls, curve: CurveSpec) -> PointListResult:
         """Flatten a curve into a polyline of points.
 
         Args:
@@ -365,7 +361,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def flatten(self, options: CurveOptions) -> PointListResult:
+    @classmethod
+    def flatten(cls, options: CurveOptions) -> PointListResult:
         """Flatten a curve into a polyline of points.
 
         Args:
@@ -376,17 +373,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def flatten(self, *args: object, **kwargs: object) -> PointListResult:
+    @classmethod
+    def flatten(cls, *args: object, **kwargs: object) -> PointListResult:
         """Flatten a curve into a polyline of points.
 
         Returns:
             The flattened polyline
         """
         options = args[0] if args and isinstance(args[0], CurveOptions) else CurveOptions(*args, **kwargs)
-        return self._api.flatten(CurveRequest(**to_kwargs(options)))
+        return cls._api().flatten(CurveRequest(**to_kwargs(options)))
 
     @overload
-    def length(self, curve: CurveSpec) -> float:
+    @classmethod
+    def length(cls, curve: CurveSpec) -> float:
         """Return the arc length of the curve.
 
         Args:
@@ -398,7 +397,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def length(self, options: CurveOptions) -> float:
+    @classmethod
+    def length(cls, options: CurveOptions) -> float:
         """Return the arc length of the curve.
 
         Args:
@@ -409,17 +409,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def length(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def length(cls, *args: object, **kwargs: object) -> float:
         """Return the arc length of the curve.
 
         Returns:
             The curve's arc length
         """
         options = args[0] if args and isinstance(args[0], CurveOptions) else CurveOptions(*args, **kwargs)
-        return self._api.length(CurveRequest(**to_kwargs(options))).value
+        return cls._api().length(CurveRequest(**to_kwargs(options))).value
 
     @overload
-    def line_intersect(self, a1: Vector2, a2: Vector2, b1: Vector2, b2: Vector2) -> Optional[Vector2]:
+    @classmethod
+    def line_intersect(cls, a1: Vector2, a2: Vector2, b1: Vector2, b2: Vector2) -> Optional[Vector2]:
         """Return the intersection of two line segments, or null when they do not cross.
 
         Args:
@@ -434,7 +436,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def line_intersect(self, options: LineIntersectOptions) -> Optional[Vector2]:
+    @classmethod
+    def line_intersect(cls, options: LineIntersectOptions) -> Optional[Vector2]:
         """Return the intersection of two line segments, or null when they do not cross.
 
         Args:
@@ -445,17 +448,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def line_intersect(self, *args: object, **kwargs: object) -> Optional[Vector2]:
+    @classmethod
+    def line_intersect(cls, *args: object, **kwargs: object) -> Optional[Vector2]:
         """Return the intersection of two line segments, or null when they do not cross.
 
         Returns:
             The intersection point, or null
         """
         options = args[0] if args and isinstance(args[0], LineIntersectOptions) else LineIntersectOptions(*args, **kwargs)
-        return self._api.line_intersect(LineIntersectRequest(**to_kwargs(options))).point
+        return cls._api().line_intersect(LineIntersectRequest(**to_kwargs(options))).point
 
     @overload
-    def normal(self, curve: CurveSpec, t: float) -> Vector2:
+    @classmethod
+    def normal(cls, curve: CurveSpec, t: float) -> Vector2:
         """Return the unit normal vector at parameter t.
 
         Args:
@@ -468,7 +473,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def normal(self, curve: CurveSpec, t: float, byArcLength: Optional[bool]) -> Vector2:
+    @classmethod
+    def normal(cls, curve: CurveSpec, t: float, byArcLength: Optional[bool]) -> Vector2:
         """Return the unit normal vector at parameter t.
 
         Args:
@@ -482,7 +488,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def normal(self, options: CurvePointOptions) -> Vector2:
+    @classmethod
+    def normal(cls, options: CurvePointOptions) -> Vector2:
         """Return the unit normal vector at parameter t.
 
         Args:
@@ -493,17 +500,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def normal(self, *args: object, **kwargs: object) -> Vector2:
+    @classmethod
+    def normal(cls, *args: object, **kwargs: object) -> Vector2:
         """Return the unit normal vector at parameter t.
 
         Returns:
             The unit normal at `t`
         """
         options = args[0] if args and isinstance(args[0], CurvePointOptions) else CurvePointOptions(*args, **kwargs)
-        return self._api.normal(CurvePointRequest(**to_kwargs(options)))
+        return cls._api().normal(CurvePointRequest(**to_kwargs(options)))
 
     @overload
-    def offset(self, curve: CurveSpec, distance: float) -> PointListResult:
+    @classmethod
+    def offset(cls, curve: CurveSpec, distance: float) -> PointListResult:
         """Offset a curve along its normal by a distance.
 
         Args:
@@ -516,7 +525,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def offset(self, options: CurveOffsetOptions) -> PointListResult:
+    @classmethod
+    def offset(cls, options: CurveOffsetOptions) -> PointListResult:
         """Offset a curve along its normal by a distance.
 
         Args:
@@ -527,17 +537,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def offset(self, *args: object, **kwargs: object) -> PointListResult:
+    @classmethod
+    def offset(cls, *args: object, **kwargs: object) -> PointListResult:
         """Offset a curve along its normal by a distance.
 
         Returns:
             The polyline offset along the curve's normal
         """
         options = args[0] if args and isinstance(args[0], CurveOffsetOptions) else CurveOffsetOptions(*args, **kwargs)
-        return self._api.offset(CurveOffsetRequest(**to_kwargs(options)))
+        return cls._api().offset(CurveOffsetRequest(**to_kwargs(options)))
 
     @overload
-    def point(self, curve: CurveSpec, t: float) -> Vector2:
+    @classmethod
+    def point(cls, curve: CurveSpec, t: float) -> Vector2:
         """Evaluate the curve at t parametrically or by arc length.
 
         Args:
@@ -550,7 +562,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def point(self, curve: CurveSpec, t: float, byArcLength: Optional[bool]) -> Vector2:
+    @classmethod
+    def point(cls, curve: CurveSpec, t: float, byArcLength: Optional[bool]) -> Vector2:
         """Evaluate the curve at t parametrically or by arc length.
 
         Args:
@@ -564,7 +577,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def point(self, options: CurvePointOptions) -> Vector2:
+    @classmethod
+    def point(cls, options: CurvePointOptions) -> Vector2:
         """Evaluate the curve at t parametrically or by arc length.
 
         Args:
@@ -575,17 +589,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def point(self, *args: object, **kwargs: object) -> Vector2:
+    @classmethod
+    def point(cls, *args: object, **kwargs: object) -> Vector2:
         """Evaluate the curve at t parametrically or by arc length.
 
         Returns:
             The point at `t`, parametrically or by arc length
         """
         options = args[0] if args and isinstance(args[0], CurvePointOptions) else CurvePointOptions(*args, **kwargs)
-        return self._api.point(CurvePointRequest(**to_kwargs(options)))
+        return cls._api().point(CurvePointRequest(**to_kwargs(options)))
 
     @overload
-    def sample(self, count: int, curve: CurveSpec) -> PointListResult:
+    @classmethod
+    def sample(cls, count: int, curve: CurveSpec) -> PointListResult:
         """Sample evenly spaced points along the curve.
 
         Args:
@@ -598,7 +614,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def sample(self, count: int, curve: CurveSpec, byArcLength: Optional[bool]) -> PointListResult:
+    @classmethod
+    def sample(cls, count: int, curve: CurveSpec, byArcLength: Optional[bool]) -> PointListResult:
         """Sample evenly spaced points along the curve.
 
         Args:
@@ -612,7 +629,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def sample(self, options: CurveSampleOptions) -> PointListResult:
+    @classmethod
+    def sample(cls, options: CurveSampleOptions) -> PointListResult:
         """Sample evenly spaced points along the curve.
 
         Args:
@@ -623,17 +641,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def sample(self, *args: object, **kwargs: object) -> PointListResult:
+    @classmethod
+    def sample(cls, *args: object, **kwargs: object) -> PointListResult:
         """Sample evenly spaced points along the curve.
 
         Returns:
             `count` points along the curve
         """
         options = args[0] if args and isinstance(args[0], CurveSampleOptions) else CurveSampleOptions(*args, **kwargs)
-        return self._api.sample(CurveSampleRequest(**to_kwargs(options)))
+        return cls._api().sample(CurveSampleRequest(**to_kwargs(options)))
 
     @overload
-    def stroke(self, points: List[Vector2], width: float) -> PointListResult:
+    @classmethod
+    def stroke(cls, points: List[Vector2], width: float) -> PointListResult:
         """Build the closed outline of a stroked polyline with the given width.
 
         Args:
@@ -646,7 +666,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def stroke(self, points: List[Vector2], width: float, closed: Optional[bool]) -> PointListResult:
+    @classmethod
+    def stroke(cls, points: List[Vector2], width: float, closed: Optional[bool]) -> PointListResult:
         """Build the closed outline of a stroked polyline with the given width.
 
         Args:
@@ -660,7 +681,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def stroke(self, options: StrokeOptions) -> PointListResult:
+    @classmethod
+    def stroke(cls, options: StrokeOptions) -> PointListResult:
         """Build the closed outline of a stroked polyline with the given width.
 
         Args:
@@ -671,17 +693,19 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def stroke(self, *args: object, **kwargs: object) -> PointListResult:
+    @classmethod
+    def stroke(cls, *args: object, **kwargs: object) -> PointListResult:
         """Build the closed outline of a stroked polyline with the given width.
 
         Returns:
             The closed stroke outline
         """
         options = args[0] if args and isinstance(args[0], StrokeOptions) else StrokeOptions(*args, **kwargs)
-        return self._api.stroke(StrokeRequest(**to_kwargs(options)))
+        return cls._api().stroke(StrokeRequest(**to_kwargs(options)))
 
     @overload
-    def tangent(self, curve: CurveSpec, t: float) -> Vector2:
+    @classmethod
+    def tangent(cls, curve: CurveSpec, t: float) -> Vector2:
         """Return the unit tangent vector at parameter t.
 
         Args:
@@ -694,7 +718,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def tangent(self, curve: CurveSpec, t: float, byArcLength: Optional[bool]) -> Vector2:
+    @classmethod
+    def tangent(cls, curve: CurveSpec, t: float, byArcLength: Optional[bool]) -> Vector2:
         """Return the unit tangent vector at parameter t.
 
         Args:
@@ -708,7 +733,8 @@ class Curve(Disposable, ABC):
         ...
 
     @overload
-    def tangent(self, options: CurvePointOptions) -> Vector2:
+    @classmethod
+    def tangent(cls, options: CurvePointOptions) -> Vector2:
         """Return the unit tangent vector at parameter t.
 
         Args:
@@ -719,11 +745,12 @@ class Curve(Disposable, ABC):
         """
         ...
 
-    def tangent(self, *args: object, **kwargs: object) -> Vector2:
+    @classmethod
+    def tangent(cls, *args: object, **kwargs: object) -> Vector2:
         """Return the unit tangent vector at parameter t.
 
         Returns:
             The unit tangent at `t`
         """
         options = args[0] if args and isinstance(args[0], CurvePointOptions) else CurvePointOptions(*args, **kwargs)
-        return self._api.tangent(CurvePointRequest(**to_kwargs(options)))
+        return cls._api().tangent(CurvePointRequest(**to_kwargs(options)))

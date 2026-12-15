@@ -8,26 +8,16 @@ import moe.tochi.osbtk.api.AudioAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Audio` client.
+ * The abstract OsbClient `Audio` client. Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
  */
-public class Audio extends moe.tochi.osbtk.client.base.runtime.Audio implements AutoCloseable {
-    /**
-     * Creates a new `Audio` client bound to a live native runtime.
-     */
-    public Audio() {
-        this(ClientSessions.runtime(null, 640.0, 480.0));
-    }
-
-    /**
-     * Creates a new `Audio` client using the given API client.
-     */
-    public Audio(ApiClient apiClient) {
-        this(ClientSessions.runtime(apiClient, 640.0, 480.0));
-    }
-
-    private Audio(ClientLease lease) {
+public abstract class Audio extends moe.tochi.osbtk.client.base.runtime.Audio implements AutoCloseable {
+    Audio(ClientLease lease) {
         super(new AudioAPI(lease.apiClient()));
         initializeClient(lease);
+    }
+
+    static Audio createClient(ApiClient apiClient) {
+        return new AudioImpl(ClientSessions.runtime(apiClient, 640.0, 480.0));
     }
 
     /**
@@ -40,4 +30,10 @@ public class Audio extends moe.tochi.osbtk.client.base.runtime.Audio implements 
         return value instanceof Audio;
     }
 
+}
+
+class AudioImpl extends Audio {
+    AudioImpl(ClientLease lease) {
+        super(lease);
+    }
 }

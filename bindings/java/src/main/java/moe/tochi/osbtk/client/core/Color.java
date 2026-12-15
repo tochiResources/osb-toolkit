@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.ColorAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Color` client.
+ * The abstract stateless OsbClient `Color` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Color extends moe.tochi.osbtk.client.base.core.Color implements AutoCloseable {
+public abstract class Color extends moe.tochi.osbtk.client.base.core.Color {
     /**
-     * Creates a new `Color` client.
-     */
-    public Color() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Color` client using the given API client.
-     */
-    public Color(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Color(ClientLease lease) {
-        super(new ColorAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Color` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Color` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Color;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Color` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static ColorAPI api() {
+        return new ColorAPI(configuration());
+    }
 }

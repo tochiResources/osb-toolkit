@@ -9,28 +9,14 @@ using MediaBase = global::tochiRes.osbTK.Client.Base.Libraries.Media;
 namespace tochiRes.osbTK.Client.Libraries;
 
 /// <summary>
-/// The OsbClient `Media` client.
+/// The abstract stateless OsbClient `Media` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class Media : MediaBase, IDisposable
+public abstract class Media : MediaBase
 {
-    /// <summary>
-    /// Creates a new `Media` client.
-    /// </summary>
-    public Media(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private Media(ClientLease lease)
-        : base(new MediaAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `Media` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is Media;
-
-
+    /// <summary>The generated `Media` API client bound to the stateless native bridge.</summary>
+    protected static new MediaAPI Api =>
+        new MediaAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

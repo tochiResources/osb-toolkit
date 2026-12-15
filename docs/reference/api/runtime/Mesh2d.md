@@ -1,6 +1,8 @@
 # Mesh2d
 
-The osbClient `Mesh2d` client. Its overloads take positional values from the
+The abstract stateless osbClient `Mesh2d` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,12 +13,12 @@ unwrapped into ordinary values.
 Create a 2D mesh node with optional texture, origin and bitmap size.
 
 ```ts
-create(): Node2dInput
-create(bitmapSize: number[] | null): Node2dInput
-create(bitmapSize: number[] | null, name: string | null): Node2dInput
-create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null): Node2dInput
-create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null, texturePath: string | null): Node2dInput
-create(options: Mesh2dCreateOptions): Node2dInput
+static create(): Node2dInput
+static create(bitmapSize: number[] | null): Node2dInput
+static create(bitmapSize: number[] | null, name: string | null): Node2dInput
+static create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null): Node2dInput
+static create(bitmapSize: number[] | null, name: string | null, origin: OsbOrigin | null, texturePath: string | null): Node2dInput
+static create(options: Mesh2dCreateOptions): Node2dInput
 ```
 
 **Options — `Mesh2dCreateOptions`**

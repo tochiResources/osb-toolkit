@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { TextAPI } from '../../api/TextAPI';
 import { Text as TextBase } from '../base/libraries/Text';
 
 /**
- * The osbClient `Text` client.
+ * The abstract stateless osbClient `Text` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Text extends TextBase implements Disposable {
-    /**
-     * Creates a new `Text` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new TextAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Text extends TextBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Text` instance.
-     */
-    static instanceOf(value: unknown): value is Text {
-        return value instanceof Text;
+    /** The generated `Text` API client bound to the stateless native bridge. */
+    protected static get api(): TextAPI {
+        return new TextAPI(this.configuration);
     }
 }

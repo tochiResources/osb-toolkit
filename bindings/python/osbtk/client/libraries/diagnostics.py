@@ -1,28 +1,26 @@
 from __future__ import annotations
 
 from ...api.diagnostics_api import DiagnosticsAPI
-from ...api_client import ApiClient
 from ...client_support import ClientSessions
-from typing import Any, Optional
+from abc import ABC, abstractmethod
+from typing import Any
 from .._base.libraries.diagnostics import Diagnostics as DiagnosticsBase
 
 
-class Diagnostics(DiagnosticsBase):
-    """The osb_client `Diagnostics` client."""
+class Diagnostics(DiagnosticsBase, ABC):
+    """The abstract stateless osb_client `Diagnostics` client. Call its class methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated."""
 
-    def __init__(self, api_client: Optional[ApiClient] = None) -> None:
-        """Creates a new `Diagnostics` client."""
-        lease = ClientSessions.stateless(api_client)
-        super().__init__(DiagnosticsAPI(lease.api_client))
-        self._configuration = lease.api_client
-        self._client_lease = lease
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the shared stateless native bridge configuration."""
+        return ClientSessions.stateless_configuration()
 
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
-        return "Diagnostics"
+    @classmethod
+    def _api(cls) -> DiagnosticsAPI:
+        """Returns the generated `Diagnostics` API client bound to the stateless bridge."""
+        return DiagnosticsAPI(cls._configuration())
 
     @staticmethod
-    def instance_of(value: object) -> bool:
-        """Whether `value` is a `Diagnostics` client."""
-        return isinstance(value, Diagnostics)
-
+    @abstractmethod
+    def _stateless_client_marker() -> None:
+        """Marks this static stateless client as abstract so it cannot be initialized."""

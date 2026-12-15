@@ -1,6 +1,8 @@
 # Generator
 
-The osbClient `Generator` client. Its overloads take positional values from the
+The osbClient `Generator` client. This is the only runtime client initialized explicitly; remember to dispose or close it after use to release its native runtime.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 

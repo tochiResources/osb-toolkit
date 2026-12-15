@@ -54,12 +54,12 @@ def main() -> None:
             origin3d=4,
         )
     ).node3d
-    triangle3d = Triangle3d(STATELESS).create(
+    triangle3d = Triangle3d.create(
         Triangle3dCreateOptions(
             texturePath="sb/tri3d.png",
         )
     )
-    line3d = Line3d(STATELESS)
+    line3d = Line3d
     line3d_node = line3d.create(Line3dCreateOptions(texturePath="sb/body3d.png"))
     line3d_ex = line3d.create_ex(
         Line3dExCreateOptions(
@@ -71,9 +71,9 @@ def main() -> None:
             orientedCaps=True,
         )
     )
-    mesh3d = Mesh3d(STATELESS).create(Mesh3dCreateOptions(name="mesh"))
+    mesh3d = Mesh3d.create(Mesh3dCreateOptions(name="mesh"))
 
-    node3d_client = Node3d(STATELESS)
+    node3d_client = Node3d
     node3d = node3d_client.create(
         Node3dCreateOptions(name="root3d", layer=OsbLayer.FOREGROUND)
     )
@@ -83,7 +83,7 @@ def main() -> None:
     node3d_range = node3d_client.time_range(
         Node3dTimeRangeOptions(node=node3d_with_child)
     )
-    object3d = Object3d(STATELESS)
+    object3d = Object3d
     object3d_with_child = object3d.add_child(
         Node3dAddChildOptions(child=sprite3d, node=node3d)
     )

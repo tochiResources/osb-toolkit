@@ -1,7 +1,5 @@
 from __future__ import annotations
 
-from abc import ABC, abstractmethod
-
 from ....api.easing_api import EasingAPI
 from ....models.easing import Easing
 from ....models.easing_amplify_bezier_request import EasingAmplifyBezierRequest
@@ -20,53 +18,27 @@ from ....models.easing_segment_input import EasingSegmentInput
 from ....models.easing_stagger_easing_request import EasingStaggerEasingRequest
 from ....models.easing_stretch_easing_request import EasingStretchEasingRequest
 from ....models.helper_request import HelperRequest
-from ....client_support import Disposable
 from ...options import EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, HelperOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Easing(Disposable, ABC):
-    """The osb_client `Easing` abstract base client."""
+class Easing:
+    """The stateless osb_client `Easing` base client."""
 
-    def __init__(self, api: EasingAPI) -> None:
-        """Binds this client to its generated API client."""
-        self._api = api
-        self._client_closed = False
-        self._client_lease = None
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `Easing` must be bound to a stateless native bridge.")
 
-    def close(self) -> None:
-        """Releases this client's native bridge, if it owns one."""
-        if self._client_closed:
-            return
-        self._client_closed = True
-        lease = getattr(self, "_client_lease", None)
-        if lease is not None:
-            lease.close()
-
-    def dispose(self) -> None:
-        """Disposes this client. Alias for :meth:`close`."""
-        self.close()
-
-    @property
-    def closed(self) -> bool:
-        """Whether this client has been closed."""
-        return self._client_closed
-
-    def __enter__(self) -> "Easing":
-        """Enters the client context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the client on context exit."""
-        self.close()
-
-    @abstractmethod
-    def _client_kind(self) -> str:
-        """The concrete superset client kind."""
+    @classmethod
+    def _api(cls) -> EasingAPI:
+        """Returns the generated `Easing` API bound to the stateless native bridge."""
+        return EasingAPI(cls._configuration())
 
     @overload
-    def amplify_bezier(self, t: float, x1: float, x2: float, y1: float, y2: float) -> float:
+    @classmethod
+    def amplify_bezier(cls, t: float, x1: float, x2: float, y1: float, y2: float) -> float:
         """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
@@ -82,7 +54,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def amplify_bezier(self, t: float, x1: float, x2: float, y1: float, y2: float, amount: Optional[float]) -> float:
+    @classmethod
+    def amplify_bezier(cls, t: float, x1: float, x2: float, y1: float, y2: float, amount: Optional[float]) -> float:
         """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
@@ -99,7 +72,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def amplify_bezier(self, options: EasingAmplifyBezierOptions) -> float:
+    @classmethod
+    def amplify_bezier(cls, options: EasingAmplifyBezierOptions) -> float:
         """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Args:
@@ -110,17 +84,19 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def amplify_bezier(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def amplify_bezier(cls, *args: object, **kwargs: object) -> float:
         """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
 
         Returns:
             The amplified cubic-bezier easing value at `t`
         """
         options = args[0] if args and isinstance(args[0], EasingAmplifyBezierOptions) else EasingAmplifyBezierOptions(*args, **kwargs)
-        return self._api.amplify_bezier(EasingAmplifyBezierRequest(**to_kwargs(options))).value
+        return cls._api().amplify_bezier(EasingAmplifyBezierRequest(**to_kwargs(options))).value
 
     @overload
-    def amplify_easing(self, amount: float, easing: Easing, t: float) -> float:
+    @classmethod
+    def amplify_easing(cls, amount: float, easing: Easing, t: float) -> float:
         """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
@@ -134,7 +110,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def amplify_easing(self, options: EasingAmplifyEasingOptions) -> float:
+    @classmethod
+    def amplify_easing(cls, options: EasingAmplifyEasingOptions) -> float:
         """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Args:
@@ -145,17 +122,19 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def amplify_easing(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def amplify_easing(cls, *args: object, **kwargs: object) -> float:
         """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
 
         Returns:
             The amplified easing value
         """
         options = args[0] if args and isinstance(args[0], EasingAmplifyEasingOptions) else EasingAmplifyEasingOptions(*args, **kwargs)
-        return self._api.amplify_easing(EasingAmplifyEasingRequest(**to_kwargs(options))).value
+        return cls._api().amplify_easing(EasingAmplifyEasingRequest(**to_kwargs(options))).value
 
     @overload
-    def bezier_value(self, t: float, x1: float, x2: float, y1: float, y2: float) -> float:
+    @classmethod
+    def bezier_value(cls, t: float, x1: float, x2: float, y1: float, y2: float) -> float:
         """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
@@ -171,7 +150,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def bezier_value(self, options: EasingBezierValueOptions) -> float:
+    @classmethod
+    def bezier_value(cls, options: EasingBezierValueOptions) -> float:
         """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Args:
@@ -182,17 +162,19 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def bezier_value(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def bezier_value(cls, *args: object, **kwargs: object) -> float:
         """Evaluate a cubic-bezier easing curve at normalized time t.
 
         Returns:
             The cubic-bezier easing value at `t`
         """
         options = args[0] if args and isinstance(args[0], EasingBezierValueOptions) else EasingBezierValueOptions(*args, **kwargs)
-        return self._api.bezier_value(EasingBezierValueRequest(**to_kwargs(options))).value
+        return cls._api().bezier_value(EasingBezierValueRequest(**to_kwargs(options))).value
 
     @overload
-    def blend_easing(self, a: Easing, b: Easing, t: float) -> float:
+    @classmethod
+    def blend_easing(cls, a: Easing, b: Easing, t: float) -> float:
         """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
@@ -206,7 +188,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def blend_easing(self, a: Easing, b: Easing, t: float, amount: Optional[float]) -> float:
+    @classmethod
+    def blend_easing(cls, a: Easing, b: Easing, t: float, amount: Optional[float]) -> float:
         """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
@@ -221,7 +204,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def blend_easing(self, options: EasingBlendEasingOptions) -> float:
+    @classmethod
+    def blend_easing(cls, options: EasingBlendEasingOptions) -> float:
         """Blend the outputs of two easing functions by an amount in 0..1.
 
         Args:
@@ -232,17 +216,19 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def blend_easing(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def blend_easing(cls, *args: object, **kwargs: object) -> float:
         """Blend the outputs of two easing functions by an amount in 0..1.
 
         Returns:
             The blended easing value
         """
         options = args[0] if args and isinstance(args[0], EasingBlendEasingOptions) else EasingBlendEasingOptions(*args, **kwargs)
-        return self._api.blend_easing(EasingBlendEasingRequest(**to_kwargs(options))).value
+        return cls._api().blend_easing(EasingBlendEasingRequest(**to_kwargs(options))).value
 
     @overload
-    def call(self, name: str) -> Any:
+    @classmethod
+    def call(cls, name: str) -> Any:
         """Dispatch a raw easing helper by name.
 
         Args:
@@ -254,7 +240,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def call(self, name: str, input: Optional[Any]) -> Any:
+    @classmethod
+    def call(cls, name: str, input: Optional[Any]) -> Any:
         """Dispatch a raw easing helper by name.
 
         Args:
@@ -267,7 +254,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def call(self, options: HelperOptions) -> Any:
+    @classmethod
+    def call(cls, options: HelperOptions) -> Any:
         """Dispatch a raw easing helper by name.
 
         Args:
@@ -278,17 +266,19 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def call(self, *args: object, **kwargs: object) -> Any:
+    @classmethod
+    def call(cls, *args: object, **kwargs: object) -> Any:
         """Dispatch a raw easing helper by name.
 
         Returns:
             The scalar easing value or sample list returned by the invoked easing helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return self._api.call(HelperRequest(**to_kwargs(options))).value
+        return cls._api().call(HelperRequest(**to_kwargs(options))).value
 
     @overload
-    def compose_easing(self, inner: Easing, outer: Easing, t: float) -> float:
+    @classmethod
+    def compose_easing(cls, inner: Easing, outer: Easing, t: float) -> float:
         """Compose two easing functions as outer(inner(t)).
 
         Args:
@@ -302,7 +292,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def compose_easing(self, options: EasingComposeEasingOptions) -> float:
+    @classmethod
+    def compose_easing(cls, options: EasingComposeEasingOptions) -> float:
         """Compose two easing functions as outer(inner(t)).
 
         Args:
@@ -313,17 +304,19 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def compose_easing(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def compose_easing(cls, *args: object, **kwargs: object) -> float:
         """Compose two easing functions as outer(inner(t)).
 
         Returns:
             The composed easing value
         """
         options = args[0] if args and isinstance(args[0], EasingComposeEasingOptions) else EasingComposeEasingOptions(*args, **kwargs)
-        return self._api.compose_easing(EasingComposeEasingRequest(**to_kwargs(options))).value
+        return cls._api().compose_easing(EasingComposeEasingRequest(**to_kwargs(options))).value
 
     @overload
-    def mirror_easing(self, easing: Easing, t: float) -> float:
+    @classmethod
+    def mirror_easing(cls, easing: Easing, t: float) -> float:
         """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
@@ -336,7 +329,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def mirror_easing(self, options: EasingMirrorEasingOptions) -> float:
+    @classmethod
+    def mirror_easing(cls, options: EasingMirrorEasingOptions) -> float:
         """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Args:
@@ -347,17 +341,19 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def mirror_easing(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def mirror_easing(cls, *args: object, **kwargs: object) -> float:
         """Mirror an easing about t = 0.5 while keeping the endpoints fixed.
 
         Returns:
             The mirrored easing value
         """
         options = args[0] if args and isinstance(args[0], EasingMirrorEasingOptions) else EasingMirrorEasingOptions(*args, **kwargs)
-        return self._api.mirror_easing(EasingMirrorEasingRequest(**to_kwargs(options))).value
+        return cls._api().mirror_easing(EasingMirrorEasingRequest(**to_kwargs(options))).value
 
     @overload
-    def ping_pong_easing(self, easing: Easing, t: float) -> float:
+    @classmethod
+    def ping_pong_easing(cls, easing: Easing, t: float) -> float:
         """Run an easing forward over the first half and backward over the second.
 
         Args:
@@ -370,7 +366,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def ping_pong_easing(self, options: EasingPingPongEasingOptions) -> float:
+    @classmethod
+    def ping_pong_easing(cls, options: EasingPingPongEasingOptions) -> float:
         """Run an easing forward over the first half and backward over the second.
 
         Args:
@@ -381,17 +378,19 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def ping_pong_easing(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def ping_pong_easing(cls, *args: object, **kwargs: object) -> float:
         """Run an easing forward over the first half and backward over the second.
 
         Returns:
             The ping-ponged easing value
         """
         options = args[0] if args and isinstance(args[0], EasingPingPongEasingOptions) else EasingPingPongEasingOptions(*args, **kwargs)
-        return self._api.ping_pong_easing(EasingPingPongEasingRequest(**to_kwargs(options))).value
+        return cls._api().ping_pong_easing(EasingPingPongEasingRequest(**to_kwargs(options))).value
 
     @overload
-    def remap_easing(self, segments: List[EasingSegmentInput], t: float) -> float:
+    @classmethod
+    def remap_easing(cls, segments: List[EasingSegmentInput], t: float) -> float:
         """Evaluate a piecewise easing remap defined by segments.
 
         Args:
@@ -404,7 +403,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def remap_easing(self, options: EasingRemapEasingOptions) -> float:
+    @classmethod
+    def remap_easing(cls, options: EasingRemapEasingOptions) -> float:
         """Evaluate a piecewise easing remap defined by segments.
 
         Args:
@@ -415,17 +415,19 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def remap_easing(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def remap_easing(cls, *args: object, **kwargs: object) -> float:
         """Evaluate a piecewise easing remap defined by segments.
 
         Returns:
             The remapped easing value
         """
         options = args[0] if args and isinstance(args[0], EasingRemapEasingOptions) else EasingRemapEasingOptions(*args, **kwargs)
-        return self._api.remap_easing(EasingRemapEasingRequest(**to_kwargs(options))).value
+        return cls._api().remap_easing(EasingRemapEasingRequest(**to_kwargs(options))).value
 
     @overload
-    def repeat_easing(self, easing: Easing, t: float) -> float:
+    @classmethod
+    def repeat_easing(cls, easing: Easing, t: float) -> float:
         """Tile an easing function a number of times across normalized time.
 
         Args:
@@ -438,7 +440,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def repeat_easing(self, easing: Easing, t: float, count: Optional[int]) -> float:
+    @classmethod
+    def repeat_easing(cls, easing: Easing, t: float, count: Optional[int]) -> float:
         """Tile an easing function a number of times across normalized time.
 
         Args:
@@ -452,7 +455,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def repeat_easing(self, options: EasingRepeatEasingOptions) -> float:
+    @classmethod
+    def repeat_easing(cls, options: EasingRepeatEasingOptions) -> float:
         """Tile an easing function a number of times across normalized time.
 
         Args:
@@ -463,17 +467,19 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def repeat_easing(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def repeat_easing(cls, *args: object, **kwargs: object) -> float:
         """Tile an easing function a number of times across normalized time.
 
         Returns:
             The repeated easing value
         """
         options = args[0] if args and isinstance(args[0], EasingRepeatEasingOptions) else EasingRepeatEasingOptions(*args, **kwargs)
-        return self._api.repeat_easing(EasingRepeatEasingRequest(**to_kwargs(options))).value
+        return cls._api().repeat_easing(EasingRepeatEasingRequest(**to_kwargs(options))).value
 
     @overload
-    def reverse_easing(self, easing: Easing, t: float) -> float:
+    @classmethod
+    def reverse_easing(cls, easing: Easing, t: float) -> float:
         """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
@@ -486,7 +492,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def reverse_easing(self, options: EasingReverseEasingOptions) -> float:
+    @classmethod
+    def reverse_easing(cls, options: EasingReverseEasingOptions) -> float:
         """Time-reverse an easing function while keeping the endpoints fixed.
 
         Args:
@@ -497,17 +504,19 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def reverse_easing(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def reverse_easing(cls, *args: object, **kwargs: object) -> float:
         """Time-reverse an easing function while keeping the endpoints fixed.
 
         Returns:
             The time-reversed easing value
         """
         options = args[0] if args and isinstance(args[0], EasingReverseEasingOptions) else EasingReverseEasingOptions(*args, **kwargs)
-        return self._api.reverse_easing(EasingReverseEasingRequest(**to_kwargs(options))).value
+        return cls._api().reverse_easing(EasingReverseEasingRequest(**to_kwargs(options))).value
 
     @overload
-    def sample_bezier(self, x1: float, x2: float, y1: float, y2: float) -> List[float]:
+    @classmethod
+    def sample_bezier(cls, x1: float, x2: float, y1: float, y2: float) -> List[float]:
         """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
@@ -522,7 +531,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def sample_bezier(self, x1: float, x2: float, y1: float, y2: float, count: Optional[int]) -> List[float]:
+    @classmethod
+    def sample_bezier(cls, x1: float, x2: float, y1: float, y2: float, count: Optional[int]) -> List[float]:
         """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
@@ -538,7 +548,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def sample_bezier(self, options: EasingSampleBezierOptions) -> List[float]:
+    @classmethod
+    def sample_bezier(cls, options: EasingSampleBezierOptions) -> List[float]:
         """Sample a cubic-bezier easing curve into a list of values.
 
         Args:
@@ -549,17 +560,19 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def sample_bezier(self, *args: object, **kwargs: object) -> List[float]:
+    @classmethod
+    def sample_bezier(cls, *args: object, **kwargs: object) -> List[float]:
         """Sample a cubic-bezier easing curve into a list of values.
 
         Returns:
             The evenly spaced cubic-bezier samples
         """
         options = args[0] if args and isinstance(args[0], EasingSampleBezierOptions) else EasingSampleBezierOptions(*args, **kwargs)
-        return self._api.sample_bezier(EasingSampleBezierRequest(**to_kwargs(options))).value
+        return cls._api().sample_bezier(EasingSampleBezierRequest(**to_kwargs(options))).value
 
     @overload
-    def sample_easing(self, easing: Easing) -> List[float]:
+    @classmethod
+    def sample_easing(cls, easing: Easing) -> List[float]:
         """Sample a named easing function into a list of evenly spaced values.
 
         Args:
@@ -571,7 +584,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def sample_easing(self, easing: Easing, count: Optional[int]) -> List[float]:
+    @classmethod
+    def sample_easing(cls, easing: Easing, count: Optional[int]) -> List[float]:
         """Sample a named easing function into a list of evenly spaced values.
 
         Args:
@@ -584,7 +598,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def sample_easing(self, options: EasingSampleEasingOptions) -> List[float]:
+    @classmethod
+    def sample_easing(cls, options: EasingSampleEasingOptions) -> List[float]:
         """Sample a named easing function into a list of evenly spaced values.
 
         Args:
@@ -595,17 +610,19 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def sample_easing(self, *args: object, **kwargs: object) -> List[float]:
+    @classmethod
+    def sample_easing(cls, *args: object, **kwargs: object) -> List[float]:
         """Sample a named easing function into a list of evenly spaced values.
 
         Returns:
             The evenly spaced easing samples
         """
         options = args[0] if args and isinstance(args[0], EasingSampleEasingOptions) else EasingSampleEasingOptions(*args, **kwargs)
-        return self._api.sample_easing(EasingSampleEasingRequest(**to_kwargs(options))).value
+        return cls._api().sample_easing(EasingSampleEasingRequest(**to_kwargs(options))).value
 
     @overload
-    def stagger_easing(self, index: int, step: float) -> float:
+    @classmethod
+    def stagger_easing(cls, index: int, step: float) -> float:
         """Return the stagger offset for an element index and step.
 
         Args:
@@ -618,7 +635,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def stagger_easing(self, options: EasingStaggerEasingOptions) -> float:
+    @classmethod
+    def stagger_easing(cls, options: EasingStaggerEasingOptions) -> float:
         """Return the stagger offset for an element index and step.
 
         Args:
@@ -629,17 +647,19 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def stagger_easing(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def stagger_easing(cls, *args: object, **kwargs: object) -> float:
         """Return the stagger offset for an element index and step.
 
         Returns:
             The stagger offset in milliseconds
         """
         options = args[0] if args and isinstance(args[0], EasingStaggerEasingOptions) else EasingStaggerEasingOptions(*args, **kwargs)
-        return self._api.stagger_easing(EasingStaggerEasingRequest(**to_kwargs(options))).value
+        return cls._api().stagger_easing(EasingStaggerEasingRequest(**to_kwargs(options))).value
 
     @overload
-    def stretch_easing(self, easing: Easing, from_: float, t: float, to: float) -> float:
+    @classmethod
+    def stretch_easing(cls, easing: Easing, from_: float, t: float, to: float) -> float:
         """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
@@ -654,7 +674,8 @@ class Easing(Disposable, ABC):
         ...
 
     @overload
-    def stretch_easing(self, options: EasingStretchEasingOptions) -> float:
+    @classmethod
+    def stretch_easing(cls, options: EasingStretchEasingOptions) -> float:
         """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Args:
@@ -665,11 +686,12 @@ class Easing(Disposable, ABC):
         """
         ...
 
-    def stretch_easing(self, *args: object, **kwargs: object) -> float:
+    @classmethod
+    def stretch_easing(cls, *args: object, **kwargs: object) -> float:
         """Evaluate an easing over a subrange by remapping normalized time before applying it.
 
         Returns:
             The eased value over the remapped subrange
         """
         options = args[0] if args and isinstance(args[0], EasingStretchEasingOptions) else EasingStretchEasingOptions(*args, **kwargs)
-        return self._api.stretch_easing(EasingStretchEasingRequest(**to_kwargs(options))).value
+        return cls._api().stretch_easing(EasingStretchEasingRequest(**to_kwargs(options))).value

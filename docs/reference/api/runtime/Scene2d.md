@@ -1,6 +1,8 @@
 # Scene2d
 
-The osbClient `Scene2d` client. Its overloads take positional values from the
+The abstract stateless osbClient `Scene2d` client. Call its static members directly; it resolves the generated API against the shared stateless native bridge and cannot be instantiated.
+
+Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
@@ -11,9 +13,9 @@ unwrapped into ordinary values.
 Select a 2D scene's active camera: the active-command camera with the largest index.
 
 ```ts
-activeCamera(scene: Scene2dInput): ActiveItemResult
-activeCamera(scene: Scene2dInput, time: number | null): ActiveItemResult
-activeCamera(options: Scene2dActiveCameraOptions): ActiveItemResult
+static activeCamera(scene: Scene2dInput): ActiveItemResult
+static activeCamera(scene: Scene2dInput, time: number | null): ActiveItemResult
+static activeCamera(options: Scene2dActiveCameraOptions): ActiveItemResult
 ```
 
 **Options — `Scene2dActiveCameraOptions`**
@@ -30,8 +32,8 @@ Wire request for `Scene2d.activeCamera` with its payload fields.
 Add a 2D camera node to a scene and return the updated scene.
 
 ```ts
-addCamera(camera: Camera2dInput, scene: Scene2dInput): Scene2dInput
-addCamera(options: Scene2dAddCameraOptions): Scene2dInput
+static addCamera(camera: Camera2dInput, scene: Scene2dInput): Scene2dInput
+static addCamera(options: Scene2dAddCameraOptions): Scene2dInput
 ```
 
 **Options — `Scene2dAddCameraOptions`**
@@ -48,8 +50,8 @@ Wire request for `Scene2d.addCamera` with its payload fields.
 Append a child node to a 2D scene and return the updated scene.
 
 ```ts
-addChild(child: Node2dInput, scene: Scene2dInput): Scene2dInput
-addChild(options: Scene2dAddChildOptions): Scene2dInput
+static addChild(child: Node2dInput, scene: Scene2dInput): Scene2dInput
+static addChild(options: Scene2dAddChildOptions): Scene2dInput
 ```
 
 **Options — `Scene2dAddChildOptions`**
@@ -66,8 +68,8 @@ A `Scene2d.addChild` request: append a node to a scene's root.
 Add a timeline context to a 2D scene and return the updated scene.
 
 ```ts
-addTimeline(scene: Scene2dInput, timeline: TimelineContextInput): Scene2dInput
-addTimeline(options: Scene2dAddTimelineOptions): Scene2dInput
+static addTimeline(scene: Scene2dInput, timeline: TimelineContextInput): Scene2dInput
+static addTimeline(options: Scene2dAddTimelineOptions): Scene2dInput
 ```
 
 **Options — `Scene2dAddTimelineOptions`**
@@ -84,7 +86,7 @@ Wire request for `Scene2d.addTimeline` with its payload fields.
 Create an empty 2D camera value for a 2D scene.
 
 ```ts
-createCamera(): Camera2dInput
+static createCamera(): Camera2dInput
 ```
 
 ### `createNode`
@@ -92,10 +94,10 @@ createCamera(): Camera2dInput
 Create a 2D group node for a scene with an optional layer and name.
 
 ```ts
-createNode(): Node2dInput
-createNode(layer: OsbLayer | null): Node2dInput
-createNode(layer: OsbLayer | null, name: string | null): Node2dInput
-createNode(options: Scene2dCreateNodeOptions): Node2dInput
+static createNode(): Node2dInput
+static createNode(layer: OsbLayer | null): Node2dInput
+static createNode(layer: OsbLayer | null, name: string | null): Node2dInput
+static createNode(options: Scene2dCreateNodeOptions): Node2dInput
 ```
 
 **Options — `Scene2dCreateNodeOptions`**
@@ -112,8 +114,8 @@ A `Scene2d.createNode` request: an empty group node.
 Bake a 2D scene of animated nodes into a storyboard model.
 
 ```ts
-generate(input: Scene2dInput): Storyboard
-generate(options: Scene2dGenerateOptions): Storyboard
+static generate(input: Scene2dInput): Storyboard
+static generate(options: Scene2dGenerateOptions): Storyboard
 ```
 
 **Options — `Scene2dGenerateOptions`**
@@ -129,8 +131,8 @@ A `Scene2d.generate` request: a plain 2D scene.
 Return the 2D scene's keyframed time span.
 
 ```ts
-timeRange(scene: Scene2dInput): Scene2dTimeRangeResult
-timeRange(options: Scene2dTimeRangeOptions): Scene2dTimeRangeResult
+static timeRange(scene: Scene2dInput): Scene2dTimeRangeResult
+static timeRange(options: Scene2dTimeRangeOptions): Scene2dTimeRangeResult
 ```
 
 **Options — `Scene2dTimeRangeOptions`**

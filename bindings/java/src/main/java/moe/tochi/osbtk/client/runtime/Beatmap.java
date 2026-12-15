@@ -8,36 +8,24 @@ import moe.tochi.osbtk.api.BeatmapAPI;
 import java.util.List;
 
 /**
- * The OsbClient `Beatmap` client.
+ * The abstract stateless OsbClient `Beatmap` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
  */
-public class Beatmap extends moe.tochi.osbtk.client.base.runtime.Beatmap implements AutoCloseable {
+public abstract class Beatmap extends moe.tochi.osbtk.client.base.runtime.Beatmap {
     /**
-     * Creates a new `Beatmap` client.
-     */
-    public Beatmap() {
-        this(ClientSessions.stateless(null));
-    }
-
-    /**
-     * Creates a new `Beatmap` client using the given API client.
-     */
-    public Beatmap(ApiClient apiClient) {
-        this(ClientSessions.stateless(apiClient));
-    }
-
-    private Beatmap(ClientLease lease) {
-        super(new BeatmapAPI(lease.apiClient()));
-        initializeClient(lease);
-    }
-
-    /**
-     * Whether `value` is a `Beatmap` client.
+     * Returns the shared stateless native bridge configuration.
      *
-     * @param value the value to test
-     * @return true when the value is a `Beatmap` client
+     * @return the shared stateless API client
      */
-    public static boolean instanceOf(Object value) {
-        return value instanceof Beatmap;
+    protected static ApiClient configuration() {
+        return ClientSessions.statelessConfiguration();
     }
 
+    /**
+     * Returns the generated `Beatmap` API client bound to the stateless native bridge.
+     *
+     * @return the generated API client
+     */
+    protected static BeatmapAPI api() {
+        return new BeatmapAPI(configuration());
+    }
 }

@@ -22,7 +22,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let shape_output_text = shape_output.to_string_lossy().to_string();
     let processed_text = processed_path.to_string_lossy().to_string();
     let atlas_text = atlas_path.to_string_lossy().to_string();
-    let client = Client::new();
+    let _client = Client::new();
 
     let results = attempt("Image/ImageGen", || -> Result<serde_json::Value, String> {
         let mut shape = Shape::new(v2(16.0, 16.0), ShapeKind::Rect, v2(16.0, 16.0));
@@ -32,9 +32,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
             b: 40,
             a: 255,
         })));
-        let rendered = client
-            .image_gen
-            .render_shapes(RenderShapesOptions {
+        let rendered = osb_sdk::osb_client::ImageGen::render_shapes(RenderShapesOptions {
                 width: 32,
                 height: 32,
                 output: shape_output_text.clone(),
@@ -48,9 +46,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 supersample: Some(2),
             })
             .map_err(|error| error.to_string())?;
-        let processed = client
-            .image
-            .process(ImageProcessOptions {
+        let processed = osb_sdk::osb_client::Image::process(ImageProcessOptions {
                 path: shape_output_text.clone(),
                 output: processed_text.clone(),
                 options: ImageOptions {
@@ -59,15 +55,11 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
                 },
             })
             .map_err(|error| error.to_string())?;
-        let info = client
-            .image
-            .info(PathOptions {
+        let info = osb_sdk::osb_client::Image::info(PathOptions {
                 path: processed_text.clone(),
             })
             .map_err(|error| error.to_string())?;
-        let atlas = client
-            .image_gen
-            .pack_atlas(AtlasOptions {
+        let atlas = osb_sdk::osb_client::ImageGen::pack_atlas(AtlasOptions {
                 max_width: 64,
                 output: atlas_text.clone(),
                 paths: vec![shape_output_text.clone(), processed_text.clone()],

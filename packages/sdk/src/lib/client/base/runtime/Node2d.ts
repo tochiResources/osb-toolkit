@@ -1,5 +1,4 @@
 import type { Configuration } from '../../../runtime';
-import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';
 import type { Node2dAPI } from '../../../api/Node2dAPI';
 import type { Node2dInput } from '../../../models/Node2dInput';
 import type { OsbLayer } from '../../../models/OsbLayer';
@@ -8,23 +7,17 @@ import type { Node2dAddChildOptions, Node2dCreateOptions, Node2dTimeRangeOptions
 import { isNode2dAddChildOptions, isNode2dCreateOptions, isNode2dTimeRangeOptions } from '../../options';
 
 /**
- * The abstract osbClient `Node2d` base client.
+ * The stateless osbClient `Node2d` base client.
  */
-export abstract class Node2d implements Disposable {
-    /** Creates a new `Node2d` base client. */
-    constructor(
-        protected readonly configuration: Configuration,
-        protected readonly api: Node2dAPI
-    ) {}
-
-    /** Releases this client's native bridge, if it owns one. */
-    dispose(): void {
-        disposeClient(this);
+export class Node2d {
+    /** The stateless native bridge configuration resolved by the `Node2d` superset. */
+    protected static get configuration(): Configuration {
+        throw new Error('osbClient `Node2d` must be bound to a stateless native bridge.');
     }
 
-    /** Whether this client has been disposed. */
-    get isDisposed(): boolean {
-        return isClientDisposed(this);
+    /** The generated `Node2d` API client bound to the stateless native bridge. */
+    protected static get api(): Node2dAPI {
+        throw new Error('osbClient `Node2d` must be bound to a stateless native bridge.');
     }
 
     /**
@@ -35,7 +28,7 @@ export abstract class Node2d implements Disposable {
      *
      * @returns The updated 2D node
      */
-    async addChild(child: Node2dInput, node: Node2dInput): Promise<Node2dInput>;
+    static async addChild(child: Node2dInput, node: Node2dInput): Promise<Node2dInput>;
     /**
      * Append a child node to a 2D group node and return the updated node.
      *
@@ -43,7 +36,7 @@ export abstract class Node2d implements Disposable {
      *
      * @returns The updated 2D node
      */
-    async addChild(options: Node2dAddChildOptions): Promise<Node2dInput>;
+    static async addChild(options: Node2dAddChildOptions): Promise<Node2dInput>;
     /**
      * Append a child node to a 2D group node and return the updated node.
      *
@@ -51,7 +44,7 @@ export abstract class Node2d implements Disposable {
      *
      * @returns The updated 2D node
      */
-    async addChild(optionsOrChild?: Node2dAddChildOptions | Node2dInput, node?: Node2dInput): Promise<Node2dInput> {
+    static async addChild(optionsOrChild?: Node2dAddChildOptions | Node2dInput, node?: Node2dInput): Promise<Node2dInput> {
         const options: Node2dAddChildOptions = isNode2dAddChildOptions(optionsOrChild)
             ? optionsOrChild
             : ({ child: optionsOrChild, node: node } as Node2dAddChildOptions);
@@ -63,7 +56,7 @@ export abstract class Node2d implements Disposable {
      *
      * @returns An empty 2D group node
      */
-    async create(): Promise<Node2dInput>;
+    static async create(): Promise<Node2dInput>;
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
@@ -71,7 +64,7 @@ export abstract class Node2d implements Disposable {
      *
      * @returns An empty 2D group node
      */
-    async create(layer: OsbLayer | null): Promise<Node2dInput>;
+    static async create(layer: OsbLayer | null): Promise<Node2dInput>;
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
@@ -80,7 +73,7 @@ export abstract class Node2d implements Disposable {
      *
      * @returns An empty 2D group node
      */
-    async create(layer: OsbLayer | null, name: string | null): Promise<Node2dInput>;
+    static async create(layer: OsbLayer | null, name: string | null): Promise<Node2dInput>;
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
@@ -88,7 +81,7 @@ export abstract class Node2d implements Disposable {
      *
      * @returns An empty 2D group node
      */
-    async create(options: Node2dCreateOptions): Promise<Node2dInput>;
+    static async create(options: Node2dCreateOptions): Promise<Node2dInput>;
     /**
      * Create an empty 2D group node with an optional name and layer.
      *
@@ -96,7 +89,7 @@ export abstract class Node2d implements Disposable {
      *
      * @returns An empty 2D group node
      */
-    async create(optionsOrLayer?: Node2dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node2dInput> {
+    static async create(optionsOrLayer?: Node2dCreateOptions | OsbLayer | null, name?: string | null): Promise<Node2dInput> {
         const options: Node2dCreateOptions = isNode2dCreateOptions(optionsOrLayer)
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Node2dCreateOptions);
@@ -110,7 +103,7 @@ export abstract class Node2d implements Disposable {
      *
      * @returns The node's keyframed span
      */
-    async timeRange(node: Node2dInput): Promise<TimeRangeResult>;
+    static async timeRange(node: Node2dInput): Promise<TimeRangeResult>;
     /**
      * Return the 2D node subtree's keyframed time span.
      *
@@ -118,7 +111,7 @@ export abstract class Node2d implements Disposable {
      *
      * @returns The node's keyframed span
      */
-    async timeRange(options: Node2dTimeRangeOptions): Promise<TimeRangeResult>;
+    static async timeRange(options: Node2dTimeRangeOptions): Promise<TimeRangeResult>;
     /**
      * Return the 2D node subtree's keyframed time span.
      *
@@ -126,7 +119,7 @@ export abstract class Node2d implements Disposable {
      *
      * @returns The node's keyframed span
      */
-    async timeRange(optionsOrNode?: Node2dTimeRangeOptions | Node2dInput): Promise<TimeRangeResult> {
+    static async timeRange(optionsOrNode?: Node2dTimeRangeOptions | Node2dInput): Promise<TimeRangeResult> {
         const options: Node2dTimeRangeOptions = isNode2dTimeRangeOptions(optionsOrNode)
             ? optionsOrNode
             : ({ node: optionsOrNode } as Node2dTimeRangeOptions);

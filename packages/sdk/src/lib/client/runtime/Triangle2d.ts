@@ -1,29 +1,21 @@
 import type { Configuration } from '../../runtime';
-import {
-    registerClientLifecycle,
-    resolveClientConfiguration,
-    type Disposable,
-} from '../../bridge';
+import { statelessConfiguration } from '../../bridge';
 import { Triangle2dAPI } from '../../api/Triangle2dAPI';
 import { Triangle2d as Triangle2dBase } from '../base/runtime/Triangle2d';
 
 /**
- * The osbClient `Triangle2d` client.
+ * The abstract stateless osbClient `Triangle2d` client.
+ *
+ * Call its static methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.
  */
-export class Triangle2d extends Triangle2dBase implements Disposable {
-    /**
-     * Creates a new `Triangle2d` client.
-     */
-    constructor(configuration?: Configuration) {
-        const resolved = resolveClientConfiguration(configuration);
-        super(resolved.configuration, new Triangle2dAPI(resolved.configuration));
-        registerClientLifecycle(this, resolved.dispose);
+export abstract class Triangle2d extends Triangle2dBase {
+    /** The shared stateless native bridge configuration. */
+    protected static get configuration(): Configuration {
+        return statelessConfiguration();
     }
 
-    /**
-     * Returns whether `value` is a `Triangle2d` instance.
-     */
-    static instanceOf(value: unknown): value is Triangle2d {
-        return value instanceof Triangle2d;
+    /** The generated `Triangle2d` API client bound to the stateless native bridge. */
+    protected static get api(): Triangle2dAPI {
+        return new Triangle2dAPI(this.configuration);
     }
 }

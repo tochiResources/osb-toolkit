@@ -9,28 +9,14 @@ using TimelineContextBase = global::tochiRes.osbTK.Client.Base.Runtime.TimelineC
 namespace tochiRes.osbTK.Client.Runtime;
 
 /// <summary>
-/// The OsbClient `TimelineContext` client.
+/// The abstract stateless OsbClient `TimelineContext` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.
 /// </summary>
-public class TimelineContext : TimelineContextBase, IDisposable
+public abstract class TimelineContext : TimelineContextBase
 {
-    /// <summary>
-    /// Creates a new `TimelineContext` client.
-    /// </summary>
-    public TimelineContext(Configuration configuration = null)
-        : this(ClientSessions.Stateless(configuration))
-    {
-    }
+    /// <summary>The shared stateless native bridge configuration.</summary>
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    private TimelineContext(ClientLease lease)
-        : base(new TimelineContextAPI(lease.Transport, lease.Transport, lease.Configuration))
-    {
-        InitializeClient(lease.Configuration, lease);
-    }
-
-    /// <summary>
-    /// Returns whether `value` is a `TimelineContext` instance.
-    /// </summary>
-    public static bool InstanceOf(object value) => value is TimelineContext;
-
-
+    /// <summary>The generated `TimelineContext` API client bound to the stateless native bridge.</summary>
+    protected static new TimelineContextAPI Api =>
+        new TimelineContextAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }

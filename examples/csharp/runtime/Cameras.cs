@@ -1,6 +1,7 @@
 // 2D and 3D camera value clients: creation, sampling and projections.
 
 using tochiRes.osbTK.Client;
+using tochiRes.osbTK.Client.Runtime;
 using tochiRes.osbTK.Model;
 
 using static tochiRes.osbTK.osb;

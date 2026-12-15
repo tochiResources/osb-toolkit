@@ -133,14 +133,12 @@ final class SimpleStoryboard {
                         Storyboard storyboard = sb.storyboard();
                         int spriteCount = sb.spriteCount();
                         DiagnosticReport report =
-                                new moe.tochi.osbtk.client.libraries.Diagnostics(
-                                                Examples.statelessClient())
+                                moe.tochi.osbtk.client.libraries.Diagnostics
                                         .diagnoseStoryboard(storyboard);
 
                         // Lossless `.osb` export from the live model.
                         OptimizeResult exported =
-                                new moe.tochi.osbtk.client.libraries.Optimize(
-                                                Examples.statelessClient())
+                                moe.tochi.osbtk.client.libraries.Optimize
                                         .optimizeStoryboard(
                                                 OptimizeStoryboardOptions.builder()
                                                         .storyboard(storyboard)
@@ -150,11 +148,11 @@ final class SimpleStoryboard {
                                                                         .useFloatForTime(false)
                                                                         .numberPrecision(3))
                                                         .build());
-                        ParseOsbResult parsed = osb.Parsing.parseOsb(exported.getOsb());
+                        ParseOsbResult parsed = moe.tochi.osbtk.client.core.Parsing.parseOsb(exported.getOsb());
 
                         // Round-trip `.osu` text through the parser, and load it
                         // into the live generator context.
-                        var beatmap = osb.Parsing.parseOsu(Examples.OSU);
+                        var beatmap = moe.tochi.osbtk.client.core.Parsing.parseOsu(Examples.OSU);
                         LoadBeatmapResult loaded =
                                 sb.loadBeatmap(Examples.OSU);
                         double beatmapCount = sb.beatmapCount();

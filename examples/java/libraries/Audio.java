@@ -18,8 +18,8 @@ public final class Audio {
             Path wavPath = root.resolve("tone.wav");
             Examples.writeWav(wavPath);
             var audio =
-                    new moe.tochi.osbtk.client.runtime.Audio(
-                            Examples.statelessClient());
+                    new moe.tochi.osbtk.client.runtime.Generator(
+                            Examples.statelessClient()).createAudio();
 
             Object audioFft =
                     Examples.attempt(
