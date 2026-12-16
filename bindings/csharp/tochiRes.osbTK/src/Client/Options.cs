@@ -2822,6 +2822,54 @@ public sealed class InScreenBoundsOptions
 }
 
 /// <summary>
+/// A request to copy or rename a path.
+/// </summary>
+public sealed class IoTransferOptions
+{
+    /// <summary>
+    /// The source path.
+    /// </summary>
+    public string From { get; set; }
+
+    /// <summary>
+    /// The destination path.
+    /// </summary>
+    public string To { get; set; }
+}
+
+/// <summary>
+/// A request to write raw bytes to a file.
+/// </summary>
+public sealed class IoWriteOptions
+{
+    /// <summary>
+    /// The bytes to write.
+    /// </summary>
+    public List<int> Content { get; set; }
+
+    /// <summary>
+    /// The destination file path.
+    /// </summary>
+    public string Path { get; set; }
+}
+
+/// <summary>
+/// A request to write UTF-8 text to a file.
+/// </summary>
+public sealed class IoWriteTextOptions
+{
+    /// <summary>
+    /// The UTF-8 text to write.
+    /// </summary>
+    public string Content { get; set; }
+
+    /// <summary>
+    /// The destination file path.
+    /// </summary>
+    public string Path { get; set; }
+}
+
+/// <summary>
 /// Snap keyframe times to a beat grid with optional offset and subdivision.
 /// </summary>
 public sealed class KeyframeAlignKeyframesOptions

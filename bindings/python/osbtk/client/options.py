@@ -1389,6 +1389,30 @@ storyboard area."""
     origin: Vector2
 
 @dataclass
+class IoTransferOptions:
+    """A request to copy or rename a path."""
+    # The source path.
+    from_: str
+    # The destination path.
+    to: str
+
+@dataclass
+class IoWriteOptions:
+    """A request to write raw bytes to a file."""
+    # The bytes to write.
+    content: List[int]
+    # The destination file path.
+    path: str
+
+@dataclass
+class IoWriteTextOptions:
+    """A request to write UTF-8 text to a file."""
+    # The UTF-8 text to write.
+    content: str
+    # The destination file path.
+    path: str
+
+@dataclass
 class KeyframeAlignKeyframesOptions:
     """Snap keyframe times to a beat grid with optional offset and subdivision."""
     # The alignment beat duration.

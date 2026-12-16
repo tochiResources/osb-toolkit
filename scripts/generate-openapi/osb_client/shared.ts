@@ -287,6 +287,7 @@ export type ResultKind =
   | 'layerClient'
   | 'spriteClient'
   | 'groupClient'
+  | 'audioClient'
   | 'numberArray'
   | 'model'
   | 'modelArray'
@@ -356,6 +357,7 @@ export function osbClientResultInfo(tag: string, op: Operation): ResultInfo {
   if (layerBound && op.name === 'createSample') return { kind: 'sample' };
   if (tag === 'Sample' && op.name === 'create') return { kind: 'sample' };
   if (layerBound && op.name === 'createGroup') return { kind: 'groupObject' };
+  if (tag === 'Generator' && op.name === 'createAudio') return { kind: 'audioClient' };
   if (!op.result) return { kind: 'void' };
   if (op.resultArray) return { kind: 'raw', raw: op.result, array: true };
   const adapter = resultAdapters[op.result];

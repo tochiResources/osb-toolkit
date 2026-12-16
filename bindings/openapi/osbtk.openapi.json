@@ -6933,6 +6933,140 @@
         ],
         "type": "object"
       },
+      "IoListResult": {
+        "description": "The sorted entry names of a directory.",
+        "properties": {
+          "entries": {
+            "description": "The sorted directory entry names.",
+            "items": {
+              "type": "string"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "entries"
+        ],
+        "type": "object"
+      },
+      "IoReadResult": {
+        "description": "The bytes read from a file.",
+        "properties": {
+          "content": {
+            "description": "The file's bytes.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "content"
+        ],
+        "type": "object"
+      },
+      "IoTransferRequest": {
+        "description": "A request to copy or rename a path.",
+        "properties": {
+          "from": {
+            "description": "The source path.",
+            "type": "string"
+          },
+          "to": {
+            "description": "The destination path.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "from",
+          "to"
+        ],
+        "type": "object"
+      },
+      "IoWriteRequest": {
+        "description": "A request to write raw bytes to a file.",
+        "properties": {
+          "content": {
+            "description": "The bytes to write.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "path": {
+            "description": "The destination file path.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "type": "object"
+      },
+      "IoWriteResult": {
+        "description": "The result of writing raw bytes: the written content and resolved path.",
+        "properties": {
+          "content": {
+            "description": "The bytes that were written.",
+            "items": {
+              "format": "int32",
+              "minimum": 0,
+              "type": "integer"
+            },
+            "type": "array"
+          },
+          "filepath": {
+            "description": "The resolved file path; in a browser this is reduced to its base name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "content",
+          "filepath"
+        ],
+        "type": "object"
+      },
+      "IoWriteTextRequest": {
+        "description": "A request to write UTF-8 text to a file.",
+        "properties": {
+          "content": {
+            "description": "The UTF-8 text to write.",
+            "type": "string"
+          },
+          "path": {
+            "description": "The destination file path.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "path",
+          "content"
+        ],
+        "type": "object"
+      },
+      "IoWriteTextResult": {
+        "description": "The result of writing text: the written content and resolved path.",
+        "properties": {
+          "content": {
+            "description": "The text that was written.",
+            "type": "string"
+          },
+          "filepath": {
+            "description": "The resolved file path; in a browser this is reduced to its base name.",
+            "type": "string"
+          }
+        },
+        "required": [
+          "content",
+          "filepath"
+        ],
+        "type": "object"
+      },
       "Keyframe1": {
         "description": "A keyframed scalar.",
         "properties": {
@@ -19131,6 +19265,498 @@
         "summary": "Dispatch a keyframe channel helper such as flatten, scale or align by name."
       }
     },
+    "/bridge/IO.copy": {
+      "post": {
+        "description": "Copy a file from one path to another.",
+        "operationId": "IO.copy",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoTransferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The file was copied"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Copy a file from one path to another."
+      }
+    },
+    "/bridge/IO.createDirAll": {
+      "post": {
+        "description": "Create a directory and any missing parents.",
+        "operationId": "IO.createDirAll",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The directory was created"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Create a directory and any missing parents."
+      }
+    },
+    "/bridge/IO.environment": {
+      "post": {
+        "description": "Detect the host environment the filesystem bridge is running in.",
+        "operationId": "IO.environment",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The detected host environment name"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Detect the host environment the filesystem bridge is running in."
+      }
+    },
+    "/bridge/IO.exists": {
+      "post": {
+        "description": "Whether a path exists.",
+        "operationId": "IO.exists",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            },
+            "description": "Whether the path exists"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Whether a path exists."
+      }
+    },
+    "/bridge/IO.fileSize": {
+      "post": {
+        "description": "Return the size of a file in bytes.",
+        "operationId": "IO.fileSize",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The file size in bytes"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Return the size of a file in bytes."
+      }
+    },
+    "/bridge/IO.installGlobalHost": {
+      "post": {
+        "description": "Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.",
+        "operationId": "IO.installGlobalHost",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The detected host environment name"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment."
+      }
+    },
+    "/bridge/IO.isDir": {
+      "post": {
+        "description": "Whether a path is a directory.",
+        "operationId": "IO.isDir",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            },
+            "description": "Whether the path is a directory"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Whether a path is a directory."
+      }
+    },
+    "/bridge/IO.isFile": {
+      "post": {
+        "description": "Whether a path is a regular file.",
+        "operationId": "IO.isFile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/BoolResult"
+                }
+              }
+            },
+            "description": "Whether the path is a file"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Whether a path is a regular file."
+      }
+    },
+    "/bridge/IO.list": {
+      "post": {
+        "description": "List a directory's entry names, sorted.",
+        "operationId": "IO.list",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoListResult"
+                }
+              }
+            },
+            "description": "The sorted directory entry names"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "List a directory's entry names, sorted."
+      }
+    },
+    "/bridge/IO.read": {
+      "post": {
+        "description": "Read a file into a byte array.",
+        "operationId": "IO.read",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoReadResult"
+                }
+              }
+            },
+            "description": "The file's bytes"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Read a file into a byte array."
+      }
+    },
+    "/bridge/IO.readString": {
+      "post": {
+        "description": "Read a file into a UTF-8 string.",
+        "operationId": "IO.readString",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/StringResult"
+                }
+              }
+            },
+            "description": "The file's UTF-8 text"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Read a file into a UTF-8 string."
+      }
+    },
+    "/bridge/IO.removeDirAll": {
+      "post": {
+        "description": "Remove a directory and everything inside it.",
+        "operationId": "IO.removeDirAll",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The directory was removed"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Remove a directory and everything inside it."
+      }
+    },
+    "/bridge/IO.removeFile": {
+      "post": {
+        "description": "Remove a file.",
+        "operationId": "IO.removeFile",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/PathRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The file was removed"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Remove a file."
+      }
+    },
+    "/bridge/IO.rename": {
+      "post": {
+        "description": "Rename or move a file from one path to another.",
+        "operationId": "IO.rename",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoTransferRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The file was renamed"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Rename or move a file from one path to another."
+      }
+    },
+    "/bridge/IO.write": {
+      "post": {
+        "description": "Write bytes to a file and return the written content and resolved path.",
+        "operationId": "IO.write",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoWriteResult"
+                }
+              }
+            },
+            "description": "The written bytes and resolved file path"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Write bytes to a file and return the written content and resolved path."
+      }
+    },
+    "/bridge/IO.writeString": {
+      "post": {
+        "description": "Write a UTF-8 string to a file and return the written content and resolved path.",
+        "operationId": "IO.writeString",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/IoWriteTextRequest"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/IoWriteTextResult"
+                }
+              }
+            },
+            "description": "The written text and resolved file path"
+          }
+        },
+        "tags": [
+          "IO"
+        ],
+        "summary": "Write a UTF-8 string to a file and return the written content and resolved path."
+      }
+    },
     "/bridge/Image.info": {
       "post": {
         "description": "Read an image's dimensions and format metadata from a file path.",
@@ -23894,6 +24520,29 @@
         ],
         "x-osbtk-runtime": true,
         "summary": "Return all control points from the loaded beatmap."
+      }
+    },
+    "/runtime/Generator.createAudio": {
+      "post": {
+        "description": "Create an audio client bound to this generator's runtime.",
+        "operationId": "Generator.createAudio",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/OkResult"
+                }
+              }
+            },
+            "description": "The audio client is ready"
+          }
+        },
+        "tags": [
+          "Generator"
+        ],
+        "x-osbtk-runtime": true,
+        "summary": "Create an audio client bound to this generator's runtime."
       }
     },
     "/runtime/Generator.createCamera": {

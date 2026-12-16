@@ -11,13 +11,14 @@ use osb_api::{
     DifficultyRangeRequest, EasingResult, EllipseRequest, EncodeVideoRequest, ExportOsbRequest,
     ExportOsuRequest, ExportOsuResult, ExportStoryboardRequest, ExtractAudioRequest,
     ExtractFramesRequest, FftResult, FitRequest, FitResult, GetOriginVectorRequest,
-    HitObjectsResult, ImageProcessRequest, InScreenBoundsRequest, LineIntersectRequest,
-    OptimizeOptions, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats, OptimizeRequest,
-    OptimizeResult, OptimizeStoryboardRequest, OptionalControlPointResult, OptionalPointResult,
-    OszExportRequest, OszImportRequest, ParseOsbResult, PathRequest, PointListResult,
-    RenderShapesRequest, ScalarResult, SimplifyRequest, StoryboardVideoRequest, StringResult,
-    StrokeRequest, TimingPointsResult, TimingTick, TimingTickRequest, TimingTicksResult,
-    VersionResult,
+    HitObjectsResult, ImageProcessRequest, InScreenBoundsRequest, IoListResult, IoReadResult,
+    IoTransferRequest, IoWriteRequest, IoWriteResult, IoWriteTextRequest, IoWriteTextResult,
+    LineIntersectRequest, OptimizeOptions, OptimizeOsuRequest, OptimizeOsuResult, OptimizeOsuStats,
+    OptimizeRequest, OptimizeResult, OptimizeStoryboardRequest, OptionalControlPointResult,
+    OptionalPointResult, OszExportRequest, OszImportRequest, ParseOsbResult, PathRequest,
+    PointListResult, RenderShapesRequest, ScalarResult, SimplifyRequest, StoryboardVideoRequest,
+    StringResult, StrokeRequest, TimingPointsResult, TimingTick, TimingTickRequest,
+    TimingTicksResult, VersionResult,
 };
 use osb_core::curve::{Curve, Vec2};
 use osb_runtime::audio::AudioBuffer;
@@ -113,6 +114,7 @@ pub fn exec(request: &str) -> String {
         "Text.layout" => crate::object3d_ops::text_layout(&value),
         "Text.plane" => crate::object3d_ops::text_plane(&value),
         "Generator.createScene" => crate::scene_ops::generator_create_scene(&value),
+        "Generator.createAudio" => to_json(&OkResult { ok: true }),
         "Generator.createWorld" => crate::world_ops::world_create(&value),
         "Generator.world" => crate::world_ops::generator_world_stateless(&value),
         "Generator.scenes" => crate::world_ops::generator_scenes_stateless(&value),
@@ -140,6 +142,22 @@ pub fn exec(request: &str) -> String {
         "Parsing.importOsz" => import_osz_op(&value),
         "Parsing.exportOsz" => export_osz_op(&value),
         "Audio.fft" => fft_op(&value),
+        "IO.environment" => io_environment_op(),
+        "IO.installGlobalHost" => io_install_global_host_op(),
+        "IO.read" => io_read_op(&value),
+        "IO.readString" => io_read_string_op(&value),
+        "IO.write" => io_write_op(&value),
+        "IO.writeString" => io_write_string_op(&value),
+        "IO.exists" => io_exists_op(&value),
+        "IO.isFile" => io_is_file_op(&value),
+        "IO.isDir" => io_is_dir_op(&value),
+        "IO.fileSize" => io_file_size_op(&value),
+        "IO.list" => io_list_op(&value),
+        "IO.createDirAll" => io_create_dir_all_op(&value),
+        "IO.copy" => io_copy_op(&value),
+        "IO.rename" => io_rename_op(&value),
+        "IO.removeFile" => io_remove_file_op(&value),
+        "IO.removeDirAll" => io_remove_dir_all_op(&value),
         "Core.applyEasing" => crate::json::apply_easing(&value),
         "Core.easingValue" => easing_value(&value),
         "Core.math" => crate::math_ops::math_op(&value),
@@ -271,6 +289,183 @@ fn export_osz_op(value: &Value) -> String {
     match osb_runtime::mapset::export_osz(&request.output, &request.files) {
         Ok(manifest) => to_json(&manifest),
         Err(error) => error_json(&error),
+    }
+}
+
+fn io_path_request(value: &Value) -> Result<PathRequest, String> {
+    parse_request(value)
+}
+
+fn io_environment_op() -> String {
+    to_json(&StringResult {
+        value: osb_core::io_wasm::environment().as_str().to_string(),
+    })
+}
+
+fn io_install_global_host_op() -> String {
+    to_json(&StringResult {
+        value: osb_core::io_wasm::install_from_global()
+            .as_str()
+            .to_string(),
+    })
+}
+
+fn io_read_op(value: &Value) -> String {
+    let request = match io_path_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::read(&request.path) {
+        Ok(content) => to_json(&IoReadResult { content }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn io_read_string_op(value: &Value) -> String {
+    let request = match io_path_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::read_string(&request.path) {
+        Ok(value) => to_json(&StringResult { value }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn io_write_op(value: &Value) -> String {
+    let request: IoWriteRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::write(&request.path, &request.content) {
+        Ok(()) => to_json(&IoWriteResult {
+            content: request.content,
+            filepath: osb_core::io_wasm::output_path(&request.path),
+        }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn io_write_string_op(value: &Value) -> String {
+    let request: IoWriteTextRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::write_string(&request.path, &request.content) {
+        Ok(()) => to_json(&IoWriteTextResult {
+            content: request.content,
+            filepath: osb_core::io_wasm::output_path(&request.path),
+        }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn io_exists_op(value: &Value) -> String {
+    let request = match io_path_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&BoolResult {
+        value: osb_core::io_wasm::exists(&request.path),
+    })
+}
+
+fn io_is_file_op(value: &Value) -> String {
+    let request = match io_path_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&BoolResult {
+        value: osb_core::io_wasm::is_file(&request.path),
+    })
+}
+
+fn io_is_dir_op(value: &Value) -> String {
+    let request = match io_path_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    to_json(&BoolResult {
+        value: osb_core::io_wasm::is_dir(&request.path),
+    })
+}
+
+fn io_file_size_op(value: &Value) -> String {
+    let request = match io_path_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::file_size(&request.path) {
+        Ok(value) => to_json(&ScalarResult {
+            value: value as f64,
+        }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn io_list_op(value: &Value) -> String {
+    let request = match io_path_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::list(&request.path) {
+        Ok(entries) => to_json(&IoListResult { entries }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn io_create_dir_all_op(value: &Value) -> String {
+    let request = match io_path_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::create_dir_all(&request.path) {
+        Ok(()) => to_json(&OkResult { ok: true }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn io_copy_op(value: &Value) -> String {
+    let request: IoTransferRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::copy(&request.from, &request.to) {
+        Ok(()) => to_json(&OkResult { ok: true }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn io_rename_op(value: &Value) -> String {
+    let request: IoTransferRequest = match parse_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::rename(&request.from, &request.to) {
+        Ok(()) => to_json(&OkResult { ok: true }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn io_remove_file_op(value: &Value) -> String {
+    let request = match io_path_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::remove_file(&request.path) {
+        Ok(()) => to_json(&OkResult { ok: true }),
+        Err(error) => error_json(&error.to_string()),
+    }
+}
+
+fn io_remove_dir_all_op(value: &Value) -> String {
+    let request = match io_path_request(value) {
+        Ok(request) => request,
+        Err(error) => return error_json(&error),
+    };
+    match osb_core::io_wasm::remove_dir_all(&request.path) {
+        Ok(()) => to_json(&OkResult { ok: true }),
+        Err(error) => error_json(&error.to_string()),
     }
 }
 
@@ -1801,5 +1996,57 @@ mod tests {
         let osb = value["osb"].as_str().unwrap();
         assert!(osb.contains("10.26,40.74"), "{osb}");
         assert!(osb.contains("M,0,0,100,10.55,20.45,30.25,40.75"), "{osb}");
+    }
+
+    #[test]
+    fn io_write_operations_return_content_and_filepath() {
+        let root = osb_core::io::temp_dir().join(format!("osbtk-io-exec-{}", std::process::id()));
+        let file = root.join("a.txt");
+        let filepath = file.to_string_lossy().to_string();
+        let root_path = root.to_string_lossy().to_string();
+        let created: Value = serde_json::from_str(&exec(
+            &serde_json::json!({ "op": "IO.createDirAll", "path": root_path }).to_string(),
+        ))
+        .unwrap();
+        assert_eq!(created["ok"], true);
+
+        let written: Value = serde_json::from_str(&exec(
+            &serde_json::json!({
+                "op": "IO.writeString",
+                "path": filepath,
+                "content": "hello"
+            })
+            .to_string(),
+        ))
+        .unwrap();
+        assert_eq!(written["content"], "hello");
+        assert_eq!(written["filepath"], filepath);
+
+        let bytes: Value = serde_json::from_str(&exec(
+            &serde_json::json!({
+                "op": "IO.write",
+                "path": format!("{filepath}.bin"),
+                "content": [1, 2, 3]
+            })
+            .to_string(),
+        ))
+        .unwrap();
+        assert_eq!(bytes["content"], serde_json::json!([1, 2, 3]));
+        assert_eq!(bytes["filepath"], format!("{filepath}.bin"));
+
+        let read: Value = serde_json::from_str(&exec(
+            &serde_json::json!({ "op": "IO.readString", "path": filepath }).to_string(),
+        ))
+        .unwrap();
+        assert_eq!(read["value"], "hello");
+
+        let listed: Value = serde_json::from_str(&exec(
+            &serde_json::json!({ "op": "IO.list", "path": root_path }).to_string(),
+        ))
+        .unwrap();
+        assert_eq!(listed["entries"], serde_json::json!(["a.txt", "a.txt.bin"]));
+
+        let _ =
+            exec(&serde_json::json!({ "op": "IO.removeDirAll", "path": root_path }).to_string());
     }
 }

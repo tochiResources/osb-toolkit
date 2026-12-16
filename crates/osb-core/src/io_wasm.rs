@@ -71,6 +71,15 @@ pub fn environment() -> Environment {
             .map(|value| !value.is_undefined() && !value.is_null())
             .unwrap_or(false)
     };
+    if let Ok(installed) = Reflect::get(&global, &JsValue::from_str("__osbtk_io_environment")) {
+        match installed.as_string().as_deref() {
+            Some("node") => return Environment::Node,
+            Some("bun") => return Environment::Bun,
+            Some("deno") => return Environment::Deno,
+            Some("browser") => return Environment::Browser,
+            _ => {}
+        }
+    }
     if has("Deno") {
         return Environment::Deno;
     }
@@ -344,6 +353,21 @@ pub fn temp_dir() -> Result<PathBuf> {
     }
 }
 
+/// Resolves the path returned for a written/exported file. In a browser the
+/// virtual filesystem has no meaningful directory prefix for consumers, so only
+/// the file's base name is returned; other environments return the path as-is.
+pub fn output_path(path: impl AsRef<Path>) -> String {
+    let path = path.as_ref();
+    let display = path.to_string_lossy().into_owned();
+    #[cfg(target_arch = "wasm32")]
+    {
+        if environment() == Environment::Browser {
+            return crate::io::file_name(path).unwrap_or(display);
+        }
+    }
+    display
+}
+
 /// Installs the host bridge from `globalThis.__osbtk_io` when the embedder
 /// provides one, returning the detected environment.
 #[cfg(not(target_arch = "wasm32"))]
@@ -486,6 +510,11 @@ mod tests {
         assert_eq!(environment(), Environment::Native);
         assert!(environment().has_filesystem());
         assert_eq!(environment().as_str(), "native");
+    }
+
+    #[test]
+    fn native_output_path_is_unchanged() {
+        assert_eq!(output_path("a/b/c.txt"), "a/b/c.txt");
     }
 
     #[test]

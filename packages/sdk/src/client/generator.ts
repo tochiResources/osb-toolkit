@@ -76,12 +76,20 @@ export async function createStoryboard<T>(
 export abstract class EffectGenerator implements Disposable {
   private readonly client: GeneratorClient;
 
+  /** Creates a generator for a storyboard with the default 640x480 resolution. */
+  constructor();
   /** Creates a generator for a storyboard of the given resolution. */
-  constructor(widthOrConfiguration: number | Configuration = 640, height = 480) {
-    this.client =
-      typeof widthOrConfiguration === 'number'
-        ? new GeneratorClient(widthOrConfiguration, height)
-        : new GeneratorClient(widthOrConfiguration);
+  constructor(width: number, height?: number);
+  /** Creates a generator using the given client configuration. */
+  constructor(configuration: Configuration);
+  /** Creates a generator for a storyboard. */
+  constructor(...args: [] | [width: number, height?: number] | [configuration: Configuration]) {
+    const first = args[0];
+    if (first === undefined || typeof first === 'number') {
+      this.client = new GeneratorClient(first ?? 640, typeof first === 'number' ? args[1] : 480);
+    } else {
+      this.client = new GeneratorClient(first);
+    }
   }
 
   /** Resolves or creates a layer by name. */

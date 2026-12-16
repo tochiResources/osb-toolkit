@@ -1,4 +1,13 @@
-import { cpSync, mkdtempSync, readdirSync, rmSync, statSync } from 'node:fs';
+import {
+  cpSync,
+  existsSync,
+  mkdtempSync,
+  readdirSync,
+  readFileSync,
+  rmSync,
+  statSync,
+  writeFileSync,
+} from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -37,7 +46,14 @@ export function generateJava(): void {
         cpSync(from, to, { force: true });
       }
     }
-    protectJavaTransport(join(targets.java, 'moe', 'tochi', 'osbtk', 'api'));
+    const apiDir = join(targets.java, 'moe', 'tochi', 'osbtk', 'api');
+    const ioApi = join(apiDir, 'IoAPI.java');
+    if (existsSync(ioApi)) {
+      const text = readFileSync(ioApi, 'utf8').replaceAll('IoAPI', 'IOAPI');
+      rmSync(ioApi, { force: true });
+      writeFileSync(join(apiDir, 'IOAPI.java'), text, 'utf8');
+    }
+    protectJavaTransport(apiDir);
     addCubicBezierConstructors(join(targets.java, 'moe', 'tochi', 'osbtk', 'model'));
     emitJavaClient();
     console.log(`openapi: generated Java SDK into ${targets.java}`);

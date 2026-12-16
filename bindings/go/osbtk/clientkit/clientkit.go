@@ -40,8 +40,6 @@ type Client struct {
 	// Timeline is the Timeline OsbClient.
 	Timeline *core.Timeline
 
-	// Audio is the Audio OsbClient.
-	Audio *osbClientRuntime.Audio
 	// Beatmap is the Beatmap OsbClient.
 	Beatmap *osbClientRuntime.Beatmap
 	// Camera2d is the Camera2d OsbClient.
@@ -85,6 +83,8 @@ type Client struct {
 
 	// Diagnostics is the Diagnostics OsbClient.
 	Diagnostics *libraries.Diagnostics
+	// IO is the IO OsbClient.
+	IO *libraries.IO
 	// Image is the Image OsbClient.
 	Image *libraries.Image
 	// ImageGen is the ImageGen OsbClient.
@@ -120,7 +120,6 @@ func New() (*Client, error) {
 		Origin:          new(core.Origin),
 		Parsing:         new(core.Parsing),
 		Timeline:        new(core.Timeline),
-		Audio:           generator.CreateAudio(),
 		Beatmap:         new(osbClientRuntime.Beatmap),
 		Camera2d:        new(osbClientRuntime.Camera2d),
 		Camera3d:        new(osbClientRuntime.Camera3d),
@@ -142,6 +141,7 @@ func New() (*Client, error) {
 		Triangle3d:      new(osbClientRuntime.Triangle3d),
 		World:           new(osbClientRuntime.World),
 		Diagnostics:     new(libraries.Diagnostics),
+		IO:              new(libraries.IO),
 		Image:           new(libraries.Image),
 		ImageGen:        new(libraries.ImageGen),
 		Loop:            new(libraries.Loop),

@@ -3083,6 +3083,63 @@ export function isInScreenBoundsOptions(value: unknown): value is InScreenBounds
 }
 
 /**
+ * A request to copy or rename a path.
+ */
+export interface IoTransferOptions {
+    /**
+     * The source path.
+     */
+    from: string;
+    /**
+     * The destination path.
+     */
+    to: string;
+}
+
+/** Type guard for {@link IoTransferOptions}. */
+export function isIoTransferOptions(value: unknown): value is IoTransferOptions {
+    return typeof value === 'object' && value !== null && ('from' in value && 'to' in value);
+}
+
+/**
+ * A request to write raw bytes to a file.
+ */
+export interface IoWriteOptions {
+    /**
+     * The bytes to write.
+     */
+    content: number[];
+    /**
+     * The destination file path.
+     */
+    path: string;
+}
+
+/** Type guard for {@link IoWriteOptions}. */
+export function isIoWriteOptions(value: unknown): value is IoWriteOptions {
+    return typeof value === 'object' && value !== null && ('content' in value && 'path' in value);
+}
+
+/**
+ * A request to write UTF-8 text to a file.
+ */
+export interface IoWriteTextOptions {
+    /**
+     * The UTF-8 text to write.
+     */
+    content: string;
+    /**
+     * The destination file path.
+     */
+    path: string;
+}
+
+/** Type guard for {@link IoWriteTextOptions}. */
+export function isIoWriteTextOptions(value: unknown): value is IoWriteTextOptions {
+    return typeof value === 'object' && value !== null && ('content' in value && 'path' in value);
+}
+
+/**
  * Snap keyframe times to a beat grid with optional offset and subdivision.
  */
 export interface KeyframeAlignKeyframesOptions {

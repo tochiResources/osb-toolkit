@@ -1,0 +1,273 @@
+"""The Python SDK: generated OpenAPI models and clients driven through the native
+bridge transport, with the shared golden corpus for parity."""
+
+from __future__ import annotations
+
+import asyncio
+import json
+import math
+import unittest
+from pathlib import Path
+from typing import Any
+
+from osbtk import (
+    Disposable,
+    EffectGenerator,
+    Generator,
+    StoryboardOptions,
+    create_storyboard,
+    osb,
+)
+from osbtk.api.easing_api import EasingAPI
+from osbtk.client import (
+    Animation as OsbClientAnimation,
+    Easing as OsbClientEasing,
+    Layer as OsbClientLayer,
+    Sample as OsbClientSample,
+    Sprite as OsbClientSprite,
+)
+from osbtk.client.options import (
+    CommandOptions,
+    CreateAnimationOptions,
+    CreateSampleOptions,
+    CreateSpriteOptions,
+    EasingStretchEasingOptions,
+    GeneratorSpriteCreateOptions,
+    SpriteTimeOptions,
+    to_kwargs,
+)
+from osbtk.libraries._client import STATELESS
+from osbtk.exceptions import ApiException
+from osbtk.models import (
+    Camera3d,
+    CommandRequest,
+    CreateSpriteRequest,
+    CurveKind,
+    CurveSpec,
+    Easing,
+    Keyframe3,
+    Node2d,
+    OptimizeOptions,
+    OsbLoopType,
+    OsbOrigin,
+    RgbaColor,
+    Scene2d,
+    Scene3d,
+    SceneKind,
+    Sprite2d,
+    Shape,
+    ShapeKind,
+    SpriteTimeRequest,
+    Vector2,
+)
+
+OSU = (
+    "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"
+    "[TimingPoints]\n0,500,4,2,1,100,1,0\n"
+    "[HitObjects]\n256,192,1000,1,0\n"
+)
+
+
+
+class SdkTestsLibraries(unittest.TestCase):
+    def test_bakes_a_typed_3d_scene_with_a_2d_subtree(self) -> None:
+        leaf = osb.generator.create_sprite(
+            GeneratorSpriteCreateOptions(
+                dimension=SceneKind.SCENE2D,
+                texturePath="sb/2d.png",
+                origin=OsbOrigin.CENTRE,
+            )
+        ).node2d
+        subtree = osb.scene2d.add_child(leaf, Scene2d(root=osb.scene2d.create_node(None, "root")))
+        node = osb.generator.create_sprite(
+            GeneratorSpriteCreateOptions(
+                dimension=SceneKind.SCENE3D,
+                texturePath="sb/3d.png",
+            )
+        ).node3d
+        node.scene2d = subtree
+        scene = osb.scene3d.add_child(node, Scene3d(nodes=[]))
+        self.assertIsNotNone(osb.scene3d.time_range(scene))
+        baked = osb.scene3d.generate(
+            Scene3d(
+                nodes=scene.nodes,
+                camera=Camera3d(
+                    position=[Keyframe3(time=0.0, value=[0.0, 0.0, 5.0])]
+                ),
+            )
+        )
+        paths = {sprite.sprite_path for sprite in baked.sprites}
+        self.assertIn("sb/3d.png", paths)
+        self.assertIn("sb/2d.png", paths)
+
+    def test_drives_the_curve_library(self) -> None:
+        curve = CurveSpec(
+            kind=CurveKind("Linear"),
+            points=[Vector2(x=0.0, y=0.0), Vector2(x=100.0, y=0.0)],
+        )
+        self.assertAlmostEqual(osb.curve.length(curve), 100.0, places=6)
+        self.assertAlmostEqual(osb.curve.point(curve, 0.5).x, 50.0, places=6)
+        self.assertEqual(len(osb.curve.sample(3, curve).points), 3)
+        self.assertAlmostEqual(osb.curve.bounding_box(curve).max.x, 100.0, places=6)
+        simplified = osb.parsing.simplify(
+            [
+                Vector2(x=0.0, y=0.0),
+                Vector2(x=1.0, y=0.05),
+                Vector2(x=2.0, y=0.0),
+                Vector2(x=3.0, y=0.0),
+            ],
+            0.1,
+        )
+        self.assertEqual(len(simplified.points), 2)
+        self.assertAlmostEqual(osb.curve.normal(curve, 0.5).x, 0.0, places=6)
+        self.assertAlmostEqual(osb.curve.curvature(curve, 0.5), 0.0, places=6)
+        self.assertAlmostEqual(
+            osb.curve.distance_to(curve, Vector2(x=50.0, y=10.0)), 10.0, places=6
+        )
+        self.assertEqual(len(osb.curve.offset(curve, 5.0).points), 2)
+        self.assertEqual(len(osb.curve.arc(Vector2(x=0.0, y=0.0), 10.0, 0.0, 180.0, 3).points), 3)
+        self.assertEqual(len(osb.curve.ellipse(Vector2(x=0.0, y=0.0), 4.0, 2.0, 4).points), 4)
+        hit = osb.curve.line_intersect(
+            Vector2(x=0.0, y=0.0),
+            Vector2(x=10.0, y=10.0),
+            Vector2(x=0.0, y=10.0),
+            Vector2(x=10.0, y=0.0),
+        )
+        self.assertIsNotNone(hit)
+        self.assertAlmostEqual(hit.x, 5.0, places=6)
+
+    def test_diagnoses_storyboards_and_mapsets(self) -> None:
+        report = osb.diagnostics.diagnose_osu(
+            "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"
+        )
+        self.assertGreaterEqual(report.error_count, 1)
+        osb_report = osb.diagnostics.diagnose_osb(
+            '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n F,0,0,100,0,1\n'
+        )
+        self.assertEqual(osb_report.diagnostics, [])
+
+    def test_optimizes_storyboards(self) -> None:
+        result = osb.optimize.optimize_osb(
+            OptimizeOptions(deduplicate=True),
+            '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n'
+            " F,0,0,100,0,1\n F,0,0,100,0,1\n",
+        )
+        self.assertEqual(result.stats.deduplicated, 1)
+        self.assertIn("Sprite", result.osb)
+
+    def test_surfaces_image_errors(self) -> None:
+        with self.assertRaises(ApiException):
+            osb.image.info("does-not-exist.png")
+
+    def test_surfaces_media_errors(self) -> None:
+        with self.assertRaises(ApiException):
+            osb.media.info("does-not-exist.mp4")
+
+    def test_runs_a_generator_backed_effect(self) -> None:
+        class Pulse(EffectGenerator):
+            def generate(self) -> None:
+                self.create_sprite("Foreground", "sb/dot.png", "Centre")
+
+        effect = Pulse()
+        try:
+            effect.generate()
+            self.assertEqual(effect.sprite_count(), 1)
+        finally:
+            effect.close()
+
+    def test_authors_a_sprite_through_the_facade(self) -> None:
+        captured = []
+
+        class Effect(EffectGenerator):
+            def generate(self) -> None:
+                layer = self.get_layer("Foreground")
+                sprite = layer.create_sprite("sb/dot.png", "Centre")
+                sprite.move("None", 0, 1000, {"x": 0.0, "y": 0.0}, {"x": 100.0, "y": 0.0})
+                sprite.start_loop_group(1000, 2)
+                sprite.fade(0, 100, 0.0, 1.0)
+                sprite.fade(150, 1.0)
+                sprite.end_group()
+                captured.append((sprite.state_at(500).position.x, self.sprite_count()))
+
+        effect = Effect()
+        try:
+            effect.generate()
+        finally:
+            effect.close()
+        self.assertAlmostEqual(captured[0][0], 50.0, places=4)
+        self.assertEqual(captured[0][1], 1)
+
+    def test_animates_and_samples_a_sprite_anchor(self) -> None:
+        captured = []
+
+        class Effect(EffectGenerator):
+            def generate(self) -> None:
+                layer = self.get_layer("Foreground")
+                sprite = layer.create_sprite("sb/dot.png", "Centre")
+                sprite.anchor("None", 0, 1000, {"x": 0.0, "y": 0.0}, {"x": 100.0, "y": 50.0})
+                captured.append(sprite.state_at(500).anchor)
+
+        effect = Effect()
+        try:
+            effect.generate()
+        finally:
+            effect.close()
+        self.assertAlmostEqual(captured[0].x, 50.0, places=4)
+        self.assertAlmostEqual(captured[0].y, 25.0, places=4)
+
+    def test_reads_back_the_built_storyboard(self) -> None:
+        captured = []
+
+        class Effect(EffectGenerator):
+            def generate(self) -> None:
+                layer = self.get_layer("Foreground")
+                sprite = layer.create_sprite("sb/dot.png", "Centre")
+                sprite.fade(0, 1000, 0.0, 1.0)
+                storyboard = self.storyboard()
+                foreground = next(
+                    entry for entry in storyboard.layers if entry.identifier == "Foreground"
+                )
+                captured.append(
+                    (
+                        foreground.sprites[0].texture_path,
+                        foreground.sprites[0].commands[0].kind,
+                    )
+                )
+
+        effect = Effect()
+        try:
+            effect.generate()
+        finally:
+            effect.close()
+        self.assertEqual(captured[0][0], "sb/dot.png")
+        self.assertEqual(captured[0][1], "fade")
+
+    def test_nests_groups_through_the_facade(self) -> None:
+        captured = []
+
+        class Effect(EffectGenerator):
+            def generate(self) -> None:
+                group = self.get_layer("Group")
+                group.create_sprite("sb/group.png", "Centre")
+                child = group.create_group()
+                child.create_sprite("sb/child.png", "Centre")
+                child.reverse_depth(True)
+                child.add_index(3)
+                child.add_index(-1)
+                indexes = child.indexes()
+                captured.append((indexes.highest, indexes.lowest, self.sprite_count()))
+                child.discard()
+                captured.append(self.sprite_count())
+
+        effect = Effect()
+        try:
+            effect.generate()
+        finally:
+            effect.close()
+        self.assertEqual(captured[0], (3.0, -1.0, 2))
+        self.assertEqual(captured[1], 1)
+
+
+
+if __name__ == "__main__":
+    unittest.main()

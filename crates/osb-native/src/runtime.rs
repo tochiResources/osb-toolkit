@@ -196,6 +196,7 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
             runtime.begin_transaction();
             to_json(&OkResult { ok: true })
         }
+        "Generator.createAudio" => to_json(&OkResult { ok: true }),
         "Generator.commitTransaction" => to_json(&BoolResult {
             value: runtime.commit_transaction(),
         }),

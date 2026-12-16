@@ -28,15 +28,16 @@ def main() -> None:
     write_wav(wav_path)
 
     try:
+        audio = osb.generator.create_audio()
         audio_fft = attempt(
             "Audio.fft",
-            lambda: osb.audio.fft(
+            lambda: audio.fft(
                 FftOptions(path=str(wav_path), magnitudes=4)
             ),
         )
         audio_frequency = attempt(
             "Audio.getFftFrequency",
-            lambda: osb.audio.get_fft_frequency(
+            lambda: audio.get_fft_frequency(
                 FftFrequencyOptions(customFrequency=800)
             ),
         )

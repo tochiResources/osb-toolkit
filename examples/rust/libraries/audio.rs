@@ -19,6 +19,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
     let summary = osb_sdk::osb_client::create_storyboard(|sb| -> Result<serde_json::Value, Box<dyn std::error::Error>> {
         let audio_fft = attempt("Audio.fft", || {
             sb.create_audio()
+                .map_err(|error| error.to_string())?
                 .fft(FftOptions {
                     path: wav_text.clone(),
                     cutoff: None,
@@ -37,6 +38,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
 
         let audio_frequency = attempt("Audio.getFftFrequency", || {
             sb.create_audio()
+                .map_err(|error| error.to_string())?
                 .get_fft_frequency(FftFrequencyOptions {
                     custom_frequency: Some(800.0),
                     path: None,

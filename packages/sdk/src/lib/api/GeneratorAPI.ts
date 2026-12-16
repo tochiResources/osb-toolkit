@@ -1457,6 +1457,45 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
+     * Creates request options for createAudio without sending the request
+     */
+    protected async _createAudioRequestOpts(): Promise<runtime.RequestOpts> {
+        const queryParameters: any = {};
+
+        const headerParameters: runtime.HTTPHeaders = {};
+
+
+        let urlPath = `/runtime/Generator.createAudio`;
+
+        return {
+            path: urlPath,
+            method: 'POST',
+            headers: headerParameters,
+            query: queryParameters,
+        };
+    }
+
+    /**
+     * Create an audio client bound to this generator\'s runtime.
+     * Create an audio client bound to this generator\'s runtime.
+     */
+    protected async _createAudioRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<OkResult>> {
+        const requestOptions = await this._createAudioRequestOpts();
+        const response = await this._request(requestOptions, initOverrides);
+
+        return new runtime.JSONApiResponse(response, (jsonValue) => OkResultFromJSON(jsonValue));
+    }
+
+    /**
+     * Create an audio client bound to this generator\'s runtime.
+     * Create an audio client bound to this generator\'s runtime.
+     */
+    async createAudio(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OkResult> {
+        const response = await this._createAudioRaw(initOverrides);
+        return await response.value();
+    }
+
+    /**
      * Creates request options for createCamera without sending the request
      */
     protected async _createCameraRequestOpts(requestParameters: ApiGeneratorAPICreateCameraRequest): Promise<runtime.RequestOpts> {

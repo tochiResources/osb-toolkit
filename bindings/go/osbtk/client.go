@@ -78,6 +78,8 @@ type ClientAPI struct {
 
 	HelpersAPI *HelpersService
 
+	IOAPI *IOService
+
 	ImageAPI *ImageService
 
 	ImageGenAPI *ImageGenService
@@ -170,6 +172,7 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.GeneratorAPI = (*GeneratorService)(&c.common)
 	c.GroupAPI = (*GroupService)(&c.common)
 	c.HelpersAPI = (*HelpersService)(&c.common)
+	c.IOAPI = (*IOService)(&c.common)
 	c.ImageAPI = (*ImageService)(&c.common)
 	c.ImageGenAPI = (*ImageGenService)(&c.common)
 	c.KeyframeAPI = (*KeyframeService)(&c.common)

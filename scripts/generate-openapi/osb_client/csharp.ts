@@ -415,6 +415,7 @@ function emitCSharp(contract: Contract): void {
       addClientRef('Layer');
       addClientRef('Group');
       addClientRef('Sprite');
+      addClientRef('Audio');
     }
     if (isLayer) {
       addClientRef(tag);
@@ -473,6 +474,8 @@ function emitCSharp(contract: Contract): void {
           text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return CreateGroupClient(handle.Layer);\n    }`;
         } else if (tag === 'Generator' && info.kind === 'groupClient') {
           text = `    public ${result} ${method}(${args})\n    {\n        var handle = ${apiField}.${apiMethod}(${call});\n        return CreateGroupClient(handle.Layer);\n    }`;
+        } else if (tag === 'Generator' && info.kind === 'audioClient') {
+          text = `    public ${result} ${method}(${args})\n    {\n        ${apiField}.${apiMethod}(${call});\n        return CreateAudioClient();\n    }`;
         } else if (
           tag === 'Generator' &&
           (info.kind === 'layerClient' || info.kind === 'spriteClient')
@@ -581,7 +584,8 @@ function emitCSharp(contract: Contract): void {
       baseHooks.push(
         '    /// <summary>Creates the public layer client for a layer handle.</summary>\n    protected abstract LayerClient CreateLayerClient(int handle);',
         '    /// <summary>Creates the public group client for a layer handle.</summary>\n    protected abstract GroupClient CreateGroupClient(int handle);',
-        '    /// <summary>Creates the public sprite client for a layer/sprite handle pair.</summary>\n    protected abstract SpriteClient CreateSpriteClient(int layer, int sprite);'
+        '    /// <summary>Creates the public sprite client for a layer/sprite handle pair.</summary>\n    protected abstract SpriteClient CreateSpriteClient(int layer, int sprite);',
+        '    /// <summary>Creates the public audio client sharing this generator runtime.</summary>\n    protected abstract AudioClient CreateAudioClient();'
       );
     } else if (isLayer) {
       baseHooks.push(
@@ -711,7 +715,7 @@ ${ctorDocs('Creates a new `Generator` client with the given storyboard resolutio
         '    /// <summary>Creates the public layer client for a layer handle.</summary>\n    protected override Layer CreateLayerClient(int handle) => Layer.CreateClient(ClientConfiguration, handle);',
         '    /// <summary>Creates the public group client for a layer handle.</summary>\n    protected override Group CreateGroupClient(int handle) => Group.CreateClient(ClientConfiguration, handle);',
         '    /// <summary>Creates the public sprite client for a layer/sprite handle pair.</summary>\n    protected override Sprite CreateSpriteClient(int layer, int sprite) => Sprite.CreateClient(ClientConfiguration, layer, sprite);',
-        "    /// <summary>Creates an audio client sharing this generator's runtime bridge.</summary>\n    public Audio CreateAudio() => Audio.CreateClient(ClientConfiguration);"
+        '    /// <summary>Creates the public audio client sharing this generator runtime.</summary>\n    protected override Audio CreateAudioClient() => Audio.CreateClient(ClientConfiguration);'
       );
     } else if (isLayer) {
       publicHooks.push(
@@ -790,6 +794,8 @@ function csharpResult(
     case 'groupObject':
     case 'groupClient':
       return clientType('Group');
+    case 'audioClient':
+      return clientType('Audio');
     case 'void':
       return 'void';
     case 'bool':

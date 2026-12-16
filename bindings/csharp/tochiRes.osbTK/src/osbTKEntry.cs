@@ -23,7 +23,4 @@ public static partial class osb
     /// <summary>The generated OsbClient Generator client.</summary>
     public static Client.Runtime.Generator GeneratorClient { get; } =
         new(DefaultConfiguration);
-
-    /// <summary>The audio client bound to the shared stateless generator configuration.</summary>
-    public static Client.Runtime.Audio Audio => GeneratorClient.CreateAudio();
 }

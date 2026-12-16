@@ -354,6 +354,24 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of ControlPointsResult</returns>
         /// <summary>
+        /// Create an audio client bound to this generator&#39;s runtime.
+        /// </summary>
+        /// <remarks>
+        /// Create an audio client bound to this generator&#39;s runtime.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>OkResult</returns>
+        OkResult CreateAudio();
+
+        /// <summary>
+        /// Create an audio client bound to this generator&#39;s runtime.
+        /// </summary>
+        /// <remarks>
+        /// Create an audio client bound to this generator&#39;s runtime.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of OkResult</returns>
+        /// <summary>
         /// Create a 2D or 3D camera reference value for use in a scene.
         /// </summary>
         /// <remarks>
@@ -1760,6 +1778,26 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ControlPointsResult)</returns>
+        /// <summary>
+        /// Create an audio client bound to this generator&#39;s runtime.
+        /// </summary>
+        /// <remarks>
+        /// Create an audio client bound to this generator&#39;s runtime.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        System.Threading.Tasks.Task<OkResult> CreateAudioAsync(System.Threading.CancellationToken cancellationToken = default);
+
+        /// <summary>
+        /// Create an audio client bound to this generator&#39;s runtime.
+        /// </summary>
+        /// <remarks>
+        /// Create an audio client bound to this generator&#39;s runtime.
+        /// </remarks>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
         /// Create a 2D or 3D camera reference value for use in a scene.
         /// </summary>
@@ -4974,6 +5012,107 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ControlPoints", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create an audio client bound to this generator&#39;s runtime. Create an audio client bound to this generator&#39;s runtime.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>OkResult</returns>
+        public OkResult CreateAudio()
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = _CreateAudioWithHttpInfo();
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create an audio client bound to this generator&#39;s runtime. Create an audio client bound to this generator&#39;s runtime.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <returns>ApiResponse of OkResult</returns>
+        protected tochiRes.osbTK.Client.ApiResponse<OkResult> _CreateAudioWithHttpInfo()
+        {
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+            var localVarResponse = this.Client.Post<OkResult>("/runtime/Generator.createAudio", localVarRequestOptions, this.Configuration);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateAudio", localVarResponse);
+                if (_exception != null) throw _exception;
+            }
+
+            return localVarResponse;
+        }
+
+        /// <summary>
+        /// Create an audio client bound to this generator&#39;s runtime. Create an audio client bound to this generator&#39;s runtime.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of OkResult</returns>
+        public async System.Threading.Tasks.Task<OkResult> CreateAudioAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+            tochiRes.osbTK.Client.ApiResponse<OkResult> localVarResponse = await _CreateAudioWithHttpInfoAsync(cancellationToken).ConfigureAwait(false);
+            return localVarResponse.Data;
+        }
+
+        /// <summary>
+        /// Create an audio client bound to this generator&#39;s runtime. Create an audio client bound to this generator&#39;s runtime.
+        /// </summary>
+        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
+        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
+        /// <returns>Task of ApiResponse (OkResult)</returns>
+        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<OkResult>> _CreateAudioWithHttpInfoAsync(System.Threading.CancellationToken cancellationToken = default)
+        {
+
+            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
+
+            string[] _contentTypes = new string[] {
+            };
+
+            // to determine the Accept header
+            string[] _accepts = new string[] {
+                "application/json"
+            };
+
+
+            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
+            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
+
+            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
+            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
+
+
+
+            // make the HTTP request
+
+            var localVarResponse = await this.AsynchronousClient.PostAsync<OkResult>("/runtime/Generator.createAudio", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
+
+            if (this.ExceptionFactory != null)
+            {
+                Exception _exception = this.ExceptionFactory("CreateAudio", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 

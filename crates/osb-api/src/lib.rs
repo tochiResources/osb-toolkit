@@ -11,6 +11,7 @@ pub mod enums;
 pub mod helper;
 pub mod image;
 pub mod image_gen;
+pub mod io;
 pub mod mapset;
 pub mod math;
 pub mod math_ops;
@@ -48,6 +49,10 @@ pub use image::{
 pub use image_gen::{
     AtlasFrame, AtlasRequest, AtlasResult, LineCap, LineJoin, LinearGradient, PatternFill,
     RenderShapesRequest, RgbaColor, Shape, ShapeKind, ShapePatternKind,
+};
+pub use io::{
+    IoListResult, IoReadResult, IoTransferRequest, IoWriteRequest, IoWriteResult,
+    IoWriteTextRequest, IoWriteTextResult,
 };
 pub use mapset::{
     Beatmap, BeatmapBreak, ControlPoint, ExportOsuRequest, ExportOsuResult, HitObject,

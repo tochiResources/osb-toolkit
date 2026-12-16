@@ -82,11 +82,12 @@ public class Generator extends moe.tochi.osbtk.client.base.runtime.Generator imp
     }
 
     /**
-     * Creates an audio client sharing this generator's runtime bridge.
+     * Creates the public audio client sharing this generator runtime.
      *
      * @return the bound audio client
      */
-    public Audio createAudio() {
+    @Override
+    protected Audio createAudioClient() {
         return Audio.createClient(clientConfiguration);
     }
 

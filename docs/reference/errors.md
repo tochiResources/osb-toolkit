@@ -22,7 +22,8 @@ import { ErrorCode, TochiResError } from '@tochii/errors';
 import { ResponseError, osb } from '@tochii/osb-sdk-js';
 
 try {
-  await osb.audio.fft({ path: 'missing.wav' });
+  const audio = await osb.generator.createAudio();
+  await audio.fft({ path: 'missing.wav' });
 } catch (error) {
   if (error instanceof TochiResError) {
     console.error(error.code, error.category, error.message);
@@ -49,7 +50,7 @@ using tochiRes.osbTK;
 
 try
 {
-    osb.Audio.Fft("missing.wav");
+    osb.GeneratorClient.CreateAudio().Fft("missing.wav");
 }
 catch (TochiResException error)
 {

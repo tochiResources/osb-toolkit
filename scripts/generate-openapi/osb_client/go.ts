@@ -178,6 +178,8 @@ function goResult(tag: string, name: string, op: Operation): string {
     case 'groupObject':
     case 'groupClient':
       return '*Group';
+    case 'audioClient':
+      return '*Audio';
     case 'void':
       return '';
     case 'bool':
@@ -496,6 +498,10 @@ function emitGo(contract: Contract): void {
           statements.push(
             `handle, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn newSpriteFromSession(c.session, handle.Layer, handle.Sprite, false), resp, nil`
           );
+        } else if (info.kind === 'audioClient') {
+          statements.push(
+            `_, resp, err := ${call}\n\tif err != nil {\n\t\treturn nil, resp, err\n\t}\n\treturn newAudioFromSession(c.session, false), resp, nil`
+          );
         } else if (info.kind === 'void') {
           statements.push(`_, resp, err := ${call}\n\treturn resp, err`);
         } else if (info.kind === 'raw') {
@@ -566,7 +572,7 @@ function emitGo(contract: Contract): void {
     if (!isRuntime) {
       baseText = `package ${section}\n\nimport (\n\t"context"\n\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n' : ''}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n// ${baseName} is the stateless generated base client for ${className}.\ntype ${baseName} struct{}\n\n// api returns the generated ${tag} service bound to the shared stateless native bridge.\nfunc (c ${baseName}) api() *osbtk.${tag}Service {\n\treturn osbtk.StatelessAPI().${tag}API\n}\n\n${methods}\n`;
     } else {
-      baseText = `package ${section}\n\nimport (\n\t"context"\n${tag === 'Generator' ? '\t"fmt"\n' : ''}\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n' : ''}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n// ${baseName} is the abstract generated base client for ${className}.\ntype ${baseName} struct {\n${baseFields}\n\tsession     *osbtk.ClientSession\n\townsSession bool\n\tclosed      bool\n}\n\nfunc new${className}Base(${baseCtorParams}) *${baseName} {\n\treturn &${baseName}{${baseInit}}\n}\n\n// Close releases this client's native bridge if it owns one.\nfunc (c *${baseName}) Close() {\n\tif c.closed {\n\t\treturn\n\t}\n\tc.closed = true\n\tif c.ownsSession && c.session != nil {\n\t\tc.session.Close()\n\t}\n}\n\n// Closed reports whether this client has been closed.\nfunc (c *${baseName}) Closed() bool {\n\tif c.closed {\n\t\treturn true\n\t}\n\treturn c.session != nil && c.session.Closed()\n}\n\n${tag === 'Generator' ? `// Sprite creates a Sprite client bound to a layer/sprite handle pair on this runtime.\nfunc (c *${baseName}) Sprite(layer, sprite int32) *Sprite {\n\treturn newSpriteFromSession(c.session, layer, sprite, false)\n}\n\n// CreateAudio creates an audio client sharing this generator's runtime bridge.\nfunc (c *${baseName}) CreateAudio() *Audio {\n\treturn newAudioFromSession(c.session, false)\n}\n\n` : ''}${accessors}${methods}\n`;
+      baseText = `package ${section}\n\nimport (\n\t"context"\n${tag === 'Generator' ? '\t"fmt"\n' : ''}\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n' : ''}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n// ${baseName} is the abstract generated base client for ${className}.\ntype ${baseName} struct {\n${baseFields}\n\tsession     *osbtk.ClientSession\n\townsSession bool\n\tclosed      bool\n}\n\nfunc new${className}Base(${baseCtorParams}) *${baseName} {\n\treturn &${baseName}{${baseInit}}\n}\n\n// Close releases this client's native bridge if it owns one.\nfunc (c *${baseName}) Close() {\n\tif c.closed {\n\t\treturn\n\t}\n\tc.closed = true\n\tif c.ownsSession && c.session != nil {\n\t\tc.session.Close()\n\t}\n}\n\n// Closed reports whether this client has been closed.\nfunc (c *${baseName}) Closed() bool {\n\tif c.closed {\n\t\treturn true\n\t}\n\treturn c.session != nil && c.session.Closed()\n}\n\n${tag === 'Generator' ? `// Sprite creates a Sprite client bound to a layer/sprite handle pair on this runtime.\nfunc (c *${baseName}) Sprite(layer, sprite int32) *Sprite {\n\treturn newSpriteFromSession(c.session, layer, sprite, false)\n}\n\n` : ''}${accessors}${methods}\n`;
     }
     writeFileSync(join(outDir, `base_${snake(className)}.go`), baseText, 'utf8');
 
@@ -614,7 +620,6 @@ function emitGo(contract: Contract): void {
 }
 
 const clientkitRuntime = new Set([
-  'Audio',
   'Generator',
   'Group',
   'Helpers',
@@ -656,9 +661,7 @@ function emitGoClientkit(contract: Contract): void {
   const tags = [...contract.operations.keys()].sort();
   const runtimeBound = runtimeTags(contract);
   const runtime = tags.filter(
-    tag =>
-      clientkitRuntime.has(tag) &&
-      (!runtimeBound.has(tag) || tag === 'Generator' || tag === 'Audio')
+    tag => clientkitRuntime.has(tag) && (!runtimeBound.has(tag) || tag === 'Generator')
   );
   const coreTags = tags.filter(tag => clientkitCore.has(tag));
   const coreExtra = coreTags.filter(tag => tag !== 'Core');
@@ -667,6 +670,7 @@ function emitGoClientkit(contract: Contract): void {
     tag =>
       !coreTags.includes(tag) &&
       !clientkitRuntime.has(tag) &&
+      tag !== 'Audio' &&
       tag !== 'Layer' &&
       tag !== 'Group' &&
       tag !== 'Sprite'
@@ -700,8 +704,6 @@ function emitGoClientkit(contract: Contract): void {
   for (const tag of runtime) {
     if (tag === 'Generator') {
       inits.push('\t\tGenerator: generator,');
-    } else if (tag === 'Audio') {
-      inits.push('\t\tAudio: generator.CreateAudio(),');
     } else {
       inits.push(`\t\t${tag}: new(osbClientRuntime.${clientName(tag)}),`);
     }

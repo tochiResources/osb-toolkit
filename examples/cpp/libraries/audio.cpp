@@ -28,7 +28,7 @@ int main() {
                 lib, [&](osbtk::osb_client::Generator& sb) {
                     osbtk::osb_client::FftFrequencyOptions options;
                     options.custom_frequency = 800.0;
-                    return sb.audio().get_fft_frequency(options);
+                    return sb.create_audio().get_fft_frequency(options);
                 });
         });
         if (audio_frequency.ok) {

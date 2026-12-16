@@ -44,11 +44,6 @@ func (c *generatorBase) Sprite(layer, sprite int32) *Sprite {
 	return newSpriteFromSession(c.session, layer, sprite, false)
 }
 
-// CreateAudio creates an audio client sharing this generator's runtime bridge.
-func (c *generatorBase) CreateAudio() *Audio {
-	return newAudioFromSession(c.session, false)
-}
-
 // ActiveContext: Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
 //
 // ctx: The request context.
@@ -288,6 +283,19 @@ func (c *generatorBase) ControlPointAt(ctx context.Context, options osbClient.Ti
 // returns: The active beatmap's control points
 func (c *generatorBase) ControlPoints(ctx context.Context) (*osbtk.ControlPointsResult, *http.Response, error) {
 	return c.api.ControlPoints(ctx).Execute()
+}
+
+// CreateAudio: Create an audio client bound to this generator's runtime.
+//
+// ctx: The request context.
+//
+// returns: The audio client is ready
+func (c *generatorBase) CreateAudio(ctx context.Context) (*Audio, *http.Response, error) {
+	_, resp, err := c.api.CreateAudio(ctx).Execute()
+	if err != nil {
+		return nil, resp, err
+	}
+	return newAudioFromSession(c.session, false), resp, nil
 }
 
 // CreateCamera: Create a 2D or 3D camera reference value for use in a scene.

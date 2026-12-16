@@ -15,6 +15,7 @@ export * from './EasingAPI';
 export * from './GeneratorAPI';
 export * from './GroupAPI';
 export * from './HelpersAPI';
+export * from './IOAPI';
 export * from './ImageAPI';
 export * from './ImageGenAPI';
 export * from './KeyframeAPI';

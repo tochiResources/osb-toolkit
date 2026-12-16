@@ -1335,6 +1335,30 @@ type InScreenBoundsOptions struct {
 	Size osbtk.Vector2
 }
 
+// A request to copy or rename a path.
+type IoTransferOptions struct {
+	// The source path.
+	From string
+	// The destination path.
+	To string
+}
+
+// A request to write raw bytes to a file.
+type IoWriteOptions struct {
+	// The bytes to write.
+	Content []int32
+	// The destination file path.
+	Path string
+}
+
+// A request to write UTF-8 text to a file.
+type IoWriteTextOptions struct {
+	// The UTF-8 text to write.
+	Content string
+	// The destination file path.
+	Path string
+}
+
 // Snap keyframe times to a beat grid with optional offset and subdivision.
 type KeyframeAlignKeyframesOptions struct {
 	// The alignment beat duration.

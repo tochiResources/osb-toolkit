@@ -17,6 +17,23 @@ export default defineConfig({
     }),
   ],
   resolve: { tsconfigPaths: true },
+  pack: {
+    entry: {
+      index: 'src/index.ts',
+      runtime: 'src/runtime/index.ts',
+      'node/io': 'src/node/io.ts',
+      'browser/io': 'src/browser/io.ts',
+    },
+    format: ['esm'],
+    platform: 'neutral',
+    fixedExtension: false,
+    deps: { neverBundle: [/^node:/] },
+    dts: { tsconfig: 'tsconfig.build.json', sourcemap: false },
+    clean: true,
+    sourcemap: false,
+    target: 'es2022',
+    tsconfig: 'tsconfig.build.json',
+  },
   test: { environment: 'node', include: ['tests/**/*.test.ts'] },
   run: {
     tasks: {

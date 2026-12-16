@@ -92,7 +92,7 @@ import okhttp3.OkHttpClient;
 
 /**
  * The osb SDK entry point, organized into libraries: {@link Core},
- * {@link Storyboarding}, {@link Audio} and {@link Storyboarding3d}.
+ * {@link Storyboarding} and {@link Storyboarding3d}.
  */
 public final class osb {
     private osb() {}
@@ -844,24 +844,6 @@ public final class osb {
                 input.put("valueStep", valueStep);
                 return commands("quantizeCommands", input);
             }
-        }
-    }
-
-    /** The audio library: FFT. */
-    public static final class Audio {
-        private static final moe.tochi.osbtk.client.runtime.Audio CLIENT =
-                new moe.tochi.osbtk.client.runtime.Generator(statelessClient()).createAudio();
-
-        private Audio() {}
-
-        /** Reads FFT magnitudes from a `.wav` file. */
-        public static FftResult fft(FftRequest request) throws ApiException {
-            return CLIENT.fft(
-                    moe.tochi.osbtk.client.FftOptions.builder()
-                            .path(request.getPath())
-                            .magnitudes(request.getMagnitudes())
-                            .time(request.getTime())
-                            .build());
         }
     }
 

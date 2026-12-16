@@ -76,6 +76,7 @@ function javaMethodName(name: string): string {
 function javaApiMethodName(name: string): string {
   if (name === 'boolean') return 'callBoolean';
   if (name === 'new') return 'callNew';
+  if (name === 'list') return 'callList';
   return name;
 }
 
@@ -220,6 +221,8 @@ function javaResult(
     case 'groupObject':
     case 'groupClient':
       return clientType('Group');
+    case 'audioClient':
+      return clientType('Audio');
     case 'void':
       return 'void';
     case 'bool':
@@ -561,6 +564,8 @@ function emitJava(contract: Contract): void {
           text = `    public ${result} ${name}(${args}) throws ApiException {\n        SampleHandle handle = api.${apiMethod}(${call});\n        return createSampleClient(handle.getLayer(), handle.getSample());\n    }`;
         } else if (tag === 'Generator' && info.kind === 'groupClient') {
           text = `    public ${result} ${name}(${args}) throws ApiException {\n        LayerHandle handle = api.${apiMethod}(${call});\n        return createGroupClient(handle.getLayer());\n    }`;
+        } else if (tag === 'Generator' && info.kind === 'audioClient') {
+          text = `    public ${result} ${name}(${args}) throws ApiException {\n        api.${apiMethod}(${call});\n        return createAudioClient();\n    }`;
         } else if (
           tag === 'Generator' &&
           (info.kind === 'layerClient' || info.kind === 'spriteClient')
@@ -658,7 +663,8 @@ function emitJava(contract: Contract): void {
       baseHooks.push(
         '    /**\n     * Creates the public layer client for a layer handle.\n     *\n     * @param handle the layer handle\n     * @return the public layer client\n     */\n    protected abstract moe.tochi.osbtk.client.runtime.Layer createLayerClient(int handle);',
         '    /**\n     * Creates the public group client for a layer handle.\n     *\n     * @param handle the group handle\n     * @return the public group client\n     */\n    protected abstract moe.tochi.osbtk.client.runtime.Group createGroupClient(int handle);',
-        '    /**\n     * Creates the public sprite client for a layer/sprite handle pair.\n     *\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     * @return the public sprite client\n     */\n    protected abstract moe.tochi.osbtk.client.runtime.Sprite createSpriteClient(int layer, int sprite);'
+        '    /**\n     * Creates the public sprite client for a layer/sprite handle pair.\n     *\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     * @return the public sprite client\n     */\n    protected abstract moe.tochi.osbtk.client.runtime.Sprite createSpriteClient(int layer, int sprite);',
+        '    /**\n     * Creates the public audio client sharing this generator runtime.\n     *\n     * @return the public audio client\n     */\n    protected abstract moe.tochi.osbtk.client.runtime.Audio createAudioClient();'
       );
     } else if (isLayer) {
       baseHooks.push(
@@ -763,7 +769,7 @@ function emitJava(contract: Contract): void {
         `    /**\n     * Creates the public layer client for a layer handle.\n     *\n     * @param handle the layer handle\n     * @return the public layer client\n     */\n    @Override\n    protected Layer createLayerClient(int handle) {\n        return Layer.createClient(clientConfiguration, handle);\n    }`,
         `    /**\n     * Creates the public group client for a layer handle.\n     *\n     * @param handle the group handle\n     * @return the public group client\n     */\n    @Override\n    protected Group createGroupClient(int handle) {\n        return Group.createClient(clientConfiguration, handle);\n    }`,
         `    /**\n     * Creates the public sprite client for a layer/sprite handle pair.\n     *\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     * @return the public sprite client\n     */\n    @Override\n    protected Sprite createSpriteClient(int layer, int sprite) {\n        return Sprite.createClient(clientConfiguration, layer, sprite);\n    }`,
-        `    /**\n     * Creates an audio client sharing this generator's runtime bridge.\n     *\n     * @return the bound audio client\n     */\n    public Audio createAudio() {\n        return Audio.createClient(clientConfiguration);\n    }`
+        `    /**\n     * Creates the public audio client sharing this generator runtime.\n     *\n     * @return the bound audio client\n     */\n    @Override\n    protected Audio createAudioClient() {\n        return Audio.createClient(clientConfiguration);\n    }`
       );
     } else if (isLayer) {
       publicHooks.push(

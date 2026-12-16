@@ -33,6 +33,7 @@ import type { TimingPointsResult } from '../../../models/TimingPointsResult';
 import type { TimingTicksResult } from '../../../models/TimingTicksResult';
 import type { World } from '../../../models/World';
 import type { WorldSpace } from '../../../models/WorldSpace';
+import type { Audio as AudioClient } from '../../runtime/Audio';
 import type { Group as GroupClient } from '../../runtime/Group';
 import type { Layer as LayerClient } from '../../runtime/Layer';
 import type { Sprite as SpriteClient } from '../../runtime/Sprite';
@@ -67,6 +68,9 @@ export abstract class Generator implements Disposable {
 
     /** Creates the public sprite client for a layer/sprite handle pair. */
     protected abstract createSpriteClient(layer: number, sprite: number): SpriteClient;
+
+    /** Creates the public audio client sharing this generator runtime. */
+    protected abstract createAudioClient(): AudioClient;
 
     /**
      * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
@@ -562,6 +566,16 @@ export abstract class Generator implements Disposable {
      */
     async controlPoints(): Promise<ControlPointsResult> {
         return this.api.controlPoints();
+    }
+
+    /**
+     * Create an audio client bound to this generator's runtime.
+     *
+     * @returns The audio client is ready
+     */
+    async createAudio(): Promise<AudioClient> {
+        await this.api.createAudio();
+        return this.createAudioClient();
     }
 
     /**

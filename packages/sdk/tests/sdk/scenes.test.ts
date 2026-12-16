@@ -1,0 +1,189 @@
+import { describe, expect, it } from 'vitest';
+
+import {
+  Camera3dClient,
+  Easing,
+  Generator,
+  Line3d,
+  Object3d,
+  OsbOrigin,
+  osb,
+  Parsing,
+  SceneKind,
+} from '../../src/index';
+describe('@tochii/osb-sdk-js (scenes)', () => {
+  it('supports 3D rotation, Line3dEx and camera/state helpers', async () => {
+    const camera = Camera3dClient;
+    const state = await camera.stateAt({
+      camera: {
+        position: [{ time: 0, value: [0, 0, 5] }],
+        nearClip: [{ time: 0, value: 1 }],
+        farClip: [{ time: 0, value: 10 }],
+      },
+      time: 0,
+    });
+    const projected = await camera.toScreenSpace({
+      camera: state,
+      transform: state.viewProjection,
+      point: { x: 0, y: 0, z: 0 },
+    });
+    expect(projected.x).toBeCloseTo(427, 0);
+    expect(projected.y).toBeCloseTo(240, 0);
+    const expectedLinear = (2 * 1) / (10 + 1 - 0.5 * (10 - 1));
+    expect(await camera.linearizeZ({ camera: state, z: 0.5 })).toBeCloseTo(expectedLinear, 6);
+    expect(await camera.opacityAt({ camera: state, distance: 5 })).toBeCloseTo(1, 6);
+
+    const line = Line3d;
+    const extended = await line.createEx({
+      texturePath: 'sb/body.png',
+      edgeSprite: 'sb/edge.png',
+      capSprite: 'sb/cap.png',
+      startThickness: 1,
+      endThickness: 3,
+      orientedCaps: true,
+    });
+    expect(extended.kind).toBe('lineEx');
+    expect(extended.edgeSprite).toBe('sb/edge.png');
+    expect(extended.endThickness?.[0]?.value).toBe(3);
+
+    const object3d = Object3d;
+    const objectState = await object3d.stateAt({
+      node: {
+        sprite: 'sb/dot.png',
+        rotationX: [
+          { time: 0, value: 0 },
+          { time: 1000, value: 1 },
+        ],
+        rotationQuaternion: [{ time: 0, value: [0, 0, 0, 1] }],
+        sorter: 'byIndex',
+        drawBelowParent: true,
+      },
+      time: 500,
+    });
+    expect(objectState.time).toBe(500);
+    expect(objectState.rotationXyz.x).toBeCloseTo(0.5, 6);
+    expect(objectState.rotationBefore.x).toBeCloseTo(0.4667, 3);
+    const flipped = await object3d.rotationFlip({ state: objectState, flip: true });
+    expect(flipped.rotationXyz.x).toBeCloseTo(-0.5, 6);
+  });
+
+  it('supports writer/export settings, command-count splitting and writeOsb', async () => {
+    const sb = new Generator();
+    try {
+      const layer = await sb.getLayer('Foreground');
+      const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, {
+        x: 10.26,
+        y: 40.74,
+      });
+      await sprite.move(Easing.None, 0.7, 100.2, { x: 10.55, y: 20.45 }, { x: 30.25, y: 40.75 });
+      const written = await sprite.writeOsb({
+        exportSettings: {
+          useFloatForMove: false,
+          useFloatForTime: false,
+          numberPrecision: 1,
+        },
+      });
+      expect(written).toContain('Sprite,Foreground,Centre,"sb/dot.png",10.3,40.7');
+      expect(written).toContain('M,0,0,100,11,20,30,41');
+
+      const sample = await layer.createSample('audio/hit.wav', 50.8, 80.6);
+      const sampleText = await sample.writeOsb({ exportSettings: { useFloatForTime: false } });
+      expect(sampleText.trim()).toBe('Sample,50,Foreground,"audio/hit.wav",80.6');
+
+      const split = await layer.createSprite('sb/split.png', OsbOrigin.Centre);
+      await split.setInitialState({ commandSplitThreshold: 2 });
+      for (let index = 0; index < 5; index += 1) {
+        await split.fade(Easing.None, index * 100, (index + 1) * 100, 0, 1);
+      }
+      const splitText = await split.writeOsb();
+      expect(splitText.match(/^Sprite,/gm)).toHaveLength(3);
+
+      const exported = await osb.optimize.exportOsb({
+        text: 'osu file format v14\n\n[Events]\nSprite,Foreground,Centre,"sb/dot.png",10.26,40.74\n M,0,0,100.4,10.55,20.45,30.25,40.75\n',
+        exportSettings: {
+          useFloatForMove: false,
+          useFloatForTime: false,
+          numberPrecision: 1,
+        },
+      });
+      expect(exported).toContain('M,0,0,100,11,20,30,41');
+    } finally {
+      sb.dispose();
+    }
+  });
+
+  it('supports worlds, camera selection and timeline mapset/difficulty context', async () => {
+    const created = await osb.world.create({ name: 'main' });
+    const space = await osb.world.space({ world: created });
+    expect(space.scale).toBeGreaterThanOrEqual(10);
+    expect(space.scale).toBeLessThanOrEqual(50);
+    expect(space.lodLevels).toBeGreaterThan(1);
+    const sharp = await osb.world.dofAt({ world: created, distance: space.dofFocus });
+    expect(sharp.opacity).toBe(1);
+    const blurred = await osb.world.dofAt({
+      world: created,
+      distance: space.dofFocus + space.dofRange * 2,
+    });
+    expect(blurred.opacity).toBeLessThan(1);
+
+    const animated = (index: number, name: string, start: number, end: number) => ({
+      camera2d: {
+        name,
+        index,
+        position: {
+          keys: [
+            { time: start, value: [0, 0] },
+            { time: end, value: [10, 0] },
+          ],
+        },
+      },
+    });
+    let world = await osb.world.addCamera({
+      world: created,
+      camera: animated(1, 'low', 0, 100),
+    });
+    world = await osb.world.addCamera({
+      world,
+      camera: animated(5, 'high', 0, 100),
+    });
+    const active = await osb.world.activeCamera({ world, time: 50 });
+    expect(active.found).toBe(true);
+    expect(active.name).toBe('high');
+    expect(active.index).toBe(5);
+
+    const beatmapText = (version: string, beatMs: number) =>
+      `osu file format v14\n\n[General]\nAudioFilename: a.mp3\n[Metadata]\nTitle:Song\nArtist:Artist\nCreator:Mapper\nVersion:${version}\n[TimingPoints]\n0,${beatMs},4,1,1,100,1,0\n`;
+    const easy = await Parsing.parseOsu({ text: beatmapText('Easy', 500) });
+    const hard = await Parsing.parseOsu({ text: beatmapText('Hard', 400) });
+    let timeline = await osb.timelineContext.create({ name: 'context' });
+    timeline = await osb.timelineContext.assignMapset({
+      timeline,
+      mapset: { name: 'set', beatmaps: [easy, hard] },
+    });
+    expect(timeline.activeDifficulty).toBe('Easy');
+    timeline = await osb.timelineContext.selectDifficulty({ timeline, difficulty: 'Hard' });
+    const info = await osb.timelineContext.contextInfo({ timeline, time: 0 });
+    expect(info.activeDifficulty).toBe('Hard');
+    expect(info.bpm).toBeCloseTo(150, 6);
+    const activeMap = await osb.timelineContext.activeBeatmap({ timeline });
+    expect(activeMap.beatmap?.version).toBe('Hard');
+
+    const sb = new Generator();
+    try {
+      await sb.createWorld({ name: 'live' });
+      await sb.createScene(SceneKind.Scene2d);
+      await sb.createScene(SceneKind.Scene2d);
+      expect((await sb.scenes()).count).toBe(2);
+      await sb.createTimeline({ name: 'live-context' });
+      await sb.assignMapset({
+        mapset: { name: 'set', beatmaps: [easy, hard] },
+      });
+      expect(await sb.selectDifficulty({ difficulty: 'Hard' })).toBe(true);
+      expect(await sb.bpmAt({ time: 0 })).toBeCloseTo(150, 6);
+      expect((await sb.activeContext({ time: 0 })).activeDifficulty).toBe('Hard');
+      expect((await sb.beatmap()).version).toBe('Hard');
+    } finally {
+      sb.dispose();
+    }
+  });
+});

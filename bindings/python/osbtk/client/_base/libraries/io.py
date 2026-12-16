@@ -1,0 +1,554 @@
+from __future__ import annotations
+
+from ....api.ioapi import IOAPI
+from ....models.io_list_result import IoListResult
+from ....models.io_read_result import IoReadResult
+from ....models.io_transfer_request import IoTransferRequest
+from ....models.io_write_request import IoWriteRequest
+from ....models.io_write_result import IoWriteResult
+from ....models.io_write_text_request import IoWriteTextRequest
+from ....models.io_write_text_result import IoWriteTextResult
+from ....models.path_request import PathRequest
+from ...options import IoTransferOptions, IoWriteOptions, IoWriteTextOptions, PathOptions, to_kwargs
+from typing import Any, Dict, List, Optional
+from typing import overload
+
+
+class IO:
+    """The stateless osb_client `IO` base client."""
+
+    @classmethod
+    def _configuration(cls) -> Any:
+        """Returns the stateless native bridge configuration resolved by the superset."""
+        raise RuntimeError("osb_client `IO` must be bound to a stateless native bridge.")
+
+    @classmethod
+    def _api(cls) -> IOAPI:
+        """Returns the generated `IO` API bound to the stateless native bridge."""
+        return IOAPI(cls._configuration())
+
+    @overload
+    @classmethod
+    def copy(cls, from_: str, to: str) -> None:
+        """Copy a file from one path to another.
+
+        Args:
+            from_: The source path.
+            to: The destination path.
+
+        Returns:
+            The file was copied
+        """
+        ...
+
+    @overload
+    @classmethod
+    def copy(cls, options: IoTransferOptions) -> None:
+        """Copy a file from one path to another.
+
+        Args:
+            options: A request to copy or rename a path.
+
+        Returns:
+            The file was copied
+        """
+        ...
+
+    @classmethod
+    def copy(cls, *args: object, **kwargs: object) -> None:
+        """Copy a file from one path to another.
+
+        Returns:
+            The file was copied
+        """
+        options = args[0] if args and isinstance(args[0], IoTransferOptions) else IoTransferOptions(*args, **kwargs)
+        cls._api().copy(IoTransferRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def create_dir_all(cls, path: str) -> None:
+        """Create a directory and any missing parents.
+
+        Args:
+            path: The input file path.
+
+        Returns:
+            The directory was created
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create_dir_all(cls, options: PathOptions) -> None:
+        """Create a directory and any missing parents.
+
+        Args:
+            options: A request carrying a single file path.
+
+        Returns:
+            The directory was created
+        """
+        ...
+
+    @classmethod
+    def create_dir_all(cls, *args: object, **kwargs: object) -> None:
+        """Create a directory and any missing parents.
+
+        Returns:
+            The directory was created
+        """
+        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
+        cls._api().create_dir_all(PathRequest(**to_kwargs(options)))
+
+    @classmethod
+    def environment(cls) -> str:
+        """Detect the host environment the filesystem bridge is running in.
+
+        Returns:
+            The detected host environment name
+        """
+        return cls._api().environment().value
+
+    @overload
+    @classmethod
+    def exists(cls, path: str) -> bool:
+        """Whether a path exists.
+
+        Args:
+            path: The input file path.
+
+        Returns:
+            Whether the path exists
+        """
+        ...
+
+    @overload
+    @classmethod
+    def exists(cls, options: PathOptions) -> bool:
+        """Whether a path exists.
+
+        Args:
+            options: A request carrying a single file path.
+
+        Returns:
+            Whether the path exists
+        """
+        ...
+
+    @classmethod
+    def exists(cls, *args: object, **kwargs: object) -> bool:
+        """Whether a path exists.
+
+        Returns:
+            Whether the path exists
+        """
+        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
+        return cls._api().exists(PathRequest(**to_kwargs(options))).value
+
+    @overload
+    @classmethod
+    def file_size(cls, path: str) -> float:
+        """Return the size of a file in bytes.
+
+        Args:
+            path: The input file path.
+
+        Returns:
+            The file size in bytes
+        """
+        ...
+
+    @overload
+    @classmethod
+    def file_size(cls, options: PathOptions) -> float:
+        """Return the size of a file in bytes.
+
+        Args:
+            options: A request carrying a single file path.
+
+        Returns:
+            The file size in bytes
+        """
+        ...
+
+    @classmethod
+    def file_size(cls, *args: object, **kwargs: object) -> float:
+        """Return the size of a file in bytes.
+
+        Returns:
+            The file size in bytes
+        """
+        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
+        return cls._api().file_size(PathRequest(**to_kwargs(options))).value
+
+    @classmethod
+    def install_global_host(cls) -> str:
+        """Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
+
+        Returns:
+            The detected host environment name
+        """
+        return cls._api().install_global_host().value
+
+    @overload
+    @classmethod
+    def is_dir(cls, path: str) -> bool:
+        """Whether a path is a directory.
+
+        Args:
+            path: The input file path.
+
+        Returns:
+            Whether the path is a directory
+        """
+        ...
+
+    @overload
+    @classmethod
+    def is_dir(cls, options: PathOptions) -> bool:
+        """Whether a path is a directory.
+
+        Args:
+            options: A request carrying a single file path.
+
+        Returns:
+            Whether the path is a directory
+        """
+        ...
+
+    @classmethod
+    def is_dir(cls, *args: object, **kwargs: object) -> bool:
+        """Whether a path is a directory.
+
+        Returns:
+            Whether the path is a directory
+        """
+        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
+        return cls._api().is_dir(PathRequest(**to_kwargs(options))).value
+
+    @overload
+    @classmethod
+    def is_file(cls, path: str) -> bool:
+        """Whether a path is a regular file.
+
+        Args:
+            path: The input file path.
+
+        Returns:
+            Whether the path is a file
+        """
+        ...
+
+    @overload
+    @classmethod
+    def is_file(cls, options: PathOptions) -> bool:
+        """Whether a path is a regular file.
+
+        Args:
+            options: A request carrying a single file path.
+
+        Returns:
+            Whether the path is a file
+        """
+        ...
+
+    @classmethod
+    def is_file(cls, *args: object, **kwargs: object) -> bool:
+        """Whether a path is a regular file.
+
+        Returns:
+            Whether the path is a file
+        """
+        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
+        return cls._api().is_file(PathRequest(**to_kwargs(options))).value
+
+    @overload
+    @classmethod
+    def list(cls, path: str) -> IoListResult:
+        """List a directory's entry names, sorted.
+
+        Args:
+            path: The input file path.
+
+        Returns:
+            The sorted directory entry names
+        """
+        ...
+
+    @overload
+    @classmethod
+    def list(cls, options: PathOptions) -> IoListResult:
+        """List a directory's entry names, sorted.
+
+        Args:
+            options: A request carrying a single file path.
+
+        Returns:
+            The sorted directory entry names
+        """
+        ...
+
+    @classmethod
+    def list(cls, *args: object, **kwargs: object) -> IoListResult:
+        """List a directory's entry names, sorted.
+
+        Returns:
+            The sorted directory entry names
+        """
+        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
+        return cls._api().list(PathRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def read(cls, path: str) -> IoReadResult:
+        """Read a file into a byte array.
+
+        Args:
+            path: The input file path.
+
+        Returns:
+            The file's bytes
+        """
+        ...
+
+    @overload
+    @classmethod
+    def read(cls, options: PathOptions) -> IoReadResult:
+        """Read a file into a byte array.
+
+        Args:
+            options: A request carrying a single file path.
+
+        Returns:
+            The file's bytes
+        """
+        ...
+
+    @classmethod
+    def read(cls, *args: object, **kwargs: object) -> IoReadResult:
+        """Read a file into a byte array.
+
+        Returns:
+            The file's bytes
+        """
+        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
+        return cls._api().read(PathRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def read_string(cls, path: str) -> str:
+        """Read a file into a UTF-8 string.
+
+        Args:
+            path: The input file path.
+
+        Returns:
+            The file's UTF-8 text
+        """
+        ...
+
+    @overload
+    @classmethod
+    def read_string(cls, options: PathOptions) -> str:
+        """Read a file into a UTF-8 string.
+
+        Args:
+            options: A request carrying a single file path.
+
+        Returns:
+            The file's UTF-8 text
+        """
+        ...
+
+    @classmethod
+    def read_string(cls, *args: object, **kwargs: object) -> str:
+        """Read a file into a UTF-8 string.
+
+        Returns:
+            The file's UTF-8 text
+        """
+        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
+        return cls._api().read_string(PathRequest(**to_kwargs(options))).value
+
+    @overload
+    @classmethod
+    def remove_dir_all(cls, path: str) -> None:
+        """Remove a directory and everything inside it.
+
+        Args:
+            path: The input file path.
+
+        Returns:
+            The directory was removed
+        """
+        ...
+
+    @overload
+    @classmethod
+    def remove_dir_all(cls, options: PathOptions) -> None:
+        """Remove a directory and everything inside it.
+
+        Args:
+            options: A request carrying a single file path.
+
+        Returns:
+            The directory was removed
+        """
+        ...
+
+    @classmethod
+    def remove_dir_all(cls, *args: object, **kwargs: object) -> None:
+        """Remove a directory and everything inside it.
+
+        Returns:
+            The directory was removed
+        """
+        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
+        cls._api().remove_dir_all(PathRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def remove_file(cls, path: str) -> None:
+        """Remove a file.
+
+        Args:
+            path: The input file path.
+
+        Returns:
+            The file was removed
+        """
+        ...
+
+    @overload
+    @classmethod
+    def remove_file(cls, options: PathOptions) -> None:
+        """Remove a file.
+
+        Args:
+            options: A request carrying a single file path.
+
+        Returns:
+            The file was removed
+        """
+        ...
+
+    @classmethod
+    def remove_file(cls, *args: object, **kwargs: object) -> None:
+        """Remove a file.
+
+        Returns:
+            The file was removed
+        """
+        options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
+        cls._api().remove_file(PathRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def rename(cls, from_: str, to: str) -> None:
+        """Rename or move a file from one path to another.
+
+        Args:
+            from_: The source path.
+            to: The destination path.
+
+        Returns:
+            The file was renamed
+        """
+        ...
+
+    @overload
+    @classmethod
+    def rename(cls, options: IoTransferOptions) -> None:
+        """Rename or move a file from one path to another.
+
+        Args:
+            options: A request to copy or rename a path.
+
+        Returns:
+            The file was renamed
+        """
+        ...
+
+    @classmethod
+    def rename(cls, *args: object, **kwargs: object) -> None:
+        """Rename or move a file from one path to another.
+
+        Returns:
+            The file was renamed
+        """
+        options = args[0] if args and isinstance(args[0], IoTransferOptions) else IoTransferOptions(*args, **kwargs)
+        cls._api().rename(IoTransferRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def write(cls, content: List[int], path: str) -> IoWriteResult:
+        """Write bytes to a file and return the written content and resolved path.
+
+        Args:
+            content: The bytes to write.
+            path: The destination file path.
+
+        Returns:
+            The written bytes and resolved file path
+        """
+        ...
+
+    @overload
+    @classmethod
+    def write(cls, options: IoWriteOptions) -> IoWriteResult:
+        """Write bytes to a file and return the written content and resolved path.
+
+        Args:
+            options: A request to write raw bytes to a file.
+
+        Returns:
+            The written bytes and resolved file path
+        """
+        ...
+
+    @classmethod
+    def write(cls, *args: object, **kwargs: object) -> IoWriteResult:
+        """Write bytes to a file and return the written content and resolved path.
+
+        Returns:
+            The written bytes and resolved file path
+        """
+        options = args[0] if args and isinstance(args[0], IoWriteOptions) else IoWriteOptions(*args, **kwargs)
+        return cls._api().write(IoWriteRequest(**to_kwargs(options)))
+
+    @overload
+    @classmethod
+    def write_string(cls, content: str, path: str) -> IoWriteTextResult:
+        """Write a UTF-8 string to a file and return the written content and resolved path.
+
+        Args:
+            content: The UTF-8 text to write.
+            path: The destination file path.
+
+        Returns:
+            The written text and resolved file path
+        """
+        ...
+
+    @overload
+    @classmethod
+    def write_string(cls, options: IoWriteTextOptions) -> IoWriteTextResult:
+        """Write a UTF-8 string to a file and return the written content and resolved path.
+
+        Args:
+            options: A request to write UTF-8 text to a file.
+
+        Returns:
+            The written text and resolved file path
+        """
+        ...
+
+    @classmethod
+    def write_string(cls, *args: object, **kwargs: object) -> IoWriteTextResult:
+        """Write a UTF-8 string to a file and return the written content and resolved path.
+
+        Returns:
+            The written text and resolved file path
+        """
+        options = args[0] if args and isinstance(args[0], IoWriteTextOptions) else IoWriteTextOptions(*args, **kwargs)
+        return cls._api().write_string(IoWriteTextRequest(**to_kwargs(options)))

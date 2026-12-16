@@ -100,6 +100,8 @@ function rustResultType(tag: string, op: Operation): string {
     case 'groupObject':
     case 'groupClient':
       return "Group<'_>";
+    case 'audioClient':
+      return "Audio<'_>";
     case 'float':
       return 'f64';
     case 'string':
@@ -278,6 +280,7 @@ function rustRuntimeResultType(tag: string, op: Operation): string {
   if (tag === 'Generator' && op.name === 'getLayer') return "Layer<'_>";
   if (tag === 'Generator' && op.name === 'getSprite') return "Sprite<'_>";
   if (tag === 'Generator' && op.name === 'createGroup') return "Group<'_>";
+  if (tag === 'Generator' && op.name === 'createAudio') return "Audio<'_>";
   if ((tag === 'Layer' || tag === 'Group') && op.name === 'createSprite') {
     return "Sprite<'_>";
   }
@@ -320,6 +323,11 @@ function rustRuntimeBody(tag: string, op: Operation): string {
       return [
         'let result: models::LayerHandle = self.sb.exec(json!({ "op": "Generator.createGroup", "parent": options.parent }))?;',
         'Ok(Group { sb: &mut self.sb, handle: result })',
+      ].join('\n');
+    case 'Generator.createAudio':
+      return [
+        'let _: models::OkResult = self.sb.exec(json!({ "op": "Generator.createAudio" }))?;',
+        'Ok(Audio { sb: Some(&mut self.sb) })',
       ].join('\n');
     case 'Generator.audioDuration':
       return [
@@ -745,16 +753,6 @@ impl Generator {
         }
     }
 
-    /// Creates the audio client bound to this generator's live runtime.
-    pub fn create_audio(&mut self) -> Audio<'_> {
-        Audio { sb: Some(&mut self.sb) }
-    }
-
-    /// The audio client bound to this generator's live runtime.
-    pub fn audio(&mut self) -> Audio<'_> {
-        self.create_audio()
-    }
-
 ${methods}
 }
 
@@ -921,17 +919,10 @@ export function emitRustOsbClient(): void {
     .map(tag => emitRuntimeClass(tag, contract.operations.get(tag) ?? [], contract))
     .join('\n\n');
 
-  const composition = rustOsbClientTags
-    .map(tag => {
-      const type = tag === 'Audio' ? "Audio<'static>" : tag;
-      return `    pub ${rustFieldName(tag)}: ${type},`;
-    })
-    .join('\n');
-  const initializers = rustOsbClientTags
-    .map(tag => {
-      const value = tag === 'Audio' ? 'Audio { sb: None }' : tag;
-      return `            ${rustFieldName(tag)}: ${value},`;
-    })
+  const clientTags = rustOsbClientTags.filter(tag => tag !== 'Audio');
+  const composition = clientTags.map(tag => `    pub ${rustFieldName(tag)}: ${tag},`).join('\n');
+  const initializers = clientTags
+    .map(tag => `            ${rustFieldName(tag)}: ${tag},`)
     .join('\n');
 
   const text = `//! The osb_client high-level Rust clients: one class per contract tag with

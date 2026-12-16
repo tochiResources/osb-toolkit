@@ -57,6 +57,6 @@ public class Generator : GeneratorBase, IDisposable
     /// <summary>Creates the public sprite client for a layer/sprite handle pair.</summary>
     protected override Sprite CreateSpriteClient(int layer, int sprite) => Sprite.CreateClient(ClientConfiguration, layer, sprite);
 
-    /// <summary>Creates an audio client sharing this generator's runtime bridge.</summary>
-    public Audio CreateAudio() => Audio.CreateClient(ClientConfiguration);
+    /// <summary>Creates the public audio client sharing this generator runtime.</summary>
+    protected override Audio CreateAudioClient() => Audio.CreateClient(ClientConfiguration);
 }

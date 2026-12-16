@@ -30,13 +30,17 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
+	audio, _, err := client.Generator.CreateAudio(ctx)
+	if err != nil {
+		panic(err)
+	}
 
 	audioFft := shared.Attempt("Audio.fft", func() (*osbtk.FftResult, error) {
-		value, _, err := client.Audio.Fft(ctx, options.FftOptions{Path: wavPath, Magnitudes: shared.Ptr(int32(4))})
+		value, _, err := audio.Fft(ctx, options.FftOptions{Path: wavPath, Magnitudes: shared.Ptr(int32(4))})
 		return value, err
 	})
 	audioFrequency := shared.Attempt("Audio.getFftFrequency", func() (float64, error) {
-		value, _, err := client.Audio.GetFftFrequency(ctx, options.FftFrequencyOptions{CustomFrequency: shared.Ptr(800.0)})
+		value, _, err := audio.GetFftFrequency(ctx, options.FftFrequencyOptions{CustomFrequency: shared.Ptr(800.0)})
 		return value, err
 	})
 

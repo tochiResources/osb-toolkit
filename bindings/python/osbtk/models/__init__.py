@@ -226,6 +226,13 @@ from osbtk.models.image_process_request import ImageProcessRequest
 from osbtk.models.import_osb_result import ImportOsbResult
 from osbtk.models.in_screen_bounds_request import InScreenBoundsRequest
 from osbtk.models.int_result import IntResult
+from osbtk.models.io_list_result import IoListResult
+from osbtk.models.io_read_result import IoReadResult
+from osbtk.models.io_transfer_request import IoTransferRequest
+from osbtk.models.io_write_request import IoWriteRequest
+from osbtk.models.io_write_result import IoWriteResult
+from osbtk.models.io_write_text_request import IoWriteTextRequest
+from osbtk.models.io_write_text_result import IoWriteTextResult
 from osbtk.models.keyframe1 import Keyframe1
 from osbtk.models.keyframe2 import Keyframe2
 from osbtk.models.keyframe2d import Keyframe2d

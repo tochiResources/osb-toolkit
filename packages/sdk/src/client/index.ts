@@ -1,9 +1,8 @@
-import * as native from '@tochii/osb-toolkit-native';
+import * as native from '@tochii/osb-toolkit-native/runtime';
 
 import { nativeConfiguration } from '../interceptor';
 import { Configuration, HelpersAPI } from '../lib';
 import {
-  Audio,
   Diagnostics,
   Generator,
   Image,
@@ -98,8 +97,8 @@ export interface Client {
   helpers: Helpers;
   /** The generated osbClient Generator client. */
   generator: Generator;
-  /** The audio library: FFT and the loaded audio. */
-  audio: Audio;
+  /** Releases the runtime resources owned by this client. */
+  dispose(): void;
   /** The diagnostics library: storyboard and mapset analysis. */
   diagnostics: typeof Diagnostics;
   /** The optimization library: storyboard optimization and `.osb` round-trip. */
@@ -153,7 +152,9 @@ export function createClient(configuration: Configuration = nativeConfiguration(
     version: (): string => native.version(),
     helpers: createHelpers(new HelpersAPI(configuration)),
     generator,
-    audio: generator.createAudio(),
+    dispose: (): void => {
+      generator.dispose();
+    },
     diagnostics: Diagnostics,
     optimize: Optimize,
     orientation: Orientation,

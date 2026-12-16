@@ -20,6 +20,11 @@ import {
 } from './shared';
 import type { Contract, Operation, OptionModel } from './shared';
 
+/** The generated `api/<module>.py` module name for a tag. */
+function pythonApiModule(tag: string): string {
+  return tag === 'IO' ? 'ioapi' : `${snake(tag)}_api`;
+}
+
 /** Python keywords that cannot be used as identifiers. */
 const PYTHON_RESERVED = new Set([
   'False',
@@ -254,6 +259,8 @@ function pythonResult(
     case 'groupObject':
     case 'groupClient':
       return clientType('Group');
+    case 'audioClient':
+      return clientType('Audio');
     case 'spriteClient':
       return clientType('Sprite');
     case 'void':
@@ -502,6 +509,7 @@ function emitPython(contract: Contract): void {
       addClientRef('Layer');
       addClientRef('Group');
       addClientRef('Sprite');
+      addClientRef('Audio');
     }
     if (isLayer) {
       addClientRef('Sprite');
@@ -552,7 +560,7 @@ function emitPython(contract: Contract): void {
       'from __future__ import annotations',
       '',
       ...(isRuntime ? ['from abc import ABC, abstractmethod', ''] : []),
-      `from ....api.${snake(tag)}_api import ${tag}API`,
+      `from ....api.${pythonApiModule(tag)} import ${tag}API`,
       ...(isAnimation
         ? ['from ....api.sprite_api import SpriteAPI', 'from .sprite import Sprite']
         : []),
@@ -618,6 +626,8 @@ function emitPython(contract: Contract): void {
             body = `${commandPrelude}        handle = ${apiField}.${name}(${call})\n        return self._create_group_client(handle.layer)`;
           } else if (info.kind === 'layerClient' || info.kind === 'layerObject') {
             body = `${commandPrelude}        handle = ${apiField}.${name}(${call})\n        return self._create_layer_client(handle.layer)`;
+          } else if (info.kind === 'audioClient') {
+            body = `${commandPrelude}        ${apiField}.${name}(${call})\n        return self._create_audio_client()`;
           } else if (info.kind === 'spriteClient') {
             body = `${commandPrelude}        handle = ${apiField}.${name}(${call})\n        return self._create_sprite_client(handle.layer, handle.sprite)`;
           } else if (info.kind === 'void') {
@@ -699,7 +709,8 @@ function emitPython(contract: Contract): void {
       baseHooks.push(
         '    @abstractmethod\n    def _create_layer_client(self, handle: int) -> LayerClient:\n        """Creates the public layer client for a layer handle."""',
         '    @abstractmethod\n    def _create_group_client(self, handle: int) -> GroupClient:\n        """Creates the public group client for a layer handle."""',
-        '    @abstractmethod\n    def _create_sprite_client(self, layer: int, sprite: int) -> SpriteClient:\n        """Creates the public sprite client for a layer/sprite handle pair."""'
+        '    @abstractmethod\n    def _create_sprite_client(self, layer: int, sprite: int) -> SpriteClient:\n        """Creates the public sprite client for a layer/sprite handle pair."""',
+        '    @abstractmethod\n    def _create_audio_client(self) -> AudioClient:\n        """Creates the public audio client sharing this generator runtime."""'
       );
     } else if (isLayer) {
       baseHooks.push(
@@ -736,7 +747,7 @@ function emitPython(contract: Contract): void {
       'from __future__ import annotations',
       '',
       ...(isRuntime ? ['from abc import ABC, abstractmethod', ''] : []),
-      `from ...api.${snake(tag)}_api import ${tag}API`,
+      `from ...api.${pythonApiModule(tag)} import ${tag}API`,
       ...(isAnimation
         ? [
             'from ...api.animation_api import AnimationAPI',
@@ -746,7 +757,10 @@ function emitPython(contract: Contract): void {
       ...(isRuntime ? ['from ...api_client import ApiClient'] : []),
       'from ...client_support import ClientSessions',
       ...(isRuntime
-        ? ['from typing import Any, Optional']
+        ? [
+            ...(tag === 'Generator' ? ['from typing import overload'] : []),
+            'from typing import Any, Optional',
+          ]
         : ['from abc import ABC, abstractmethod', 'from typing import Any']),
       `from .._base.${section}.${snake(className)} import ${className} as ${className}Base`,
       ...(isAnimation ? ['from .sprite import Sprite'] : []),
@@ -768,12 +782,29 @@ function emitPython(contract: Contract): void {
         `The abstract stateless osb_client \`${className}\` client. Call its class methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.`
       )}\n\n    @classmethod\n    def _configuration(cls) -> Any:\n        """Returns the shared stateless native bridge configuration."""\n        return ClientSessions.stateless_configuration()\n\n    @classmethod\n    def _api(cls) -> ${tag}API:\n        """Returns the generated \`${tag}\` API client bound to the stateless bridge."""\n        return ${tag}API(cls._configuration())\n\n    @staticmethod\n    @abstractmethod\n    def _stateless_client_marker() -> None:\n        """Marks this static stateless client as abstract so it cannot be initialized."""\n`;
     } else if (tag === 'Generator') {
-      const publicConstructor = `    def __init__(self, client_or_width: Any = None, height: float = 480.0, *, api_client: Optional[ApiClient] = None) -> None:\n        """Creates a new \`Generator\` client. Remember to close or dispose it after use when initialized explicitly."""\n        if isinstance(client_or_width, (int, float)) and not isinstance(client_or_width, bool):\n            width = float(client_or_width)\n            height = float(height)\n        elif client_or_width is not None:\n            api_client = client_or_width\n            width = 640.0\n            height = 480.0\n        else:\n            width = 640.0\n            height = float(height)\n        lease = ClientSessions.runtime(api_client, width, height)\n        super().__init__(GeneratorAPI(lease.api_client))\n        self._configuration = lease.api_client\n        self._client_lease = lease`;
+      const publicConstructor = `    @overload
+    def __init__(self) -> None:
+        """Creates a new \`Generator\` client with the default 640x480 resolution. Remember to close or dispose it after use when initialized explicitly."""
+        ...
+
+    @overload
+    def __init__(self, width: float, height: float = 480.0) -> None:
+        """Creates a new \`Generator\` client with the given storyboard resolution. Remember to close or dispose it after use when initialized explicitly."""
+        ...
+
+    @overload
+    def __init__(self, api_client: ApiClient) -> None:
+        """Creates a new \`Generator\` client using the given API client. Remember to close or dispose it after use when initialized explicitly."""
+        ...
+
+    def __init__(self, client_or_width: Any = None, height: float = 480.0, *, api_client: Optional[ApiClient] = None) -> None:
+        """Creates a new \`Generator\` client. Remember to close or dispose it after use when initialized explicitly."""
+        if isinstance(client_or_width, (int, float)) and not isinstance(client_or_width, bool):\n            width = float(client_or_width)\n            height = float(height)\n        elif client_or_width is not None:\n            api_client = client_or_width\n            width = 640.0\n            height = 480.0\n        else:\n            width = 640.0\n            height = float(height)\n        lease = ClientSessions.runtime(api_client, width, height)\n        super().__init__(GeneratorAPI(lease.api_client))\n        self._configuration = lease.api_client\n        self._client_lease = lease`;
       const publicHooks = [
         '    def _create_layer_client(self, handle: int) -> Layer:\n        """Creates the public layer client for a layer handle."""\n        return LayerImpl(self._configuration, handle)',
         '    def _create_group_client(self, handle: int) -> Group:\n        """Creates the public group client for a layer handle."""\n        return GroupImpl(self._configuration, handle)',
         '    def _create_sprite_client(self, layer: int, sprite: int) -> Sprite:\n        """Creates the public sprite client for a layer/sprite handle pair."""\n        return SpriteImpl(self._configuration, layer, sprite)',
-        '    def create_audio(self) -> Audio:\n        """Creates an audio client sharing this generator\'s runtime bridge."""\n        return AudioImpl(self._configuration)',
+        '    def _create_audio_client(self) -> Audio:\n        """Creates the public audio client sharing this generator runtime."""\n        return AudioImpl(self._configuration)',
       ];
       publicText = `${dedupedPublicImports.join('\n')}\n\n\nclass ${className}(${className}Base):\n${classDoc(
         `The osb_client \`Generator\` client. This is the only runtime client initialized explicitly. Remember to close or dispose it after use when you initialize it explicitly.`

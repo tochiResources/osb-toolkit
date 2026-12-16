@@ -18,6 +18,7 @@ const cppOsbClientTags = [
   'Core',
   'Curve',
   'Parsing',
+  'IO',
   'Keyframe',
   'Timeline',
   'Color',
@@ -1088,6 +1089,8 @@ function cppResultType(tag: string, op: Operation): string {
     case 'groupObject':
     case 'groupClient':
       return 'Group';
+    case 'audioClient':
+      return 'Audio';
     case 'void':
       return 'void';
     case 'bool':
@@ -1529,6 +1532,9 @@ function genericRuntimeBody(tag: string, op: Operation, option: OptionModel | un
       'return create_layer_client(static_cast<int>(handle.at("layer").number()));',
     ].join('\n');
   }
+  if (info.kind === 'audioClient') {
+    return [`${callExpression};`, 'return Audio(*library_, bridge_);'].join('\n');
+  }
   return genericResult(tag, op, callExpression);
 }
 
@@ -1640,10 +1646,6 @@ function emitBaseClass(
   const overloadDecls =
     tag === 'Generator'
       ? `
-    /// The audio client bound to this generator's live runtime.
-    Audio audio() const;
-    /// Creates an audio client sharing this generator's runtime bridge.
-    Audio create_audio() const;
     /// The underlying low-level runtime for raw requests and transactions.
     sdk::Runtime& native() const { return *sb_; }
     /// Resolve or create a layer by name.
@@ -1890,15 +1892,7 @@ function emitBaseDefinitions(
     })
     .join('\n\n');
   if (tag !== 'Generator') return methods;
-  const overloads = `inline Audio GeneratorBase::audio() const {
-    return Audio(*library_, bridge_);
-}
-
-inline Audio GeneratorBase::create_audio() const {
-    return Audio(*library_, bridge_);
-}
-
-inline Layer GeneratorBase::get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer) {
+  const overloads = `inline Layer GeneratorBase::get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer) {
     LayerHandleOptions options;
     options.name = name;
     options.osb_layer = osb_layer;

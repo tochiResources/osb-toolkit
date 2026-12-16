@@ -169,6 +169,8 @@ export function tsResultType(
     case 'groupObject':
     case 'groupClient':
       return clientType('Group');
+    case 'audioClient':
+      return clientType('Audio');
     case 'spriteClient':
       return clientType('Sprite');
     case 'void':
@@ -278,9 +280,15 @@ function tsParamName(name: string): string {
 }
 
 function tsApiMethodName(name: string): string {
-  // OpenAPI Generator escapes the `boolean` operation method with a leading
-  // underscore because it collides with the TypeScript primitive type.
-  return name === 'boolean' ? '_boolean' : name === 'new' ? '_new' : name;
+  // OpenAPI Generator escapes operation methods that collide with built-in
+  // names (`boolean`, `new`, `exists`) with a leading underscore.
+  return name === 'boolean'
+    ? '_boolean'
+    : name === 'new'
+      ? '_new'
+      : name === 'exists'
+        ? '_exists'
+        : name;
 }
 
 const generatorGetterNames = new Set([
@@ -433,6 +441,8 @@ function tsMethod(
     statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createLayerClient(handle.layer ?? ${isLayer ? 'this.handle' : '0'});`;
   } else if (info.kind === 'groupObject' || info.kind === 'groupClient') {
     statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createGroupClient(handle.layer ?? ${isLayer ? 'this.handle' : '0'});`;
+  } else if (info.kind === 'audioClient') {
+    statement = `        await ${clientApi}.${apiMethod}(${call});\n        return this.createAudioClient();`;
   } else if (info.kind === 'spriteClient') {
     statement = `        const handle = await ${clientApi}.${apiMethod}(${call});\n        return this.createSpriteClient(handle.layer, handle.sprite);`;
   } else if (info.kind === 'void') {
@@ -669,6 +679,7 @@ function emitTypeScript(contract: Contract): void {
       addClientRef('Layer');
       addClientRef('Group');
       addClientRef('Sprite');
+      addClientRef('Audio');
     }
     if (isLayer) {
       addClientRef('Sprite');
@@ -786,7 +797,8 @@ function emitTypeScript(contract: Contract): void {
       baseHooks.push(
         '    /** Creates the public layer client for a layer handle. */\n    protected abstract createLayerClient(handle: number): LayerClient;',
         '    /** Creates the public group client for a layer handle. */\n    protected abstract createGroupClient(handle: number): GroupClient;',
-        '    /** Creates the public sprite client for a layer/sprite handle pair. */\n    protected abstract createSpriteClient(layer: number, sprite: number): SpriteClient;'
+        '    /** Creates the public sprite client for a layer/sprite handle pair. */\n    protected abstract createSpriteClient(layer: number, sprite: number): SpriteClient;',
+        '    /** Creates the public audio client sharing this generator runtime. */\n    protected abstract createAudioClient(): AudioClient;'
       );
     } else if (isLayer) {
       baseHooks.push(
@@ -820,7 +832,9 @@ function emitTypeScript(contract: Contract): void {
         ? tag === 'Generator'
           ? `import {\n    registerClientLifecycle,\n    resolveRuntimeConfiguration,\n    type Disposable,\n} from '../../bridge';`
           : `import {\n    registerClientLifecycle,\n    type Disposable,\n} from '../../bridge';`
-        : `import { statelessConfiguration } from '../../bridge';`,
+        : tag === 'IO'
+          ? `import { ioConfiguration } from '../../bridge';`
+          : `import { statelessConfiguration } from '../../bridge';`,
     ];
     publicImports.push(`import { ${tag}API } from '../../api/${tag}API';`);
     if (isAnimation) {
@@ -847,9 +861,7 @@ function emitTypeScript(contract: Contract): void {
     // Deduplicate imports (Generator imports the same classes it references as hooks).
     const dedupedPublicImports = [...new Set(publicImports)];
     const constructorDoc = jsdoc(
-      tag === 'Generator'
-        ? 'Creates a new `Generator` client. Remember to dispose it after use when initialized explicitly.'
-        : `Creates a new \`${className}\` client.`,
+      tag === 'Generator' ? '' : `Creates a new \`${className}\` client.`,
       '    '
     );
     const instanceDoc = jsdoc(`Returns whether \`value\` is a \`${className}\` instance.`, '    ');
@@ -866,18 +878,23 @@ function emitTypeScript(contract: Contract): void {
             `${tsDoc(tag, op, optionFor(contract, op), [], '    ')}    static readonly ${op.name}: typeof ${className}Base.${op.name} = ${className}Base.${op.name};`
         )
         .join('\n\n');
-      publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export abstract class ${className} extends ${className}Base {\n    /** The shared stateless native bridge configuration. */\n    protected static get configuration(): Configuration {\n        return statelessConfiguration();\n    }\n\n    /** The generated \`${tag}\` API client bound to the stateless native bridge. */\n    protected static get api(): ${tag}API {\n        return new ${tag}API(this.configuration);\n    }${ownStaticMethods ? `\n\n${ownStaticMethods}` : ''}\n}\n`;
+      publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export abstract class ${className} extends ${className}Base {\n    /** The shared stateless native bridge configuration. */\n    protected static get configuration(): Configuration {\n        return ${tag === 'IO' ? 'ioConfiguration()' : 'statelessConfiguration()'};\n    }\n\n    /** The generated \`${tag}\` API client bound to the stateless native bridge. */\n    protected static get api(): ${tag}API {\n        return new ${tag}API(this.configuration);\n    }${ownStaticMethods ? `\n\n${ownStaticMethods}` : ''}\n}\n`;
     } else if (tag === 'Generator') {
       const classDoc = jsdoc(
         `The osbClient \`Generator\` client.\n\nThis is the only runtime client initialized explicitly. Remember to call \`dispose()\` after use to release its native runtime.`
       );
-      const publicConstructor = `    constructor(configurationOrWidth?: Configuration | number, height = 480) {
-        const configuration = typeof configurationOrWidth === 'number' ? undefined : configurationOrWidth;
-        const resolved = resolveRuntimeConfiguration(
-            configuration,
-            typeof configurationOrWidth === 'number' ? configurationOrWidth : 640,
-            height
-        );
+      const publicConstructor = `    /** Creates a new \`Generator\` client with the default 640x480 resolution. Remember to dispose it after use when initialized explicitly. */
+    constructor();
+    /** Creates a new \`Generator\` client with the given storyboard resolution. Remember to dispose it after use when initialized explicitly. */
+    constructor(width: number, height?: number);
+    /** Creates a new \`Generator\` client using the given configuration. Remember to dispose it after use when initialized explicitly. */
+    constructor(configuration: Configuration);
+    /** Creates a new \`Generator\` client. Remember to dispose it after use when initialized explicitly. */
+    constructor(...args: [] | [width: number, height?: number] | [configuration: Configuration]) {
+        const configuration = args.length > 0 && typeof args[0] !== 'number' ? args[0] : undefined;
+        const width = typeof args[0] === 'number' ? args[0] : 640;
+        const height = typeof args[0] === 'number' ? (args[1] ?? 480) : 480;
+        const resolved = resolveRuntimeConfiguration(configuration, width, height);
         super(resolved.configuration, new ${tag}API(resolved.configuration));
         registerClientLifecycle(this, resolved.dispose);
     }`;
@@ -894,8 +911,7 @@ function emitTypeScript(contract: Contract): void {
         return new SpriteImpl(this.configuration, layer, sprite);
     }
 
-    /** Creates an audio client sharing this generator's runtime bridge. */
-    createAudio(): Audio {
+    protected createAudioClient(): Audio {
         return new AudioImpl(this.configuration);
     }`;
       publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export class ${className} extends ${className}Base implements Disposable {\n${constructorDoc}${publicConstructor}\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${className} {\n        return value instanceof ${className};\n    }${publicHooks}\n}\n`;

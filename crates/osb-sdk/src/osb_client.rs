@@ -1340,18 +1340,6 @@ impl Generator {
         }
     }
 
-    /// Creates the audio client bound to this generator's live runtime.
-    pub fn create_audio(&mut self) -> Audio<'_> {
-        Audio {
-            sb: Some(&mut self.sb),
-        }
-    }
-
-    /// The audio client bound to this generator's live runtime.
-    pub fn audio(&mut self) -> Audio<'_> {
-        self.create_audio()
-    }
-
     /// Return the duration of the runtime's loaded audio in milliseconds.
     pub fn audio_duration(&mut self) -> Result<f64, Error> {
         let result: models::AudioDurationResult =
@@ -1387,6 +1375,14 @@ impl Generator {
     ) -> Result<Option<models::ControlPoint>, Error> {
         self.sb
             .exec(json!({ "op": "Generator.controlPointAt", "time": options.time }))
+    }
+
+    /// Create an audio client bound to this generator's runtime.
+    pub fn create_audio(&mut self) -> Result<Audio<'_>, Error> {
+        let _: models::OkResult = self.sb.exec(json!({ "op": "Generator.createAudio" }))?;
+        Ok(Audio {
+            sb: Some(&mut self.sb),
+        })
     }
 
     /// Create an anonymous nested child group beneath the specified parent layer or group.
@@ -2284,7 +2280,6 @@ fn helper_command_list(
 
 /// The composed stateless osb_client, mirroring the other SDKs' entry points.
 pub struct Client {
-    pub audio: Audio<'static>,
     pub core: Core,
     pub curve: Curve,
     pub parsing: Parsing,
@@ -2310,7 +2305,6 @@ impl Default for Client {
 impl Client {
     pub fn new() -> Self {
         Client {
-            audio: Audio { sb: None },
             core: Core,
             curve: Curve,
             parsing: Parsing,

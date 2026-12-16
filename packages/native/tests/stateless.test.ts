@@ -3,8 +3,14 @@ import { fileURLToPath } from 'node:url';
 
 import { describe, expect, it } from 'vitest';
 
-import { bake3d, parseOsb, parseOsu, Runtime, version } from '../src/index.js';
-
+import {
+  bake3d,
+  coreVersion,
+  ioRename,
+  parseOsb,
+  parseOsu,
+  version,
+} from '../src/runtime/index.js';
 /** The corpus is also exercised by the Rust, TS, C#, C++ and Python bindings. */
 const corpusPath = fileURLToPath(
   new URL('../../../crates/osb-runtime/tests/golden/storyboarding3d/basic.json', import.meta.url)
@@ -20,9 +26,15 @@ interface Case {
   expect: Expect;
 }
 
-describe('@tochii/osb-toolkit-native (wasm)', () => {
+describe('@tochii/osb-toolkit-native stateless wasm API', () => {
   it('reports the version', () => {
     expect(version()).toBeTruthy();
+    expect(coreVersion()).toMatchObject({ version: version() });
+  });
+
+  it('exposes generated IO helpers', () => {
+    expect(typeof ioRename).toBe('function');
+    expect(ioRename({ from: 'a', to: 'b' })).toHaveProperty('error');
   });
 
   it('bakes the shared golden corpus', () => {
@@ -54,31 +66,5 @@ describe('@tochii/osb-toolkit-native (wasm)', () => {
       spriteCount: number;
     };
     expect(summary.spriteCount).toBe(1);
-  });
-
-  it('drives the storyboard runtime', () => {
-    const sb = new Runtime();
-    const handle = sb.createSprite('Foreground', 'sb/dot.png');
-    sb.exec({
-      op: 'Sprite.command',
-      kind: 'move',
-      layer: handle.layer,
-      sprite: handle.sprite,
-      startTime: 0,
-      endTime: 1000,
-      start: { x: 0, y: 0 },
-      end: { x: 100, y: 0 },
-    });
-    const state = sb.exec({
-      op: 'Sprite.stateAt',
-      layer: handle.layer,
-      sprite: handle.sprite,
-      time: 500,
-    }) as { position: { x: number } };
-    expect(state.position.x).toBe(50);
-    expect(sb.isDisposed).toBe(false);
-    sb.dispose();
-    expect(sb.isDisposed).toBe(true);
-    sb.dispose();
   });
 });

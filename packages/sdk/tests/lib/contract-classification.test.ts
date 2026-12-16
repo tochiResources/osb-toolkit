@@ -1,0 +1,260 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+import { root, sectionPath } from './helpers';
+describe('stateless and runtime contract classification', () => {
+  const spec = JSON.parse(
+    readFileSync(join(root, 'bindings/openapi/osbtk.openapi.json'), 'utf8')
+  ) as {
+    paths: Record<string, { post?: { operationId?: string; 'x-osbtk-runtime'?: boolean } }>;
+  };
+  const operations = Object.values(spec.paths)
+    .map(item => item.post)
+    .filter((operation): operation is NonNullable<typeof operation> =>
+      Boolean(operation?.operationId)
+    );
+  const runtimeTags = new Set(
+    operations
+      .filter(operation => operation['x-osbtk-runtime'] === true)
+      .map(operation => operation.operationId!.split('.')[0])
+  );
+
+  it('marks runtime operations explicitly and defaults stateless', () => {
+    expect(runtimeTags.has('Generator')).toBe(true);
+    expect([...runtimeTags].sort()).toEqual(
+      ['Animation', 'Audio', 'Generator', 'Group', 'Layer', 'Sample', 'Sprite'].sort()
+    );
+    expect(
+      operations.find(op => op.operationId === 'Core.version')?.['x-osbtk-runtime']
+    ).toBeUndefined();
+    expect(operations.filter(op => op['x-osbtk-runtime'] === true).length).toBeGreaterThan(100);
+  });
+
+  it('uses positional generator getters without GeneratorObjectOptions', () => {
+    const files = [
+      'packages/sdk/src/lib/client/base/runtime/Generator.ts',
+      'bindings/csharp/tochiRes.osbTK/src/Client/Base/Runtime/Generator.cs',
+      'bindings/java/src/main/java/moe/tochi/osbtk/client/base/runtime/Generator.java',
+      'bindings/python/osbtk/client/_base/runtime/generator.py',
+      'bindings/go/osbtk/client/runtime/base_generator.go',
+      'bindings/cpp/osbtk_osb_client.hpp',
+      'crates/osb-sdk/src/osb_client.rs',
+    ];
+    for (const file of files) {
+      const source = readFileSync(join(root, file), 'utf8');
+      expect(source, file).not.toContain('GeneratorObjectOptions');
+    }
+    for (const file of files) {
+      if (file.endsWith('base_generator.go')) continue;
+      const source = readFileSync(join(root, file), 'utf8');
+      expect(source, file).not.toMatch(
+        /\bget(?:Sprite|Line|Triangle|Mesh|Scene|Camera)\([^)]*Options/
+      );
+    }
+    const ts = readFileSync(join(root, files[0]), 'utf8');
+    for (const name of [
+      'getSprite',
+      'getLine',
+      'getTriangle',
+      'getMesh',
+      'getScene',
+      'getCamera',
+    ]) {
+      expect(ts).toContain(`async ${name}(index: number):`);
+      expect(ts).toContain(`async ${name}(name: string):`);
+      expect(ts).not.toContain(`${name}(options:`);
+    }
+  });
+
+  it('preserves transaction operations in generated Generator clients', () => {
+    const expectMethods = (file: string, patterns: RegExp[]) => {
+      const source = readFileSync(join(root, file), 'utf8');
+      for (const pattern of patterns) expect(source).toMatch(pattern);
+    };
+
+    expectMethods('packages/sdk/src/lib/client/base/runtime/Generator.ts', [
+      /async beginTransaction\(/,
+      /async commitTransaction\(/,
+      /async rollbackTransaction\(/,
+    ]);
+    expectMethods('bindings/csharp/tochiRes.osbTK/src/Client/Base/Runtime/Generator.cs', [
+      /public void BeginTransaction\(/,
+      /public bool CommitTransaction\(/,
+      /public bool RollbackTransaction\(/,
+    ]);
+    expectMethods(
+      'bindings/java/src/main/java/moe/tochi/osbtk/client/base/runtime/Generator.java',
+      [
+        /public void beginTransaction\(/,
+        /public boolean commitTransaction\(/,
+        /public boolean rollbackTransaction\(/,
+      ]
+    );
+    expectMethods('bindings/python/osbtk/client/_base/runtime/generator.py', [
+      /def begin_transaction\(/,
+      /def commit_transaction\(/,
+      /def rollback_transaction\(/,
+    ]);
+    expectMethods('bindings/go/osbtk/client/runtime/base_generator.go', [
+      /func \(c \*generatorBase\) BeginTransaction\(/,
+      /func \(c \*generatorBase\) CommitTransaction\(/,
+      /func \(c \*generatorBase\) RollbackTransaction\(/,
+    ]);
+    expectMethods('bindings/cpp/osbtk_osb_client.hpp', [
+      /void begin_transaction\(\);/,
+      /bool commit_transaction\(\);/,
+      /bool rollback_transaction\(\);/,
+    ]);
+    expectMethods('crates/osb-sdk/src/osb_client.rs', [
+      /pub fn begin_transaction\(&mut self\)/,
+      /pub fn commit_transaction\(&mut self\)/,
+      /pub fn rollback_transaction\(&mut self\)/,
+    ]);
+  });
+
+  it('renames model schemas without an Input suffix and resolves name collisions', () => {
+    const spec = JSON.parse(
+      readFileSync(join(root, 'bindings/openapi/osbtk.openapi.json'), 'utf8')
+    ) as { components: { schemas: Record<string, unknown> } };
+    const schemas = Object.keys(spec.components.schemas);
+    expect(schemas.filter(name => name.endsWith('Input'))).toEqual([]);
+    for (const name of [
+      'Node2d',
+      'Node3d',
+      'Scene2d',
+      'Scene3d',
+      'Scene',
+      'Camera2d',
+      'Camera3d',
+      'World',
+      'WorldSpace',
+      'Timeline',
+      'TimelineClip',
+      'TimelineContext',
+      'ColorStop',
+      'OptimizeOptions',
+      'TextOptions',
+    ]) {
+      expect(schemas, name).toContain(name);
+    }
+    for (const oldName of ['Node2dInput', 'Scene2dInput', 'WorldInput', 'TimelineInput']) {
+      expect(schemas, oldName).not.toContain(oldName);
+    }
+
+    // The renamed models are generated in every SDK under their new names.
+    for (const name of [
+      'Node2d',
+      'Scene2d',
+      'Timeline',
+      'ColorStop',
+      'OptimizeOptions',
+      'TextOptions',
+    ]) {
+      expect(existsSync(join(root, `packages/sdk/src/lib/models/${name}.ts`)), name).toBe(true);
+      expect(
+        existsSync(join(root, `bindings/csharp/tochiRes.osbTK/src/generated/Model/${name}.cs`)),
+        name
+      ).toBe(true);
+      expect(
+        existsSync(join(root, `bindings/java/src/main/java/moe/tochi/osbtk/model/${name}.java`)),
+        name
+      ).toBe(true);
+    }
+    const snakeName = (name: string) => name.replace(/([a-z0-9])([A-Z])/g, '$1_$2').toLowerCase();
+    for (const name of [
+      'Node2d',
+      'Scene2d',
+      'Timeline',
+      'ColorStop',
+      'OptimizeOptions',
+      'TextOptions',
+    ]) {
+      const snake = snakeName(name);
+      expect(existsSync(join(root, `bindings/python/osbtk/models/${snake}.py`)), name).toBe(true);
+      expect(existsSync(join(root, `bindings/go/osbtk/model_${snake}.go`)), name).toBe(true);
+      expect(existsSync(join(root, `crates/osb-sdk/src/models/${snake}.rs`)), name).toBe(true);
+    }
+
+    // Collisions between a model and its client class are resolved per language.
+    const tsScene2d = readFileSync(
+      join(root, 'packages/sdk/src/lib/client/base/runtime/Scene2d.ts'),
+      'utf8'
+    );
+    expect(tsScene2d).toContain(
+      "import type { Scene2d as Scene2dModel } from '../../../models/Scene2d';"
+    );
+    expect(tsScene2d).toContain('static async addChild(child: Node2d, scene: Scene2dModel)');
+    expect(tsScene2d).toContain('static async generate(input: Scene2dModel)');
+    const cpp = readFileSync(join(root, 'bindings/cpp/osbtk_osb_client.hpp'), 'utf8');
+    for (const name of [
+      'Camera2d',
+      'Camera3d',
+      'Node2d',
+      'Node3d',
+      'Scene2d',
+      'Scene3d',
+      'Timeline',
+      'TimelineContext',
+      'World',
+    ]) {
+      expect(cpp, name).toContain(`struct ${name}Model {`);
+      expect(cpp, name).toContain(`class ${name} : public`);
+    }
+    const javaScene2d = readFileSync(
+      join(root, 'bindings/java/src/main/java/moe/tochi/osbtk/client/base/runtime/Scene2d.java'),
+      'utf8'
+    );
+    expect(javaScene2d).toContain(
+      'public static moe.tochi.osbtk.model.Scene2d addChild(Node2d child, moe.tochi.osbtk.model.Scene2d scene)'
+    );
+    const csharpScene2d = readFileSync(
+      join(root, 'bindings/csharp/tochiRes.osbTK/src/Client/Base/Runtime/Scene2d.cs'),
+      'utf8'
+    );
+    expect(csharpScene2d).toContain(
+      'public static Model.Scene2d AddChild(Model.Node2d Child, Model.Scene2d Scene)'
+    );
+
+    // Request-options names that collided with renamed models are disambiguated.
+    const tsOptions = readFileSync(join(root, 'packages/sdk/src/lib/client/options.ts'), 'utf8');
+    expect(tsOptions).toContain('export interface OptimizeRequestOptions');
+    expect(tsOptions).toContain('export interface TextRequestOptions');
+    expect(tsOptions).toContain(
+      "import type { OptimizeOptions } from '../models/OptimizeOptions';"
+    );
+    expect(tsOptions).toContain("import type { TextOptions } from '../models/TextOptions';");
+    expect(tsOptions).toContain('options: OptimizeOptions;');
+    expect(tsOptions).toContain('layoutOptions?: TextOptions;');
+  });
+
+  it('generates static stateless superset classes and abstract runtime children', () => {
+    const clientRoot = join(root, 'packages/sdk/src/lib/client');
+    for (const tag of ['Text', 'Helpers', 'Core', 'Parsing']) {
+      const publicFile = readFileSync(join(clientRoot, sectionPath(tag), `${tag}.ts`), 'utf8');
+      expect(publicFile).toContain(`export abstract class ${tag}`);
+      expect(publicFile).not.toContain('implements Disposable');
+      expect(publicFile).not.toContain('constructor(');
+      expect(publicFile).toContain('protected static get configuration');
+      expect(publicFile).toContain('protected static get api');
+      const baseFile = readFileSync(
+        join(clientRoot, 'base', sectionPath(tag), `${tag}.ts`),
+        'utf8'
+      );
+      expect(baseFile).toContain(`export class ${tag}`);
+      expect(baseFile).not.toContain('abstract class');
+      expect(baseFile).not.toContain('Disposable');
+      expect(baseFile).toContain('static async');
+    }
+    for (const tag of ['Layer', 'Group', 'Sprite', 'Animation', 'Sample', 'Audio']) {
+      const file = readFileSync(join(clientRoot, 'runtime', `${tag}.ts`), 'utf8');
+      expect(file).toContain(`export abstract class ${tag}`);
+    }
+    const generator = readFileSync(join(clientRoot, 'runtime', 'Generator.ts'), 'utf8');
+    expect(generator).toContain('export class Generator');
+    expect(generator).toContain('dispose()');
+    expect(generator).toContain('createAudio');
+    expect(generator).toContain('Remember to dispose');
+  });
+});

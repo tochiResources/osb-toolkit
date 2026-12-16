@@ -72,6 +72,7 @@ from typing import overload
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
+    from ...runtime.audio import Audio as AudioClient
     from ...runtime.group import Group as GroupClient
     from ...runtime.layer import Layer as LayerClient
     from ...runtime.sprite import Sprite as SpriteClient
@@ -127,6 +128,10 @@ class Generator(Disposable, ABC):
     @abstractmethod
     def _create_sprite_client(self, layer: int, sprite: int) -> SpriteClient:
         """Creates the public sprite client for a layer/sprite handle pair."""
+
+    @abstractmethod
+    def _create_audio_client(self) -> AudioClient:
+        """Creates the public audio client sharing this generator runtime."""
 
     @overload
     def active_context(self) -> TimelineContextInfo:
@@ -703,6 +708,15 @@ class Generator(Disposable, ABC):
             The active beatmap's control points
         """
         return self._api.control_points()
+
+    def create_audio(self) -> AudioClient:
+        """Create an audio client bound to this generator's runtime.
+
+        Returns:
+            The audio client is ready
+        """
+        self._api.create_audio()
+        return self._create_audio_client()
 
     @overload
     def create_camera(self, dimension: SceneKind) -> SceneCameraValue:

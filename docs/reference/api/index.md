@@ -57,6 +57,7 @@ Single-field results are unwrapped: `OkResult` is
 ## Libraries
 
 - [Diagnostics](./libraries/Diagnostics.md)
+- [IO](./libraries/IO.md)
 - [Image](./libraries/Image.md)
 - [ImageGen](./libraries/ImageGen.md)
 - [Loop](./libraries/Loop.md)

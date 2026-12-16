@@ -18,14 +18,15 @@ public static class Audio
 
         try
         {
+            var audio = osb.GeneratorClient.CreateAudio();
             object audioFft = ExampleHelpers.Attempt(
                 "Audio.fft",
-                () => osb.Audio.Fft(new FftOptions { Path = wavPath, Magnitudes = 4 })
+                () => audio.Fft(new FftOptions { Path = wavPath, Magnitudes = 4 })
             );
             object audioFrequency = ExampleHelpers.Attempt(
                 "Audio.getFftFrequency",
                 () =>
-                    osb.Audio.GetFftFrequency(
+                    audio.GetFftFrequency(
                         new FftFrequencyOptions { CustomFrequency = 800 }
                     )
             );

@@ -15,11 +15,10 @@ async function main(): Promise<void> {
   writeWav(wavPath);
 
   try {
-    const audioFft = await attempt('Audio.fft', () =>
-      osb.audio.fft({ path: wavPath, magnitudes: 4 })
-    );
+    const audio = await osb.generator.createAudio();
+    const audioFft = await attempt('Audio.fft', () => audio.fft({ path: wavPath, magnitudes: 4 }));
     const audioFrequency = await attempt('Audio.getFftFrequency', () =>
-      osb.audio.getFftFrequency({ customFrequency: 800 })
+      audio.getFftFrequency({ customFrequency: 800 })
     );
 
     console.log({

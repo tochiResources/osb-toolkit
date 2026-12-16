@@ -213,6 +213,13 @@
 - [ImportOsbResult](./ImportOsbResult.md)
 - [InScreenBoundsRequest](./InScreenBoundsRequest.md)
 - [IntResult](./IntResult.md)
+- [IoListResult](./IoListResult.md)
+- [IoReadResult](./IoReadResult.md)
+- [IoTransferRequest](./IoTransferRequest.md)
+- [IoWriteRequest](./IoWriteRequest.md)
+- [IoWriteResult](./IoWriteResult.md)
+- [IoWriteTextRequest](./IoWriteTextRequest.md)
+- [IoWriteTextResult](./IoWriteTextResult.md)
 - [Keyframe1](./Keyframe1.md)
 - [Keyframe2](./Keyframe2.md)
 - [Keyframe2d](./Keyframe2d.md)
@@ -618,6 +625,9 @@ directly (shown as `—`).
 | [`HelperRequest`](./HelperRequest.md) | `HelperOptions` | [`Color`](../core/Color.md), [`Command`](../core/Command.md), [`Easing`](../core/Easing.md), [`Helpers`](../runtime/Helpers.md), [`Keyframe`](../core/Keyframe.md), [`Origin`](../core/Origin.md), [`Timeline`](../core/Timeline.md) |
 | [`ImageProcessRequest`](./ImageProcessRequest.md) | `ImageProcessOptions` | [`Image`](../libraries/Image.md) |
 | [`InScreenBoundsRequest`](./InScreenBoundsRequest.md) | `InScreenBoundsOptions` | [`Core`](../core/Core.md) |
+| [`IoTransferRequest`](./IoTransferRequest.md) | `IoTransferOptions` | [`IO`](../libraries/IO.md) |
+| [`IoWriteRequest`](./IoWriteRequest.md) | `IoWriteOptions` | [`IO`](../libraries/IO.md) |
+| [`IoWriteTextRequest`](./IoWriteTextRequest.md) | `IoWriteTextOptions` | [`IO`](../libraries/IO.md) |
 | [`KeyframeAlignKeyframesRequest`](./KeyframeAlignKeyframesRequest.md) | `KeyframeAlignKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
 | [`KeyframeEaseKeyframesRequest`](./KeyframeEaseKeyframesRequest.md) | `KeyframeEaseKeyframesOptions` | [`Keyframe`](../core/Keyframe.md) |
 | [`KeyframeFlattenRequest`](./KeyframeFlattenRequest.md) | `KeyframeFlattenOptions` | [`Keyframe`](../core/Keyframe.md) |
@@ -665,7 +675,7 @@ directly (shown as `—`).
 | [`OszImportRequest`](./OszImportRequest.md) | `OszImportOptions` | [`Parsing`](../core/Parsing.md) |
 | [`ParseBytesRequest`](./ParseBytesRequest.md) | `ParseBytesOptions` | [`Object3d`](../runtime/Object3d.md) |
 | [`ParseObjRequest`](./ParseObjRequest.md) | `ParseObjOptions` | [`Object3d`](../runtime/Object3d.md) |
-| [`PathRequest`](./PathRequest.md) | `PathOptions` | [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
+| [`PathRequest`](./PathRequest.md) | `PathOptions` | [`IO`](../libraries/IO.md), [`Image`](../libraries/Image.md), [`Media`](../libraries/Media.md), [`Parsing`](../core/Parsing.md), [`Generator`](../runtime/Generator.md) |
 | [`RandomIntRequest`](./RandomIntRequest.md) | `RandomIntOptions` | [`Generator`](../runtime/Generator.md) |
 | [`RandomRequest`](./RandomRequest.md) | `RandomOptions` | [`Generator`](../runtime/Generator.md) |
 | [`RandomSeedRequest`](./RandomSeedRequest.md) | `RandomSeedOptions` | [`Generator`](../runtime/Generator.md) |

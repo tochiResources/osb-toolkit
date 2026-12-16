@@ -4,16 +4,32 @@ from abc import ABC, abstractmethod
 from ...api.generator_api import GeneratorAPI
 from ...api_client import ApiClient
 from ...client_support import ClientSessions
+from typing import overload
 from typing import Any, Optional
 from .._base.runtime.generator import Generator as GeneratorBase
+from .audio import Audio, AudioImpl
 from .group import Group, GroupImpl
 from .layer import Layer, LayerImpl
 from .sprite import Sprite, SpriteImpl
-from .audio import Audio, AudioImpl
 
 
 class Generator(GeneratorBase):
     """The osb_client `Generator` client. This is the only runtime client initialized explicitly. Remember to close or dispose it after use when you initialize it explicitly."""
+
+    @overload
+    def __init__(self) -> None:
+        """Creates a new `Generator` client with the default 640x480 resolution. Remember to close or dispose it after use when initialized explicitly."""
+        ...
+
+    @overload
+    def __init__(self, width: float, height: float = 480.0) -> None:
+        """Creates a new `Generator` client with the given storyboard resolution. Remember to close or dispose it after use when initialized explicitly."""
+        ...
+
+    @overload
+    def __init__(self, api_client: ApiClient) -> None:
+        """Creates a new `Generator` client using the given API client. Remember to close or dispose it after use when initialized explicitly."""
+        ...
 
     def __init__(self, client_or_width: Any = None, height: float = 480.0, *, api_client: Optional[ApiClient] = None) -> None:
         """Creates a new `Generator` client. Remember to close or dispose it after use when initialized explicitly."""
@@ -53,6 +69,6 @@ class Generator(GeneratorBase):
         """Creates the public sprite client for a layer/sprite handle pair."""
         return SpriteImpl(self._configuration, layer, sprite)
 
-    def create_audio(self) -> Audio:
-        """Creates an audio client sharing this generator's runtime bridge."""
+    def _create_audio_client(self) -> Audio:
+        """Creates the public audio client sharing this generator runtime."""
         return AudioImpl(self._configuration)

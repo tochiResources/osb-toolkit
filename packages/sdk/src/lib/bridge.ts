@@ -1,4 +1,7 @@
-import * as native from '@tochii/osb-toolkit-native';
+import * as native from '@tochii/osb-toolkit-native/runtime';
+import { BrowserIO } from '@tochii/osb-toolkit-native/browser/io';
+import { NodeIO } from '@tochii/osb-toolkit-native/node/io';
+import type { IO } from '@tochii/osb-toolkit-native/node/io';
 
 import { Configuration, type FetchAPI } from './runtime';
 
@@ -78,6 +81,42 @@ let sharedStatelessConfiguration: Configuration | undefined;
 export function statelessConfiguration(): Configuration {
   sharedStatelessConfiguration ??= nativeConfiguration();
   return sharedStatelessConfiguration;
+}
+
+function isNodeRuntime(): boolean {
+  const process = (
+    globalThis as {
+      process?: { versions?: { node?: string } };
+    }
+  ).process;
+  return typeof process !== 'undefined' && Boolean(process?.versions?.node);
+}
+
+let sharedIO: IO | undefined;
+
+/**
+ * Resolves the stateless IO implementation for the current host context. Mixed
+ * contexts (for example a browser-like environment running under Node, such as
+ * Electron with node integration or a DOM test harness) prefer the Node host;
+ * pure browser contexts use the in-memory browser host.
+ */
+export function resolveIO(): IO {
+  sharedIO ??= isNodeRuntime() ? new NodeIO() : new BrowserIO();
+  return sharedIO;
+}
+
+let sharedIOConfiguration: Configuration | undefined;
+
+/**
+ * The shared stateless bridge configuration used by the generated `IO` client.
+ * Resolving it installs the correct context-specific WASM IO host first.
+ */
+export function ioConfiguration(): Configuration {
+  if (!sharedIOConfiguration) {
+    resolveIO();
+    sharedIOConfiguration = statelessConfiguration();
+  }
+  return sharedIOConfiguration;
 }
 
 /** A `Configuration` whose transport is a live runtime handle's bridge. */

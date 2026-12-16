@@ -4,6 +4,7 @@ using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 using Model = tochiRes.osbTK.Model;
+using AudioClient = global::tochiRes.osbTK.Client.Runtime.Audio;
 using GroupClient = global::tochiRes.osbTK.Client.Runtime.Group;
 using LayerClient = global::tochiRes.osbTK.Client.Runtime.Layer;
 using SpriteClient = global::tochiRes.osbTK.Client.Runtime.Sprite;
@@ -68,6 +69,9 @@ public abstract class Generator : IDisposable
 
     /// <summary>Creates the public sprite client for a layer/sprite handle pair.</summary>
     protected abstract SpriteClient CreateSpriteClient(int layer, int sprite);
+
+    /// <summary>Creates the public audio client sharing this generator runtime.</summary>
+    protected abstract AudioClient CreateAudioClient();
 
     /// <summary>
     /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
@@ -411,6 +415,16 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <returns>The active beatmap's control points</returns>
     public Model.ControlPointsResult ControlPoints() => api.ControlPoints();
+
+    /// <summary>
+    /// Create an audio client bound to this generator's runtime.
+    /// </summary>
+    /// <returns>The audio client is ready</returns>
+    public AudioClient CreateAudio()
+    {
+        api.CreateAudio();
+        return CreateAudioClient();
+    }
 
     /// <summary>
     /// Create a 2D or 3D camera reference value for use in a scene.

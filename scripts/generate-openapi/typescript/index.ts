@@ -14,6 +14,7 @@ import { join } from 'node:path';
 import { runGenerator, targets } from '../shared';
 import {
   documentTypeScriptModels,
+  emitStatelessWasmApi,
   emitTypeScriptClient,
   extendTypeScriptErrors,
   protectTransport,
@@ -75,6 +76,7 @@ export function generateTypeScript(): void {
     protectTransport(join(targets.typescript, 'api'));
     extendTypeScriptErrors(join(targets.typescript, 'runtime.ts'));
     emitTypeScriptClient();
+    emitStatelessWasmApi();
     console.log(`openapi: generated TypeScript SDK into ${targets.typescript}`);
   } finally {
     rmSync(out, { recursive: true, force: true });

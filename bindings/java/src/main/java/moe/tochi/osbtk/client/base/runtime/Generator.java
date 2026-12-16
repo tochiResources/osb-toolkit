@@ -181,6 +181,13 @@ public abstract class Generator implements AutoCloseable {
     protected abstract moe.tochi.osbtk.client.runtime.Sprite createSpriteClient(int layer, int sprite);
 
     /**
+     * Creates the public audio client sharing this generator runtime.
+     *
+     * @return the public audio client
+     */
+    protected abstract moe.tochi.osbtk.client.runtime.Audio createAudioClient();
+
+    /**
      * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
      *
      * @return The active timeline context information
@@ -666,6 +673,16 @@ public abstract class Generator implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.ControlPointsResult controlPoints() throws ApiException {
         return api.controlPoints();
+    }
+
+    /**
+     * Create an audio client bound to this generator's runtime.
+     *
+     * @return The audio client is ready
+     */
+    public moe.tochi.osbtk.client.runtime.Audio createAudio() throws ApiException {
+        api.createAudio();
+        return createAudioClient();
     }
 
     /**

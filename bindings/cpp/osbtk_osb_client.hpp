@@ -2732,6 +2732,30 @@ struct InScreenBoundsOptions {
     sdk::Vector2 origin = {};
 };
 
+/// A request to copy or rename a path.
+struct IoTransferOptions {
+    /// The source path.
+    std::string from = "";
+    /// The destination path.
+    std::string to = "";
+};
+
+/// A request to write raw bytes to a file.
+struct IoWriteOptions {
+    /// The bytes to write.
+    std::vector<int> content = {};
+    /// The destination file path.
+    std::string path = "";
+};
+
+/// A request to write UTF-8 text to a file.
+struct IoWriteTextOptions {
+    /// The UTF-8 text to write.
+    std::string content = "";
+    /// The destination file path.
+    std::string path = "";
+};
+
 /// Snap keyframe times to a beat grid with optional offset and subdivision.
 struct KeyframeAlignKeyframesOptions {
     /// The alignment beat duration.
@@ -7234,6 +7258,48 @@ inline std::string request_json(const ImageProcessOptions& value) {
     return body;
 }
 
+inline std::string request_json(const IoTransferOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("from", sdk::detail::quote(value.from));
+    add("to", sdk::detail::quote(value.to));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const IoWriteOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("content", json(value.content));
+    add("path", sdk::detail::quote(value.path));
+    body += "}";
+    return body;
+}
+
+inline std::string request_json(const IoWriteTextOptions& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    add("content", sdk::detail::quote(value.content));
+    add("path", sdk::detail::quote(value.path));
+    body += "}";
+    return body;
+}
+
 inline std::string request_json(const KeyframeAlignKeyframesOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -9101,6 +9167,62 @@ protected:
     static sdk::Storyboarding impl() { return sdk::Storyboarding(configuration()); }
 };
 
+/// The stateless osb_client `IO` base client.
+class IOBase {
+public:
+    /// Copy a file from one path to another.
+    static void copy(const IoTransferOptions& options);
+
+    /// Create a directory and any missing parents.
+    static void create_dir_all(const PathOptions& options);
+
+    /// Detect the host environment the filesystem bridge is running in.
+    static std::string environment();
+
+    /// Whether a path exists.
+    static bool exists(const PathOptions& options);
+
+    /// Return the size of a file in bytes.
+    static double file_size(const PathOptions& options);
+
+    /// Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.
+    static std::string install_global_host();
+
+    /// Whether a path is a directory.
+    static bool is_dir(const PathOptions& options);
+
+    /// Whether a path is a regular file.
+    static bool is_file(const PathOptions& options);
+
+    /// List a directory's entry names, sorted.
+    static Json list(const PathOptions& options);
+
+    /// Read a file into a byte array.
+    static Json read(const PathOptions& options);
+
+    /// Read a file into a UTF-8 string.
+    static std::string read_string(const PathOptions& options);
+
+    /// Remove a directory and everything inside it.
+    static void remove_dir_all(const PathOptions& options);
+
+    /// Remove a file.
+    static void remove_file(const PathOptions& options);
+
+    /// Rename or move a file from one path to another.
+    static void rename(const IoTransferOptions& options);
+
+    /// Write bytes to a file and return the written content and resolved path.
+    static Json write(const IoWriteOptions& options);
+
+    /// Write a UTF-8 string to a file and return the written content and resolved path.
+    static Json write_string(const IoWriteTextOptions& options);
+
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+
 /// The stateless osb_client `Keyframe` base client.
 class KeyframeBase {
 public:
@@ -10485,6 +10607,9 @@ public:
     /// Return all control points from the loaded beatmap.
     Json control_points();
 
+    /// Create an audio client bound to this generator's runtime.
+    Audio create_audio();
+
     /// Create a 2D or 3D camera reference value for use in a scene.
     Json create_camera(const GeneratorCameraCreateOptions& options);
 
@@ -10625,10 +10750,6 @@ public:
 
     /// Return the runtime's single world, or null when no world has been created yet.
     Json world();
-    /// The audio client bound to this generator's live runtime.
-    Audio audio() const;
-    /// Creates an audio client sharing this generator's runtime bridge.
-    Audio create_audio() const;
     /// The underlying low-level runtime for raw requests and transactions.
     sdk::Runtime& native() const { return *sb_; }
     /// Resolve or create a layer by name.
@@ -10702,6 +10823,17 @@ protected:
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
 inline Parsing::~Parsing() = default;
+
+/// The abstract stateless osb_client `IO` client. Call its static methods directly; it cannot be initialized explicitly.
+class IO : public detail::IOBase {
+public:
+    /// Pure virtual destructor so the stateless client cannot be instantiated.
+    virtual ~IO() = 0;
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline IO::~IO() = default;
 
 /// The abstract stateless osb_client `Keyframe` client. Call its static methods directly; it cannot be initialized explicitly.
 class Keyframe : public detail::KeyframeBase {
@@ -11417,6 +11549,70 @@ inline sdk::Beatmap ParsingBase::parse_osu_file(const PathOptions& options) {
 
 inline sdk::PointList ParsingBase::simplify(const SimplifyOptions& options) {
     return curve().simplify(options.points, options.tolerance);
+}
+
+inline void IOBase::copy(const IoTransferOptions& options) {
+    detail::call(configuration(), "IO.copy", request_json(options));
+}
+
+inline void IOBase::create_dir_all(const PathOptions& options) {
+    detail::call(configuration(), "IO.createDirAll", request_json(options));
+}
+
+inline std::string IOBase::environment() {
+    return detail::call(configuration(), "IO.environment", "{}").at("value").string();
+}
+
+inline bool IOBase::exists(const PathOptions& options) {
+    return detail::call(configuration(), "IO.exists", request_json(options)).at("value").boolean();
+}
+
+inline double IOBase::file_size(const PathOptions& options) {
+    return detail::call(configuration(), "IO.fileSize", request_json(options)).at("value").number();
+}
+
+inline std::string IOBase::install_global_host() {
+    return detail::call(configuration(), "IO.installGlobalHost", "{}").at("value").string();
+}
+
+inline bool IOBase::is_dir(const PathOptions& options) {
+    return detail::call(configuration(), "IO.isDir", request_json(options)).at("value").boolean();
+}
+
+inline bool IOBase::is_file(const PathOptions& options) {
+    return detail::call(configuration(), "IO.isFile", request_json(options)).at("value").boolean();
+}
+
+inline Json IOBase::list(const PathOptions& options) {
+    return detail::call(configuration(), "IO.list", request_json(options));
+}
+
+inline Json IOBase::read(const PathOptions& options) {
+    return detail::call(configuration(), "IO.read", request_json(options));
+}
+
+inline std::string IOBase::read_string(const PathOptions& options) {
+    return detail::call(configuration(), "IO.readString", request_json(options)).at("value").string();
+}
+
+inline void IOBase::remove_dir_all(const PathOptions& options) {
+    detail::call(configuration(), "IO.removeDirAll", request_json(options));
+}
+
+inline void IOBase::remove_file(const PathOptions& options) {
+    detail::call(configuration(), "IO.removeFile", request_json(options));
+}
+
+inline void IOBase::rename(const IoTransferOptions& options) {
+    detail::call(configuration(), "IO.rename", request_json(options));
+}
+
+inline Json IOBase::write(const IoWriteOptions& options) {
+    return detail::call(configuration(), "IO.write", request_json(options));
+}
+
+inline Json IOBase::write_string(const IoWriteTextOptions& options) {
+    return detail::call(configuration(), "IO.writeString", request_json(options));
 }
 
 inline Json KeyframeBase::align_keyframes(const KeyframeAlignKeyframesOptions& options) {
@@ -12691,6 +12887,11 @@ inline Json GeneratorBase::control_points() {
     return sb_->exec("Generator.controlPoints", "{}");
 }
 
+inline Audio GeneratorBase::create_audio() {
+    sb_->exec("Generator.createAudio", "{}");
+    return Audio(*library_, bridge_);
+}
+
 inline Json GeneratorBase::create_camera(const GeneratorCameraCreateOptions& options) {
     return sb_->exec("Generator.createCamera", detail::merge_json("{}", request_json(options)));
 }
@@ -12879,14 +13080,6 @@ inline Json GeneratorBase::timing_ticks(const TimingTickSpanOptions& options) {
 
 inline Json GeneratorBase::world() {
     return sb_->exec("Generator.world", "{}");
-}
-
-inline Audio GeneratorBase::audio() const {
-    return Audio(*library_, bridge_);
-}
-
-inline Audio GeneratorBase::create_audio() const {
-    return Audio(*library_, bridge_);
 }
 
 inline Layer GeneratorBase::get_layer(const std::string& name, std::optional<sdk::OsbLayer> osb_layer) {

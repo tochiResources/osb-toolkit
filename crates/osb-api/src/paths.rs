@@ -50,6 +50,10 @@ use crate::helper::{
 };
 use crate::image::{ImageInfo, ImageProcessRequest, PathRequest};
 use crate::image_gen::{AtlasRequest, AtlasResult, RenderShapesRequest};
+use crate::io::{
+    IoListResult, IoReadResult, IoTransferRequest, IoWriteRequest, IoWriteResult,
+    IoWriteTextRequest, IoWriteTextResult,
+};
 use crate::mapset::{
     Beatmap, ControlPoint, ExportOsuRequest, ExportOsuResult, OszExportRequest, OszImportRequest,
 };
@@ -4705,3 +4709,204 @@ pub(crate) fn generator_bpm_at() {}
 )]
 #[allow(dead_code)]
 pub(crate) fn generator_beat_duration_at() {}
+
+#[utoipa::path(
+    post,
+    path = "/runtime/Generator.createAudio",
+    tag = "Generator",
+    operation_id = "Generator.createAudio",
+    description = "Create an audio client bound to this generator's runtime.",
+    responses((status = 200, description = "The audio client is ready", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn generator_create_audio() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.environment",
+    tag = "IO",
+    operation_id = "IO.environment",
+    description = "Detect the host environment the filesystem bridge is running in.",
+    responses((status = 200, description = "The detected host environment name", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_environment() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.installGlobalHost",
+    tag = "IO",
+    operation_id = "IO.installGlobalHost",
+    description = "Install a filesystem host from globalThis.__osbtk_io when the embedder provides one, returning the detected environment.",
+    responses((status = 200, description = "The detected host environment name", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_install_global_host() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.read",
+    tag = "IO",
+    operation_id = "IO.read",
+    description = "Read a file into a byte array.",
+    request_body = PathRequest,
+    responses((status = 200, description = "The file's bytes", body = IoReadResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_read() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.readString",
+    tag = "IO",
+    operation_id = "IO.readString",
+    description = "Read a file into a UTF-8 string.",
+    request_body = PathRequest,
+    responses((status = 200, description = "The file's UTF-8 text", body = StringResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_read_string() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.write",
+    tag = "IO",
+    operation_id = "IO.write",
+    description = "Write bytes to a file and return the written content and resolved path.",
+    request_body = IoWriteRequest,
+    responses((status = 200, description = "The written bytes and resolved file path", body = IoWriteResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_write() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.writeString",
+    tag = "IO",
+    operation_id = "IO.writeString",
+    description = "Write a UTF-8 string to a file and return the written content and resolved path.",
+    request_body = IoWriteTextRequest,
+    responses((status = 200, description = "The written text and resolved file path", body = IoWriteTextResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_write_string() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.exists",
+    tag = "IO",
+    operation_id = "IO.exists",
+    description = "Whether a path exists.",
+    request_body = PathRequest,
+    responses((status = 200, description = "Whether the path exists", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_exists() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.isFile",
+    tag = "IO",
+    operation_id = "IO.isFile",
+    description = "Whether a path is a regular file.",
+    request_body = PathRequest,
+    responses((status = 200, description = "Whether the path is a file", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_is_file() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.isDir",
+    tag = "IO",
+    operation_id = "IO.isDir",
+    description = "Whether a path is a directory.",
+    request_body = PathRequest,
+    responses((status = 200, description = "Whether the path is a directory", body = BoolResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_is_dir() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.fileSize",
+    tag = "IO",
+    operation_id = "IO.fileSize",
+    description = "Return the size of a file in bytes.",
+    request_body = PathRequest,
+    responses((status = 200, description = "The file size in bytes", body = ScalarResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_file_size() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.list",
+    tag = "IO",
+    operation_id = "IO.list",
+    description = "List a directory's entry names, sorted.",
+    request_body = PathRequest,
+    responses((status = 200, description = "The sorted directory entry names", body = IoListResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_list() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.createDirAll",
+    tag = "IO",
+    operation_id = "IO.createDirAll",
+    description = "Create a directory and any missing parents.",
+    request_body = PathRequest,
+    responses((status = 200, description = "The directory was created", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_create_dir_all() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.copy",
+    tag = "IO",
+    operation_id = "IO.copy",
+    description = "Copy a file from one path to another.",
+    request_body = IoTransferRequest,
+    responses((status = 200, description = "The file was copied", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_copy() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.rename",
+    tag = "IO",
+    operation_id = "IO.rename",
+    description = "Rename or move a file from one path to another.",
+    request_body = IoTransferRequest,
+    responses((status = 200, description = "The file was renamed", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_rename() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.removeFile",
+    tag = "IO",
+    operation_id = "IO.removeFile",
+    description = "Remove a file.",
+    request_body = PathRequest,
+    responses((status = 200, description = "The file was removed", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_remove_file() {}
+
+#[utoipa::path(
+    post,
+    path = "/bridge/IO.removeDirAll",
+    tag = "IO",
+    operation_id = "IO.removeDirAll",
+    description = "Remove a directory and everything inside it.",
+    request_body = PathRequest,
+    responses((status = 200, description = "The directory was removed", body = OkResult))
+)]
+#[allow(dead_code)]
+pub(crate) fn io_remove_dir_all() {}

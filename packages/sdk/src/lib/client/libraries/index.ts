@@ -1,4 +1,5 @@
 export { Diagnostics } from './Diagnostics';
+export { IO } from './IO';
 export { Image } from './Image';
 export { ImageGen } from './ImageGen';
 export { Loop } from './Loop';

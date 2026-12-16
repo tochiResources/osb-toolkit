@@ -254,6 +254,14 @@ Return all control points from the loaded beatmap.
 controlPoints(): ControlPointsResult
 ```
 
+### `createAudio`
+
+Create an audio client bound to this generator's runtime.
+
+```ts
+createAudio(): Audio
+```
+
 ### `createCamera`
 
 Create a 2D or 3D camera reference value for use in a scene.

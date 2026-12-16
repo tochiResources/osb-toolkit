@@ -22,7 +22,7 @@ export default defineConfig({
     format: ['esm'],
     platform: 'node',
     fixedExtension: false,
-    deps: { neverBundle: [/^node:/, '@tochii/osb-toolkit-native'] },
+    deps: { neverBundle: [/^node:/, /^@tochii\/osb-toolkit-native(\/|$)/] },
     dts: { tsconfig: 'tsconfig.dts.json', sourcemap: false },
     clean: true,
     sourcemap: false,

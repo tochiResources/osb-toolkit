@@ -16,7 +16,6 @@ from osbtk import models  # noqa: F401  (re-export the generated models)
 from osbtk._native import bake3d, exec, fft, parse_osb, parse_osu, version
 from osbtk.client import (
     Animation,
-    Audio,
     Core,
     Curve,
     Diagnostics,
@@ -86,7 +85,6 @@ class _Osb:
     mesh2d = Mesh2d
     scene3d = Scene3d
     generator = Generator(api_client=STATELESS)
-    audio = generator.create_audio()
 
     def version(self) -> str:
         return version()
