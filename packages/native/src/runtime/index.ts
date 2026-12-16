@@ -9,7 +9,7 @@ import { createNativeRuntime, type Json } from './wasm.js';
 
 export { invoke } from './wasm.js';
 export type { Json } from './wasm.js';
-export * from './stateless.js';
+export * from './stateless/index.js';
 
 export interface Disposable {
   dispose(): void;

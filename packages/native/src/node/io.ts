@@ -1,5 +1,5 @@
 import { setGlobalIOHost, StatelessIO, type IO, type IOFileHost } from '../io/index.js';
-import { Stateless } from '../runtime/stateless.js';
+import { Stateless } from '../runtime/stateless/index.js';
 
 type NodeFs = typeof import('node:fs');
 

@@ -1,4 +1,4 @@
-import { Stateless } from '../runtime/stateless.js';
+import { Stateless } from '../runtime/stateless/index.js';
 
 /** The result of writing raw bytes to a file. */
 export interface BytesWriteResult {
