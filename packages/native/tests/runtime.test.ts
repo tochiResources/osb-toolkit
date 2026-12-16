@@ -16,7 +16,13 @@ describe('@tochii/osb-toolkit-native runtime', () => {
 
   it('drives the storyboard runtime', () => {
     const sb = new Runtime();
-    const handle = sb.createSprite('Foreground', 'sb/dot.png');
+    expect('createSprite' in sb).toBe(false);
+    const handle = sb.exec({
+      op: 'Layer.createSprite',
+      layer: 'Foreground',
+      path: 'sb/dot.png',
+      origin: 4,
+    }) as { layer: number; sprite: number };
     sb.exec({
       op: 'Sprite.command',
       kind: 'move',

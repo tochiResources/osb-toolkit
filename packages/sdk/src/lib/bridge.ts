@@ -1,7 +1,7 @@
 import * as native from '@tochii/osb-toolkit-native/runtime';
-import { BrowserIO } from '@tochii/osb-toolkit-native/browser/io';
-import { NodeIO } from '@tochii/osb-toolkit-native/node/io';
-import type { IO } from '@tochii/osb-toolkit-native/node/io';
+import { BrowserIO } from '@tochii/osb-toolkit-native/browser';
+import { NodeIO } from '@tochii/osb-toolkit-native/node';
+import type { IO } from '@tochii/osb-toolkit-native/node';
 
 import { Configuration, type FetchAPI } from './runtime';
 

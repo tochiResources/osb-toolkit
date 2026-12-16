@@ -1,4 +1,4 @@
-import type { IO } from '@tochii/osb-toolkit-native/node/io';
+import type { IO } from '@tochii/osb-toolkit-native/node';
 
 import { resolveIO } from '../lib/bridge';
 
@@ -7,7 +7,7 @@ export type {
   IO,
   IOFileHost,
   TextWriteResult,
-} from '@tochii/osb-toolkit-native/node/io';
+} from '@tochii/osb-toolkit-native/node';
 
 /** Builds the file-operations client over the current context's WASM host. */
 export function createIO(): IO {

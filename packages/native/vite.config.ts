@@ -21,8 +21,8 @@ export default defineConfig({
     entry: {
       index: 'src/index.ts',
       runtime: 'src/runtime/index.ts',
-      'node/io': 'src/node/io.ts',
-      'browser/io': 'src/browser/io.ts',
+      node: 'src/node/index.ts',
+      browser: 'src/browser/index.ts',
     },
     format: ['esm'],
     platform: 'neutral',
