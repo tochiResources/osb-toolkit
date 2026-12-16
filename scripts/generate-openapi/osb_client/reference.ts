@@ -1,6 +1,7 @@
 import { existsSync, mkdirSync, readdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { tagSection } from '../layout';
 import { root } from '../shared';
 import {
   clientName,
@@ -8,7 +9,6 @@ import {
   optionFor,
   orderedProperties,
   readContract,
-  sectionOf,
   tagConstants,
 } from './shared';
 import { tsPropertyType, tsResultType } from './typescript';
@@ -50,7 +50,11 @@ interface RequestUsage {
 }
 
 /** Adds the osbClient mapping notes to the raw model pages and rebuilds their index. */
-function annotateModels(output: string, requests: Map<string, RequestUsage>): void {
+function annotateModels(
+  output: string,
+  requests: Map<string, RequestUsage>,
+  contract: ReturnType<typeof readContract>
+): void {
   const models = join(output, 'models');
   const files = readdirSync(models).filter(file => file.endsWith('.md') && file !== 'index.md');
   for (const file of files) {
@@ -62,7 +66,7 @@ function annotateModels(output: string, requests: Map<string, RequestUsage>): vo
       const clients = usage.tags
         .map(tag => {
           const name = clientName(tag);
-          return `[\`${name}\`](../${sectionOf(tag)}/${name}.md)`;
+          return `[\`${name}\`](../${tagSection(tag, isRuntimeTag(contract, tag))}/${name}.md)`;
         })
         .join(', ');
       if (usage.properties === 0) {
@@ -95,7 +99,7 @@ function annotateModels(output: string, requests: Map<string, RequestUsage>): vo
       const clients = usage.tags
         .map(tag => {
           const name = clientName(tag);
-          return `[\`${name}\`](../${sectionOf(tag)}/${name}.md)`;
+          return `[\`${name}\`](../${tagSection(tag, isRuntimeTag(contract, tag))}/${name}.md)`;
         })
         .join(', ');
       const osbClientType = usage.properties > 0 ? `\`${usage.option}\`` : '—';
@@ -207,7 +211,7 @@ let storyboard = osb_sdk::osb_client::create_storyboard(|sb| {
 
 const cppDoc = `# C++ osb_client header
 
-\`bindings/cpp/osbtk_osb_client.hpp\` is generated from the contract alongside
+\`packages/cpp/osbtk_osb_client.hpp\` is generated from the contract alongside
 \`osbtk_sdk.hpp\`. It contains the \`<X>Options\` structs, static stateless
 \`detail::<X>Base\` implementations and the public \`<X>\` classes.
 
@@ -286,7 +290,7 @@ export function emitOsbClientDocs(): void {
   }
 
   for (const [tag, operations] of [...contract.operations].sort()) {
-    const section = sectionOf(tag);
+    const section = tagSection(tag, isRuntimeTag(contract, tag));
     const name = clientName(tag);
     sections[section].push(name);
     mkdirSync(join(output, section), { recursive: true });
@@ -492,7 +496,7 @@ export function emitOsbClientDocs(): void {
     writeFileSync(join(output, section, `${name}.md`), `${lines.join('\n').trimEnd()}\n`, 'utf8');
   }
 
-  if (existsSync(join(output, 'models'))) annotateModels(output, requests);
+  if (existsSync(join(output, 'models'))) annotateModels(output, requests, contract);
   writeFileSync(join(output, 'rust.md'), rustDoc, 'utf8');
   writeFileSync(join(output, 'cpp.md'), cppDoc, 'utf8');
 

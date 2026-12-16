@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import CAMERA_CONTEXT, STATELESS, attempt
 
-from osbtk.api.subdivision_api import SubdivisionAPI
+from osbtk.api import SubdivisionAPI
 from osbtk.client import Subdivision
 from osbtk.client.options import SubdivisionOptions
 from osbtk.models import SpriteProjection, Vector2

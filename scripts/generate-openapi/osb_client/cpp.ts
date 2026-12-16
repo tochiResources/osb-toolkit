@@ -1896,8 +1896,6 @@ public:
 ${constants ? `\n${constants}\n` : ''}${methods}
 
 protected:
-    /// Creates the stateless base client.
-    ${tag}Base() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }${helper.curve ? `\n    /// A stateless curve helper bound to the shared bridge.\n    static sdk::Curve curve() { return sdk::Curve(configuration()); }` : ''}${helper.impl ? `\n    /// A stateless ${helper.impl} helper bound to the shared bridge.\n    static ${helper.impl} impl() { return ${helper.impl}(configuration()); }` : ''}
 };
@@ -2658,6 +2656,6 @@ public:
 
 } // namespace osbtk::osb_client
 `;
-  writeFileSync(join(root, 'bindings', 'cpp', 'osbtk_osb_client.hpp'), text, 'utf8');
+  writeFileSync(join(root, 'packages', 'cpp', 'osbtk_osb_client.hpp'), text, 'utf8');
   console.log('openapi: generated C++ osb_client clients');
 }

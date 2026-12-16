@@ -148,11 +148,11 @@ if (incrementalOnly) {
 
 if (!rustOnly && !incrementalOnly) {
   // Native binding build outputs.
-  remove('packages/native/wasm');
-  removeNestedChildren('bindings/csharp', new Set(['bin', 'obj']));
-  removeNestedTargets('bindings/csharp');
-  remove('bindings/java/target');
-  remove('bindings/cpp/test/build');
+  remove('packages/wasm/wasm');
+  removeNestedChildren('packages/csharp', new Set(['bin', 'obj']));
+  removeNestedTargets('packages/csharp');
+  remove('packages/java/target');
+  remove('packages/cpp/test/build');
 
   // .NET helper and test projects outside the bindings tree.
   removeNestedChildren('tools', new Set(['bin', 'obj']));
@@ -168,7 +168,7 @@ if (!rustOnly && !incrementalOnly) {
   remove('.yarn/install-state.gz');
 
   // Python bytecode caches.
-  removeNamedRecursive('bindings/python', '__pycache__');
+  removeNamedRecursive('packages/python', '__pycache__');
 }
 
 console.log(

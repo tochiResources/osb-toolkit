@@ -15,8 +15,8 @@ from shared.helpers import OSU, attempt, create_temp_root, remove_tree, write_te
 
 from osbtk import Generator, StoryboardOptions, create_storyboard
 from osbtk.libraries._client import STATELESS
-from osbtk.api.beatmap_api import BeatmapAPI
-from osbtk.api.control_point_api import ControlPointAPI
+from osbtk.api import BeatmapAPI
+from osbtk.api import ControlPointAPI
 from osbtk.client import Beatmap, ControlPoint
 from osbtk.client.options import (
     BeatmapNameOptions,

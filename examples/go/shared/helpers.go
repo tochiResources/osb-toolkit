@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	"github.com/tochiResources/osb-toolkit/packages/go/osb"
 )
 
 const OSU = `osu file format v14

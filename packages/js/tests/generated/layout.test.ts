@@ -1,0 +1,148 @@
+import { existsSync, readFileSync } from 'node:fs';
+import { join } from 'node:path';
+
+import { describe, expect, it } from 'vitest';
+
+import {
+  bindings,
+  clientSegmentsFor,
+  contractTags,
+  csClientFile,
+  csModelFile,
+  isRuntimeTag,
+  javaClientFile,
+  pyClientFile,
+  pyModelFile,
+  root,
+  rustModelFile,
+  tsClientFile,
+  tsModelFile,
+} from './helpers';
+
+describe('generated SDK package and category layout', () => {
+  it('uses the renamed package layout and generated output directory', () => {
+    expect(existsSync(join(root, 'packages/js'))).toBe(true);
+    expect(existsSync(join(root, 'packages/wasm'))).toBe(true);
+    expect(existsSync(join(root, 'bindings'))).toBe(false);
+    expect(existsSync(join(root, 'packages/js/src/lib'))).toBe(false);
+    expect(existsSync(join(root, 'packages/js/src/generated'))).toBe(true);
+
+    const rootPackage = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
+      workspaces: string[];
+    };
+    expect(rootPackage.workspaces).toEqual(['packages/js', 'packages/wasm', 'docs']);
+    const wasmPackage = JSON.parse(
+      readFileSync(join(bindings, 'wasm/package.json'), 'utf8')
+    ) as { name: string };
+    expect(wasmPackage.name).toBe('@tochii/osb-sdk-wasm');
+    const jsPackage = JSON.parse(readFileSync(join(bindings, 'js/package.json'), 'utf8')) as {
+      dependencies: Record<string, string>;
+    };
+    expect(jsPackage.dependencies['@tochii/osb-sdk-wasm']).toBe('workspace:*');
+  });
+
+  it('splits generated models and APIs into category folders without changing namespaces', () => {
+    for (const [name, category] of [
+      ['Node2d', 'scene'],
+      ['Color4', 'color'],
+      ['TimelineTree', 'timeline'],
+      ['ImageOptions', 'image'],
+    ] as const) {
+      expect(existsSync(tsModelFile(name)), `TS ${name}`).toBe(true);
+      expect(existsSync(csModelFile(name)), `C# ${name}`).toBe(true);
+      expect(existsSync(pyModelFile(name)), `Python ${name}`).toBe(true);
+      expect(existsSync(rustModelFile(name)), `Rust ${name}`).toBe(true);
+      expect(tsModelFile(name)).toContain(join('models', category));
+      expect(csModelFile(name)).toContain(join('Model', category[0]!.toUpperCase() + category.slice(1)));
+      expect(pyModelFile(name)).toContain(join('models', category));
+      expect(rustModelFile(name)).toContain(join('models', category));
+    }
+
+    expect(
+      readFileSync(join(bindings, 'js/src/generated/api/scene/Node2dAPI.ts'), 'utf8')
+    ).toContain('export class Node2dAPI');
+    const csharpApi = readFileSync(
+      join(bindings, 'csharp/tochiRes.osbTK/src/generated/Api/Scene/Node2dAPI.cs'),
+      'utf8'
+    );
+    expect(csharpApi).toMatch(/namespace tochiRes\.osbTK\.Api\b/);
+    const csharpModel = readFileSync(csModelFile('Node2d'), 'utf8');
+    expect(csharpModel).toMatch(/namespace tochiRes\.osbTK\.Model\b/);
+    expect(
+      readFileSync(join(bindings, 'python/osbtk/api/scene/node2d_api.py'), 'utf8')
+    ).toContain('class Node2dAPI:');
+    expect(
+      readFileSync(join(bindings, 'python/osbtk/models/scene/node2d.py'), 'utf8')
+    ).toContain('class Node2d(BaseModel):');
+    expect(readFileSync(join(bindings, 'python/osbtk/models/__init__.py'), 'utf8')).toContain(
+      'from osbtk.models.scene.node2d import Node2d'
+    );
+    expect(readFileSync(join(root, 'crates/osb-sdk/src/models/mod.rs'), 'utf8')).toContain(
+      'pub use self::scene::*;'
+    );
+  });
+
+  it('puts stateless classes under libraries, runtime classes under runtime, and organizes by category', () => {
+    for (const tag of contractTags) {
+      const segments = clientSegmentsFor(tag);
+      expect(segments.length).toBeGreaterThanOrEqual(2);
+      if (isRuntimeTag(tag)) {
+        expect(segments[0], tag).toBe('runtime');
+      } else if (segments[0] !== 'core') {
+        expect(segments[0], tag).toBe('libraries');
+      }
+      expect(existsSync(tsClientFile(tag)), `TS ${tag}`).toBe(true);
+      expect(existsSync(tsClientFile(tag, true)), `TS base ${tag}`).toBe(true);
+      expect(existsSync(csClientFile(tag)), `C# ${tag}`).toBe(true);
+      expect(existsSync(csClientFile(tag, true)), `C# base ${tag}`).toBe(true);
+      expect(existsSync(pyClientFile(tag)), `Python ${tag}`).toBe(true);
+      expect(existsSync(pyClientFile(tag, true)), `Python base ${tag}`).toBe(true);
+      expect(existsSync(javaClientFile(tag)), `Java ${tag}`).toBe(true);
+      expect(existsSync(javaClientFile(tag, true)), `Java base ${tag}`).toBe(true);
+    }
+    expect(clientSegmentsFor('Scene2d')[0]).toBe('libraries');
+    expect(clientSegmentsFor('Scene2d')[1]).toBe('scene');
+    expect(clientSegmentsFor('Generator')[0]).toBe('runtime');
+    expect(clientSegmentsFor('Generator')[1]).toBe('storyboard');
+    expect(clientSegmentsFor('Audio')[1]).toBe('audio');
+    expect(clientSegmentsFor('Core')[0]).toBe('core');
+  });
+
+  it('keeps stateless classes abstract and constructor-free while runtime bases receive configuration and api', () => {
+    for (const tag of contractTags) {
+      if (isRuntimeTag(tag)) continue;
+      const tsPublic = readFileSync(tsClientFile(tag), 'utf8');
+      const tsBase = readFileSync(tsClientFile(tag, true), 'utf8');
+      expect(tsPublic, tag).toMatch(/export abstract class /);
+      expect(tsPublic, tag).not.toMatch(/\bconstructor\s*\(/);
+      expect(tsBase, tag).toMatch(/export abstract class /);
+      expect(tsBase, tag).not.toMatch(/\bconstructor\s*\(/);
+
+      const pyBase = readFileSync(pyClientFile(tag, true), 'utf8');
+      expect(pyBase, tag).not.toMatch(/def __init__\(/);
+    }
+
+    for (const tag of contractTags.filter(tag => isRuntimeTag(tag))) {
+      const tsBase = readFileSync(tsClientFile(tag, true), 'utf8');
+      expect(tsBase, tag).toContain('configuration: Configuration');
+      expect(tsBase, tag).toMatch(/api: \w+API/);
+      const csBase = readFileSync(csClientFile(tag, true), 'utf8');
+      expect(csBase, tag).toContain('Configuration configuration');
+      expect(csBase, tag).toMatch(/\w+API api/);
+      const pyBase = readFileSync(pyClientFile(tag, true), 'utf8');
+      expect(pyBase, tag).toContain('configuration: ApiClient');
+      expect(pyBase, tag).toMatch(/api: \w+API/);
+      const javaBase = readFileSync(javaClientFile(tag, true), 'utf8');
+      expect(javaBase, tag).toContain('ApiClient configuration');
+      expect(javaBase, tag).toMatch(/\w+API api/);
+
+      const tsPublic = readFileSync(tsClientFile(tag), 'utf8');
+      if (tag === 'Generator') {
+        expect(tsPublic, tag).toContain('export class Generator');
+      } else {
+        expect(tsPublic, tag).toMatch(/export abstract class /);
+        expect(tsPublic, tag).toMatch(/protected constructor\([^)]*configuration: Configuration,[^)]*\bapi: /s);
+      }
+    }
+  });
+});

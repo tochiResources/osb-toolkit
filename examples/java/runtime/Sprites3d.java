@@ -47,20 +47,20 @@ public final class Sprites3d {
         ApiClient client = Examples.statelessClient();
 
         Node3d sprite3d =
-                moe.tochi.osbtk.client.runtime.Scene3d.createSprite(
+                moe.tochi.osbtk.client.libraries.Scene3d.createSprite(
                         moe.tochi.osbtk.client.Sprite3dCreateOptions.builder()
                                 .texturePath("sb/3d.png")
                                 .origin(4)
                                 .build());
         Node3d triangle3d =
-                moe.tochi.osbtk.client.runtime.Triangle3d
+                moe.tochi.osbtk.client.libraries.Triangle3d
                         .create("sb/tri3d.png");
 
         Node3d line3dNode =
-                moe.tochi.osbtk.client.runtime.Line3d.create(
+                moe.tochi.osbtk.client.libraries.Line3d.create(
                         Line3dCreateOptions.builder().texturePath("sb/body3d.png").build());
         Node3d line3dEx =
-                moe.tochi.osbtk.client.runtime.Line3d.createEx(
+                moe.tochi.osbtk.client.libraries.Line3d.createEx(
                         Line3dExCreateOptions.builder()
                                 .texturePath("sb/body3d.png")
                                 .edgeSprite("sb/edge.png")
@@ -70,37 +70,37 @@ public final class Sprites3d {
                                 .orientedCaps(true)
                                 .build());
         Node3d mesh3d =
-                moe.tochi.osbtk.client.runtime.Mesh3d
+                moe.tochi.osbtk.client.libraries.Mesh3d
                         .create(Mesh3dCreateOptions.builder().name("mesh").build());
 
 
         Node3d node3d =
-                moe.tochi.osbtk.client.runtime.Node3d.create(
+                moe.tochi.osbtk.client.libraries.Node3d.create(
                         Node3dCreateOptions.builder()
                                 .name("root3d")
                                 .layer(OsbLayer.FOREGROUND)
                                 .build());
         Node3d node3dWithChild =
-                moe.tochi.osbtk.client.runtime.Node3d.addChild(
+                moe.tochi.osbtk.client.libraries.Node3d.addChild(
                         Node3dAddChildOptions.builder().child(sprite3d).node(node3d).build());
         moe.tochi.osbtk.model.TimeRangeResult node3dRange =
-                moe.tochi.osbtk.client.runtime.Node3d.timeRange(node3dWithChild);
+                moe.tochi.osbtk.client.libraries.Node3d.timeRange(node3dWithChild);
 
         Node3d object3dWithChild =
-                moe.tochi.osbtk.client.runtime.Object3d.addChild(
+                moe.tochi.osbtk.client.libraries.Object3d.addChild(
                         Node3dAddChildOptions.builder().child(sprite3d).node(node3d).build());
         Object3dState object3dState =
-                moe.tochi.osbtk.client.runtime.Object3d.stateAt(
+                moe.tochi.osbtk.client.libraries.Object3d.stateAt(
                         Object3dStateOptions.builder().node(object3dWithChild).time(0.0).build());
-        Object3dState flipped = moe.tochi.osbtk.client.runtime.Object3d.rotationFlip(object3dState, true);
+        Object3dState flipped = moe.tochi.osbtk.client.libraries.Object3d.rotationFlip(object3dState, true);
         Node3d parsedObj =
-                moe.tochi.osbtk.client.runtime.Object3d.parseObj("v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n");
+                moe.tochi.osbtk.client.libraries.Object3d.parseObj("v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n");
         Object parsedStl =
-                Examples.attempt("Object3d.parseStl", () -> moe.tochi.osbtk.client.runtime.Object3d.parseStl(List.of(0)));
+                Examples.attempt("Object3d.parseStl", () -> moe.tochi.osbtk.client.libraries.Object3d.parseStl(List.of(0)));
         Object parsedGltf =
                 Examples.attempt(
                         "Object3d.parseGltf",
-                        () -> moe.tochi.osbtk.client.runtime.Object3d.parseGltf(bytesOf(Examples.GLTF_JSON)));
+                        () -> moe.tochi.osbtk.client.libraries.Object3d.parseGltf(bytesOf(Examples.GLTF_JSON)));
 
         System.out.println(
                 Examples.map(

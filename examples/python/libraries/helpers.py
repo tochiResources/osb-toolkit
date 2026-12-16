@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from shared.helpers import RGB, STATELESS
 
 from osbtk import client
-from osbtk.api.helpers_api import HelpersAPI
+from osbtk.api import HelpersAPI
 from osbtk.client import Helpers
 from osbtk.client.options import HelperOptions
 from osbtk.models import Easing, OsbOrigin

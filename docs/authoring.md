@@ -63,6 +63,47 @@ runtime client that can be initialized explicitly; remember to dispose it after
 use. The public `Generator` owns the runtime bridge and its factory-created
 clients share it.
 
+## Generated package and category layout
+
+The generated SDK packages live beside the other packages in `packages/`:
+
+- `packages/js` (`@tochii/osb-sdk-js`) with raw generated code under
+  `src/generated/{models,api,client}` and the handwritten transport seam in
+  `src/interceptor.ts`.
+- `packages/wasm` (`@tochii/osb-sdk-wasm`) with the WASM runtime, generated
+  stateless noun classes, node/browser IO hosts and public type subpaths.
+- `packages/csharp`, `packages/cpp`, `packages/go`, `packages/java`,
+  `packages/python` for the native bindings and their generated SDKs, and
+  `packages/openapi/osbtk.openapi.json` for the checked-in contract.
+- `crates/osb-sdk/src/models` for the Rust SDK models.
+
+OpenAPI models, API files and clean clients are organized by semantic
+categories (`audio`, `beatmap`, `color`, `command`, `core`, `curve`,
+`diagnostics`, `easing`, `image`, `io`, `keyframe`, `loops`, `media`,
+`optimize`, `orientation`, `parsing`, `procedural`, `scene`, `storyboard`,
+`subdivision`, `text`, `timeline`) as described by
+`scripts/generate-openapi/layout.ts`. Languages that support folder-based
+code splitting (`TypeScript`, `C#`, `Python`, `Rust`) place raw models/APIs
+under category folders while preserving their public namespaces or package
+re-exports (for example, C# keeps `tochiRes.osbTK.Model` and
+`tochiRes.osbTK.Api` unchanged regardless of the category folder, and Rust
+re-exports every model from `osb_sdk::models`). Namespace-coupled SDK layouts
+(`Java` packages, `Go` packages and the single-header C++ SDK) keep their
+section package layout.
+
+Clean client classes are split by runtime-ness and category:
+
+- Stateless classes live under `client/libraries/<category>/` (the core
+  section stays `client/core/<category>/`; if a section ever mixes runtime and
+  stateless classes it splits into `<section>/stateless/` and
+  `<section>/runtime/`).
+- Runtime classes live under `client/runtime/<category>/`.
+- Base classes mirror the same paths under `client/base/` (Python:
+  `client/_base/`).
+- Stateless classes are always abstract and define no constructors. Runtime
+  classes are abstract except for the concrete `Generator` superset, and their
+  constructors receive the client configuration and generated API client.
+
 ## osu! storyboard and playfield conventions
 
 The shared osu! geometry constants are available in every SDK as

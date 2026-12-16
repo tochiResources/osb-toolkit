@@ -10,9 +10,9 @@ using OsbExamples.Shared;
 
 using Scene2dModel = tochiRes.osbTK.Model.Scene2d;
 using StoryboardModel = tochiRes.osbTK.Model.Storyboard;
-using TimelineContextClient = tochiRes.osbTK.Client.Runtime.TimelineContext;
+using TimelineContextClient = tochiRes.osbTK.Client.Libraries.TimelineContext;
 using TimelineContextModel = tochiRes.osbTK.Model.TimelineContext;
-using WorldClient = tochiRes.osbTK.Client.Runtime.World;
+using WorldClient = tochiRes.osbTK.Client.Libraries.World;
 using WorldModel = tochiRes.osbTK.Model.World;
 
 namespace OsbExamples.Runtime;
@@ -50,7 +50,7 @@ public static class TimelineContext
             new TimelineContextTimeOptions { Timeline = timeline, Time = 1000 }
         );
 
-        Node2d sprite = tochiRes.osbTK.Client.Runtime.Scene2d.CreateSprite(
+        Node2d sprite = tochiRes.osbTK.Client.Libraries.Scene2d.CreateSprite(
             new Sprite2dCreateOptions
             {
                 TexturePath = "sb/dot.png",
@@ -58,7 +58,7 @@ public static class TimelineContext
                 Origin = OsbOrigin.Centre,
             }
         );
-        Scene2dModel scene = tochiRes.osbTK.Client.Runtime.Scene2d.AddChild(
+        Scene2dModel scene = tochiRes.osbTK.Client.Libraries.Scene2d.AddChild(
             new Scene2dAddChildOptions
             {
                 Child = sprite,

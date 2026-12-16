@@ -1,6 +1,13 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import {
+  clientBaseSegments,
+  clientSegments,
+  modelCategory,
+  tagCategory,
+  tagSection,
+} from '../layout';
 import { targets } from '../shared';
 import {
   clientName,
@@ -18,7 +25,6 @@ import {
   refName,
   requestModelGenerated,
   runtimeTags,
-  sectionOf,
   snake,
   tagConstants,
 } from './shared';
@@ -288,11 +294,11 @@ def normalize_command_easing(easing: Any, cubic_bezier: Any = None) -> tuple[Any
         easing = Easing.NONE
     return easing, cubic_bezier
 `;
-  const text = `from __future__ import annotations\n\nfrom dataclasses import asdict, dataclass\nfrom typing import Any, Dict, List, Optional, Union\nfrom ..api_client import ApiClient\n${[
+  const text = `from __future__ import annotations\n\nfrom dataclasses import asdict, dataclass\nfrom typing import Any, Dict, List, Optional, Union\nfrom osbtk.api_client import ApiClient\n${[
     ...refs,
   ]
     .sort()
-    .map(type => `\nfrom ..models.${snake(type)} import ${type}`)
+    .map(type => `\nfrom osbtk.models.${modelCategory(type)}.${snake(type)} import ${type}`)
     .join(
       ''
     )}\n\n${classes}\n\n${customClasses}\n\n\n${mapping}def to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert an osb_client options dataclass to request model keyword arguments."""\n    return {${keyExpression}: value for key, value in asdict(options).items() if value is not None}\n${normalizeHelpers}`;
@@ -595,6 +601,13 @@ function emitPython(contract: Contract): void {
   const sections: Record<string, string[]> = { runtime: [], core: [], libraries: [] };
   const runtimeBound = runtimeTags(contract);
   const allTags = [...new Set([...contract.operations.keys(), ...syntheticClientTags])].sort();
+  const publicModulePath = (name: string) =>
+    `osbtk.client.${clientSegments(name, contract).join('.')}.${snake(name)}`;
+  const baseModulePath = (name: string) =>
+    `osbtk.client._base.${clientBaseSegments(name, contract).slice(1).join('.')}.${snake(name)}`;
+  const apiModulePath = (name: string) =>
+    `osbtk.api.${tagCategory(name.endsWith('API') ? name.slice(0, -'API'.length) : name)}.${pythonApiModule(name.endsWith('API') ? name.slice(0, -'API'.length) : name)}`;
+  const modelModulePath = (type: string) => `osbtk.models.${modelCategory(type)}.${snake(type)}`;
   for (const tag of allTags) {
     const allOperations = contract.operations.get(tag) ?? [];
     const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
@@ -607,11 +620,17 @@ function emitPython(contract: Contract): void {
     const isSprite = tag === 'Sprite';
     const isAnimation = tag === 'Animation';
     const isSample = tag === 'Sample';
-    const section = sectionOf(tag);
-    const outDir = join(dir, section);
-    const baseOutDir = join(dir, '_base', section);
+    const section = tagSection(tag, isRuntime);
+    const segments = clientSegments(tag, contract);
+    const outDir = join(dir, ...segments);
+    const baseOutDir = join(dir, '_base', ...segments);
     mkdirSync(outDir, { recursive: true });
     mkdirSync(baseOutDir, { recursive: true });
+    writeFileSync(join(outDir, '__init__.py'), '', { flag: 'a' });
+    writeFileSync(join(baseOutDir, '__init__.py'), '', { flag: 'a' });
+    mkdirSync(join(dir, '_base'), { recursive: true });
+    writeFileSync(join(dir, '_base', '__init__.py'), '', { flag: 'a' });
+    writeFileSync(join(dir, '_base', section, '__init__.py'), '', { flag: 'a' });
     const baseClientRefs = new Set<string>();
     const addClientRef = (name: string) => baseClientRefs.add(name);
     if (tag === 'Generator') {
@@ -674,16 +693,22 @@ function emitPython(contract: Contract): void {
       '',
       'from abc import ABC, abstractmethod',
       '',
-      `from ....api.${pythonApiModule(apiTag)} import ${apiTag}API`,
-      ...(!isRuntime && parent ? [`from .${snake(parent)} import ${parent} as ${parent}Base`] : []),
-      ...(isAnimation
-        ? ['from ....api.sprite_api import SpriteAPI', 'from .sprite import Sprite']
+      `from ${apiModulePath(apiTag)} import ${apiTag}API`,
+      ...(!isRuntime && parent
+        ? [`from ${baseModulePath(parent)} import ${parent} as ${parent}Base`]
         : []),
-      ...[...models].sort().map(type => `from ....models.${snake(type)} import ${type}`),
-      ...(isRuntime ? ['from ....client_support import Disposable'] : []),
+      ...(isAnimation
+        ? [
+            `from ${apiModulePath('Sprite')} import SpriteAPI`,
+            `from ${baseModulePath('Sprite')} import Sprite`,
+          ]
+        : []),
+      ...[...models].sort().map(type => `from ${modelModulePath(type)} import ${type}`),
+      ...(isRuntime ? ['from osbtk.client_support import Disposable'] : []),
+      ...(isRuntime ? ['from osbtk.api_client import ApiClient'] : []),
       ...(optionNames.size || hasCommand
         ? [
-            `from ...options import ${(hasCommand ? [...optionNames, 'normalize_command_easing'] : [...optionNames]).filter(Boolean).sort().join(', ')}, to_kwargs`,
+            `from osbtk.client.options import ${(hasCommand ? [...optionNames, 'normalize_command_easing'] : [...optionNames]).filter(Boolean).sort().join(', ')}, to_kwargs`,
           ]
         : []),
       constantsText
@@ -699,8 +724,8 @@ function emitPython(contract: Contract): void {
               .sort()
               .map(name =>
                 name === className
-                  ? `    from ...${sectionOf(name)}.${snake(name)} import ${name} as ${name}Runtime`
-                  : `    from ...${sectionOf(name)}.${snake(name)} import ${name}`
+                  ? `    from ${publicModulePath(name)} import ${name} as ${name}Runtime`
+                  : `    from ${publicModulePath(name)} import ${name}`
               ),
           ]
         : []),
@@ -810,15 +835,15 @@ function emitPython(contract: Contract): void {
           .replace(/self\._api\b/g, `${apiTag}API(cls._configuration())`);
     let baseConstructor: string;
     if (isLayer) {
-      baseConstructor = `    def __init__(self, api: ${tag}API, handle: int) -> None:\n        """Binds this client to a ${tag === 'Group' ? 'group' : 'layer'} handle."""\n        self._api = api\n        self._handle = handle\n        self._client_closed = False\n        self._client_lease = None`;
+      baseConstructor = `    def __init__(self, configuration: ApiClient, api: ${tag}API, handle: int) -> None:\n        """Binds this client to a ${tag === 'Group' ? 'group' : 'layer'} handle."""\n        self._configuration = configuration\n        self._api = api\n        self._handle = handle\n        self._client_closed = False\n        self._client_lease = None`;
     } else if (isAnimation) {
-      baseConstructor = `    def __init__(self, api: AnimationAPI, sprites: SpriteAPI, layer: int, sprite: int) -> None:\n        """Binds this client to an animation handle."""\n        super().__init__(sprites, layer, sprite)\n        self._animation_api = api`;
+      baseConstructor = `    def __init__(self, configuration: ApiClient, api: AnimationAPI, sprites: SpriteAPI, layer: int, sprite: int) -> None:\n        """Binds this client to an animation handle."""\n        super().__init__(configuration, sprites, layer, sprite)\n        self._configuration = configuration\n        self._animation_api = api`;
     } else if (isSample) {
-      baseConstructor = `    def __init__(self, api: SampleAPI, layer: int, sample: int) -> None:\n        """Binds this client to a sample handle."""\n        self._api = api\n        self._layer = layer\n        self._sample = sample\n        self._client_closed = False\n        self._client_lease = None`;
+      baseConstructor = `    def __init__(self, configuration: ApiClient, api: SampleAPI, layer: int, sample: int) -> None:\n        """Binds this client to a sample handle."""\n        self._configuration = configuration\n        self._api = api\n        self._layer = layer\n        self._sample = sample\n        self._client_closed = False\n        self._client_lease = None`;
     } else if (isSprite) {
-      baseConstructor = `    def __init__(self, api: SpriteAPI, layer: int, sprite: int) -> None:\n        """Binds this client to a layer/sprite handle pair."""\n        self._api = api\n        self._layer = layer\n        self._sprite = sprite\n        self._client_closed = False\n        self._client_lease = None`;
+      baseConstructor = `    def __init__(self, configuration: ApiClient, api: SpriteAPI, layer: int, sprite: int) -> None:\n        """Binds this client to a layer/sprite handle pair."""\n        self._configuration = configuration\n        self._api = api\n        self._layer = layer\n        self._sprite = sprite\n        self._client_closed = False\n        self._client_lease = None`;
     } else if (isRuntime) {
-      baseConstructor = `    def __init__(self, api: ${tag}API) -> None:\n        """Binds this client to its generated API client."""\n        self._api = api\n        self._client_closed = False\n        self._client_lease = None`;
+      baseConstructor = `    def __init__(self, configuration: ApiClient, api: ${tag}API) -> None:\n        """Binds this client to its generated API client."""\n        self._configuration = configuration\n        self._api = api\n        self._client_closed = False\n        self._client_lease = None`;
     } else {
       baseConstructor = `    @classmethod\n    @abstractmethod\n    def _configuration(cls) -> Any:\n        """Returns the stateless native bridge configuration resolved by the superset."""\n        raise RuntimeError("osb_client \`${className}\` must be bound to a stateless native bridge.")\n\n    @classmethod\n    def _api(cls) -> ${apiTag}API:\n        """Returns the generated \`${apiTag}\` API bound to the stateless native bridge."""\n        return ${apiTag}API(cls._configuration())`;
     }
@@ -871,36 +896,36 @@ function emitPython(contract: Contract): void {
       'from __future__ import annotations',
       '',
       ...(isRuntime ? ['from abc import ABC, abstractmethod', ''] : []),
-      `from ...api.${pythonApiModule(apiTag)} import ${apiTag}API`,
+      `from ${apiModulePath(apiTag)} import ${apiTag}API`,
       ...(isAnimation
         ? [
-            'from ...api.animation_api import AnimationAPI',
-            'from ...api.sprite_api import SpriteAPI',
+            `from ${apiModulePath('Animation')} import AnimationAPI`,
+            `from ${apiModulePath('Sprite')} import SpriteAPI`,
           ]
         : []),
-      ...(isRuntime ? ['from ...api_client import ApiClient'] : []),
-      'from ...client_support import ClientSessions',
+      ...(isRuntime ? ['from osbtk.api_client import ApiClient'] : []),
+      'from osbtk.client_support import ClientSessions',
       ...(isRuntime
         ? [
             ...(tag === 'Generator' ? ['from typing import overload'] : []),
             'from typing import Any, Optional',
           ]
         : ['from abc import ABC, abstractmethod', 'from typing import Any']),
-      `from .._base.${section}.${snake(className)} import ${className} as ${className}Base`,
-      ...(isAnimation ? ['from .sprite import Sprite'] : []),
+      `from ${baseModulePath(tag)} import ${className} as ${className}Base`,
+      ...(isAnimation ? [`from ${publicModulePath('Sprite')} import Sprite`] : []),
       ...[...baseClientRefs]
         .sort()
         .filter(name => name !== tag)
         .map(name =>
           runtimeBound.has(name)
-            ? `from .${snake(name)} import ${name}, ${name}Impl`
-            : `from .${snake(name)} import ${name}`
+            ? `from ${publicModulePath(name)} import ${name}, ${name}Impl`
+            : `from ${publicModulePath(name)} import ${name}`
         ),
       ...(tag === 'Generator'
         ? [
-            'from .audio import Audio, AudioImpl',
-            'from ..options import GeneratorOptions',
-            'from ...bridge import set_filesystem_context',
+            `from ${publicModulePath('Audio')} import Audio, AudioImpl`,
+            'from osbtk.client.options import GeneratorOptions',
+            'from osbtk.bridge import set_filesystem_context',
           ]
         : []),
     ];
@@ -941,7 +966,7 @@ function emitPython(contract: Contract): void {
         height = options.height if options.height is not None else 480.0
         set_filesystem_context(options.filesystem)
         lease = ClientSessions.runtime(options.configuration, width, height)
-        super().__init__(GeneratorAPI(lease.api_client))
+        super().__init__(lease.api_client, GeneratorAPI(lease.api_client))
         self._configuration = lease.api_client
         self._client_lease = lease`;
       const publicHooks = [
@@ -955,22 +980,40 @@ function emitPython(contract: Contract): void {
       )}\n\n${publicConstructor}\n\n    def _client_kind(self) -> str:\n        """The concrete superset client kind."""\n        return "${tag}"\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${className}\` client."""\n        return isinstance(value, ${className})\n\n${publicHooks.join('\n\n')}\n`;
     } else {
       const params = isLayer
-        ? 'api_client: ApiClient, handle: int'
-        : isAnimation || isSprite
-          ? 'api_client: ApiClient, layer: int, sprite: int'
-          : isSample
-            ? 'api_client: ApiClient, layer: int, sample: int'
-            : 'api_client: Optional[ApiClient] = None';
+        ? `configuration: ApiClient, api: ${tag}API, handle: int`
+        : isAnimation
+          ? 'configuration: ApiClient, api: AnimationAPI, sprites: SpriteAPI, layer: int, sprite: int'
+          : isSprite
+            ? 'configuration: ApiClient, api: SpriteAPI, layer: int, sprite: int'
+            : isSample
+              ? 'configuration: ApiClient, api: SampleAPI, layer: int, sample: int'
+              : `configuration: ApiClient, api: ${tag}API`;
       const initCall = isAnimation
-        ? `AnimationBase.__init__(self, AnimationAPI(lease.api_client), SpriteAPI(lease.api_client), layer, sprite)`
+        ? `AnimationBase.__init__(self, configuration, api, sprites, layer, sprite)`
         : isSprite
-          ? `super().__init__(SpriteAPI(lease.api_client), layer, sprite)`
+          ? `super().__init__(configuration, api, layer, sprite)`
           : isSample
-            ? `super().__init__(SampleAPI(lease.api_client), layer, sample)`
+            ? `super().__init__(configuration, api, layer, sample)`
             : isLayer
-              ? `super().__init__(${tag}API(lease.api_client), handle)`
-              : `super().__init__(${tag}API(lease.api_client))`;
-      const publicConstructor = `    def __init__(self, ${params}) -> None:\n        """Creates a new \`${className}\` client."""\n        lease = ClientSessions.runtime(api_client)\n        ${initCall}\n        self._configuration = lease.api_client\n        self._client_lease = lease`;
+              ? `super().__init__(configuration, api, handle)`
+              : `super().__init__(configuration, api)`;
+      const implParams = isLayer
+        ? 'configuration: ApiClient, handle: int'
+        : isAnimation || isSprite
+          ? 'configuration: ApiClient, layer: int, sprite: int'
+          : isSample
+            ? 'configuration: ApiClient, layer: int, sample: int'
+            : 'configuration: ApiClient';
+      const implInitCall = isAnimation
+        ? 'super().__init__(configuration, AnimationAPI(configuration), SpriteAPI(configuration), layer, sprite)'
+        : isSprite
+          ? 'super().__init__(configuration, SpriteAPI(configuration), layer, sprite)'
+          : isSample
+            ? 'super().__init__(configuration, SampleAPI(configuration), layer, sample)'
+            : isLayer
+              ? `super().__init__(configuration, ${tag}API(configuration), handle)`
+              : `super().__init__(configuration, ${tag}API(configuration))`;
+      const publicConstructor = `    def __init__(self, ${params}) -> None:\n        """Creates a new \`${className}\` client."""\n        lease = ClientSessions.runtime(configuration)\n        ${initCall}\n        self._configuration = lease.api_client\n        self._client_lease = lease`;
       const publicHooks: string[] = [];
       if (isLayer) {
         publicHooks.push(
@@ -987,7 +1030,7 @@ function emitPython(contract: Contract): void {
       const publicInheritance = isAnimation ? '(Sprite, AnimationBase)' : `(${className}Base)`;
       publicText = `${dedupedPublicImports.join('\n')}\n\n\nclass ${className}${publicInheritance}:\n${classDoc(
         `The abstract osb_client \`${className}\` client. Obtain an instance from the Generator or another runtime factory; it cannot be initialized explicitly.`
-      )}\n\n${publicConstructor}\n\n    def _client_kind(self) -> str:\n        """The concrete superset client kind."""\n        return "${tag}"\n\n    @staticmethod\n    @abstractmethod\n    def _runtime_client_marker() -> None:\n        """Marks this runtime client as abstract so it cannot be initialized explicitly."""\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${className}\` client."""\n        return isinstance(value, ${isSprite ? 'SpriteBase' : className})${publicHooks.length ? `\n\n${publicHooks.join('\n\n')}` : ''}\n\n\nclass ${className}Impl(${className}):\n    """Internal concrete \`${className}\` implementation returned by the runtime factories."""\n\n    @staticmethod\n    def _runtime_client_marker() -> None:\n        """Concrete implementation of the runtime client marker."""\n        return None\n`;
+      )}\n\n${publicConstructor}\n\n    def _client_kind(self) -> str:\n        """The concrete superset client kind."""\n        return "${tag}"\n\n    @staticmethod\n    @abstractmethod\n    def _runtime_client_marker() -> None:\n        """Marks this runtime client as abstract so it cannot be initialized explicitly."""\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${className}\` client."""\n        return isinstance(value, ${isSprite ? 'SpriteBase' : className})${publicHooks.length ? `\n\n${publicHooks.join('\n\n')}` : ''}\n\n\nclass ${className}Impl(${className}):\n    """Internal concrete \`${className}\` implementation returned by the runtime factories."""\n\n    def __init__(self, ${implParams}) -> None:\n        """Creates a concrete \`${className}\` implementation sharing the runtime configuration."""\n        ${implInitCall}\n\n    @staticmethod\n    def _runtime_client_marker() -> None:\n        """Concrete implementation of the runtime client marker."""\n        return None\n`;
     }
     writeFileSync(join(outDir, `${snake(className)}.py`), publicText, 'utf8');
     sections[section].push(className);
@@ -995,7 +1038,9 @@ function emitPython(contract: Contract): void {
   for (const [section, tags] of Object.entries(sections)) {
     writeFileSync(
       join(dir, section, '__init__.py'),
-      `${tags.map(tag => `from .${snake(tag)} import ${tag}`).join('\n')}\n\n__all__ = [${tags.map(tag => `"${tag}"`).join(', ')}]\n`,
+      `${tags
+        .map(tag => `from ${publicModulePath(tag)} import ${tag}`)
+        .join('\n')}\n\n__all__ = [${tags.map(tag => `"${tag}"`).join(', ')}]\n`,
       'utf8'
     );
   }

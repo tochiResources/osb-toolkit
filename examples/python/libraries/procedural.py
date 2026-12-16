@@ -21,7 +21,7 @@ from shared.helpers import (
 )
 
 from osbtk import client
-from osbtk.api.procedural_api import ProceduralAPI
+from osbtk.api import ProceduralAPI
 from osbtk.client import Procedural
 from osbtk.client.options import RenderShapesOptions, SpriteGenerateOptions
 from osbtk.models import (

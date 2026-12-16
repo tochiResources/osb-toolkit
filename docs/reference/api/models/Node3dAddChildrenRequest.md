@@ -1,4 +1,4 @@
-> osbClient SDK type: `Node3dAddChildrenOptions` ([`Node3d`](../runtime/Node3d.md), [`Object3d`](../runtime/Object3d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `Node3dAddChildrenOptions` ([`Node3d`](../libraries/Node3d.md), [`Object3d`](../libraries/Object3d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # Node3dAddChildrenRequest
 ## Properties

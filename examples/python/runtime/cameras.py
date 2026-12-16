@@ -14,8 +14,8 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from shared.helpers import attempt
 
 from osbtk.libraries._client import STATELESS
-from osbtk.api.camera2d_api import Camera2dAPI
-from osbtk.api.camera3d_api import Camera3dAPI
+from osbtk.api import Camera2dAPI
+from osbtk.api import Camera3dAPI
 from osbtk.client import Camera2d, Camera3d
 from osbtk.client.options import (
     Camera2dStateOptions,

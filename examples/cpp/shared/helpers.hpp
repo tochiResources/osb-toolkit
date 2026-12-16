@@ -1,7 +1,7 @@
 #pragma once
 // Shared fixtures, native-library discovery and small host helpers for the C++
 // SDK examples. The examples compile against the header-only bindings in
-// bindings/cpp and load target/*/osb_native at runtime.
+// packages/cpp and load target/*/osb_native at runtime.
 
 #include <cmath>
 #include <cstdint>

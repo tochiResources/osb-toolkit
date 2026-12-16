@@ -11,13 +11,13 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import shared.helpers  # noqa: F401  (adds bindings/python to sys.path)
+import shared.helpers  # noqa: F401  (adds packages/python to sys.path)
 
-from osbtk.api.line2d_api import Line2dAPI
-from osbtk.api.mesh2d_api import Mesh2dAPI
-from osbtk.api.node2d_api import Node2dAPI
-from osbtk.api.object2d_api import Object2dAPI
-from osbtk.api.triangle2d_api import Triangle2dAPI
+from osbtk.api import Line2dAPI
+from osbtk.api import Mesh2dAPI
+from osbtk.api import Node2dAPI
+from osbtk.api import Object2dAPI
+from osbtk.api import Triangle2dAPI
 from osbtk import client
 from osbtk.client import Line2d, Mesh2d, Node2d, Object2d, Triangle2d
 from osbtk.client.options import (

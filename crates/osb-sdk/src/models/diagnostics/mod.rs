@@ -1,0 +1,12 @@
+mod diagnose_beatmap_request;
+pub use self::diagnose_beatmap_request::DiagnoseBeatmapRequest;
+mod diagnose_storyboard_request;
+pub use self::diagnose_storyboard_request::DiagnoseStoryboardRequest;
+mod diagnostic;
+pub use self::diagnostic::Diagnostic;
+mod diagnostic_code;
+pub use self::diagnostic_code::DiagnosticCode;
+mod diagnostic_report;
+pub use self::diagnostic_report::DiagnosticReport;
+mod diagnostic_severity;
+pub use self::diagnostic_severity::DiagnosticSeverity;

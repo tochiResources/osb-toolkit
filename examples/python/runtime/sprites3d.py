@@ -14,11 +14,11 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import attempt
 
-from osbtk.api.line3d_api import Line3dAPI
-from osbtk.api.mesh3d_api import Mesh3dAPI
-from osbtk.api.node3d_api import Node3dAPI
-from osbtk.api.object3d_api import Object3dAPI
-from osbtk.api.triangle3d_api import Triangle3dAPI
+from osbtk.api import Line3dAPI
+from osbtk.api import Mesh3dAPI
+from osbtk.api import Node3dAPI
+from osbtk.api import Object3dAPI
+from osbtk.api import Triangle3dAPI
 from osbtk import client
 from osbtk.client import Line3d, Mesh3d, Node3d, Object3d, Triangle3d
 from osbtk.client.options import (

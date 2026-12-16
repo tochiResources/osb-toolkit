@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { clientSegments, tagSection } from '../layout';
 import { targets } from '../shared';
 import {
   allRequestProperties,
@@ -21,7 +22,6 @@ import {
   refName,
   requestModelGenerated,
   runtimeTags,
-  sectionOf,
   tagConstants,
 } from './shared';
 import type { Contract, Operation, OptionModel, TagConstant } from './shared';
@@ -510,6 +510,8 @@ function emitCSharp(contract: Contract): void {
   clear(dir);
   emitCSharpOptions(dir, contract);
   const runtimeBound = runtimeTags(contract);
+  const apiCtor = (name: string) =>
+    `new ${name}(lease.Transport, lease.Transport, lease.Configuration)`;
   const allTags = [...new Set([...contract.operations.keys(), ...syntheticClientTags])].sort();
   for (const tag of allTags) {
     const allOperations = contract.operations.get(tag) ?? [];
@@ -525,9 +527,10 @@ function emitCSharp(contract: Contract): void {
     const isSample = tag === 'Sample';
     const bound = isLayer || isSprite || isAnimation || isSample;
     const apiField = tag === 'Animation' ? 'animationApi' : 'api';
-    const section = sectionOf(tag);
-    const outDir = join(dir, pascal(section));
-    const baseOutDir = join(dir, 'Base', pascal(section));
+    const section = tagSection(tag, isRuntime);
+    const folderSegments = clientSegments(tag, contract).map(pascal);
+    const outDir = join(dir, ...folderSegments);
+    const baseOutDir = join(dir, 'Base', ...folderSegments);
     mkdirSync(outDir, { recursive: true });
     mkdirSync(baseOutDir, { recursive: true });
     const baseClientRefs = new Set<string>();
@@ -686,14 +689,14 @@ function emitCSharp(contract: Contract): void {
     const hide = parent ? 'new ' : '';
     const statelessBaseMember = `    /// <summary>The shared stateless native bridge configuration.</summary>\n    protected static ${hide}Configuration Configuration => ClientSessions.StatelessConfiguration;\n\n    /// <summary>The generated \`${apiTag}\` API client bound to the stateless native bridge.</summary>\n    protected static ${hide}${apiTag}API Api =>\n        new ${apiTag}API(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);${constantsText ? `\n\n${constantsText}` : ''}`;
     const baseMember = isLayer
-      ? `    private readonly ${tag}API api;\n    private readonly int handle;\n\n${baseCtorDoc}    protected ${tag}(${tag}API api, int handle)\n    {\n        this.api = api;\n        this.handle = handle;\n    }`
+      ? `    private readonly ${tag}API api;\n    private readonly int handle;\n\n${baseCtorDoc}    protected ${tag}(Configuration configuration, ${tag}API api, int handle)\n    {\n        ClientConfiguration = configuration;\n        this.api = api;\n        this.handle = handle;\n    }`
       : isAnimation
-        ? `    private readonly AnimationAPI animationApi;\n\n${baseCtorDoc}    protected Animation(AnimationAPI animationApi, SpriteAPI sprites, int layer, int sprite) : base(sprites, layer, sprite)\n    {\n        this.animationApi = animationApi;\n    }`
+        ? `    private readonly AnimationAPI animationApi;\n\n${baseCtorDoc}    protected Animation(Configuration configuration, AnimationAPI api, SpriteAPI sprites, int layer, int sprite) : base(configuration, sprites, layer, sprite)\n    {\n        ClientConfiguration = configuration;\n        this.animationApi = api;\n    }`
         : isSample
-          ? `    private readonly SampleAPI api;\n    private readonly int layer;\n    private readonly int sample;\n\n${baseCtorDoc}    protected Sample(SampleAPI api, int layer, int sample)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
+          ? `    private readonly SampleAPI api;\n    private readonly int layer;\n    private readonly int sample;\n\n${baseCtorDoc}    protected Sample(Configuration configuration, SampleAPI api, int layer, int sample)\n    {\n        ClientConfiguration = configuration;\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
           : bound
-            ? `    private readonly ${tag}API api;\n    /// <summary>\n    /// The bound layer handle.\n    /// </summary>\n    protected readonly int layer;\n    /// <summary>\n    /// The bound sprite handle.\n    /// </summary>\n    protected readonly int sprite;\n\n${baseCtorDoc}    protected ${tag}(${tag}API api, int layer, int sprite)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
-            : `    private readonly ${tag}API api;\n\n${baseCtorDoc}    protected ${className}(${tag}API api)\n    {\n        this.api = api;\n    }`;
+            ? `    private readonly ${tag}API api;\n    /// <summary>\n    /// The bound layer handle.\n    /// </summary>\n    protected readonly int layer;\n    /// <summary>\n    /// The bound sprite handle.\n    /// </summary>\n    protected readonly int sprite;\n\n${baseCtorDoc}    protected ${tag}(Configuration configuration, ${tag}API api, int layer, int sprite)\n    {\n        ClientConfiguration = configuration;\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
+            : `    private readonly ${tag}API api;\n\n${baseCtorDoc}    protected ${className}(Configuration configuration, ${tag}API api)\n    {\n        ClientConfiguration = configuration;\n        this.api = api;\n    }`;
     const baseAccessors = isAnimation
       ? ''
       : isLayer
@@ -727,12 +730,12 @@ function emitCSharp(contract: Contract): void {
       .sort()
       .map(
         name =>
-          `using ${name}Runtime = global::tochiRes.osbTK.Client.${pascal(sectionOf(name))}.${name};`
+          `using ${name}Runtime = global::tochiRes.osbTK.Client.${pascal(tagSection(name, runtimeBound.has(name)))}.${name};`
       );
     const baseInheritance = isAnimation ? ' : Sprite' : ' : IDisposable';
     const lifecycleBlock = isAnimation
       ? ''
-      : `\n    private IDisposable _clientLifetime;\n\n    /// <summary>\n    /// The client configuration used to construct child clients.\n    /// </summary>\n    protected Configuration ClientConfiguration { get; private set; }\n\n    /// <summary>\n    /// Whether <see cref=\"Dispose\"/> has released this client's native bridge.\n    /// </summary>\n    public bool IsDisposed { get; private set; }\n\n    /// <summary>\n    /// Registers the bridge session owned by this client.\n    /// </summary>\n    protected void InitializeClient(Configuration configuration, IDisposable lifetime)\n    {\n        ClientConfiguration = configuration;\n        _clientLifetime = lifetime;\n    }\n\n    /// <summary>\n    /// Releases the client's native bridge.\n    /// </summary>\n    public virtual void Dispose()\n    {\n        if (IsDisposed)\n        {\n            return;\n        }\n        IsDisposed = true;\n        _clientLifetime?.Dispose();\n        _clientLifetime = null!;\n        GC.SuppressFinalize(this);\n    }`;
+      : `\n    private IDisposable _clientLifetime;\n\n    /// <summary>\n    /// The client configuration used to construct child clients.\n    /// </summary>\n    protected Configuration ClientConfiguration { get; set; }\n\n    /// <summary>\n    /// Whether <see cref=\"Dispose\"/> has released this client's native bridge.\n    /// </summary>\n    public bool IsDisposed { get; private set; }\n\n    /// <summary>\n    /// Registers the bridge session owned by this client.\n    /// </summary>\n    protected void InitializeClient(Configuration configuration, IDisposable lifetime)\n    {\n        ClientConfiguration = configuration;\n        _clientLifetime = lifetime;\n    }\n\n    /// <summary>\n    /// Releases the client's native bridge.\n    /// </summary>\n    public virtual void Dispose()\n    {\n        if (IsDisposed)\n        {\n            return;\n        }\n        IsDisposed = true;\n        _clientLifetime?.Dispose();\n        _clientLifetime = null!;\n        GC.SuppressFinalize(this);\n    }`;
     let baseText: string;
     if (!isRuntime) {
       baseText = `#nullable disable\nusing System;\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n${baseAliases.join('\n')}\n\nnamespace tochiRes.osbTK.Client.Base.${pascal(section)};\n\n${xml(`The abstract stateless OsbClient \`${className}\` base client.`, '')}public abstract class ${className}${parent ? ` : ${parent}` : ''}\n{\n${statelessBaseMember}\n\n${baseMethodsText}\n}\n`;
@@ -793,27 +796,29 @@ ${ctorDocs('Creates a new `Generator` client using the given options. Remember t
     }
 
     private Generator(ClientLease lease)
-        : base(new GeneratorAPI(lease.Transport, lease.Transport, lease.Configuration))
+        : base(lease.Configuration, new GeneratorAPI(lease.Transport, lease.Transport, lease.Configuration))
     {
         InitializeClient(lease.Configuration, lease);
     }`;
     } else {
       const parameters = isLayer
-        ? 'ClientLease lease, int handle'
-        : isAnimation || isSprite || isSample
-          ? isSample
-            ? 'ClientLease lease, int layer, int sample'
-            : 'ClientLease lease, int layer, int sprite'
-          : 'ClientLease lease';
-      const baseArgs = isLayer
-        ? `new ${tag}API(lease.Transport, lease.Transport, lease.Configuration), handle`
+        ? `Configuration configuration, ${tag}API api, ClientLease lease, int handle`
         : isAnimation
-          ? `new AnimationAPI(lease.Transport, lease.Transport, lease.Configuration), new SpriteAPI(lease.Transport, lease.Transport, lease.Configuration), layer, sprite`
+          ? 'Configuration configuration, AnimationAPI api, SpriteAPI sprites, ClientLease lease, int layer, int sprite'
           : isSprite
-            ? `new SpriteAPI(lease.Transport, lease.Transport, lease.Configuration), layer, sprite`
+            ? 'Configuration configuration, SpriteAPI api, ClientLease lease, int layer, int sprite'
             : isSample
-              ? `new SampleAPI(lease.Transport, lease.Transport, lease.Configuration), layer, sample`
-              : `new ${tag}API(lease.Transport, lease.Transport, lease.Configuration)`;
+              ? 'Configuration configuration, SampleAPI api, ClientLease lease, int layer, int sample'
+              : `Configuration configuration, ${tag}API api, ClientLease lease`;
+      const baseArgs = isLayer
+        ? 'configuration, api, handle'
+        : isAnimation
+          ? 'configuration, api, sprites, layer, sprite'
+          : isSprite
+            ? 'configuration, api, layer, sprite'
+            : isSample
+              ? 'configuration, api, layer, sample'
+              : 'configuration, api';
       const factoryParams = isLayer
         ? 'Configuration configuration, int handle'
         : isAnimation || isSprite
@@ -864,10 +869,19 @@ ${ctorDocs('Creates a new `Generator` client using the given options. Remember t
           ? 'ClientLease lease, int layer, int sample'
           : 'ClientLease lease, int layer, int sprite'
         : 'ClientLease lease';
+    const implBaseArgs = isLayer
+      ? `lease.Configuration, ${apiCtor(`${tag}API`).replace('lease.', 'lease.')}, lease, handle`
+      : isAnimation
+        ? `lease.Configuration, ${apiCtor('AnimationAPI')}, ${apiCtor('SpriteAPI')}, lease, layer, sprite`
+        : isSprite
+          ? `lease.Configuration, ${apiCtor('SpriteAPI')}, lease, layer, sprite`
+          : isSample
+            ? `lease.Configuration, ${apiCtor('SampleAPI')}, lease, layer, sample`
+            : `lease.Configuration, ${apiCtor(`${tag}API`)}, lease`;
     const implType =
       tag === 'Generator'
         ? ''
-        : `\n\n    private sealed class ${className}Impl : ${className}\n    {\n        internal ${className}Impl(${implCtorArgs})\n            : base(lease${isLayer ? ', handle' : isAnimation || isSprite ? ', layer, sprite' : isSample ? ', layer, sample' : ''})\n        {\n        }\n    }`;
+        : `\n\n    private sealed class ${className}Impl : ${className}\n    {\n        internal ${className}Impl(${implCtorArgs})\n            : base(${implBaseArgs})\n        {\n        }\n    }`;
     const classDoc =
       tag === 'Generator'
         ? `The OsbClient \`Generator\` client. This is the only runtime client initialized explicitly. Remember to call \`Dispose()\` after use to release its native runtime.`

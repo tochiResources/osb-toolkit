@@ -11,9 +11,9 @@ import (
 	"context"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
+	"github.com/tochiResources/osb-toolkit/packages/go/osb"
+	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 

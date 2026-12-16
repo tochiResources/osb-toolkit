@@ -11,7 +11,7 @@ from pathlib import Path
 from typing import Callable, TypeVar
 
 _ROOT = Path(__file__).resolve().parents[3]
-_BINDINGS_PYTHON = _ROOT / "bindings" / "python"
+_BINDINGS_PYTHON = _ROOT / "packages" / "python"
 if str(_BINDINGS_PYTHON) not in sys.path:
     sys.path.insert(0, str(_BINDINGS_PYTHON))
 

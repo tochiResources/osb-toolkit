@@ -5,22 +5,22 @@ import { fileURLToPath } from 'node:url';
 
 // Regenerates the OpenAPI contract from the Rust source of truth
 // (`crates/osb-api`) and the per-language SDK models/clients from it. Rust is
-// authoritative: never edit `bindings/openapi/osbtk.openapi.json` or the
+// authoritative: never edit `packages/openapi/osbtk.openapi.json` or the
 // generated SDK files by hand.
 
 /** The repository root (this file lives at `scripts/generate-openapi/`). */
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '..', '..');
 
 /** The checked-in OpenAPI contract. */
-export const specPath = join(root, 'bindings', 'openapi', 'osbtk.openapi.json');
+export const specPath = join(root, 'packages', 'openapi', 'osbtk.openapi.json');
 
 /** Every generated SDK target. */
 export const targets = {
-  csharp: join(root, 'bindings', 'csharp', 'tochiRes.osbTK', 'src', 'generated'),
-  typescript: join(root, 'packages', 'sdk', 'src', 'lib'),
-  python: join(root, 'bindings', 'python', 'osbtk'),
-  go: join(root, 'bindings', 'go', 'osb'),
-  java: join(root, 'bindings', 'java', 'src', 'main', 'java'),
+  csharp: join(root, 'packages', 'csharp', 'tochiRes.osbTK', 'src', 'generated'),
+  typescript: join(root, 'packages', 'js', 'src', 'generated'),
+  python: join(root, 'packages', 'python', 'osbtk'),
+  go: join(root, 'packages', 'go', 'osb'),
+  java: join(root, 'packages', 'java', 'src', 'main', 'java'),
   rust: join(root, 'crates', 'osb-sdk', 'src', 'models'),
 };
 

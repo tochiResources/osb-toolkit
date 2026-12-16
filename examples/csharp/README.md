@@ -8,7 +8,7 @@ own runnable `.cs` file. Shared fixtures and host helpers live in
 
 Every example is compiled into the shared
 [`Examples.csproj`](./Examples.csproj) project, which references the existing
-binding project (`bindings/csharp/tochiRes.osbTK/tochiRes.osbTK.csproj`) by
+binding project (`packages/csharp/tochiRes.osbTK/tochiRes.osbTK.csproj`) by
 relative path. All example entry points are compiled together; the
 `ExampleStartup` MSBuild property selects which one becomes the program entry
 point. A small build target stamps the selected entry point so incremental

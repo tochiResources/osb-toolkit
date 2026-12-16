@@ -1,4 +1,4 @@
-> osbClient SDK type: `TimelineContextTimeOptions` ([`TimelineContext`](../runtime/TimelineContext.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `TimelineContextTimeOptions` ([`TimelineContext`](../libraries/TimelineContext.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # TimelineContextTimeRequest
 ## Properties

@@ -1,6 +1,7 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { tagSection } from '../layout';
 import { targets } from '../shared';
 import {
   allRequestProperties,
@@ -21,7 +22,6 @@ import {
   refName,
   requestModelGenerated,
   runtimeTags,
-  sectionOf,
   tagConstants,
 } from './shared';
 import type { Contract, Operation, OptionModel, TagConstant } from './shared';
@@ -706,7 +706,7 @@ function emitJava(contract: Contract): void {
     const isAnimation = tag === 'Animation';
     const isSample = tag === 'Sample';
     const bound = isLayer || isSprite || isAnimation || isSample;
-    const section = sectionOf(tag);
+    const section = tagSection(tag, isRuntime);
     const outDir = join(dir, section);
     const baseOutDir = join(dir, 'base', section);
     mkdirSync(outDir, { recursive: true });
@@ -745,7 +745,8 @@ function emitJava(contract: Contract): void {
     if (constants.some(constant => constant.kind === 'vector2')) models.add('Vector2');
     if (constants.some(constant => constant.kind === 'box2')) models.add('Box2');
     const constantsText = constants.length > 0 ? javaConstants(constants) : '';
-    const baseClientType = (name: string) => `moe.tochi.osbtk.client.${sectionOf(name)}.${name}`;
+    const baseClientType = (name: string) =>
+      `moe.tochi.osbtk.client.${tagSection(name, runtimeBound.has(name))}.${name}`;
     const apiField = isAnimation ? 'animationApi' : 'api';
     const baseMethodCalls = operations
       .map(op => {
@@ -871,15 +872,15 @@ function emitJava(contract: Contract): void {
           .replace(/\bapi\./g, `new ${apiTag}API(configuration()).`);
     let baseCtor: string;
     if (isLayer) {
-      baseCtor = `    private final ${tag}API api;\n    private final int handle;\n\n    /**\n     * Creates a ${tag.toLowerCase()} base client bound to a ${tag.toLowerCase()} handle.\n     *\n     * @param api the ${tag.toLowerCase()} API\n     * @param handle the ${tag.toLowerCase()} handle\n     */\n    protected ${tag}(${tag}API api, int handle) {\n        this.api = api;\n        this.handle = handle;\n    }`;
+      baseCtor = `    private final ${tag}API api;\n    private final int handle;\n\n    /**\n     * Creates a ${tag.toLowerCase()} base client bound to a ${tag.toLowerCase()} handle.\n     *\n     * @param configuration the client configuration\n     * @param api the ${tag.toLowerCase()} API\n     * @param handle the ${tag.toLowerCase()} handle\n     */\n    protected ${tag}(ApiClient configuration, ${tag}API api, int handle) {\n        this.clientConfiguration = configuration;\n        this.api = api;\n        this.handle = handle;\n    }`;
     } else if (isAnimation) {
-      baseCtor = `    private final AnimationAPI animationApi;\n\n    /**\n     * Creates an animation base client bound to a layer/sprite handle pair.\n     *\n     * @param api the animation API\n     * @param sprites the sprite API\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     */\n    protected Animation(AnimationAPI api, SpriteAPI sprites, int layer, int sprite) {\n        super(sprites, layer, sprite);\n        this.animationApi = api;\n    }`;
+      baseCtor = `    private final AnimationAPI animationApi;\n\n    /**\n     * Creates an animation base client bound to a layer/sprite handle pair.\n     *\n     * @param configuration the client configuration\n     * @param api the animation API\n     * @param sprites the sprite API\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     */\n    protected Animation(ApiClient configuration, AnimationAPI api, SpriteAPI sprites, int layer, int sprite) {\n        super(configuration, sprites, layer, sprite);\n        this.animationApi = api;\n    }`;
     } else if (isSprite) {
-      baseCtor = `    private final SpriteAPI api;\n    /** The bound layer handle. */\n    protected final int layer;\n    /** The bound sprite handle. */\n    protected final int sprite;\n\n    /**\n     * Creates a sprite base client bound to a layer/sprite handle pair.\n     *\n     * @param api the sprite API\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     */\n    protected Sprite(SpriteAPI api, int layer, int sprite) {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`;
+      baseCtor = `    private final SpriteAPI api;\n    /** The bound layer handle. */\n    protected final int layer;\n    /** The bound sprite handle. */\n    protected final int sprite;\n\n    /**\n     * Creates a sprite base client bound to a layer/sprite handle pair.\n     *\n     * @param configuration the client configuration\n     * @param api the sprite API\n     * @param layer the layer handle\n     * @param sprite the sprite handle\n     */\n    protected Sprite(ApiClient configuration, SpriteAPI api, int layer, int sprite) {\n        this.clientConfiguration = configuration;\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`;
     } else if (isSample) {
-      baseCtor = `    private final SampleAPI api;\n    private final int layer;\n    private final int sample;\n\n    /**\n     * Creates a sample base client bound to a layer/sample handle pair.\n     *\n     * @param api the sample API\n     * @param layer the layer handle\n     * @param sample the sample handle\n     */\n    protected Sample(SampleAPI api, int layer, int sample) {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`;
+      baseCtor = `    private final SampleAPI api;\n    private final int layer;\n    private final int sample;\n\n    /**\n     * Creates a sample base client bound to a layer/sample handle pair.\n     *\n     * @param configuration the client configuration\n     * @param api the sample API\n     * @param layer the layer handle\n     * @param sample the sample handle\n     */\n    protected Sample(ApiClient configuration, SampleAPI api, int layer, int sample) {\n        this.clientConfiguration = configuration;\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`;
     } else if (isRuntime) {
-      baseCtor = `    private final ${tag}API api;\n\n    /**\n     * Creates a ${className} base client.\n     *\n     * @param api the ${tag} API\n     */\n    protected ${className}(${tag}API api) {\n        this.api = api;\n    }`;
+      baseCtor = `    private final ${tag}API api;\n\n    /**\n     * Creates a ${className} base client.\n     *\n     * @param configuration the client configuration\n     * @param api the ${tag} API\n     */\n    protected ${className}(ApiClient configuration, ${tag}API api) {\n        this.clientConfiguration = configuration;\n        this.api = api;\n    }`;
     } else {
       baseCtor = `    /**\n     * Returns the stateless native bridge configuration resolved by the superset.\n     *\n     * @return the stateless API client\n     */\n    protected static ApiClient configuration() {\n        return ClientSessions.statelessConfiguration();\n    }`;
     }
@@ -950,7 +951,7 @@ function emitJava(contract: Contract): void {
     let implSuperArgs = '';
     if (tag === 'Generator') {
       publicCtors = `${ctor('Creates a new `Generator` client bound to a live native runtime. Remember to close or dispose this generator after use when you initialize it explicitly.', '', '        this(GeneratorOptions.builder().build());')}\n\n${ctor('Creates a new `Generator` client with the given storyboard resolution. Remember to close or dispose this generator after use when you initialize it explicitly.', 'double width, double height', '        this(GeneratorOptions.builder().width(width).height(height).build());')}\n\n${ctor('Creates a new `Generator` client with the given storyboard width and the default height. Remember to close or dispose this generator after use when you initialize it explicitly.', 'double width', '        this(width, 480.0);')}\n\n${ctor('Creates a new `Generator` client using the given options. Remember to close or dispose this generator after use when you initialize it explicitly.', 'GeneratorOptions options', '        this(ClientSessions.runtime(\n                java.util.Objects.requireNonNull(options, "options").configuration,\n                options.width != null ? options.width : 640.0,\n                options.height != null ? options.height : 480.0,\n                options.filesystem));')}`;
-      baseCall = `    private ${className}(ClientLease lease) {\n        super(new ${tag}API(lease.apiClient()));\n        initializeClient(lease);\n    }`;
+      baseCall = `    private ${className}(ClientLease lease) {\n        super(lease.apiClient(), new ${tag}API(lease.apiClient()));\n        initializeClient(lease);\n    }`;
     } else {
       const factoryParams = isLayer
         ? 'int handle'
@@ -974,21 +975,32 @@ function emitJava(contract: Contract): void {
             ? 'ClientLease lease, int layer, int sample'
             : 'ClientLease lease';
       implSuperArgs = isLayer
-        ? 'lease, handle'
-        : isAnimation || isSprite
-          ? 'lease, layer, sprite'
-          : isSample
-            ? 'lease, layer, sample'
-            : 'lease';
-      const superArgs = isLayer
-        ? `new ${tag}API(lease.apiClient()), handle`
+        ? `lease.apiClient(), new ${tag}API(lease.apiClient()), lease, handle`
         : isAnimation
-          ? `new AnimationAPI(lease.apiClient()), new SpriteAPI(lease.apiClient()), layer, sprite`
+          ? `lease.apiClient(), new AnimationAPI(lease.apiClient()), new SpriteAPI(lease.apiClient()), lease, layer, sprite`
           : isSprite
-            ? `new SpriteAPI(lease.apiClient()), layer, sprite`
+            ? `lease.apiClient(), new SpriteAPI(lease.apiClient()), lease, layer, sprite`
             : isSample
-              ? `new SampleAPI(lease.apiClient()), layer, sample`
-              : `new ${tag}API(lease.apiClient())`;
+              ? `lease.apiClient(), new SampleAPI(lease.apiClient()), lease, layer, sample`
+              : `lease.apiClient(), new ${tag}API(lease.apiClient()), lease`;
+      const ctorParams = isLayer
+        ? `ApiClient configuration, ${tag}API api, ClientLease lease, int handle`
+        : isAnimation
+          ? 'ApiClient configuration, AnimationAPI api, SpriteAPI sprites, ClientLease lease, int layer, int sprite'
+          : isSprite
+            ? 'ApiClient configuration, SpriteAPI api, ClientLease lease, int layer, int sprite'
+            : isSample
+              ? 'ApiClient configuration, SampleAPI api, ClientLease lease, int layer, int sample'
+              : `ApiClient configuration, ${tag}API api, ClientLease lease`;
+      const superArgs = isLayer
+        ? 'configuration, api, handle'
+        : isAnimation
+          ? 'configuration, api, sprites, layer, sprite'
+          : isSprite
+            ? 'configuration, api, layer, sprite'
+            : isSample
+              ? 'configuration, api, layer, sample'
+              : 'configuration, api';
       const createClientParams = isLayer
         ? '* @param handle the layer or group handle\n     '
         : isAnimation || isSprite
@@ -996,7 +1008,7 @@ function emitJava(contract: Contract): void {
           : isSample
             ? '* @param layer the layer handle\n     * @param sample the sample handle\n     '
             : '';
-      publicCtors = `    ${className}(${implCtorParams}) {\n        super(${superArgs});\n        initializeClient(lease);\n    }\n\n    /**\n     * Creates a ${className} client on a live runtime session.\n     *\n     * @param apiClient the API client\n     ${createClientParams}* @return the ${className} client\n     */\n    public static ${className} createClient(ApiClient apiClient${factoryParams ? `, ${factoryParams}` : ''}) {\n        return new ${className}Impl(ClientSessions.runtime(apiClient, 640.0, 480.0)${factoryArgs ? `, ${factoryArgs}` : ''});\n    }`;
+      publicCtors = `    ${className}(${ctorParams}) {\n        super(${superArgs});\n        initializeClient(lease);\n    }\n\n    /**\n     * Creates a ${className} client on a live runtime session.\n     *\n     * @param apiClient the API client\n     ${createClientParams}* @return the ${className} client\n     */\n    public static ${className} createClient(ApiClient apiClient${factoryParams ? `, ${factoryParams}` : ''}) {\n        return new ${className}Impl(ClientSessions.runtime(apiClient, 640.0, 480.0)${factoryArgs ? `, ${factoryArgs}` : ''});\n    }`;
     }
     const publicHooks: string[] = [];
     if (tag === 'Generator') {

@@ -1,6 +1,6 @@
 //! The OpenAPI document assembled from the wire types and operations. Generated
 //! per-language SDK models and clients come from this document; it is checked in
-//! at `bindings/openapi/osbtk.openapi.json` and verified by CI so it never drifts.
+//! at `packages/openapi/osbtk.openapi.json` and verified by CI so it never drifts.
 
 use utoipa::OpenApi;
 

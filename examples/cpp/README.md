@@ -1,7 +1,7 @@
 # C++ SDK examples
 
 These examples use the header-only C++ bindings and osbClient bindings in
-[`bindings/cpp`](../../bindings/cpp): compile against `osbtk_osb_client.hpp` /
+[`packages/cpp`](../../packages/cpp): compile against `osbtk_osb_client.hpp` /
 `osbtk_sdk.hpp` and load the `osb_native` shared library from
 `target/release` or `target/debug` at runtime (or point `OSBTK_NATIVE_LIB` at
 it). Each example lives in its own `.cpp` file with its own `main()`, grouped
@@ -68,7 +68,7 @@ for their temporary files.
 
 Run from the repository root. The helper script locates MSVC with `vswhere` on
 Windows and falls back to a system `c++` compiler on other hosts. It builds
-against `bindings/cpp` and `examples/cpp/shared`, and writes outputs under
+against `packages/cpp` and `examples/cpp/shared`, and writes outputs under
 `examples/cpp/build/`.
 
 ```powershell
@@ -101,7 +101,7 @@ Windows / MSVC (from a Developer Command Prompt, or after calling
 `VsDevCmd.bat`):
 
 ```bat
-cl /nologo /std:c++17 /EHsc /I bindings\cpp /I examples\cpp\shared ^
+cl /nologo /std:c++17 /EHsc /I packages\cpp /I examples\cpp\shared ^
   examples\cpp\storyboard\simple_storyboard.cpp ^
   /Fo:examples\cpp\build\simple_storyboard.obj ^
   /Fe:examples\cpp\build\simple_storyboard.exe
@@ -111,7 +111,7 @@ cl /nologo /std:c++17 /EHsc /I bindings\cpp /I examples\cpp\shared ^
 Portable C++ compiler:
 
 ```bash
-c++ -std=c++17 -I bindings/cpp -I examples/cpp/shared \
+c++ -std=c++17 -I packages/cpp -I examples/cpp/shared \
   examples/cpp/storyboard/simple_storyboard.cpp -o examples/cpp/build/simple_storyboard
 ./examples/cpp/build/simple_storyboard
 ```

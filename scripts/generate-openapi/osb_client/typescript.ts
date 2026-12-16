@@ -1,6 +1,13 @@
 import { mkdirSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import {
+  clientSegments,
+  modelCategory,
+  relativeSpecifier,
+  tagCategory,
+  tagSection,
+} from '../layout';
 import { targets } from '../shared';
 import {
   clientName,
@@ -18,7 +25,6 @@ import {
   pascal,
   readContract,
   runtimeTags,
-  sectionOf,
   tagConstants,
 } from './shared';
 import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from './shared';
@@ -176,7 +182,8 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
   const sortedModels = [...models].sort();
   const imports = sortedModels.map(type => {
     const alias = aliases.get(type);
-    return `import type { ${type}${alias ? ` as ${alias}` : ''} } from '../models/${type}';`;
+    const specifier = relativeSpecifier(['client'], ['models', modelCategory(type), type]);
+    return `import type { ${type}${alias ? ` as ${alias}` : ''} } from '${specifier}';`;
   });
   const interfaces = [...contract.options.values()]
     .filter(option => option.properties.length > 0)
@@ -196,10 +203,14 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
       return `${jsdoc(description)}export interface ${option.name} {\n${properties}\n}${guard}`;
     })
     .join('\n\n');
+  const layerSpecifier = relativeSpecifier(
+    ['client'],
+    ['client', ...clientSegments('Layer', contract), 'Layer']
+  );
   const customImports = [
-    `import type { IOContext } from '@tochii/osb-toolkit-native/types';`,
-    `import type { Configuration } from '../runtime';`,
-    ...(hasLayerUnion ? [`import type { Layer } from './runtime/Layer';`] : []),
+    `import type { IOContext } from '@tochii/osb-sdk-wasm/types';`,
+    `import type { Configuration } from '${relativeSpecifier(['client'], ['runtime'])}';`,
+    ...(hasLayerUnion ? [`import type { Layer } from '${layerSpecifier}';`] : []),
     ...imports,
   ];
   const customInterfaces = `/**
@@ -964,9 +975,25 @@ function emitTypeScript(contract: Contract): void {
     const className = clientName(tag);
     const parent = parentOf(tag);
     const apiTag = synthetic ? (parent ?? tag) : tag;
-    const section = sectionOf(tag);
-    const outDir = join(dir, section);
-    const baseOutDir = join(dir, 'base', section);
+    const section = tagSection(tag, isRuntime);
+    const segments = clientSegments(tag, contract);
+    const outDir = join(dir, ...segments);
+    const baseOutDir = join(dir, 'base', ...segments);
+    const publicDirSegments = ['client', ...segments];
+    const baseDirSegments = ['client', 'base', ...segments];
+    const publicClassPath = (name: string) => ['client', ...clientSegments(name, contract), name];
+    const baseClassPath = (name: string) => [
+      'client',
+      'base',
+      ...clientSegments(name, contract),
+      name,
+    ];
+    const apiImportPath = (name: string) => [
+      'api',
+      tagCategory(name.endsWith('API') ? name.slice(0, -'API'.length) : name),
+      `${name.endsWith('API') ? name : `${name}API`}`,
+    ];
+    const modelImportPath = (type: string) => ['models', modelCategory(type), type];
     mkdirSync(outDir, { recursive: true });
     mkdirSync(baseOutDir, { recursive: true });
     const isLayer = tag === 'Layer' || tag === 'Group';
@@ -1051,40 +1078,54 @@ function emitTypeScript(contract: Contract): void {
     // Abstract generated base/subset class (not exported from public barrels).
     // ---------------------------------------------------------------------
     const baseImports = [
-      `import type { Configuration } from '../../../runtime';`,
+      `import type { Configuration } from '${relativeSpecifier(baseDirSegments, ['runtime'])}';`,
       ...(usesLayerType && tag !== 'Layer' && !baseClientRefs.has('Layer')
-        ? [`import type { Layer } from '../../runtime/Layer';`]
+        ? [
+            `import type { Layer } from '${relativeSpecifier(baseDirSegments, publicClassPath('Layer'))}';`,
+          ]
         : []),
       ...(isRuntime
-        ? [`import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';`]
+        ? [
+            `import { disposeClient, isClientDisposed, type Disposable } from '${relativeSpecifier(baseDirSegments, ['bridge'])}';`,
+          ]
         : operations.length > 0
-          ? [`import { ${apiTag}API } from '../../../api/${apiTag}API';`]
+          ? [
+              `import { ${apiTag}API } from '${relativeSpecifier(baseDirSegments, apiImportPath(apiTag))}';`,
+            ]
           : []),
-      ...(isRuntime ? [`import type { ${tag}API } from '../../../api/${tag}API';`] : []),
+      ...(isRuntime
+        ? [
+            `import type { ${tag}API } from '${relativeSpecifier(baseDirSegments, apiImportPath(tag))}';`,
+          ]
+        : []),
       ...(!isRuntime && parent
-        ? [`import { ${parent} as ${parent}Base } from './${parent}';`]
+        ? [
+            `import { ${parent} as ${parent}Base } from '${relativeSpecifier(baseDirSegments, baseClassPath(parent))}';`,
+          ]
         : []),
       ...[...results].sort().map(type => {
         const alias = modelAliases.get(type);
-        return `import type { ${type}${alias ? ` as ${alias}` : ''} } from '../../../models/${type}';`;
+        return `import type { ${type}${alias ? ` as ${alias}` : ''} } from '${relativeSpecifier(baseDirSegments, modelImportPath(type))}';`;
       }),
       ...[...baseClientRefs]
         .sort()
         .filter(name => !(isAnimation && name === 'Sprite'))
         .map(name =>
           name === className
-            ? `import type { ${name} as ${name}Runtime } from '../../${sectionOf(name)}/${name}';`
-            : `import type { ${name} } from '../../${sectionOf(name)}/${name}';`
+            ? `import type { ${name} as ${name}Runtime } from '${relativeSpecifier(baseDirSegments, publicClassPath(name))}';`
+            : `import type { ${name} } from '${relativeSpecifier(baseDirSegments, publicClassPath(name))}';`
         ),
       ...(isAnimation
         ? [
-            `import type { SpriteAPI } from '../../../api/SpriteAPI';`,
-            `import { Sprite } from './Sprite';`,
+            `import type { SpriteAPI } from '${relativeSpecifier(baseDirSegments, apiImportPath('SpriteAPI'))}';`,
+            `import { Sprite } from '${relativeSpecifier(baseDirSegments, baseClassPath('Sprite'))}';`,
           ]
         : []),
     ];
     if (options.size) {
-      baseImports.push(`import type { ${[...options].sort().join(', ')} } from '../../options';`);
+      baseImports.push(
+        `import type { ${[...options].sort().join(', ')} } from '${relativeSpecifier(baseDirSegments, ['client', 'options'])}';`
+      );
     }
     if (
       [...contract.options.values()].some(
@@ -1093,16 +1134,20 @@ function emitTypeScript(contract: Contract): void {
           option.properties.some(property => property.name === 'filesystem')
       )
     ) {
-      baseImports.push(`import type { IOContext } from '@tochii/osb-toolkit-native/types';`);
+      baseImports.push(`import type { IOContext } from '@tochii/osb-sdk-wasm/types';`);
     }
     if (guards.size) {
-      baseImports.push(`import { ${[...guards].sort().join(', ')} } from '../../options';`);
+      baseImports.push(
+        `import { ${[...guards].sort().join(', ')} } from '${relativeSpecifier(baseDirSegments, ['client', 'options'])}';`
+      );
     }
     if (tag === 'Sprite' || tag === 'Group') {
       baseImports.push(
-        `import type { CommandEasing, CubicBezierEasingInput } from '../../options';`
+        `import type { CommandEasing, CubicBezierEasingInput } from '${relativeSpecifier(baseDirSegments, ['client', 'options'])}';`
       );
-      baseImports.push(`import { isCommandEasing, normalizeCommandEasing } from '../../options';`);
+      baseImports.push(
+        `import { isCommandEasing, normalizeCommandEasing } from '${relativeSpecifier(baseDirSegments, ['client', 'options'])}';`
+      );
     }
     const clientType = (name: string) => (name === className ? `${name}Runtime` : name);
     const methods = operations
@@ -1118,7 +1163,7 @@ function emitTypeScript(contract: Contract): void {
     if (isLayer) {
       constructor = `    constructor(\n        protected readonly configuration: Configuration,\n        protected readonly api: ${tag}API,\n        readonly handle: number\n    ) {}`;
     } else if (isAnimation) {
-      constructor = `    private readonly animationApi: AnimationAPI;\n\n    /** Creates a new \`${className}\` base client. */\n    constructor(\n        configuration: Configuration,\n        animationApi: AnimationAPI,\n        sprites: SpriteAPI,\n        layer: number,\n        sprite: number\n    ) {\n        super(configuration, sprites, layer, sprite);\n        this.animationApi = animationApi;\n    }`;
+      constructor = `    private readonly animationApi: AnimationAPI;\n\n    /** Creates a new \`${className}\` base client. */\n    constructor(\n        configuration: Configuration,\n        api: AnimationAPI,\n        sprites: SpriteAPI,\n        layer: number,\n        sprite: number\n    ) {\n        super(configuration, sprites, layer, sprite);\n        this.animationApi = api;\n    }`;
     } else if (isSample) {
       constructor = `    constructor(\n        protected readonly configuration: Configuration,\n        protected readonly api: SampleAPI,\n        readonly layer: number,\n        readonly sample: number\n    ) {}`;
     } else if (isSprite) {
@@ -1163,37 +1208,50 @@ function emitTypeScript(contract: Contract): void {
     const publicImports: string[] = [
       ...(isRuntime && tag === 'Generator'
         ? []
-        : [`import type { Configuration } from '../../runtime';`]),
+        : [
+            `import type { Configuration } from '${relativeSpecifier(publicDirSegments, ['runtime'])}';`,
+          ]),
       isRuntime
         ? tag === 'Generator'
-          ? `import {\n    registerClientLifecycle,\n    resolveRuntimeConfiguration,\n    type Disposable,\n} from '../../bridge';`
-          : `import {\n    registerClientLifecycle,\n    type Disposable,\n} from '../../bridge';`
+          ? `import {\n    registerClientLifecycle,\n    resolveRuntimeConfiguration,\n    type Disposable,\n} from '${relativeSpecifier(publicDirSegments, ['bridge'])}';`
+          : `import {\n    registerClientLifecycle,\n    type Disposable,\n} from '${relativeSpecifier(publicDirSegments, ['bridge'])}';`
         : tag === 'IO'
-          ? `import { ioConfiguration } from '../../bridge';`
-          : `import { statelessConfiguration } from '../../bridge';`,
+          ? `import { ioConfiguration } from '${relativeSpecifier(publicDirSegments, ['bridge'])}';`
+          : `import { statelessConfiguration } from '${relativeSpecifier(publicDirSegments, ['bridge'])}';`,
     ];
-    publicImports.push(`import { ${apiTag}API } from '../../api/${apiTag}API';`);
+    publicImports.push(
+      `import { ${apiTag}API } from '${relativeSpecifier(publicDirSegments, apiImportPath(apiTag))}';`
+    );
     if (isAnimation) {
       publicImports.push(
-        `import { AnimationAPI } from '../../api/AnimationAPI';`,
-        `import { SpriteAPI } from '../../api/SpriteAPI';`
+        `import { AnimationAPI } from '${relativeSpecifier(publicDirSegments, apiImportPath('Animation'))}';`,
+        `import { SpriteAPI } from '${relativeSpecifier(publicDirSegments, apiImportPath('Sprite'))}';`
       );
     }
     publicImports.push(
-      `import { ${className} as ${className}Base } from '../base/${section}/${className}';`
+      `import { ${className} as ${className}Base } from '${relativeSpecifier(publicDirSegments, baseClassPath(tag))}';`
     );
-    if (isSprite) publicImports.push(`import { SpriteAPI } from '../../api/SpriteAPI';`);
+    if (isSprite) {
+      publicImports.push(
+        `import { SpriteAPI } from '${relativeSpecifier(publicDirSegments, apiImportPath('Sprite'))}';`
+      );
+    }
     for (const name of [...baseClientRefs].sort()) {
       if (name === tag) continue;
+      const specifier = relativeSpecifier(publicDirSegments, publicClassPath(name));
       if (runtimeBound.has(name)) {
-        publicImports.push(`import { ${name}, ${name}Impl } from './${name}';`);
+        publicImports.push(`import { ${name}, ${name}Impl } from '${specifier}';`);
       } else {
-        publicImports.push(`import { ${name} } from './${name}';`);
+        publicImports.push(`import { ${name} } from '${specifier}';`);
       }
     }
     if (tag === 'Generator') {
-      publicImports.push(`import { Audio, AudioImpl } from './Audio';`);
-      publicImports.push(`import type { GeneratorOptions } from '../options';`);
+      publicImports.push(
+        `import { Audio, AudioImpl } from '${relativeSpecifier(publicDirSegments, publicClassPath('Audio'))}';`
+      );
+      publicImports.push(
+        `import type { GeneratorOptions } from '${relativeSpecifier(publicDirSegments, ['client', 'options'])}';`
+      );
     }
     // Deduplicate imports (Generator imports the same classes it references as hooks).
     const dedupedPublicImports = [...new Set(publicImports)];
@@ -1260,13 +1318,31 @@ function emitTypeScript(contract: Contract): void {
         `The abstract osbClient \`${className}\` client.\n\nObtain an instance from the \`Generator\` or another runtime factory; it cannot be initialized explicitly.`
       );
       const params = isLayer
+        ? `configuration: Configuration, api: ${tag}API, handle: number`
+        : isAnimation
+          ? 'configuration: Configuration, api: AnimationAPI, sprites: SpriteAPI, layer: number, sprite: number'
+          : isSprite
+            ? 'configuration: Configuration, api: SpriteAPI, layer: number, sprite: number'
+            : isSample
+              ? 'configuration: Configuration, api: SampleAPI, layer: number, sample: number'
+              : `configuration: Configuration, api: ${tag}API`;
+      const superArgs = isLayer
+        ? 'configuration, api, handle'
+        : isAnimation
+          ? 'configuration, api, sprites, layer, sprite'
+          : isSprite
+            ? 'configuration, api, layer, sprite'
+            : isSample
+              ? 'configuration, api, layer, sample'
+              : 'configuration, api';
+      const implParams = isLayer
         ? 'configuration: Configuration, handle: number'
         : isAnimation || isSprite
           ? 'configuration: Configuration, layer: number, sprite: number'
           : isSample
             ? 'configuration: Configuration, layer: number, sample: number'
             : 'configuration: Configuration';
-      const superArgs = isLayer
+      const implSuperArgs = isLayer
         ? `configuration, new ${tag}API(configuration), handle`
         : isAnimation
           ? 'configuration, new AnimationAPI(configuration), new SpriteAPI(configuration), layer, sprite'
@@ -1275,20 +1351,6 @@ function emitTypeScript(contract: Contract): void {
             : isSample
               ? 'configuration, new SampleAPI(configuration), layer, sample'
               : `configuration, new ${tag}API(configuration)`;
-      const handleParams = isLayer
-        ? 'handle: number'
-        : isAnimation || isSprite
-          ? 'layer: number, sprite: number'
-          : isSample
-            ? 'layer: number, sample: number'
-            : '';
-      const handleArgs = isLayer
-        ? 'handle'
-        : isAnimation || isSprite
-          ? 'layer, sprite'
-          : isSample
-            ? 'layer, sample'
-            : '';
       const publicHooks: string[] = [];
       if (isLayer) {
         publicHooks.push(
@@ -1306,20 +1368,18 @@ function emitTypeScript(contract: Contract): void {
       const spriteHasInstance = isSprite
         ? `\n\n    /** Whether \`value\` is a sprite or animation client. */\n    static [Symbol.hasInstance](value: unknown): boolean {\n        return value instanceof SpriteBase;\n    }`
         : '';
-      const implCtorParams = handleParams ? `${params}` : params;
-      publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export abstract class ${className} extends ${className}Base implements Disposable {\n    protected constructor(${params}) {\n        super(${superArgs});\n        registerClientLifecycle(this, () => {});\n    }\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${className} {\n        return value instanceof ${baseCheck};\n    }${spriteHasInstance}${publicHooks.length ? `\n\n${publicHooks.join('\n\n')}` : ''}\n}\n\n/** Internal concrete \`${className}\` implementation returned by the superset factories. */\nexport class ${className}Impl extends ${className} {\n    /** Creates the concrete \`${className}\` implementation sharing the parent runtime configuration. */\n    constructor(${implCtorParams}) {\n        super(configuration${handleArgs ? `, ${handleArgs}` : ''});\n    }\n}\n`;
+      publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export abstract class ${className} extends ${className}Base implements Disposable {\n    protected constructor(${params}) {\n        super(${superArgs});\n        registerClientLifecycle(this, () => {});\n    }\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${className} {\n        return value instanceof ${baseCheck};\n    }${spriteHasInstance}${publicHooks.length ? `\n\n${publicHooks.join('\n\n')}` : ''}\n}\n\n/** Internal concrete \`${className}\` implementation returned by the superset factories. */\nexport class ${className}Impl extends ${className} {\n    /** Creates the concrete \`${className}\` implementation sharing the parent runtime configuration. */\n    constructor(${implParams}) {\n        super(${implSuperArgs});\n    }\n}\n`;
     }
     writeFileSync(join(outDir, `${className}.ts`), publicText, 'utf8');
     if (!(section === 'runtime' && className === 'Audio')) {
-      sections[section].push(className);
+      const target = publicClassPath(tag);
+      sections[section].push(
+        `export { ${className} } from '${relativeSpecifier(['client', section], target)}';`
+      );
     }
   }
-  for (const [section, tags] of Object.entries(sections)) {
-    writeFileSync(
-      join(dir, section, 'index.ts'),
-      `${tags.map(tag => `export { ${tag} } from './${tag}';`).join('\n')}\n`,
-      'utf8'
-    );
+  for (const [section, entries] of Object.entries(sections)) {
+    writeFileSync(join(dir, section, 'index.ts'), `${entries.slice().sort().join('\n')}\n`, 'utf8');
   }
   writeFileSync(
     join(dir, 'index.ts'),

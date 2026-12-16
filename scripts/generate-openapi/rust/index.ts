@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
 import { emitRustOsbClient } from '../osb_client';
+import { restructureRustGenerated } from '../post-process/structure';
 import { root, runGenerator, targets } from '../shared';
 
 /** Generates the Rust SDK models (the client/runtime are hand-written). */
@@ -24,7 +25,7 @@ export function generateRust(): void {
     // Read-only model fields are always populated by the runtime. Keep them
     // deserializable when absent from user-authored request values.
     const spec = JSON.parse(
-      readFileSync(join(root, 'bindings', 'openapi', 'osbtk.openapi.json'), 'utf8')
+      readFileSync(join(root, 'packages', 'openapi', 'osbtk.openapi.json'), 'utf8')
     ) as {
       components: {
         schemas: Record<string, { properties?: Record<string, { readOnly?: boolean }> }>;
@@ -141,6 +142,7 @@ impl From<models::${node}> for ${union} {
         '        Box2 { max, min }'
       );
     writeFileSync(box2Path, box2, 'utf8');
+    restructureRustGenerated(targets.rust);
     emitRustOsbClient();
     execSync('cargo fmt -p osb-sdk', { cwd: root, stdio: 'inherit', shell: true });
     console.log(`openapi: generated Rust SDK models into ${targets.rust}`);

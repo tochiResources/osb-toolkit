@@ -2204,14 +2204,23 @@ __metadata:
   languageName: node
   linkType: hard
 
-"@tochii/osb-sdk-js@workspace:packages/sdk":
+"@tochii/osb-sdk-js@workspace:packages/js":
   version: 0.0.0-use.local
-  resolution: "@tochii/osb-sdk-js@workspace:packages/sdk"
+  resolution: "@tochii/osb-sdk-js@workspace:packages/js"
   dependencies:
     "@tochii/errors": "npm:^0.1.14"
-    "@tochii/osb-toolkit-native": "workspace:*"
+    "@tochii/osb-sdk-wasm": "workspace:*"
     "@types/node": "catalog:"
     tsx: "catalog:"
+    typescript: "catalog:"
+  languageName: unknown
+  linkType: soft
+
+"@tochii/osb-sdk-wasm@workspace:*, @tochii/osb-sdk-wasm@workspace:packages/wasm":
+  version: 0.0.0-use.local
+  resolution: "@tochii/osb-sdk-wasm@workspace:packages/wasm"
+  dependencies:
+    "@types/node": "catalog:"
     typescript: "catalog:"
   languageName: unknown
   linkType: soft
@@ -2224,15 +2233,6 @@ __metadata:
     tsx: "catalog:"
     typescript: "catalog:"
     vitepress: "npm:^1.6.3"
-  languageName: unknown
-  linkType: soft
-
-"@tochii/osb-toolkit-native@workspace:*, @tochii/osb-toolkit-native@workspace:packages/native":
-  version: 0.0.0-use.local
-  resolution: "@tochii/osb-toolkit-native@workspace:packages/native"
-  dependencies:
-    "@types/node": "catalog:"
-    typescript: "catalog:"
   languageName: unknown
   linkType: soft
 

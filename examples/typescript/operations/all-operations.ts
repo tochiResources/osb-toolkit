@@ -1,5 +1,5 @@
 // Operation coverage manifest for the TypeScript osbClient SDK clients.
-// Generated from bindings/openapi/osbtk.openapi.json: every operationId is
+// Generated from packages/openapi/osbtk.openapi.json: every operationId is
 // listed with the osbClient that exposes it and its call shape. The
 // runnable examples across the category folders demonstrate concrete inputs;
 // this file is a compile-checked index of all operations.

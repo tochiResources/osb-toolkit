@@ -13,7 +13,7 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <ProjectReference Include="..\..\bindings\csharp\tochiRes.osbTK\tochiRes.osbTK.csproj" />
+    <ProjectReference Include="..\..\packages\csharp\tochiRes.osbTK\tochiRes.osbTK.csproj" />
     <Compile Include="$(IntermediateOutputPath)ExampleStartup.g.cs" />
   </ItemGroup>
 

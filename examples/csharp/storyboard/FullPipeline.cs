@@ -10,12 +10,12 @@ using OsbExamples.Shared;
 using Diagnostics = tochiRes.osbTK.Client.Libraries.Diagnostics;
 using Optimize = tochiRes.osbTK.Client.Libraries.Optimize;
 using Parsing = tochiRes.osbTK.Client.Core.Parsing;
-using Scene2dClient = tochiRes.osbTK.Client.Runtime.Scene2d;
+using Scene2dClient = tochiRes.osbTK.Client.Libraries.Scene2d;
 using Scene2dModel = tochiRes.osbTK.Model.Scene2d;
 using StoryboardModel = tochiRes.osbTK.Model.Storyboard;
-using TimelineContextClient = tochiRes.osbTK.Client.Runtime.TimelineContext;
+using TimelineContextClient = tochiRes.osbTK.Client.Libraries.TimelineContext;
 using TimelineContextModel = tochiRes.osbTK.Model.TimelineContext;
-using WorldClient = tochiRes.osbTK.Client.Runtime.World;
+using WorldClient = tochiRes.osbTK.Client.Libraries.World;
 using WorldModel = tochiRes.osbTK.Model.World;
 
 namespace OsbExamples.Storyboard;

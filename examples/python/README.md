@@ -4,7 +4,7 @@ These examples use the public `osbtk` entry point, its generated models and
 clients, and the handle-bound runtime clients. Examples are grouped by category
 folder, with each example in its own runnable file. Shared fixtures, temporary
 file staging and host helpers live in
-[`shared/helpers.py`](./shared/helpers.py); it also adds `bindings/python` to
+[`shared/helpers.py`](./shared/helpers.py); it also adds `packages/python` to
 `sys.path`, so no install step is required in a checkout.
 
 ## Storyboard
@@ -60,7 +60,7 @@ file staging and host helpers live in
 
 ## Running
 
-The examples locate `bindings/python` and the native library automatically from
+The examples locate `packages/python` and the native library automatically from
 a repository checkout. Build the native library first if it is not already
 present (`cargo build -p osb-native`; release or debug is detected).
 

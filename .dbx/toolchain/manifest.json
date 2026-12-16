@@ -9,8 +9,8 @@
         ".github/workflows/sync.yml",
         ".vite-hooks/commit-msg",
         "commitlint.config.mjs",
-        "packages/native/tsconfig.json",
-        "packages/sdk/tsconfig.json",
+        "packages/js/tsconfig.json",
+        "packages/wasm/tsconfig.json",
         "tsconfig.json"
     ],
     "origins": {
@@ -19,8 +19,8 @@
         ".github/workflows/sync.yml": "created",
         ".vite-hooks/commit-msg": "created",
         "commitlint.config.mjs": "created",
-        "packages/native/tsconfig.json": "created",
-        "packages/sdk/tsconfig.json": "created",
+        "packages/js/tsconfig.json": "created",
+        "packages/wasm/tsconfig.json": "created",
         "tsconfig.json": "created"
     }
 }

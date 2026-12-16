@@ -1,0 +1,283 @@
+// Shared folder/category layout for generated SDKs.
+//
+// The OpenAPI contract is the source of truth for which tags are runtime-bound
+// and which are stateless. This module maps those tags and the raw wire models
+// onto the semantic categories used by the generated folder trees. It is
+// deliberately language-neutral: each SDK emitter decides how a category maps
+// onto its module/namespace system. Languages whose namespaces are coupled to
+// physical directories (Java packages, Go packages, single-header C++) keep
+// their flat namespace layout.
+
+export type ClientSection = 'core' | 'runtime' | 'libraries';
+
+/** Semantic categories used to organize generated models and API files. */
+export const categories = [
+  'audio',
+  'beatmap',
+  'color',
+  'command',
+  'core',
+  'curve',
+  'diagnostics',
+  'easing',
+  'image',
+  'io',
+  'keyframe',
+  'loops',
+  'media',
+  'optimize',
+  'orientation',
+  'parsing',
+  'procedural',
+  'scene',
+  'storyboard',
+  'subdivision',
+  'text',
+  'timeline',
+] as const;
+
+export type Category = (typeof categories)[number];
+
+/** Tags whose clean clients belong to the core surface. */
+export const coreTags = new Set([
+  'Core',
+  'Curve',
+  'Parsing',
+  'Keyframe',
+  'Timeline',
+  'Color',
+  'Command',
+  'Origin',
+  'Easing',
+  'StoryboardField',
+  'OsuPlayfield',
+]);
+
+const tagCategories: Record<string, Category> = {
+  Animation: 'storyboard',
+  Audio: 'audio',
+  Beatmap: 'beatmap',
+  Camera2d: 'scene',
+  Camera3d: 'scene',
+  Color: 'color',
+  Command: 'command',
+  ControlPoint: 'beatmap',
+  Core: 'core',
+  Curve: 'curve',
+  Diagnostics: 'diagnostics',
+  Easing: 'easing',
+  Generator: 'storyboard',
+  Group: 'storyboard',
+  Helpers: 'core',
+  IO: 'io',
+  Image: 'image',
+  ImageGen: 'image',
+  Keyframe: 'keyframe',
+  Layer: 'storyboard',
+  Line2d: 'scene',
+  Line3d: 'scene',
+  Loop: 'loops',
+  Media: 'media',
+  Mesh2d: 'scene',
+  Mesh3d: 'scene',
+  Node2d: 'scene',
+  Node3d: 'scene',
+  Object2d: 'scene',
+  Object3d: 'scene',
+  Optimize: 'optimize',
+  Orientation: 'orientation',
+  Origin: 'core',
+  OsuPlayfield: 'core',
+  Parsing: 'parsing',
+  Procedural: 'procedural',
+  Sample: 'storyboard',
+  Scene2d: 'scene',
+  Scene3d: 'scene',
+  Sprite: 'storyboard',
+  Sprite2d: 'scene',
+  Sprite3d: 'scene',
+  StoryboardField: 'core',
+  Subdivision: 'subdivision',
+  Text: 'text',
+  Timeline: 'timeline',
+  TimelineContext: 'timeline',
+  Triangle2d: 'scene',
+  Triangle3d: 'scene',
+  World: 'scene',
+};
+
+/** The semantic category folder for a contract tag. */
+export function tagCategory(tag: string): Category {
+  const category = tagCategories[tag];
+  if (!category) {
+    throw new Error(`openapi: no category registered for tag \`${tag}\``);
+  }
+  return category;
+}
+
+const modelRules: [RegExp, Category][] = [
+  // Shared contract primitives/enums and generic wrappers.
+  [
+    /^(?:Core|Helpers|StoryboardField|OsuPlayfield|Origin|VersionResult|OkResult|BoolResult|IntResult|StringResult|ScalarResult|ErrorResult|NumberListResult|SeedResult|RandomResult|RandomRequest|RandomIntRequest|RandomSeedRequest|MathRequest|MathResult|HelperRequest|HelperResult|OsbLayer|OsbLoopType|OsbOrigin|Vector2|Vector2Result|Vector3|Vector3Result|Vector3ListResult|Vector4|Matrix4|Quaternion|Box2|GetOriginVectorRequest|InScreenBoundsRequest|OriginGetOriginVectorRequest|OriginInScreenBoundsRequest|OriginResolveAnchorRequest|OriginResolveAnchor3dRequest|OriginInScreenBoundsRequest)/,
+    'core',
+  ],
+  [/^(?:Color|RgbaColor|LinearGradient|ColorStop)/, 'color'],
+  [/^Channel/, 'keyframe'],
+  [/^(?:Keyframe)/, 'keyframe'],
+  [
+    /^(?:Command|ParameterValue|ParameterType|StoryboardCommand|CommandKindStats|CommandValue)/,
+    'command',
+  ],
+  [
+    /^(?:Curve|Arc|Ellipse|Boolean|Contour|Fit|LineIntersect|PathRequest|Simplify|Stroke|OptionalPoint|PointList)/,
+    'curve',
+  ],
+  [/^(?:Easing|ApplyEasing|CubicBezier|EasingResult)/, 'easing'],
+  [
+    /^(?:Orientation|SpriteOrientation|ProjectionContext|SpriteProjection|AxisAnchor|LegacyAxis|UpAxis|BillboardKind)/,
+    'orientation',
+  ],
+  [
+    /^(?:Procedural|ResolvedSpriteOutput|GeneratedSpriteOutput|SubSpriteOutput|SpriteGenerateRequest|SpriteManifestResult|AutoFlipSettings)/,
+    'procedural',
+  ],
+  [/^Subdivision/, 'subdivision'],
+  [/^Loop/, 'loops'],
+  [/^Text|^Glyph|^PlacedGlyph/, 'text'],
+  [/^(?:Diagnostic|Diagnose)/, 'diagnostics'],
+  [/^(?:Parse|ObjParse|ExportOsu|ImportOsb|OszImport|OszExport)/, 'parsing'],
+  [/^OszManifest$/, 'beatmap'],
+  [/^(?:Optimize|ExportOsb|ExportSettings|ExportStoryboard)/, 'optimize'],
+  [/^Io|^IO/, 'io'],
+  [
+    /^Media|^(?:EncodeVideo|ExtractAudio|ExtractFrames|FrameResult|FrameIndexResult|StoryboardVideoRequest|LodSampleResult)/,
+    'media',
+  ],
+  [/^(?:Fft|GetFft|Audio)/, 'audio'],
+  [/^(?:Image|Atlas|PatternFill|Shape|RenderShapes|LineCap|LineJoin|BitmapInfo)/, 'image'],
+  [
+    /^(?:Beatmap|ControlPoint|HitObject|Osz|SliderData|SampleSet|DifficultyRange|LoadBeatmap|OptionalBeatmap|OptionalControlPoint|Timing)/,
+    'beatmap',
+  ],
+  [/^Timeline|^(?:TimeRange|OptionalTimeRange|TimeRequest|ActiveItemResult|Mapset)/, 'timeline'],
+  [
+    /^(?:Scene|Object[23]d|Node[23]d|Camera[23]d|Sprite[23]d|Line[23]d|Triangle[23]d|Mesh[23]d|World|Bake|Baked|Transform|SorterType|DimensionKind|Node3dKind|Camera3dKind|MeshFace|SceneCameraValue|OptionalWorldResult|SceneCreateRequest|SceneGenerateRequest|SceneListResult)/,
+    'scene',
+  ],
+  [/^Generator/, 'storyboard'],
+  [/^Storyboard/, 'storyboard'],
+  [
+    /^(?:Group|LayerHandle|Handle|SampleHandle|SampleInfo|SampleExcludeRequest|SampleWriteOsbRequest|SampleHandleRequest|SamplesResult|CreateSprite|CreateAnimation|CreateSample|StartLoopGroup|StartTriggerGroup|AnimationMeta|SpriteInfo|SpriteState|SpriteBoundsRequest|SpriteClear|SpriteCommandsResult|SpriteCommandStats|SpriteCountResult|SpriteExcludeRequest|SpriteInitialState|SpriteNameRequest|SpriteTimeRequest|SpriteWriteOsb|SpritesResult)/,
+    'storyboard',
+  ],
+  [/^Sprite/, 'storyboard'],
+  [/^Sample/, 'storyboard'],
+];
+
+/** The semantic category folder for a raw OpenAPI model schema. */
+export function modelCategory(name: string): Category {
+  for (const [pattern, category] of modelRules) {
+    if (pattern.test(name)) return category;
+  }
+  throw new Error(`openapi: no category registered for model \`${name}\``);
+}
+
+/** The clean-client section for a tag. */
+export function tagSection(tag: string, runtime: boolean): ClientSection {
+  if (coreTags.has(tag)) return 'core';
+  return runtime ? 'runtime' : 'libraries';
+}
+
+/**
+ * Whether a clean-client section contains both runtime and stateless tags.
+ * When it does, class files are split into `<section>/stateless` and
+ * `<section>/runtime` subfolders.
+ */
+export function sectionIsMixed(
+  contract: { operations: Map<string, { runtime: boolean }[]> },
+  section: ClientSection
+): boolean {
+  let runtime = false;
+  let stateless = false;
+  for (const [tag, operations] of contract.operations) {
+    if (operations.length === 0) continue;
+    if (
+      tagSection(
+        tag,
+        operations.some(operation => operation.runtime)
+      ) !== section
+    )
+      continue;
+    if (operations.some(operation => operation.runtime)) runtime = true;
+    else stateless = true;
+  }
+  return runtime && stateless;
+}
+
+/**
+ * The folder segments for a generated clean client class (under `client/`).
+ * Stateless classes live under `libraries/`, runtime classes under `runtime/`
+ * (with the core section preserved and dynamically split when it mixes both),
+ * and each class is further organized by its semantic category.
+ */
+export function clientSegments(
+  tag: string,
+  contract: { operations: Map<string, { runtime: boolean }[]> }
+): string[] {
+  const operations = contract.operations.get(tag) ?? [];
+  const runtime = operations.some(operation => operation.runtime);
+  const section = tagSection(tag, runtime);
+  const segments: string[] = [section];
+  if (sectionIsMixed(contract, section)) {
+    segments.push(runtime ? 'runtime' : 'stateless');
+  }
+  segments.push(tagCategory(tag));
+  return segments;
+}
+
+/** The folder segments for a generated clean base client class (under `client/`). */
+export function clientBaseSegments(
+  tag: string,
+  contract: { operations: Map<string, { runtime: boolean }[]> }
+): string[] {
+  return ['base', ...clientSegments(tag, contract)];
+}
+
+export function pascalName(name: string): string {
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+export function snakeName(name: string): string {
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+    .replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
+    .toLowerCase();
+}
+
+/**
+ * A relative module specifier from a directory to a target path, both expressed
+ * as segments relative to the same generated root. `includeExtension` keeps the
+ * extension of the final segment (e.g. `.js` for NodeNext-style imports).
+ */
+export function relativeSpecifier(fromDir: string[], target: string[], extension = ''): string {
+  let common = 0;
+  while (common < fromDir.length && common < target.length && fromDir[common] === target[common]) {
+    common++;
+  }
+  const up = fromDir.length - common;
+  const down = target.slice(common);
+  if (down.length === 0) return up === 0 ? '.' : '../'.repeat(up).replace(/\/$/, '');
+  const prefix = up === 0 ? './' : '../'.repeat(up);
+  return `${prefix}${down.join('/')}${extension}`;
+}
+
+/** The module specifier for a model class imported from `fromDir` (root-relative). */
+export function modelSpecifier(fromDir: string[], modelName: string, extension = ''): string {
+  return relativeSpecifier(fromDir, ['models', modelCategory(modelName), modelName], extension);
+}
+
+/** The module specifier for an API class imported from `fromDir` (root-relative). */
+export function apiSpecifier(fromDir: string[], apiName: string, extension = ''): string {
+  const tag = apiName.endsWith('API') ? apiName.slice(0, -'API'.length) : apiName;
+  return relativeSpecifier(fromDir, ['api', tagCategory(tag), apiName], extension);
+}

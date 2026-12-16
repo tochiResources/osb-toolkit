@@ -11,6 +11,7 @@ import {
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { restructureTypeScriptGenerated } from '../post-process/structure';
 import { runGenerator, targets } from '../shared';
 import {
   documentTypeScriptModels,
@@ -138,6 +139,7 @@ export function generateTypeScript(): void {
     fixChildUnionModels(join(targets.typescript, 'models'));
     protectTransport(join(targets.typescript, 'api'));
     extendTypeScriptErrors(join(targets.typescript, 'runtime.ts'));
+    restructureTypeScriptGenerated(targets.typescript);
     emitTypeScriptClient();
     emitStatelessWasmApi();
     console.log(`openapi: generated TypeScript SDK into ${targets.typescript}`);

@@ -22,12 +22,14 @@ See the full docs at [osb-toolkit.tochi.moe/docs](https://osb-toolkit.tochi.moe/
 | C#       | `tochiRes.osbTK`             |
 | JS/TS    | `@tochii/osb-sdk-js`         |
 | Python   | `osbtk`                      |
-| Go       | `bindings/go/osb`            |
+| Go       | `packages/go/osb`            |
 | Java     | `moe.tochi.osbtk`            |
-| C++      | `bindings/cpp` (header-only) |
+| C++      | `packages/cpp` (header-only) |
 | Rust     | `osb-sdk`                    |
 
-The SDKs are generated from one OpenAPI 3.1 contract ([bindings/openapi/osbtk.openapi.json](osbtk.openapi.json)).
+The SDKs are generated from one OpenAPI 3.1 contract ([packages/openapi/osbtk.openapi.json](packages/openapi/osbtk.openapi.json)).
+
+The SDK packages live in `packages/` (`packages/js`, `packages/wasm`, `packages/csharp`, `packages/cpp`, `packages/go`, `packages/java`, `packages/python`, `packages/openapi`), and the generated TypeScript output uses `packages/js/src/generated/`. See [docs/authoring.md](./docs/authoring.md#generated-package-and-category-layout) for the category-folder layout and namespace rules.
 
 The SDK clients uses a small per-language interceptor that routes them to the native JSON bridge (`osbtk_exec` / `osbtk_runtime_exec`).
 

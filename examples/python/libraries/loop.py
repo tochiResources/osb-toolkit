@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import STATELESS
 
-from osbtk.api.loop_api import LoopAPI
+from osbtk.api import LoopAPI
 from osbtk.client import Loop
 from osbtk.client.options import LoopDetectOptions
 from osbtk.models import LoopSample

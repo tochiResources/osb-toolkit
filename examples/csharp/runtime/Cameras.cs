@@ -5,8 +5,8 @@ using tochiRes.osbTK.Model;
 
 using static tochiRes.osbTK.osb;
 
-using Camera2dRuntime = tochiRes.osbTK.Client.Runtime.Camera2d;
-using Camera3dRuntime = tochiRes.osbTK.Client.Runtime.Camera3d;
+using Camera2dRuntime = tochiRes.osbTK.Client.Libraries.Camera2d;
+using Camera3dRuntime = tochiRes.osbTK.Client.Libraries.Camera3d;
 
 using OsbExamples.Shared;
 

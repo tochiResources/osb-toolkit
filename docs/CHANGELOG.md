@@ -447,7 +447,7 @@
 <summary>Type the complex C++ clean options (<a href="https://github.com/tochiResources/osb-toolkit/commit/002a9ed567527a0fcffea36c66d730c5f0fbf42d">#002a9ed</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Generate model structs (`ImageCrop`, `ImageOptions`, `RgbaColor`, `Shape`) and JSON serialisers for the C++ clean options that previously took raw JSON strings. `Image.process`, `Imagegen.render_shapes`, `Media.extract_frames` and `Media.encode_video` now accept typed fields; only the contract's free-form values stay strings (command `start_json`/`end_json`, helper `input_json`, `bake3d` `input_json`).
-- Cover the new surface in `bindings/cpp/test/clean.cpp` and refresh the C++ reference page.
+- Cover the new surface in `packages/cpp/test/clean.cpp` and refresh the C++ reference page.
 
 </details>
 </li>

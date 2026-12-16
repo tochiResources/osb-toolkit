@@ -1,5 +1,5 @@
 # Compiles and runs C++ SDK examples against the header-only bindings in
-# bindings/cpp and the osb-native shared library in target/<profile>.
+# packages/cpp and the osb-native shared library in target/<profile>.
 #
 # Usage (from the repository root):
 #   .\examples\cpp\build.ps1 storyboard/simple_storyboard
@@ -88,7 +88,7 @@ if ($onWindows) {
     $devcmd = Join-Path $vs "Common7\Tools\VsDevCmd.bat"
 }
 
-$includeBinding = Join-Path $root "bindings\cpp"
+$includeBinding = Join-Path $root "packages\cpp"
 $includeExamples = Join-Path $PSScriptRoot "shared"
 $failed = 0
 

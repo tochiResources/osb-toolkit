@@ -10,8 +10,8 @@ package main
 import (
 	"context"
 
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
+	options "github.com/tochiResources/osb-toolkit/packages/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/packages/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 

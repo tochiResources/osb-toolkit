@@ -1,0 +1,21 @@
+# coding: utf-8
+
+# flake8: noqa
+from osbtk.models.orientation.axis_anchor import AxisAnchor
+from osbtk.models.orientation.billboard_kind import BillboardKind
+from osbtk.models.orientation.legacy_axis import LegacyAxis
+from osbtk.models.orientation.orientation_resolve_request import OrientationResolveRequest
+from osbtk.models.orientation.projection_context import ProjectionContext
+from osbtk.models.orientation.sprite_orientation import SpriteOrientation
+from osbtk.models.orientation.sprite_orientation_one_of import SpriteOrientationOneOf
+from osbtk.models.orientation.sprite_orientation_one_of1 import SpriteOrientationOneOf1
+from osbtk.models.orientation.sprite_orientation_one_of2 import SpriteOrientationOneOf2
+from osbtk.models.orientation.sprite_orientation_one_of3 import SpriteOrientationOneOf3
+from osbtk.models.orientation.sprite_orientation_one_of4 import SpriteOrientationOneOf4
+from osbtk.models.orientation.sprite_orientation_one_of5 import SpriteOrientationOneOf5
+from osbtk.models.orientation.sprite_projection import SpriteProjection
+from osbtk.models.orientation.sprite_projection_one_of import SpriteProjectionOneOf
+from osbtk.models.orientation.sprite_projection_one_of1 import SpriteProjectionOneOf1
+from osbtk.models.orientation.sprite_projection_one_of2 import SpriteProjectionOneOf2
+from osbtk.models.orientation.sprite_projection_one_of3 import SpriteProjectionOneOf3
+from osbtk.models.orientation.up_axis import UpAxis

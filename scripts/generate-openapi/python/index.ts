@@ -2,6 +2,7 @@ import { cpSync, mkdtempSync, rmSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { restructurePythonGenerated } from '../post-process/structure';
 import { runGenerator, targets } from '../shared';
 import {
   addCubicBezierConstructor,
@@ -48,6 +49,7 @@ export function generatePython(): void {
     defaultReadOnlyFields(join(targets.python, 'models'));
     addCubicBezierConstructor(join(targets.python, 'models'));
     addRequiredModelConstructors(join(targets.python, 'models'));
+    restructurePythonGenerated(targets.python);
     emitPythonClient();
     console.log(`openapi: generated Python SDK into ${targets.python}`);
   } finally {

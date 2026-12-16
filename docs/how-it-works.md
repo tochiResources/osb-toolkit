@@ -32,3 +32,11 @@ native JSON bridge. Stateless tags (any tag without an `x-osbtk-runtime`
 operation) are static clients that cannot be instantiated. `Generator` is the
 only explicitly initialized runtime client; `Layer`, `Group`, `Sprite`,
 `Animation`, `Sample` and `Audio` are factory-created runtime clients.
+
+Generated packages live under `packages/{js,wasm,cpp,csharp,go,java,python}` (with
+the OpenAPI contract in `packages/openapi`). Models, APIs and clean client
+classes are grouped into category folders; stateless clean classes live under
+`libraries/<category>`, runtime classes under `runtime/<category>`, and core
+classes under `core/<category>`. Namespace-coupled languages keep their public
+namespaces unchanged while folder-based languages use the category tree. See
+[the authoring guide](./authoring.md#generated-package-and-category-layout).

@@ -14,7 +14,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import CAMERA_CONTEXT, STATELESS
 
-from osbtk.api.orientation_api import OrientationAPI
+from osbtk.api import OrientationAPI
 from osbtk.client import Orientation
 from osbtk.client.options import OrientationResolveOptions
 from osbtk.models import SpriteOrientation

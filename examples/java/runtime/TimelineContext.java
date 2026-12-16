@@ -35,51 +35,51 @@ public final class TimelineContext {
         var hard = moe.tochi.osbtk.client.core.Parsing.parseOsu(
                 Examples.OSU.replace("Version:Normal", "Version:Hard").replace("0,500,4", "0,400,4"));
 
-        var timeline = moe.tochi.osbtk.client.runtime.TimelineContext.create(
+        var timeline = moe.tochi.osbtk.client.libraries.TimelineContext.create(
                 TimelineContextCreateOptions.builder()
                         .name("runtime-timeline")
                         .startTime(0.0)
                         .endTime(4000.0)
                         .build());
-        timeline = moe.tochi.osbtk.client.runtime.TimelineContext.assignMapset(
+        timeline = moe.tochi.osbtk.client.libraries.TimelineContext.assignMapset(
                 TimelineContextAssignMapsetOptions.builder()
                         .timeline(timeline)
                         .mapset(new Mapset().name("demo-mapset").beatmaps(List.of(easy, hard)))
                         .select(true)
                         .build());
-        timeline = moe.tochi.osbtk.client.runtime.TimelineContext.selectDifficulty(
+        timeline = moe.tochi.osbtk.client.libraries.TimelineContext.selectDifficulty(
                 TimelineContextSelectDifficultyOptions.builder()
                         .timeline(timeline)
                         .difficulty("Hard")
                         .build());
-        var active = moe.tochi.osbtk.client.runtime.TimelineContext.activeBeatmap(timeline);
-        TimelineContextInfo info = moe.tochi.osbtk.client.runtime.TimelineContext.contextInfo(
+        var active = moe.tochi.osbtk.client.libraries.TimelineContext.activeBeatmap(timeline);
+        TimelineContextInfo info = moe.tochi.osbtk.client.libraries.TimelineContext.contextInfo(
                 TimelineContextTimeOptions.builder().timeline(timeline).time(1000.0).build());
 
-        Node2d sprite = moe.tochi.osbtk.client.runtime.Scene2d.createSprite(
+        Node2d sprite = moe.tochi.osbtk.client.libraries.Scene2d.createSprite(
                 Sprite2dCreateOptions.builder()
                         .texturePath("sb/dot.png")
                         .name("dot")
                         .origin(OsbOrigin.CENTRE)
                         .build());
-        Scene2d scene = moe.tochi.osbtk.client.runtime.Scene2d.addChild(
+        Scene2d scene = moe.tochi.osbtk.client.libraries.Scene2d.addChild(
                 Scene2dAddChildOptions.builder()
                         .child(sprite)
                         .scene(new Scene2d().name("timeline-scene"))
                         .build());
-        timeline = moe.tochi.osbtk.client.runtime.TimelineContext.addScene(
+        timeline = moe.tochi.osbtk.client.libraries.TimelineContext.addScene(
                 TimelineContextAddSceneOptions.builder()
                         .timeline(timeline)
                         .scene(new Scene().scene2d(scene))
                         .build());
 
-        World world = moe.tochi.osbtk.client.runtime.World.create(
+        World world = moe.tochi.osbtk.client.libraries.World.create(
                 WorldCreateOptions.builder().name("timeline-world").build());
-        world = moe.tochi.osbtk.client.runtime.World.addTimeline(
+        world = moe.tochi.osbtk.client.libraries.World.addTimeline(
                 WorldAddTimelineOptions.builder().world(world).timeline(timeline).build());
-        ActiveItemResult activeTimeline = moe.tochi.osbtk.client.runtime.World.activeTimeline(
+        ActiveItemResult activeTimeline = moe.tochi.osbtk.client.libraries.World.activeTimeline(
                 WorldTimeOptions.builder().world(world).time(1000.0).build());
-        Storyboard baked = moe.tochi.osbtk.client.runtime.World.generate(
+        Storyboard baked = moe.tochi.osbtk.client.libraries.World.generate(
                 WorldGenerateOptions.builder()
                         .world(world)
                         .options(new BakeOptions().startTime(0.0).endTime(0.0))

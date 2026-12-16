@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import STATELESS
 
-from osbtk.api.text_api import TextAPI
+from osbtk.api import TextAPI
 from osbtk.client import Text
 from osbtk.client.options import TextLayoutOptions
 from osbtk.models import GlyphAtlas, Glyph

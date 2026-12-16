@@ -30,13 +30,13 @@ public final class Sprites2d {
         ApiClient client = Examples.statelessClient();
 
         Node2d sprite2d =
-                moe.tochi.osbtk.client.runtime.Scene2d.createSprite(
+                moe.tochi.osbtk.client.libraries.Scene2d.createSprite(
                         moe.tochi.osbtk.client.Sprite2dCreateOptions.builder()
                                 .texturePath("sb/dot.png")
                                 .origin(OsbOrigin.CENTRE)
                                 .build());
         Node2d triangle2d =
-                moe.tochi.osbtk.client.runtime.Triangle2d
+                moe.tochi.osbtk.client.libraries.Triangle2d
                         .create(
                                 Triangle2dCreateOptions.builder()
                                         .texturePath("sb/tri.png")
@@ -44,7 +44,7 @@ public final class Sprites2d {
                                         .bitmapSize(List.of(100.0, 100.0))
                                         .build());
         Node2d line2d =
-                moe.tochi.osbtk.client.runtime.Line2d
+                moe.tochi.osbtk.client.libraries.Line2d
                         .create(
                                 Line2dCreateOptions.builder()
                                         .texturePath("sb/line.png")
@@ -52,7 +52,7 @@ public final class Sprites2d {
                                         .bitmapSize(List.of(100.0, 100.0))
                                         .build());
         Node2d mesh2d =
-                moe.tochi.osbtk.client.runtime.Mesh2d
+                moe.tochi.osbtk.client.libraries.Mesh2d
                         .create(
                                 Mesh2dCreateOptions.builder()
                                         .texturePath("sb/mesh.png")
@@ -62,22 +62,22 @@ public final class Sprites2d {
 
 
         Node2d node2d =
-                moe.tochi.osbtk.client.runtime.Node2d.create(
+                moe.tochi.osbtk.client.libraries.Node2d.create(
                         Node2dCreateOptions.builder()
                                 .layer(OsbLayer.FOREGROUND)
                                 .name("root")
                                 .build());
         Node2d node2dWithChild =
-                moe.tochi.osbtk.client.runtime.Node2d.addChild(
+                moe.tochi.osbtk.client.libraries.Node2d.addChild(
                         Node2dAddChildOptions.builder().child(sprite2d).node(node2d).build());
         moe.tochi.osbtk.model.TimeRangeResult node2dRange =
-                moe.tochi.osbtk.client.runtime.Node2d.timeRange(node2dWithChild);
+                moe.tochi.osbtk.client.libraries.Node2d.timeRange(node2dWithChild);
 
         Node2d object2dWithChild =
-                moe.tochi.osbtk.client.runtime.Object2d.addChild(
+                moe.tochi.osbtk.client.libraries.Object2d.addChild(
                         Node2dAddChildOptions.builder().child(sprite2d).node(node2d).build());
         Object2dState object2dState =
-                moe.tochi.osbtk.client.runtime.Object2d.stateAt(
+                moe.tochi.osbtk.client.libraries.Object2d.stateAt(
                         Object2dStateOptions.builder().node(object2dWithChild).time(0.0).build());
 
         System.out.println(

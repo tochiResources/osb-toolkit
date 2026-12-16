@@ -6,9 +6,9 @@ using tochiRes.osbTK.Model;
 
 using static tochiRes.osbTK.osb;
 
-using BeatmapRuntime = tochiRes.osbTK.Client.Runtime.Beatmap;
+using BeatmapRuntime = tochiRes.osbTK.Client.Libraries.Beatmap;
 using BeatmapModel = tochiRes.osbTK.Model.Beatmap;
-using ControlPointRuntime = tochiRes.osbTK.Client.Runtime.ControlPoint;
+using ControlPointRuntime = tochiRes.osbTK.Client.Libraries.ControlPoint;
 using ControlPointModel = tochiRes.osbTK.Model.ControlPoint;
 
 using OsbExamples.Shared;

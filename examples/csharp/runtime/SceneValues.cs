@@ -18,16 +18,16 @@ public static class SceneValues
     {
         Storyboarding.CreateStoryboard(sb =>
         {
-            Node2d sprite = tochiRes.osbTK.Client.Runtime.Scene2d.CreateSprite(
+            Node2d sprite = tochiRes.osbTK.Client.Libraries.Scene2d.CreateSprite(
                 new Sprite2dCreateOptions { TexturePath = "sb/dot.png", Origin = OsbOrigin.Centre }
             );
-            Node2d line = tochiRes.osbTK.Client.Runtime.Scene2d.CreateLine(
+            Node2d line = tochiRes.osbTK.Client.Libraries.Scene2d.CreateLine(
                 new Line2dCreateOptions { TexturePath = "sb/line.png" }
             );
-            Node2d triangle = tochiRes.osbTK.Client.Runtime.Scene2d.CreateTriangle(
+            Node2d triangle = tochiRes.osbTK.Client.Libraries.Scene2d.CreateTriangle(
                 new Triangle2dCreateOptions { TexturePath = "sb/tri.png" }
             );
-            Node2d mesh = tochiRes.osbTK.Client.Runtime.Scene2d.CreateMesh(
+            Node2d mesh = tochiRes.osbTK.Client.Libraries.Scene2d.CreateMesh(
                 new Mesh2dCreateOptions { Name = "mesh" }
             );
             Node3d node = sb.CreateNode3d(new Node3dCreateOptions { Name = "root" });

@@ -41,30 +41,30 @@ public final class FullPipeline {
         var hard = moe.tochi.osbtk.client.core.Parsing.parseOsu(
                 Examples.OSU.replace("Version:Normal", "Version:Hard").replace("0,500,4", "0,400,4"));
 
-        var timeline = moe.tochi.osbtk.client.runtime.TimelineContext.create(
+        var timeline = moe.tochi.osbtk.client.libraries.TimelineContext.create(
                 TimelineContextCreateOptions.builder()
                         .name("full-pipeline")
                         .startTime(0.0)
                         .endTime(1000.0)
                         .build());
-        timeline = moe.tochi.osbtk.client.runtime.TimelineContext.assignMapset(
+        timeline = moe.tochi.osbtk.client.libraries.TimelineContext.assignMapset(
                 TimelineContextAssignMapsetOptions.builder()
                         .timeline(timeline)
                         .mapset(new Mapset().name("pipeline-mapset").beatmaps(List.of(easy, hard)))
                         .select(true)
                         .build());
-        timeline = moe.tochi.osbtk.client.runtime.TimelineContext.selectDifficulty(
+        timeline = moe.tochi.osbtk.client.libraries.TimelineContext.selectDifficulty(
                 TimelineContextSelectDifficultyOptions.builder()
                         .timeline(timeline)
                         .difficulty("Hard")
                         .build());
-        var activeBeatmap = moe.tochi.osbtk.client.runtime.TimelineContext.activeBeatmap(timeline);
-        TimelineContextInfo info = moe.tochi.osbtk.client.runtime.TimelineContext.contextInfo(
+        var activeBeatmap = moe.tochi.osbtk.client.libraries.TimelineContext.activeBeatmap(timeline);
+        TimelineContextInfo info = moe.tochi.osbtk.client.libraries.TimelineContext.contextInfo(
                 TimelineContextTimeOptions.builder().timeline(timeline).time(500.0).build());
 
-        Node2d root = moe.tochi.osbtk.client.runtime.Scene2d.createNode(
+        Node2d root = moe.tochi.osbtk.client.libraries.Scene2d.createNode(
                 Scene2dCreateNodeOptions.builder().name("root").layer(OsbLayer.FOREGROUND).build());
-        Node2d backdrop = moe.tochi.osbtk.client.runtime.Scene2d.createSprite(
+        Node2d backdrop = moe.tochi.osbtk.client.libraries.Scene2d.createSprite(
                 Sprite2dCreateOptions.builder()
                         .texturePath("sb/bg.png")
                         .name("backdrop")
@@ -79,7 +79,7 @@ public final class FullPipeline {
                                 new Keyframe2d(0.0, List.of(1.05, 1.05)),
                                 new Keyframe2d(1000.0, List.of(1.0, 1.0)))))
                         .opacity(new Channel2d(List.of(new Keyframe2d(0.0, List.of(1.0))))));
-        Node2d title = moe.tochi.osbtk.client.runtime.Scene2d.createSprite(
+        Node2d title = moe.tochi.osbtk.client.libraries.Scene2d.createSprite(
                 Sprite2dCreateOptions.builder()
                         .texturePath("sb/title.png")
                         .name("title")
@@ -91,22 +91,22 @@ public final class FullPipeline {
                         .opacity(new Channel2d(List.of(
                                 new Keyframe2d(0.0, List.of(0.0)),
                                 new Keyframe2d(500.0, List.of(1.0))))));
-        Scene2d scene = moe.tochi.osbtk.client.runtime.Scene2d.addChildren(
+        Scene2d scene = moe.tochi.osbtk.client.libraries.Scene2d.addChildren(
                 Scene2dAddChildrenOptions.builder()
                         .children(List.of(new Node2dChild(backdrop), new Node2dChild(title)))
                         .scene(new Scene2d().root(root))
                         .build());
-        timeline = moe.tochi.osbtk.client.runtime.TimelineContext.addScene(
+        timeline = moe.tochi.osbtk.client.libraries.TimelineContext.addScene(
                 TimelineContextAddSceneOptions.builder()
                         .timeline(timeline)
                         .scene(new Scene().scene2d(scene))
                         .build());
 
-        World world = moe.tochi.osbtk.client.runtime.World.create(
+        World world = moe.tochi.osbtk.client.libraries.World.create(
                 WorldCreateOptions.builder().name("pipeline-world").build());
-        world = moe.tochi.osbtk.client.runtime.World.addTimeline(
+        world = moe.tochi.osbtk.client.libraries.World.addTimeline(
                 WorldAddTimelineOptions.builder().world(world).timeline(timeline).build());
-        Storyboard storyboard = moe.tochi.osbtk.client.runtime.World.generate(
+        Storyboard storyboard = moe.tochi.osbtk.client.libraries.World.generate(
                 WorldGenerateOptions.builder()
                         .world(world)
                         .options(new moe.tochi.osbtk.model.BakeOptions().startTime(0.0).endTime(1000.0))

@@ -16,7 +16,7 @@ const repoRoot = resolve(here, '..', '..');
 const targetDir = join(here, 'target');
 const classesDir = join(targetDir, 'classes');
 const classpathFile = join(targetDir, 'classpath.txt');
-const bindingJavaDir = join(repoRoot, 'bindings', 'java');
+const bindingJavaDir = join(repoRoot, 'packages', 'java');
 const bindingClasses = join(bindingJavaDir, 'target', 'classes');
 const mvn = process.platform === 'win32' ? 'mvn.cmd' : 'mvn';
 const pathSeparator = process.platform === 'win32' ? ';' : ':';

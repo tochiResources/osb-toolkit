@@ -3,6 +3,7 @@
 using System.Text;
 
 using tochiRes.osbTK.Client;
+using tochiRes.osbTK.Client.Libraries;
 using tochiRes.osbTK.Client.Runtime;
 using tochiRes.osbTK.Model;
 
@@ -18,7 +19,7 @@ public static class Sprites3d
 {
     public static void Main()
     {
-        Node3dModel sprite3d = tochiRes.osbTK.Client.Runtime.Scene3d.CreateSprite(
+        Node3dModel sprite3d = tochiRes.osbTK.Client.Libraries.Scene3d.CreateSprite(
             new Sprite3dCreateOptions { TexturePath = "sb/3d.png", Origin = 4 }
         );
         Node3dModel triangle3d = Triangle3d.Create(
@@ -40,13 +41,13 @@ public static class Sprites3d
         );
         Node3dModel mesh3d = Mesh3d.Create(new Mesh3dCreateOptions { Name = "mesh" });
 
-        Node3dModel node3d = tochiRes.osbTK.Client.Runtime.Node3d.Create(
+        Node3dModel node3d = tochiRes.osbTK.Client.Libraries.Node3d.Create(
             new Node3dCreateOptions { Name = "root3d", Layer = OsbLayer.Foreground }
         );
-        Node3dModel node3dWithChild = tochiRes.osbTK.Client.Runtime.Node3d.AddChild(
+        Node3dModel node3dWithChild = tochiRes.osbTK.Client.Libraries.Node3d.AddChild(
             new Node3dAddChildOptions { Child = sprite3d, Node = node3d }
         );
-        TimeRangeResult node3dRange = tochiRes.osbTK.Client.Runtime.Node3d.TimeRange(node3dWithChild);
+        TimeRangeResult node3dRange = tochiRes.osbTK.Client.Libraries.Node3d.TimeRange(node3dWithChild);
         Node3dModel object3dWithChild = Object3d.AddChild(
             new Node3dAddChildOptions { Child = sprite3d, Node = node3d }
         );

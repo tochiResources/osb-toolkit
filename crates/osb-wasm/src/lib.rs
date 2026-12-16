@@ -4,7 +4,7 @@
 //!
 //! Stateless operations (including the `IO.*` filesystem operations) are
 //! dispatched through [`exec_bridge_js`] and exposed to TypeScript by the
-//! generated stateless WASM API in `@tochii/osb-toolkit-native/runtime`.
+//! generated stateless WASM API in `@tochii/osb-sdk-wasm/runtime`.
 
 use osb_native::{bake_to_json, exec as exec_bridge, runtime_exec, OsbTKRuntime};
 use wasm_bindgen::prelude::*;

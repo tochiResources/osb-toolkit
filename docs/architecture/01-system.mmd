@@ -33,9 +33,9 @@ flowchart TB
     end
 
     subgraph sdks["Generated SDKs & bindings"]
-        nbind["@tochii/osb-toolkit-native<br/>WASM runtime + generated stateless nouns<br/>node / browser IO hosts · types"]:::bind
+        nbind["@tochii/osb-sdk-wasm<br/>WASM runtime + generated stateless nouns<br/>node / browser IO hosts · types"]:::bind
         ts["@tochii/osb-sdk-js<br/>generated osbClient models / APIs / supersets<br/>+ bridge / interceptor + client / core / libraries"]:::bind
-        bindings["bindings/<br/>C# · C++ · Go · Java · Python<br/>generated osbClient + native bridge runners"]:::bind
+        bindings["packages/{cpp,csharp,go,java,python}<br/>generated osbClient + native bridge runners"]:::bind
     end
 
     core --> runtime

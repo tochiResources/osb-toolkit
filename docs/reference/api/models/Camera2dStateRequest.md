@@ -1,4 +1,4 @@
-> osbClient SDK type: `Camera2dStateOptions` ([`Camera2d`](../runtime/Camera2d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `Camera2dStateOptions` ([`Camera2d`](../libraries/Camera2d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # Camera2dStateRequest
 ## Properties

@@ -1,4 +1,4 @@
-> osbClient SDK type: `ControlPointValueOptions` ([`ControlPoint`](../runtime/ControlPoint.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `ControlPointValueOptions` ([`ControlPoint`](../libraries/ControlPoint.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # ControlPointValueRequest
 ## Properties

@@ -1,6 +1,6 @@
 # C++ osb_client header
 
-`bindings/cpp/osbtk_osb_client.hpp` is generated from the contract alongside
+`packages/cpp/osbtk_osb_client.hpp` is generated from the contract alongside
 `osbtk_sdk.hpp`. It contains the `<X>Options` structs, static stateless
 `detail::<X>Base` implementations and the public `<X>` classes.
 

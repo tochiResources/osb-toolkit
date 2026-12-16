@@ -1,4 +1,4 @@
-> osbClient SDK type: `Node2dAddChildrenOptions` ([`Node2d`](../runtime/Node2d.md), [`Object2d`](../runtime/Object2d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
+> osbClient SDK type: `Node2dAddChildrenOptions` ([`Node2d`](../libraries/Node2d.md), [`Object2d`](../libraries/Object2d.md)). Handle properties (`layerHandle`, `sprite` and numeric `layer`) are injected by the handle-bound client.
 
 # Node2dAddChildrenRequest
 ## Properties

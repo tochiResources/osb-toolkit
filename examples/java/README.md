@@ -1,6 +1,6 @@
 # Java SDK examples
 
-These examples use the Java binding under [`bindings/java/`](../../bindings/java/)
+These examples use the Java binding under [`packages/java/`](../../packages/java/)
 (`moe.tochi.osbtk`). Examples are grouped by category folder, with each example
 in its own class and runnable `main` method. Shared fixtures and host helpers
 live in [`shared/Examples.java`](./shared/Examples.java).
@@ -62,11 +62,11 @@ SDK does not expose an IO client.
 ## Scaffolding
 
 [`run.mjs`](./run.mjs) compiles examples with `javac` against the existing Java
-binding build (`bindings/java/target/classes`) and its Maven runtime dependency
+binding build (`packages/java/target/classes`) and its Maven runtime dependency
 classpath, then runs the selected example with the native library found by
 `moe.tochi.osbtk.bridge.NativeBridge` (`OSBTK_NATIVE_LIB` can override the path).
-If `bindings/java/target/classes` is missing, the script runs
-`mvn -f bindings/java/pom.xml -DskipTests compile` first.
+If `packages/java/target/classes` is missing, the script runs
+`mvn -f packages/java/pom.xml -DskipTests compile` first.
 
 Requirements: JDK 25, Maven, and a built `osb-native` shared library (for example
 `cargo build -p osb-native`).

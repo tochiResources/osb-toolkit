@@ -1,0 +1,2720 @@
+from __future__ import annotations
+
+from dataclasses import asdict, dataclass
+from typing import Any, Dict, List, Optional, Union
+from osbtk.api_client import ApiClient
+
+from osbtk.models.scene.bake_options import BakeOptions
+from osbtk.models.beatmap.beatmap import Beatmap
+from osbtk.models.curve.boolean_operation import BooleanOperation
+from osbtk.models.core.box2 import Box2
+from osbtk.models.scene.camera2d import Camera2d
+from osbtk.models.scene.camera3d import Camera3d
+from osbtk.models.scene.camera3d_kind import Camera3dKind
+from osbtk.models.scene.camera3d_state import Camera3dState
+from osbtk.models.keyframe.channel2d import Channel2d
+from osbtk.models.color.color4 import Color4
+from osbtk.models.color.color_stop import ColorStop
+from osbtk.models.command.command_value import CommandValue
+from osbtk.models.beatmap.control_point import ControlPoint
+from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
+from osbtk.models.curve.curve_spec import CurveSpec
+from osbtk.models.scene.dimension_kind import DimensionKind
+from osbtk.models.easing.easing import Easing
+from osbtk.models.easing.easing_segment import EasingSegment
+from osbtk.models.optimize.export_settings import ExportSettings
+from osbtk.models.text.glyph_atlas import GlyphAtlas
+from osbtk.models.image.image_options import ImageOptions
+from osbtk.models.keyframe.keyframe1 import Keyframe1
+from osbtk.models.keyframe.keyframe3 import Keyframe3
+from osbtk.models.keyframe.keyframe4 import Keyframe4
+from osbtk.models.loops.loop_sample import LoopSample
+from osbtk.models.timeline.mapset import Mapset
+from osbtk.models.core.matrix4 import Matrix4
+from osbtk.models.scene.node2d import Node2d
+from osbtk.models.scene.node2d_child import Node2dChild
+from osbtk.models.scene.node3d import Node3d
+from osbtk.models.scene.node3d_child import Node3dChild
+from osbtk.models.parsing.obj_parse_options import ObjParseOptions
+from osbtk.models.scene.object3d_state import Object3dState
+from osbtk.models.optimize.optimize_options import OptimizeOptions
+from osbtk.models.core.osb_layer import OsbLayer
+from osbtk.models.core.osb_loop_type import OsbLoopType
+from osbtk.models.core.osb_origin import OsbOrigin
+from osbtk.models.command.parameter_type import ParameterType
+from osbtk.models.orientation.projection_context import ProjectionContext
+from osbtk.models.color.rgba_color import RgbaColor
+from osbtk.models.scene.scene import Scene
+from osbtk.models.scene.scene2d import Scene2d
+from osbtk.models.scene.scene3d import Scene3d
+from osbtk.models.scene.scene_camera_value import SceneCameraValue
+from osbtk.models.image.shape import Shape
+from osbtk.models.orientation.sprite_orientation import SpriteOrientation
+from osbtk.models.orientation.sprite_projection import SpriteProjection
+from osbtk.models.storyboard.storyboard import Storyboard
+from osbtk.models.command.storyboard_command import StoryboardCommand
+from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
+from osbtk.models.storyboard.storyboard_layer import StoryboardLayer
+from osbtk.models.storyboard.storyboard_sprite import StoryboardSprite
+from osbtk.models.text.text_options import TextOptions
+from osbtk.models.timeline.timeline_context import TimelineContext
+from osbtk.models.timeline.timeline_tree import TimelineTree
+from osbtk.models.scene.transform_timeline3d import TransformTimeline3d
+from osbtk.models.core.vector2 import Vector2
+from osbtk.models.core.vector3 import Vector3
+from osbtk.models.scene.world import World
+from osbtk.models.scene.world_space import WorldSpace
+
+@dataclass
+class ApplyEasingOptions:
+    """An easing evaluation request."""
+    # The easing function.
+    easing: Easing
+    # The normalized time in `0.0..=1.0`.
+    t: float
+
+@dataclass
+class ArcOptions:
+    """A circular-arc sampling request."""
+    # The arc centre.
+    center: Vector2
+    # The radius.
+    radius: float
+    # The start angle in degrees.
+    startAngle: float
+    # The sweep angle in degrees.
+    sweepAngle: float
+    # The number of points (default `64`).
+    count: Optional[int] = None
+
+@dataclass
+class AtlasOptions:
+    """A sprite-atlas packing request."""
+    # The maximum atlas width in pixels.
+    maxWidth: int
+    # The atlas output path.
+    output: str
+    # The frame image paths.
+    paths: List[str]
+    # The padding between frames in pixels (default `0`).
+    padding: Optional[int] = None
+
+@dataclass
+class BeatmapNameOptions:
+    """A request naming a beatmap difficulty."""
+    # The beatmap difficulty name (`version`).
+    name: str
+
+@dataclass
+class BeatmapTimeOptions:
+    """A timing query against a beatmap model."""
+    # The beatmap model whose timing is queried.
+    beatmap: Beatmap
+    # The query time in milliseconds.
+    time: float
+
+@dataclass
+class BeatmapValueOptions:
+    """A request that carries a beatmap model for property inspection."""
+    # The beatmap model.
+    beatmap: Beatmap
+
+@dataclass
+class BooleanOptions:
+    """A polygon boolean request."""
+    # The clip polygon.
+    clip: List[Vector2]
+    # The operation to apply.
+    operation: BooleanOperation
+    # The subject polygon.
+    subject: List[Vector2]
+
+@dataclass
+class Camera2dStateOptions:
+    """A request to sample a 2D camera."""
+    # The camera to sample.
+    camera: Camera2d
+    # The sample time in milliseconds.
+    time: float
+
+@dataclass
+class Camera3dCreateOptions:
+    """Create an empty 3D camera value of the requested kind."""
+    # The camera projection (default perspective).
+    kind: Optional[Camera3dKind] = None
+
+@dataclass
+class Camera3dLinearizeZOptions:
+    """Linearize a normalized device depth value through the camera's clip planes."""
+    # The sampled camera state.
+    camera: Camera3dState
+    # The normalized device depth.
+    z: float
+
+@dataclass
+class Camera3dOpacityAtOptions:
+    """Evaluate the camera's near/far distance fade opacity at a depth."""
+    # The sampled camera state.
+    camera: Camera3dState
+    # The projected `w` distance.
+    distance: float
+
+@dataclass
+class Camera3dStateOptions:
+    """A request to sample a 3D camera."""
+    # The camera to sample.
+    camera: Camera3d
+    # The sample time in milliseconds.
+    time: float
+
+@dataclass
+class Camera3dToScreenSpaceOptions:
+    """Project a 3D point through the camera into screen-space x, y, depth and w."""
+    # The sampled camera state.
+    camera: Camera3dState
+    # The world-space point to project.
+    point: Vector3
+    # The world-view-projection transform.
+    transform: Matrix4
+
+@dataclass
+class ColorAdjustHueOptions:
+    """Rotate a color's HSL hue by the given angle in degrees."""
+    # The input color.
+    color: Color4
+    # The hue rotation in degrees.
+    degrees: float
+
+@dataclass
+class ColorApplyChannelOptions:
+    """Apply a named color operation to every keyframe in a color channel."""
+    # The color keyframe channel.
+    channel: Channel2d
+    # The named color operation.
+    op: str
+    # The target alpha.
+    alpha: Optional[float] = None
+    # The operation amount.
+    amount: Optional[float] = None
+    # The component index.
+    component: Optional[int] = None
+    # The hue rotation in degrees.
+    degrees: Optional[float] = None
+    # The second color for `mix`.
+    other: Optional[Color4] = None
+    # The color space.
+    space: Optional[str] = None
+    # The numeric component operand applied to each channel keyframe.
+    value: Optional[float] = None
+    # The mixing weight.
+    weight: Optional[float] = None
+
+@dataclass
+class ColorApplyOptions:
+    """Apply a named color operation to a single color."""
+    # The input color.
+    color: Color4
+    # The named color operation.
+    op: str
+    # The target alpha.
+    alpha: Optional[float] = None
+    # The operation amount.
+    amount: Optional[float] = None
+    # The component index.
+    component: Optional[int] = None
+    # The hue rotation in degrees.
+    degrees: Optional[float] = None
+    # The second color for `mix`.
+    other: Optional[Color4] = None
+    # The color space.
+    space: Optional[str] = None
+    # The numeric component operand for the color operation.
+    value: Optional[float] = None
+    # The mixing weight.
+    weight: Optional[float] = None
+
+@dataclass
+class ColorComplementOptions:
+    """Return the color with its HSL hue rotated by 180 degrees."""
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorDarkenOptions:
+    """Reduce a color's HSL lightness by the given amount."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorDesaturateOptions:
+    """Reduce a color's HSL saturation by the given amount."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorFadeInOptions:
+    """Raise a color's alpha channel by the given amount."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorFadeOutOptions:
+    """Lower a color's alpha channel by the given amount."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorFadeOptions:
+    """Set a color's alpha channel to the given alpha value."""
+    # The target alpha.
+    alpha: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorFromSpaceOptions:
+    """Convert an (x, y, z, w) tuple from the chosen color space back to a color."""
+    # The color components in the source space.
+    value: List[float]
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorGradientChannelOptions:
+    """Build a color keyframe channel by sampling a gradient across a time range."""
+    # The gradient stops.
+    stops: List[ColorStop]
+    # The sample count (default `16`).
+    count: Optional[int] = None
+    # The range end.
+    end: Optional[float] = None
+    # Whether the gradient repeats.
+    repeat: Optional[bool] = None
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+    # The range start.
+    start: Optional[float] = None
+
+@dataclass
+class ColorGradientOptions:
+    """Sample a multi-stop gradient at a normalized time in the chosen color space."""
+    # The gradient stops.
+    stops: List[ColorStop]
+    # The sample time.
+    t: float
+    # Whether the gradient repeats.
+    repeat: Optional[bool] = None
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorGrayscaleOptions:
+    """Drop HSL saturation to zero while preserving lightness and alpha."""
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorInvertOptions:
+    """Invert RGB channels while keeping alpha unchanged."""
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorLightenOptions:
+    """Raise a color's HSL lightness by the given amount."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorMixOptions:
+    """Blend two colors using a weighted mix that accounts for alpha."""
+    # The input color.
+    color: Color4
+    # The second color.
+    other: Color4
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+    # The mixing weight (default `0.5`).
+    weight: Optional[float] = None
+
+@dataclass
+class ColorOffsetChannelOptions:
+    """Offset every keyframe in a color channel by a per-component delta."""
+    # The color keyframe channel.
+    channel: Channel2d
+    # The per-component delta.
+    delta: List[float]
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorOffsetOptions:
+    """Add a per-component (x, y, z, w) delta to a color in the chosen color space."""
+    # The input color.
+    color: Color4
+    # The per-component delta.
+    delta: List[float]
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorOpacifyOptions:
+    """Increase a color's alpha channel by the given amount."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorRandomizeChannelOptions:
+    """Jitter every keyframe of a color channel within seeded per-component ranges."""
+    # The color keyframe channel.
+    channel: Channel2d
+    # The maximum component offset.
+    max: Optional[List[float]] = None
+    # The minimum component offset.
+    min: Optional[List[float]] = None
+    # The deterministic randomization seed.
+    seed: Optional[int] = None
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorRandomizeOptions:
+    """Jitter a color's components within seeded per-component ranges in the chosen space."""
+    # The input color.
+    color: Color4
+    # The maximum component offset.
+    max: Optional[List[float]] = None
+    # The minimum component offset.
+    min: Optional[List[float]] = None
+    # The deterministic randomization seed.
+    seed: Optional[int] = None
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorRotateHueOptions:
+    """Rotate a color's HSL hue by the given angle in degrees."""
+    # The input color.
+    color: Color4
+    # The hue rotation in degrees.
+    degrees: float
+
+@dataclass
+class ColorSaturateOptions:
+    """Raise a color's HSL saturation by the given amount."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorScaleChannelOptions:
+    """Multiply every keyframe of a color channel by a per-component factor."""
+    # The color keyframe channel.
+    channel: Channel2d
+    # The per-component factor.
+    factor: List[float]
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorScaleOptions:
+    """Multiply a color's components by a per-component factor in the chosen color space."""
+    # The input color.
+    color: Color4
+    # The per-component factor.
+    factor: List[float]
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorSetComponentOptions:
+    """Replace one component of a color in the chosen color space."""
+    # The input color.
+    color: Color4
+    # The component index.
+    component: int
+    # The new component value.
+    value: float
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorShadeOptions:
+    """Mix a color toward black by the given weight."""
+    # The input color.
+    color: Color4
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+    # The shade weight (default `0.5`).
+    weight: Optional[float] = None
+
+@dataclass
+class ColorTintOptions:
+    """Mix a color toward white by the given weight."""
+    # The input color.
+    color: Color4
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+    # The tint weight (default `0.5`).
+    weight: Optional[float] = None
+
+@dataclass
+class ColorToSpaceOptions:
+    """Convert a color to an (x, y, z, w) tuple in the chosen color space."""
+    # The input color.
+    color: Color4
+    # The color space (default `rgb`).
+    space: Optional[str] = None
+
+@dataclass
+class ColorTransparentizeOptions:
+    """Decrease a color's alpha channel by the given amount."""
+    # The operation amount.
+    amount: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class ColorWithAlphaOptions:
+    """Return a color with its alpha channel set to the given value."""
+    # The target alpha.
+    alpha: float
+    # The input color.
+    color: Color4
+
+@dataclass
+class CommandAlignCommandsOptions:
+    """Snap command times to a beat grid and quantize scalar values to a step."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The beat duration.
+    beat: Optional[float] = None
+    # The alignment offset.
+    offset: Optional[float] = None
+    # The alignment subdivision.
+    subdivision: Optional[int] = None
+    # The value quantization step.
+    valueStep: Optional[float] = None
+
+@dataclass
+class CommandApplyBezierOptions:
+    """Re-ease command spans using a cubic-bezier control curve."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The command kind.
+    kind: StoryboardCommandKind
+    # The cubic-bezier x1 control point.
+    x1: float
+    # The cubic-bezier x2 control point.
+    x2: float
+    # The cubic-bezier y1 control point.
+    y1: float
+    # The cubic-bezier y2 control point.
+    y2: float
+    # The sample count.
+    samples: Optional[int] = None
+
+@dataclass
+class CommandApplyEasingOptions:
+    """Re-ease command spans using the requested easing function."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The easing function.
+    easing: Easing
+    # The command kind.
+    kind: StoryboardCommandKind
+    # The sample count.
+    samples: Optional[int] = None
+
+@dataclass
+class CommandDuplicateCommandsOptions:
+    """Clone a command set several times, shifting each copy by an offset in milliseconds."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The duplication count.
+    count: Optional[int] = None
+    # The duplication time offset.
+    offset: Optional[float] = None
+
+@dataclass
+class CommandFilterCommandsOptions:
+    """Keep only commands matching the kind or time range."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The range end.
+    end: Optional[float] = None
+    # A command kind filter.
+    kind: Optional[StoryboardCommandKind] = None
+    # The range start.
+    start: Optional[float] = None
+
+@dataclass
+class CommandFlattenCommandsOptions:
+    """Collapse commands to a single constant span using the chosen flatten mode."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # A command kind filter.
+    kind: Optional[StoryboardCommandKind] = None
+    # The flatten mode.
+    mode: Optional[str] = None
+    # The constant value when `mode` is `value`.
+    value: Optional[float] = None
+
+@dataclass
+class CommandMapCommandsOptions:
+    """Map scalar command values through a scale and offset transform."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The value offset.
+    valueOffset: Optional[float] = None
+    # The value scale.
+    valueScale: Optional[float] = None
+
+@dataclass
+class CommandMergeCommandsOptions:
+    """Merge adjacent continuous commands of the same kind within a tolerance."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The merge tolerance.
+    tolerance: Optional[float] = None
+
+@dataclass
+class CommandQuantizeCommandsOptions:
+    """Round command times and scalar values to the requested steps."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The time quantization step.
+    timeStep: Optional[float] = None
+    # The value quantization step.
+    valueStep: Optional[float] = None
+
+@dataclass
+class CommandRandomizeCommandsOptions:
+    """Add seeded jitter to command endpoint values within a range."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The randomization maximum.
+    max: Optional[float] = None
+    # The randomization minimum.
+    min: Optional[float] = None
+    # The deterministic randomization seed.
+    seed: Optional[int] = None
+
+@dataclass
+class CommandRemoveCommandsOptions:
+    """Remove commands matching the kind or time range."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The range end.
+    end: Optional[float] = None
+    # A command kind filter.
+    kind: Optional[StoryboardCommandKind] = None
+    # The range start.
+    start: Optional[float] = None
+
+@dataclass
+class CommandOptions:
+    """A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4`
+depending on `kind`."""
+    # The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
+    # `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
+    # `flipV`, `additive`).
+    kind: str
+    # The command start time in milliseconds.
+    startTime: float
+    # The command end time in milliseconds.
+    endTime: float
+    # The easing function.
+    easing: Union[Easing, CubicBezierEasing, List[float]]
+    # The start value (scalar, point or color).
+    start: Optional[Any] = None
+    # The end value (scalar, point or color).
+    end: Optional[Any] = None
+    # The parameter kind for a `parameter` command.
+    parameter: Optional[ParameterType] = None
+    # An optional CSS-style cubic-bezier custom easing.
+    cubicBezier: Optional[Union[CubicBezierEasing, List[float]]] = None
+    # A typed end value (preferred over the legacy raw `end` field).
+    endValue: Optional[CommandValue] = None
+    # A typed start value (preferred over the legacy raw `start` field).
+    startValue: Optional[CommandValue] = None
+
+@dataclass
+class CommandReverseCommandsOptions:
+    """Reverse command order and values in time about a span."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The range end.
+    end: float
+    # The range start.
+    start: float
+
+@dataclass
+class CommandScaleCommandsOptions:
+    """Scale command times about an anchor by a factor."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The scaling factor.
+    factor: float
+    # The scaling anchor time.
+    anchor: Optional[float] = None
+
+@dataclass
+class CommandSelectCommandsOptions:
+    """Select commands matching a kind and/or time range without mutating the input."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The range end.
+    end: Optional[float] = None
+    # A command kind filter.
+    kind: Optional[StoryboardCommandKind] = None
+    # The range start.
+    start: Optional[float] = None
+
+@dataclass
+class CommandSetEasingOptions:
+    """Set the easing function on every command in the set."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The easing function.
+    easing: Easing
+
+@dataclass
+class CommandShiftCommandsOptions:
+    """Shift every command's start and end time by a delta in milliseconds."""
+    # The input commands.
+    commands: List[StoryboardCommand]
+    # The shift delta.
+    delta: float
+
+@dataclass
+class CommandSplitCommandsOptions:
+    """Split commands spanning a time into two linear pieces."""
+    # The split time.
+    at: float
+    # The input commands.
+    commands: List[StoryboardCommand]
+
+@dataclass
+class ControlPointValueOptions:
+    """A property query against a control point."""
+    # The control point whose properties are queried.
+    controlPoint: ControlPoint
+
+@dataclass
+class CreateAnimationOptions:
+    """Create an animation sprite."""
+    # The texture path (relative to the mapset).
+    path: str
+    # The number of frames.
+    frames: int
+    # Delay between frames, in milliseconds.
+    frameDelay: float
+    # How the animation loops.
+    loopType: OsbLoopType
+    # The sprite anchor origin.
+    origin: OsbOrigin
+    # The initial position.
+    position: Vector2
+    # The target layer name.
+    layer: Optional[str] = None
+
+@dataclass
+class CreateSampleOptions:
+    """Create a sound sample on a layer."""
+    # The sample path (relative to the mapset).
+    path: str
+    # The sample time in milliseconds.
+    time: float
+    # The sample volume (`0..=100`).
+    volume: Optional[float] = None
+    # The target layer name.
+    layer: Optional[str] = None
+
+@dataclass
+class CreateSpriteOptions:
+    """Create a sprite."""
+    # The texture path (relative to the mapset).
+    path: str
+    # The sprite anchor origin.
+    origin: OsbOrigin
+    # The initial position; omitted means the sprite's default.
+    position: Optional[Vector2] = None
+    # The target layer name.
+    layer: Optional[str] = None
+
+@dataclass
+class CurveDistanceOptions:
+    """A curve hit-test request."""
+    # The curve.
+    curve: CurveSpec
+    # The query point.
+    point: Vector2
+
+@dataclass
+class CurveOffsetOptions:
+    """A curve offset request."""
+    # The curve.
+    curve: CurveSpec
+    # The signed offset along the curve's local normal.
+    distance: float
+
+@dataclass
+class CurvePointOptions:
+    """A curve query at a parametric or arc-length position."""
+    # The curve.
+    curve: CurveSpec
+    # The position in `0.0..=1.0`.
+    t: float
+    # Sample by arc length instead of the raw parameter (default `false`).
+    byArcLength: Optional[bool] = None
+
+@dataclass
+class CurveOptions:
+    """A curve query."""
+    # The curve.
+    curve: CurveSpec
+
+@dataclass
+class CurveSampleOptions:
+    """A curve sampling request."""
+    # The number of points to sample.
+    count: int
+    # The curve.
+    curve: CurveSpec
+    # Sample by arc length instead of the raw parameter (default `false`).
+    byArcLength: Optional[bool] = None
+
+@dataclass
+class DiagnoseBeatmapOptions:
+    """A diagnostics request for the beatmap model."""
+    # The beatmap model.
+    beatmap: Beatmap
+
+@dataclass
+class DiagnoseStoryboardOptions:
+    """A diagnostics request for the storyboard model."""
+    # The storyboard model.
+    storyboard: Storyboard
+
+@dataclass
+class DifficultyRangeOptions:
+    """Scale a difficulty setting between min, mid and max across difficulty 0..10."""
+    # The difficulty setting value in `0..=10`.
+    difficulty: float
+    # The output value at difficulty `10`.
+    max: float
+    # The output value at difficulty `5`.
+    mid: float
+    # The output value at difficulty `0`.
+    min: float
+
+@dataclass
+class EasingAmplifyBezierOptions:
+    """Evaluate a cubic-bezier curve with its deviation from linear scaled by amount."""
+    # The normalized time.
+    t: float
+    # The cubic-bezier x1 control point.
+    x1: float
+    # The cubic-bezier x2 control point.
+    x2: float
+    # The cubic-bezier y1 control point.
+    y1: float
+    # The cubic-bezier y2 control point.
+    y2: float
+    # The amplification amount (default `2`).
+    amount: Optional[float] = None
+
+@dataclass
+class EasingAmplifyEasingOptions:
+    """Strengthen or relax an easing curve toward linear while keeping its endpoints fixed."""
+    # The amplification amount.
+    amount: float
+    # The easing function.
+    easing: Easing
+    # The normalized time.
+    t: float
+
+@dataclass
+class EasingBezierValueOptions:
+    """Evaluate a cubic-bezier easing curve at normalized time t."""
+    # The normalized time.
+    t: float
+    # The cubic-bezier x1 control point.
+    x1: float
+    # The cubic-bezier x2 control point.
+    x2: float
+    # The cubic-bezier y1 control point.
+    y1: float
+    # The cubic-bezier y2 control point.
+    y2: float
+
+@dataclass
+class EasingBlendEasingOptions:
+    """Blend the outputs of two easing functions by an amount in 0..1."""
+    # The first easing.
+    a: Easing
+    # The second easing.
+    b: Easing
+    # The normalized time.
+    t: float
+    # The blend amount (default `0.5`).
+    amount: Optional[float] = None
+
+@dataclass
+class EasingComposeEasingOptions:
+    """Compose two easing functions as outer(inner(t))."""
+    # The inner easing.
+    inner: Easing
+    # The outer easing.
+    outer: Easing
+    # The normalized time.
+    t: float
+
+@dataclass
+class EasingMirrorEasingOptions:
+    """Mirror an easing about t = 0.5 while keeping the endpoints fixed."""
+    # The easing function.
+    easing: Easing
+    # The normalized time.
+    t: float
+
+@dataclass
+class EasingPingPongEasingOptions:
+    """Run an easing forward over the first half and backward over the second."""
+    # The easing function.
+    easing: Easing
+    # The normalized time.
+    t: float
+
+@dataclass
+class EasingRemapEasingOptions:
+    """Evaluate a piecewise easing remap defined by segments."""
+    # The piecewise remap segments.
+    segments: List[EasingSegment]
+    # The normalized time.
+    t: float
+
+@dataclass
+class EasingRepeatEasingOptions:
+    """Tile an easing function a number of times across normalized time."""
+    # The easing function.
+    easing: Easing
+    # The normalized time.
+    t: float
+    # The repeat count (default `2`).
+    count: Optional[int] = None
+
+@dataclass
+class EasingReverseEasingOptions:
+    """Time-reverse an easing function while keeping the endpoints fixed."""
+    # The easing function.
+    easing: Easing
+    # The normalized time.
+    t: float
+
+@dataclass
+class EasingSampleBezierOptions:
+    """Sample a cubic-bezier easing curve into a list of values."""
+    # The cubic-bezier x1 control point.
+    x1: float
+    # The cubic-bezier x2 control point.
+    x2: float
+    # The cubic-bezier y1 control point.
+    y1: float
+    # The cubic-bezier y2 control point.
+    y2: float
+    # The sample count (default `8`).
+    count: Optional[int] = None
+
+@dataclass
+class EasingSampleEasingOptions:
+    """Sample a named easing function into a list of evenly spaced values."""
+    # The easing function.
+    easing: Easing
+    # The sample count (default `8`).
+    count: Optional[int] = None
+
+@dataclass
+class EasingStaggerEasingOptions:
+    """Return the stagger offset for an element index and step."""
+    # The stagger index.
+    index: int
+    # The stagger step.
+    step: float
+
+@dataclass
+class EasingStretchEasingOptions:
+    """Evaluate an easing over a subrange by remapping normalized time before applying it."""
+    # The easing function.
+    easing: Easing
+    # The remap range start.
+    from_: float
+    # The normalized time.
+    t: float
+    # The remap range end.
+    to: float
+
+@dataclass
+class EasingValueOptions:
+    """A named-or-custom easing evaluation request."""
+    # The normalized time in `0.0..=1.0`.
+    t: float
+    # A named easing (used when `cubicBezier` is absent).
+    easing: Optional[Easing] = None
+    # A CSS-style cubic-bezier easing.
+    cubicBezier: Optional[CubicBezierEasing] = None
+
+@dataclass
+class EllipseOptions:
+    """An ellipse sampling request."""
+    # The ellipse centre.
+    center: Vector2
+    # The horizontal radius.
+    radiusX: float
+    # The vertical radius.
+    radiusY: float
+    # The number of points (default `64`).
+    count: Optional[int] = None
+
+@dataclass
+class EncodeVideoOptions:
+    """An image-sequence encoding request (frames -> video)."""
+    # The input filename pattern (e.g. `frames/frame_%04d.png`).
+    inputPattern: str
+    # The output video path.
+    output: str
+    # The frame rate.
+    fps: float
+    # The video codec (default `libx264`).
+    codec: Optional[str] = None
+    # The constant-rate-factor quality (`0`-`51`; lower is better).
+    crf: Optional[int] = None
+    # The output pixel format (default `yuv420p`).
+    pixelFormat: Optional[str] = None
+
+@dataclass
+class ExportOsbOptions:
+    """A direct `.osb` export request from raw text."""
+    # The `.osb` storyboard text to re-export.
+    text: str
+    # Optional writer/export settings.
+    exportSettings: Optional[ExportSettings] = None
+
+@dataclass
+class ExportOsuOptions:
+    """A request to export a beatmap as `.osu` text."""
+    # The beatmap to serialize.
+    beatmap: Beatmap
+
+@dataclass
+class ExportStoryboardOptions:
+    """A direct `.osb` export request from a storyboard model."""
+    # The storyboard model to export.
+    storyboard: Storyboard
+    # Optional writer/export settings.
+    exportSettings: Optional[ExportSettings] = None
+
+@dataclass
+class ExtractAudioOptions:
+    """An audio-extraction request (media -> audio file)."""
+    # The input media path.
+    input: str
+    # The output audio path (its extension selects the format).
+    output: str
+
+@dataclass
+class ExtractFramesOptions:
+    """A frame-extraction request (video -> image sequence)."""
+    # The input media path.
+    input: str
+    # The directory to write frames into.
+    outputDir: str
+    # The maximum number of frames to extract.
+    count: Optional[int] = None
+    # The end time in seconds (exclusive).
+    end: Optional[float] = None
+    # The sampling rate (frames per second); defaults to the source rate.
+    fps: Optional[float] = None
+    # Scale frames to this height.
+    height: Optional[int] = None
+    # The output pixel format (default `png` for frames).
+    pixelFormat: Optional[str] = None
+    # The start time in seconds.
+    start: Optional[float] = None
+    # Scale frames to this width.
+    width: Optional[int] = None
+
+@dataclass
+class FftFrequencyOptions:
+    """Query the FFT frequency for an audio path or custom override."""
+    # A positive custom frequency override in hertz.
+    customFrequency: Optional[float] = None
+    # Optional audio path (relative to the mapset root) to inspect.
+    path: Optional[str] = None
+
+@dataclass
+class FftOptions:
+    """An FFT request against a `.wav` file."""
+    # Path to the audio file.
+    path: str
+    # A normalization cut-off fraction in `0..=1`.
+    cutoff: Optional[float] = None
+    # The easing applied across the bins.
+    easing: Optional[Easing] = None
+    # Number of raw FFT floating-point values (default 1024).
+    floatingPointValues: Optional[int] = None
+    # A frequency cut-off in hertz.
+    frequencyCutoff: Optional[float] = None
+    # Output length multiplier (source default 10 for advanced sampling).
+    lengthMultiplier: Optional[int] = None
+    # Number of frequency bins.
+    magnitudes: Optional[int] = None
+    # Whether to duplicate each bin into separate channel values.
+    splitChannels: Optional[bool] = None
+    # Spectrum stretch factor (1.0 by default).
+    stretch: Optional[float] = None
+    # Sample time in milliseconds.
+    time: Optional[float] = None
+
+@dataclass
+class FitOptions:
+    """A curve-fitting request: approximate a polyline with cubic Béziers."""
+    # The points to fit.
+    points: List[Vector2]
+    # The maximum allowed deviation.
+    tolerance: float
+
+@dataclass
+class GeneratorAssignDifficultyOptions:
+    """A generator runtime difficulty assignment request."""
+    # The `.osu` beatmap difficulty to assign.
+    beatmap: Beatmap
+    # The target mapset name (defaults to the active mapset).
+    mapset: Optional[str] = None
+    # Whether to activate the difficulty (default `true`).
+    select: Optional[bool] = None
+    # The target timeline index (defaults to the active timeline).
+    timeline: Optional[int] = None
+
+@dataclass
+class GeneratorAssignMapsetOptions:
+    """A generator runtime mapset assignment request."""
+    # The mapset to assign.
+    mapset: Mapset
+    # Whether to activate the mapset (default `true`).
+    select: Optional[bool] = None
+    # The target timeline index (defaults to the active timeline).
+    timeline: Optional[int] = None
+
+@dataclass
+class GeneratorCamera2dCreateOptions:
+    """Create a 2D camera value for a generator runtime."""
+    # An optional camera selection index.
+    index: Optional[int] = None
+    # An optional camera name for generator lookups.
+    name: Optional[str] = None
+
+@dataclass
+class GeneratorCamera3dCreateOptions:
+    """Create a 3D camera value for a generator runtime."""
+    # An optional camera selection index.
+    index: Optional[int] = None
+    # The 3D projection kind (default perspective).
+    kind: Optional[Camera3dKind] = None
+    # An optional camera name for generator lookups.
+    name: Optional[str] = None
+
+@dataclass
+class GeneratorContextOptions:
+    """Configure generator context paths and metadata."""
+    # The script base identifier.
+    baseName: Optional[str] = None
+    # The filesystem context (`native` or `memory`; default `native`).
+    filesystem: Optional[str] = None
+    # The storyboard height in pixels (default `480`).
+    height: Optional[float] = None
+    # The mapset root directory.
+    mapsetPath: Optional[str] = None
+    # Whether the effect is marked multithreaded.
+    multithreaded: Optional[bool] = None
+    # The script name.
+    name: Optional[str] = None
+    # The project root directory.
+    projectPath: Optional[str] = None
+    # Optionally reseed the deterministic RNG.
+    randomSeed: Optional[int] = None
+    # The storyboard folder name.
+    storyboardFolder: Optional[str] = None
+    # The storyboard width in pixels (default `640`).
+    width: Optional[float] = None
+
+@dataclass
+class GeneratorSelectDifficultyOptions:
+    """A generator runtime difficulty selection request."""
+    # The difficulty name (`.osu` `version`) to activate.
+    difficulty: str
+    # The mapset name (defaults to the active mapset).
+    mapset: Optional[str] = None
+    # The target timeline index (defaults to the active timeline).
+    timeline: Optional[int] = None
+
+@dataclass
+class GeneratorSelectMapsetOptions:
+    """A generator runtime mapset selection request."""
+    # The mapset name to activate.
+    name: str
+    # The target timeline index (defaults to the active timeline).
+    timeline: Optional[int] = None
+
+@dataclass
+class GeneratorTimelineCreateOptions:
+    """Wire request for `Generator.createTimeline` with its payload fields."""
+    # The timeline's selection index.
+    index: Optional[int] = None
+    # An optional label for the timeline.
+    name: Optional[str] = None
+
+@dataclass
+class GeneratorTimelineInfoOptions:
+    """A generator runtime timeline context info query."""
+    # The time in milliseconds used for the BPM sample (default `0`).
+    time: Optional[float] = None
+    # The target timeline index (defaults to the active timeline).
+    timeline: Optional[int] = None
+
+@dataclass
+class GeneratorTimelineSelectOptions:
+    """A generator runtime timeline reference/selection request."""
+    # The timeline index to select (by list position when `name` is absent).
+    index: Optional[int] = None
+    # The timeline name to select.
+    name: Optional[str] = None
+
+@dataclass
+class GetFftOptions:
+    """An FFT request against the runtime's loaded audio."""
+    # Sample time in milliseconds.
+    time: float
+    # Number of frequency bins.
+    magnitudes: int
+    # A normalization cut-off fraction in `0..=1`.
+    cutoff: Optional[float] = None
+    # The easing applied across the bins.
+    easing: Optional[Easing] = None
+    # Number of raw FFT floating-point values (default 1024).
+    floatingPointValues: Optional[int] = None
+    # A frequency cut-off in hertz (enables advanced spectrum sampling).
+    frequencyCutoff: Optional[float] = None
+    # Output length multiplier (source default 10 for advanced sampling).
+    lengthMultiplier: Optional[int] = None
+    # Optional audio path (relative to the mapset root) to sample instead of
+    # the loaded audio.
+    path: Optional[str] = None
+    # Whether to duplicate each bin into separate channel values.
+    splitChannels: Optional[bool] = None
+    # Spectrum stretch factor (1.0 by default).
+    stretch: Optional[float] = None
+
+@dataclass
+class GetOriginVectorOptions:
+    """The anchor offset for an origin."""
+    # The sprite anchor origin.
+    origin: OsbOrigin
+    # The sprite width.
+    width: float
+    # The sprite height.
+    height: float
+
+@dataclass
+class GroupAddIndexOptions:
+    """Record a depth index on a group."""
+    # The index to record.
+    index: float
+
+@dataclass
+class GroupBoundsOptions:
+    """Check whether a group's sampled bounds intersect the screen."""
+    # The group bitmap size in pixels.
+    size: Vector2
+    # The sample time in milliseconds.
+    time: float
+    # A custom storyboard bounds rectangle (defaults to the widescreen area).
+    bounds: Optional[Box2] = None
+    # An additional origin offset in texture pixels.
+    originOffset: Optional[Vector2] = None
+
+@dataclass
+class GroupChangePositionOptions:
+    """Move a group to another osu! layer (`ChangePosition`)."""
+    # The destination osu! layer.
+    osbLayer: OsbLayer
+
+@dataclass
+class GroupClearCommandsOptions:
+    """Clear commands of one kind on a group, optionally within a time range."""
+    # The command kind to clear.
+    kind: StoryboardCommandKind
+    # Split/trim overlapping commands at the cut boundaries (default `true`).
+    cleanCut: Optional[bool] = None
+    # The range start in milliseconds (unbounded when omitted).
+    fromTime: Optional[float] = None
+    # The range end in milliseconds (unbounded when omitted).
+    toTime: Optional[float] = None
+
+@dataclass
+class GroupClearOptions:
+    """Clear all commands on a group, optionally within a time range."""
+    # Split/trim overlapping commands at the cut boundaries (default `true`).
+    cleanCut: Optional[bool] = None
+    # The range start in milliseconds (unbounded when omitted).
+    fromTime: Optional[float] = None
+    # The range end in milliseconds (unbounded when omitted).
+    toTime: Optional[float] = None
+
+@dataclass
+class GroupCommandOptions:
+    """Append a transform command to a group."""
+    # The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`,
+    # `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`,
+    # `flipV`, `additive`).
+    kind: str
+    # The command start time in milliseconds.
+    startTime: float
+    # The command end time in milliseconds.
+    endTime: float
+    # The easing function.
+    easing: Union[Easing, CubicBezierEasing, List[float]]
+    # The start value (scalar, point or color).
+    start: Optional[Any] = None
+    # The end value (scalar, point or color).
+    end: Optional[Any] = None
+    # The parameter kind for a `parameter` command.
+    parameter: Optional[ParameterType] = None
+    # An optional CSS-style cubic-bezier custom easing.
+    cubicBezier: Optional[Union[CubicBezierEasing, List[float]]] = None
+    # A typed end value (preferred over the legacy raw `end` field).
+    endValue: Optional[CommandValue] = None
+    # A typed start value (preferred over the legacy raw `start` field).
+    startValue: Optional[CommandValue] = None
+
+@dataclass
+class GroupInitialStateOptions:
+    """Update a group's initial transform state."""
+    # The new initial additive flag.
+    additive: Optional[bool] = None
+    # The new initial origin anchor offset.
+    anchor: Optional[Vector2] = None
+    # The new initial color tint.
+    color: Optional[Color4] = None
+    # The new initial horizontal-flip flag.
+    flipH: Optional[bool] = None
+    # The new initial vertical-flip flag.
+    flipV: Optional[bool] = None
+    # The new initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The new initial position.
+    position: Optional[Vector2] = None
+    # The new initial rotation in radians.
+    rotation: Optional[float] = None
+    # The new initial scale.
+    scale: Optional[Vector2] = None
+
+@dataclass
+class GroupReverseDepthOptions:
+    """Set a group's reverse-depth flag."""
+    # Whether children are emitted in reverse order.
+    value: bool
+
+@dataclass
+class GroupTimeOptions:
+    """Sample a group's transform at a time."""
+    # The sample time in milliseconds.
+    time: float
+
+@dataclass
+class HelperOptions:
+    """A motion-graphics helper call: a helper `name` plus its input."""
+    # The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
+    name: str
+    # The helper's input (a keyframe channel, a command list, or its parameters).
+    input: Optional[Any] = None
+
+@dataclass
+class ImageProcessOptions:
+    """An image processing request: read `path`, apply `options`, write `output`."""
+    # The processing options.
+    options: ImageOptions
+    # The output file path (its extension selects the format).
+    output: str
+    # The input file path.
+    path: str
+
+@dataclass
+class InScreenBoundsOptions:
+    """Whether a rotated sprite's bounding box intersects the widescreen
+storyboard area."""
+    # The sprite centre position.
+    position: Vector2
+    # The sprite size.
+    size: Vector2
+    # The rotation in radians.
+    rotation: float
+    # The anchor offset (from `GetOriginVector`).
+    origin: Vector2
+
+@dataclass
+class IoTransferOptions:
+    """A request to copy or rename a path."""
+    # The source path.
+    from_: str
+    # The destination path.
+    to: str
+
+@dataclass
+class IoWriteOptions:
+    """A request to write raw bytes to a file."""
+    # The bytes to write.
+    content: List[int]
+    # The destination file path.
+    path: str
+
+@dataclass
+class IoWriteTextOptions:
+    """A request to write UTF-8 text to a file."""
+    # The UTF-8 text to write.
+    content: str
+    # The destination file path.
+    path: str
+
+@dataclass
+class KeyframeAlignKeyframesOptions:
+    """Snap keyframe times to a beat grid with optional offset and subdivision."""
+    # The alignment beat duration.
+    beat: Optional[float] = None
+    # The keyframe channel to transform.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+    # The alignment offset.
+    offset: Optional[float] = None
+    # The alignment subdivision.
+    subdivision: Optional[int] = None
+
+@dataclass
+class KeyframeEaseKeyframesOptions:
+    """Re-ease keyframe spans by inserting intermediate samples for the requested easing."""
+    # The easing function.
+    easing: Easing
+    # The keyframe channel to transform.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+    # The sample count.
+    samples: Optional[int] = None
+
+@dataclass
+class KeyframeFlattenOptions:
+    """Collapse a keyframe channel to a constant value using the chosen mode."""
+    # The channel axis.
+    axis: Optional[str] = None
+    # The keyframe channel to transform.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+    # The flatten mode.
+    mode: Optional[str] = None
+    # The constant value when `mode` is `value`.
+    value: Optional[float] = None
+
+@dataclass
+class KeyframeLoopKeyframesOptions:
+    """Repeat a keyframe channel several times, optionally ping-ponging copies."""
+    # The keyframe channel to transform.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The repeat count.
+    count: Optional[int] = None
+    # The range end time.
+    end: Optional[float] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+    # Whether repeats ping-pong.
+    pingPong: Optional[bool] = None
+    # The range start time.
+    start: Optional[float] = None
+
+@dataclass
+class KeyframeMergeKeyframesOptions:
+    """Blend a second keyframe channel into the first by the requested amount."""
+    # The second keyframe channel.
+    other: Channel2d
+    # The merge amount.
+    amount: Optional[float] = None
+    # The keyframe channel to transform.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+
+@dataclass
+class KeyframeMirrorOptions:
+    """Reflect keyframe values about a pivot value."""
+    # The channel axis.
+    axis: Optional[str] = None
+    # The keyframe channel to transform.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+    # The mirror pivot value.
+    pivot: Optional[float] = None
+
+@dataclass
+class KeyframeOffsetKeyframesOptions:
+    """Offset keyframe values by a scalar delta or a delta channel."""
+    # The keyframe channel to transform.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The offset delta.
+    delta: Optional[float] = None
+    # A delta channel for offsetting.
+    deltaChannel: Optional[Channel2d] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+
+@dataclass
+class KeyframePulseOptions:
+    """Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase."""
+    # The pulse amplitude.
+    amplitude: Optional[float] = None
+    # The pulse base value.
+    base: Optional[float] = None
+    # The pulse duration.
+    duration: Optional[float] = None
+    # The pulse frequency.
+    frequency: Optional[float] = None
+    # The pulse phase.
+    phase: Optional[float] = None
+    # The sample step.
+    step: Optional[float] = None
+
+@dataclass
+class KeyframeRandomizeOptions:
+    """Add seeded jitter to keyframe values within the requested range and step."""
+    # The channel axis.
+    axis: Optional[str] = None
+    # The keyframe channel to transform.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+    # The randomization maximum.
+    max: Optional[float] = None
+    # The randomization minimum.
+    min: Optional[float] = None
+    # The deterministic randomization seed.
+    seed: Optional[int] = None
+    # The sample step.
+    step: Optional[float] = None
+
+@dataclass
+class KeyframeRepeatKeyframesOptions:
+    """Repeat a keyframe channel several times across a time span."""
+    # The keyframe channel to transform.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The repeat count.
+    count: Optional[int] = None
+    # The range end time.
+    end: Optional[float] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+    # Whether repeats ping-pong.
+    pingPong: Optional[bool] = None
+    # The range start time.
+    start: Optional[float] = None
+
+@dataclass
+class KeyframeResampleKeyframesOptions:
+    """Resample a keyframe channel to a fixed time step or sample count."""
+    # The keyframe channel to transform.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The sample count.
+    count: Optional[int] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+    # The sample step.
+    step: Optional[float] = None
+
+@dataclass
+class KeyframeReverseKeyframesOptions:
+    """Reverse keyframe timing within a time range while preserving values."""
+    # The keyframe channel to transform.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The range end time.
+    end: Optional[float] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+    # The range start time.
+    start: Optional[float] = None
+
+@dataclass
+class KeyframeScaleKeyframesOptions:
+    """Multiply keyframe values by a scaling factor."""
+    # The scaling factor.
+    factor: float
+    # The keyframe channel to transform.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+
+@dataclass
+class KeyframeScatterOptions:
+    """Generate seeded scattered 3D points around a center with a spread."""
+    # The point count.
+    count: Optional[int] = None
+    # The maximum corner.
+    max: Optional[List[float]] = None
+    # The minimum corner.
+    min: Optional[List[float]] = None
+    # The deterministic randomization seed.
+    seed: Optional[int] = None
+    # The scatter spread.
+    spread: Optional[float] = None
+
+@dataclass
+class KeyframeSimplifyKeyframesOptions:
+    """Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision."""
+    # The keyframe channel to transform.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The decimal precision.
+    decimals: Optional[int] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+    # The simplification tolerance.
+    tolerance: Optional[float] = None
+
+@dataclass
+class KeyframeSmoothKeyframesOptions:
+    """Smooth keyframe values with a moving-average window."""
+    # The keyframe channel to transform.
+    channel: Optional[Channel2d] = None
+    # A command list to transform through its keyframe channel.
+    commands: Optional[List[StoryboardCommand]] = None
+    # The command kind for command-based transforms.
+    kind: Optional[StoryboardCommandKind] = None
+    # The smoothing window size.
+    window: Optional[int] = None
+
+@dataclass
+class KeyframeStaggerOptions:
+    """Return the stagger offset for an element index and step."""
+    # The stagger index.
+    index: int
+    # The stagger step.
+    step: float
+
+@dataclass
+class LayerHandleOptions:
+    """Resolve or create a layer by name or index."""
+    # The layer name. When supplied without an index, the layer is created on
+    # first use.
+    name: Optional[str] = None
+    # The standard osu! layer to assign when creating a custom layer, or to
+    # constrain an index lookup to layers on that osu! layer. When omitted,
+    # standard layer names keep their matching layer and custom names default
+    # to `Foreground`.
+    osbLayer: Optional[OsbLayer] = None
+    # The layer index to look up, optionally constrained by `osbLayer`.
+    index: Optional[int] = None
+
+@dataclass
+class Line2dCreateOptions:
+    """Create a 2D line node referencing a line texture with optional origin and bitmap size."""
+    # The line texture path.
+    texturePath: str
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The line anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # An optional line node name for generator lookups.
+    name: Optional[str] = None
+
+@dataclass
+class Line3dCreateOptions:
+    """Create a 3D line node referencing a line texture with optional origin and bitmap size."""
+    # The line texture path.
+    texturePath: str
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # An optional line node name for generator lookups.
+    name: Optional[str] = None
+    # The line anchor origin id (`0..8`).
+    origin: Optional[int] = None
+
+@dataclass
+class Line3dExCreateOptions:
+    """A `Line3d.createEx` request (extended line with separate start/end thickness)."""
+    # The body texture path.
+    texturePath: str
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # Cap overlap distance.
+    capOverlap: Optional[float] = None
+    # Optional cap texture path.
+    capSprite: Optional[str] = None
+    # Minimum visible edge height.
+    edgeOverlap: Optional[float] = None
+    # Optional edge texture path.
+    edgeSprite: Optional[str] = None
+    # Whether the end cap is enabled.
+    enableEndCap: Optional[bool] = None
+    # Whether the start cap is enabled.
+    enableStartCap: Optional[bool] = None
+    # Initial end thickness multiplier.
+    endThickness: Optional[float] = None
+    # Whether caps rotate with the line direction.
+    orientedCaps: Optional[bool] = None
+    # The line anchor origin id (`0..8`).
+    origin: Optional[int] = None
+    # Initial start thickness multiplier.
+    startThickness: Optional[float] = None
+
+@dataclass
+class LineIntersectOptions:
+    """A line-segment intersection request."""
+    # The first segment's start.
+    a1: Vector2
+    # The first segment's end.
+    a2: Vector2
+    # The second segment's start.
+    b1: Vector2
+    # The second segment's end.
+    b2: Vector2
+
+@dataclass
+class LoopDetectOptions:
+    """Detect a repeating loop period in a channel or sample sequence."""
+    # Maximum candidate period.
+    maxPeriod: float
+    # Minimum candidate period.
+    minPeriod: float
+    # The sampled signal.
+    samples: List[LoopSample]
+    # Maximum allowed mismatch.
+    tolerance: float
+
+@dataclass
+class MathOptions:
+    """A stateless math operation: a function name plus its positional arguments."""
+    # The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
+    name: str
+    # The positional arguments (numbers, vectors, matrices, quaternions, ...).
+    args: Optional[List[Any]] = None
+
+@dataclass
+class Mesh2dCreateOptions:
+    """Create a 2D mesh node with optional texture, origin and bitmap size."""
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # A label for debugging.
+    name: Optional[str] = None
+    # The texture anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # The default texture path.
+    texturePath: Optional[str] = None
+
+@dataclass
+class Mesh3dCreateOptions:
+    """Create a 3D mesh node with optional name, texture, origin and bitmap size."""
+    # A label for debugging.
+    name: Optional[str] = None
+
+@dataclass
+class Node2dAddChildOptions:
+    """Append a child node, sprite or sprite group to a 2D group node and return
+the updated node."""
+    # The child node, storyboard sprite or storyboard layer/group to append.
+    child: Union[StoryboardSprite, StoryboardLayer, Node2d]
+    # The node to update.
+    node: Node2d
+
+@dataclass
+class Node2dAddChildrenOptions:
+    """Append several child nodes, sprites and sprite groups to a 2D group node and
+return the updated node."""
+    # The child nodes, storyboard sprites and storyboard layers/groups to append.
+    children: List[Union[StoryboardSprite, StoryboardLayer, Node2d]]
+    # The node to update.
+    node: Node2d
+
+@dataclass
+class Node2dCreateOptions:
+    """Create an empty 2D group node with an optional name and layer."""
+    # The target layer: an osu! layer assignment or a storyboard layer handle.
+    layer: Optional[OsbLayer] = None
+    # A label for debugging.
+    name: Optional[str] = None
+
+@dataclass
+class Node2dTimeRangeOptions:
+    """Return the 2D node subtree's keyframed time span."""
+    # The node to inspect.
+    node: Node2d
+
+@dataclass
+class Node3dAddChildOptions:
+    """Append a child node, sprite or sprite group to a 3D group node and return
+the updated node."""
+    # The child node, storyboard sprite or storyboard layer/group to append.
+    child: Union[StoryboardSprite, StoryboardLayer, Node3d]
+    # The node to update.
+    node: Node3d
+
+@dataclass
+class Node3dAddChildrenOptions:
+    """Append several child nodes, sprites and sprite groups to a 3D group node and
+return the updated node."""
+    # The child nodes, storyboard sprites and storyboard layers/groups to append.
+    children: List[Union[StoryboardSprite, StoryboardLayer, Node3d]]
+    # The node to update.
+    node: Node3d
+
+@dataclass
+class Node3dCreateOptions:
+    """A `Node3d.create` request: an empty group node."""
+    # The target layer: an osu! layer assignment or a storyboard layer handle.
+    layer: Optional[OsbLayer] = None
+    # A label for debugging.
+    name: Optional[str] = None
+
+@dataclass
+class Node3dTimeRangeOptions:
+    """Return the 3D node subtree's keyframed time span."""
+    # The node to inspect.
+    node: Node3d
+
+@dataclass
+class Object2dStateOptions:
+    """A request to sample a 2D node."""
+    # The node to sample.
+    node: Node2d
+    # The sample time in milliseconds.
+    time: float
+
+@dataclass
+class Object3dRotationFlipOptions:
+    """An `Object3d.rotationFlip` request: optionally negates a state's rotation."""
+    # The state to update.
+    state: Object3dState
+    # Whether to negate the rotation.
+    flip: Optional[bool] = None
+
+@dataclass
+class Object3dStateOptions:
+    """A request to sample a 3D node."""
+    # The node to sample.
+    node: Node3d
+    # The sample time in milliseconds.
+    time: float
+
+@dataclass
+class OptimizeOsuOptions:
+    """An `.osu` optimization request."""
+    # The `.osu` beatmap text.
+    text: str
+
+@dataclass
+class OptimizeRequestOptions:
+    """An `.osb` optimization request."""
+    # The optimization options.
+    options: OptimizeOptions
+    # The `.osb` storyboard text.
+    text: str
+    # Optional writer/export settings for the optimized `.osb` text.
+    exportSettings: Optional[ExportSettings] = None
+
+@dataclass
+class OptimizeStoryboardOptions:
+    """A live-model optimization/export request."""
+    # The optimization options.
+    options: OptimizeOptions
+    # The storyboard model (`Generator.storyboard` shape).
+    storyboard: Storyboard
+    # Optional writer/export settings for the optimized `.osb` text.
+    exportSettings: Optional[ExportSettings] = None
+
+@dataclass
+class OrientationResolveOptions:
+    """Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context."""
+    # The projected sprite context.
+    context: ProjectionContext
+    # The orientation algorithm.
+    orientation: SpriteOrientation
+
+@dataclass
+class OriginGetOriginVectorOptions:
+    """Return an anchor origin's offset vector for an image size."""
+    # The image height.
+    height: float
+    # The anchor origin.
+    origin: OsbOrigin
+    # The image width.
+    width: float
+
+@dataclass
+class OriginInScreenBoundsOptions:
+    """Check whether a rotated sprite's bounds intersect the screen."""
+    # The resolved origin offset.
+    origin: Vector2
+    # The sprite centre.
+    position: Vector2
+    # The rotation in radians.
+    rotation: float
+    # The sprite size.
+    size: Vector2
+
+@dataclass
+class OriginResolveAnchor3dOptions:
+    """Resolve a 3D anchor point relative to an image size and origin."""
+    # The anchor offset in texture pixels.
+    anchor: Vector3
+    # The image height.
+    height: float
+    # The anchor origin.
+    origin: OsbOrigin
+    # The image width.
+    width: float
+
+@dataclass
+class OriginResolveAnchorOptions:
+    """Resolve a 2D anchor point relative to an image size and origin."""
+    # The anchor offset in texture pixels.
+    anchor: Vector2
+    # The image height.
+    height: float
+    # The anchor origin.
+    origin: OsbOrigin
+    # The image width.
+    width: float
+
+@dataclass
+class OszExportOptions:
+    """An `.osz` export request."""
+    # The files to pack (they are stored under their base names).
+    files: List[str]
+    # The output `.osz` path.
+    output: str
+
+@dataclass
+class OszImportOptions:
+    """An `.osz` import request."""
+    # The directory to extract into.
+    outputDir: str
+    # The `.osz` path.
+    path: str
+
+@dataclass
+class ParseBytesOptions:
+    """A binary STL/GLB parsing request."""
+    # The file bytes.
+    bytes: List[int]
+    # Parsing/material options.
+    parseOptions: Optional[ObjParseOptions] = None
+
+@dataclass
+class ParseObjOptions:
+    """A text-based OBJ parsing request."""
+    # The OBJ text.
+    text: str
+    # Parsing/material options.
+    parseOptions: Optional[ObjParseOptions] = None
+
+@dataclass
+class PathOptions:
+    """A request carrying a single file path."""
+    # The input file path.
+    path: str
+
+@dataclass
+class RandomIntOptions:
+    """An integer random request (`min..max` with an exclusive upper bound)."""
+    # The exclusive upper bound.
+    max: int
+    # The inclusive lower bound.
+    min: int
+
+@dataclass
+class RandomOptions:
+    """A deterministic random request."""
+    # The exclusive upper bound.
+    max: float
+    # The inclusive lower bound.
+    min: float
+
+@dataclass
+class RandomSeedOptions:
+    """Set the deterministic RNG seed."""
+    # The new RNG seed.
+    seed: int
+
+@dataclass
+class RenderShapesOptions:
+    """A shape-rendering request: a canvas, a background and a shape list."""
+    # The canvas width in pixels.
+    width: int
+    # The canvas height in pixels.
+    height: int
+    # The shapes to draw, in order.
+    shapes: List[Shape]
+    # The output file path (its extension selects the format).
+    output: str
+    # The background colour (default transparent).
+    background: Optional[RgbaColor] = None
+    # Render at `n`x and downsample for anti-aliasing (default `1`).
+    supersample: Optional[int] = None
+
+@dataclass
+class SampleExcludeOptions:
+    """Set a sample's excluded flag."""
+    # Whether the sample is excluded from output.
+    exclude: bool
+
+@dataclass
+class SampleWriteOsbOptions:
+    """Write one sample to its `.osb` text line with writer settings."""
+    # Optional writer/export settings.
+    exportSettings: Optional[ExportSettings] = None
+
+@dataclass
+class Scene2dAddChildOptions:
+    """A `Scene2d.addChild` request: append a child node, sprite or group to a
+scene's root."""
+    # The child node, storyboard sprite or storyboard layer/group to append.
+    child: Union[StoryboardSprite, StoryboardLayer, Node2d]
+    # The scene to update.
+    scene: Scene2d
+
+@dataclass
+class Scene2dAddChildrenOptions:
+    """A `Scene2d.addChildren` request: append several children to a scene's root."""
+    # The child nodes, storyboard sprites and storyboard layers/groups to append.
+    children: List[Union[StoryboardSprite, StoryboardLayer, Node2d]]
+    # The scene to update.
+    scene: Scene2d
+
+@dataclass
+class Scene2dAddTimelineOptions:
+    """Wire request for `Scene2d.addTimeline` with its payload fields."""
+    # The scene to update.
+    scene: Scene2d
+    # The timeline to add.
+    timeline: TimelineContext
+
+@dataclass
+class Scene2dCreateNodeOptions:
+    """A `Scene2d.createNode` request: an empty group node."""
+    # The target layer: an osu! layer assignment or a storyboard layer handle.
+    layer: Optional[OsbLayer] = None
+    # A label for debugging.
+    name: Optional[str] = None
+
+@dataclass
+class Scene2dGenerateOptions:
+    """A `Scene2d.generate` request: a plain 2D scene."""
+    # The 2D scene.
+    input: Scene2d
+
+@dataclass
+class Scene2dTimeRangeOptions:
+    """A `Scene2d.timeRange` request: read a scene's keyframed span."""
+    # The scene to inspect.
+    scene: Scene2d
+
+@dataclass
+class Scene3dAddChildOptions:
+    """A `Scene3d.addChild` request: append a child node, sprite or group to a
+scene's root list."""
+    # The child node, storyboard sprite or storyboard layer/group to append.
+    child: Union[StoryboardSprite, StoryboardLayer, Node3d]
+    # The scene to update.
+    scene: Scene3d
+
+@dataclass
+class Scene3dAddChildrenOptions:
+    """A `Scene3d.addChildren` request: append several children to a scene's root list."""
+    # The child nodes, storyboard sprites and storyboard layers/groups to append.
+    children: List[Union[StoryboardSprite, StoryboardLayer, Node3d]]
+    # The scene to update.
+    scene: Scene3d
+
+@dataclass
+class Scene3dAddTimelineOptions:
+    """Wire request for `Scene3d.addTimeline` with its payload fields."""
+    # The scene to update.
+    scene: Scene3d
+    # The timeline to add.
+    timeline: TimelineContext
+
+@dataclass
+class Scene3dGenerateOptions:
+    """A `Scene3d.generate` request: a plain 3D scene."""
+    # The 3D scene.
+    input: Scene3d
+
+@dataclass
+class Scene3dTimeRangeOptions:
+    """A `Scene3d.timeRange` request: read a scene's keyframed span."""
+    # The scene to inspect.
+    scene: Scene3d
+
+@dataclass
+class SceneCreateOptions:
+    """A `Generator.createScene2d` / `createScene3d` request: optional scene metadata."""
+    # An optional scene selection index.
+    index: Optional[int] = None
+    # An optional scene name for generator lookups.
+    name: Optional[str] = None
+
+@dataclass
+class SceneGenerateOptions:
+    """A `Generator.generateScene` request: the scene to bake."""
+    # The 2D or 3D scene.
+    scene: Scene
+
+@dataclass
+class SimplifyOptions:
+    """A Douglas-Peucker simplification request."""
+    # The polyline to simplify.
+    points: List[Vector2]
+    # The maximum deviation to allow.
+    tolerance: float
+
+@dataclass
+class Sprite2dCreateOptions:
+    """Create a 2D sprite node value."""
+    # The sprite texture path.
+    texturePath: str
+    # Whether the sprite composites additively.
+    additive: Optional[bool] = None
+    # An optional sprite node name for generator lookups.
+    name: Optional[str] = None
+    # The 2D anchor origin.
+    origin: Optional[OsbOrigin] = None
+
+@dataclass
+class Sprite3dCreateOptions:
+    """Create a 3D sprite node value."""
+    # The sprite texture path.
+    texturePath: str
+    # Whether the sprite composites additively.
+    additive: Optional[bool] = None
+    # An optional sprite node name for generator lookups.
+    name: Optional[str] = None
+    # The 3D anchor origin id (`0..8`).
+    origin: Optional[int] = None
+
+@dataclass
+class SpriteBoundsOptions:
+    """An instance screen-bounds query."""
+    # The sprite's bitmap size in pixels.
+    size: Vector2
+    # The sample time in milliseconds.
+    time: float
+    # A custom storyboard bounds rectangle (defaults to the widescreen area).
+    bounds: Optional[Box2] = None
+    # An additional origin offset in texture pixels.
+    originOffset: Optional[Vector2] = None
+
+@dataclass
+class SpriteClearCommandsOptions:
+    """Clear commands of one kind on a sprite, optionally within a time range."""
+    # The command kind to clear.
+    kind: StoryboardCommandKind
+    # Split/trim overlapping commands at the cut boundaries (default `true`).
+    cleanCut: Optional[bool] = None
+    # The range start in milliseconds (unbounded when omitted).
+    fromTime: Optional[float] = None
+    # The range end in milliseconds (unbounded when omitted).
+    toTime: Optional[float] = None
+
+@dataclass
+class SpriteClearOptions:
+    """Clear all commands on a sprite, optionally within a time range."""
+    # Split/trim overlapping commands at the cut boundaries (default `true`).
+    cleanCut: Optional[bool] = None
+    # The range start in milliseconds (unbounded when omitted).
+    fromTime: Optional[float] = None
+    # The range end in milliseconds (unbounded when omitted).
+    toTime: Optional[float] = None
+
+@dataclass
+class SpriteExcludeOptions:
+    """Set a sprite's excluded flag."""
+    # Whether the sprite is excluded from output.
+    exclude: bool
+
+@dataclass
+class SpriteGenerateOptions:
+    """Generate procedural sprite resources and return the manifest of written files."""
+    # The sprite anchor in local `0..1` space.
+    anchor: List[float]
+    # The source bitmap size.
+    bitmapSize: Vector2
+    # The projected sprite context.
+    context: ProjectionContext
+    # The output directory.
+    outDir: str
+    # The subdivision strategy.
+    projection: SpriteProjection
+    # The source sprite path.
+    sourcePath: str
+
+@dataclass
+class SpriteInitialStateOptions:
+    """Update a sprite's initial state, name or exclusion flag."""
+    # The new initial additive flag.
+    additive: Optional[bool] = None
+    # The new initial color.
+    color: Optional[Color4] = None
+    # The new command split threshold.
+    commandSplitThreshold: Optional[float] = None
+    # The new excluded flag.
+    exclude: Optional[bool] = None
+    # The new initial horizontal-flip flag.
+    flipH: Optional[bool] = None
+    # The new initial vertical-flip flag.
+    flipV: Optional[bool] = None
+    # The new sprite name.
+    name: Optional[str] = None
+    # The new initial opacity in `0..=1`.
+    opacity: Optional[float] = None
+    # The new anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # The new initial position.
+    position: Optional[Vector2] = None
+    # The new initial rotation in radians.
+    rotation: Optional[float] = None
+    # The new initial scale.
+    scale: Optional[Vector2] = None
+    # The new texture path.
+    texturePath: Optional[str] = None
+
+@dataclass
+class SpriteNameOptions:
+    """Set a sprite's name."""
+    # The new sprite name.
+    name: str
+
+@dataclass
+class SpriteTimeOptions:
+    """A sprite handle pair plus a sample time."""
+    # The sample time in milliseconds.
+    time: float
+
+@dataclass
+class SpriteWriteOsbOptions:
+    """Write one sprite to its `.osb` text form with writer settings."""
+    # Optional writer/export settings.
+    exportSettings: Optional[ExportSettings] = None
+
+@dataclass
+class StartLoopGroupOptions:
+    """Start a loop group."""
+    # The loop start time in milliseconds.
+    startTime: float
+    # The number of iterations.
+    count: float
+
+@dataclass
+class StartTriggerGroupOptions:
+    """Start a trigger group."""
+    # The trigger name (matches a hit object).
+    name: str
+    # The trigger start time in milliseconds.
+    startTime: float
+    # The trigger end time in milliseconds.
+    endTime: float
+    # The trigger group index.
+    group: int
+
+@dataclass
+class StoryboardVideoOptions:
+    """A storyboard-to-video export request."""
+    # The output height in pixels.
+    height: int
+    # The output video path.
+    output: str
+    # The directory textures are resolved against.
+    resourceDir: str
+    # The `.osb` storyboard text.
+    text: str
+    # The output width in pixels.
+    width: int
+    # An optional audio track to mux.
+    audioPath: Optional[str] = None
+    # The constant-rate-factor quality (`0`-`51`; lower is better).
+    crf: Optional[int] = None
+    # The end time in seconds (defaults to the storyboard's duration).
+    end: Optional[float] = None
+    # The frame rate (default `60`).
+    fps: Optional[float] = None
+    # The output pixel format (default `yuv420p`).
+    pixelFormat: Optional[str] = None
+    # The storyboard playfield width (default `640`).
+    resolutionX: Optional[float] = None
+    # The storyboard playfield height (default `480`).
+    resolutionY: Optional[float] = None
+    # The start time in seconds.
+    start: Optional[float] = None
+
+@dataclass
+class StrokeOptions:
+    """A polyline stroking request."""
+    # The centreline points.
+    points: List[Vector2]
+    # The total stroke width.
+    width: float
+    # Whether the centreline is closed (default `false`).
+    closed: Optional[bool] = None
+
+@dataclass
+class SubdivisionOptions:
+    """Subdivide a sprite into cells across a grid for rendering or spatial indexing."""
+    # The sprite anchor in local `0..1` space.
+    anchor: List[float]
+    # The source bitmap size.
+    bitmapSize: Vector2
+    # The projected sprite context.
+    context: ProjectionContext
+    # The subdivision strategy.
+    projection: SpriteProjection
+
+@dataclass
+class TextLayoutOptions:
+    """A text layout/plane request."""
+    # The glyph atlas.
+    atlas: GlyphAtlas
+    # The text.
+    text: str
+    # The layout options.
+    layoutOptions: Optional[TextOptions] = None
+
+@dataclass
+class TextRequestOptions:
+    """A request carrying a block of text (an effect script, `.osu` or `.osb`)."""
+    # The text payload.
+    text: str
+
+@dataclass
+class TimeOptions:
+    """A time query."""
+    # The time in milliseconds.
+    time: float
+
+@dataclass
+class TimelineAddOptions:
+    """Add a keyframe channel clip to a timeline at a start time."""
+    # The channel to add as a clip.
+    channel: Channel2d
+    # The timeline tree.
+    timeline: TimelineTree
+    # The clip start time.
+    start: Optional[float] = None
+
+@dataclass
+class TimelineAllClipsOptions:
+    """Return every clip in a timeline tree in shared time coordinates."""
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineChildCountOptions:
+    """Return the number of direct child timelines."""
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineClipCountOptions:
+    """Return the total number of clips across a timeline tree."""
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineContextAddSceneOptions:
+    """Wire request for `TimelineContext.addScene` with its payload fields."""
+    # The scene to add.
+    scene: Scene
+    # The timeline to update.
+    timeline: TimelineContext
+
+@dataclass
+class TimelineContextAssignDifficultyOptions:
+    """Wire request for `TimelineContext.assignDifficulty` with its payload fields."""
+    # The `.osu` beatmap to assign as a difficulty.
+    beatmap: Beatmap
+    # The timeline to update.
+    timeline: TimelineContext
+    # The target mapset name (defaults to the active mapset).
+    mapset: Optional[str] = None
+    # Whether to select the newly assigned difficulty (default `true`).
+    select: Optional[bool] = None
+
+@dataclass
+class TimelineContextAssignMapsetOptions:
+    """Wire request for `TimelineContext.assignMapset` with its payload fields."""
+    # The mapset to assign (replaces a same-named mapset).
+    mapset: Mapset
+    # The timeline to update.
+    timeline: TimelineContext
+    # Whether to select the newly assigned mapset (default `true`).
+    select: Optional[bool] = None
+
+@dataclass
+class TimelineContextCreateOptions:
+    """Wire request for `TimelineContext.create` with its payload fields."""
+    # The timeline's end time in milliseconds.
+    endTime: Optional[float] = None
+    # The timeline's selection index.
+    index: Optional[int] = None
+    # An optional label for the timeline.
+    name: Optional[str] = None
+    # The timeline's start time in milliseconds.
+    startTime: Optional[float] = None
+
+@dataclass
+class TimelineContextOptions:
+    """A timeline inspection request."""
+    # The timeline to inspect.
+    timeline: TimelineContext
+
+@dataclass
+class TimelineContextSelectDifficultyOptions:
+    """Wire request for `TimelineContext.selectDifficulty` with its payload fields."""
+    # The difficulty name (`.osu` `version`) to activate.
+    difficulty: str
+    # The timeline to update.
+    timeline: TimelineContext
+    # The mapset name (defaults to the active mapset).
+    mapset: Optional[str] = None
+
+@dataclass
+class TimelineContextSelectMapsetOptions:
+    """Wire request for `TimelineContext.selectMapset` with its payload fields."""
+    # The mapset name to activate.
+    name: str
+    # The timeline to update.
+    timeline: TimelineContext
+
+@dataclass
+class TimelineContextTimeOptions:
+    """A timeline context info query at a time."""
+    # The timeline to inspect.
+    timeline: TimelineContext
+    # The time in milliseconds used for the BPM sample (default `0`).
+    time: Optional[float] = None
+
+@dataclass
+class TimelineDurationOptions:
+    """Return a timeline tree's latest clip end time."""
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineFlushOptions:
+    """Flatten a timeline tree and resolve every clip to absolute time."""
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineGroupOptions:
+    """Add a child timeline group and return the updated timeline."""
+    # The timeline tree.
+    timeline: TimelineTree
+    # The child timeline to group.
+    child: Optional[TimelineTree] = None
+
+@dataclass
+class TimelineMergeOptions:
+    """Overlay another timeline's clips and children onto a timeline."""
+    # The other timeline.
+    other: TimelineTree
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineRepeatOptions:
+    """Tile a timeline several times, optionally ping-ponging alternate copies."""
+    # The timeline tree.
+    timeline: TimelineTree
+    # The repeat count.
+    count: Optional[int] = None
+    # Whether alternating copies ping-pong.
+    pingPong: Optional[bool] = None
+
+@dataclass
+class TimelineReverseOptions:
+    """Reverse a timeline in time about a start and end time."""
+    # The timeline tree.
+    timeline: TimelineTree
+    # The range end.
+    end: Optional[float] = None
+    # The range start.
+    start: Optional[float] = None
+
+@dataclass
+class TimelineScaleOptions:
+    """Scale a timeline in time about an anchor by a factor."""
+    # The scaling factor.
+    factor: float
+    # The timeline tree.
+    timeline: TimelineTree
+    # The scaling anchor time.
+    anchor: Optional[float] = None
+
+@dataclass
+class TimelineShiftOptions:
+    """Shift a timeline and its children by a delta in milliseconds."""
+    # The shift delta.
+    delta: float
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineSliceOptions:
+    """Extract a sub-timeline over a time range and rebase it to zero."""
+    # The slice start.
+    start: float
+    # The timeline tree.
+    timeline: TimelineTree
+    # The slice end.
+    end: Optional[float] = None
+
+@dataclass
+class TimelineStaggerOptions:
+    """Offset each clip in a timeline by an index times a step."""
+    # The stagger step.
+    step: float
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimelineTimeRangeOptions:
+    """Return a timeline's occupied start and end time, or null when empty."""
+    # The timeline tree.
+    timeline: TimelineTree
+
+@dataclass
+class TimingTickOptions:
+    """A stateless `Beatmap.timingTicks` request."""
+    # The beatmap model.
+    beatmap: Beatmap
+    # The range end time in milliseconds.
+    endTime: float
+    # The subdivision count per beat (for example `4` for quarter beats).
+    snapDivisor: int
+    # The range start time in milliseconds.
+    startTime: float
+
+@dataclass
+class TimingTickSpanOptions:
+    """A runtime `Generator.timingTicks` request against the active beatmap."""
+    # The range end time in milliseconds.
+    endTime: float
+    # The subdivision count per beat (for example `4` for quarter beats).
+    snapDivisor: int
+    # The range start time in milliseconds.
+    startTime: float
+
+@dataclass
+class Triangle2dCreateOptions:
+    """Create a 2D triangle node with optional texture, origin and bitmap size."""
+    # The triangle texture path.
+    texturePath: str
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # The triangle anchor origin.
+    origin: Optional[OsbOrigin] = None
+    # An optional triangle node name for generator lookups.
+    name: Optional[str] = None
+
+@dataclass
+class Triangle3dCreateOptions:
+    """Create a 3D triangle node with optional texture, origin and bitmap size."""
+    # The triangle texture path.
+    texturePath: str
+    # The texture size used for scale conversion.
+    bitmapSize: Optional[List[float]] = None
+    # An optional triangle node name for generator lookups.
+    name: Optional[str] = None
+    # The triangle anchor origin id (`0..8`).
+    origin: Optional[int] = None
+
+@dataclass
+class WorldAddCameraOptions:
+    """Wire request for `World.addCamera` with its payload fields."""
+    # The camera to add.
+    camera: SceneCameraValue
+    # The world to update.
+    world: World
+
+@dataclass
+class WorldAddSceneOptions:
+    """Wire request for `World.addScene` with its payload fields."""
+    # The scene to add.
+    scene: Scene
+    # The world to update.
+    world: World
+
+@dataclass
+class WorldAddTimelineOptions:
+    """Wire request for `World.addTimeline` with its payload fields."""
+    # The timeline to add.
+    timeline: TimelineContext
+    # The world to update.
+    world: World
+
+@dataclass
+class WorldCreateOptions:
+    """Wire request for `World.create` / `Generator.createWorld` with its payload fields."""
+    # Top-level nodes hosted by the world; they inherit the world node transform.
+    children: Optional[List[Node3d]] = None
+    # World-root tint keyframes applied to elements in the world.
+    color: Optional[List[Keyframe4]] = None
+    # Optionally create an initial empty scene of this dimension in the world.
+    kind: Optional[DimensionKind] = None
+    # An optional label for the world.
+    name: Optional[str] = None
+    # World-root opacity keyframes applied to elements in the world.
+    opacity: Optional[List[Keyframe1]] = None
+    # World-root pivot keyframes applied to elements in the world.
+    pivot: Optional[List[Keyframe3]] = None
+    # World-root position keyframes applied to elements in the world.
+    position: Optional[List[Keyframe3]] = None
+    # World-root Euler rotation keyframes in radians applied to elements in the world.
+    rotation: Optional[List[Keyframe3]] = None
+    # World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+    rotationQuaternion: Optional[List[Keyframe4]] = None
+    # World-root X-axis rotation keyframes applied to elements in the world.
+    rotationX: Optional[List[Keyframe1]] = None
+    # World-root Y-axis rotation keyframes applied to elements in the world.
+    rotationY: Optional[List[Keyframe1]] = None
+    # World-root Z-axis rotation keyframes applied to elements in the world.
+    rotationZ: Optional[List[Keyframe1]] = None
+    # World-root scale keyframes applied to elements in the world.
+    scale: Optional[List[Keyframe3]] = None
+    # The world space configuration.
+    space: Optional[WorldSpace] = None
+    # The world node's per-field transform timeline applied to elements in the world.
+    timeline: Optional[TransformTimeline3d] = None
+    # World-root depth-offset keyframes applied to elements in the world.
+    zDepth: Optional[List[Keyframe1]] = None
+
+@dataclass
+class WorldDistanceOptions:
+    """A world distance query (LOD/DOF)."""
+    # The distance in world units.
+    distance: float
+    # The world to inspect.
+    world: World
+
+@dataclass
+class WorldGenerateOptions:
+    """Wire request for `World.generate` with its payload fields."""
+    # The world to bake.
+    world: World
+    # The bake options.
+    options: Optional[BakeOptions] = None
+
+@dataclass
+class WorldOptions:
+    """A world inspection request."""
+    # The world to inspect.
+    world: World
+
+@dataclass
+class WorldTimeOptions:
+    """A world active-selection query at a time."""
+    # The world to inspect.
+    world: World
+    # The query time in milliseconds (any time when omitted).
+    time: Optional[float] = None
+
+@dataclass
+class GeneratorOptions(GeneratorContextOptions):
+    """Global options for a Generator runtime."""
+    # The client configuration used to execute generated API requests.
+    configuration: Optional[ApiClient] = None
+
+@dataclass
+class StoryboardOptions(GeneratorContextOptions):
+    """Global options for a scoped storyboard runtime."""
+    # Whether to close the runtime after the callback completes (default `True`).
+    dispose: bool = True
+
+
+_FIELD_NAMES: Dict[str, str] = {
+    "from_": "from",
+}
+
+def to_kwargs(options: object) -> Dict[str, Any]:
+    """Convert an osb_client options dataclass to request model keyword arguments."""
+    return {_FIELD_NAMES.get(key, key): value for key, value in asdict(options).items() if value is not None}
+
+def normalize_command_easing(easing: Any, cubic_bezier: Any = None) -> tuple[Any, Any]:
+    """Normalize a named, cubic-bezier model, or control-point array command easing."""
+    def as_cubic(value: Any) -> CubicBezierEasing:
+        """Coerce a cubic-bezier model, mapping, or point sequence."""
+        if isinstance(value, CubicBezierEasing):
+            return value
+        if isinstance(value, dict):
+            return CubicBezierEasing.from_dict(value)
+        if isinstance(value, (list, tuple)):
+            if len(value) != 4:
+                raise ValueError("Cubic-bezier easing needs four control points [x1, y1, x2, y2]")
+            return CubicBezierEasing(x1=value[0], y1=value[1], x2=value[2], y2=value[3])
+        raise TypeError("Unsupported cubic-bezier easing value")
+
+    if isinstance(easing, (CubicBezierEasing, list, tuple)) or (
+        isinstance(easing, dict) and "x1" in easing
+    ):
+        return Easing.NONE, as_cubic(easing)
+    if cubic_bezier is not None and not isinstance(cubic_bezier, CubicBezierEasing):
+        cubic_bezier = as_cubic(cubic_bezier)
+    if easing is None:
+        easing = Easing.NONE
+    return easing, cubic_bezier

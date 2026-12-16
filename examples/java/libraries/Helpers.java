@@ -89,7 +89,7 @@ public final class Helpers {
         Map<String, Object> helperService =
                 Examples.map(
                         "call",
-                                moe.tochi.osbtk.client.runtime.Helpers.call(
+                                moe.tochi.osbtk.client.libraries.Helpers.call(
                                         "easing.stretchEasing",
                                         Map.of(
                                                 "easing",
@@ -101,11 +101,11 @@ public final class Helpers {
                                                 "to",
                                                 100.0)),
                         "commands",
-                                moe.tochi.osbtk.client.runtime.Helpers.commands(
+                                moe.tochi.osbtk.client.libraries.Helpers.commands(
                                         "command.shiftCommands",
                                         Map.of("commands", commands, "delta", 50.0)),
                         "keyframes",
-                                moe.tochi.osbtk.client.runtime.Helpers.keyframes(
+                                moe.tochi.osbtk.client.libraries.Helpers.keyframes(
                                         "keyframe.scaleKeyframes",
                                         Map.of("channel", channel, "factor", 2.0)));
 

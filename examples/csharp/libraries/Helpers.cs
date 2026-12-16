@@ -76,7 +76,7 @@ public static class Helpers
 
         var helperService = new
         {
-            call = tochiRes.osbTK.Client.Runtime.Helpers.Call(
+            call = tochiRes.osbTK.Client.Libraries.Helpers.Call(
                 new HelperOptions
                 {
                     Name = "easing.stretchEasing",
@@ -89,7 +89,7 @@ public static class Helpers
                     },
                 }
             ),
-            commands = tochiRes.osbTK.Client.Runtime.Helpers.Commands(
+            commands = tochiRes.osbTK.Client.Libraries.Helpers.Commands(
                 new HelperOptions
                 {
                     Name = "command.shiftCommands",
@@ -100,7 +100,7 @@ public static class Helpers
                     },
                 }
             ),
-            keyframes = tochiRes.osbTK.Client.Runtime.Helpers.Keyframes(
+            keyframes = tochiRes.osbTK.Client.Libraries.Helpers.Keyframes(
                 new HelperOptions
                 {
                     Name = "keyframe.scaleKeyframes",

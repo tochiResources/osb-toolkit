@@ -31,14 +31,14 @@ public final class SceneValues {
                                 .build());
 
         Node2d sprite =
-                moe.tochi.osbtk.client.runtime.Scene2d.createSprite(
+                moe.tochi.osbtk.client.libraries.Scene2d.createSprite(
                         moe.tochi.osbtk.client.Sprite2dCreateOptions.builder()
                                 .texturePath("sb/dot.png")
                                 .origin(OsbOrigin.CENTRE)
                                 .build());
-        Node2d line = moe.tochi.osbtk.client.runtime.Scene2d.createLine("sb/line.png");
-        Node2d triangle = moe.tochi.osbtk.client.runtime.Scene2d.createTriangle("sb/tri.png");
-        Node2d mesh = moe.tochi.osbtk.client.runtime.Scene2d.createMesh(null, "mesh");
+        Node2d line = moe.tochi.osbtk.client.libraries.Scene2d.createLine("sb/line.png");
+        Node2d triangle = moe.tochi.osbtk.client.libraries.Scene2d.createTriangle("sb/tri.png");
+        Node2d mesh = moe.tochi.osbtk.client.libraries.Scene2d.createMesh(null, "mesh");
         Node3d node =
                 generator.createNode3d(
                         Node3dCreateOptions.builder().name("root").build());

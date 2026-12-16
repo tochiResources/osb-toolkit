@@ -21,7 +21,7 @@ export function generateGo(): void {
       generator: 'go',
       globalProperty: 'models,apis,supportingFiles',
       additionalProperties:
-        'packageName=osb,moduleName=github.com/tochiResources/osb-toolkit/bindings/go,enumClassPrefix=true,apiNameSuffix=API,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
+        'packageName=osb,moduleName=github.com/tochiResources/osb-toolkit/packages/go,enumClassPrefix=true,apiNameSuffix=API,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
     });
 
     // The hand-written `native*.go`/`bridge.go`/`sdk.go`/`library_*.go`/

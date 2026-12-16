@@ -11,7 +11,7 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-import shared.helpers  # noqa: F401  (adds bindings/python to sys.path)
+import shared.helpers  # noqa: F401  (adds packages/python to sys.path)
 
 from osbtk import client
 from osbtk.client.options import (

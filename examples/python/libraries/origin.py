@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import STATELESS
 
-from osbtk.api.origin_api import OriginAPI
+from osbtk.api import OriginAPI
 from osbtk.client import Origin
 from osbtk.client.options import HelperOptions, OriginGetOriginVectorOptions, OriginInScreenBoundsOptions, OriginResolveAnchor3dOptions, OriginResolveAnchorOptions
 from osbtk.models import OsbOrigin, Vector2, Vector3
