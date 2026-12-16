@@ -10,9 +10,9 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -24,7 +24,7 @@ func main() {
 	}
 
 	channel := shared.Channel()
-	outQuad := osbtk.EASING_OUT_QUAD
+	outQuad := osb.EASING_OUT_QUAD
 
 	results := map[string]any{
 		"align": shared.Call(func(o options.KeyframeAlignKeyframesOptions) (any, error) {

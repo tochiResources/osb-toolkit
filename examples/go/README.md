@@ -1,7 +1,7 @@
 # Go SDK examples
 
-These examples use the public Go SDK (`osbtk`) together with the composed
-`clientkit` clients over the generated `osbtk/client/...` clients and options.
+These examples use the public Go SDK (`osb`) together with the composed
+`clientkit` clients over the generated `osb/client/...` clients and options.
 Examples are grouped by category folder, with each example in its own runnable
 file. Shared fixtures and host helpers live in
 [`shared/helpers.go`](./shared/helpers.go).

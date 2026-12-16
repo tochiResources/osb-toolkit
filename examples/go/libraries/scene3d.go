@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/runtime"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -31,7 +31,7 @@ func main() {
 	}
 	defer sb.Close()
 
-	node, _, err := client.Scene3d.CreateNode(ctx, options.Node3dCreateOptions{Layer: shared.Ptr(osbtk.OSBLAYER_FOREGROUND), Name: shared.Ptr("root3d")})
+	node, _, err := client.Scene3d.CreateNode(ctx, options.Node3dCreateOptions{Layer: shared.Ptr(osb.OSBLAYER_FOREGROUND), Name: shared.Ptr("root3d")})
 	if err != nil {
 		panic(err)
 	}
@@ -52,22 +52,22 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	scene := osbtk.Scene3d{
-		Nodes: []osbtk.Node3d{*node},
+	scene := osb.Scene3d{
+		Nodes: []osb.Node3d{*node},
 	}
-	withSprite, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osbtk.Node3dAsNode3dChild(sprite), Scene: scene})
+	withSprite, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osb.Node3dAsNode3dChild(sprite), Scene: scene})
 	if err != nil {
 		panic(err)
 	}
-	withLine, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osbtk.Node3dAsNode3dChild(line), Scene: *withSprite})
+	withLine, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osb.Node3dAsNode3dChild(line), Scene: *withSprite})
 	if err != nil {
 		panic(err)
 	}
-	withTriangle, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osbtk.Node3dAsNode3dChild(triangle), Scene: *withLine})
+	withTriangle, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osb.Node3dAsNode3dChild(triangle), Scene: *withLine})
 	if err != nil {
 		panic(err)
 	}
-	complete, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osbtk.Node3dAsNode3dChild(mesh), Scene: *withTriangle})
+	complete, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: osb.Node3dAsNode3dChild(mesh), Scene: *withTriangle})
 	if err != nil {
 		panic(err)
 	}

@@ -10,9 +10,9 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -27,19 +27,19 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	eased, _, err := client.Core.ApplyEasing(ctx, options.ApplyEasingOptions{Easing: osbtk.EASING_IN_QUAD, T: 0.5})
+	eased, _, err := client.Core.ApplyEasing(ctx, options.ApplyEasingOptions{Easing: osb.EASING_IN_QUAD, T: 0.5})
 	if err != nil {
 		panic(err)
 	}
-	customEased, _, err := client.Core.EasingValue(ctx, options.EasingValueOptions{CubicBezier: osbtk.NewCubicBezierEasing(0.42, 0, 0.58, 1), T: 0.5})
+	customEased, _, err := client.Core.EasingValue(ctx, options.EasingValueOptions{CubicBezier: osb.NewCubicBezierEasing(0.42, 0, 0.58, 1), T: 0.5})
 	if err != nil {
 		panic(err)
 	}
-	originVector, _, err := client.Core.GetOriginVector(ctx, options.GetOriginVectorOptions{Origin: osbtk.OSBORIGIN_CENTRE, Width: 100, Height: 100})
+	originVector, _, err := client.Core.GetOriginVector(ctx, options.GetOriginVectorOptions{Origin: osb.OSBORIGIN_CENTRE, Width: 100, Height: 100})
 	if err != nil {
 		panic(err)
 	}
-	inBounds, _, err := client.Core.InScreenBounds(ctx, options.InScreenBoundsOptions{Position: osbtk.Vector2{X: 427, Y: 240}, Size: osbtk.Vector2{X: 100, Y: 100}, Rotation: 0, Origin: *originVector})
+	inBounds, _, err := client.Core.InScreenBounds(ctx, options.InScreenBoundsOptions{Position: osb.Vector2{X: 427, Y: 240}, Size: osb.Vector2{X: 100, Y: 100}, Rotation: 0, Origin: *originVector})
 	if err != nil {
 		panic(err)
 	}

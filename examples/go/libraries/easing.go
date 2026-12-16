@@ -10,9 +10,9 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -23,17 +23,17 @@ func main() {
 		panic(err)
 	}
 
-	inQuad := osbtk.EASING_IN_QUAD
-	outQuad := osbtk.EASING_OUT_QUAD
+	inQuad := osb.EASING_IN_QUAD
+	outQuad := osb.EASING_OUT_QUAD
 
-	segments := []osbtk.EasingSegment{
+	segments := []osb.EasingSegment{
 		{
 			Start: 0, End: 0.5, From: 0, To: 0.5,
-			Easing: *osbtk.NewNullableEasing(&inQuad),
+			Easing: *osb.NewNullableEasing(&inQuad),
 		},
 		{
 			Start: 0.5, End: 1, From: 0.5, To: 1,
-			Easing: *osbtk.NewNullableEasing(&outQuad),
+			Easing: *osb.NewNullableEasing(&outQuad),
 		},
 	}
 
@@ -55,7 +55,7 @@ func main() {
 			return v, e
 		}, options.EasingBlendEasingOptions{A: inQuad, B: outQuad, T: 0.5, Amount: shared.Ptr(0.5)}),
 		"call": shared.Call(func(o options.HelperOptions) (any, error) {
-			v, _, e := client.Easing.Call(ctx, options.HelperOptions{Name: "easing.reverseEasing", Input: map[string]any{"easing": osbtk.EASING_IN_QUAD, "t": 0.5}})
+			v, _, e := client.Easing.Call(ctx, options.HelperOptions{Name: "easing.reverseEasing", Input: map[string]any{"easing": osb.EASING_IN_QUAD, "t": 0.5}})
 			return v, e
 		}, options.HelperOptions{}),
 		"compose": shared.Call(func(o options.EasingComposeEasingOptions) (any, error) {

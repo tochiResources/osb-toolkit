@@ -100,7 +100,7 @@ describe('generated osbClient client coverage', () => {
       true
     );
     const goByTag = classesByFile(
-      join(bindings, 'go/osbtk/client'),
+      join(bindings, 'go/osb/client'),
       '.go',
       /^type (\w+) struct/gm,
       true

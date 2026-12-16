@@ -22,7 +22,7 @@ See the full docs at [osb-toolkit.tochi.moe/docs](https://osb-toolkit.tochi.moe/
 | C#       | `tochiRes.osbTK`             |
 | JS/TS    | `@tochii/osb-sdk-js`         |
 | Python   | `osbtk`                      |
-| Go       | `bindings/go`                |
+| Go       | `bindings/go/osb`            |
 | Java     | `moe.tochi.osbtk`            |
 | C++      | `bindings/cpp` (header-only) |
 | Rust     | `osb-sdk`                    |

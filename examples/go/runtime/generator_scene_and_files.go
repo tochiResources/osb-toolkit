@@ -11,10 +11,10 @@ import (
 	"context"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/runtime"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -44,7 +44,7 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		overlay := osbtk.OSBLAYER_OVERLAY
+		overlay := osb.OSBLAYER_OVERLAY
 		createdLayer, _, err := sb.GetLayer(ctx, options.LayerHandleOptions{
 			Name:     shared.Ptr("Lyrics"),
 			OsbLayer: &overlay,
@@ -80,7 +80,7 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		mapset := shared.Attempt("Generator.loadMapset", func() (*osbtk.BeatmapsResult, error) {
+		mapset := shared.Attempt("Generator.loadMapset", func() (*osb.BeatmapsResult, error) {
 			value, _, err := sb.LoadMapset(ctx, options.PathOptions{Path: root})
 			return value, err
 		})
@@ -88,15 +88,15 @@ func main() {
 			value, _, err := sb.ReadMapsetFile(ctx, options.PathOptions{Path: "map.osu"})
 			return value, err
 		})
-		mapsetBitmap := shared.Attempt("Generator.getMapsetBitmap", func() (*osbtk.BitmapInfo, error) {
+		mapsetBitmap := shared.Attempt("Generator.getMapsetBitmap", func() (*osb.BitmapInfo, error) {
 			value, _, err := sb.GetMapsetBitmap(ctx, options.PathOptions{Path: "bg.png"})
 			return value, err
 		})
-		projectBitmap := shared.Attempt("Generator.getProjectBitmap", func() (*osbtk.BitmapInfo, error) {
+		projectBitmap := shared.Attempt("Generator.getProjectBitmap", func() (*osb.BitmapInfo, error) {
 			value, _, err := sb.GetProjectBitmap(ctx, options.PathOptions{Path: projectFile})
 			return value, err
 		})
-		anyBitmap := shared.Attempt("Generator.getBitmap", func() (*osbtk.BitmapInfo, error) {
+		anyBitmap := shared.Attempt("Generator.getBitmap", func() (*osb.BitmapInfo, error) {
 			value, _, err := sb.GetBitmap(ctx, options.PathOptions{Path: projectFile})
 			return value, err
 		})

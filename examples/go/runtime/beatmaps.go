@@ -11,10 +11,10 @@ import (
 	"context"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/runtime"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -38,7 +38,7 @@ func main() {
 		if err != nil {
 			panic(err)
 		}
-		loadedFile := shared.Attempt("Generator.loadBeatmapFile", func() (*osbtk.LoadBeatmapResult, error) {
+		loadedFile := shared.Attempt("Generator.loadBeatmapFile", func() (*osb.LoadBeatmapResult, error) {
 			value, _, err := sb.LoadBeatmapFile(ctx, options.PathOptions{Path: osuPath})
 			return value, err
 		})

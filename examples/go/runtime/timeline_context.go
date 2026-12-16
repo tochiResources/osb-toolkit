@@ -12,9 +12,9 @@ import (
 	"context"
 	"strings"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -51,9 +51,9 @@ func main() {
 	}
 	timeline, _, err = client.TimelineContext.AssignMapset(ctx, options.TimelineContextAssignMapsetOptions{
 		Timeline: *timeline,
-		Mapset: osbtk.Mapset{
+		Mapset: osb.Mapset{
 			Name:     "demo-mapset",
-			Beatmaps: []osbtk.Beatmap{*easy, *hard},
+			Beatmaps: []osb.Beatmap{*easy, *hard},
 		},
 		Select: shared.Ptr(true),
 	})
@@ -82,22 +82,22 @@ func main() {
 	sprite, _, err := client.Scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{
 		TexturePath: "sb/dot.png",
 		Name:        shared.Ptr("dot"),
-		Origin:      shared.Ptr(osbtk.OSBORIGIN_CENTRE),
+		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE),
 	})
 	if err != nil {
 		panic(err)
 	}
 	sceneName := "timeline-scene"
-	var sceneInput osbtk.Scene2d
+	var sceneInput osb.Scene2d
 	sceneInput.SetName(sceneName)
 	scene, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{
-		Child: osbtk.Node2dAsNode2dChild(sprite),
+		Child: osb.Node2dAsNode2dChild(sprite),
 		Scene: sceneInput,
 	})
 	if err != nil {
 		panic(err)
 	}
-	var timelineScene osbtk.Scene
+	var timelineScene osb.Scene
 	timelineScene.SetScene2d(*scene)
 	timeline, _, err = client.TimelineContext.AddScene(ctx, options.TimelineContextAddSceneOptions{
 		Timeline: *timeline,
@@ -127,9 +127,9 @@ func main() {
 	}
 	baked, _, err := client.World.Generate(ctx, options.WorldGenerateOptions{
 		World: *world,
-		Options: &osbtk.BakeOptions{
-			StartTime: *osbtk.NewNullableFloat64(shared.Ptr(0.0)),
-			EndTime:   *osbtk.NewNullableFloat64(shared.Ptr(0.0)),
+		Options: &osb.BakeOptions{
+			StartTime: *osb.NewNullableFloat64(shared.Ptr(0.0)),
+			EndTime:   *osb.NewNullableFloat64(shared.Ptr(0.0)),
 		},
 	})
 	if err != nil {

@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/runtime"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -31,32 +31,32 @@ func main() {
 	}
 	defer sb.Close()
 
-	root, _, err := client.Scene2d.CreateNode(ctx, options.Scene2dCreateNodeOptions{Layer: shared.Ptr(osbtk.OSBLAYER_FOREGROUND), Name: shared.Ptr("root")})
+	root, _, err := client.Scene2d.CreateNode(ctx, options.Scene2dCreateNodeOptions{Layer: shared.Ptr(osb.OSBLAYER_FOREGROUND), Name: shared.Ptr("root")})
 	if err != nil {
 		panic(err)
 	}
-	sprite, _, err := client.Scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{TexturePath: "sb/dot.png", Origin: shared.Ptr(osbtk.OSBORIGIN_CENTRE)})
+	sprite, _, err := client.Scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{TexturePath: "sb/dot.png", Origin: shared.Ptr(osb.OSBORIGIN_CENTRE)})
 	if err != nil {
 		panic(err)
 	}
 	_ = sb
-	line, _, err := client.Line2d.Create(ctx, options.Line2dCreateOptions{TexturePath: "sb/line.png", Origin: shared.Ptr(osbtk.OSBORIGIN_CENTRE_LEFT), BitmapSize: []float64{100, 100}})
+	line, _, err := client.Line2d.Create(ctx, options.Line2dCreateOptions{TexturePath: "sb/line.png", Origin: shared.Ptr(osb.OSBORIGIN_CENTRE_LEFT), BitmapSize: []float64{100, 100}})
 	if err != nil {
 		panic(err)
 	}
-	triangle, _, err := client.Triangle2d.Create(ctx, options.Triangle2dCreateOptions{TexturePath: "sb/tri.png", Origin: shared.Ptr(osbtk.OSBORIGIN_TOP_LEFT), BitmapSize: []float64{100, 100}})
+	triangle, _, err := client.Triangle2d.Create(ctx, options.Triangle2dCreateOptions{TexturePath: "sb/tri.png", Origin: shared.Ptr(osb.OSBORIGIN_TOP_LEFT), BitmapSize: []float64{100, 100}})
 	if err != nil {
 		panic(err)
 	}
-	mesh, _, err := client.Mesh2d.Create(ctx, options.Mesh2dCreateOptions{TexturePath: shared.Ptr("sb/mesh.png"), Origin: shared.Ptr(osbtk.OSBORIGIN_TOP_LEFT), BitmapSize: []float64{100, 100}})
+	mesh, _, err := client.Mesh2d.Create(ctx, options.Mesh2dCreateOptions{TexturePath: shared.Ptr("sb/mesh.png"), Origin: shared.Ptr(osb.OSBORIGIN_TOP_LEFT), BitmapSize: []float64{100, 100}})
 	if err != nil {
 		panic(err)
 	}
-	withSprite, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: osbtk.Node2dAsNode2dChild(sprite), Scene: osbtk.Scene2d{Root: root}})
+	withSprite, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: osb.Node2dAsNode2dChild(sprite), Scene: osb.Scene2d{Root: root}})
 	if err != nil {
 		panic(err)
 	}
-	withLine, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: osbtk.Node2dAsNode2dChild(line), Scene: *withSprite})
+	withLine, _, err := client.Scene2d.AddChild(ctx, options.Scene2dAddChildOptions{Child: osb.Node2dAsNode2dChild(line), Scene: *withSprite})
 	if err != nil {
 		panic(err)
 	}

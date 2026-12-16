@@ -11,9 +11,9 @@ import (
 	"context"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/runtime"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -26,7 +26,6 @@ func main() {
 		panic(err)
 	}
 
-
 	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
 	if err != nil {
 		panic(err)
@@ -37,7 +36,7 @@ func main() {
 		panic(err)
 	}
 
-	audioFft := shared.Attempt("Audio.fft", func() (*osbtk.FftResult, error) {
+	audioFft := shared.Attempt("Audio.fft", func() (*osb.FftResult, error) {
 		value, _, err := audio.Fft(ctx, options.FftOptions{Path: wavPath, Magnitudes: shared.Ptr(int32(4))})
 		return value, err
 	})

@@ -10,9 +10,9 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -27,11 +27,11 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	var camera2dInput osbtk.Camera2d
-	camera2dInput.SetPosition(osbtk.Channel2d{Keys: []osbtk.Keyframe2d{{Time: 0, Value: []float64{0, 0}}}})
-	camera2dInput.SetZoom(osbtk.Channel2d{Keys: []osbtk.Keyframe2d{{Time: 0, Value: []float64{1, 1}}}})
-	camera2dInput.SetRotation(osbtk.Channel2d{Keys: []osbtk.Keyframe2d{{Time: 0, Value: []float64{0}}}})
-	camera2dInput.SetAnchor(osbtk.Channel2d{Keys: []osbtk.Keyframe2d{{Time: 0, Value: []float64{0, 0}}}})
+	var camera2dInput osb.Camera2d
+	camera2dInput.SetPosition(osb.Channel2d{Keys: []osb.Keyframe2d{{Time: 0, Value: []float64{0, 0}}}})
+	camera2dInput.SetZoom(osb.Channel2d{Keys: []osb.Keyframe2d{{Time: 0, Value: []float64{1, 1}}}})
+	camera2dInput.SetRotation(osb.Channel2d{Keys: []osb.Keyframe2d{{Time: 0, Value: []float64{0}}}})
+	camera2dInput.SetAnchor(osb.Channel2d{Keys: []osb.Keyframe2d{{Time: 0, Value: []float64{0, 0}}}})
 	camera2dState, _, err := client.Camera2d.StateAt(ctx, options.Camera2dStateOptions{
 		Camera: camera2dInput,
 		Time:   0,
@@ -53,7 +53,7 @@ func main() {
 	}
 	screen, _, err := client.Camera3d.ToScreenSpace(ctx, options.Camera3dToScreenSpaceOptions{
 		Camera:    *camera3dState,
-		Point:     osbtk.Vector3{X: 0, Y: 0, Z: 0},
+		Point:     osb.Vector3{X: 0, Y: 0, Z: 0},
 		Transform: camera3dState.ViewProjection,
 	})
 	if err != nil {

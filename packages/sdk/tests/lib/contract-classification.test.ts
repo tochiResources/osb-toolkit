@@ -38,7 +38,7 @@ describe('stateless and runtime contract classification', () => {
       'bindings/csharp/tochiRes.osbTK/src/Client/Base/Runtime/Generator.cs',
       'bindings/java/src/main/java/moe/tochi/osbtk/client/base/runtime/Generator.java',
       'bindings/python/osbtk/client/_base/runtime/generator.py',
-      'bindings/go/osbtk/client/runtime/base_generator.go',
+      'bindings/go/osb/client/runtime/base_generator.go',
       'bindings/cpp/osbtk_osb_client.hpp',
       'crates/osb-sdk/src/osb_client.rs',
     ];
@@ -161,7 +161,7 @@ describe('stateless and runtime contract classification', () => {
       /def commit_transaction\(/,
       /def rollback_transaction\(/,
     ]);
-    expectMethods('bindings/go/osbtk/client/runtime/base_generator.go', [
+    expectMethods('bindings/go/osb/client/runtime/base_generator.go', [
       /func \(c \*generatorBase\) BeginTransaction\(/,
       /func \(c \*generatorBase\) CommitTransaction\(/,
       /func \(c \*generatorBase\) RollbackTransaction\(/,
@@ -237,7 +237,7 @@ describe('stateless and runtime contract classification', () => {
     ]) {
       const snake = snakeName(name);
       expect(existsSync(join(root, `bindings/python/osbtk/models/${snake}.py`)), name).toBe(true);
-      expect(existsSync(join(root, `bindings/go/osbtk/model_${snake}.go`)), name).toBe(true);
+      expect(existsSync(join(root, `bindings/go/osb/model_${snake}.go`)), name).toBe(true);
       expect(existsSync(join(root, `crates/osb-sdk/src/models/${snake}.rs`)), name).toBe(true);
     }
 
@@ -371,7 +371,7 @@ describe('stateless and runtime contract classification', () => {
       'public abstract class Animation extends Sprite'
     );
 
-    const goRoot = join(root, 'bindings/go/osbtk/client/runtime');
+    const goRoot = join(root, 'bindings/go/osb/client/runtime');
     expect(readFileSync(join(goRoot, 'base_node2d.go'), 'utf8')).toMatch(
       /type node2dBase struct \{\s*object2dBase/
     );

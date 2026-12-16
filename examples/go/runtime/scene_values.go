@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/runtime"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -32,7 +32,7 @@ func main() {
 
 	sprite, _, err := client.Scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{
 		TexturePath: "sb/dot.png",
-		Origin:      shared.Ptr(osbtk.OSBORIGIN_CENTRE),
+		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE),
 	})
 	if err != nil {
 		panic(err)
@@ -64,22 +64,22 @@ func main() {
 		panic(err)
 	}
 	world, _, err := sb.CreateWorld(ctx, options.WorldCreateOptions{
-		Kind: shared.Ptr(osbtk.DIMENSIONKIND__3D),
+		Kind: shared.Ptr(osb.DIMENSIONKIND__3D),
 	})
 	if err != nil {
 		panic(err)
 	}
 
-	var scene osbtk.Scene
-	var scene2dInput osbtk.Scene2d
-	var root osbtk.Node2d
+	var scene osb.Scene
+	var scene2dInput osb.Scene2d
+	var root osb.Node2d
 	root.SetName("root")
-	var child osbtk.Node2d
-	child.SetSprite(osbtk.Sprite2d{
+	var child osb.Node2d
+	child.SetSprite(osb.Sprite2d{
 		TexturePath: "sb/dot.png",
-		Origin:      osbtk.OSBORIGIN_CENTRE,
+		Origin:      osb.OSBORIGIN_CENTRE,
 	})
-	root.Children = []osbtk.Node2d{child}
+	root.Children = []osb.Node2d{child}
 	scene2dInput.Root = &root
 	scene.SetScene2d(scene2dInput)
 	generatedScene, _, err := sb.GenerateScene(ctx, options.SceneGenerateOptions{

@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/runtime"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -30,7 +30,7 @@ func main() {
 			panic(err)
 		}
 		if _, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
-			Path: "sb/temporary.png", Origin: osbtk.OSBORIGIN_CENTRE,
+			Path: "sb/temporary.png", Origin: osb.OSBORIGIN_CENTRE,
 		}); err != nil {
 			panic(err)
 		}
@@ -43,7 +43,7 @@ func main() {
 			panic(err)
 		}
 		if _, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
-			Path: "sb/committed.png", Origin: osbtk.OSBORIGIN_CENTRE,
+			Path: "sb/committed.png", Origin: osb.OSBORIGIN_CENTRE,
 		}); err != nil {
 			panic(err)
 		}

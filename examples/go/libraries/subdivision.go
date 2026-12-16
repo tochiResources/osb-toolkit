@@ -10,9 +10,9 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -23,13 +23,13 @@ func main() {
 		panic(err)
 	}
 
-	projection := osbtk.SpriteProjectionOneOf2AsSpriteProjection(&osbtk.SpriteProjectionOneOf2{
+	projection := osb.SpriteProjectionOneOf2AsSpriteProjection(&osb.SpriteProjectionOneOf2{
 		Mode:    "grid",
 		SlicesX: shared.Ptr(int32(2)),
 		SlicesY: shared.Ptr(int32(2)),
 	})
 	subdivided := shared.Attempt("Subdivision.sprite", func() (int, error) {
-		result, _, err := client.Subdivision.Sprite(ctx, options.SubdivisionOptions{Anchor: []float64{0.5, 0.5}, BitmapSize: osbtk.Vector2{X: 100, Y: 100}, Context: shared.CameraContext(), Projection: projection})
+		result, _, err := client.Subdivision.Sprite(ctx, options.SubdivisionOptions{Anchor: []float64{0.5, 0.5}, BitmapSize: osb.Vector2{X: 100, Y: 100}, Context: shared.CameraContext(), Projection: projection})
 		if err != nil {
 			return 0, err
 		}

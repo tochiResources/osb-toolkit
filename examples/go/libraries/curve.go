@@ -10,9 +10,9 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -23,9 +23,9 @@ func main() {
 		panic(err)
 	}
 
-	line := osbtk.CurveSpec{
-		Kind: osbtk.CURVEKIND_BEZIER,
-		Points: []osbtk.Vector2{
+	line := osb.CurveSpec{
+		Kind: osb.CURVEKIND_BEZIER,
+		Points: []osb.Vector2{
 			{X: 0, Y: 0},
 			{X: 25, Y: 50},
 			{X: 75, Y: 50},
@@ -64,7 +64,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	distance, _, err := client.Curve.DistanceTo(ctx, options.CurveDistanceOptions{Curve: line, Point: osbtk.Vector2{X: 50, Y: 20}})
+	distance, _, err := client.Curve.DistanceTo(ctx, options.CurveDistanceOptions{Curve: line, Point: osb.Vector2{X: 50, Y: 20}})
 	if err != nil {
 		panic(err)
 	}
@@ -72,15 +72,15 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	arc, _, err := client.Curve.Arc(ctx, options.ArcOptions{Center: osbtk.Vector2{X: 0, Y: 0}, Radius: 20, StartAngle: 0, SweepAngle: 180, Count: shared.Ptr(int32(9))})
+	arc, _, err := client.Curve.Arc(ctx, options.ArcOptions{Center: osb.Vector2{X: 0, Y: 0}, Radius: 20, StartAngle: 0, SweepAngle: 180, Count: shared.Ptr(int32(9))})
 	if err != nil {
 		panic(err)
 	}
-	ellipse, _, err := client.Curve.Ellipse(ctx, options.EllipseOptions{Center: osbtk.Vector2{X: 0, Y: 0}, RadiusX: 20, RadiusY: 10, Count: shared.Ptr(int32(12))})
+	ellipse, _, err := client.Curve.Ellipse(ctx, options.EllipseOptions{Center: osb.Vector2{X: 0, Y: 0}, RadiusX: 20, RadiusY: 10, Count: shared.Ptr(int32(12))})
 	if err != nil {
 		panic(err)
 	}
-	intersection, _, err := client.Curve.LineIntersect(ctx, options.LineIntersectOptions{A1: osbtk.Vector2{X: 0, Y: 0}, A2: osbtk.Vector2{X: 10, Y: 10}, B1: osbtk.Vector2{X: 0, Y: 10}, B2: osbtk.Vector2{X: 10, Y: 0}})
+	intersection, _, err := client.Curve.LineIntersect(ctx, options.LineIntersectOptions{A1: osb.Vector2{X: 0, Y: 0}, A2: osb.Vector2{X: 10, Y: 10}, B1: osb.Vector2{X: 0, Y: 10}, B2: osb.Vector2{X: 10, Y: 0}})
 	if err != nil {
 		panic(err)
 	}
@@ -88,7 +88,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	stroke, _, err := client.Curve.Stroke(ctx, options.StrokeOptions{Points: []osbtk.Vector2{
+	stroke, _, err := client.Curve.Stroke(ctx, options.StrokeOptions{Points: []osb.Vector2{
 		{X: 0, Y: 0},
 		{X: 10, Y: 0},
 		{X: 10, Y: 10},
@@ -96,15 +96,15 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	square := func(x float64) []osbtk.Vector2 {
-		return []osbtk.Vector2{
+	square := func(x float64) []osb.Vector2 {
+		return []osb.Vector2{
 			{X: x, Y: 0},
 			{X: x + 10, Y: 0},
 			{X: x + 10, Y: 10},
 			{X: x, Y: 10},
 		}
 	}
-	boolean, _, err := client.Curve.Boolean(ctx, options.BooleanOptions{Subject: square(0), Clip: square(5), Operation: osbtk.BOOLEANOPERATION_INTERSECTION})
+	boolean, _, err := client.Curve.Boolean(ctx, options.BooleanOptions{Subject: square(0), Clip: square(5), Operation: osb.BOOLEANOPERATION_INTERSECTION})
 	if err != nil {
 		panic(err)
 	}

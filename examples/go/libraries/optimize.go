@@ -10,9 +10,9 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -23,7 +23,7 @@ func main() {
 		panic(err)
 	}
 
-	var optimizeOptions osbtk.OptimizeOptions
+	var optimizeOptions osb.OptimizeOptions
 	optimizeOptions.SetDeduplicate(true)
 	optimizeOptions.SetRemoveRedundant(false)
 	optimizeOptions.SetMergeAdjacent(false)
@@ -32,9 +32,9 @@ func main() {
 	optimizeOptions.SetDeduplicateSprites(false)
 	optimizeOptions.SetSortSprites(false)
 
-	var precisionSettings osbtk.ExportSettings
+	var precisionSettings osb.ExportSettings
 	precisionSettings.SetNumberPrecision(3)
-	var floatSettings osbtk.ExportSettings
+	var floatSettings osb.ExportSettings
 	floatSettings.SetUseFloatForMove(true)
 
 	optimizedOsb, _, err := client.Optimize.OptimizeOsb(ctx, options.OptimizeRequestOptions{Text: shared.OSB, Options: optimizeOptions})
@@ -49,7 +49,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	emptyStoryboard := osbtk.Storyboard{Layers: []osbtk.StoryboardLayer{}}
+	emptyStoryboard := osb.Storyboard{Layers: []osb.StoryboardLayer{}}
 	exportedStoryboard, _, err := client.Optimize.ExportStoryboard(ctx, options.ExportStoryboardOptions{Storyboard: emptyStoryboard, ExportSettings: &floatSettings})
 	if err != nil {
 		panic(err)

@@ -14,14 +14,14 @@ import {
 
 /** Generates the Go SDK (models + one service per tag + the client). */
 export function generateGo(): void {
-  const out = mkdtempSync(join(tmpdir(), 'osbtk-ogen-go-'));
+  const out = mkdtempSync(join(tmpdir(), 'osb-ogen-go-'));
   try {
     runGenerator({
       out,
       generator: 'go',
       globalProperty: 'models,apis,supportingFiles',
       additionalProperties:
-        'packageName=osbtk,moduleName=github.com/tochiResources/osb-toolkit/bindings/go,enumClassPrefix=true,apiNameSuffix=API,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
+        'packageName=osb,moduleName=github.com/tochiResources/osb-toolkit/bindings/go,enumClassPrefix=true,apiNameSuffix=API,removeOperationIdPrefix=true,removeOperationIdPrefixDelimiter=.',
     });
 
     // The hand-written `native*.go`/`bridge.go`/`sdk.go`/`library_*.go`/

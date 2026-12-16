@@ -304,7 +304,7 @@ err := clientkit.CreateStoryboardWithSize(800, 600, func(sb *osbClientRuntime.Ge
     }
     _, _, err = layer.CreateSprite(
         ctx,
-        osbClientOptions.NewCreateSpriteOptions("sb/dot.png", osbtk.OSBORIGIN_CENTRE),
+        osbClientOptions.NewCreateSpriteOptions("sb/dot.png", osb.OSBORIGIN_CENTRE),
     )
     return err
 })

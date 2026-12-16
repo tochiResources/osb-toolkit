@@ -11,9 +11,9 @@ import (
 	"context"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -29,20 +29,20 @@ func main() {
 	}
 
 	procedural := shared.Attempt("Procedural.generate", func() (map[string]any, error) {
-		var shape osbtk.Shape
-		shape.SetKind(osbtk.SHAPEKIND_RECT)
-		shape.SetCenter(osbtk.Vector2{X: 16, Y: 16})
-		shape.SetSize(osbtk.Vector2{X: 16, Y: 16})
-		shape.SetFill(osbtk.RgbaColor{R: 255, G: 80, B: 40, A: 255})
-		if _, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{Width: 32, Height: 32, Output: shapeOutput, Shapes: []osbtk.Shape{shape}}); err != nil {
+		var shape osb.Shape
+		shape.SetKind(osb.SHAPEKIND_RECT)
+		shape.SetCenter(osb.Vector2{X: 16, Y: 16})
+		shape.SetSize(osb.Vector2{X: 16, Y: 16})
+		shape.SetFill(osb.RgbaColor{R: 255, G: 80, B: 40, A: 255})
+		if _, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{Width: 32, Height: 32, Output: shapeOutput, Shapes: []osb.Shape{shape}}); err != nil {
 			return nil, err
 		}
-		projection := osbtk.SpriteProjectionOneOf2AsSpriteProjection(&osbtk.SpriteProjectionOneOf2{
+		projection := osb.SpriteProjectionOneOf2AsSpriteProjection(&osb.SpriteProjectionOneOf2{
 			Mode:    "grid",
 			SlicesX: shared.Ptr(int32(2)),
 			SlicesY: shared.Ptr(int32(2)),
 		})
-		result, _, err := client.Procedural.Generate(ctx, options.SpriteGenerateOptions{Anchor: []float64{0.5, 0.5}, BitmapSize: osbtk.Vector2{X: 100, Y: 100}, Context: shared.CameraContext(), Projection: projection, SourcePath: shapeOutput, OutDir: filepath.Join(root, "procedural")})
+		result, _, err := client.Procedural.Generate(ctx, options.SpriteGenerateOptions{Anchor: []float64{0.5, 0.5}, BitmapSize: osb.Vector2{X: 100, Y: 100}, Context: shared.CameraContext(), Projection: projection, SourcePath: shapeOutput, OutDir: filepath.Join(root, "procedural")})
 		if err != nil {
 			return nil, err
 		}

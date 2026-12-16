@@ -15,10 +15,10 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/runtime"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -43,24 +43,24 @@ func main() {
 		}
 		backdrop, _, err := background.CreateSprite(ctx, options.CreateSpriteOptions{
 			Path:     "sb/bg.png",
-			Origin:   osbtk.OSBORIGIN_CENTRE,
-			Position: &osbtk.Vector2{X: 320, Y: 240},
+			Origin:   osb.OSBORIGIN_CENTRE,
+			Position: &osb.Vector2{X: 320, Y: 240},
 		})
 		if err != nil {
 			panic(err)
 		}
 		command(backdrop, options.CommandOptions{
-			Kind: "fade", StartTime: 0, EndTime: 800, Easing: osbtk.EASING_OUT_QUAD,
+			Kind: "fade", StartTime: 0, EndTime: 800, Easing: osb.EASING_OUT_QUAD,
 			StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
 			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
 		command(backdrop, options.CommandOptions{
-			Kind: "scale", StartTime: 0, EndTime: 4000, Easing: osbtk.EASING_OUT_SINE,
+			Kind: "scale", StartTime: 0, EndTime: 4000, Easing: osb.EASING_OUT_SINE,
 			StartValue: shared.Ptr(shared.ScalarCommandValue(1.05)),
 			EndValue:   shared.Ptr(shared.ScalarCommandValue(1.0)),
 		})
 		command(backdrop, options.CommandOptions{
-			Kind: "move", StartTime: 0, EndTime: 4000, Easing: osbtk.EASING_OUT_QUAD,
+			Kind: "move", StartTime: 0, EndTime: 4000, Easing: osb.EASING_OUT_QUAD,
 			StartValue: shared.Ptr(shared.VectorCommandValue(320, 245)),
 			EndValue:   shared.Ptr(shared.VectorCommandValue(320, 235)),
 		})
@@ -71,24 +71,24 @@ func main() {
 		}
 		title, _, err := foreground.CreateSprite(ctx, options.CreateSpriteOptions{
 			Path:     "sb/title.png",
-			Origin:   osbtk.OSBORIGIN_CENTRE,
-			Position: &osbtk.Vector2{X: 320, Y: 220},
+			Origin:   osb.OSBORIGIN_CENTRE,
+			Position: &osb.Vector2{X: 320, Y: 220},
 		})
 		if err != nil {
 			panic(err)
 		}
 		command(title, options.CommandOptions{
-			Kind: "fade", StartTime: 500, EndTime: 1200, Easing: osbtk.EASING_OUT_BACK,
+			Kind: "fade", StartTime: 500, EndTime: 1200, Easing: osb.EASING_OUT_BACK,
 			StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
 			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
 		command(title, options.CommandOptions{
-			Kind: "scaleVec", StartTime: 0, EndTime: 0, Easing: osbtk.EASING_NONE,
+			Kind: "scaleVec", StartTime: 0, EndTime: 0, Easing: osb.EASING_NONE,
 			StartValue: shared.Ptr(shared.VectorCommandValue(0.8, 0.8)),
 			EndValue:   shared.Ptr(shared.VectorCommandValue(0.8, 0.8)),
 		})
 		command(title, options.CommandOptions{
-			Kind: "anchor", StartTime: 500, EndTime: 1200, Easing: osbtk.EASING_OUT_QUAD,
+			Kind: "anchor", StartTime: 500, EndTime: 1200, Easing: osb.EASING_OUT_QUAD,
 			StartValue: shared.Ptr(shared.VectorCommandValue(0, 0)),
 			EndValue:   shared.Ptr(shared.VectorCommandValue(12, 6)),
 		})
@@ -97,12 +97,12 @@ func main() {
 			panic(err)
 		}
 		command(title, options.CommandOptions{
-			Kind: "fade", StartTime: 0, EndTime: 250, Easing: osbtk.EASING_OUT_QUAD,
+			Kind: "fade", StartTime: 0, EndTime: 250, Easing: osb.EASING_OUT_QUAD,
 			StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
 			EndValue:   shared.Ptr(shared.ScalarCommandValue(0.35)),
 		})
 		command(title, options.CommandOptions{
-			Kind: "fade", StartTime: 250, EndTime: 500, Easing: osbtk.EASING_IN_QUAD,
+			Kind: "fade", StartTime: 250, EndTime: 500, Easing: osb.EASING_IN_QUAD,
 			StartValue: shared.Ptr(shared.ScalarCommandValue(0.35)),
 			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
@@ -116,12 +116,12 @@ func main() {
 			panic(err)
 		}
 		command(title, options.CommandOptions{
-			Kind: "fade", StartTime: 0, EndTime: 150, Easing: osbtk.EASING_NONE,
+			Kind: "fade", StartTime: 0, EndTime: 150, Easing: osb.EASING_NONE,
 			StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
 			EndValue:   shared.Ptr(shared.ScalarCommandValue(0)),
 		})
 		command(title, options.CommandOptions{
-			Kind: "fade", StartTime: 150, EndTime: 300, Easing: osbtk.EASING_NONE,
+			Kind: "fade", StartTime: 150, EndTime: 300, Easing: osb.EASING_NONE,
 			StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
 			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
@@ -133,9 +133,9 @@ func main() {
 			Path:       "sb/particle.png",
 			Frames:     4,
 			FrameDelay: 50,
-			LoopType:   osbtk.OSBLOOPTYPE_LOOP_FOREVER,
-			Origin:     osbtk.OSBORIGIN_CENTRE,
-			Position:   osbtk.Vector2{X: 160, Y: 320},
+			LoopType:   osb.OSBLOOPTYPE_LOOP_FOREVER,
+			Origin:     osb.OSBORIGIN_CENTRE,
+			Position:   osb.Vector2{X: 160, Y: 320},
 		})
 		if err != nil {
 			panic(err)
@@ -146,17 +146,17 @@ func main() {
 		}
 		particleRuntime := sb.Sprite(particleInfo.Layer, particleInfo.Sprite)
 		command(particleRuntime, options.CommandOptions{
-			Kind: "move", StartTime: 0, EndTime: 3000, Easing: osbtk.EASING_OUT_EXPO,
+			Kind: "move", StartTime: 0, EndTime: 3000, Easing: osb.EASING_OUT_EXPO,
 			StartValue: shared.Ptr(shared.VectorCommandValue(160, 320)),
 			EndValue:   shared.Ptr(shared.VectorCommandValue(500, 120)),
 		})
 		command(particleRuntime, options.CommandOptions{
-			Kind: "scale", StartTime: 0, EndTime: 3000, Easing: osbtk.EASING_IN_QUAD,
+			Kind: "scale", StartTime: 0, EndTime: 3000, Easing: osb.EASING_IN_QUAD,
 			StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
 			EndValue:   shared.Ptr(shared.ScalarCommandValue(0)),
 		})
 		command(particleRuntime, options.CommandOptions{
-			Kind: "additive", StartTime: 0, EndTime: 3000, Easing: osbtk.EASING_NONE,
+			Kind: "additive", StartTime: 0, EndTime: 3000, Easing: osb.EASING_NONE,
 			StartValue: shared.Ptr(shared.ScalarCommandValue(1)),
 			EndValue:   shared.Ptr(shared.ScalarCommandValue(1)),
 		})
@@ -178,7 +178,7 @@ func main() {
 			Kind:       "rotate",
 			StartTime:  0,
 			EndTime:    1500,
-			Easing:     osbtk.EASING_NONE,
+			Easing:     osb.EASING_NONE,
 			StartValue: shared.Ptr(shared.ScalarCommandValue(0)),
 			EndValue:   shared.Ptr(shared.ScalarCommandValue(0.35)),
 		}); err != nil {
@@ -195,17 +195,17 @@ func main() {
 		}
 		accent, _, err := child.CreateSprite(ctx, options.CreateSpriteOptions{
 			Path:     "sb/accent.png",
-			Origin:   osbtk.OSBORIGIN_CENTRE,
-			Position: &osbtk.Vector2{X: 320, Y: 360},
+			Origin:   osb.OSBORIGIN_CENTRE,
+			Position: &osb.Vector2{X: 320, Y: 360},
 		})
 		if err != nil {
 			panic(err)
 		}
 		command(accent, options.CommandOptions{
-			Kind: "move", StartTime: 0, EndTime: 1500, Easing: osbtk.EASING_NONE,
+			Kind: "move", StartTime: 0, EndTime: 1500, Easing: osb.EASING_NONE,
 			StartValue:  shared.Ptr(shared.VectorCommandValue(320, 360)),
 			EndValue:    shared.Ptr(shared.VectorCommandValue(320, 300)),
-			CubicBezier: osbtk.NewCubicBezierEasing(0.42, 0, 0.58, 1),
+			CubicBezier: osb.NewCubicBezierEasing(0.42, 0, 0.58, 1),
 		})
 
 		storyboard, _, err := sb.Storyboard(ctx)
@@ -223,12 +223,12 @@ func main() {
 			panic(err)
 		}
 
-		var exportSettings osbtk.ExportSettings
+		var exportSettings osb.ExportSettings
 		exportSettings.SetUseFloatForTime(false)
 		exportSettings.SetNumberPrecision(3)
 		optimized, _, err := client.Optimize.OptimizeStoryboard(ctx, options.OptimizeStoryboardOptions{
 			Storyboard:     *storyboard,
-			Options:        osbtk.OptimizeOptions{},
+			Options:        osb.OptimizeOptions{},
 			ExportSettings: &exportSettings,
 		})
 		if err != nil {

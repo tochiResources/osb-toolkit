@@ -10,9 +10,9 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -23,8 +23,8 @@ func main() {
 		panic(err)
 	}
 
-	axis := osbtk.LEGACYAXIS_UNIT_X
-	orientation := osbtk.SpriteOrientationOneOfAsSpriteOrientation(&osbtk.SpriteOrientationOneOf{
+	axis := osb.LEGACYAXIS_UNIT_X
+	orientation := osb.SpriteOrientationOneOfAsSpriteOrientation(&osb.SpriteOrientationOneOf{
 		Mode: "legacy",
 		Axis: &axis,
 	})

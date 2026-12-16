@@ -9,7 +9,7 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
 )
 
 const OSU = `osu file format v14
@@ -39,10 +39,10 @@ Sprite,Foreground,Centre,"sb/dot.png",320,240
 `
 
 // RGB is the shared example colour.
-var RGB = osbtk.Color4{R: 1, G: 0.5, B: 0.25, A: 1}
+var RGB = osb.Color4{R: 1, G: 0.5, B: 0.25, A: 1}
 
 // IdentityMatrix is the 4x4 identity matrix.
-var IdentityMatrix = osbtk.Matrix4{M: []float64{
+var IdentityMatrix = osb.Matrix4{M: []float64{
 	1, 0, 0, 0,
 	0, 1, 0, 0,
 	0, 0, 1, 0,
@@ -50,10 +50,10 @@ var IdentityMatrix = osbtk.Matrix4{M: []float64{
 }}
 
 // CameraContext returns the shared projected sprite context used by 3D helpers.
-func CameraContext() osbtk.ProjectionContext {
-	return osbtk.ProjectionContext{
+func CameraContext() osb.ProjectionContext {
+	return osb.ProjectionContext{
 		Wvp: IdentityMatrix,
-		Camera: osbtk.Camera3dState{
+		Camera: osb.Camera3dState{
 			ViewProjection:  IdentityMatrix,
 			AspectRatio:     1,
 			FocusDistance:   1,
@@ -66,9 +66,9 @@ func CameraContext() osbtk.ProjectionContext {
 			DofRange:        0,
 			DofMaxBlur:      0,
 		},
-		SpriteScale: osbtk.Vector2{X: 1, Y: 1},
-		WorldScale:  osbtk.Vector3{X: 1, Y: 1, Z: 1},
-		RotationXyz: osbtk.Vector3{X: 0, Y: 0, Z: 0},
+		SpriteScale: osb.Vector2{X: 1, Y: 1},
+		WorldScale:  osb.Vector3{X: 1, Y: 1, Z: 1},
+		RotationXyz: osb.Vector3{X: 0, Y: 0, Z: 0},
 		W:           1,
 	}
 }
@@ -98,8 +98,8 @@ func Call[T any](run func(T) (any, error), options T) any {
 }
 
 // Channel returns the shared 2D keyframe channel fixture.
-func Channel() osbtk.Channel2d {
-	var channel osbtk.Channel2d
+func Channel() osb.Channel2d {
+	var channel osb.Channel2d
 	if err := json.Unmarshal([]byte(`{"keys":[{"time":0,"value":[0,0]},{"time":1000,"value":[100,50]}]}`), &channel); err != nil {
 		panic(err)
 	}
@@ -107,8 +107,8 @@ func Channel() osbtk.Channel2d {
 }
 
 // ColorChannel returns the shared color keyframe channel fixture.
-func ColorChannel() osbtk.Channel2d {
-	var channel osbtk.Channel2d
+func ColorChannel() osb.Channel2d {
+	var channel osb.Channel2d
 	if err := json.Unmarshal([]byte(`{"keys":[{"time":0,"value":[1,0,0,1]},{"time":100,"value":[0,0,1,1]}]}`), &channel); err != nil {
 		panic(err)
 	}
@@ -116,8 +116,8 @@ func ColorChannel() osbtk.Channel2d {
 }
 
 // Timeline returns the shared timeline fixture.
-func Timeline() osbtk.TimelineTree {
-	var timeline osbtk.TimelineTree
+func Timeline() osb.TimelineTree {
+	var timeline osb.TimelineTree
 	if err := json.Unmarshal([]byte(`{"clips":[{"start":0,"channel":{"keys":[{"time":0,"value":[0]},{"time":100,"value":[1]}]}},{"start":200,"channel":{"keys":[{"time":0,"value":[0,0]},{"time":1000,"value":[100,50]}]}}]}`), &timeline); err != nil {
 		panic(err)
 	}
@@ -126,7 +126,7 @@ func Timeline() osbtk.TimelineTree {
 
 // CreateTempRoot creates a deterministic temporary directory for an example.
 func CreateTempRoot(name string) string {
-	root := filepath.Join(os.TempDir(), "osbtk-go-examples", name)
+	root := filepath.Join(os.TempDir(), "osb-go-examples", name)
 	if err := os.RemoveAll(root); err != nil {
 		panic(err)
 	}
@@ -190,25 +190,25 @@ func Print(value any) {
 }
 
 // ScalarCommandValue wraps a scalar command endpoint.
-func ScalarCommandValue(value float64) osbtk.CommandValue {
-	return osbtk.CommandValue{
-		BakedValueOneOf: &osbtk.BakedValueOneOf{Kind: "scalar", Value: value},
+func ScalarCommandValue(value float64) osb.CommandValue {
+	return osb.CommandValue{
+		BakedValueOneOf: &osb.BakedValueOneOf{Kind: "scalar", Value: value},
 	}
 }
 
 // VectorCommandValue wraps a 2D command endpoint.
-func VectorCommandValue(x, y float64) osbtk.CommandValue {
-	return osbtk.CommandValue{
-		BakedValueOneOf1: &osbtk.BakedValueOneOf1{
+func VectorCommandValue(x, y float64) osb.CommandValue {
+	return osb.CommandValue{
+		BakedValueOneOf1: &osb.BakedValueOneOf1{
 			Kind:  "vector2",
-			Value: osbtk.Vector2{X: x, Y: y},
+			Value: osb.Vector2{X: x, Y: y},
 		},
 	}
 }
 
 // ColorCommandValue wraps a colour command endpoint.
-func ColorCommandValue(color osbtk.Color4) osbtk.CommandValue {
-	return osbtk.CommandValue{
-		CommandValueOneOf: &osbtk.CommandValueOneOf{Kind: "color", Value: color},
+func ColorCommandValue(color osb.Color4) osb.CommandValue {
+	return osb.CommandValue{
+		CommandValueOneOf: &osb.CommandValueOneOf{Kind: "color", Value: color},
 	}
 }

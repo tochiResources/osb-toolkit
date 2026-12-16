@@ -1,0 +1,82 @@
+package runtime
+
+import (
+	"context"
+	osb "github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"net/http"
+)
+
+// camera3dBase is the stateless generated base client for Camera3d.
+type camera3dBase struct{}
+
+// api returns the generated Camera3d service bound to the shared stateless native bridge.
+func (c camera3dBase) api() *osb.Camera3dService {
+	return osb.StatelessAPI().Camera3dAPI
+}
+
+// Create: Create an empty 3D camera value of the requested kind.
+//
+// ctx: The request context.
+// options: Create an empty 3D camera value of the requested kind.
+//
+// returns: A new 3D camera value
+func (c camera3dBase) Create(ctx context.Context, options osbClient.Camera3dCreateOptions) (*osb.Camera3d, *http.Response, error) {
+	body := osb.NewCamera3dCreateRequest()
+	if options.Kind != nil {
+		body.SetKind(*options.Kind)
+	}
+	return c.api().Create(ctx).Camera3dCreateRequest(*body).Execute()
+}
+
+// LinearizeZ: Linearize a normalized device depth value through the camera's clip planes.
+//
+// ctx: The request context.
+// options: Linearize a normalized device depth value through the camera's clip planes.
+//
+// returns: The linearized depth
+func (c camera3dBase) LinearizeZ(ctx context.Context, options osbClient.Camera3dLinearizeZOptions) (float64, *http.Response, error) {
+	body := osb.NewCamera3dLinearizeZRequest(options.Camera, options.Z)
+	value, resp, err := c.api().LinearizeZ(ctx).Camera3dLinearizeZRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// OpacityAt: Evaluate the camera's near/far distance fade opacity at a depth.
+//
+// ctx: The request context.
+// options: Evaluate the camera's near/far distance fade opacity at a depth.
+//
+// returns: The distance fade opacity
+func (c camera3dBase) OpacityAt(ctx context.Context, options osbClient.Camera3dOpacityAtOptions) (float64, *http.Response, error) {
+	body := osb.NewCamera3dOpacityAtRequest(options.Camera, options.Distance)
+	value, resp, err := c.api().OpacityAt(ctx).Camera3dOpacityAtRequest(*body).Execute()
+	if err != nil {
+		return 0, resp, err
+	}
+	return value.Value, resp, nil
+}
+
+// StateAt: Sample a 3D camera's projection and view state at a time.
+//
+// ctx: The request context.
+// options: A request to sample a 3D camera.
+//
+// returns: The sampled 3D camera
+func (c camera3dBase) StateAt(ctx context.Context, options osbClient.Camera3dStateOptions) (*osb.Camera3dState, *http.Response, error) {
+	body := osb.NewCamera3dStateRequest(options.Camera, options.Time)
+	return c.api().StateAt(ctx).Camera3dStateRequest(*body).Execute()
+}
+
+// ToScreenSpace: Project a 3D point through the camera into screen-space x, y, depth and w.
+//
+// ctx: The request context.
+// options: Project a 3D point through the camera into screen-space x, y, depth and w.
+//
+// returns: The projected screen-space point `(x, y, depth, w)`
+func (c camera3dBase) ToScreenSpace(ctx context.Context, options osbClient.Camera3dToScreenSpaceOptions) (*osb.Vector4, *http.Response, error) {
+	body := osb.NewCamera3dToScreenSpaceRequest(options.Camera, options.Point, options.Transform)
+	return c.api().ToScreenSpace(ctx).Camera3dToScreenSpaceRequest(*body).Execute()
+}

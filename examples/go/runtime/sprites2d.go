@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/runtime"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -34,14 +34,14 @@ func main() {
 	_ = sb
 	sprite2d, _, err := client.Scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{
 		TexturePath: "sb/dot.png",
-		Origin:      shared.Ptr(osbtk.OSBORIGIN_CENTRE),
+		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE),
 	})
 	if err != nil {
 		panic(err)
 	}
 	triangle2d, _, err := client.Triangle2d.Create(ctx, options.Triangle2dCreateOptions{
 		TexturePath: "sb/tri.png",
-		Origin:      shared.Ptr(osbtk.OSBORIGIN_TOP_LEFT),
+		Origin:      shared.Ptr(osb.OSBORIGIN_TOP_LEFT),
 		BitmapSize:  []float64{100, 100},
 	})
 	if err != nil {
@@ -49,7 +49,7 @@ func main() {
 	}
 	line2d, _, err := client.Line2d.Create(ctx, options.Line2dCreateOptions{
 		TexturePath: "sb/line.png",
-		Origin:      shared.Ptr(osbtk.OSBORIGIN_CENTRE_LEFT),
+		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE_LEFT),
 		BitmapSize:  []float64{100, 100},
 	})
 	if err != nil {
@@ -57,7 +57,7 @@ func main() {
 	}
 	mesh2d, _, err := client.Mesh2d.Create(ctx, options.Mesh2dCreateOptions{
 		TexturePath: shared.Ptr("sb/mesh.png"),
-		Origin:      shared.Ptr(osbtk.OSBORIGIN_TOP_LEFT),
+		Origin:      shared.Ptr(osb.OSBORIGIN_TOP_LEFT),
 		BitmapSize:  []float64{100, 100},
 	})
 	if err != nil {
@@ -65,14 +65,14 @@ func main() {
 	}
 
 	node2d, _, err := client.Node2d.Create(ctx, options.Node2dCreateOptions{
-		Layer: shared.Ptr(osbtk.OSBLAYER_FOREGROUND),
+		Layer: shared.Ptr(osb.OSBLAYER_FOREGROUND),
 		Name:  shared.Ptr("root"),
 	})
 	if err != nil {
 		panic(err)
 	}
 	node2dWithChild, _, err := client.Node2d.AddChild(ctx, options.Node2dAddChildOptions{
-		Child: osbtk.Node2dAsNode2dChild(sprite2d),
+		Child: osb.Node2dAsNode2dChild(sprite2d),
 		Node:  *node2d,
 	})
 	if err != nil {
@@ -85,7 +85,7 @@ func main() {
 		panic(err)
 	}
 	object2dWithChild, _, err := client.Object2d.AddChild(ctx, options.Node2dAddChildOptions{
-		Child: osbtk.Node2dAsNode2dChild(sprite2d),
+		Child: osb.Node2dAsNode2dChild(sprite2d),
 		Node:  *node2d,
 	})
 	if err != nil {

@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/runtime"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -30,9 +30,9 @@ func main() {
 			Path:       "sb/frame.png",
 			Frames:     4,
 			FrameDelay: 50,
-			LoopType:   osbtk.OSBLOOPTYPE_LOOP_FOREVER,
-			Origin:     osbtk.OSBORIGIN_CENTRE,
-			Position:   osbtk.Vector2{X: 100, Y: 100},
+			LoopType:   osb.OSBLOOPTYPE_LOOP_FOREVER,
+			Origin:     osb.OSBORIGIN_CENTRE,
+			Position:   osb.Vector2{X: 100, Y: 100},
 		})
 		if err != nil {
 			panic(err)
@@ -73,7 +73,7 @@ func main() {
 		if _, err := sample.SetExclude(ctx, options.SampleExcludeOptions{Exclude: false}); err != nil {
 			panic(err)
 		}
-		var exportSettings osbtk.ExportSettings
+		var exportSettings osb.ExportSettings
 		exportSettings.SetNumberPrecision(2)
 		sampleLine, _, err := sample.WriteOsb(ctx, options.SampleWriteOsbOptions{ExportSettings: &exportSettings})
 		if err != nil {

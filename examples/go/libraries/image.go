@@ -11,9 +11,9 @@ import (
 	"context"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -30,16 +30,16 @@ func main() {
 	}
 
 	results := shared.Attempt("Image/ImageGen", func() (map[string]any, error) {
-		var shape osbtk.Shape
-		shape.SetKind(osbtk.SHAPEKIND_RECT)
-		shape.SetCenter(osbtk.Vector2{X: 16, Y: 16})
-		shape.SetSize(osbtk.Vector2{X: 16, Y: 16})
-		shape.SetFill(osbtk.RgbaColor{R: 255, G: 80, B: 40, A: 255})
-		rendered, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{Width: 32, Height: 32, Output: shapeOutput, Shapes: []osbtk.Shape{shape}, Background: &osbtk.RgbaColor{A: 0}, Supersample: shared.Ptr(int32(2))})
+		var shape osb.Shape
+		shape.SetKind(osb.SHAPEKIND_RECT)
+		shape.SetCenter(osb.Vector2{X: 16, Y: 16})
+		shape.SetSize(osb.Vector2{X: 16, Y: 16})
+		shape.SetFill(osb.RgbaColor{R: 255, G: 80, B: 40, A: 255})
+		rendered, _, err := client.ImageGen.RenderShapes(ctx, options.RenderShapesOptions{Width: 32, Height: 32, Output: shapeOutput, Shapes: []osb.Shape{shape}, Background: &osb.RgbaColor{A: 0}, Supersample: shared.Ptr(int32(2))})
 		if err != nil {
 			return nil, err
 		}
-		var imageOptions osbtk.ImageOptions
+		var imageOptions osb.ImageOptions
 		imageOptions.SetGrayscale(true)
 		processed, _, err := client.Image.Process(ctx, options.ImageProcessOptions{Path: shapeOutput, Output: processedPath, Options: imageOptions})
 		if err != nil {

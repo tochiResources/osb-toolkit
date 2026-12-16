@@ -15,9 +15,9 @@ import (
 	"path/filepath"
 	"strings"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -54,9 +54,9 @@ func main() {
 	}
 	timeline, _, err = client.TimelineContext.AssignMapset(ctx, options.TimelineContextAssignMapsetOptions{
 		Timeline: *timeline,
-		Mapset: osbtk.Mapset{
+		Mapset: osb.Mapset{
 			Name:     "pipeline-mapset",
-			Beatmaps: []osbtk.Beatmap{*easy, *hard},
+			Beatmaps: []osb.Beatmap{*easy, *hard},
 		},
 		Select: shared.Ptr(true),
 	})
@@ -84,7 +84,7 @@ func main() {
 
 	root, _, err := client.Scene2d.CreateNode(ctx, options.Scene2dCreateNodeOptions{
 		Name:  shared.Ptr("root"),
-		Layer: shared.Ptr(osbtk.OSBLAYER_FOREGROUND),
+		Layer: shared.Ptr(osb.OSBLAYER_FOREGROUND),
 	})
 	if err != nil {
 		panic(err)
@@ -92,21 +92,21 @@ func main() {
 	backdrop, _, err := client.Scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{
 		TexturePath: "sb/bg.png",
 		Name:        shared.Ptr("backdrop"),
-		Origin:      shared.Ptr(osbtk.OSBORIGIN_CENTRE),
+		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE),
 	})
 	if err != nil {
 		panic(err)
 	}
-	backdropTransform := osbtk.Transform2d{
-		Position: *osbtk.NewNullableChannel2d(&osbtk.Channel2d{Keys: []osbtk.Keyframe2d{
+	backdropTransform := osb.Transform2d{
+		Position: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.Keyframe2d{
 			{Time: 0, Value: []float64{427, 240}},
 			{Time: 1000, Value: []float64{427, 230}},
 		}}),
-		Scale: *osbtk.NewNullableChannel2d(&osbtk.Channel2d{Keys: []osbtk.Keyframe2d{
+		Scale: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.Keyframe2d{
 			{Time: 0, Value: []float64{1.05, 1.05}},
 			{Time: 1000, Value: []float64{1, 1}},
 		}}),
-		Opacity: *osbtk.NewNullableChannel2d(&osbtk.Channel2d{Keys: []osbtk.Keyframe2d{
+		Opacity: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.Keyframe2d{
 			{Time: 0, Value: []float64{1}},
 		}}),
 	}
@@ -115,34 +115,34 @@ func main() {
 	title, _, err := client.Scene2d.CreateSprite(ctx, options.Sprite2dCreateOptions{
 		TexturePath: "sb/title.png",
 		Name:        shared.Ptr("title"),
-		Origin:      shared.Ptr(osbtk.OSBORIGIN_CENTRE),
+		Origin:      shared.Ptr(osb.OSBORIGIN_CENTRE),
 	})
 	if err != nil {
 		panic(err)
 	}
-	title.SetTransform(osbtk.Transform2d{
-		Position: *osbtk.NewNullableChannel2d(&osbtk.Channel2d{Keys: []osbtk.Keyframe2d{
+	title.SetTransform(osb.Transform2d{
+		Position: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.Keyframe2d{
 			{Time: 0, Value: []float64{427, 220}},
 		}}),
-		Opacity: *osbtk.NewNullableChannel2d(&osbtk.Channel2d{Keys: []osbtk.Keyframe2d{
+		Opacity: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.Keyframe2d{
 			{Time: 0, Value: []float64{0}},
 			{Time: 500, Value: []float64{1}},
 		}}),
 	})
 
-	var sceneInput osbtk.Scene2d
+	var sceneInput osb.Scene2d
 	sceneInput.Root = root
 	scene, _, err := client.Scene2d.AddChildren(ctx, options.Scene2dAddChildrenOptions{
-		Children: []osbtk.Node2dChild{
-			osbtk.Node2dAsNode2dChild(backdrop),
-			osbtk.Node2dAsNode2dChild(title),
+		Children: []osb.Node2dChild{
+			osb.Node2dAsNode2dChild(backdrop),
+			osb.Node2dAsNode2dChild(title),
 		},
 		Scene: sceneInput,
 	})
 	if err != nil {
 		panic(err)
 	}
-	var timelineScene osbtk.Scene
+	var timelineScene osb.Scene
 	timelineScene.SetScene2d(*scene)
 	timeline, _, err = client.TimelineContext.AddScene(ctx, options.TimelineContextAddSceneOptions{
 		Timeline: *timeline,
@@ -163,7 +163,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	bakeOptions := osbtk.NewBakeOptions()
+	bakeOptions := osb.NewBakeOptions()
 	bakeOptions.SetStartTime(0)
 	bakeOptions.SetEndTime(1000)
 	storyboard, _, err := client.World.Generate(ctx, options.WorldGenerateOptions{
@@ -179,12 +179,12 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	exportSettings := osbtk.NewExportSettings()
+	exportSettings := osb.NewExportSettings()
 	exportSettings.SetUseFloatForTime(false)
 	exportSettings.SetNumberPrecision(3)
 	exported, _, err := client.Optimize.OptimizeStoryboard(ctx, options.OptimizeStoryboardOptions{
 		Storyboard:     *storyboard,
-		Options:        osbtk.OptimizeOptions{},
+		Options:        osb.OptimizeOptions{},
 		ExportSettings: exportSettings,
 	})
 	if err != nil {

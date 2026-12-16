@@ -158,7 +158,7 @@ describe('generated osbClient TS/C# documentation', () => {
   });
 
   it('documents every public osbClient Go client member and option', () => {
-    const roots = [join(bindings, 'go/osbtk/client'), join(bindings, 'go/osbtk/clientkit')];
+    const roots = [join(bindings, 'go/osb/client'), join(bindings, 'go/osb/clientkit')];
     const missing: string[] = [];
     for (const dir of roots) {
       for (const file of filesUnder(dir).filter(

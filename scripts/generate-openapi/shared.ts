@@ -19,7 +19,7 @@ export const targets = {
   csharp: join(root, 'bindings', 'csharp', 'tochiRes.osbTK', 'src', 'generated'),
   typescript: join(root, 'packages', 'sdk', 'src', 'lib'),
   python: join(root, 'bindings', 'python', 'osbtk'),
-  go: join(root, 'bindings', 'go', 'osbtk'),
+  go: join(root, 'bindings', 'go', 'osb'),
   java: join(root, 'bindings', 'java', 'src', 'main', 'java'),
   rust: join(root, 'crates', 'osb-sdk', 'src', 'models'),
 };

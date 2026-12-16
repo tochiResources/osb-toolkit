@@ -39,7 +39,7 @@ function goType(property: { name: string; property: any; required: boolean }): {
   let base: string;
   let container = false;
   if (inner.$ref) {
-    base = `osbtk.${refName(inner)!}`;
+    base = `osb.${refName(inner)!}`;
   } else if (types.includes('array')) {
     base = `[]${goType({ name: property.name, property: inner.items ?? {}, required: true }).type}`;
     container = true;
@@ -137,7 +137,7 @@ function emitGoOptions(dir: string, contract: Contract): void {
 type GeneratorOptions struct {
 \tGeneratorContextOptions
 \t// The client configuration used to execute generated API requests.
-\tConfiguration *osbtk.Configuration
+\tConfiguration *osb.Configuration
 }
 
 // NewGeneratorOptions returns generator options with the given storyboard resolution.
@@ -162,7 +162,7 @@ func DefaultStoryboardOptions() StoryboardOptions {
 \twidth, height := 640.0, 480.0
 \treturn StoryboardOptions{GeneratorContextOptions: GeneratorContextOptions{Width: &width, Height: &height}}
 }`;
-  const text = `package options\n\nimport (\n\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n${structs}\n\n${customStructs}\n`;
+  const text = `package options\n\nimport (\n\tosb "github.com/tochiResources/osb-toolkit/bindings/go/osb"\n)\n\n${structs}\n\n${customStructs}\n`;
   const outDir = join(dir, 'options');
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, 'options.go'), text, 'utf8');
@@ -190,7 +190,7 @@ function goRequest(tag: string, source: string, contract: Contract): string[] {
       ? goBinding(tag, property.name)
       : `options.${pascal(property.name)}`
   );
-  const lines = [`body := osbtk.New${source}(${args.join(', ')})`];
+  const lines = [`body := osb.New${source}(${args.join(', ')})`];
   for (const property of optional) {
     if (isBindingProperty(property.name, property.property)) {
       if (property.name === 'layerHandle' && tag !== 'Layer' && tag !== 'Group') continue;
@@ -242,17 +242,17 @@ function goResult(tag: string, name: string, op: Operation): string {
     case 'string':
       return 'string';
     case 'point':
-      return '*osbtk.Vector2';
+      return '*osb.Vector2';
     case 'unknown':
       return 'any';
     case 'numberArray':
       return '[]float64';
     case 'model':
-      return `*osbtk.${info.raw}`;
+      return `*osb.${info.raw}`;
     case 'modelArray':
-      return `[]osbtk.${info.raw}`;
+      return `[]osb.${info.raw}`;
     default:
-      return info.array ? `[]osbtk.${info.raw}` : `*osbtk.${info.raw}`;
+      return info.array ? `[]osb.${info.raw}` : `*osb.${info.raw}`;
   }
 }
 
@@ -276,7 +276,7 @@ function goZero(kind: ResultKind): string {
 function goTypedHelpers(): string {
   return `// helperValue calls one helper and returns its raw value.
 func (c *Helpers) helperValue(ctx context.Context, name string, input map[string]any) (any, error) {
-	body := osbtk.NewHelperRequest(name)
+	body := osb.NewHelperRequest(name)
 	body.SetInput(input)
 	value, _, err := c.api.Call(ctx).HelperRequest(*body).Execute()
 	if err != nil {
@@ -452,12 +452,12 @@ function goConstants(constants: TagConstant[], receiver: string): string {
         constant.description ?? `The ${constant.name} osu! storyboard convention value.`;
       const doc = goDoc(`${constant.name}: ${description}`);
       if (constant.kind === 'vector2') {
-        return `${doc}func (c ${receiver}) ${constant.name}() *osbtk.Vector2 {\n\tvalue := osbtk.Vector2{X: ${constant.value.x}, Y: ${constant.value.y}}\n\treturn &value\n}`;
+        return `${doc}func (c ${receiver}) ${constant.name}() *osb.Vector2 {\n\tvalue := osb.Vector2{X: ${constant.value.x}, Y: ${constant.value.y}}\n\treturn &value\n}`;
       }
       if (constant.kind === 'box2') {
         const min = constant.value.min;
         const max = constant.value.max;
-        return `${doc}func (c ${receiver}) ${constant.name}() *osbtk.Box2 {\n\tvalue := osbtk.Box2{Max: osbtk.Vector2{X: ${max.x}, Y: ${max.y}}, Min: osbtk.Vector2{X: ${min.x}, Y: ${min.y}}}\n\treturn &value\n}`;
+        return `${doc}func (c ${receiver}) ${constant.name}() *osb.Box2 {\n\tvalue := osb.Box2{Max: osb.Vector2{X: ${max.x}, Y: ${max.y}}, Min: osb.Vector2{X: ${min.x}, Y: ${min.y}}}\n\treturn &value\n}`;
       }
       return `${doc}func (c ${receiver}) ${constant.name}() float64 {\n\treturn ${constant.value}\n}`;
     })
@@ -500,7 +500,7 @@ function emitGo(contract: Contract): void {
           const apiExpr = isRuntime ? 'c.api' : 'c.api()';
           const call = `${apiExpr}.${name}(ctx).GeneratorObjectRequest(*body).Execute()`;
           const statements = [
-            'body := osbtk.NewGeneratorObjectRequest()',
+            'body := osb.NewGeneratorObjectRequest()',
             'switch value := lookup.(type) {',
             'case int:',
             '\tbody.SetIndex(int32(value))',
@@ -509,7 +509,7 @@ function emitGo(contract: Contract): void {
             'case string:',
             '\tbody.SetName(value)',
             'default:',
-            '\treturn nil, nil, fmt.Errorf("osbtk: object index or name is required")',
+            '\treturn nil, nil, fmt.Errorf("osb: object index or name is required")',
             '}',
           ];
           if (info.kind === 'groupClient') {
@@ -621,12 +621,12 @@ function emitGo(contract: Contract): void {
       })
       .join('\n\n');
     const baseFields = isLayer
-      ? `\tapi     *osbtk.${tag}Service\n\thandle  int32`
+      ? `\tapi     *osb.${tag}Service\n\thandle  int32`
       : isBound
         ? isSample
-          ? `\tapi    *osbtk.SampleService\n\tlayer  int32\n\tsample int32`
-          : `\tapi    *osbtk.${tag}Service\n\tlayer  int32\n\tsprite int32`
-        : `\tapi *osbtk.${tag}Service`;
+          ? `\tapi    *osb.SampleService\n\tlayer  int32\n\tsample int32`
+          : `\tapi    *osb.${tag}Service\n\tlayer  int32\n\tsprite int32`
+        : `\tapi *osb.${tag}Service`;
     const baseInit = isLayer
       ? `api: api, session: session, ownsSession: owns, handle: handle`
       : isBound
@@ -635,12 +635,12 @@ function emitGo(contract: Contract): void {
           : `api: api, session: session, ownsSession: owns, layer: layer, sprite: sprite`
         : `api: api, session: session, ownsSession: owns`;
     const baseCtorParams = isLayer
-      ? `api *osbtk.${tag}Service, session *osbtk.ClientSession, owns bool, handle int32`
+      ? `api *osb.${tag}Service, session *osb.ClientSession, owns bool, handle int32`
       : isBound
         ? isSample
-          ? `api *osbtk.SampleService, session *osbtk.ClientSession, owns bool, layer, sample int32`
-          : `api *osbtk.${tag}Service, session *osbtk.ClientSession, owns bool, layer, sprite int32`
-        : `api *osbtk.${tag}Service, session *osbtk.ClientSession, owns bool`;
+          ? `api *osb.SampleService, session *osb.ClientSession, owns bool, layer, sample int32`
+          : `api *osb.${tag}Service, session *osb.ClientSession, owns bool, layer, sprite int32`
+        : `api *osb.${tag}Service, session *osb.ClientSession, owns bool`;
     const accessors = isLayer
       ? `// Handle returns the bound ${tag === 'Group' ? 'group' : 'layer'} handle.\nfunc (c *${baseName}) Handle() int32 {\n\treturn c.handle\n}\n\n`
       : isBound && !isAnimation
@@ -658,16 +658,16 @@ function emitGo(contract: Contract): void {
       const baseImports = [
         ...(operations.length > 0 ? ['\t"context"', '\t"net/http"'] : []),
         ...(usesOptions
-          ? ['\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"']
+          ? ['\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"']
           : []),
-        '\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"',
+        '\tosb "github.com/tochiResources/osb-toolkit/bindings/go/osb"',
       ];
       const structBody = parentBase ? ` {\n\t${parentBase}\n}` : '{}';
-      baseText = `package ${section}\n\nimport (\n${baseImports.join('\n')}\n)\n\n// ${baseName} is the stateless generated base client for ${className}.\ntype ${baseName} struct${structBody}\n\n// api returns the generated ${apiTag} service bound to the shared stateless native bridge.\nfunc (c ${baseName}) api() *osbtk.${apiTag}Service {\n\treturn osbtk.StatelessAPI().${apiTag}API\n}${constantsText ? `\n\n${constantsText}` : ''}\n\n${methods}\n`;
+      baseText = `package ${section}\n\nimport (\n${baseImports.join('\n')}\n)\n\n// ${baseName} is the stateless generated base client for ${className}.\ntype ${baseName} struct${structBody}\n\n// api returns the generated ${apiTag} service bound to the shared stateless native bridge.\nfunc (c ${baseName}) api() *osb.${apiTag}Service {\n\treturn osb.StatelessAPI().${apiTag}API\n}${constantsText ? `\n\n${constantsText}` : ''}\n\n${methods}\n`;
     } else if (isAnimation) {
-      baseText = `package ${section}\n\nimport (\n\t"context"\n\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n' : ''}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n// ${baseName} is the abstract generated base client for ${className}.\ntype ${baseName} struct {\n\t*spriteBase\n\tapi *osbtk.AnimationService\n}\n\nfunc new${className}Base(api *osbtk.AnimationService, session *osbtk.ClientSession, owns bool, layer, sprite int32) *${baseName} {\n\treturn &${baseName}{spriteBase: newSpriteBase(session.API.SpriteAPI, session, owns, layer, sprite), api: api}\n}\n\n${methods}\n`;
+      baseText = `package ${section}\n\nimport (\n\t"context"\n\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"\n' : ''}\tosb "github.com/tochiResources/osb-toolkit/bindings/go/osb"\n)\n\n// ${baseName} is the abstract generated base client for ${className}.\ntype ${baseName} struct {\n\t*spriteBase\n\tapi *osb.AnimationService\n}\n\nfunc new${className}Base(api *osb.AnimationService, session *osb.ClientSession, owns bool, layer, sprite int32) *${baseName} {\n\treturn &${baseName}{spriteBase: newSpriteBase(session.API.SpriteAPI, session, owns, layer, sprite), api: api}\n}\n\n${methods}\n`;
     } else {
-      baseText = `package ${section}\n\nimport (\n\t"context"\n${tag === 'Generator' ? '\t"fmt"\n' : ''}\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n' : ''}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n// ${baseName} is the abstract generated base client for ${className}.\ntype ${baseName} struct {\n${baseFields}\n\tsession     *osbtk.ClientSession\n\townsSession bool\n\tclosed      bool\n}\n\nfunc new${className}Base(${baseCtorParams}) *${baseName} {\n\treturn &${baseName}{${baseInit}}\n}\n\n// Close releases this client's native bridge if it owns one.\nfunc (c *${baseName}) Close() {\n\tif c.closed {\n\t\treturn\n\t}\n\tc.closed = true\n\tif c.ownsSession && c.session != nil {\n\t\tc.session.Close()\n\t}\n}\n\n// Closed reports whether this client has been closed.\nfunc (c *${baseName}) Closed() bool {\n\tif c.closed {\n\t\treturn true\n\t}\n\treturn c.session != nil && c.session.Closed()\n}\n\n${tag === 'Generator' ? `// Sprite creates a Sprite client bound to a layer/sprite handle pair on this runtime.\nfunc (c *${baseName}) Sprite(layer, sprite int32) *Sprite {\n\treturn newSpriteFromSession(c.session, layer, sprite, false)\n}\n\n` : ''}${accessors}${methods}\n`;
+      baseText = `package ${section}\n\nimport (\n\t"context"\n${tag === 'Generator' ? '\t"fmt"\n' : ''}\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"\n' : ''}\tosb "github.com/tochiResources/osb-toolkit/bindings/go/osb"\n)\n\n// ${baseName} is the abstract generated base client for ${className}.\ntype ${baseName} struct {\n${baseFields}\n\tsession     *osb.ClientSession\n\townsSession bool\n\tclosed      bool\n}\n\nfunc new${className}Base(${baseCtorParams}) *${baseName} {\n\treturn &${baseName}{${baseInit}}\n}\n\n// Close releases this client's native bridge if it owns one.\nfunc (c *${baseName}) Close() {\n\tif c.closed {\n\t\treturn\n\t}\n\tc.closed = true\n\tif c.ownsSession && c.session != nil {\n\t\tc.session.Close()\n\t}\n}\n\n// Closed reports whether this client has been closed.\nfunc (c *${baseName}) Closed() bool {\n\tif c.closed {\n\t\treturn true\n\t}\n\treturn c.session != nil && c.session.Closed()\n}\n\n${tag === 'Generator' ? `// Sprite creates a Sprite client bound to a layer/sprite handle pair on this runtime.\nfunc (c *${baseName}) Sprite(layer, sprite int32) *Sprite {\n\treturn newSpriteFromSession(c.session, layer, sprite, false)\n}\n\n` : ''}${accessors}${methods}\n`;
     }
     writeFileSync(join(outDir, `base_${snake(className)}.go`), baseText, 'utf8');
 
@@ -694,7 +694,7 @@ function emitGo(contract: Contract): void {
           : `session.API.${tag}API, session, owns, layer, sprite`
         : `session.API.${tag}API, session, owns`;
     const internalCtor = isRuntime
-      ? `func new${className}FromSession(session *osbtk.ClientSession, ${fromSessionArgs}) *${className} {\n\treturn &${className}{${baseName}: new${className}Base(${baseArgs})}\n}\n`
+      ? `func new${className}FromSession(session *osb.ClientSession, ${fromSessionArgs}) *${className} {\n\treturn &${className}{${baseName}: new${className}Base(${baseArgs})}\n}\n`
       : '';
     let publicCtors = '';
     if (tag === 'Generator') {
@@ -724,7 +724,7 @@ func New${className}(optionsOrWidth any, height ...float64) (*${className}, erro
 \t\t}
 \tcase nil:
 \tdefault:
-\t\treturn nil, fmt.Errorf("osbtk: unsupported Generator options %T", optionsOrWidth)
+\t\treturn nil, fmt.Errorf("osb: unsupported Generator options %T", optionsOrWidth)
 \t}
 \twidth, heightValue := 640.0, 480.0
 \tif options.Width != nil {
@@ -737,8 +737,8 @@ func New${className}(optionsOrWidth any, height ...float64) (*${className}, erro
 \tif options.Filesystem != nil {
 \t\tfilesystem = *options.Filesystem
 \t}
-\tosbtk.SetFilesystemContext(filesystem)
-\tsession, err := osbtk.NewRuntimeSession(options.Configuration, width, heightValue)
+\tosb.SetFilesystemContext(filesystem)
+\tsession, err := osb.NewRuntimeSession(options.Configuration, width, heightValue)
 \tif err != nil {
 \t\treturn nil, err
 \t}
@@ -746,20 +746,20 @@ func New${className}(optionsOrWidth any, height ...float64) (*${className}, erro
 }
 
 // New${className}WithSession creates a ${className} client sharing an existing bridge session.
-func New${className}WithSession(session *osbtk.ClientSession, owns bool) *${className} {
+func New${className}WithSession(session *osb.ClientSession, owns bool) *${className} {
 \treturn new${className}FromSession(session, owns)
 }
 `;
     }
     const publicImports = !isRuntime
       ? tag === 'Helpers'
-        ? '\nimport (\n\t"context"\n\t"fmt"\n\n\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n'
+        ? '\nimport (\n\t"context"\n\t"fmt"\n\n\tosb "github.com/tochiResources/osb-toolkit/bindings/go/osb"\n)\n'
         : ''
       : tag === 'Generator'
-        ? '\nimport (\n\t"fmt"\n\n\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n\tosbClientOptions "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n)\n'
+        ? '\nimport (\n\t"fmt"\n\n\tosb "github.com/tochiResources/osb-toolkit/bindings/go/osb"\n\tosbClientOptions "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"\n)\n'
         : tag === 'Helpers'
-          ? '\nimport (\n\t"context"\n\t"fmt"\n\n\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n'
-          : '\nimport (\n\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n';
+          ? '\nimport (\n\t"context"\n\t"fmt"\n\n\tosb "github.com/tochiResources/osb-toolkit/bindings/go/osb"\n)\n'
+          : '\nimport (\n\tosb "github.com/tochiResources/osb-toolkit/bindings/go/osb"\n)\n';
     const extraMethods =
       tag === 'Helpers' ? `\n\n${goTypedHelpers().replace(/c\.api\./g, 'c.api().')}` : '';
     const publicText = `package ${section}\n${publicImports}\n${publicStruct}\n${internalCtor}${publicCtors}// Is${className} reports whether \`value\` is a \`*${className}\` client.\nfunc Is${className}(value any) bool {\n\t_, ok := value.(*${className})\n\treturn ok\n}${extraMethods}\n`;
@@ -830,7 +830,7 @@ function emitGoClientkit(contract: Contract): void {
 
   const fields: string[] = [
     '\t// API is the low-level stateless bridge client.',
-    '\tAPI *osbtk.ClientAPI',
+    '\tAPI *osb.ClientAPI',
     '',
   ];
   if (coreTags.length > 0) {
@@ -864,21 +864,21 @@ function emitGoClientkit(contract: Contract): void {
   const importLines = [
     '\t"errors"',
     '',
-    '\t"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"',
+    '\t"github.com/tochiResources/osb-toolkit/bindings/go/osb"',
     ...(coreTags.length > 0
-      ? ['\tcore "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/core"']
+      ? ['\tcore "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/core"']
       : []),
     ...(libraries.length > 0
-      ? ['\tlibraries "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/libraries"']
+      ? ['\tlibraries "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/libraries"']
       : []),
-    '\tosbClientOptions "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"',
-    '\tosbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"',
+    '\tosbClientOptions "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"',
+    '\tosbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/runtime"',
   ];
 
   const text = `// Code generated by scripts/generate-openapi/osb_client/go.ts; DO NOT EDIT.
 
 // Package clientkit composes the generated OsbClient clients over the native
-// bridge. The root osbtk package cannot import its own client subpackages (they
+// bridge. The root osb package cannot import its own client subpackages (they
 // import the generated models from the root), so this subpackage is the
 // composed OsbClient surface: one Client for the stateless libraries and a
 // scoped CreateStoryboard helper around the generated runtime Generator.
@@ -895,7 +895,7 @@ ${fields.join('\n')}
 
 // New builds the stateless client over the native bridge.
 func New() (*Client, error) {
-	session := osbtk.NewStatelessSession(nil)
+	session := osb.NewStatelessSession(nil)
 	return &Client{
 ${inits.join('\n')}
 	}, nil
@@ -903,7 +903,7 @@ ${inits.join('\n')}
 
 // Disposable is implemented by SDK objects that own native resources and can
 // release them with Close.
-type Disposable = osbtk.Disposable
+type Disposable = osb.Disposable
 
 // StoryboardOptions holds the global options for the runtime initialized by
 // CreateStoryboard. Zero values use the defaults (640x480, Dispose true).
@@ -933,7 +933,7 @@ func CreateStoryboardWithSize(width, height float64, callback func(*osbClientRun
 // including when callback returns an error or panics.
 func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*osbClientRuntime.Generator) error) error {
 	if callback == nil {
-		return errors.New("osbtk: createStoryboard requires a callback")
+		return errors.New("osb: createStoryboard requires a callback")
 	}
 	instance, err := osbClientRuntime.NewGenerator(osbClientOptions.GeneratorOptions{
 		GeneratorContextOptions: options.GeneratorContextOptions,

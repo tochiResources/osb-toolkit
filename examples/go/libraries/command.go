@@ -10,9 +10,9 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -23,22 +23,22 @@ func main() {
 		panic(err)
 	}
 
-	fade := func(startTime, endTime, start, end float64) osbtk.StoryboardCommand {
-		return osbtk.StoryboardCommand{
-			Kind:      osbtk.STORYBOARDCOMMANDKIND_FADE,
+	fade := func(startTime, endTime, start, end float64) osb.StoryboardCommand {
+		return osb.StoryboardCommand{
+			Kind:      osb.STORYBOARDCOMMANDKIND_FADE,
 			StartTime: startTime,
 			EndTime:   endTime,
-			Easing:    osbtk.EASING_NONE,
+			Easing:    osb.EASING_NONE,
 			Start:     shared.ScalarCommandValue(start),
 			End:       shared.ScalarCommandValue(end),
 		}
 	}
-	commands := []osbtk.StoryboardCommand{
+	commands := []osb.StoryboardCommand{
 		fade(0, 100, 0, 1),
 		fade(200, 300, 1, 0),
 	}
-	kind := osbtk.STORYBOARDCOMMANDKIND_FADE
-	easing := osbtk.EASING_OUT_QUAD
+	kind := osb.STORYBOARDCOMMANDKIND_FADE
+	easing := osb.EASING_OUT_QUAD
 
 	results := map[string]any{
 		"align": shared.Call(func(o options.CommandAlignCommandsOptions) (any, error) {

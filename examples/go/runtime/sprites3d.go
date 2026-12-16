@@ -10,10 +10,10 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/runtime"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -71,13 +71,13 @@ func main() {
 
 	node3d, _, err := client.Node3d.Create(ctx, options.Node3dCreateOptions{
 		Name:  shared.Ptr("root3d"),
-		Layer: shared.Ptr(osbtk.OSBLAYER_FOREGROUND),
+		Layer: shared.Ptr(osb.OSBLAYER_FOREGROUND),
 	})
 	if err != nil {
 		panic(err)
 	}
 	node3dWithChild, _, err := client.Node3d.AddChild(ctx, options.Node3dAddChildOptions{
-		Child: osbtk.Node3dAsNode3dChild(sprite3d),
+		Child: osb.Node3dAsNode3dChild(sprite3d),
 		Node:  *node3d,
 	})
 	if err != nil {
@@ -90,7 +90,7 @@ func main() {
 		panic(err)
 	}
 	object3dWithChild, _, err := client.Object3d.AddChild(ctx, options.Node3dAddChildOptions{
-		Child: osbtk.Node3dAsNode3dChild(sprite3d),
+		Child: osb.Node3dAsNode3dChild(sprite3d),
 		Node:  *node3d,
 	})
 	if err != nil {
@@ -116,7 +116,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	parsedStl := shared.Attempt("Object3d.parseStl", func() (*osbtk.Node3d, error) {
+	parsedStl := shared.Attempt("Object3d.parseStl", func() (*osb.Node3d, error) {
 		value, _, err := client.Object3d.ParseStl(ctx, options.ParseBytesOptions{Bytes: []int32{0}})
 		return value, err
 	})
@@ -125,7 +125,7 @@ func main() {
 	for i := 0; i < len(gltfJSON); i++ {
 		bytes[i] = int32(gltfJSON[i])
 	}
-	parsedGltf := shared.Attempt("Object3d.parseGltf", func() (*osbtk.Node3d, error) {
+	parsedGltf := shared.Attempt("Object3d.parseGltf", func() (*osb.Node3d, error) {
 		value, _, err := client.Object3d.ParseGltf(ctx, options.ParseBytesOptions{Bytes: bytes})
 		return value, err
 	})

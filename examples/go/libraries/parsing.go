@@ -12,9 +12,9 @@ import (
 	"os"
 	"path/filepath"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -40,7 +40,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	parsedFile := shared.Attempt("Parsing.parseOsuFile", func() (*osbtk.Beatmap, error) {
+	parsedFile := shared.Attempt("Parsing.parseOsuFile", func() (*osb.Beatmap, error) {
 		value, _, err := client.Parsing.ParseOsuFile(ctx, options.PathOptions{Path: osuPath})
 		return value, err
 	})
@@ -48,7 +48,7 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	simplified, _, err := client.Parsing.Simplify(ctx, options.SimplifyOptions{Points: []osbtk.Vector2{
+	simplified, _, err := client.Parsing.Simplify(ctx, options.SimplifyOptions{Points: []osb.Vector2{
 		{X: 0, Y: 0},
 		{X: 1, Y: 0.05},
 		{X: 2, Y: 0},
@@ -60,11 +60,11 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	exportArchive := shared.Attempt("Parsing.exportOsz", func() (*osbtk.OszManifest, error) {
+	exportArchive := shared.Attempt("Parsing.exportOsz", func() (*osb.OszManifest, error) {
 		value, _, err := client.Parsing.ExportOsz(ctx, options.OszExportOptions{Output: oszPath, Files: []string{osuPath}})
 		return value, err
 	})
-	importArchive := shared.Attempt("Parsing.importOsz", func() (*osbtk.OszManifest, error) {
+	importArchive := shared.Attempt("Parsing.importOsz", func() (*osb.OszManifest, error) {
 		value, _, err := client.Parsing.ImportOsz(ctx, options.OszImportOptions{Path: oszPath, OutputDir: oszDir})
 		return value, err
 	})

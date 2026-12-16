@@ -10,9 +10,9 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -23,9 +23,9 @@ func main() {
 		panic(err)
 	}
 
-	atlas := osbtk.GlyphAtlas{
+	atlas := osb.GlyphAtlas{
 		LineHeight: shared.Ptr(16.0),
-		Glyphs: map[string]osbtk.Glyph{
+		Glyphs: map[string]osb.Glyph{
 			"A": {
 				Sprite:  "sb/a.png",
 				Advance: shared.Ptr(12.0),

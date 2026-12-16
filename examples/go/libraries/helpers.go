@@ -10,9 +10,9 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -24,15 +24,15 @@ func main() {
 	}
 
 	channel := shared.Channel()
-	commands := []osbtk.StoryboardCommand{{
-		Kind:      osbtk.STORYBOARDCOMMANDKIND_FADE,
+	commands := []osb.StoryboardCommand{{
+		Kind:      osb.STORYBOARDCOMMANDKIND_FADE,
 		StartTime: 0,
 		EndTime:   100,
-		Easing:    osbtk.EASING_NONE,
+		Easing:    osb.EASING_NONE,
 		Start:     shared.ScalarCommandValue(0),
 		End:       shared.ScalarCommandValue(1),
 	}}
-	timeline := osbtk.TimelineTree{}
+	timeline := osb.TimelineTree{}
 
 	call := func(name string, input map[string]any) any {
 		value, _, err := client.Helpers.Call(ctx, options.HelperOptions{Name: name, Input: input})
@@ -57,7 +57,7 @@ func main() {
 	}
 
 	stretchInput := map[string]any{
-		"easing": osbtk.EASING_IN_QUAD, "t": 50.0, "from": 0.0, "to": 100.0,
+		"easing": osb.EASING_IN_QUAD, "t": 50.0, "from": 0.0, "to": 100.0,
 	}
 	helperResults := map[string]any{
 		"call":         call("easing.stretchEasing", stretchInput),
@@ -65,7 +65,7 @@ func main() {
 		"commandCall":  commandsResult("command.shiftCommands", map[string]any{"commands": commands, "delta": 50.0}),
 		"colorCall":    call("color.lighten", map[string]any{"color": shared.RGB, "amount": 0.2}),
 		"originCall": call("origin.resolveAnchor", map[string]any{
-			"origin": osbtk.OSBORIGIN_CENTRE,
+			"origin": osb.OSBORIGIN_CENTRE,
 			"anchor": map[string]any{"x": 10.0, "y": -5.0},
 			"width":  100.0,
 			"height": 100.0,
@@ -78,22 +78,22 @@ func main() {
 		"scene3dCall": call("scene3d.orbit", map[string]any{"radius": 10.0, "count": 5}),
 	}
 
-	typedAmplify, err := osbtk.Helpers.AmplifyEasing(osbtk.EASING_IN_QUAD, 50, 0)
+	typedAmplify, err := osb.Helpers.AmplifyEasing(osb.EASING_IN_QUAD, 50, 0)
 	if err != nil {
 		panic(err)
 	}
-	typedLighten, err := osbtk.Helpers.Lighten(shared.RGB, 0.2)
+	typedLighten, err := osb.Helpers.Lighten(shared.RGB, 0.2)
 	if err != nil {
 		panic(err)
 	}
-	typedDuration, err := osbtk.Helpers.TimelineDuration(timeline)
+	typedDuration, err := osb.Helpers.TimelineDuration(timeline)
 	if err != nil {
 		panic(err)
 	}
 
 	helperService := map[string]any{
 		"call": call("easing.stretchEasing", map[string]any{
-			"easing": osbtk.EASING_IN_QUAD, "t": 50.0, "from": 0.0, "to": 100.0,
+			"easing": osb.EASING_IN_QUAD, "t": 50.0, "from": 0.0, "to": 100.0,
 		}),
 		"commands":  commandsResult("command.shiftCommands", map[string]any{"commands": commands, "delta": 50.0}),
 		"keyframes": keyframes("keyframe.scaleKeyframes", map[string]any{"channel": channel, "factor": 2.0}),

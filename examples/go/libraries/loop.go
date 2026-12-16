@@ -10,9 +10,9 @@ package main
 import (
 	"context"
 
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
-	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb"
+	options "github.com/tochiResources/osb-toolkit/bindings/go/osb/client/options"
+	"github.com/tochiResources/osb-toolkit/bindings/go/osb/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -23,7 +23,7 @@ func main() {
 		panic(err)
 	}
 
-	loop, _, err := client.Loop.Detect(ctx, options.LoopDetectOptions{Samples: []osbtk.LoopSample{
+	loop, _, err := client.Loop.Detect(ctx, options.LoopDetectOptions{Samples: []osb.LoopSample{
 		{Time: 0, Value: 0},
 		{Time: 10, Value: 0.5},
 		{Time: 20, Value: 0},

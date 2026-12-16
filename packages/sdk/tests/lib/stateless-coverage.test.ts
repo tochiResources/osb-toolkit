@@ -147,7 +147,7 @@ const languages: Record<string, LanguageAudit> = {
       ),
   },
   go: {
-    file: tag => read(`bindings/go/osbtk/client/${sectionOf(tag)}/base_${snakeCase(tag)}.go`),
+    file: tag => read(`bindings/go/osb/client/${sectionOf(tag)}/base_${snakeCase(tag)}.go`),
     method: name => new RegExp(`func\\s+\\([^)]*\\)\\s+${pascal(name)}\\s*\\(`),
   },
   cpp: {
@@ -190,7 +190,7 @@ describe('stateless client coverage', () => {
     const tsFactory = ts.slice(ts.indexOf('export function createClient'));
     const py = read('bindings/python/osbtk/__init__.py');
     const pyClient = py.slice(py.indexOf('class _Client:'), py.indexOf('client = _Client()'));
-    const go = read('bindings/go/osbtk/clientkit/clientkit.go');
+    const go = read('bindings/go/osb/clientkit/clientkit.go');
     const goClient = go.slice(go.indexOf('type Client struct {'), go.indexOf('// New builds'));
     const rust = read('crates/osb-sdk/src/osb_client.rs');
     const rustClient = rust.slice(rust.indexOf('pub struct Client {'));
