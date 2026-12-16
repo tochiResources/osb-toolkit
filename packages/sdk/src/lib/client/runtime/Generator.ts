@@ -31,7 +31,7 @@ export class Generator extends GeneratorBase implements Disposable {
                 : (optionsOrWidth ?? {});
         const width = options.width ?? 640;
         const heightValue = options.height ?? 480;
-        const resolved = resolveRuntimeConfiguration(options.configuration ?? undefined, width, heightValue);
+        const resolved = resolveRuntimeConfiguration(options.configuration ?? undefined, width, heightValue, options.filesystem);
         super(resolved.configuration, new GeneratorAPI(resolved.configuration));
         registerClientLifecycle(this, resolved.dispose);
     }

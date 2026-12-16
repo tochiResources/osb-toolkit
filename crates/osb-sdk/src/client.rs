@@ -471,8 +471,23 @@ impl Client {
 }
 
 /// Runs a stateless JSON request against the native bridge.
-pub(crate) fn call<T: DeserializeOwned>(request: Value) -> Result<T, Error> {
+pub(crate) fn call<T: DeserializeOwned>(mut request: Value) -> Result<T, Error> {
+    if let Some(object) = request.as_object_mut() {
+        object.insert(
+            "filesystem".to_string(),
+            json!(osb_core::io::filesystem().as_str()),
+        );
+    }
     parse(&osb_native::exec(&request.to_string()))
+}
+
+/// Selects the filesystem context from a generated context option.
+pub(crate) fn set_filesystem(filesystem: Option<&str>) {
+    osb_core::io::set_filesystem(
+        filesystem
+            .and_then(osb_core::io::FilesystemContext::from_name)
+            .unwrap_or_default(),
+    );
 }
 
 /// Parses a bridge response, mapping the error envelope to [`Error::Bridge`].

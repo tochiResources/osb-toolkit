@@ -2271,6 +2271,11 @@ public class GeneratorContextOptions
     public string BaseName { get; set; }
 
     /// <summary>
+    /// The filesystem context (`native` or `memory`; default `native`).
+    /// </summary>
+    public string Filesystem { get; set; }
+
+    /// <summary>
     /// The storyboard height in pixels (default `480`).
     /// </summary>
     public double? Height { get; set; }

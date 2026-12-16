@@ -1756,6 +1756,8 @@ struct StoryboardOptions {
     /// Whether to destroy the runtime after the callback completes (default
     /// `true`). Set to `false` to keep the runtime alive for the caller.
     bool dispose = true;
+    /// The filesystem context (`native` or `memory`; default `native`).
+    std::string filesystem = "native";
 };
 
 /// Creates a runtime with `options`, runs `callback` with it and destroys the
@@ -1764,6 +1766,7 @@ struct StoryboardOptions {
 template <typename Callback>
 auto create_storyboard(const Library& library, const StoryboardOptions& options, Callback&& callback)
     -> decltype(callback(std::declval<Runtime&>())) {
+    filesystem_context() = options.filesystem.empty() ? "native" : options.filesystem;
     detail::StoryboardRuntimeGuard guard{
         new Runtime(library, options.width, options.height),
         options.dispose,

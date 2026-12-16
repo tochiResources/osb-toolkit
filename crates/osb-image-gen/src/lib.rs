@@ -25,7 +25,9 @@ fn save_image(image: &DynamicImage, output: &str) -> Result<(), String> {
     image
         .write_to(&mut std::io::Cursor::new(&mut bytes), format)
         .map_err(|error| error.to_string())?;
-    osb_core::io::write(output, bytes).map_err(|error| error.to_string())
+    osb_core::io::write(output, bytes)
+        .map(|_| ())
+        .map_err(|error| error.to_string())
 }
 
 /// Renders the requested shapes and writes the image to `output`.

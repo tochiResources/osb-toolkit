@@ -1,6 +1,10 @@
 import type { Configuration } from '../lib';
 import { GeneratorAPI } from '../lib/api/GeneratorAPI';
-import { registerClientLifecycle, resolveRuntimeConfiguration } from '../lib/bridge';
+import {
+  registerClientLifecycle,
+  resolveFilesystem,
+  resolveRuntimeConfiguration,
+} from '../lib/bridge';
 import { Generator as GeneratorBase } from '../lib/client/base/runtime/Generator';
 import type { GeneratorOptions, StoryboardOptions } from '../lib/client/options';
 import { Audio, AudioImpl } from '../lib/client/runtime/Audio';
@@ -35,6 +39,7 @@ async function createScopedStoryboard<T>(
   }
   const options: StoryboardOptions =
     typeof optionsOrCallback === 'function' ? {} : (optionsOrCallback ?? {});
+  resolveFilesystem(options.filesystem);
   const generator = new Generator(generatorOptions(options, configuration));
   try {
     return await callback(generator);
@@ -96,7 +101,8 @@ export abstract class EffectGenerator extends GeneratorBase {
     const resolved = resolveRuntimeConfiguration(
       options.configuration ?? undefined,
       width,
-      heightValue
+      heightValue,
+      options.filesystem
     );
     super(resolved.configuration, new GeneratorAPI(resolved.configuration));
     registerClientLifecycle(this, resolved.dispose);

@@ -1569,9 +1569,9 @@ func (r IOAPIWriteRequest) Execute() (*IoWriteResult, *http.Response, error) {
 }
 
 /*
-Write Write bytes to a file and return the written content and resolved path.
+Write Write bytes to a file and return whether the content was written, the written content and resolved path.
 
-Write bytes to a file and return the written content and resolved path.
+Write bytes to a file and return whether the content was written, the written content and resolved path.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return IOAPIWriteRequest
@@ -1680,9 +1680,9 @@ func (r IOAPIWriteStringRequest) Execute() (*IoWriteTextResult, *http.Response, 
 }
 
 /*
-WriteString Write a UTF-8 string to a file and return the written content and resolved path.
+WriteString Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
 
-Write a UTF-8 string to a file and return the written content and resolved path.
+Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return IOAPIWriteStringRequest

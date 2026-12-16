@@ -70,6 +70,7 @@ public static partial class osb
             {
                 Width = options.Width,
                 Height = options.Height,
+                Filesystem = options.Filesystem,
             });
             try
             {
@@ -97,6 +98,7 @@ public static partial class osb
             {
                 Width = options.Width,
                 Height = options.Height,
+                Filesystem = options.Filesystem,
             });
             try
             {

@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// IoWriteTextResult : The result of writing text: the written content and resolved path.
+/// IoWriteTextResult : The result of writing text: whether the content was persisted, the resolved path and the text that was written.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct IoWriteTextResult {
     /// The text that was written.
@@ -20,11 +20,18 @@ pub struct IoWriteTextResult {
     /// The resolved file path; in a browser this is reduced to its base name.
     #[serde(rename = "filepath")]
     pub filepath: String,
+    /// Whether the content was persisted to a native filesystem (`false` in a memory filesystem context).
+    #[serde(rename = "written")]
+    pub written: bool,
 }
 
 impl IoWriteTextResult {
-    /// The result of writing text: the written content and resolved path.
-    pub fn new(content: String, filepath: String) -> IoWriteTextResult {
-        IoWriteTextResult { content, filepath }
+    /// The result of writing text: whether the content was persisted, the resolved path and the text that was written.
+    pub fn new(content: String, filepath: String, written: bool) -> IoWriteTextResult {
+        IoWriteTextResult {
+            content,
+            filepath,
+            written,
+        }
     }
 }

@@ -1,11 +1,19 @@
 export type { Disposable, Json, StatelessRequest } from './runtime.js';
 
+/**
+ * The resolved WASM filesystem context: an explicit Node or browser host, or
+ * automatic detection of the current runtime.
+ */
+export type IOContext = 'node' | 'browser' | 'auto';
+
 /** The result of writing raw bytes to a file. */
 export interface BytesWriteResult {
   /** The bytes that were written. */
   content: Uint8Array;
   /** The resolved path; reduced to the base name in a browser host. */
   filepath: string;
+  /** Whether the bytes were persisted to the native filesystem. */
+  written: boolean;
 }
 
 /** The result of writing UTF-8 text to a file. */
@@ -14,6 +22,8 @@ export interface TextWriteResult {
   content: string;
   /** The resolved path; reduced to the base name in a browser host. */
   filepath: string;
+  /** Whether the text was persisted to the native filesystem. */
+  written: boolean;
 }
 
 /**

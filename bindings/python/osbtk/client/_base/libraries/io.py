@@ -482,36 +482,36 @@ class IO:
     @overload
     @classmethod
     def write(cls, content: List[int], path: str) -> IoWriteResult:
-        """Write bytes to a file and return the written content and resolved path.
+        """Write bytes to a file and return whether the content was written, the written content and resolved path.
 
         Args:
             content: The bytes to write.
             path: The destination file path.
 
         Returns:
-            The written bytes and resolved file path
+            The written bytes, resolved file path and persisted flag
         """
         ...
 
     @overload
     @classmethod
     def write(cls, options: IoWriteOptions) -> IoWriteResult:
-        """Write bytes to a file and return the written content and resolved path.
+        """Write bytes to a file and return whether the content was written, the written content and resolved path.
 
         Args:
             options: A request to write raw bytes to a file.
 
         Returns:
-            The written bytes and resolved file path
+            The written bytes, resolved file path and persisted flag
         """
         ...
 
     @classmethod
     def write(cls, *args: object, **kwargs: object) -> IoWriteResult:
-        """Write bytes to a file and return the written content and resolved path.
+        """Write bytes to a file and return whether the content was written, the written content and resolved path.
 
         Returns:
-            The written bytes and resolved file path
+            The written bytes, resolved file path and persisted flag
         """
         options = args[0] if args and isinstance(args[0], IoWriteOptions) else IoWriteOptions(*args, **kwargs)
         return cls._api().write(IoWriteRequest(**to_kwargs(options)))
@@ -519,36 +519,36 @@ class IO:
     @overload
     @classmethod
     def write_string(cls, content: str, path: str) -> IoWriteTextResult:
-        """Write a UTF-8 string to a file and return the written content and resolved path.
+        """Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
 
         Args:
             content: The UTF-8 text to write.
             path: The destination file path.
 
         Returns:
-            The written text and resolved file path
+            The written text, resolved file path and persisted flag
         """
         ...
 
     @overload
     @classmethod
     def write_string(cls, options: IoWriteTextOptions) -> IoWriteTextResult:
-        """Write a UTF-8 string to a file and return the written content and resolved path.
+        """Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
 
         Args:
             options: A request to write UTF-8 text to a file.
 
         Returns:
-            The written text and resolved file path
+            The written text, resolved file path and persisted flag
         """
         ...
 
     @classmethod
     def write_string(cls, *args: object, **kwargs: object) -> IoWriteTextResult:
-        """Write a UTF-8 string to a file and return the written content and resolved path.
+        """Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
 
         Returns:
-            The written text and resolved file path
+            The written text, resolved file path and persisted flag
         """
         options = args[0] if args and isinstance(args[0], IoWriteTextOptions) else IoWriteTextOptions(*args, **kwargs)
         return cls._api().write_string(IoWriteTextRequest(**to_kwargs(options)))

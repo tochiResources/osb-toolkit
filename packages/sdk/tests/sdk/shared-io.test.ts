@@ -7,7 +7,17 @@ import { describe, expect, it } from 'vitest';
 import { BrowserIO, installBrowserIOHost } from '@tochii/osb-toolkit-native/browser';
 import { installNodeIOHost } from '@tochii/osb-toolkit-native/node';
 
-import { Generator, Image, ImageGen, Media, Parsing, ShapeKind, client } from '../../src/index';
+import {
+  Generator,
+  Image,
+  ImageGen,
+  Media,
+  Parsing,
+  ShapeKind,
+  client,
+  createStoryboard,
+} from '../../src/index';
+import { resolveFilesystem, resolveIO } from '../../src/lib/bridge';
 
 const OSU =
   'osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n' +
@@ -118,8 +128,31 @@ describe('shared global host IO', () => {
     }
   });
 
+  it('honours the memory filesystem option and reports written flags', async () => {
+    const root = mkdtempSync(join(tmpdir(), 'osbtk-shared-io-memory-'));
+    const path = join(root, 'memory.txt').replaceAll('\\', '/');
+    try {
+      await createStoryboard({ filesystem: 'memory' }, async () => {
+        const written = await client.io.writeString({ path, content: 'memory' });
+        expect(written.written).toBe(false);
+        expect(written.content).toBe('memory');
+        expect(await client.io.exists({ path })).toBe(true);
+        expect(await client.io.readString({ path })).toBe('memory');
+        expect(existsSync(path)).toBe(false);
+      });
+      resolveFilesystem('native');
+      expect(resolveIO().environment()).toBe('node');
+      const nativeWritten = await client.io.writeString({ path, content: 'native' });
+      expect(nativeWritten.written).toBe(true);
+      expect(existsSync(path)).toBe(true);
+    } finally {
+      rmSync(root, { recursive: true, force: true });
+      resolveFilesystem('native');
+    }
+  });
+
   it('routes stateless and runtime file operations through the Browser host', async () => {
-    expect(client.io.environment()).toBe('node');
+    expect(await client.io.environment()).toBe('node');
     installBrowserIOHost();
     const io = new BrowserIO();
     try {

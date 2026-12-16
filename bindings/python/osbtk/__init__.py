@@ -184,6 +184,7 @@ def create_storyboard(
 
     generator_options = GeneratorOptions(
         baseName=options.baseName,
+        filesystem=options.filesystem,
         mapsetPath=options.mapsetPath,
         multithreaded=options.multithreaded,
         name=options.name,
@@ -237,6 +238,9 @@ class EffectGenerator(GeneratorBase):
             )
         width = options.width if options.width is not None else 640.0
         height_value = options.height if options.height is not None else 480.0
+        from .bridge import set_filesystem_context
+
+        set_filesystem_context(options.filesystem)
         lease = ClientSessions.runtime(options.configuration, width, height_value)
         super().__init__(GeneratorAPI(lease.api_client))
         self._configuration = lease.api_client

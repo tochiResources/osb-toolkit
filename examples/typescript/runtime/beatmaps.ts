@@ -10,9 +10,9 @@ import { Beatmap, ControlPoint, createStoryboard, client } from '@tochii/osb-sdk
 import { OSU, attempt, createTempRoot } from '../shared/helpers';
 
 async function main(): Promise<void> {
-  const root = createTempRoot('runtime-beatmaps');
+  const root = await createTempRoot('runtime-beatmaps');
   const osuPath = join(root, 'map.osu');
-  client.io.writeText(osuPath, OSU);
+  await client.io.writeString({ path: osuPath, content: OSU });
   try {
     await createStoryboard({ width: 640, height: 480 }, async generator => {
       const loaded = await generator.loadBeatmap({ text: OSU });
@@ -90,7 +90,7 @@ async function main(): Promise<void> {
       });
     });
   } finally {
-    client.io.removeDirAll(root);
+    await client.io.removeDirAll({ path: root });
   }
 }
 

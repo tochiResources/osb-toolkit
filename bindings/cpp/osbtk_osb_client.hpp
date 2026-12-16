@@ -121,6 +121,11 @@ struct RuntimeBridge {
     sdk::Runtime runtime;
     /// Creates a runtime with the given resolution.
     RuntimeBridge(const Library& library, double width, double height) : runtime(library, width, height) {}
+    /// Creates a runtime with the given resolution and filesystem context.
+    RuntimeBridge(const Library& library, const std::string& filesystem, double width, double height)
+        : runtime(library, width, height) {
+        ::osbtk::filesystem_context() = filesystem.empty() ? "native" : filesystem;
+    }
 };
 
 inline const Library*& stateless_library_slot() {
@@ -2488,6 +2493,8 @@ struct GeneratorCameraCreateOptions {
 struct GeneratorContextOptions {
     /// The script base identifier.
     std::optional<std::string> base_name;
+    /// The filesystem context (`native` or `memory`; default `native`).
+    std::optional<std::string> filesystem;
     /// The storyboard height in pixels (default `480`).
     std::optional<double> height;
     /// The mapset root directory.
@@ -7037,6 +7044,7 @@ inline std::string request_json(const GeneratorContextOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.base_name) add("baseName", sdk::detail::quote(*value.base_name));
+    if (value.filesystem) add("filesystem", sdk::detail::quote(*value.filesystem));
     if (value.height) add("height", sdk::detail::number(*value.height));
     if (value.mapset_path) add("mapsetPath", sdk::detail::quote(*value.mapset_path));
     if (value.multithreaded) add("multithreaded", (*value.multithreaded ? "true" : "false"));
@@ -9240,10 +9248,10 @@ public:
     /// Rename or move a file from one path to another.
     static void rename(const IoTransferOptions& options);
 
-    /// Write bytes to a file and return the written content and resolved path.
+    /// Write bytes to a file and return whether the content was written, the written content and resolved path.
     static Json write(const IoWriteOptions& options);
 
-    /// Write a UTF-8 string to a file and return the written content and resolved path.
+    /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
     static Json write_string(const IoWriteTextOptions& options);
 
 protected:
@@ -11452,6 +11460,7 @@ public:
               library,
               std::make_shared<detail::RuntimeBridge>(
                   options.configuration != nullptr ? *options.configuration : library,
+                  options.filesystem.value_or("native"),
                   options.width.value_or(640.0),
                   options.height.value_or(480.0))) {}
     /// Creates a generator client using options carrying its configuration library.
@@ -11460,6 +11469,7 @@ public:
               detail::require_library(options.configuration),
               std::make_shared<detail::RuntimeBridge>(
                   detail::require_library(options.configuration),
+                  options.filesystem.value_or("native"),
                   options.width.value_or(640.0),
                   options.height.value_or(480.0))) {}
     /// Whether this is a concrete superset client.
@@ -13253,6 +13263,7 @@ auto create_storyboard(const Library& library, const StoryboardOptions& options,
     GeneratorOptions generator_options;
     generator_options.width = options.width;
     generator_options.height = options.height;
+    generator_options.filesystem = options.filesystem;
     detail::StoryboardRuntimeGuard guard{
         new Generator(library, generator_options),
         options.dispose,
@@ -13268,6 +13279,7 @@ auto create_storyboard(const Library& library, const sdk::StoryboardOptions& opt
     converted.width = options.width;
     converted.height = options.height;
     converted.dispose = options.dispose;
+    converted.filesystem = options.filesystem;
     return create_storyboard(library, converted, std::forward<Callback>(callback));
 }
 

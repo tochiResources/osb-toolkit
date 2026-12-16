@@ -10,11 +10,11 @@ import { createStoryboard, client } from '@tochii/osb-sdk-js';
 import { attempt, createTempRoot, writeWav } from '../shared/helpers';
 
 async function main(): Promise<void> {
-  const root = createTempRoot('runtime-context');
+  const root = await createTempRoot('runtime-context');
   const wavPath = join(root, 'tone.wav');
-  writeWav(wavPath);
+  await writeWav(wavPath);
   const projectFile = join(root, 'project.txt');
-  client.io.writeText(projectFile, 'project metadata');
+  await client.io.writeString({ path: projectFile, content: 'project metadata' });
 
   try {
     await createStoryboard({ width: 640, height: 480 }, async generator => {
@@ -64,7 +64,7 @@ async function main(): Promise<void> {
       });
     });
   } finally {
-    client.io.removeDirAll(root);
+    await client.io.removeDirAll({ path: root });
   }
 }
 

@@ -28,10 +28,21 @@ public final class BridgeInterceptor implements Interceptor {
     }
 
     private static final MediaType JSON = MediaType.get("application/json");
+    private static volatile String filesystemContext = "native";
     private final Bridge bridge;
 
     public BridgeInterceptor(Bridge bridge) {
         this.bridge = bridge;
+    }
+
+    /** Selects the global filesystem context attached to bridge requests. */
+    public static void setFilesystemContext(String filesystem) {
+        filesystemContext = filesystem == null || filesystem.isBlank() ? "native" : filesystem;
+    }
+
+    /** Returns the global filesystem context attached to bridge requests. */
+    public static String filesystemContext() {
+        return filesystemContext;
     }
 
     @Override
@@ -53,6 +64,9 @@ public final class BridgeInterceptor implements Interceptor {
             }
         }
         body.addProperty("op", op);
+        if (!body.has("filesystem")) {
+            body.addProperty("filesystem", filesystemContext);
+        }
 
         String responseJson = bridge.exec(body.toString());
         boolean error = isError(responseJson);

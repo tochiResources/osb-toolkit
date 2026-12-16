@@ -779,6 +779,7 @@ impl Generator {
     /// Creates a generator runtime with the given options or storyboard resolution.
     pub fn new(options: impl Into<GeneratorOptions>) -> Self {
         let options = options.into();
+        crate::client::set_filesystem(options.context.filesystem.as_deref());
         let width = options.context.width.unwrap_or(640.0);
         let height = options.context.height.unwrap_or(480.0);
         Generator {

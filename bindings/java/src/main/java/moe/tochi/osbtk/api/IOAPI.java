@@ -1851,7 +1851,7 @@ public class IOAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The written bytes and resolved file path </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call writeCall(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest, final ApiCallback _callback) throws ApiException {
@@ -1911,8 +1911,8 @@ public class IOAPI {
     }
 
     /**
-     * Write bytes to a file and return the written content and resolved path.
-     * Write bytes to a file and return the written content and resolved path.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
      * @param ioWriteRequest  (required)
      * @return IoWriteResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1920,7 +1920,7 @@ public class IOAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The written bytes and resolved file path </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
      </table>
      */
     public IoWriteResult write(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest) throws ApiException {
@@ -1929,8 +1929,8 @@ public class IOAPI {
     }
 
     /**
-     * Write bytes to a file and return the written content and resolved path.
-     * Write bytes to a file and return the written content and resolved path.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
      * @param ioWriteRequest  (required)
      * @return ApiResponse&lt;IoWriteResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1938,7 +1938,7 @@ public class IOAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The written bytes and resolved file path </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<IoWriteResult> _writeWithHttpInfo(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest) throws ApiException {
@@ -1948,8 +1948,8 @@ public class IOAPI {
     }
 
     /**
-     * Write bytes to a file and return the written content and resolved path. (asynchronously)
-     * Write bytes to a file and return the written content and resolved path.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path. (asynchronously)
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
      * @param ioWriteRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1958,7 +1958,7 @@ public class IOAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The written bytes and resolved file path </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The written bytes, resolved file path and persisted flag </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call writeAsync(@javax.annotation.Nonnull IoWriteRequest ioWriteRequest, final ApiCallback<IoWriteResult> _callback) throws ApiException {
@@ -1978,7 +1978,7 @@ public class IOAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The written text and resolved file path </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The written text, resolved file path and persisted flag </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call writeStringCall(@javax.annotation.Nonnull IoWriteTextRequest ioWriteTextRequest, final ApiCallback _callback) throws ApiException {
@@ -2038,8 +2038,8 @@ public class IOAPI {
     }
 
     /**
-     * Write a UTF-8 string to a file and return the written content and resolved path.
-     * Write a UTF-8 string to a file and return the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
      * @param ioWriteTextRequest  (required)
      * @return IoWriteTextResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2047,7 +2047,7 @@ public class IOAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The written text and resolved file path </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The written text, resolved file path and persisted flag </td><td>  -  </td></tr>
      </table>
      */
     public IoWriteTextResult writeString(@javax.annotation.Nonnull IoWriteTextRequest ioWriteTextRequest) throws ApiException {
@@ -2056,8 +2056,8 @@ public class IOAPI {
     }
 
     /**
-     * Write a UTF-8 string to a file and return the written content and resolved path.
-     * Write a UTF-8 string to a file and return the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
      * @param ioWriteTextRequest  (required)
      * @return ApiResponse&lt;IoWriteTextResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2065,7 +2065,7 @@ public class IOAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The written text and resolved file path </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The written text, resolved file path and persisted flag </td><td>  -  </td></tr>
      </table>
      */
     protected ApiResponse<IoWriteTextResult> _writeStringWithHttpInfo(@javax.annotation.Nonnull IoWriteTextRequest ioWriteTextRequest) throws ApiException {
@@ -2075,8 +2075,8 @@ public class IOAPI {
     }
 
     /**
-     * Write a UTF-8 string to a file and return the written content and resolved path. (asynchronously)
-     * Write a UTF-8 string to a file and return the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. (asynchronously)
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
      * @param ioWriteTextRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2085,7 +2085,7 @@ public class IOAPI {
      <table border="1">
        <caption>Response Details</caption>
         <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The written text and resolved file path </td><td>  -  </td></tr>
+        <tr><td> 200 </td><td> The written text, resolved file path and persisted flag </td><td>  -  </td></tr>
      </table>
      */
     public okhttp3.Call writeStringAsync(@javax.annotation.Nonnull IoWriteTextRequest ioWriteTextRequest, final ApiCallback<IoWriteTextResult> _callback) throws ApiException {

@@ -16,11 +16,15 @@ The safe authoring path is `createStoryboard(callback)` or
 `createStoryboard(options, callback)`. It creates the runtime, passes it to the
 callback as `generator` and disposes it afterwards by default, including when
 the callback throws or rejects. `StoryboardOptions` extends
-`GeneratorContextOptions` (the generator width, height, paths, name, folder and
-RNG seed) and adds `dispose` (default `true`). Set `dispose: false` to keep the
-runtime alive after the callback for explicit cleanup; the callback's result
-(for example the built storyboard model) is returned. The default client also
-exposes this as `client.create(...)`.
+`GeneratorContextOptions` (the generator width, height, paths, name, folder,
+RNG seed and the `filesystem` context) and adds `dispose` (default `true`).
+`filesystem` selects `native` (the default persisted filesystem), `memory` (an
+in-memory filesystem), or in TypeScript the resolved `node`/`browser`/`auto`
+host context. Write results report whether content was persisted through their
+`written` flag. Set `dispose: false` to keep the runtime alive after the
+callback for explicit cleanup; the callback's result (for example the built
+storyboard model) is returned. The default client also exposes this as
+`client.create(...)`.
 
 ```ts
 import { Easing, OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
@@ -58,7 +62,7 @@ clients share it.
 ```ts
 import { client } from '@tochii/osb-sdk-js';
 
-const text = client.io.readText('storyboard.osb');
+const text = await client.io.readString({ path: 'storyboard.osb' });
 
 // Parse into the typed model (summary/validation path).
 const parsed = await client.parsing.parseOsb(text);
@@ -71,7 +75,7 @@ const { osb: exported, stats } = await client.optimize.optimizeOsb(text, {
     mergeAdjacent: false,
   },
 });
-client.io.writeText('storyboard.out.osb', exported);
+const written = await client.io.writeString({ path: 'storyboard.out.osb', content: exported });
 console.log(parsed.spriteCount, stats);
 ```
 

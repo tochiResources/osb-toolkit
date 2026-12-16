@@ -11,6 +11,10 @@ public class GeneratorContextOptions {
      */
     public final String baseName;
     /**
+     * The filesystem context (`native` or `memory`; default `native`).
+     */
+    public final String filesystem;
+    /**
      * The storyboard height in pixels (default `480`).
      */
     public final Double height;
@@ -50,6 +54,7 @@ public class GeneratorContextOptions {
      */
     protected GeneratorContextOptions(Builder builder) {
         this.baseName = builder.baseName;
+        this.filesystem = builder.filesystem;
         this.height = builder.height;
         this.mapsetPath = builder.mapsetPath;
         this.multithreaded = builder.multithreaded;
@@ -74,6 +79,7 @@ public class GeneratorContextOptions {
      */
     public static class Builder {
         private String baseName;
+        private String filesystem;
         private Double height;
         private String mapsetPath;
         private Boolean multithreaded;
@@ -88,6 +94,14 @@ public class GeneratorContextOptions {
          */
         public Builder baseName(String value) {
             this.baseName = value;
+            return this;
+        }
+
+        /**
+         * The filesystem context (`native` or `memory`; default `native`).
+         */
+        public Builder filesystem(String value) {
+            this.filesystem = value;
             return this;
         }
 

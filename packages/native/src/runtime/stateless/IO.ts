@@ -106,14 +106,14 @@ export class IO {
   }
 
   /**
-   * Write bytes to a file and return the written content and resolved path.
+   * Write bytes to a file and return whether the content was written, the written content and resolved path.
    */
   static write(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'IO.write' });
   }
 
   /**
-   * Write a UTF-8 string to a file and return the written content and resolved path.
+   * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
    */
   static writeString(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'IO.writeString' });

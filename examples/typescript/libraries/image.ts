@@ -10,7 +10,7 @@ import { ShapeKind, client } from '@tochii/osb-sdk-js';
 import { attempt, createTempRoot } from '../shared/helpers';
 
 async function main(): Promise<void> {
-  const root = createTempRoot('libraries-image');
+  const root = await createTempRoot('libraries-image');
   const shapeOutput = join(root, 'shape.png');
   const processedPath = join(root, 'processed.png');
 
@@ -53,7 +53,7 @@ async function main(): Promise<void> {
 
     console.log(results);
   } finally {
-    client.io.removeDirAll(root);
+    await client.io.removeDirAll({ path: root });
   }
 }
 

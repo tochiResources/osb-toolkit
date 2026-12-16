@@ -49,7 +49,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * The result of writing raw bytes: the written content and resolved path.
+ * The result of writing raw bytes: whether the content was persisted, the resolved path and the bytes that were written.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class IoWriteResult {
@@ -62,6 +62,11 @@ public class IoWriteResult {
   @SerializedName(SERIALIZED_NAME_FILEPATH)
   @javax.annotation.Nonnull
   private String filepath;
+
+  public static final String SERIALIZED_NAME_WRITTEN = "written";
+  @SerializedName(SERIALIZED_NAME_WRITTEN)
+  @javax.annotation.Nonnull
+  private Boolean written;
 
   public IoWriteResult() {
   }
@@ -112,6 +117,25 @@ public class IoWriteResult {
   }
 
 
+  public IoWriteResult written(@javax.annotation.Nonnull Boolean written) {
+    this.written = written;
+    return this;
+  }
+
+  /**
+   * Whether the content was persisted to a native filesystem (&#x60;false&#x60; in a memory filesystem context).
+   * @return written
+   */
+  @javax.annotation.Nonnull
+  public Boolean getWritten() {
+    return written;
+  }
+
+  public void setWritten(@javax.annotation.Nonnull Boolean written) {
+    this.written = written;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -123,12 +147,13 @@ public class IoWriteResult {
     }
     IoWriteResult ioWriteResult = (IoWriteResult) o;
     return Objects.equals(this.content, ioWriteResult.content) &&
-        Objects.equals(this.filepath, ioWriteResult.filepath);
+        Objects.equals(this.filepath, ioWriteResult.filepath) &&
+        Objects.equals(this.written, ioWriteResult.written);
   }
 
   @Override
   public int hashCode() {
-    return Objects.hash(content, filepath);
+    return Objects.hash(content, filepath, written);
   }
 
   @Override
@@ -137,6 +162,7 @@ public class IoWriteResult {
     sb.append("class IoWriteResult {\n");
     sb.append("    content: ").append(toIndentedString(content)).append("\n");
     sb.append("    filepath: ").append(toIndentedString(filepath)).append("\n");
+    sb.append("    written: ").append(toIndentedString(written)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -155,10 +181,10 @@ public class IoWriteResult {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("content", "filepath"));
+    openapiFields = new HashSet<String>(Arrays.asList("content", "filepath", "written"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("content", "filepath"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("content", "filepath", "written"));
   }
 
   /**

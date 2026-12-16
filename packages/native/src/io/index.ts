@@ -38,15 +38,24 @@ export abstract class StatelessIO implements IO {
     const result = Stateless.IO.write({
       path,
       content: Array.from(bytes),
-    }) as { content: number[]; filepath: string };
-    return { content: Uint8Array.from(result.content), filepath: result.filepath };
+    }) as { content: number[]; filepath: string; written?: boolean };
+    return {
+      content: Uint8Array.from(result.content),
+      filepath: result.filepath,
+      written: result.written ?? false,
+    };
   }
 
   writeText(path: string, contents: string): TextWriteResult {
-    return Stateless.IO.writeString({
+    const result = Stateless.IO.writeString({
       path,
       content: contents,
-    }) as TextWriteResult;
+    }) as { content: string; filepath: string; written?: boolean };
+    return {
+      content: result.content,
+      filepath: result.filepath,
+      written: result.written ?? false,
+    };
   }
 
   exists(path: string): boolean {

@@ -51,7 +51,7 @@ describe('handwritten client factory and context IO', () => {
     expect(requests).toBeGreaterThan(0);
   });
 
-  it('prefers the Node IO host in a mixed context', () => {
+  it('prefers the Node IO host in a mixed context', async () => {
     const descriptor = Object.getOwnPropertyDescriptor(globalThis, 'window');
     try {
       Object.defineProperty(globalThis, 'window', {
@@ -59,8 +59,8 @@ describe('handwritten client factory and context IO', () => {
         configurable: true,
         writable: true,
       });
-      expect(IO.environment()).toBe('node');
-      expect(client.io.environment()).toBe('node');
+      expect(await IO.environment()).toBe('node');
+      expect(await client.io.environment()).toBe('node');
     } finally {
       if (descriptor) Object.defineProperty(globalThis, 'window', descriptor);
       else delete (globalThis as Record<string, unknown>).window;
@@ -74,6 +74,7 @@ describe('handwritten client factory and context IO', () => {
       const written = await GeneratedIO.writeString({ path, content: 'generated' });
       expect(written.content).toBe('generated');
       expect(written.filepath).toBe(path);
+      expect(written.written).toBe(true);
       expect(await GeneratedIO.readString({ path })).toBe('generated');
       await GeneratedIO.removeFile({ path });
       expect(await GeneratedIO.exists({ path })).toBe(false);

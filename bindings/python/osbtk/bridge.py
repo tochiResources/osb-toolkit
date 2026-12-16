@@ -14,6 +14,19 @@ from osbtk import rest
 
 Bridge = Callable[[str], dict[str, Any]]
 
+_filesystem_context = "native"
+
+
+def set_filesystem_context(value: str | None) -> None:
+    """Selects the global filesystem context attached to bridge requests."""
+    global _filesystem_context
+    _filesystem_context = value or "native"
+
+
+def filesystem_context() -> str:
+    """Returns the global filesystem context attached to bridge requests."""
+    return _filesystem_context
+
 
 class _BridgeResponse:
     """The minimal urllib3 response shape ``RESTResponse`` reads."""
@@ -49,6 +62,7 @@ class BridgeRestClient(rest.RESTClientObject):
         else:
             request = {}
         request["op"] = op
+        request.setdefault("filesystem", _filesystem_context)
         result = self._bridge(json.dumps(request))
         status = 400 if isinstance(result, dict) and "error" in result else 200
         data = json.dumps(result).encode("utf-8")

@@ -1358,6 +1358,9 @@ pub struct GeneratorContextOptions {
     /// The script base identifier.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub base_name: Option<String>,
+    /// The filesystem context (`native` or `memory`; default `native`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub filesystem: Option<String>,
     /// The storyboard height in pixels (default `480`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub height: Option<f64>,
@@ -4787,7 +4790,7 @@ impl IO {
         Ok(())
     }
 
-    /// Write bytes to a file and return the written content and resolved path.
+    /// Write bytes to a file and return whether the content was written, the written content and resolved path.
     pub fn write(options: IoWriteOptions) -> Result<models::IoWriteResult, Error> {
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
@@ -4796,7 +4799,7 @@ impl IO {
         crate::client::call::<models::IoWriteResult>(request)
     }
 
-    /// Write a UTF-8 string to a file and return the written content and resolved path.
+    /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
     pub fn write_string(options: IoWriteTextOptions) -> Result<models::IoWriteTextResult, Error> {
         let mut request = serde_json::to_value(options)?;
         if let serde_json::Value::Object(map) = &mut request {
@@ -6440,6 +6443,7 @@ impl Generator {
     /// Creates a generator runtime with the given options or storyboard resolution.
     pub fn new(options: impl Into<GeneratorOptions>) -> Self {
         let options = options.into();
+        crate::client::set_filesystem(options.context.filesystem.as_deref());
         let width = options.context.width.unwrap_or(640.0);
         let height = options.context.height.unwrap_or(480.0);
         Generator {

@@ -10,7 +10,7 @@ import { ShapeKind, client } from '@tochii/osb-sdk-js';
 import { attempt, cameraContext, createTempRoot } from '../shared/helpers';
 
 async function main(): Promise<void> {
-  const root = createTempRoot('libraries-procedural');
+  const root = await createTempRoot('libraries-procedural');
   const shapeOutput = join(root, 'shape.png');
 
   try {
@@ -42,7 +42,7 @@ async function main(): Promise<void> {
       procedural: 'unavailable' in procedural ? procedural.unavailable : procedural.cells.length,
     });
   } finally {
-    client.io.removeDirAll(root);
+    await client.io.removeDirAll({ path: root });
   }
 }
 

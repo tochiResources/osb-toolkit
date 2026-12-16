@@ -7,7 +7,32 @@ import (
 	"net/http"
 	"path"
 	"strings"
+	"sync"
 )
+
+var filesystemContext = struct {
+	sync.RWMutex
+	value string
+}{value: "native"}
+
+// SetFilesystemContext selects the global filesystem context attached to
+// bridge requests.
+func SetFilesystemContext(value string) {
+	if value == "" {
+		value = "native"
+	}
+	filesystemContext.Lock()
+	filesystemContext.value = value
+	filesystemContext.Unlock()
+}
+
+// FilesystemContext returns the global filesystem context attached to bridge
+// requests.
+func FilesystemContext() string {
+	filesystemContext.RLock()
+	defer filesystemContext.RUnlock()
+	return filesystemContext.value
+}
 
 // bridgeExecutor runs a JSON request against the native bridge and returns the
 // JSON response.
@@ -35,6 +60,9 @@ func (transport bridgeTransport) RoundTrip(request *http.Request) (*http.Respons
 		}
 	}
 	body["op"] = path.Base(request.URL.Path)
+	if _, ok := body["filesystem"]; !ok {
+		body["filesystem"] = FilesystemContext()
+	}
 	encoded, err := json.Marshal(body)
 	if err != nil {
 		return nil, err

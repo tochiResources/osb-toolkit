@@ -35,6 +35,10 @@ pub fn exec(request: &str) -> String {
         Ok(value) => value,
         Err(error) => return error_json(&error.to_string()),
     };
+    let _filesystem = match request_filesystem(&value) {
+        Ok(context) => osb_core::io::with_filesystem(context),
+        Err(error) => return error_json(&error),
+    };
     match value.get("op").and_then(Value::as_str).unwrap_or("") {
         "Core.version" => to_json(&VersionResult {
             version: env!("CARGO_PKG_VERSION").to_string(),
@@ -337,9 +341,10 @@ fn io_write_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    match osb_core::io_wasm::write(&request.path, &request.content) {
-        Ok(()) => to_json(&IoWriteResult {
-            content: request.content,
+    match osb_core::io::write_result(&request.path, &request.content) {
+        Ok(result) => to_json(&IoWriteResult {
+            written: result.written,
+            content: result.content,
             filepath: osb_core::io_wasm::output_path(&request.path),
         }),
         Err(error) => error_json(&error.to_string()),
@@ -351,9 +356,10 @@ fn io_write_string_op(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    match osb_core::io_wasm::write_string(&request.path, &request.content) {
-        Ok(()) => to_json(&IoWriteTextResult {
-            content: request.content,
+    match osb_core::io::write_string_result(&request.path, &request.content) {
+        Ok(result) => to_json(&IoWriteTextResult {
+            written: result.written,
+            content: result.content,
             filepath: osb_core::io_wasm::output_path(&request.path),
         }),
         Err(error) => error_json(&error.to_string()),
@@ -564,6 +570,14 @@ fn curve_from_spec(spec: &CurveSpec) -> Result<Curve, String> {
                 degree: spec.degree.unwrap_or(3) as usize,
             })
         }
+    }
+}
+
+pub(crate) fn request_filesystem(value: &Value) -> Result<osb_core::io::FilesystemContext, String> {
+    match value.get("filesystem").and_then(Value::as_str) {
+        Some(name) => osb_core::io::FilesystemContext::from_name(name)
+            .ok_or_else(|| format!("unknown filesystem context: {name}")),
+        None => Ok(osb_core::io::FilesystemContext::Native),
     }
 }
 
@@ -2021,6 +2035,7 @@ mod tests {
         .unwrap();
         assert_eq!(written["content"], "hello");
         assert_eq!(written["filepath"], filepath);
+        assert_eq!(written["written"], true);
 
         let bytes: Value = serde_json::from_str(&exec(
             &serde_json::json!({
@@ -2048,5 +2063,31 @@ mod tests {
 
         let _ =
             exec(&serde_json::json!({ "op": "IO.removeDirAll", "path": root_path }).to_string());
+
+        let memory_path = format!("{root_path}-memory.txt");
+        let memory_written: Value = serde_json::from_str(&exec(
+            &serde_json::json!({
+                "op": "IO.writeString",
+                "path": memory_path,
+                "content": "in-memory",
+                "filesystem": "memory"
+            })
+            .to_string(),
+        ))
+        .unwrap();
+        assert_eq!(memory_written["written"], false);
+        assert_eq!(memory_written["content"], "in-memory");
+        assert!(!std::path::Path::new(&memory_path).exists());
+        let memory_read: Value = serde_json::from_str(&exec(
+            &serde_json::json!({
+                "op": "IO.readString",
+                "path": memory_path,
+                "filesystem": "memory"
+            })
+            .to_string(),
+        ))
+        .unwrap();
+        assert_eq!(memory_read["value"], "in-memory");
+        assert!(std::path::Path::new(&memory_path).exists() == false);
     }
 }

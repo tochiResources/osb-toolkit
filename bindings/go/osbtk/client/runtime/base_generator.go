@@ -235,6 +235,9 @@ func (c *generatorBase) ConfigureContext(ctx context.Context, options osbClient.
 	if options.BaseName != nil {
 		body.SetBaseName(*options.BaseName)
 	}
+	if options.Filesystem != nil {
+		body.SetFilesystem(*options.Filesystem)
+	}
 	if options.Height != nil {
 		body.SetHeight(*options.Height)
 	}

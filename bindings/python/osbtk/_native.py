@@ -76,9 +76,22 @@ def bake3d(input_json: str) -> dict[str, Any]:
     return json.loads(_take(_lib.osbtk_bake3d(input_json.encode("utf-8"))))
 
 
+def _with_filesystem(request_json: str) -> str:
+    """Attaches the active filesystem context to a JSON bridge request."""
+    try:
+        request = json.loads(request_json)
+    except ValueError:
+        return request_json
+    if isinstance(request, dict) and "filesystem" not in request:
+        from osbtk.bridge import filesystem_context
+
+        request["filesystem"] = filesystem_context()
+    return json.dumps(request)
+
+
 def exec(request_json: str) -> dict[str, Any]:
     """Runs a JSON request (``{"op": "..."}``) against the runtime."""
-    return json.loads(_take(_lib.osbtk_exec(request_json.encode("utf-8"))))
+    return json.loads(_take(_lib.osbtk_exec(_with_filesystem(request_json).encode("utf-8"))))
 
 
 def parse_osu(text: str) -> dict[str, Any]:
@@ -106,7 +119,9 @@ class Runtime:
 
     def exec(self, request_json: str) -> dict[str, Any]:
         """Runs a JSON request against this runtime."""
-        return json.loads(_take(_lib.osbtk_runtime_exec(self._handle, request_json.encode("utf-8"))))
+        return json.loads(
+            _take(_lib.osbtk_runtime_exec(self._handle, _with_filesystem(request_json).encode("utf-8")))
+        )
 
     def create_sprite(self, layer: str, path: str, origin: int = 4) -> dict[str, Any]:
         return self.exec(json.dumps({"op": "Layer.createSprite", "layer": layer, "path": path, "origin": origin}))

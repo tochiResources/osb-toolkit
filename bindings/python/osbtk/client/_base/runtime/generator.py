@@ -547,11 +547,25 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], height: Optional[float]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[str]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
+            filesystem: The filesystem context (`native` or `memory`; default `native`).
+
+        Returns:
+            The updated generator context metadata
+        """
+        ...
+
+    @overload
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float]) -> GeneratorContextInfo:
+        """Update the generator context paths, name, storyboard folder and RNG seed.
+
+        Args:
+            baseName: The script base identifier.
+            filesystem: The filesystem context (`native` or `memory`; default `native`).
             height: The storyboard height in pixels (default `480`).
 
         Returns:
@@ -560,11 +574,12 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], height: Optional[float], mapsetPath: Optional[str]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float], mapsetPath: Optional[str]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
+            filesystem: The filesystem context (`native` or `memory`; default `native`).
             height: The storyboard height in pixels (default `480`).
             mapsetPath: The mapset root directory.
 
@@ -574,11 +589,12 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
+            filesystem: The filesystem context (`native` or `memory`; default `native`).
             height: The storyboard height in pixels (default `480`).
             mapsetPath: The mapset root directory.
             multithreaded: Whether the effect is marked multithreaded.
@@ -589,11 +605,12 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
+            filesystem: The filesystem context (`native` or `memory`; default `native`).
             height: The storyboard height in pixels (default `480`).
             mapsetPath: The mapset root directory.
             multithreaded: Whether the effect is marked multithreaded.
@@ -605,11 +622,12 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
+            filesystem: The filesystem context (`native` or `memory`; default `native`).
             height: The storyboard height in pixels (default `480`).
             mapsetPath: The mapset root directory.
             multithreaded: Whether the effect is marked multithreaded.
@@ -622,11 +640,12 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
+            filesystem: The filesystem context (`native` or `memory`; default `native`).
             height: The storyboard height in pixels (default `480`).
             mapsetPath: The mapset root directory.
             multithreaded: Whether the effect is marked multithreaded.
@@ -640,11 +659,12 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int], storyboardFolder: Optional[str]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int], storyboardFolder: Optional[str]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
+            filesystem: The filesystem context (`native` or `memory`; default `native`).
             height: The storyboard height in pixels (default `480`).
             mapsetPath: The mapset root directory.
             multithreaded: Whether the effect is marked multithreaded.
@@ -659,11 +679,12 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int], storyboardFolder: Optional[str], width: Optional[float]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], filesystem: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int], storyboardFolder: Optional[str], width: Optional[float]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
+            filesystem: The filesystem context (`native` or `memory`; default `native`).
             height: The storyboard height in pixels (default `480`).
             mapsetPath: The mapset root directory.
             multithreaded: Whether the effect is marked multithreaded.

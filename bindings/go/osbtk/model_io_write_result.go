@@ -19,12 +19,14 @@ import (
 // checks if the IoWriteResult type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &IoWriteResult{}
 
-// IoWriteResult The result of writing raw bytes: the written content and resolved path.
+// IoWriteResult The result of writing raw bytes: whether the content was persisted, the resolved path and the bytes that were written.
 type IoWriteResult struct {
 	// The bytes that were written.
 	Content []int32 `json:"content"`
 	// The resolved file path; in a browser this is reduced to its base name.
 	Filepath string `json:"filepath"`
+	// Whether the content was persisted to a native filesystem (`false` in a memory filesystem context).
+	Written bool `json:"written"`
 }
 
 type _IoWriteResult IoWriteResult
@@ -33,10 +35,11 @@ type _IoWriteResult IoWriteResult
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
-func NewIoWriteResult(content []int32, filepath string) *IoWriteResult {
+func NewIoWriteResult(content []int32, filepath string, written bool) *IoWriteResult {
 	this := IoWriteResult{}
 	this.Content = content
 	this.Filepath = filepath
+	this.Written = written
 	return &this
 }
 
@@ -96,6 +99,30 @@ func (o *IoWriteResult) SetFilepath(v string) {
 	o.Filepath = v
 }
 
+// GetWritten returns the Written field value
+func (o *IoWriteResult) GetWritten() bool {
+	if o == nil {
+		var ret bool
+		return ret
+	}
+
+	return o.Written
+}
+
+// GetWrittenOk returns a tuple with the Written field value
+// and a boolean to check if the value has been set.
+func (o *IoWriteResult) GetWrittenOk() (*bool, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Written, true
+}
+
+// SetWritten sets field value
+func (o *IoWriteResult) SetWritten(v bool) {
+	o.Written = v
+}
+
 func (o IoWriteResult) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -108,6 +135,7 @@ func (o IoWriteResult) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	toSerialize["content"] = o.Content
 	toSerialize["filepath"] = o.Filepath
+	toSerialize["written"] = o.Written
 	return toSerialize, nil
 }
 
@@ -118,6 +146,7 @@ func (o *IoWriteResult) UnmarshalJSON(data []byte) (err error) {
 	requiredProperties := []string{
 		"content",
 		"filepath",
+		"written",
 	}
 
 	allProperties := make(map[string]interface{})

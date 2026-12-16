@@ -1,4 +1,5 @@
 import * as native from '@tochii/osb-toolkit-native/runtime';
+import type { IOContext } from '@tochii/osb-toolkit-native/types';
 
 import { type Configuration } from '../lib';
 import { resolveIO } from '../lib/bridge';
@@ -13,6 +14,7 @@ import {
   Curve,
   Diagnostics,
   Easing,
+  IO,
   Image,
   ImageGen,
   Keyframe,
@@ -44,7 +46,6 @@ import {
 import type { StoryboardOptions } from '../lib/client/options';
 import { createStoryboardWithConfiguration, type StoryboardCallback } from './generator';
 import { Helpers } from './helpers';
-import { IO } from './io';
 
 // The runtime SDK: the osbClient generated superset clients plus the
 // conveniences OpenAPI cannot express (the effect `EffectGenerator`, the typed
@@ -57,6 +58,7 @@ export {
   Camera3d,
   Diagnostics,
   Generator,
+  IO,
   Image,
   ImageGen,
   Line2d,
@@ -94,7 +96,6 @@ export type { Disposable } from '../lib/bridge';
 
 export { createStoryboard, EffectGenerator, run, type StoryboardCallback } from './generator';
 export * from './helpers';
-export * from './io';
 
 /**
  * The runtime SDK: the storyboarding runtime factory, the stateless generated
@@ -191,9 +192,9 @@ export interface Client {
  * native bridge; pass a `Configuration` (e.g. an HTTP one) to talk to
  * `osb-server` instead, and to use as the fallback configuration for `create`.
  */
-export function createClient(configuration?: Configuration): Client {
-  // Ensure the shared host-backed IO is installed for every library class.
-  resolveIO();
+export function createClient(configuration?: Configuration, context?: IOContext): Client {
+  // Resolve and install the shared host-backed IO early for every library class.
+  resolveIO(context);
 
   return {
     version: (): string => (native.Stateless.Core.version() as { version: string }).version,

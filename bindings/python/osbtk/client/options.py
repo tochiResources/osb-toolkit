@@ -1130,6 +1130,8 @@ class GeneratorContextOptions:
     """Configure generator context paths and metadata."""
     # The script base identifier.
     baseName: Optional[str] = None
+    # The filesystem context (`native` or `memory`; default `native`).
+    filesystem: Optional[str] = None
     # The storyboard height in pixels (default `480`).
     height: Optional[float] = None
     # The mapset root directory.

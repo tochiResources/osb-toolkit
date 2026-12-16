@@ -15,6 +15,29 @@
 
 namespace osbtk {
 
+/// The global filesystem context (`native` or `memory`) attached to bridge
+/// requests.
+inline std::string& filesystem_context() {
+    static std::string value = "native";
+    return value;
+}
+
+/// Adds the current filesystem context to a JSON bridge request.
+inline std::string with_filesystem_context(const std::string& request) {
+    if (request.empty() || request.front() != '{' ||
+        request.find("\"filesystem\"") != std::string::npos) {
+        return request;
+    }
+    const std::string field = "\"filesystem\":\"" + filesystem_context() + "\"";
+    if (request == "{}") {
+        return "{" + field + "}";
+    }
+    if (request.back() == '}') {
+        return request.substr(0, request.size() - 1) + "," + field + "}";
+    }
+    return request;
+}
+
 class Library {
 public:
     explicit Library(const std::string& path) {
@@ -46,7 +69,10 @@ public:
     std::string bake3d(const std::string& input) const { return take(bake3d_(input.c_str())); }
 
     /// Runs a JSON request (`{"op": "..."}`) against the runtime.
-    std::string exec(const std::string& request) const { return take(exec_(request.c_str())); }
+    std::string exec(const std::string& request) const {
+        const std::string prepared = with_filesystem_context(request);
+        return take(exec_(prepared.c_str()));
+    }
 
     void* runtime_new(double width, double height) const { return runtime_new_(width, height); }
     void runtime_free(void* handle) const { runtime_free_(handle); }
@@ -121,7 +147,9 @@ public:
     Runtime(const Runtime&) = delete;
     Runtime& operator=(const Runtime&) = delete;
 
-    std::string exec(const std::string& request) const { return library_->runtime_exec(handle_, request); }
+    std::string exec(const std::string& request) const {
+        return library_->runtime_exec(handle_, with_filesystem_context(request));
+    }
 
 private:
     const Library* library_;

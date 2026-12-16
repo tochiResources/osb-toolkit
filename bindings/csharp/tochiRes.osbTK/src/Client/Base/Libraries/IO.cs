@@ -220,34 +220,34 @@ public class IO
     }
 
     /// <summary>
-    /// Write bytes to a file and return the written content and resolved path.
+    /// Write bytes to a file and return whether the content was written, the written content and resolved path.
     /// </summary>
     /// <param name="Content">The bytes to write.</param>
     /// <param name="Path">The destination file path.</param>
-    /// <returns>The written bytes and resolved file path</returns>
+    /// <returns>The written bytes, resolved file path and persisted flag</returns>
     public static Model.IoWriteResult Write(List<int> Content, string Path) =>
         Write(new IoWriteOptions { Content = Content, Path = Path });
 
     /// <summary>
-    /// Write bytes to a file and return the written content and resolved path.
+    /// Write bytes to a file and return whether the content was written, the written content and resolved path.
     /// </summary>
     /// <param name="options">A request to write raw bytes to a file.</param>
-    /// <returns>The written bytes and resolved file path</returns>
+    /// <returns>The written bytes, resolved file path and persisted flag</returns>
     public static Model.IoWriteResult Write(IoWriteOptions options) => Api.Write(new Model.IoWriteRequest(options.Content, options.Path));
 
     /// <summary>
-    /// Write a UTF-8 string to a file and return the written content and resolved path.
+    /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
     /// </summary>
     /// <param name="Content">The UTF-8 text to write.</param>
     /// <param name="Path">The destination file path.</param>
-    /// <returns>The written text and resolved file path</returns>
+    /// <returns>The written text, resolved file path and persisted flag</returns>
     public static Model.IoWriteTextResult WriteString(string Content, string Path) =>
         WriteString(new IoWriteTextOptions { Content = Content, Path = Path });
 
     /// <summary>
-    /// Write a UTF-8 string to a file and return the written content and resolved path.
+    /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
     /// </summary>
     /// <param name="options">A request to write UTF-8 text to a file.</param>
-    /// <returns>The written text and resolved file path</returns>
+    /// <returns>The written text, resolved file path and persisted flag</returns>
     public static Model.IoWriteTextResult WriteString(IoWriteTextOptions options) => Api.WriteString(new Model.IoWriteTextRequest(options.Content, options.Path));
 }

@@ -28,6 +28,7 @@ class GeneratorContextRequest(BaseModel):
     Configure generator context paths and metadata.
     """ # noqa: E501
     base_name: Optional[StrictStr] = Field(default=None, description="The script base identifier.", alias="baseName")
+    filesystem: Optional[StrictStr] = Field(default=None, description="The filesystem context (`native` or `memory`; default `native`).")
     height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The storyboard height in pixels (default `480`).")
     mapset_path: Optional[StrictStr] = Field(default=None, description="The mapset root directory.", alias="mapsetPath")
     multithreaded: Optional[StrictBool] = Field(default=None, description="Whether the effect is marked multithreaded.")
@@ -36,7 +37,7 @@ class GeneratorContextRequest(BaseModel):
     random_seed: Optional[StrictInt] = Field(default=None, description="Optionally reseed the deterministic RNG.", alias="randomSeed")
     storyboard_folder: Optional[StrictStr] = Field(default=None, description="The storyboard folder name.", alias="storyboardFolder")
     width: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The storyboard width in pixels (default `640`).")
-    __properties: ClassVar[List[str]] = ["baseName", "height", "mapsetPath", "multithreaded", "name", "projectPath", "randomSeed", "storyboardFolder", "width"]
+    __properties: ClassVar[List[str]] = ["baseName", "filesystem", "height", "mapsetPath", "multithreaded", "name", "projectPath", "randomSeed", "storyboardFolder", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -81,6 +82,11 @@ class GeneratorContextRequest(BaseModel):
         # and model_fields_set contains the field
         if self.base_name is None and "base_name" in self.model_fields_set:
             _dict['baseName'] = None
+
+        # set to None if filesystem (nullable) is None
+        # and model_fields_set contains the field
+        if self.filesystem is None and "filesystem" in self.model_fields_set:
+            _dict['filesystem'] = None
 
         # set to None if height (nullable) is None
         # and model_fields_set contains the field
@@ -135,6 +141,7 @@ class GeneratorContextRequest(BaseModel):
 
         _obj = cls.model_validate({
             "baseName": obj.get("baseName"),
+            "filesystem": obj.get("filesystem"),
             "height": obj.get("height"),
             "mapsetPath": obj.get("mapsetPath"),
             "multithreaded": obj.get("multithreaded"),

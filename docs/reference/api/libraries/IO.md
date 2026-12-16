@@ -232,7 +232,7 @@ A request to copy or rename a path.
 
 ### `write`
 
-Write bytes to a file and return the written content and resolved path.
+Write bytes to a file and return whether the content was written, the written content and resolved path.
 
 ```ts
 static write(content: number[], path: string): IoWriteResult
@@ -250,7 +250,7 @@ A request to write raw bytes to a file.
 
 ### `writeString`
 
-Write a UTF-8 string to a file and return the written content and resolved path.
+Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
 
 ```ts
 static writeString(content: string, path: string): IoWriteTextResult

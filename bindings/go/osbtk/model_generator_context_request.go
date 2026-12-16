@@ -21,6 +21,8 @@ var _ MappedNullable = &GeneratorContextRequest{}
 type GeneratorContextRequest struct {
 	// The script base identifier.
 	BaseName NullableString `json:"baseName,omitempty"`
+	// The filesystem context (`native` or `memory`; default `native`).
+	Filesystem NullableString `json:"filesystem,omitempty"`
 	// The storyboard height in pixels (default `480`).
 	Height NullableFloat64 `json:"height,omitempty"`
 	// The mapset root directory.
@@ -97,6 +99,49 @@ func (o *GeneratorContextRequest) SetBaseNameNil() {
 // UnsetBaseName ensures that no value is present for BaseName, not even an explicit nil
 func (o *GeneratorContextRequest) UnsetBaseName() {
 	o.BaseName.Unset()
+}
+
+// GetFilesystem returns the Filesystem field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GeneratorContextRequest) GetFilesystem() string {
+	if o == nil || IsNil(o.Filesystem.Get()) {
+		var ret string
+		return ret
+	}
+	return *o.Filesystem.Get()
+}
+
+// GetFilesystemOk returns a tuple with the Filesystem field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GeneratorContextRequest) GetFilesystemOk() (*string, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Filesystem.Get(), o.Filesystem.IsSet()
+}
+
+// HasFilesystem returns a boolean if a field has been set.
+func (o *GeneratorContextRequest) HasFilesystem() bool {
+	if o != nil && o.Filesystem.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetFilesystem gets a reference to the given NullableString and assigns it to the Filesystem field.
+func (o *GeneratorContextRequest) SetFilesystem(v string) {
+	o.Filesystem.Set(&v)
+}
+
+// SetFilesystemNil sets the value for Filesystem to be an explicit nil
+func (o *GeneratorContextRequest) SetFilesystemNil() {
+	o.Filesystem.Set(nil)
+}
+
+// UnsetFilesystem ensures that no value is present for Filesystem, not even an explicit nil
+func (o *GeneratorContextRequest) UnsetFilesystem() {
+	o.Filesystem.Unset()
 }
 
 // GetHeight returns the Height field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -455,6 +500,9 @@ func (o GeneratorContextRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if o.BaseName.IsSet() {
 		toSerialize["baseName"] = o.BaseName.Get()
+	}
+	if o.Filesystem.IsSet() {
+		toSerialize["filesystem"] = o.Filesystem.Get()
 	}
 	if o.Height.IsSet() {
 		toSerialize["height"] = o.Height.Get()

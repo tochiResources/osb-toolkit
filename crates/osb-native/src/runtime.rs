@@ -151,6 +151,10 @@ pub fn runtime_exec(runtime: &mut OsbTKRuntime, request: &str) -> String {
         Ok(value) => value,
         Err(error) => return error_json(&error.to_string()),
     };
+    let _filesystem = match crate::exec::request_filesystem(&value) {
+        Ok(context) => osb_core::io::with_filesystem(context),
+        Err(error) => return error_json(&error),
+    };
     match value.get("op").and_then(Value::as_str).unwrap_or("") {
         "Generator.importOsb" => import_osb(runtime, &value),
         "Generator.createWorld" => generator_create_world(runtime, &value),

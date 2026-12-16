@@ -648,6 +648,7 @@ public final class osb {
             moe.tochi.osbtk.client.runtime.Generator sb = new moe.tochi.osbtk.client.runtime.Generator(
                     moe.tochi.osbtk.client.GeneratorOptions.builder()
                             .baseName(options.baseName)
+                            .filesystem(options.filesystem)
                             .mapsetPath(options.mapsetPath)
                             .multithreaded(options.multithreaded)
                             .name(options.name)

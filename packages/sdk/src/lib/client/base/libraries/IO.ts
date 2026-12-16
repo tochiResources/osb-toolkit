@@ -402,28 +402,28 @@ export class IO {
     }
 
     /**
-     * Write bytes to a file and return the written content and resolved path.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
      *
      * @param content The bytes to write.
      * @param path The destination file path.
      *
-     * @returns The written bytes and resolved file path
+     * @returns The written bytes, resolved file path and persisted flag
      */
     static async write(content: number[], path: string): Promise<IoWriteResult>;
     /**
-     * Write bytes to a file and return the written content and resolved path.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
      *
      * @param options A request to write raw bytes to a file.
      *
-     * @returns The written bytes and resolved file path
+     * @returns The written bytes, resolved file path and persisted flag
      */
     static async write(options: IoWriteOptions): Promise<IoWriteResult>;
     /**
-     * Write bytes to a file and return the written content and resolved path.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
      *
      * @param options A request to write raw bytes to a file.
      *
-     * @returns The written bytes and resolved file path
+     * @returns The written bytes, resolved file path and persisted flag
      */
     static async write(optionsOrContent?: IoWriteOptions | number[], path?: string): Promise<IoWriteResult> {
         const options: IoWriteOptions = isIoWriteOptions(optionsOrContent)
@@ -433,28 +433,28 @@ export class IO {
     }
 
     /**
-     * Write a UTF-8 string to a file and return the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
      *
      * @param content The UTF-8 text to write.
      * @param path The destination file path.
      *
-     * @returns The written text and resolved file path
+     * @returns The written text, resolved file path and persisted flag
      */
     static async writeString(content: string, path: string): Promise<IoWriteTextResult>;
     /**
-     * Write a UTF-8 string to a file and return the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
      *
      * @param options A request to write UTF-8 text to a file.
      *
-     * @returns The written text and resolved file path
+     * @returns The written text, resolved file path and persisted flag
      */
     static async writeString(options: IoWriteTextOptions): Promise<IoWriteTextResult>;
     /**
-     * Write a UTF-8 string to a file and return the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
      *
      * @param options A request to write UTF-8 text to a file.
      *
-     * @returns The written text and resolved file path
+     * @returns The written text, resolved file path and persisted flag
      */
     static async writeString(optionsOrContent?: IoWriteTextOptions | string, path?: string): Promise<IoWriteTextResult> {
         const options: IoWriteTextOptions = isIoWriteTextOptions(optionsOrContent)

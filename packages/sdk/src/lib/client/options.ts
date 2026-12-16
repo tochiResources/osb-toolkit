@@ -1,3 +1,4 @@
+import type { IOContext } from '@tochii/osb-toolkit-native/types';
 import type { Configuration } from '../runtime';
 import type { BakeOptions } from '../models/BakeOptions';
 import type { Beatmap } from '../models/Beatmap';
@@ -2499,6 +2500,10 @@ export interface GeneratorContextOptions {
      */
     baseName?: string | null;
     /**
+     * The filesystem context (`native` or `memory`; default `native`).
+     */
+    filesystem?: IOContext | 'native' | 'memory' | null;
+    /**
      * The storyboard height in pixels (default `480`).
      */
     height?: number | null;
@@ -2534,7 +2539,7 @@ export interface GeneratorContextOptions {
 
 /** Type guard for {@link GeneratorContextOptions}. */
 export function isGeneratorContextOptions(value: unknown): value is GeneratorContextOptions {
-    return typeof value === 'object' && value !== null && ('baseName' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value);
+    return typeof value === 'object' && value !== null && ('baseName' in value || 'filesystem' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value);
 }
 
 /**
@@ -5971,7 +5976,7 @@ export interface GeneratorOptions extends GeneratorContextOptions {
 
 /** Type guard for {@link GeneratorOptions}. */
 export function isGeneratorOptions(value: unknown): value is GeneratorOptions {
-    return typeof value === 'object' && value !== null && ('baseName' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value || 'configuration' in value);
+    return typeof value === 'object' && value !== null && ('baseName' in value || 'filesystem' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value || 'configuration' in value);
 }
 
 /**
@@ -5987,7 +5992,7 @@ export interface StoryboardOptions extends GeneratorContextOptions {
 
 /** Type guard for {@link StoryboardOptions}. */
 export function isStoryboardOptions(value: unknown): value is StoryboardOptions {
-    return typeof value === 'object' && value !== null && ('baseName' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value || 'dispose' in value);
+    return typeof value === 'object' && value !== null && ('baseName' in value || 'filesystem' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value || 'dispose' in value);
 }
 
 /** A cubic-bezier easing input: the `CubicBezierEasing` model or `[x1, y1, x2, y2]`. */

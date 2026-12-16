@@ -100,12 +100,19 @@ internal static class ClientSessions
         return new ClientLease(new ClientSession(resolved, StatelessTransportValue), false);
     }
 
+    internal static void SetFilesystem(string? filesystem)
+    {
+        osbTKTransport.FilesystemContext = string.IsNullOrWhiteSpace(filesystem) ? "native" : filesystem!;
+    }
+
     internal static ClientLease Runtime(
         Configuration? configuration,
         double width = 640,
-        double height = 480
+        double height = 480,
+        string? filesystem = null
     )
     {
+        SetFilesystem(filesystem);
         if (configuration is not null && RuntimeSessions.TryGetValue(configuration, out ClientSession? existing))
         {
             return new ClientLease(existing, false);

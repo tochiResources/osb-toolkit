@@ -21,6 +21,8 @@ namespace tochiRes.osbTK;
 /// </summary>
 internal sealed class osbTKTransport : ISynchronousClient, IAsynchronousClient
 {
+    internal static string FilesystemContext { get; set; } = "native";
+
     private readonly NativeRuntime? _sb;
 
     internal osbTKTransport(NativeRuntime? sb = null)
@@ -127,6 +129,10 @@ internal sealed class osbTKTransport : ISynchronousClient, IAsynchronousClient
         string op = path.TrimEnd('/').Split('/')[^1];
         JObject request = options?.Data is null ? new JObject() : JObject.FromObject(options.Data);
         request["op"] = op;
+        if (request["filesystem"] is null)
+        {
+            request["filesystem"] = FilesystemContext;
+        }
         string requestJson = request.ToString(Formatting.None);
 
         string responseJson =

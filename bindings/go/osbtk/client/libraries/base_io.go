@@ -198,23 +198,23 @@ func (c iOBase) Rename(ctx context.Context, options osbClient.IoTransferOptions)
 	return resp, err
 }
 
-// Write: Write bytes to a file and return the written content and resolved path.
+// Write: Write bytes to a file and return whether the content was written, the written content and resolved path.
 //
 // ctx: The request context.
 // options: A request to write raw bytes to a file.
 //
-// returns: The written bytes and resolved file path
+// returns: The written bytes, resolved file path and persisted flag
 func (c iOBase) Write(ctx context.Context, options osbClient.IoWriteOptions) (*osbtk.IoWriteResult, *http.Response, error) {
 	body := osbtk.NewIoWriteRequest(options.Content, options.Path)
 	return c.api().Write(ctx).IoWriteRequest(*body).Execute()
 }
 
-// WriteString: Write a UTF-8 string to a file and return the written content and resolved path.
+// WriteString: Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
 //
 // ctx: The request context.
 // options: A request to write UTF-8 text to a file.
 //
-// returns: The written text and resolved file path
+// returns: The written text, resolved file path and persisted flag
 func (c iOBase) WriteString(ctx context.Context, options osbClient.IoWriteTextOptions) (*osbtk.IoWriteTextResult, *http.Response, error) {
 	body := osbtk.NewIoWriteTextRequest(options.Content, options.Path)
 	return c.api().WriteString(ctx).IoWriteTextRequest(*body).Execute()

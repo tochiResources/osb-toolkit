@@ -673,7 +673,8 @@ ${ctorDocs('Creates a new `Generator` client using the given options. Remember t
         : this(ClientSessions.Runtime(
             (options ?? throw new ArgumentNullException(nameof(options))).Configuration,
             options.Width ?? 640,
-            options.Height ?? 480))
+            options.Height ?? 480,
+            options.Filesystem))
     {
     }
 

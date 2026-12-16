@@ -4772,9 +4772,9 @@ pub(crate) fn io_read_string() {}
     path = "/bridge/IO.write",
     tag = "IO",
     operation_id = "IO.write",
-    description = "Write bytes to a file and return the written content and resolved path.",
+    description = "Write bytes to a file and return whether the content was written, the written content and resolved path.",
     request_body = IoWriteRequest,
-    responses((status = 200, description = "The written bytes and resolved file path", body = IoWriteResult))
+    responses((status = 200, description = "The written bytes, resolved file path and persisted flag", body = IoWriteResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn io_write() {}
@@ -4784,9 +4784,9 @@ pub(crate) fn io_write() {}
     path = "/bridge/IO.writeString",
     tag = "IO",
     operation_id = "IO.writeString",
-    description = "Write a UTF-8 string to a file and return the written content and resolved path.",
+    description = "Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.",
     request_body = IoWriteTextRequest,
-    responses((status = 200, description = "The written text and resolved file path", body = IoWriteTextResult))
+    responses((status = 200, description = "The written text, resolved file path and persisted flag", body = IoWriteTextResult))
 )]
 #[allow(dead_code)]
 pub(crate) fn io_write_string() {}

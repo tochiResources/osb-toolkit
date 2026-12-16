@@ -10,7 +10,7 @@ import { ShapeKind, client } from '@tochii/osb-sdk-js';
 import { OSB, attempt, createTempRoot } from '../shared/helpers';
 
 async function main(): Promise<void> {
-  const root = createTempRoot('libraries-media');
+  const root = await createTempRoot('libraries-media');
   const shapeOutput = join(root, 'shape.png');
 
   try {
@@ -31,7 +31,7 @@ async function main(): Promise<void> {
 
       const info = await client.media.info({ path: shapeOutput });
       const framesDir = join(root, 'frames');
-      client.io.createDirAll(framesDir);
+      await client.io.createDirAll({ path: framesDir });
       const frames = await client.media.extractFrames({
         input: shapeOutput,
         outputDir: framesDir,
@@ -64,7 +64,7 @@ async function main(): Promise<void> {
 
     console.log(results);
   } finally {
-    client.io.removeDirAll(root);
+    await client.io.removeDirAll({ path: root });
   }
 }
 

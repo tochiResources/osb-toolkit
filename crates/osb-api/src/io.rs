@@ -37,22 +37,30 @@ pub struct IoReadResult {
     pub content: Vec<u8>,
 }
 
-/// The result of writing raw bytes: the written content and resolved path.
+/// The result of writing raw bytes: whether the content was persisted, the
+/// resolved path and the bytes that were written.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 pub struct IoWriteResult {
     /// The bytes that were written.
     pub content: Vec<u8>,
     /// The resolved file path; in a browser this is reduced to its base name.
     pub filepath: String,
+    /// Whether the content was persisted to a native filesystem (`false` in a
+    /// memory filesystem context).
+    pub written: bool,
 }
 
-/// The result of writing text: the written content and resolved path.
+/// The result of writing text: whether the content was persisted, the resolved
+/// path and the text that was written.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema)]
 pub struct IoWriteTextResult {
     /// The text that was written.
     pub content: String,
     /// The resolved file path; in a browser this is reduced to its base name.
     pub filepath: String,
+    /// Whether the content was persisted to a native filesystem (`false` in a
+    /// memory filesystem context).
+    pub written: bool,
 }
 
 /// The sorted entry names of a directory.

@@ -1075,6 +1075,8 @@ type GeneratorCameraCreateOptions struct {
 type GeneratorContextOptions struct {
 	// The script base identifier.
 	BaseName *string
+	// The filesystem context (`native` or `memory`; default `native`).
+	Filesystem *string
 	// The storyboard height in pixels (default `480`).
 	Height *float64
 	// The mapset root directory.

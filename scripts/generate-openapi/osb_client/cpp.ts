@@ -1788,6 +1788,7 @@ inline ${tag}::~${tag}() = default;`;
               library,
               std::make_shared<detail::RuntimeBridge>(
                   options.configuration != nullptr ? *options.configuration : library,
+                  options.filesystem.value_or("native"),
                   options.width.value_or(640.0),
                   options.height.value_or(480.0))) {}
     /// Creates a generator client using options carrying its configuration library.
@@ -1796,6 +1797,7 @@ inline ${tag}::~${tag}() = default;`;
               detail::require_library(options.configuration),
               std::make_shared<detail::RuntimeBridge>(
                   detail::require_library(options.configuration),
+                  options.filesystem.value_or("native"),
                   options.width.value_or(640.0),
                   options.height.value_or(480.0))) {}`;
       break;
@@ -2235,6 +2237,11 @@ struct RuntimeBridge {
     sdk::Runtime runtime;
     /// Creates a runtime with the given resolution.
     RuntimeBridge(const Library& library, double width, double height) : runtime(library, width, height) {}
+    /// Creates a runtime with the given resolution and filesystem context.
+    RuntimeBridge(const Library& library, const std::string& filesystem, double width, double height)
+        : runtime(library, width, height) {
+        ::osbtk::filesystem_context() = filesystem.empty() ? "native" : filesystem;
+    }
 };
 
 inline const Library*& stateless_library_slot() {
@@ -2314,6 +2321,7 @@ auto create_storyboard(const Library& library, const StoryboardOptions& options,
     GeneratorOptions generator_options;
     generator_options.width = options.width;
     generator_options.height = options.height;
+    generator_options.filesystem = options.filesystem;
     detail::StoryboardRuntimeGuard guard{
         new Generator(library, generator_options),
         options.dispose,
@@ -2329,6 +2337,7 @@ auto create_storyboard(const Library& library, const sdk::StoryboardOptions& opt
     converted.width = options.width;
     converted.height = options.height;
     converted.dispose = options.dispose;
+    converted.filesystem = options.filesystem;
     return create_storyboard(library, converted, std::forward<Callback>(callback));
 }
 

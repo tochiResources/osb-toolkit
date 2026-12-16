@@ -40,7 +40,8 @@ public class Generator extends moe.tochi.osbtk.client.base.runtime.Generator imp
         this(ClientSessions.runtime(
                 java.util.Objects.requireNonNull(options, "options").configuration,
                 options.width != null ? options.width : 640.0,
-                options.height != null ? options.height : 480.0));
+                options.height != null ? options.height : 480.0,
+                options.filesystem));
     }
 
     private Generator(ClientLease lease) {

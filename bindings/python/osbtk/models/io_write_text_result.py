@@ -17,7 +17,7 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictStr
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
 from typing import Optional, Set
 from typing_extensions import Self
@@ -25,11 +25,12 @@ from pydantic_core import to_jsonable_python
 
 class IoWriteTextResult(BaseModel):
     """
-    The result of writing text: the written content and resolved path.
+    The result of writing text: whether the content was persisted, the resolved path and the text that was written.
     """ # noqa: E501
     content: StrictStr = Field(description="The text that was written.")
     filepath: StrictStr = Field(description="The resolved file path; in a browser this is reduced to its base name.")
-    __properties: ClassVar[List[str]] = ["content", "filepath"]
+    written: StrictBool = Field(description="Whether the content was persisted to a native filesystem (`false` in a memory filesystem context).")
+    __properties: ClassVar[List[str]] = ["content", "filepath", "written"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -83,7 +84,8 @@ class IoWriteTextResult(BaseModel):
 
         _obj = cls.model_validate({
             "content": obj.get("content"),
-            "filepath": obj.get("filepath")
+            "filepath": obj.get("filepath"),
+            "written": obj.get("written")
         })
         return _obj
 

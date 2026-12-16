@@ -40,6 +40,12 @@ public final class StoryboardOptions extends GeneratorContextOptions {
         }
 
         @Override
+        public Builder filesystem(String value) {
+            super.filesystem(value);
+            return this;
+        }
+
+        @Override
         public Builder mapsetPath(String value) {
             super.mapsetPath(value);
             return this;

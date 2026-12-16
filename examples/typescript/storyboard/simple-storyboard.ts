@@ -113,7 +113,7 @@ async function main(): Promise<void> {
 
     // Write the generated `.osb` with the toolkit IO surface.
     const outputPath = join(tmpdir(), 'osbtk-simple-storyboard.osb');
-    client.io.writeText(outputPath, exported.osb);
+    await client.io.writeString({ path: outputPath, content: exported.osb });
 
     console.log({
       outputPath,
@@ -127,7 +127,7 @@ async function main(): Promise<void> {
         warnings: report.warningCount,
       },
       stats: exported.stats,
-      bytes: client.io.fileSize(outputPath),
+      bytes: await client.io.fileSize({ path: outputPath }),
     });
   });
 }

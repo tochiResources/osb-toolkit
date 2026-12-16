@@ -22,6 +22,14 @@ pub struct GeneratorContextRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub base_name: Option<Option<String>>,
+    /// The filesystem context (`native` or `memory`; default `native`).
+    #[serde(
+        rename = "filesystem",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub filesystem: Option<Option<String>>,
     /// The storyboard height in pixels (default `480`).
     #[serde(
         rename = "height",
@@ -93,6 +101,7 @@ impl GeneratorContextRequest {
     pub fn new() -> GeneratorContextRequest {
         GeneratorContextRequest {
             base_name: None,
+            filesystem: None,
             height: None,
             mapset_path: None,
             multithreaded: None,

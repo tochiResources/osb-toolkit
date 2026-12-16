@@ -39,6 +39,15 @@ public final class ClientSessions {
      * supplied client is used as-is.
      */
     public static ClientLease runtime(ApiClient apiClient, double width, double height) {
+        return runtime(apiClient, width, height, null);
+    }
+
+    /**
+     * Returns a live runtime bridge lease after selecting the filesystem context.
+     */
+    public static ClientLease runtime(
+            ApiClient apiClient, double width, double height, String filesystem) {
+        BridgeInterceptor.setFilesystemContext(filesystem);
         if (apiClient != null) {
             ClientSession existing;
             synchronized (RUNTIME_SESSIONS) {

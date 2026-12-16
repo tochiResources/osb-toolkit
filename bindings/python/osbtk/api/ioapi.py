@@ -3829,9 +3829,9 @@ class IOAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> IoWriteResult:
-        """Write bytes to a file and return the written content and resolved path.
+        """Write bytes to a file and return whether the content was written, the written content and resolved path.
 
-        Write bytes to a file and return the written content and resolved path.
+        Write bytes to a file and return whether the content was written, the written content and resolved path.
 
         :param io_write_request: (required)
         :type io_write_request: IoWriteRequest
@@ -3896,9 +3896,9 @@ class IOAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[IoWriteResult]:
-        """Write bytes to a file and return the written content and resolved path.
+        """Write bytes to a file and return whether the content was written, the written content and resolved path.
 
-        Write bytes to a file and return the written content and resolved path.
+        Write bytes to a file and return whether the content was written, the written content and resolved path.
 
         :param io_write_request: (required)
         :type io_write_request: IoWriteRequest
@@ -3963,9 +3963,9 @@ class IOAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Write bytes to a file and return the written content and resolved path.
+        """Write bytes to a file and return whether the content was written, the written content and resolved path.
 
-        Write bytes to a file and return the written content and resolved path.
+        Write bytes to a file and return whether the content was written, the written content and resolved path.
 
         :param io_write_request: (required)
         :type io_write_request: IoWriteRequest
@@ -4102,9 +4102,9 @@ class IOAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> IoWriteTextResult:
-        """Write a UTF-8 string to a file and return the written content and resolved path.
+        """Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
 
-        Write a UTF-8 string to a file and return the written content and resolved path.
+        Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
 
         :param io_write_text_request: (required)
         :type io_write_text_request: IoWriteTextRequest
@@ -4169,9 +4169,9 @@ class IOAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[IoWriteTextResult]:
-        """Write a UTF-8 string to a file and return the written content and resolved path.
+        """Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
 
-        Write a UTF-8 string to a file and return the written content and resolved path.
+        Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
 
         :param io_write_text_request: (required)
         :type io_write_text_request: IoWriteTextRequest
@@ -4236,9 +4236,9 @@ class IOAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Write a UTF-8 string to a file and return the written content and resolved path.
+        """Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
 
-        Write a UTF-8 string to a file and return the written content and resolved path.
+        Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
 
         :param io_write_text_request: (required)
         :type io_write_text_request: IoWriteTextRequest

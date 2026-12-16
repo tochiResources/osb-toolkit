@@ -24,6 +24,10 @@ export interface GeneratorContextRequest {
      */
     baseName?: string | null;
     /**
+     * The filesystem context (`native` or `memory`; default `native`).
+     */
+    filesystem?: string | null;
+    /**
      * The storyboard height in pixels (default `480`).
      */
     height?: number | null;
@@ -81,6 +85,7 @@ export function GeneratorContextRequestFromJSONTyped(json: any, ignoreDiscrimina
     return {
         
         'baseName': json['baseName'] === undefined ? undefined : json['baseName'] === null ? null : json['baseName'],
+        'filesystem': json['filesystem'] === undefined ? undefined : json['filesystem'] === null ? null : json['filesystem'],
         'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
         'mapsetPath': json['mapsetPath'] === undefined ? undefined : json['mapsetPath'] === null ? null : json['mapsetPath'],
         'multithreaded': json['multithreaded'] === undefined ? undefined : json['multithreaded'] === null ? null : json['multithreaded'],
@@ -110,6 +115,7 @@ export function GeneratorContextRequestToJSONTyped(value?: GeneratorContextReque
     return {
         
         'baseName': value['baseName'],
+        'filesystem': value['filesystem'],
         'height': value['height'],
         'mapsetPath': value['mapsetPath'],
         'multithreaded': value['multithreaded'],

@@ -51,6 +51,11 @@ func NewGenerator(optionsOrWidth any, height ...float64) (*Generator, error) {
 	if options.Height != nil {
 		heightValue = *options.Height
 	}
+	filesystem := "native"
+	if options.Filesystem != nil {
+		filesystem = *options.Filesystem
+	}
+	osbtk.SetFilesystemContext(filesystem)
 	session, err := osbtk.NewRuntimeSession(options.Configuration, width, heightValue)
 	if err != nil {
 		return nil, err

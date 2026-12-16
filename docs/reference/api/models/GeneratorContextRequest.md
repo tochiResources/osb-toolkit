@@ -6,6 +6,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **baseName** | **String** | The script base identifier. | [optional] [default to null] |
+| **filesystem** | **String** | The filesystem context (&#x60;native&#x60; or &#x60;memory&#x60;; default &#x60;native&#x60;). | [optional] [default to null] |
 | **height** | **Double** | The storyboard height in pixels (default &#x60;480&#x60;). | [optional] [default to null] |
 | **mapsetPath** | **String** | The mapset root directory. | [optional] [default to null] |
 | **multithreaded** | **Boolean** | Whether the effect is marked multithreaded. | [optional] [default to null] |

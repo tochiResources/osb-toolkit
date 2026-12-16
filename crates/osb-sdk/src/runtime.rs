@@ -126,6 +126,7 @@ where
     E: From<Error>,
     F: FnOnce(&mut Runtime) -> Result<T, E>,
 {
+    crate::client::set_filesystem(options.context.filesystem.as_deref());
     let width = options.context.width.unwrap_or(640.0);
     let height = options.context.height.unwrap_or(480.0);
     let mut guard = StoryboardRuntimeGuard {
@@ -777,7 +778,13 @@ impl Runtime {
         self.call(request)
     }
 
-    pub(crate) fn call<T: DeserializeOwned>(&mut self, request: Value) -> Result<T, Error> {
+    pub(crate) fn call<T: DeserializeOwned>(&mut self, mut request: Value) -> Result<T, Error> {
+        if let Some(object) = request.as_object_mut() {
+            object.insert(
+                "filesystem".to_string(),
+                json!(osb_core::io::filesystem().as_str()),
+            );
+        }
         parse(&osb_native::runtime_exec(
             &mut self.inner,
             &request.to_string(),

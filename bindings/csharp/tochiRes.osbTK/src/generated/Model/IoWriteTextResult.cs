@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// The result of writing text: the written content and resolved path.
+    /// The result of writing text: whether the content was persisted, the resolved path and the text that was written.
     /// </summary>
     [DataContract(Name = "IoWriteTextResult")]
     public partial class IoWriteTextResult : IValidatableObject
@@ -44,7 +44,8 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="content">The text that was written. (required).</param>
         /// <param name="filepath">The resolved file path; in a browser this is reduced to its base name. (required).</param>
-        public IoWriteTextResult(string content = default, string filepath = default)
+        /// <param name="written">Whether the content was persisted to a native filesystem (&#x60;false&#x60; in a memory filesystem context). (required).</param>
+        public IoWriteTextResult(string content = default, string filepath = default, bool written = default)
         {
             // to ensure "content" is required (not null)
             if (content == null)
@@ -58,6 +59,7 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("filepath is a required property for IoWriteTextResult and cannot be null");
             }
             this.Filepath = filepath;
+            this.Written = written;
         }
 
         /// <summary>
@@ -75,6 +77,13 @@ namespace tochiRes.osbTK.Model
         public string Filepath { get; set; }
 
         /// <summary>
+        /// Whether the content was persisted to a native filesystem (&#x60;false&#x60; in a memory filesystem context).
+        /// </summary>
+        /// <value>Whether the content was persisted to a native filesystem (&#x60;false&#x60; in a memory filesystem context).</value>
+        [DataMember(Name = "written", IsRequired = true, EmitDefaultValue = true)]
+        public bool Written { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -84,6 +93,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("class IoWriteTextResult {\n");
             sb.Append("  Content: ").Append(Content).Append("\n");
             sb.Append("  Filepath: ").Append(Filepath).Append("\n");
+            sb.Append("  Written: ").Append(Written).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

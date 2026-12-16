@@ -71,14 +71,14 @@ export async function attempt<T>(
 }
 
 /** Creates a temporary directory for an example and returns its path. */
-export function createTempRoot(name: string): string {
+export async function createTempRoot(name: string): Promise<string> {
   const root = join(tmpdir(), `osbtk-ts-${name}-${Date.now()}`);
-  client.io.createDirAll(root);
+  await client.io.createDirAll({ path: root });
   return root;
 }
 
 /** Writes a short mono 440 Hz WAV file for audio examples. */
-export function writeWav(path: string): void {
+export async function writeWav(path: string): Promise<void> {
   const sampleRate = 8000;
   const samples = 800;
   const bytes = new Uint8Array(44 + samples * 2);
@@ -102,5 +102,5 @@ export function writeWav(path: string): void {
     const value = Math.round(Math.sin((i / sampleRate) * 2 * Math.PI * 440) * 12000);
     view.setInt16(44 + i * 2, value, true);
   }
-  client.io.write(path, bytes);
+  await client.io.write({ path, content: Array.from(bytes) });
 }

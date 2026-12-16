@@ -306,10 +306,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="ioTransferRequest"></param>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// Write bytes to a file and return the written content and resolved path.
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <remarks>
-        /// Write bytes to a file and return the written content and resolved path.
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteRequest"></param>
@@ -317,19 +317,19 @@ namespace tochiRes.osbTK.Api
         IoWriteResult Write(IoWriteRequest ioWriteRequest);
 
         /// <summary>
-        /// Write bytes to a file and return the written content and resolved path.
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <remarks>
-        /// Write bytes to a file and return the written content and resolved path.
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteRequest"></param>
         /// <returns>ApiResponse of IoWriteResult</returns>
         /// <summary>
-        /// Write a UTF-8 string to a file and return the written content and resolved path.
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <remarks>
-        /// Write a UTF-8 string to a file and return the written content and resolved path.
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteTextRequest"></param>
@@ -337,10 +337,10 @@ namespace tochiRes.osbTK.Api
         IoWriteTextResult WriteString(IoWriteTextRequest ioWriteTextRequest);
 
         /// <summary>
-        /// Write a UTF-8 string to a file and return the written content and resolved path.
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <remarks>
-        /// Write a UTF-8 string to a file and return the written content and resolved path.
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteTextRequest"></param>
@@ -659,10 +659,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// Write bytes to a file and return the written content and resolved path.
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <remarks>
-        /// Write bytes to a file and return the written content and resolved path.
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteRequest"></param>
@@ -671,20 +671,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<IoWriteResult> WriteAsync(IoWriteRequest ioWriteRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Write bytes to a file and return the written content and resolved path.
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <remarks>
-        /// Write bytes to a file and return the written content and resolved path.
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (IoWriteResult)</returns>
         /// <summary>
-        /// Write a UTF-8 string to a file and return the written content and resolved path.
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <remarks>
-        /// Write a UTF-8 string to a file and return the written content and resolved path.
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteTextRequest"></param>
@@ -693,10 +693,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<IoWriteTextResult> WriteStringAsync(IoWriteTextRequest ioWriteTextRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Write a UTF-8 string to a file and return the written content and resolved path.
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <remarks>
-        /// Write a UTF-8 string to a file and return the written content and resolved path.
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteTextRequest"></param>
@@ -2522,7 +2522,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Write bytes to a file and return the written content and resolved path. Write bytes to a file and return the written content and resolved path.
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Write bytes to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteRequest"></param>
@@ -2534,7 +2534,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Write bytes to a file and return the written content and resolved path. Write bytes to a file and return the written content and resolved path.
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Write bytes to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteRequest"></param>
@@ -2578,7 +2578,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Write bytes to a file and return the written content and resolved path. Write bytes to a file and return the written content and resolved path.
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Write bytes to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteRequest"></param>
@@ -2591,7 +2591,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Write bytes to a file and return the written content and resolved path. Write bytes to a file and return the written content and resolved path.
+        /// Write bytes to a file and return whether the content was written, the written content and resolved path. Write bytes to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteRequest"></param>
@@ -2639,7 +2639,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Write a UTF-8 string to a file and return the written content and resolved path. Write a UTF-8 string to a file and return the written content and resolved path.
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteTextRequest"></param>
@@ -2651,7 +2651,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Write a UTF-8 string to a file and return the written content and resolved path. Write a UTF-8 string to a file and return the written content and resolved path.
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteTextRequest"></param>
@@ -2695,7 +2695,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Write a UTF-8 string to a file and return the written content and resolved path. Write a UTF-8 string to a file and return the written content and resolved path.
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteTextRequest"></param>
@@ -2708,7 +2708,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Write a UTF-8 string to a file and return the written content and resolved path. Write a UTF-8 string to a file and return the written content and resolved path.
+        /// Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path. Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="ioWriteTextRequest"></param>

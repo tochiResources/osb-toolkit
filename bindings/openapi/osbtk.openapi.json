@@ -5185,6 +5185,13 @@
               "null"
             ]
           },
+          "filesystem": {
+            "description": "The filesystem context (`native` or `memory`; default `native`).",
+            "type": [
+              "string",
+              "null"
+            ]
+          },
           "height": {
             "description": "The storyboard height in pixels (default `480`).",
             "format": "double",
@@ -7025,7 +7032,7 @@
         "type": "object"
       },
       "IoWriteResult": {
-        "description": "The result of writing raw bytes: the written content and resolved path.",
+        "description": "The result of writing raw bytes: whether the content was persisted, the\nresolved path and the bytes that were written.",
         "properties": {
           "content": {
             "description": "The bytes that were written.",
@@ -7039,11 +7046,16 @@
           "filepath": {
             "description": "The resolved file path; in a browser this is reduced to its base name.",
             "type": "string"
+          },
+          "written": {
+            "description": "Whether the content was persisted to a native filesystem (`false` in a\nmemory filesystem context).",
+            "type": "boolean"
           }
         },
         "required": [
           "content",
-          "filepath"
+          "filepath",
+          "written"
         ],
         "type": "object"
       },
@@ -7066,7 +7078,7 @@
         "type": "object"
       },
       "IoWriteTextResult": {
-        "description": "The result of writing text: the written content and resolved path.",
+        "description": "The result of writing text: whether the content was persisted, the resolved\npath and the text that was written.",
         "properties": {
           "content": {
             "description": "The text that was written.",
@@ -7075,11 +7087,16 @@
           "filepath": {
             "description": "The resolved file path; in a browser this is reduced to its base name.",
             "type": "string"
+          },
+          "written": {
+            "description": "Whether the content was persisted to a native filesystem (`false` in a\nmemory filesystem context).",
+            "type": "boolean"
           }
         },
         "required": [
           "content",
-          "filepath"
+          "filepath",
+          "written"
         ],
         "type": "object"
       },
@@ -19711,7 +19728,7 @@
     },
     "/bridge/IO.write": {
       "post": {
-        "description": "Write bytes to a file and return the written content and resolved path.",
+        "description": "Write bytes to a file and return whether the content was written, the written content and resolved path.",
         "operationId": "IO.write",
         "requestBody": {
           "content": {
@@ -19732,18 +19749,18 @@
                 }
               }
             },
-            "description": "The written bytes and resolved file path"
+            "description": "The written bytes, resolved file path and persisted flag"
           }
         },
         "tags": [
           "IO"
         ],
-        "summary": "Write bytes to a file and return the written content and resolved path."
+        "summary": "Write bytes to a file and return whether the content was written, the written content and resolved path."
       }
     },
     "/bridge/IO.writeString": {
       "post": {
-        "description": "Write a UTF-8 string to a file and return the written content and resolved path.",
+        "description": "Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.",
         "operationId": "IO.writeString",
         "requestBody": {
           "content": {
@@ -19764,13 +19781,13 @@
                 }
               }
             },
-            "description": "The written text and resolved file path"
+            "description": "The written text, resolved file path and persisted flag"
           }
         },
         "tags": [
           "IO"
         ],
-        "summary": "Write a UTF-8 string to a file and return the written content and resolved path."
+        "summary": "Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path."
       }
     },
     "/bridge/Image.info": {

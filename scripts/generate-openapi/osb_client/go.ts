@@ -657,6 +657,11 @@ func New${className}(optionsOrWidth any, height ...float64) (*${className}, erro
 \tif options.Height != nil {
 \t\theightValue = *options.Height
 \t}
+\tfilesystem := "native"
+\tif options.Filesystem != nil {
+\t\tfilesystem = *options.Filesystem
+\t}
+\tosbtk.SetFilesystemContext(filesystem)
 \tsession, err := osbtk.NewRuntimeSession(options.Configuration, width, heightValue)
 \tif err != nil {
 \t\treturn nil, err

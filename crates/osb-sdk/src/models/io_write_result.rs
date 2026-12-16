@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// IoWriteResult : The result of writing raw bytes: the written content and resolved path.
+/// IoWriteResult : The result of writing raw bytes: whether the content was persisted, the resolved path and the bytes that were written.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct IoWriteResult {
     /// The bytes that were written.
@@ -20,11 +20,18 @@ pub struct IoWriteResult {
     /// The resolved file path; in a browser this is reduced to its base name.
     #[serde(rename = "filepath")]
     pub filepath: String,
+    /// Whether the content was persisted to a native filesystem (`false` in a memory filesystem context).
+    #[serde(rename = "written")]
+    pub written: bool,
 }
 
 impl IoWriteResult {
-    /// The result of writing raw bytes: the written content and resolved path.
-    pub fn new(content: Vec<i32>, filepath: String) -> IoWriteResult {
-        IoWriteResult { content, filepath }
+    /// The result of writing raw bytes: whether the content was persisted, the resolved path and the bytes that were written.
+    pub fn new(content: Vec<i32>, filepath: String, written: bool) -> IoWriteResult {
+        IoWriteResult {
+            content,
+            filepath,
+            written,
+        }
     }
 }

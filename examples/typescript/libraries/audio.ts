@@ -10,9 +10,9 @@ import { client, createStoryboard } from '@tochii/osb-sdk-js';
 import { attempt, createTempRoot, writeWav } from '../shared/helpers';
 
 async function main(): Promise<void> {
-  const root = createTempRoot('libraries-audio');
+  const root = await createTempRoot('libraries-audio');
   const wavPath = join(root, 'tone.wav');
-  writeWav(wavPath);
+  await writeWav(wavPath);
 
   try {
     await createStoryboard(async generator => {
@@ -31,7 +31,7 @@ async function main(): Promise<void> {
       });
     });
   } finally {
-    client.io.removeDirAll(root);
+    await client.io.removeDirAll({ path: root });
   }
 }
 

@@ -25,6 +25,8 @@ pub enum Environment {
     Deno,
     /// A browser (or web worker) with no filesystem.
     Browser,
+    /// The selected in-memory filesystem context.
+    Memory,
     /// A WASM host that could not be identified.
     Unknown,
 }
@@ -38,6 +40,7 @@ impl Environment {
             Environment::Bun => "bun",
             Environment::Deno => "deno",
             Environment::Browser => "browser",
+            Environment::Memory => "memory",
             Environment::Unknown => "unknown",
         }
     }
@@ -54,6 +57,9 @@ impl Environment {
 /// Detects the environment the current build is running in (the OS).
 #[cfg(not(target_arch = "wasm32"))]
 pub fn environment() -> Environment {
+    if crate::io::filesystem() == crate::io::FilesystemContext::Memory && !crate::io::has_host() {
+        return Environment::Memory;
+    }
     Environment::Native
 }
 
@@ -63,6 +69,9 @@ pub fn environment() -> Environment {
 pub fn environment() -> Environment {
     use js_sys::{global, Reflect};
     use wasm_bindgen::JsValue;
+    if crate::io::filesystem() == crate::io::FilesystemContext::Memory && !crate::io::has_host() {
+        return Environment::Memory;
+    }
     let global = global();
     let has = |name: &str| {
         Reflect::get(&global, &JsValue::from_str(name))
@@ -126,12 +135,15 @@ pub fn read_string(path: impl AsRef<Path>) -> Result<String> {
 }
 
 /// Write bytes to a file, creating or truncating it.
-pub fn write(path: impl AsRef<Path>, bytes: impl AsRef<[u8]>) -> Result<()> {
+pub fn write(path: impl AsRef<Path>, bytes: impl AsRef<[u8]>) -> Result<crate::io::WriteResult> {
     crate::io::write(path, bytes).map_err(Error::IO)
 }
 
 /// Write a string to a file, creating or truncating it.
-pub fn write_string(path: impl AsRef<Path>, contents: impl AsRef<str>) -> Result<()> {
+pub fn write_string(
+    path: impl AsRef<Path>,
+    contents: impl AsRef<str>,
+) -> Result<crate::io::WriteTextResult> {
     crate::io::write_string(path, contents).map_err(Error::IO)
 }
 
@@ -363,7 +375,9 @@ mod tests {
     fn native_io_round_trips() {
         let dir = crate::io::temp_dir_create("osb-io-wasm").unwrap();
         let file = dir.join("a.txt");
-        write_string(&file, "hello").unwrap();
+        let written = write_string(&file, "hello").unwrap();
+        assert!(written.written);
+        assert_eq!(written.content, "hello");
         assert!(exists(&file));
         assert!(is_file(&file));
         assert!(!is_dir(&file));

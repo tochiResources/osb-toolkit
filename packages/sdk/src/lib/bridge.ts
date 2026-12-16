@@ -1,9 +1,82 @@
 import * as native from '@tochii/osb-toolkit-native/runtime';
 import { BrowserIO } from '@tochii/osb-toolkit-native/browser';
 import { NodeIO } from '@tochii/osb-toolkit-native/node';
-import type { IO } from '@tochii/osb-toolkit-native/types';
+import type { IO, IOContext } from '@tochii/osb-toolkit-native/types';
 
-import { Configuration, type FetchAPI } from './runtime';
+import { Configuration, type FetchAPI, type Middleware } from './runtime';
+
+/** A filesystem option value accepted by the SDK factories and options. */
+export type FilesystemOption = IOContext | 'native' | 'memory';
+
+type RequestFilesystem = 'native' | 'memory';
+
+type ResolvedIOContext = Exclude<IOContext, 'auto'>;
+
+const requestContextState: { filesystem: RequestFilesystem } = { filesystem: 'native' };
+
+/** The filesystem context attached to outgoing native bridge requests. */
+export function currentRequestFilesystem(): RequestFilesystem {
+  return requestContextState.filesystem;
+}
+
+function filesystemForContext(context: ResolvedIOContext): RequestFilesystem {
+  return context === 'node' ? 'native' : 'memory';
+}
+
+/**
+ * A request middleware that attaches the resolved filesystem context to every
+ * generated client request before it reaches the native bridge.
+ */
+export function requestContextMiddleware(
+  _filesystem?: RequestFilesystem
+): Middleware {
+  return {
+    pre: async context => {
+      const body = context.init.body;
+      if (typeof body !== 'string' || body.length === 0) {
+        return;
+      }
+      try {
+        const parsed = JSON.parse(body) as unknown;
+        if (typeof parsed !== 'object' || parsed === null || Array.isArray(parsed)) {
+          return;
+        }
+        const fields = parsed as Record<string, unknown>;
+        const op = context.url.split('?')[0]!.split('/').filter(Boolean).pop() ?? '';
+        let active = currentRequestFilesystem();
+        if (typeof fields.filesystem === 'string') {
+          if (op === 'Generator.configureContext') {
+            resolveFilesystem(fields.filesystem as FilesystemOption);
+            active = currentRequestFilesystem();
+          } else if (fields.filesystem === 'native' || fields.filesystem === 'memory') {
+            active = fields.filesystem;
+          }
+        }
+        const request = { ...fields, filesystem: active };
+        return {
+          url: context.url,
+          init: { ...context.init, body: JSON.stringify(request) },
+        };
+      } catch {
+        return;
+      }
+    },
+  };
+}
+
+function withRequestFilesystem(request: unknown): unknown {
+  if (typeof request !== 'object' || request === null || Array.isArray(request)) {
+    return request;
+  }
+  const fields = request as Record<string, unknown>;
+  return {
+    ...fields,
+    filesystem:
+      fields.filesystem === 'native' || fields.filesystem === 'memory'
+        ? fields.filesystem
+        : currentRequestFilesystem(),
+  };
+}
 
 /**
  * The SDK's bridge transport helpers: route the generated OpenAPI clients to the
@@ -57,7 +130,7 @@ export function bridgeFetch(exec: BridgeExec): FetchAPI {
 export function nativeFetch(): FetchAPI {
   return bridgeFetch(request => {
     resolveIO();
-    return native.invoke(request);
+    return native.invoke(withRequestFilesystem(request));
   });
 }
 
@@ -66,12 +139,17 @@ export function nativeFetch(): FetchAPI {
  * storyboard runtime surface (`Generator`/`Layer`/`Sprite` and the loaded audio).
  */
 export function runtimeFetch(handle: { exec(request: unknown): unknown }): FetchAPI {
-  return bridgeFetch(request => handle.exec(request));
+  return bridgeFetch(request => handle.exec(withRequestFilesystem(request)));
 }
 
 /** A `Configuration` whose transport is the stateless native bridge. */
-export function nativeConfiguration(): Configuration {
-  return new Configuration({ fetchApi: nativeFetch() });
+export function nativeConfiguration(
+  filesystem: RequestFilesystem = currentRequestFilesystem()
+): Configuration {
+  return new Configuration({
+    fetchApi: nativeFetch(),
+    middleware: [requestContextMiddleware(filesystem)],
+  });
 }
 
 let sharedStatelessConfiguration: Configuration | undefined;
@@ -83,7 +161,7 @@ let sharedStatelessConfiguration: Configuration | undefined;
  */
 export function statelessConfiguration(): Configuration {
   resolveIO();
-  sharedStatelessConfiguration ??= nativeConfiguration();
+  sharedStatelessConfiguration ??= nativeConfiguration(currentRequestFilesystem());
   return sharedStatelessConfiguration;
 }
 
@@ -98,15 +176,56 @@ function isNodeRuntime(): boolean {
 
 let sharedIO: IO | undefined;
 
+function detectIOContext(): ResolvedIOContext {
+  return isNodeRuntime() ? 'node' : 'browser';
+}
+
+function resetSharedConfigurations(): void {
+  sharedStatelessConfiguration = undefined;
+  sharedIOConfiguration = undefined;
+}
+
 /**
  * Resolves the stateless IO implementation for the current host context. Mixed
  * contexts (for example a browser-like environment running under Node, such as
  * Electron with node integration or a DOM test harness) prefer the Node host;
  * pure browser contexts use the in-memory browser host.
+ *
+ * An explicit context selects that host; `'auto'` resolves the detected host.
+ * Passing no context keeps the current shared host (or resolves it on first use).
  */
-export function resolveIO(): IO {
-  sharedIO ??= isNodeRuntime() ? new NodeIO() : new BrowserIO();
+export function resolveIO(context?: IOContext): IO {
+  if (context !== undefined) {
+    const resolved: ResolvedIOContext = context === 'auto' ? detectIOContext() : context;
+    sharedIO = resolved === 'node' ? new NodeIO() : new BrowserIO();
+    requestContextState.filesystem = filesystemForContext(resolved);
+    resetSharedConfigurations();
+    return sharedIO;
+  }
+  if (!sharedIO) {
+    const resolved = detectIOContext();
+    sharedIO = resolved === 'node' ? new NodeIO() : new BrowserIO();
+    requestContextState.filesystem = filesystemForContext(resolved);
+  }
   return sharedIO;
+}
+
+/**
+ * Resolves the IO host for a `filesystem` SDK option. `'memory'` uses the
+ * in-memory browser host, `'native'` resolves the detected host, and an
+ * `IOContext` selects it explicitly.
+ */
+export function resolveFilesystem(filesystem?: FilesystemOption | null): IO {
+  if (filesystem === undefined || filesystem === null) {
+    return resolveIO();
+  }
+  if (filesystem === 'memory') {
+    return resolveIO('browser');
+  }
+  if (filesystem === 'native') {
+    return resolveIO('auto');
+  }
+  return resolveIO(filesystem);
 }
 
 let sharedIOConfiguration: Configuration | undefined;
@@ -124,8 +243,14 @@ export function ioConfiguration(): Configuration {
 }
 
 /** A `Configuration` whose transport is a live runtime handle's bridge. */
-export function runtimeConfiguration(handle: { exec(request: unknown): unknown }): Configuration {
-  return new Configuration({ fetchApi: runtimeFetch(handle) });
+export function runtimeConfiguration(
+  handle: { exec(request: unknown): unknown },
+  filesystem: RequestFilesystem = currentRequestFilesystem()
+): Configuration {
+  return new Configuration({
+    fetchApi: runtimeFetch(handle),
+    middleware: [requestContextMiddleware(filesystem)],
+  });
 }
 
 /** The client configuration and owned bridge lifecycle for a generated client superset. */
@@ -165,17 +290,17 @@ export function resolveClientConfiguration(configuration?: Configuration): Resol
 export function resolveRuntimeConfiguration(
   configuration?: Configuration,
   width = 640,
-  height = 480
+  height = 480,
+  filesystem?: FilesystemOption | null
 ): ResolvedClientConfiguration {
+  resolveFilesystem(filesystem);
   if (configuration) {
-    resolveIO();
     return { configuration, dispose: () => {} };
   }
-  resolveIO();
   const handle = new native.Runtime(width, height);
   const owned: OwnedRuntime = {
     handle,
-    configuration: new Configuration({ fetchApi: bridgeFetch(request => handle.exec(request)) }),
+    configuration: runtimeConfiguration(handle),
     dispose: () => {
       finalizer.unregister(owned);
       handle.dispose();

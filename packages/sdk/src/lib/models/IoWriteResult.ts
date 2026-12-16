@@ -14,7 +14,8 @@
 
 import { mapValues } from '../runtime';
 /**
- * The result of writing raw bytes: the written content and resolved path.
+ * The result of writing raw bytes: whether the content was persisted, the
+ * resolved path and the bytes that were written.
  * @export
  * @interface IoWriteResult
  */
@@ -27,6 +28,11 @@ export interface IoWriteResult {
      * The resolved file path; in a browser this is reduced to its base name.
      */
     filepath: string;
+    /**
+     * Whether the content was persisted to a native filesystem (`false` in a
+     * memory filesystem context).
+     */
+    written: boolean;
 }
 
 /**
@@ -35,6 +41,7 @@ export interface IoWriteResult {
 export function instanceOfIoWriteResult(value: object): value is IoWriteResult {
     if (!('content' in value) || value['content'] === undefined) return false;
     if (!('filepath' in value) || value['filepath'] === undefined) return false;
+    if (!('written' in value) || value['written'] === undefined) return false;
     return true;
 }
 
@@ -56,6 +63,7 @@ export function IoWriteResultFromJSONTyped(json: any, ignoreDiscriminator: boole
         
         'content': json['content'],
         'filepath': json['filepath'],
+        'written': json['written'],
     };
 }
 
@@ -78,6 +86,7 @@ export function IoWriteResultToJSONTyped(value?: IoWriteResult | null, ignoreDis
         
         'content': value['content'],
         'filepath': value['filepath'],
+        'written': value['written'],
     };
 }
 

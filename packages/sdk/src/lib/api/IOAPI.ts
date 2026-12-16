@@ -873,8 +873,8 @@ export class IOAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Write bytes to a file and return the written content and resolved path.
-     * Write bytes to a file and return the written content and resolved path.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
      */
     protected async _writeRaw(requestParameters: ApiIOAPIWriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoWriteResult>> {
         const requestOptions = await this._writeRequestOpts(requestParameters);
@@ -884,8 +884,8 @@ export class IOAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Write bytes to a file and return the written content and resolved path.
-     * Write bytes to a file and return the written content and resolved path.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
      */
     async write(ioWriteRequest: IoWriteRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoWriteResult> {
         const response = await this._writeRaw({ ioWriteRequest: ioWriteRequest }, initOverrides);
@@ -922,8 +922,8 @@ export class IOAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Write a UTF-8 string to a file and return the written content and resolved path.
-     * Write a UTF-8 string to a file and return the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
      */
     protected async _writeStringRaw(requestParameters: ApiIOAPIWriteStringRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<IoWriteTextResult>> {
         const requestOptions = await this._writeStringRequestOpts(requestParameters);
@@ -933,8 +933,8 @@ export class IOAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Write a UTF-8 string to a file and return the written content and resolved path.
-     * Write a UTF-8 string to a file and return the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
      */
     async writeString(ioWriteTextRequest: IoWriteTextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<IoWriteTextResult> {
         const response = await this._writeStringRaw({ ioWriteTextRequest: ioWriteTextRequest }, initOverrides);

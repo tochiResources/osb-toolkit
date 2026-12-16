@@ -1,1 +1,1 @@
-export type { BytesWriteResult, IO, IOFileHost, TextWriteResult } from './index.js';
+export type { BytesWriteResult, IO, IOContext, IOFileHost, TextWriteResult } from './index.js';

@@ -432,6 +432,9 @@ pub struct GeneratorContextRequest {
     /// The storyboard height in pixels (default `480`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub height: Option<f64>,
+    /// The filesystem context (`native` or `memory`; default `native`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub filesystem: Option<String>,
 }
 
 /// A time query.

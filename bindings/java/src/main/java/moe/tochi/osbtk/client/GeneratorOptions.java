@@ -50,6 +50,15 @@ public final class GeneratorOptions extends GeneratorContextOptions {
         }
 
         /**
+         * The filesystem context (`native` or `memory`; default `native`).
+         */
+        @Override
+        public Builder filesystem(String value) {
+            super.filesystem(value);
+            return this;
+        }
+
+        /**
          * The storyboard height in pixels (default `480`).
          */
         @Override

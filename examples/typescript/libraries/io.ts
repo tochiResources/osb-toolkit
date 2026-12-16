@@ -10,34 +10,34 @@ import { client } from '@tochii/osb-sdk-js';
 import { createTempRoot } from '../shared/helpers';
 
 async function main(): Promise<void> {
-  const root = createTempRoot('libraries-io');
+  const root = await createTempRoot('libraries-io');
   const ioDir = join(root, 'io');
-  client.io.createDirAll(ioDir);
+  await client.io.createDirAll({ path: ioDir });
   const ioPath = join(ioDir, 'a.txt');
-  client.io.writeText(ioPath, 'hello');
+  await client.io.writeString({ path: ioPath, content: 'hello' });
   const copied = join(ioDir, 'b.txt');
-  client.io.copy(ioPath, copied);
+  await client.io.copy({ from: ioPath, to: copied });
   const renamed = join(ioDir, 'c.txt');
-  client.io.rename(copied, renamed);
+  await client.io.rename({ from: copied, to: renamed });
 
   try {
     const summary = {
-      environment: client.io.environment(),
-      globalHost: client.io.installGlobalHost(),
-      exists: client.io.exists(renamed),
-      isFile: client.io.isFile(renamed),
-      isDir: client.io.isDir(ioDir),
-      size: client.io.fileSize(renamed),
-      text: client.io.readText(renamed),
-      bytes: client.io.read(renamed).length,
-      entries: client.io.list(ioDir),
+      environment: await client.io.environment(),
+      globalHost: await client.io.installGlobalHost(),
+      exists: await client.io.exists({ path: renamed }),
+      isFile: await client.io.isFile({ path: renamed }),
+      isDir: await client.io.isDir({ path: ioDir }),
+      size: await client.io.fileSize({ path: renamed }),
+      text: await client.io.readString({ path: renamed }),
+      bytes: (await client.io.read({ path: renamed })).content.length,
+      entries: (await client.io.list({ path: ioDir })).entries,
     };
 
     console.log(summary);
   } finally {
-    client.io.removeFile(join(ioDir, 'c.txt'));
-    client.io.removeFile(join(ioDir, 'a.txt'));
-    client.io.removeDirAll(root);
+    await client.io.removeFile({ path: join(ioDir, 'c.txt') });
+    await client.io.removeFile({ path: join(ioDir, 'a.txt') });
+    await client.io.removeDirAll({ path: root });
   }
 }
 

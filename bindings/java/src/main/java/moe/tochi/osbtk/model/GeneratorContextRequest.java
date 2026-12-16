@@ -57,6 +57,11 @@ public class GeneratorContextRequest {
   @javax.annotation.Nullable
   private String baseName;
 
+  public static final String SERIALIZED_NAME_FILESYSTEM = "filesystem";
+  @SerializedName(SERIALIZED_NAME_FILESYSTEM)
+  @javax.annotation.Nullable
+  private String filesystem;
+
   public static final String SERIALIZED_NAME_HEIGHT = "height";
   @SerializedName(SERIALIZED_NAME_HEIGHT)
   @javax.annotation.Nullable
@@ -116,6 +121,25 @@ public class GeneratorContextRequest {
 
   public void setBaseName(@javax.annotation.Nullable String baseName) {
     this.baseName = baseName;
+  }
+
+
+  public GeneratorContextRequest filesystem(@javax.annotation.Nullable String filesystem) {
+    this.filesystem = filesystem;
+    return this;
+  }
+
+  /**
+   * The filesystem context (&#x60;native&#x60; or &#x60;memory&#x60;; default &#x60;native&#x60;).
+   * @return filesystem
+   */
+  @javax.annotation.Nullable
+  public String getFilesystem() {
+    return filesystem;
+  }
+
+  public void setFilesystem(@javax.annotation.Nullable String filesystem) {
+    this.filesystem = filesystem;
   }
 
 
@@ -282,6 +306,7 @@ public class GeneratorContextRequest {
     }
     GeneratorContextRequest generatorContextRequest = (GeneratorContextRequest) o;
     return Objects.equals(this.baseName, generatorContextRequest.baseName) &&
+        Objects.equals(this.filesystem, generatorContextRequest.filesystem) &&
         Objects.equals(this.height, generatorContextRequest.height) &&
         Objects.equals(this.mapsetPath, generatorContextRequest.mapsetPath) &&
         Objects.equals(this.multithreaded, generatorContextRequest.multithreaded) &&
@@ -298,7 +323,7 @@ public class GeneratorContextRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(baseName, height, mapsetPath, multithreaded, name, projectPath, randomSeed, storyboardFolder, width);
+    return Objects.hash(baseName, filesystem, height, mapsetPath, multithreaded, name, projectPath, randomSeed, storyboardFolder, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -313,6 +338,7 @@ public class GeneratorContextRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class GeneratorContextRequest {\n");
     sb.append("    baseName: ").append(toIndentedString(baseName)).append("\n");
+    sb.append("    filesystem: ").append(toIndentedString(filesystem)).append("\n");
     sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    mapsetPath: ").append(toIndentedString(mapsetPath)).append("\n");
     sb.append("    multithreaded: ").append(toIndentedString(multithreaded)).append("\n");
@@ -339,7 +365,7 @@ public class GeneratorContextRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("baseName", "height", "mapsetPath", "multithreaded", "name", "projectPath", "randomSeed", "storyboardFolder", "width"));
+    openapiFields = new HashSet<String>(Arrays.asList("baseName", "filesystem", "height", "mapsetPath", "multithreaded", "name", "projectPath", "randomSeed", "storyboardFolder", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -368,6 +394,9 @@ public class GeneratorContextRequest {
         JsonObject jsonObj = jsonElement.getAsJsonObject();
       if ((jsonObj.get("baseName") != null && !jsonObj.get("baseName").isJsonNull()) && !jsonObj.get("baseName").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `baseName` to be a primitive type in the JSON string but got `%s`", jsonObj.get("baseName").toString()));
+      }
+      if ((jsonObj.get("filesystem") != null && !jsonObj.get("filesystem").isJsonNull()) && !jsonObj.get("filesystem").isJsonPrimitive()) {
+        throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `filesystem` to be a primitive type in the JSON string but got `%s`", jsonObj.get("filesystem").toString()));
       }
       if ((jsonObj.get("mapsetPath") != null && !jsonObj.get("mapsetPath").isJsonNull()) && !jsonObj.get("mapsetPath").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `mapsetPath` to be a primitive type in the JSON string but got `%s`", jsonObj.get("mapsetPath").toString()));

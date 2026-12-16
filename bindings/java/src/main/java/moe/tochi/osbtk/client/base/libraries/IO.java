@@ -320,23 +320,23 @@ public class IO {
     }
 
     /**
-     * Write bytes to a file and return the written content and resolved path.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
      *
      * @param content The bytes to write.
      * @param path The destination file path.
      *
-     * @return The written bytes and resolved file path
+     * @return The written bytes, resolved file path and persisted flag
      */
     public static moe.tochi.osbtk.model.IoWriteResult write(List<Integer> content, String path) throws ApiException {
         return write(IoWriteOptions.builder().content(content).path(path).build());
     }
 
     /**
-     * Write bytes to a file and return the written content and resolved path.
+     * Write bytes to a file and return whether the content was written, the written content and resolved path.
      *
      * @param options A request to write raw bytes to a file.
      *
-     * @return The written bytes and resolved file path
+     * @return The written bytes, resolved file path and persisted flag
      */
     public static moe.tochi.osbtk.model.IoWriteResult write(IoWriteOptions options) throws ApiException {
         return api().write(new IoWriteRequest()
@@ -345,23 +345,23 @@ public class IO {
     }
 
     /**
-     * Write a UTF-8 string to a file and return the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
      *
      * @param content The UTF-8 text to write.
      * @param path The destination file path.
      *
-     * @return The written text and resolved file path
+     * @return The written text, resolved file path and persisted flag
      */
     public static moe.tochi.osbtk.model.IoWriteTextResult writeString(String content, String path) throws ApiException {
         return writeString(IoWriteTextOptions.builder().content(content).path(path).build());
     }
 
     /**
-     * Write a UTF-8 string to a file and return the written content and resolved path.
+     * Write a UTF-8 string to a file and return whether the content was written, the written content and resolved path.
      *
      * @param options A request to write UTF-8 text to a file.
      *
-     * @return The written text and resolved file path
+     * @return The written text, resolved file path and persisted flag
      */
     public static moe.tochi.osbtk.model.IoWriteTextResult writeString(IoWriteTextOptions options) throws ApiException {
         return api().writeString(new IoWriteTextRequest()

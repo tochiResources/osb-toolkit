@@ -785,7 +785,11 @@ function emitPython(contract: Contract): void {
             : `from .${snake(name)} import ${name}`
         ),
       ...(tag === 'Generator'
-        ? ['from .audio import Audio, AudioImpl', 'from ..options import GeneratorOptions']
+        ? [
+            'from .audio import Audio, AudioImpl',
+            'from ..options import GeneratorOptions',
+            'from ...bridge import set_filesystem_context',
+          ]
         : []),
     ];
     const dedupedPublicImports = [...new Set(publicImports)];
@@ -823,6 +827,7 @@ function emitPython(contract: Contract): void {
             raise TypeError("Generator options must be a GeneratorOptions instance or a width number")
         width = options.width if options.width is not None else 640.0
         height = options.height if options.height is not None else 480.0
+        set_filesystem_context(options.filesystem)
         lease = ClientSessions.runtime(options.configuration, width, height)
         super().__init__(GeneratorAPI(lease.api_client))
         self._configuration = lease.api_client

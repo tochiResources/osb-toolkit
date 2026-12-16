@@ -239,23 +239,24 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
     expect(combinedTotal).toBe(2);
   });
 
-  it('exposes the file-operations library', () => {
-    expect(client.io.environment()).toBe('node');
+  it('exposes the file-operations library', async () => {
+    expect(await client.io.environment()).toBe('node');
 
     const path = join(tmpdir(), `osbtk-io-${Date.now()}.txt`);
     try {
-      const written = client.io.writeText(path, 'hello');
+      const written = await client.io.writeString({ path, content: 'hello' });
       expect(written.content).toBe('hello');
       expect(written.filepath).toBe(path);
-      expect(client.io.exists(path)).toBe(true);
-      expect(client.io.isFile(path)).toBe(true);
-      expect(client.io.isDir(path)).toBe(false);
-      expect(client.io.readText(path)).toBe('hello');
-      expect(client.io.fileSize(path)).toBe(5);
+      expect(written.written).toBe(true);
+      expect(await client.io.exists({ path })).toBe(true);
+      expect(await client.io.isFile({ path })).toBe(true);
+      expect(await client.io.isDir({ path })).toBe(false);
+      expect(await client.io.readString({ path })).toBe('hello');
+      expect(await client.io.fileSize({ path })).toBe(5);
     } finally {
-      client.io.removeFile(path);
+      await client.io.removeFile({ path });
     }
-    expect(client.io.exists(path)).toBe(false);
+    expect(await client.io.exists({ path })).toBe(false);
   });
 
   it('resolves orientation and detects loops', async () => {

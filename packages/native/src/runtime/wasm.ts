@@ -4,6 +4,7 @@
 // avoids a static `node:` import so the module graph can still be inspected in
 // browser-oriented builds.
 import type * as Wasm from '../../wasm/osb_wasm.js';
+import type { IOContext } from '../types/index.js';
 import type { Json } from '../types/runtime.js';
 
 interface NodeProcess {
@@ -34,12 +35,67 @@ function loadWasm(): typeof Wasm {
 
 const wasm = loadWasm();
 
+/** The filesystem context resolved by the JavaScript host. */
+export function currentIOContext(): Exclude<IOContext, 'auto'> {
+  const scope = globalThis as {
+    __osbtk_io_environment?: string;
+    process?: { versions?: { node?: string } };
+  };
+  if (scope.__osbtk_io_environment === 'node' || scope.__osbtk_io_environment === 'browser') {
+    return scope.__osbtk_io_environment;
+  }
+  return scope.process?.versions?.node ? 'node' : 'browser';
+}
+
+/**
+ * WASM has no native filesystem of its own: force the native libraries to the
+ * memory filesystem context and let the installed Node/browser host perform
+ * the actual I/O.
+ */
+export function prepareBridgeRequest(request: Json): Json {
+  if (typeof request !== 'object' || request === null || Array.isArray(request)) {
+    return request;
+  }
+  return { ...(request as Record<string, unknown>), filesystem: 'memory' };
+}
+
+/**
+ * Transform a memory-context response into the Node/browser host filesystem
+ * result. In the Node host a successful write is persisted to the real
+ * filesystem, so `written` becomes `true`.
+ */
+export function transformBridgeResponse(response: Json): Json {
+  if (typeof response !== 'object' || response === null || Array.isArray(response)) {
+    return response;
+  }
+  const object = response as Record<string, unknown>;
+  if (typeof object.written !== 'boolean') {
+    return response;
+  }
+  const scope = globalThis as { __osbtk_io?: unknown };
+  const persisted = scope.__osbtk_io != null && currentIOContext() === 'node';
+  return { ...object, written: persisted };
+}
+
 /** Runs a raw JSON bridge request against the stateless WASM runtime. */
 export function invoke(request: Json): Json {
-  return JSON.parse(wasm.exec(JSON.stringify(request))) as Json;
+  const prepared = prepareBridgeRequest(request);
+  const response = JSON.parse(wasm.exec(JSON.stringify(prepared))) as Json;
+  return transformBridgeResponse(response);
 }
 
 /** Creates a new live WASM runtime handle. */
 export function createNativeRuntime(width: number, height: number): NativeRuntimeHandle {
-  return new wasm.Runtime(width, height) as NativeRuntimeHandle;
+  const inner = new wasm.Runtime(width, height) as NativeRuntimeHandle;
+  return {
+    exec(request: string): string {
+      const parsed = JSON.parse(request) as Json;
+      const prepared = prepareBridgeRequest(parsed);
+      const response = JSON.parse(inner.exec(JSON.stringify(prepared))) as Json;
+      return JSON.stringify(transformBridgeResponse(response));
+    },
+    free(): void {
+      inner.free();
+    },
+  };
 }

@@ -56,6 +56,9 @@ function tsPropertyTypeFor(
       return `CubicBezierEasingInput${property.nullable ? ' | null' : ''}`;
     }
   }
+  if (property.name === 'filesystem') {
+    return `IOContext | 'native' | 'memory'${property.nullable ? ' | null' : ''}`;
+  }
   return tsPropertyType(property, modelType);
 }
 
@@ -145,7 +148,11 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
       return `${jsdoc(description)}export interface ${option.name} {\n${properties}\n}${guard}`;
     })
     .join('\n\n');
-  const customImports = [`import type { Configuration } from '../runtime';`, ...imports];
+  const customImports = [
+    `import type { IOContext } from '@tochii/osb-toolkit-native/types';`,
+    `import type { Configuration } from '../runtime';`,
+    ...imports,
+  ];
   const customInterfaces = `/**
  * Global options for a Generator runtime.
  */
@@ -156,7 +163,7 @@ export interface GeneratorOptions extends GeneratorContextOptions {
 
 /** Type guard for {@link GeneratorOptions}. */
 export function isGeneratorOptions(value: unknown): value is GeneratorOptions {
-    return typeof value === 'object' && value !== null && ('baseName' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value || 'configuration' in value);
+    return typeof value === 'object' && value !== null && ('baseName' in value || 'filesystem' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value || 'configuration' in value);
 }
 
 /**
@@ -172,7 +179,7 @@ export interface StoryboardOptions extends GeneratorContextOptions {
 
 /** Type guard for {@link StoryboardOptions}. */
 export function isStoryboardOptions(value: unknown): value is StoryboardOptions {
-    return typeof value === 'object' && value !== null && ('baseName' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value || 'dispose' in value);
+    return typeof value === 'object' && value !== null && ('baseName' in value || 'filesystem' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value || 'dispose' in value);
 }`;
   const text = `${customImports.length ? `${customImports.join('\n')}\n\n` : ''}${interfaces}\n\n${customInterfaces}\n${commandEasingHelpers}`;
   writeFileSync(join(dir, 'options.ts'), text, 'utf8');
@@ -792,6 +799,15 @@ function emitTypeScript(contract: Contract): void {
     if (options.size) {
       baseImports.push(`import type { ${[...options].sort().join(', ')} } from '../../options';`);
     }
+    if (
+      [...contract.options.values()].some(
+        option =>
+          options.has(option.name) &&
+          option.properties.some(property => property.name === 'filesystem')
+      )
+    ) {
+      baseImports.push(`import type { IOContext } from '@tochii/osb-toolkit-native/types';`);
+    }
     if (guards.size) {
       baseImports.push(`import { ${[...guards].sort().join(', ')} } from '../../options';`);
     }
@@ -931,7 +947,7 @@ function emitTypeScript(contract: Contract): void {
                 : (optionsOrWidth ?? {});
         const width = options.width ?? 640;
         const heightValue = options.height ?? 480;
-        const resolved = resolveRuntimeConfiguration(options.configuration ?? undefined, width, heightValue);
+        const resolved = resolveRuntimeConfiguration(options.configuration ?? undefined, width, heightValue, options.filesystem);
         super(resolved.configuration, new ${tag}API(resolved.configuration));
         registerClientLifecycle(this, resolved.dispose);
     }`;

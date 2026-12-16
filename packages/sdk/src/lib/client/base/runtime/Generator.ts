@@ -38,6 +38,7 @@ import type { Group } from '../../runtime/Group';
 import type { Layer } from '../../runtime/Layer';
 import type { Sprite } from '../../runtime/Sprite';
 import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorSpriteCreateOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, WorldCreateOptions } from '../../options';
+import type { IOContext } from '@tochii/osb-toolkit-native/types';
 import { isBeatmapNameOptions, isFftFrequencyOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCameraCreateOptions, isGeneratorContextOptions, isGeneratorGroupOptions, isGeneratorNodeCreateOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorSpriteCreateOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextRequestOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions, isWorldCreateOptions } from '../../options';
 
 /**
@@ -433,36 +434,49 @@ export abstract class Generator implements Disposable {
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
-     * @param height The storyboard height in pixels (default `480`).
+     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, height: number | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, filesystem: IOContext | 'native' | 'memory' | null): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
+     * @param height The storyboard height in pixels (default `480`).
+     *
+     * @returns The updated generator context metadata
+     */
+    async configureContext(baseName: string | null, filesystem: IOContext | 'native' | 'memory' | null, height: number | null): Promise<GeneratorContextInfo>;
+    /**
+     * Update the generator context paths, name, storyboard folder and RNG seed.
+     *
+     * @param baseName The script base identifier.
+     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
      * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, height: number | null, mapsetPath: string | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, filesystem: IOContext | 'native' | 'memory' | null, height: number | null, mapsetPath: string | null): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
      * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, filesystem: IOContext | 'native' | 'memory' | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
      * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
@@ -470,11 +484,12 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, filesystem: IOContext | 'native' | 'memory' | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
      * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
@@ -483,11 +498,12 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, filesystem: IOContext | 'native' | 'memory' | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
      * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
@@ -497,11 +513,12 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, filesystem: IOContext | 'native' | 'memory' | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
      * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
@@ -512,11 +529,12 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, filesystem: IOContext | 'native' | 'memory' | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param filesystem The filesystem context (`native` or `memory`; default `native`).
      * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
@@ -528,7 +546,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null, width: number | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, filesystem: IOContext | 'native' | 'memory' | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null, width: number | null): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
@@ -544,10 +562,10 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(optionsOrBaseName?: GeneratorContextOptions | string | null, height?: number | null, mapsetPath?: string | null, multithreaded?: boolean | null, name?: string | null, projectPath?: string | null, randomSeed?: number | null, storyboardFolder?: string | null, width?: number | null): Promise<GeneratorContextInfo> {
+    async configureContext(optionsOrBaseName?: GeneratorContextOptions | string | null, filesystem?: IOContext | 'native' | 'memory' | null, height?: number | null, mapsetPath?: string | null, multithreaded?: boolean | null, name?: string | null, projectPath?: string | null, randomSeed?: number | null, storyboardFolder?: string | null, width?: number | null): Promise<GeneratorContextInfo> {
         const options: GeneratorContextOptions = isGeneratorContextOptions(optionsOrBaseName)
             ? optionsOrBaseName
-            : ({ baseName: optionsOrBaseName, height: height, mapsetPath: mapsetPath, multithreaded: multithreaded, name: name, projectPath: projectPath, randomSeed: randomSeed, storyboardFolder: storyboardFolder, width: width } as GeneratorContextOptions);
+            : ({ baseName: optionsOrBaseName, filesystem: filesystem, height: height, mapsetPath: mapsetPath, multithreaded: multithreaded, name: name, projectPath: projectPath, randomSeed: randomSeed, storyboardFolder: storyboardFolder, width: width } as GeneratorContextOptions);
         return this.api.configureContext(options);
     }
 
