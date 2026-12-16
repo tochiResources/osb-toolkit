@@ -1,8 +1,27 @@
 # Changelog
 
-## 0.10.0 (December 2026)
+## 0.10.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Bug fixes</summary>
+
+- Require runtime client handles ([#7be9695](https://github.com/tochiResources/osb-toolkit/commit/7be9695) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Refactors</summary>
+
+- Unify SDK options and shared host IO ([#7cf34f6](https://github.com/tochiResources/osb-toolkit/commit/7cf34f6) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.10.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -196,9 +215,6 @@
 - Add TypeScript and C# regressions for new SDK features ([#42ccdab](https://github.com/tochiResources/osb-toolkit/commit/42ccdab) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.9.0 (December 2026)
 

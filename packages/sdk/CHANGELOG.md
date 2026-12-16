@@ -1,8 +1,30 @@
 # Changelog
 
-## 0.10.0 (December 2026)
+## 0.10.1 (December 2026)
 
 <!-- release:start -->
+
+<details>
+<summary>Bug fixes</summary>
+
+- Restore generator getter operations ([#1745531](https://github.com/tochiResources/osb-toolkit/commit/1745531) by [T0chi](https://github.com/T0chi))
+- Require runtime client handles ([#7be9695](https://github.com/tochiResources/osb-toolkit/commit/7be9695) by [T0chi](https://github.com/T0chi))
+- Expose complete stateless client surfaces ([#6b17abe](https://github.com/tochiResources/osb-toolkit/commit/6b17abe) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<details>
+<summary>Refactors</summary>
+
+- Unify SDK options and shared host IO ([#7cf34f6](https://github.com/tochiResources/osb-toolkit/commit/7cf34f6) by [T0chi](https://github.com/T0chi))
+- Centralize native package types ([#c692d80](https://github.com/tochiResources/osb-toolkit/commit/c692d80) by [T0chi](https://github.com/T0chi))
+
+</details>
+
+<!-- release:end -->
+
+
+## 0.10.0 (December 2026)
 
 <details>
 <summary>New features</summary>
@@ -222,9 +244,6 @@
 - Add TypeScript and C# regressions for new SDK features ([#42ccdab](https://github.com/tochiResources/osb-toolkit/commit/42ccdab) by [T0chi](https://github.com/T0chi))
 
 </details>
-
-<!-- release:end -->
-
 
 ## 0.9.0 (December 2026)
 
