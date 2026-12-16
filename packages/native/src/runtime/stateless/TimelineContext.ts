@@ -15,13 +15,6 @@ export class TimelineContext {
   }
 
   /**
-   * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-   */
-  static addCamera(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'TimelineContext.addCamera' });
-  }
-
-  /**
    * Add a scene to a timeline context; scenes may belong to worlds and timelines.
    */
   static addScene(request: StatelessRequest = {}): Json {
@@ -50,7 +43,7 @@ export class TimelineContext {
   }
 
   /**
-   * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+   * Create an empty timeline context that can host scenes, mapsets and difficulties.
    */
   static create(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'TimelineContext.create' });

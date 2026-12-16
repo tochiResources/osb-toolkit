@@ -11091,27 +11091,8 @@
         "type": "object"
       },
       "Scene2d": {
-        "description": "A plain 2D scene: a node tree, ordered cameras, timelines and a time range.",
+        "description": "A plain 2D scene: a node tree, timelines and a time range. Cameras belong to\nworlds, never scenes.",
         "properties": {
-          "camera": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Camera2d",
-                "description": "The legacy/single camera (used when `cameras` is empty)."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The legacy/single camera (used when `cameras` is empty)."
-          },
-          "cameras": {
-            "description": "The scene's cameras, ordered by insertion. The active camera is the one\nwith active commands and the largest index.",
-            "items": {
-              "$ref": "#/components/schemas/Camera2d"
-            },
-            "type": "array"
-          },
           "endTime": {
             "description": "The bake end time in milliseconds.",
             "format": "double",
@@ -11155,45 +11136,6 @@
             "type": "array"
           }
         },
-        "type": "object"
-      },
-      "Scene2dActiveCameraRequest": {
-        "description": "Wire request for `Scene2d.activeCamera` with its payload fields.",
-        "properties": {
-          "scene": {
-            "$ref": "#/components/schemas/Scene2d",
-            "description": "The scene to inspect."
-          },
-          "time": {
-            "description": "The query time in milliseconds (any time when omitted).",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "scene"
-        ],
-        "type": "object"
-      },
-      "Scene2dAddCameraRequest": {
-        "description": "Wire request for `Scene2d.addCamera` with its payload fields.",
-        "properties": {
-          "camera": {
-            "$ref": "#/components/schemas/Camera2d",
-            "description": "The camera to add."
-          },
-          "scene": {
-            "$ref": "#/components/schemas/Scene2d",
-            "description": "The scene to update."
-          }
-        },
-        "required": [
-          "scene",
-          "camera"
-        ],
         "type": "object"
       },
       "Scene2dAddChildRequest": {
@@ -11314,19 +11256,8 @@
         "type": "object"
       },
       "Scene3d": {
-        "description": "A plain 3D scene: nodes, ordered cameras, timelines and bake options.",
+        "description": "A plain 3D scene: nodes, timelines and bake options. Cameras and their clip\nplanes belong to worlds, never scenes.",
         "properties": {
-          "camera": {
-            "$ref": "#/components/schemas/Camera3d",
-            "description": "The legacy/single camera (used when `cameras` is empty)."
-          },
-          "cameras": {
-            "description": "The scene's cameras, ordered by insertion. The active camera is the one\nwith active commands and the largest index.",
-            "items": {
-              "$ref": "#/components/schemas/Camera3d"
-            },
-            "type": "array"
-          },
           "index": {
             "description": "The scene's selection index. The active scene is the active scene with\nthe largest index (the list position is used when omitted).",
             "format": "int64",
@@ -11363,45 +11294,6 @@
         },
         "required": [
           "nodes"
-        ],
-        "type": "object"
-      },
-      "Scene3dActiveCameraRequest": {
-        "description": "Wire request for `Scene3d.activeCamera` with its payload fields.",
-        "properties": {
-          "scene": {
-            "$ref": "#/components/schemas/Scene3d",
-            "description": "The scene to inspect."
-          },
-          "time": {
-            "description": "The query time in milliseconds (any time when omitted).",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
-          }
-        },
-        "required": [
-          "scene"
-        ],
-        "type": "object"
-      },
-      "Scene3dAddCameraRequest": {
-        "description": "Wire request for `Scene3d.addCamera` with its payload fields.",
-        "properties": {
-          "camera": {
-            "$ref": "#/components/schemas/Camera3d",
-            "description": "The camera to add."
-          },
-          "scene": {
-            "$ref": "#/components/schemas/Scene3d",
-            "description": "The scene to update."
-          }
-        },
-        "required": [
-          "scene",
-          "camera"
         ],
         "type": "object"
       },
@@ -13993,7 +13885,7 @@
         "type": "object"
       },
       "TimelineContext": {
-        "description": "A timeline context: a timeline hosted by a world or scene that can contain\ncameras and scenes and owns switchable mapsets/difficulties for generator\ncontext queries.",
+        "description": "A timeline context: a timeline hosted by a world or scene that can contain\nscenes and owns switchable mapsets/difficulties for generator context queries.",
         "properties": {
           "activeDifficulty": {
             "description": "The selected difficulty name (`.osu` `version`) in the active mapset.",
@@ -14008,13 +13900,6 @@
               "string",
               "null"
             ]
-          },
-          "cameras": {
-            "description": "Cameras hosted by the timeline.",
-            "items": {
-              "$ref": "#/components/schemas/SceneCameraValue"
-            },
-            "type": "array"
           },
           "endTime": {
             "description": "The timeline's end time in milliseconds.",
@@ -14062,24 +13947,6 @@
             ]
           }
         },
-        "type": "object"
-      },
-      "TimelineContextAddCameraRequest": {
-        "description": "Wire request for `TimelineContext.addCamera` with its payload fields.",
-        "properties": {
-          "camera": {
-            "$ref": "#/components/schemas/SceneCameraValue",
-            "description": "The camera to add."
-          },
-          "timeline": {
-            "$ref": "#/components/schemas/TimelineContext",
-            "description": "The timeline to update."
-          }
-        },
-        "required": [
-          "timeline",
-          "camera"
-        ],
         "type": "object"
       },
       "TimelineContextAddSceneRequest": {
@@ -15178,12 +15045,26 @@
         "type": "object"
       },
       "World": {
-        "description": "A world container: the single root space hosting scenes, cameras and\ntimelines.",
+        "description": "A world container: the single root space hosting scenes, cameras and\ntimelines. It inherits node transform fields so it can transform the elements\nin the world; those fields never transform world space or the world's bounds.",
         "properties": {
           "cameras": {
             "description": "Cameras hosted by the world.",
             "items": {
               "$ref": "#/components/schemas/SceneCameraValue"
+            },
+            "type": "array"
+          },
+          "children": {
+            "description": "Top-level nodes hosted by the world; they inherit the world node transform.",
+            "items": {
+              "$ref": "#/components/schemas/Node3d"
+            },
+            "type": "array"
+          },
+          "color": {
+            "description": "World-root tint keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe4"
             },
             "type": "array"
           },
@@ -15201,6 +15082,69 @@
               "string",
               "null"
             ]
+          },
+          "opacity": {
+            "description": "World-root opacity keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "type": "array"
+          },
+          "pivot": {
+            "description": "World-root pivot keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe3"
+            },
+            "type": "array"
+          },
+          "position": {
+            "description": "World-root position keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe3"
+            },
+            "type": "array"
+          },
+          "rotation": {
+            "description": "World-root Euler rotation keyframes in radians applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe3"
+            },
+            "type": "array"
+          },
+          "rotationQuaternion": {
+            "description": "World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe4"
+            },
+            "type": "array"
+          },
+          "rotationX": {
+            "description": "World-root X-axis rotation keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "type": "array"
+          },
+          "rotationY": {
+            "description": "World-root Y-axis rotation keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "type": "array"
+          },
+          "rotationZ": {
+            "description": "World-root Z-axis rotation keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "type": "array"
+          },
+          "scale": {
+            "description": "World-root scale keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe3"
+            },
+            "type": "array"
           },
           "scenes": {
             "description": "Scenes hosted by the world.",
@@ -15229,10 +15173,29 @@
               "null"
             ]
           },
+          "timeline": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TransformTimeline3d",
+                "description": "The world node's per-field transform timeline applied to elements in the world."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The world node's per-field transform timeline applied to elements in the world."
+          },
           "timelines": {
             "description": "Timelines hosted by the world.",
             "items": {
               "$ref": "#/components/schemas/TimelineContext"
+            },
+            "type": "array"
+          },
+          "zDepth": {
+            "description": "World-root depth-offset keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
             },
             "type": "array"
           }
@@ -15296,6 +15259,20 @@
       "WorldCreateRequest": {
         "description": "Wire request for `World.create` / `Generator.createWorld` with its payload fields.",
         "properties": {
+          "children": {
+            "description": "Top-level nodes hosted by the world; they inherit the world node transform.",
+            "items": {
+              "$ref": "#/components/schemas/Node3d"
+            },
+            "type": "array"
+          },
+          "color": {
+            "description": "World-root tint keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe4"
+            },
+            "type": "array"
+          },
           "kind": {
             "oneOf": [
               {
@@ -15315,6 +15292,69 @@
               "null"
             ]
           },
+          "opacity": {
+            "description": "World-root opacity keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "type": "array"
+          },
+          "pivot": {
+            "description": "World-root pivot keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe3"
+            },
+            "type": "array"
+          },
+          "position": {
+            "description": "World-root position keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe3"
+            },
+            "type": "array"
+          },
+          "rotation": {
+            "description": "World-root Euler rotation keyframes in radians applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe3"
+            },
+            "type": "array"
+          },
+          "rotationQuaternion": {
+            "description": "World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe4"
+            },
+            "type": "array"
+          },
+          "rotationX": {
+            "description": "World-root X-axis rotation keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "type": "array"
+          },
+          "rotationY": {
+            "description": "World-root Y-axis rotation keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "type": "array"
+          },
+          "rotationZ": {
+            "description": "World-root Z-axis rotation keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "type": "array"
+          },
+          "scale": {
+            "description": "World-root scale keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe3"
+            },
+            "type": "array"
+          },
           "space": {
             "oneOf": [
               {
@@ -15326,6 +15366,25 @@
               }
             ],
             "description": "The world space configuration."
+          },
+          "timeline": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/TransformTimeline3d",
+                "description": "The world node's per-field transform timeline applied to elements in the world."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The world node's per-field transform timeline applied to elements in the world."
+          },
+          "zDepth": {
+            "description": "World-root depth-offset keyframes applied to elements in the world.",
+            "items": {
+              "$ref": "#/components/schemas/Keyframe1"
+            },
+            "type": "array"
           }
         },
         "type": "object"
@@ -15427,7 +15486,7 @@
             ]
           },
           "farClip": {
-            "description": "Default camera far clip plane in world units.",
+            "description": "Default camera far clip plane in world units. A resolved world space always\ncovers every hosted camera's far clip range, so it is never narrower than a\ncamera's far clip.",
             "format": "double",
             "type": [
               "number",
@@ -15446,7 +15505,7 @@
             ]
           },
           "nearClip": {
-            "description": "Default camera near clip plane in world units.",
+            "description": "Default camera near clip plane in world units. A resolved world space always\ncovers every hosted camera's near clip range, so it is never narrower than a\ncamera's near clip.",
             "format": "double",
             "type": [
               "number",
@@ -15454,7 +15513,7 @@
             ]
           },
           "scale": {
-            "description": "The uniform world/scene scale factor (default `20`, expected `10..=50`).",
+            "description": "The uniform world/scene scale factor (default `20`; clamped to `10..=50`).",
             "format": "double",
             "type": [
               "number",
@@ -15465,13 +15524,13 @@
             "oneOf": [
               {
                 "$ref": "#/components/schemas/Vector3",
-                "description": "An explicit world extent `[x, y, z]`; overrides `scale` when present."
+                "description": "An explicit world extent `[x, y, z]`; overrides `scale` when present and has no\nupper bound (the derived default scale is the only clamped value)."
               },
               {
                 "type": "null"
               }
             ],
-            "description": "An explicit world extent `[x, y, z]`; overrides `scale` when present."
+            "description": "An explicit world extent `[x, y, z]`; overrides `scale` when present and has no\nupper bound (the derived default scale is the only clamped value)."
           }
         },
         "type": "object"
@@ -15495,7 +15554,7 @@
             "type": "number"
           },
           "farClip": {
-            "description": "Default camera far clip plane.",
+            "description": "Resolved far clip plane; always covers every hosted camera's far clip range.",
             "format": "double",
             "type": "number"
           },
@@ -15513,7 +15572,7 @@
             "type": "integer"
           },
           "nearClip": {
-            "description": "Default camera near clip plane.",
+            "description": "Resolved near clip plane; always covers every hosted camera's near clip range.",
             "format": "double",
             "type": "number"
           },
@@ -16024,7 +16083,7 @@
     },
     "/bridge/Camera2d.create": {
       "post": {
-        "description": "Create an empty 2D camera value to keyframe in a scene.",
+        "description": "Create an empty 2D camera value to add to a world.",
         "operationId": "Camera2d.create",
         "responses": {
           "200": {
@@ -16041,7 +16100,7 @@
         "tags": [
           "Camera2d"
         ],
-        "summary": "Create an empty 2D camera value to keyframe in a scene."
+        "summary": "Create an empty 2D camera value to add to a world."
       }
     },
     "/bridge/Camera2d.stateAt": {
@@ -21902,70 +21961,6 @@
         "summary": "Generate procedural sprite resources and return the manifest of written files."
       }
     },
-    "/bridge/Scene2d.activeCamera": {
-      "post": {
-        "description": "Select a 2D scene's active camera: the active-command camera with the largest index.",
-        "operationId": "Scene2d.activeCamera",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Scene2dActiveCameraRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ActiveItemResult"
-                }
-              }
-            },
-            "description": "The active 2D scene camera selection"
-          }
-        },
-        "tags": [
-          "Scene2d"
-        ],
-        "summary": "Select a 2D scene's active camera: the active-command camera with the largest index."
-      }
-    },
-    "/bridge/Scene2d.addCamera": {
-      "post": {
-        "description": "Add a 2D camera node to a scene and return the updated scene.",
-        "operationId": "Scene2d.addCamera",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Scene2dAddCameraRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Scene2d"
-                }
-              }
-            },
-            "description": "The scene with the camera added"
-          }
-        },
-        "tags": [
-          "Scene2d"
-        ],
-        "summary": "Add a 2D camera node to a scene and return the updated scene."
-      }
-    },
     "/bridge/Scene2d.addChild": {
       "post": {
         "description": "Append a child node to a 2D scene and return the updated scene.",
@@ -22028,28 +22023,6 @@
           "Scene2d"
         ],
         "summary": "Add a timeline context to a 2D scene and return the updated scene."
-      }
-    },
-    "/bridge/Scene2d.createCamera": {
-      "post": {
-        "description": "Create an empty 2D camera value for a 2D scene.",
-        "operationId": "Scene2d.createCamera",
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Camera2d"
-                }
-              }
-            },
-            "description": "A new 2D camera value"
-          }
-        },
-        "tags": [
-          "Scene2d"
-        ],
-        "summary": "Create an empty 2D camera value for a 2D scene."
       }
     },
     "/bridge/Scene2d.createLine": {
@@ -22276,70 +22249,6 @@
         "summary": "Return the 2D scene's keyframed time span."
       }
     },
-    "/bridge/Scene3d.activeCamera": {
-      "post": {
-        "description": "Select a 3D scene's active camera: the active-command camera with the largest index.",
-        "operationId": "Scene3d.activeCamera",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Scene3dActiveCameraRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/ActiveItemResult"
-                }
-              }
-            },
-            "description": "The active 3D scene camera selection"
-          }
-        },
-        "tags": [
-          "Scene3d"
-        ],
-        "summary": "Select a 3D scene's active camera: the active-command camera with the largest index."
-      }
-    },
-    "/bridge/Scene3d.addCamera": {
-      "post": {
-        "description": "Add a 3D camera node to a scene and return the updated scene.",
-        "operationId": "Scene3d.addCamera",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Scene3dAddCameraRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Scene3d"
-                }
-              }
-            },
-            "description": "The scene with the camera added"
-          }
-        },
-        "tags": [
-          "Scene3d"
-        ],
-        "summary": "Add a 3D camera node to a scene and return the updated scene."
-      }
-    },
     "/bridge/Scene3d.addChild": {
       "post": {
         "description": "Append a child node to a 3D scene and return the updated scene.",
@@ -22402,38 +22311,6 @@
           "Scene3d"
         ],
         "summary": "Add a timeline context to a 3D scene and return the updated scene."
-      }
-    },
-    "/bridge/Scene3d.createCamera": {
-      "post": {
-        "description": "Create an empty 3D camera value of the requested kind.",
-        "operationId": "Scene3d.createCamera",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/Camera3dCreateRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/Camera3d"
-                }
-              }
-            },
-            "description": "A new 3D camera value"
-          }
-        },
-        "tags": [
-          "Scene3d"
-        ],
-        "summary": "Create an empty 3D camera value of the requested kind."
       }
     },
     "/bridge/Scene3d.createLine": {
@@ -22598,7 +22475,7 @@
     },
     "/bridge/Scene3d.generate": {
       "post": {
-        "description": "Bake a 3D scene into a storyboard model with resolved command spans.",
+        "description": "Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.",
         "operationId": "Scene3d.generate",
         "requestBody": {
           "content": {
@@ -22625,12 +22502,12 @@
         "tags": [
           "Scene3d"
         ],
-        "summary": "Bake a 3D scene into a storyboard model with resolved command spans."
+        "summary": "Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera."
       }
     },
     "/bridge/Scene3d.timeRange": {
       "post": {
-        "description": "Return the 3D scene's keyframed time span.",
+        "description": "Return the 3D scene's node and timeline keyframed time span.",
         "operationId": "Scene3d.timeRange",
         "requestBody": {
           "content": {
@@ -22657,7 +22534,7 @@
         "tags": [
           "Scene3d"
         ],
-        "summary": "Return the 3D scene's keyframed time span."
+        "summary": "Return the 3D scene's node and timeline keyframed time span."
       }
     },
     "/bridge/Subdivision.sprite": {
@@ -23332,38 +23209,6 @@
         "summary": "Return the active .osu beatmap selected by a timeline's mapset and difficulty context."
       }
     },
-    "/bridge/TimelineContext.addCamera": {
-      "post": {
-        "description": "Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.",
-        "operationId": "TimelineContext.addCamera",
-        "requestBody": {
-          "content": {
-            "application/json": {
-              "schema": {
-                "$ref": "#/components/schemas/TimelineContextAddCameraRequest"
-              }
-            }
-          },
-          "required": true
-        },
-        "responses": {
-          "200": {
-            "content": {
-              "application/json": {
-                "schema": {
-                  "$ref": "#/components/schemas/TimelineContext"
-                }
-              }
-            },
-            "description": "The timeline with the camera added"
-          }
-        },
-        "tags": [
-          "TimelineContext"
-        ],
-        "summary": "Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines."
-      }
-    },
     "/bridge/TimelineContext.addScene": {
       "post": {
         "description": "Add a scene to a timeline context; scenes may belong to worlds and timelines.",
@@ -23494,7 +23339,7 @@
     },
     "/bridge/TimelineContext.create": {
       "post": {
-        "description": "Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.",
+        "description": "Create an empty timeline context that can host scenes, mapsets and difficulties.",
         "operationId": "TimelineContext.create",
         "requestBody": {
           "content": {
@@ -23521,7 +23366,7 @@
         "tags": [
           "TimelineContext"
         ],
-        "summary": "Create an empty timeline context that can host cameras, scenes, mapsets and difficulties."
+        "summary": "Create an empty timeline context that can host scenes, mapsets and difficulties."
       }
     },
     "/bridge/TimelineContext.selectDifficulty": {
@@ -23750,7 +23595,7 @@
     },
     "/bridge/World.addCamera": {
       "post": {
-        "description": "Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.",
+        "description": "Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.",
         "operationId": "World.addCamera",
         "requestBody": {
           "content": {
@@ -23777,7 +23622,7 @@
         "tags": [
           "World"
         ],
-        "summary": "Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines."
+        "summary": "Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space."
       }
     },
     "/bridge/World.addScene": {
@@ -23846,7 +23691,7 @@
     },
     "/bridge/World.create": {
       "post": {
-        "description": "Create an empty world value with its default 10x-50x scene-space configuration.",
+        "description": "Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.",
         "operationId": "World.create",
         "requestBody": {
           "content": {
@@ -23873,7 +23718,7 @@
         "tags": [
           "World"
         ],
-        "summary": "Create an empty world value with its default 10x-50x scene-space configuration."
+        "summary": "Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world."
       }
     },
     "/bridge/World.dofAt": {
@@ -23910,7 +23755,7 @@
     },
     "/bridge/World.generate": {
       "post": {
-        "description": "Bake a world's active scenes and cameras through its world space into a storyboard model.",
+        "description": "Bake a world's active scene or world elements through its active camera and world space into a storyboard model.",
         "operationId": "World.generate",
         "requestBody": {
           "content": {
@@ -23937,7 +23782,7 @@
         "tags": [
           "World"
         ],
-        "summary": "Bake a world's active scenes and cameras through its world space into a storyboard model."
+        "summary": "Bake a world's active scene or world elements through its active camera and world space into a storyboard model."
       }
     },
     "/bridge/World.lodAt": {
@@ -23974,7 +23819,7 @@
     },
     "/bridge/World.space": {
       "post": {
-        "description": "Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.",
+        "description": "Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.",
         "operationId": "World.space",
         "requestBody": {
           "content": {
@@ -24001,12 +23846,12 @@
         "tags": [
           "World"
         ],
-        "summary": "Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds."
+        "summary": "Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips."
       }
     },
     "/bridge/World.timeRange": {
       "post": {
-        "description": "Return the keyframed time span across a world's scenes, cameras and timelines.",
+        "description": "Return the keyframed time span across a world's scenes, cameras, timelines and world elements.",
         "operationId": "World.timeRange",
         "requestBody": {
           "content": {
@@ -24033,7 +23878,7 @@
         "tags": [
           "World"
         ],
-        "summary": "Return the keyframed time span across a world's scenes, cameras and timelines."
+        "summary": "Return the keyframed time span across a world's scenes, cameras, timelines and world elements."
       }
     },
     "/runtime/Animation.endTime": {
@@ -24740,7 +24585,7 @@
     },
     "/runtime/Generator.createCamera2d": {
       "post": {
-        "description": "Create an empty 2D camera value for use in a scene.",
+        "description": "Create an empty 2D camera value for use in a world.",
         "operationId": "Generator.createCamera2d",
         "requestBody": {
           "content": {
@@ -24768,12 +24613,12 @@
           "Generator"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Create an empty 2D camera value for use in a scene."
+        "summary": "Create an empty 2D camera value for use in a world."
       }
     },
     "/runtime/Generator.createCamera3d": {
       "post": {
-        "description": "Create an empty 3D camera value for use in a scene.",
+        "description": "Create an empty 3D camera value for use in a world.",
         "operationId": "Generator.createCamera3d",
         "requestBody": {
           "content": {
@@ -24801,7 +24646,7 @@
           "Generator"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Create an empty 3D camera value for use in a scene."
+        "summary": "Create an empty 3D camera value for use in a world."
       }
     },
     "/runtime/Generator.createGroup": {
@@ -25159,7 +25004,7 @@
     },
     "/runtime/Generator.getCamera": {
       "post": {
-        "description": "Find a generator or scene camera by index or name.",
+        "description": "Find a generator or world camera by index or name.",
         "operationId": "Generator.getCamera",
         "requestBody": {
           "content": {
@@ -25187,12 +25032,12 @@
           "Generator"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Find a generator or scene camera by index or name."
+        "summary": "Find a generator or world camera by index or name."
       }
     },
     "/runtime/Generator.getCamera2d": {
       "post": {
-        "description": "Find a 2D generator or scene camera by index or name.",
+        "description": "Find a 2D generator or world camera by index or name.",
         "operationId": "Generator.getCamera2d",
         "requestBody": {
           "content": {
@@ -25220,12 +25065,12 @@
           "Generator"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Find a 2D generator or scene camera by index or name."
+        "summary": "Find a 2D generator or world camera by index or name."
       }
     },
     "/runtime/Generator.getCamera3d": {
       "post": {
-        "description": "Find a 3D generator or scene camera by index or name.",
+        "description": "Find a 3D generator or world camera by index or name.",
         "operationId": "Generator.getCamera3d",
         "requestBody": {
           "content": {
@@ -25253,7 +25098,7 @@
           "Generator"
         ],
         "x-osbtk-runtime": true,
-        "summary": "Find a 3D generator or scene camera by index or name."
+        "summary": "Find a 3D generator or world camera by index or name."
       }
     },
     "/runtime/Generator.getFft": {

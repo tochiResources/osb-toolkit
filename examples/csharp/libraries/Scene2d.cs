@@ -25,7 +25,6 @@ public static class Scene2d
                 Origin = OsbOrigin.Centre,
             }
         );
-        Camera2d camera = tochiRes.osbTK.Client.Runtime.Scene2d.CreateCamera();
         Node2d line = tochiRes.osbTK.Client.Runtime.Line2d.Create(
             new Line2dCreateOptions
             {
@@ -64,7 +63,6 @@ public static class Scene2d
             {
                 created = new
                 {
-                    camera = camera is not null,
                     triangle = triangle.Triangle is not null,
                     mesh = mesh.Mesh is not null,
                 },

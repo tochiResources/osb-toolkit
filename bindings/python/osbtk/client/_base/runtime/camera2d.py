@@ -24,7 +24,7 @@ class Camera2d:
 
     @classmethod
     def create(cls) -> Camera2d:
-        """Create an empty 2D camera value to keyframe in a scene.
+        """Create an empty 2D camera value to add to a world.
 
         Returns:
             A new 2D camera value

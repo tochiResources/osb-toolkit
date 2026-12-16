@@ -32,6 +32,9 @@ from ....models.generator_timeline_select_request import GeneratorTimelineSelect
 from ....models.get_fft_request import GetFftRequest
 from ....models.hit_objects_result import HitObjectsResult
 from ....models.int_result import IntResult
+from ....models.keyframe1 import Keyframe1
+from ....models.keyframe3 import Keyframe3
+from ....models.keyframe4 import Keyframe4
 from ....models.layer_handle_request import LayerHandleRequest
 from ....models.load_beatmap_result import LoadBeatmapResult
 from ....models.mapset import Mapset
@@ -61,6 +64,7 @@ from ....models.timeline_context_info import TimelineContextInfo
 from ....models.timing_points_result import TimingPointsResult
 from ....models.timing_tick_span_request import TimingTickSpanRequest
 from ....models.timing_ticks_result import TimingTicksResult
+from ....models.transform_timeline3d import TransformTimeline3d
 from ....models.world import World
 from ....models.world_create_request import WorldCreateRequest
 from ....models.world_space import WorldSpace
@@ -779,7 +783,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def create_camera2d(self) -> Camera2d:
-        """Create an empty 2D camera value for use in a scene.
+        """Create an empty 2D camera value for use in a world.
 
         Returns:
             A new 2D camera value
@@ -788,7 +792,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def create_camera2d(self, index: Optional[int]) -> Camera2d:
-        """Create an empty 2D camera value for use in a scene.
+        """Create an empty 2D camera value for use in a world.
 
         Args:
             index: An optional camera selection index.
@@ -800,7 +804,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def create_camera2d(self, index: Optional[int], name: Optional[str]) -> Camera2d:
-        """Create an empty 2D camera value for use in a scene.
+        """Create an empty 2D camera value for use in a world.
 
         Args:
             index: An optional camera selection index.
@@ -813,7 +817,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def create_camera2d(self, options: GeneratorCamera2dCreateOptions) -> Camera2d:
-        """Create an empty 2D camera value for use in a scene.
+        """Create an empty 2D camera value for use in a world.
 
         Args:
             options: Create a 2D camera value for a generator runtime.
@@ -824,7 +828,7 @@ class Generator(Disposable, ABC):
         ...
 
     def create_camera2d(self, *args: object, **kwargs: object) -> Camera2d:
-        """Create an empty 2D camera value for use in a scene.
+        """Create an empty 2D camera value for use in a world.
 
         Returns:
             A new 2D camera value
@@ -834,7 +838,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def create_camera3d(self) -> Camera3d:
-        """Create an empty 3D camera value for use in a scene.
+        """Create an empty 3D camera value for use in a world.
 
         Returns:
             A new 3D camera value
@@ -843,7 +847,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def create_camera3d(self, index: Optional[int]) -> Camera3d:
-        """Create an empty 3D camera value for use in a scene.
+        """Create an empty 3D camera value for use in a world.
 
         Args:
             index: An optional camera selection index.
@@ -855,7 +859,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def create_camera3d(self, index: Optional[int], kind: Optional[Camera3dKind]) -> Camera3d:
-        """Create an empty 3D camera value for use in a scene.
+        """Create an empty 3D camera value for use in a world.
 
         Args:
             index: An optional camera selection index.
@@ -868,7 +872,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def create_camera3d(self, index: Optional[int], kind: Optional[Camera3dKind], name: Optional[str]) -> Camera3d:
-        """Create an empty 3D camera value for use in a scene.
+        """Create an empty 3D camera value for use in a world.
 
         Args:
             index: An optional camera selection index.
@@ -882,7 +886,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def create_camera3d(self, options: GeneratorCamera3dCreateOptions) -> Camera3d:
-        """Create an empty 3D camera value for use in a scene.
+        """Create an empty 3D camera value for use in a world.
 
         Args:
             options: Create a 3D camera value for a generator runtime.
@@ -893,7 +897,7 @@ class Generator(Disposable, ABC):
         ...
 
     def create_camera3d(self, *args: object, **kwargs: object) -> Camera3d:
-        """Create an empty 3D camera value for use in a scene.
+        """Create an empty 3D camera value for use in a world.
 
         Returns:
             A new 3D camera value
@@ -1278,10 +1282,37 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_world(self, kind: Optional[DimensionKind]) -> World:
+    def create_world(self, children: Optional[List[Node3d]]) -> World:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    @overload
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]]) -> World:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    @overload
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind]) -> World:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
             kind: Optionally create an initial empty scene of this dimension in the world.
 
         Returns:
@@ -1290,10 +1321,12 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_world(self, kind: Optional[DimensionKind], name: Optional[str]) -> World:
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str]) -> World:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
             kind: Optionally create an initial empty scene of this dimension in the world.
             name: An optional label for the world.
 
@@ -1303,13 +1336,257 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_world(self, kind: Optional[DimensionKind], name: Optional[str], space: Optional[WorldSpace]) -> World:
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]]) -> World:
         """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
 
         Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
             kind: Optionally create an initial empty scene of this dimension in the world.
             name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    @overload
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]]) -> World:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    @overload
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]]) -> World:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    @overload
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]]) -> World:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    @overload
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]]) -> World:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    @overload
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]], rotationX: Optional[List[Keyframe1]]) -> World:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    @overload
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]]) -> World:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
+            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    @overload
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]]) -> World:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
+            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
+            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    @overload
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]], scale: Optional[List[Keyframe3]]) -> World:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
+            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
+            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
+            scale: World-root scale keyframes applied to elements in the world.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    @overload
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]], scale: Optional[List[Keyframe3]], space: Optional[WorldSpace]) -> World:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
+            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
+            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
+            scale: World-root scale keyframes applied to elements in the world.
             space: The world space configuration.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    @overload
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]], scale: Optional[List[Keyframe3]], space: Optional[WorldSpace], timeline: Optional[TransformTimeline3d]) -> World:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
+            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
+            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
+            scale: World-root scale keyframes applied to elements in the world.
+            space: The world space configuration.
+            timeline: The world node's per-field transform timeline applied to elements in the world.
+
+        Returns:
+            The created world value
+        """
+        ...
+
+    @overload
+    def create_world(self, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]], scale: Optional[List[Keyframe3]], space: Optional[WorldSpace], timeline: Optional[TransformTimeline3d], zDepth: Optional[List[Keyframe1]]) -> World:
+        """Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
+            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
+            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
+            scale: World-root scale keyframes applied to elements in the world.
+            space: The world space configuration.
+            timeline: The world node's per-field transform timeline applied to elements in the world.
+            zDepth: World-root depth-offset keyframes applied to elements in the world.
 
         Returns:
             The created world value
@@ -1446,7 +1723,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def get_camera(self, index: int) -> SceneCameraValue:
-        """Find a generator or scene camera by index or name.
+        """Find a generator or world camera by index or name.
 
         Args:
             index: The Camera index to look up.
@@ -1458,7 +1735,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def get_camera(self, name: str) -> SceneCameraValue:
-        """Find a generator or scene camera by index or name.
+        """Find a generator or world camera by index or name.
 
         Args:
             name: The Camera name to look up.
@@ -1469,7 +1746,7 @@ class Generator(Disposable, ABC):
         ...
 
     def get_camera(self, *args: object, **kwargs: object) -> SceneCameraValue:
-        """Find a generator or scene camera by index or name.
+        """Find a generator or world camera by index or name.
 
         Args:
             indexOrName: The Camera index or name to look up.
@@ -1491,7 +1768,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def get_camera2d(self, index: int) -> Camera2d:
-        """Find a 2D generator or scene camera by index or name.
+        """Find a 2D generator or world camera by index or name.
 
         Args:
             index: The Camera2d index to look up.
@@ -1503,7 +1780,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def get_camera2d(self, name: str) -> Camera2d:
-        """Find a 2D generator or scene camera by index or name.
+        """Find a 2D generator or world camera by index or name.
 
         Args:
             name: The Camera2d name to look up.
@@ -1514,7 +1791,7 @@ class Generator(Disposable, ABC):
         ...
 
     def get_camera2d(self, *args: object, **kwargs: object) -> Camera2d:
-        """Find a 2D generator or scene camera by index or name.
+        """Find a 2D generator or world camera by index or name.
 
         Args:
             indexOrName: The Camera2d index or name to look up.
@@ -1536,7 +1813,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def get_camera3d(self, index: int) -> Camera3d:
-        """Find a 3D generator or scene camera by index or name.
+        """Find a 3D generator or world camera by index or name.
 
         Args:
             index: The Camera3d index to look up.
@@ -1548,7 +1825,7 @@ class Generator(Disposable, ABC):
 
     @overload
     def get_camera3d(self, name: str) -> Camera3d:
-        """Find a 3D generator or scene camera by index or name.
+        """Find a 3D generator or world camera by index or name.
 
         Args:
             name: The Camera3d name to look up.
@@ -1559,7 +1836,7 @@ class Generator(Disposable, ABC):
         ...
 
     def get_camera3d(self, *args: object, **kwargs: object) -> Camera3d:
-        """Find a 3D generator or scene camera by index or name.
+        """Find a 3D generator or world camera by index or name.
 
         Args:
             indexOrName: The Camera3d index or name to look up.

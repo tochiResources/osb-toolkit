@@ -31,9 +31,9 @@ func (r Camera2dAPICreateRequest) Execute() (*Camera2d, *http.Response, error) {
 }
 
 /*
-Create Create an empty 2D camera value to keyframe in a scene.
+Create Create an empty 2D camera value to add to a world.
 
-Create an empty 2D camera value to keyframe in a scene.
+Create an empty 2D camera value to add to a world.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return Camera2dAPICreateRequest

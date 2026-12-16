@@ -13,6 +13,41 @@
  */
 
 import { mapValues } from '../runtime';
+import type { Keyframe4 } from './Keyframe4';
+import {
+    Keyframe4FromJSON,
+    Keyframe4FromJSONTyped,
+    Keyframe4ToJSON,
+    Keyframe4ToJSONTyped,
+} from './Keyframe4';
+import type { Keyframe3 } from './Keyframe3';
+import {
+    Keyframe3FromJSON,
+    Keyframe3FromJSONTyped,
+    Keyframe3ToJSON,
+    Keyframe3ToJSONTyped,
+} from './Keyframe3';
+import type { Keyframe1 } from './Keyframe1';
+import {
+    Keyframe1FromJSON,
+    Keyframe1FromJSONTyped,
+    Keyframe1ToJSON,
+    Keyframe1ToJSONTyped,
+} from './Keyframe1';
+import type { TransformTimeline3d } from './TransformTimeline3d';
+import {
+    TransformTimeline3dFromJSON,
+    TransformTimeline3dFromJSONTyped,
+    TransformTimeline3dToJSON,
+    TransformTimeline3dToJSONTyped,
+} from './TransformTimeline3d';
+import type { Node3d } from './Node3d';
+import {
+    Node3dFromJSON,
+    Node3dFromJSONTyped,
+    Node3dToJSON,
+    Node3dToJSONTyped,
+} from './Node3d';
 import type { DimensionKind } from './DimensionKind';
 import {
     DimensionKindFromJSON,
@@ -35,6 +70,14 @@ import {
  */
 export interface WorldCreateRequest {
     /**
+     * Top-level nodes hosted by the world; they inherit the world node transform.
+     */
+    children?: Array<Node3d>;
+    /**
+     * World-root tint keyframes applied to elements in the world.
+     */
+    color?: Array<Keyframe4>;
+    /**
      * Optionally create an initial empty scene of this dimension in the world.
      */
     kind?: DimensionKind | null;
@@ -43,9 +86,53 @@ export interface WorldCreateRequest {
      */
     name?: string | null;
     /**
+     * World-root opacity keyframes applied to elements in the world.
+     */
+    opacity?: Array<Keyframe1>;
+    /**
+     * World-root pivot keyframes applied to elements in the world.
+     */
+    pivot?: Array<Keyframe3>;
+    /**
+     * World-root position keyframes applied to elements in the world.
+     */
+    position?: Array<Keyframe3>;
+    /**
+     * World-root Euler rotation keyframes in radians applied to elements in the world.
+     */
+    rotation?: Array<Keyframe3>;
+    /**
+     * World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     */
+    rotationQuaternion?: Array<Keyframe4>;
+    /**
+     * World-root X-axis rotation keyframes applied to elements in the world.
+     */
+    rotationX?: Array<Keyframe1>;
+    /**
+     * World-root Y-axis rotation keyframes applied to elements in the world.
+     */
+    rotationY?: Array<Keyframe1>;
+    /**
+     * World-root Z-axis rotation keyframes applied to elements in the world.
+     */
+    rotationZ?: Array<Keyframe1>;
+    /**
+     * World-root scale keyframes applied to elements in the world.
+     */
+    scale?: Array<Keyframe3>;
+    /**
      * The world space configuration.
      */
     space?: WorldSpace | null;
+    /**
+     * The world node's per-field transform timeline applied to elements in the world.
+     */
+    timeline?: TransformTimeline3d | null;
+    /**
+     * World-root depth-offset keyframes applied to elements in the world.
+     */
+    zDepth?: Array<Keyframe1>;
 }
 
 
@@ -73,9 +160,22 @@ export function WorldCreateRequestFromJSONTyped(json: any, ignoreDiscriminator: 
     }
     return {
         
+        'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node3dFromJSON)),
+        'color': json['color'] == null ? undefined : ((json['color'] as Array<any>).map(Keyframe4FromJSON)),
         'kind': json['kind'] === undefined ? undefined : json['kind'] === null ? null : DimensionKindFromJSON(json['kind']),
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
+        'opacity': json['opacity'] == null ? undefined : ((json['opacity'] as Array<any>).map(Keyframe1FromJSON)),
+        'pivot': json['pivot'] == null ? undefined : ((json['pivot'] as Array<any>).map(Keyframe3FromJSON)),
+        'position': json['position'] == null ? undefined : ((json['position'] as Array<any>).map(Keyframe3FromJSON)),
+        'rotation': json['rotation'] == null ? undefined : ((json['rotation'] as Array<any>).map(Keyframe3FromJSON)),
+        'rotationQuaternion': json['rotationQuaternion'] == null ? undefined : ((json['rotationQuaternion'] as Array<any>).map(Keyframe4FromJSON)),
+        'rotationX': json['rotationX'] == null ? undefined : ((json['rotationX'] as Array<any>).map(Keyframe1FromJSON)),
+        'rotationY': json['rotationY'] == null ? undefined : ((json['rotationY'] as Array<any>).map(Keyframe1FromJSON)),
+        'rotationZ': json['rotationZ'] == null ? undefined : ((json['rotationZ'] as Array<any>).map(Keyframe1FromJSON)),
+        'scale': json['scale'] == null ? undefined : ((json['scale'] as Array<any>).map(Keyframe3FromJSON)),
         'space': json['space'] === undefined ? undefined : json['space'] === null ? null : WorldSpaceFromJSON(json['space']),
+        'timeline': json['timeline'] === undefined ? undefined : json['timeline'] === null ? null : TransformTimeline3dFromJSON(json['timeline']),
+        'zDepth': json['zDepth'] == null ? undefined : ((json['zDepth'] as Array<any>).map(Keyframe1FromJSON)),
     };
 }
 
@@ -96,9 +196,22 @@ export function WorldCreateRequestToJSONTyped(value?: WorldCreateRequest | null,
 
     return {
         
+        'children': value['children'] == null ? undefined : ((value['children'] as Array<any>).map(Node3dToJSON)),
+        'color': value['color'] == null ? undefined : ((value['color'] as Array<any>).map(Keyframe4ToJSON)),
         'kind': DimensionKindToJSON(value['kind']),
         'name': value['name'],
+        'opacity': value['opacity'] == null ? undefined : ((value['opacity'] as Array<any>).map(Keyframe1ToJSON)),
+        'pivot': value['pivot'] == null ? undefined : ((value['pivot'] as Array<any>).map(Keyframe3ToJSON)),
+        'position': value['position'] == null ? undefined : ((value['position'] as Array<any>).map(Keyframe3ToJSON)),
+        'rotation': value['rotation'] == null ? undefined : ((value['rotation'] as Array<any>).map(Keyframe3ToJSON)),
+        'rotationQuaternion': value['rotationQuaternion'] == null ? undefined : ((value['rotationQuaternion'] as Array<any>).map(Keyframe4ToJSON)),
+        'rotationX': value['rotationX'] == null ? undefined : ((value['rotationX'] as Array<any>).map(Keyframe1ToJSON)),
+        'rotationY': value['rotationY'] == null ? undefined : ((value['rotationY'] as Array<any>).map(Keyframe1ToJSON)),
+        'rotationZ': value['rotationZ'] == null ? undefined : ((value['rotationZ'] as Array<any>).map(Keyframe1ToJSON)),
+        'scale': value['scale'] == null ? undefined : ((value['scale'] as Array<any>).map(Keyframe3ToJSON)),
         'space': WorldSpaceToJSON(value['space']),
+        'timeline': TransformTimeline3dToJSON(value['timeline']),
+        'zDepth': value['zDepth'] == null ? undefined : ((value['zDepth'] as Array<any>).map(Keyframe1ToJSON)),
     };
 }
 

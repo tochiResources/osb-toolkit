@@ -27,29 +27,14 @@ import {
     TimelineContextToJSON,
     TimelineContextToJSONTyped,
 } from './TimelineContext';
-import type { Camera2d } from './Camera2d';
-import {
-    Camera2dFromJSON,
-    Camera2dFromJSONTyped,
-    Camera2dToJSON,
-    Camera2dToJSONTyped,
-} from './Camera2d';
 
 /**
- * A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
+ * A plain 2D scene: a node tree, timelines and a time range. Cameras belong to
+ * worlds, never scenes.
  * @export
  * @interface Scene2d
  */
 export interface Scene2d {
-    /**
-     * The legacy/single camera (used when `cameras` is empty).
-     */
-    camera?: Camera2d | null;
-    /**
-     * The scene's cameras, ordered by insertion. The active camera is the one
-     * with active commands and the largest index.
-     */
-    cameras?: Array<Camera2d>;
     /**
      * The bake end time in milliseconds.
      */
@@ -101,8 +86,6 @@ export function Scene2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): S
     }
     return {
         
-        'camera': json['camera'] === undefined ? undefined : json['camera'] === null ? null : Camera2dFromJSON(json['camera']),
-        'cameras': json['cameras'] == null ? undefined : ((json['cameras'] as Array<any>).map(Camera2dFromJSON)),
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
@@ -129,8 +112,6 @@ export function Scene2dToJSONTyped(value?: Scene2d | null, ignoreDiscriminator: 
 
     return {
         
-        'camera': Camera2dToJSON(value['camera']),
-        'cameras': value['cameras'] == null ? undefined : ((value['cameras'] as Array<any>).map(Camera2dToJSON)),
         'endTime': value['endTime'],
         'index': value['index'],
         'name': value['name'],

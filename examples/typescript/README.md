@@ -53,7 +53,7 @@ its own runnable file. Shared fixtures and host helpers live in
 | [`procedural.ts`](./libraries/procedural.ts)   | Procedural library: generating projected sprite cells from a source bitmap.              |
 | [`text.ts`](./libraries/text.ts)               | Text library: laying out glyphs into a layout and a 3D plane.                            |
 | [`scene2d.ts`](./libraries/scene2d.ts)         | 2D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
-| [`scene3d.ts`](./libraries/scene3d.ts)         | 3D scene value library: nodes, sprites, lines, triangles, meshes, cameras and baking.    |
+| [`scene3d.ts`](./libraries/scene3d.ts)         | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 | [`io.ts`](./libraries/io.ts)                   | Filesystem IO library: directories, text/bytes, copies, listings and host info.          |
 
 ## Operations

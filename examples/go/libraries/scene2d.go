@@ -40,10 +40,6 @@ func main() {
 		panic(err)
 	}
 	_ = sb
-	camera, _, err := client.Scene2d.CreateCamera(ctx)
-	if err != nil {
-		panic(err)
-	}
 	line, _, err := client.Line2d.Create(ctx, options.Line2dCreateOptions{TexturePath: "sb/line.png", Origin: shared.Ptr(osbtk.OSBORIGIN_CENTRE_LEFT), BitmapSize: []float64{100, 100}})
 	if err != nil {
 		panic(err)
@@ -75,7 +71,6 @@ func main() {
 
 	shared.Print(map[string]any{
 		"created": map[string]any{
-			"camera":   camera != nil,
 			"triangle": triangle.Triangle.IsSet(),
 			"mesh":     mesh.Mesh.IsSet(),
 		},

@@ -2273,20 +2273,6 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await sample.writeOsb(options)',
   },
   {
-    operation: 'Scene2d.activeCamera',
-    tag: 'Scene2d',
-    client: 'client.scene2d',
-    method: 'activeCamera',
-    call: 'await client.scene2d.activeCamera(options)',
-  },
-  {
-    operation: 'Scene2d.addCamera',
-    tag: 'Scene2d',
-    client: 'client.scene2d',
-    method: 'addCamera',
-    call: 'await client.scene2d.addCamera(options)',
-  },
-  {
     operation: 'Scene2d.addChild',
     tag: 'Scene2d',
     client: 'client.scene2d',
@@ -2299,13 +2285,6 @@ export const OPERATIONS: OperationCoverage[] = [
     client: 'client.scene2d',
     method: 'addTimeline',
     call: 'await client.scene2d.addTimeline(options)',
-  },
-  {
-    operation: 'Scene2d.createCamera',
-    tag: 'Scene2d',
-    client: 'client.scene2d',
-    method: 'createCamera',
-    call: 'await client.scene2d.createCamera()',
   },
   {
     operation: 'Scene2d.createLine',
@@ -2357,20 +2336,6 @@ export const OPERATIONS: OperationCoverage[] = [
     call: 'await client.scene2d.timeRange(options)',
   },
   {
-    operation: 'Scene3d.activeCamera',
-    tag: 'Scene3d',
-    client: 'client.scene3d',
-    method: 'activeCamera',
-    call: 'await client.scene3d.activeCamera(options)',
-  },
-  {
-    operation: 'Scene3d.addCamera',
-    tag: 'Scene3d',
-    client: 'client.scene3d',
-    method: 'addCamera',
-    call: 'await client.scene3d.addCamera(options)',
-  },
-  {
     operation: 'Scene3d.addChild',
     tag: 'Scene3d',
     client: 'client.scene3d',
@@ -2383,13 +2348,6 @@ export const OPERATIONS: OperationCoverage[] = [
     client: 'client.scene3d',
     method: 'addTimeline',
     call: 'await client.scene3d.addTimeline(options)',
-  },
-  {
-    operation: 'Scene3d.createCamera',
-    tag: 'Scene3d',
-    client: 'client.scene3d',
-    method: 'createCamera',
-    call: 'await client.scene3d.createCamera(options)',
   },
   {
     operation: 'Scene3d.createLine',
@@ -2705,13 +2663,6 @@ export const OPERATIONS: OperationCoverage[] = [
     client: 'client.timelineContext',
     method: 'activeBeatmap',
     call: 'await client.timelineContext.activeBeatmap(options)',
-  },
-  {
-    operation: 'TimelineContext.addCamera',
-    tag: 'TimelineContext',
-    client: 'client.timelineContext',
-    method: 'addCamera',
-    call: 'await client.timelineContext.addCamera(options)',
   },
   {
     operation: 'TimelineContext.addScene',

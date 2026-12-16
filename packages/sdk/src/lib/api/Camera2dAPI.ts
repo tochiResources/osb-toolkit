@@ -61,8 +61,8 @@ export class Camera2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create an empty 2D camera value to keyframe in a scene.
-     * Create an empty 2D camera value to keyframe in a scene.
+     * Create an empty 2D camera value to add to a world.
+     * Create an empty 2D camera value to add to a world.
      */
     protected async _createRaw(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2d>> {
         const requestOptions = await this._createRequestOpts();
@@ -72,8 +72,8 @@ export class Camera2dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create an empty 2D camera value to keyframe in a scene.
-     * Create an empty 2D camera value to keyframe in a scene.
+     * Create an empty 2D camera value to add to a world.
+     * Create an empty 2D camera value to add to a world.
      */
     async create(initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2d> {
         const response = await this._createRaw(initOverrides);

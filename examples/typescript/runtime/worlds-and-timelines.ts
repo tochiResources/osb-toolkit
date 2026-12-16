@@ -21,8 +21,8 @@ async function main(): Promise<void> {
     origin: OsbOrigin.Centre,
   });
   const scene = await client.scene2d.addChild({ child: sprite, scene: { name: 'scene' } });
-  const low = await client.scene2d.createCamera();
-  const high = await client.scene2d.createCamera();
+  const low = await client.camera2d.create();
+  const high = await client.camera2d.create();
   high.name = 'high';
   high.index = 10;
   high.position = {
@@ -31,9 +31,16 @@ async function main(): Promise<void> {
       { time: 100, value: [20, 0] },
     ],
   };
-  let withCameras = await client.scene2d.addCamera({ scene, camera: low });
-  withCameras = await client.scene2d.addCamera({ scene: withCameras, camera: high });
-  const active = await client.scene2d.activeCamera({ scene: withCameras, time: 50 });
+  let worldWithCameras = await client.world.addScene({ world, scene: { scene2d: scene } });
+  worldWithCameras = await client.world.addCamera({
+    world: worldWithCameras,
+    camera: { camera2d: low },
+  });
+  worldWithCameras = await client.world.addCamera({
+    world: worldWithCameras,
+    camera: { camera2d: high },
+  });
+  const active = await client.world.activeCamera({ world: worldWithCameras, time: 50 });
 
   const osu = (version: string, beatMs: number) =>
     `osu file format v14\n\n[General]\nAudioFilename: audio.mp3\n[Metadata]\nTitle:Song\nArtist:Artist\nCreator:Mapper\nVersion:${version}\n[TimingPoints]\n0,${beatMs},4,1,1,100,1,0\n`;
@@ -46,7 +53,7 @@ async function main(): Promise<void> {
   });
   timeline = await client.timelineContext.selectDifficulty({ timeline, difficulty: 'Hard' });
   const context = await client.timelineContext.contextInfo({ timeline, time: 0 });
-  const worldWithTimeline = await client.world.addTimeline({ world, timeline });
+  const worldWithTimeline = await client.world.addTimeline({ world: worldWithCameras, timeline });
 
   console.log({
     world: worldWithTimeline.name,

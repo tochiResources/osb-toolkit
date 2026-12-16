@@ -31,11 +31,11 @@ class WorldSpace(BaseModel):
     dof_focus: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Default depth-of-field focus distance in world units.", alias="dofFocus")
     dof_max_blur: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Default depth-of-field maximum blur radius in pixels.", alias="dofMaxBlur")
     dof_range: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Default depth-of-field sharp-band half-width in world units.", alias="dofRange")
-    far_clip: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Default camera far clip plane in world units.", alias="farClip")
+    far_clip: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Default camera far clip plane in world units. A resolved world space always covers every hosted camera's far clip range, so it is never narrower than a camera's far clip.", alias="farClip")
     lod_distances: Optional[List[Union[StrictFloat, StrictInt]]] = Field(default=None, description="Explicit LOD distance thresholds in world units (ascending).", alias="lodDistances")
-    near_clip: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Default camera near clip plane in world units.", alias="nearClip")
-    scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The uniform world/scene scale factor (default `20`, expected `10..=50`).")
-    size: Optional[Vector3] = Field(default=None, description="An explicit world extent `[x, y, z]`; overrides `scale` when present.")
+    near_clip: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Default camera near clip plane in world units. A resolved world space always covers every hosted camera's near clip range, so it is never narrower than a camera's near clip.", alias="nearClip")
+    scale: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The uniform world/scene scale factor (default `20`; clamped to `10..=50`).")
+    size: Optional[Vector3] = Field(default=None, description="An explicit world extent `[x, y, z]`; overrides `scale` when present and has no upper bound (the derived default scale is the only clamped value).")
     __properties: ClassVar[List[str]] = ["dofFocus", "dofMaxBlur", "dofRange", "farClip", "lodDistances", "nearClip", "scale", "size"]
 
     model_config = ConfigDict(

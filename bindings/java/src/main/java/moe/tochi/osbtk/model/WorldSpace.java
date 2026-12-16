@@ -161,7 +161,7 @@ public class WorldSpace {
   }
 
   /**
-   * Default camera far clip plane in world units.
+   * Default camera far clip plane in world units. A resolved world space always covers every hosted camera&#39;s far clip range, so it is never narrower than a camera&#39;s far clip.
    * @return farClip
    */
   @javax.annotation.Nullable
@@ -207,7 +207,7 @@ public class WorldSpace {
   }
 
   /**
-   * Default camera near clip plane in world units.
+   * Default camera near clip plane in world units. A resolved world space always covers every hosted camera&#39;s near clip range, so it is never narrower than a camera&#39;s near clip.
    * @return nearClip
    */
   @javax.annotation.Nullable
@@ -226,7 +226,7 @@ public class WorldSpace {
   }
 
   /**
-   * The uniform world/scene scale factor (default &#x60;20&#x60;, expected &#x60;10..&#x3D;50&#x60;).
+   * The uniform world/scene scale factor (default &#x60;20&#x60;; clamped to &#x60;10..&#x3D;50&#x60;).
    * @return scale
    */
   @javax.annotation.Nullable
@@ -245,7 +245,7 @@ public class WorldSpace {
   }
 
   /**
-   * An explicit world extent &#x60;[x, y, z]&#x60;; overrides &#x60;scale&#x60; when present.
+   * An explicit world extent &#x60;[x, y, z]&#x60;; overrides &#x60;scale&#x60; when present and has no upper bound (the derived default scale is the only clamped value).
    * @return size
    */
   @javax.annotation.Nullable

@@ -11,7 +11,6 @@ async function main(): Promise<void> {
     texturePath: 'sb/dot.png',
     origin: OsbOrigin.Centre,
   });
-  const camera = await client.scene2d.createCamera();
   const line = await client.line2d.create({
     texturePath: 'sb/line.png',
     origin: OsbOrigin.CentreLeft,
@@ -37,7 +36,6 @@ async function main(): Promise<void> {
 
   console.log({
     created: {
-      camera: camera !== undefined,
       triangle: triangle.triangle !== undefined,
       mesh: mesh.mesh !== undefined,
     },

@@ -90,10 +90,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="worldTimeRequest"></param>
         /// <returns>ApiResponse of ActiveItemResult</returns>
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
         /// </summary>
         /// <remarks>
-        /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -101,10 +101,10 @@ namespace tochiRes.osbTK.Api
         World AddCamera(WorldAddCameraRequest worldAddCameraRequest);
 
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
         /// </summary>
         /// <remarks>
-        /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -150,10 +150,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="worldAddTimelineRequest"></param>
         /// <returns>ApiResponse of World</returns>
         /// <summary>
-        /// Create an empty world value with its default 10x-50x scene-space configuration.
+        /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
         /// </summary>
         /// <remarks>
-        /// Create an empty world value with its default 10x-50x scene-space configuration.
+        /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
@@ -161,10 +161,10 @@ namespace tochiRes.osbTK.Api
         World Create(WorldCreateRequest worldCreateRequest);
 
         /// <summary>
-        /// Create an empty world value with its default 10x-50x scene-space configuration.
+        /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
         /// </summary>
         /// <remarks>
-        /// Create an empty world value with its default 10x-50x scene-space configuration.
+        /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
@@ -190,10 +190,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="worldDistanceRequest"></param>
         /// <returns>ApiResponse of WorldDofResult</returns>
         /// <summary>
-        /// Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+        /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </summary>
         /// <remarks>
-        /// Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+        /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldGenerateRequest"></param>
@@ -201,10 +201,10 @@ namespace tochiRes.osbTK.Api
         Storyboard Generate(WorldGenerateRequest worldGenerateRequest);
 
         /// <summary>
-        /// Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+        /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </summary>
         /// <remarks>
-        /// Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+        /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldGenerateRequest"></param>
@@ -230,10 +230,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="worldDistanceRequest"></param>
         /// <returns>ApiResponse of LodSampleResult</returns>
         /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
         /// </summary>
         /// <remarks>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -241,19 +241,19 @@ namespace tochiRes.osbTK.Api
         WorldSpaceResult Space(WorldRequest worldRequest);
 
         /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
         /// </summary>
         /// <remarks>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
         /// <returns>ApiResponse of WorldSpaceResult</returns>
         /// <summary>
-        /// Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+        /// Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
         /// </summary>
         /// <remarks>
-        /// Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+        /// Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -261,10 +261,10 @@ namespace tochiRes.osbTK.Api
         TimeRangeResult TimeRange(WorldRequest worldRequest);
 
         /// <summary>
-        /// Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+        /// Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
         /// </summary>
         /// <remarks>
-        /// Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+        /// Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -345,10 +345,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (ActiveItemResult)</returns>
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
         /// </summary>
         /// <remarks>
-        /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -357,10 +357,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<World> AddCameraAsync(WorldAddCameraRequest worldAddCameraRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
         /// </summary>
         /// <remarks>
-        /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -411,10 +411,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (World)</returns>
         /// <summary>
-        /// Create an empty world value with its default 10x-50x scene-space configuration.
+        /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
         /// </summary>
         /// <remarks>
-        /// Create an empty world value with its default 10x-50x scene-space configuration.
+        /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
@@ -423,10 +423,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<World> CreateAsync(WorldCreateRequest worldCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Create an empty world value with its default 10x-50x scene-space configuration.
+        /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
         /// </summary>
         /// <remarks>
-        /// Create an empty world value with its default 10x-50x scene-space configuration.
+        /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
@@ -455,10 +455,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorldDofResult)</returns>
         /// <summary>
-        /// Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+        /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </summary>
         /// <remarks>
-        /// Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+        /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldGenerateRequest"></param>
@@ -467,10 +467,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Storyboard> GenerateAsync(WorldGenerateRequest worldGenerateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+        /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </summary>
         /// <remarks>
-        /// Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+        /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldGenerateRequest"></param>
@@ -499,10 +499,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (LodSampleResult)</returns>
         /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
         /// </summary>
         /// <remarks>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -511,20 +511,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<WorldSpaceResult> SpaceAsync(WorldRequest worldRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
         /// </summary>
         /// <remarks>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (WorldSpaceResult)</returns>
         /// <summary>
-        /// Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+        /// Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
         /// </summary>
         /// <remarks>
-        /// Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+        /// Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -533,10 +533,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<TimeRangeResult> TimeRangeAsync(WorldRequest worldRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+        /// Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
         /// </summary>
         /// <remarks>
-        /// Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+        /// Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -1107,7 +1107,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines. Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space. Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -1119,7 +1119,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines. Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space. Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -1163,7 +1163,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines. Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space. Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -1176,7 +1176,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines. Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space. Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldAddCameraRequest"></param>
@@ -1458,7 +1458,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty world value with its default 10x-50x scene-space configuration. Create an empty world value with its default 10x-50x scene-space configuration.
+        /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world. Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
@@ -1470,7 +1470,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty world value with its default 10x-50x scene-space configuration. Create an empty world value with its default 10x-50x scene-space configuration.
+        /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world. Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
@@ -1514,7 +1514,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty world value with its default 10x-50x scene-space configuration. Create an empty world value with its default 10x-50x scene-space configuration.
+        /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world. Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
@@ -1527,7 +1527,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty world value with its default 10x-50x scene-space configuration. Create an empty world value with its default 10x-50x scene-space configuration.
+        /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world. Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldCreateRequest"></param>
@@ -1692,7 +1692,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Bake a world&#39;s active scenes and cameras through its world space into a storyboard model. Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+        /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model. Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldGenerateRequest"></param>
@@ -1704,7 +1704,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Bake a world&#39;s active scenes and cameras through its world space into a storyboard model. Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+        /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model. Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldGenerateRequest"></param>
@@ -1748,7 +1748,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Bake a world&#39;s active scenes and cameras through its world space into a storyboard model. Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+        /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model. Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldGenerateRequest"></param>
@@ -1761,7 +1761,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Bake a world&#39;s active scenes and cameras through its world space into a storyboard model. Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+        /// Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model. Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldGenerateRequest"></param>
@@ -1926,7 +1926,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds. Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips. Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -1938,7 +1938,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds. Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips. Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -1982,7 +1982,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds. Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips. Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -1995,7 +1995,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds. Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        /// Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips. Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -2043,7 +2043,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Return the keyframed time span across a world&#39;s scenes, cameras and timelines. Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+        /// Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements. Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -2055,7 +2055,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Return the keyframed time span across a world&#39;s scenes, cameras and timelines. Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+        /// Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements. Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -2099,7 +2099,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Return the keyframed time span across a world&#39;s scenes, cameras and timelines. Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+        /// Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements. Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>
@@ -2112,7 +2112,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Return the keyframed time span across a world&#39;s scenes, cameras and timelines. Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+        /// Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements. Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="worldRequest"></param>

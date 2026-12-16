@@ -1282,37 +1282,6 @@ fn generator_get_scene(runtime: &OsbTKRuntime, value: &Value) -> String {
     }
 }
 
-fn collect_cameras(scene: &Scene, out: &mut Vec<SceneCameraValue>) {
-    if let Some(scene2d) = &scene.scene2d {
-        if let Some(camera) = &scene2d.camera {
-            out.push(SceneCameraValue {
-                camera2d: Some(camera.clone()),
-                camera3d: None,
-            });
-        }
-        for camera in &scene2d.cameras {
-            out.push(SceneCameraValue {
-                camera2d: Some(camera.clone()),
-                camera3d: None,
-            });
-        }
-    }
-    if let Some(scene3d) = &scene.scene3d {
-        if scene3d.camera != osb_api::Camera3d::default() {
-            out.push(SceneCameraValue {
-                camera2d: None,
-                camera3d: Some(scene3d.camera.clone()),
-            });
-        }
-        for camera in &scene3d.cameras {
-            out.push(SceneCameraValue {
-                camera2d: None,
-                camera3d: Some(camera.clone()),
-            });
-        }
-    }
-}
-
 fn camera_meta(camera: &SceneCameraValue) -> (Option<i64>, Option<&str>) {
     if let Some(camera2d) = &camera.camera2d {
         (camera2d.index, camera2d.name.as_deref())
@@ -1327,15 +1296,6 @@ fn all_cameras(runtime: &OsbTKRuntime) -> Vec<SceneCameraValue> {
     let mut cameras = runtime.generator_cameras.clone();
     if let Some(world) = &runtime.world {
         cameras.extend(world.cameras.iter().cloned());
-        for scene in &world.scenes {
-            collect_cameras(scene, &mut cameras);
-        }
-        for timeline in &world.timelines {
-            cameras.extend(timeline.cameras.iter().cloned());
-        }
-    }
-    for scene in &runtime.pending_scenes {
-        collect_cameras(scene, &mut cameras);
     }
     cameras
 }

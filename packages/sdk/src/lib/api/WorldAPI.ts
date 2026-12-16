@@ -355,8 +355,8 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
-     * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
      */
     protected async _addCameraRaw(requestParameters: ApiWorldAPIAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
         const requestOptions = await this._addCameraRequestOpts(requestParameters);
@@ -366,8 +366,8 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
-     * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
      */
     async addCamera(worldAddCameraRequest: WorldAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
         const response = await this._addCameraRaw({ worldAddCameraRequest: worldAddCameraRequest }, initOverrides);
@@ -502,8 +502,8 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create an empty world value with its default 10x-50x scene-space configuration.
-     * Create an empty world value with its default 10x-50x scene-space configuration.
+     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
      */
     protected async _createRaw(requestParameters: ApiWorldAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<World>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -513,8 +513,8 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create an empty world value with its default 10x-50x scene-space configuration.
-     * Create an empty world value with its default 10x-50x scene-space configuration.
+     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
      */
     async create(worldCreateRequest: WorldCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<World> {
         const response = await this._createRaw({ worldCreateRequest: worldCreateRequest }, initOverrides);
@@ -600,8 +600,8 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Bake a world\'s active scenes and cameras through its world space into a storyboard model.
-     * Bake a world\'s active scenes and cameras through its world space into a storyboard model.
+     * Bake a world\'s active scene or world elements through its active camera and world space into a storyboard model.
+     * Bake a world\'s active scene or world elements through its active camera and world space into a storyboard model.
      */
     protected async _generateRaw(requestParameters: ApiWorldAPIGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Storyboard>> {
         const requestOptions = await this._generateRequestOpts(requestParameters);
@@ -611,8 +611,8 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Bake a world\'s active scenes and cameras through its world space into a storyboard model.
-     * Bake a world\'s active scenes and cameras through its world space into a storyboard model.
+     * Bake a world\'s active scene or world elements through its active camera and world space into a storyboard model.
+     * Bake a world\'s active scene or world elements through its active camera and world space into a storyboard model.
      */
     async generate(worldGenerateRequest: WorldGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Storyboard> {
         const response = await this._generateRaw({ worldGenerateRequest: worldGenerateRequest }, initOverrides);
@@ -698,8 +698,8 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Resolve the world\'s initial space, camera clip defaults, DOF defaults and LOD thresholds.
-     * Resolve the world\'s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+     * Resolve the world\'s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world\'s hosted camera clips.
+     * Resolve the world\'s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world\'s hosted camera clips.
      */
     protected async _spaceRaw(requestParameters: ApiWorldAPISpaceRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<WorldSpaceResult>> {
         const requestOptions = await this._spaceRequestOpts(requestParameters);
@@ -709,8 +709,8 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Resolve the world\'s initial space, camera clip defaults, DOF defaults and LOD thresholds.
-     * Resolve the world\'s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+     * Resolve the world\'s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world\'s hosted camera clips.
+     * Resolve the world\'s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world\'s hosted camera clips.
      */
     async space(worldRequest: WorldRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<WorldSpaceResult> {
         const response = await this._spaceRaw({ worldRequest: worldRequest }, initOverrides);
@@ -747,8 +747,8 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Return the keyframed time span across a world\'s scenes, cameras and timelines.
-     * Return the keyframed time span across a world\'s scenes, cameras and timelines.
+     * Return the keyframed time span across a world\'s scenes, cameras, timelines and world elements.
+     * Return the keyframed time span across a world\'s scenes, cameras, timelines and world elements.
      */
     protected async _timeRangeRaw(requestParameters: ApiWorldAPITimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimeRangeResult>> {
         const requestOptions = await this._timeRangeRequestOpts(requestParameters);
@@ -758,8 +758,8 @@ export class WorldAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Return the keyframed time span across a world\'s scenes, cameras and timelines.
-     * Return the keyframed time span across a world\'s scenes, cameras and timelines.
+     * Return the keyframed time span across a world\'s scenes, cameras, timelines and world elements.
+     * Return the keyframed time span across a world\'s scenes, cameras, timelines and world elements.
      */
     async timeRange(worldRequest: WorldRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimeRangeResult> {
         const response = await this._timeRangeRaw({ worldRequest: worldRequest }, initOverrides);

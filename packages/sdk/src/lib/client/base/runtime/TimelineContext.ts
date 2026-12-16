@@ -4,11 +4,10 @@ import type { Beatmap } from '../../../models/Beatmap';
 import type { Mapset } from '../../../models/Mapset';
 import type { OptionalBeatmapResult } from '../../../models/OptionalBeatmapResult';
 import type { Scene } from '../../../models/Scene';
-import type { SceneCameraValue } from '../../../models/SceneCameraValue';
 import type { TimelineContext as TimelineContextModel } from '../../../models/TimelineContext';
 import type { TimelineContextInfo } from '../../../models/TimelineContextInfo';
-import type { TimelineContextAddCameraOptions, TimelineContextAddSceneOptions, TimelineContextAssignDifficultyOptions, TimelineContextAssignMapsetOptions, TimelineContextCreateOptions, TimelineContextOptions, TimelineContextSelectDifficultyOptions, TimelineContextSelectMapsetOptions, TimelineContextTimeOptions } from '../../options';
-import { isTimelineContextAddCameraOptions, isTimelineContextAddSceneOptions, isTimelineContextAssignDifficultyOptions, isTimelineContextAssignMapsetOptions, isTimelineContextCreateOptions, isTimelineContextOptions, isTimelineContextSelectDifficultyOptions, isTimelineContextSelectMapsetOptions, isTimelineContextTimeOptions } from '../../options';
+import type { TimelineContextAddSceneOptions, TimelineContextAssignDifficultyOptions, TimelineContextAssignMapsetOptions, TimelineContextCreateOptions, TimelineContextOptions, TimelineContextSelectDifficultyOptions, TimelineContextSelectMapsetOptions, TimelineContextTimeOptions } from '../../options';
+import { isTimelineContextAddSceneOptions, isTimelineContextAssignDifficultyOptions, isTimelineContextAssignMapsetOptions, isTimelineContextCreateOptions, isTimelineContextOptions, isTimelineContextSelectDifficultyOptions, isTimelineContextSelectMapsetOptions, isTimelineContextTimeOptions } from '../../options';
 
 /**
  * The stateless osbClient `TimelineContext` base client.
@@ -52,37 +51,6 @@ export class TimelineContext {
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineContextOptions);
         return this.api.activeBeatmap(options);
-    }
-
-    /**
-     * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-     *
-     * @param camera The camera to add.
-     * @param timeline The timeline to update.
-     *
-     * @returns The timeline with the camera added
-     */
-    static async addCamera(camera: SceneCameraValue, timeline: TimelineContextModel): Promise<TimelineContextModel>;
-    /**
-     * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-     *
-     * @param options Wire request for `TimelineContext.addCamera` with its payload fields.
-     *
-     * @returns The timeline with the camera added
-     */
-    static async addCamera(options: TimelineContextAddCameraOptions): Promise<TimelineContextModel>;
-    /**
-     * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-     *
-     * @param options Wire request for `TimelineContext.addCamera` with its payload fields.
-     *
-     * @returns The timeline with the camera added
-     */
-    static async addCamera(optionsOrCamera?: TimelineContextAddCameraOptions | SceneCameraValue, timeline?: TimelineContextModel): Promise<TimelineContextModel> {
-        const options: TimelineContextAddCameraOptions = isTimelineContextAddCameraOptions(optionsOrCamera)
-            ? optionsOrCamera
-            : ({ camera: optionsOrCamera, timeline: timeline } as TimelineContextAddCameraOptions);
-        return this.api.addCamera(options);
     }
 
     /**
@@ -249,13 +217,13 @@ export class TimelineContext {
     }
 
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
      * @returns The new timeline context
      */
     static async create(): Promise<TimelineContextModel>;
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
      * @param endTime The timeline's end time in milliseconds.
      *
@@ -263,7 +231,7 @@ export class TimelineContext {
      */
     static async create(endTime: number | null): Promise<TimelineContextModel>;
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
      * @param endTime The timeline's end time in milliseconds.
      * @param index The timeline's selection index.
@@ -272,7 +240,7 @@ export class TimelineContext {
      */
     static async create(endTime: number | null, index: number | null): Promise<TimelineContextModel>;
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
      * @param endTime The timeline's end time in milliseconds.
      * @param index The timeline's selection index.
@@ -282,7 +250,7 @@ export class TimelineContext {
      */
     static async create(endTime: number | null, index: number | null, name: string | null): Promise<TimelineContextModel>;
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
      * @param endTime The timeline's end time in milliseconds.
      * @param index The timeline's selection index.
@@ -293,7 +261,7 @@ export class TimelineContext {
      */
     static async create(endTime: number | null, index: number | null, name: string | null, startTime: number | null): Promise<TimelineContextModel>;
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
      * @param options Wire request for `TimelineContext.create` with its payload fields.
      *
@@ -301,7 +269,7 @@ export class TimelineContext {
      */
     static async create(options: TimelineContextCreateOptions): Promise<TimelineContextModel>;
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
      * @param options Wire request for `TimelineContext.create` with its payload fields.
      *

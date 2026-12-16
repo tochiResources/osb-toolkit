@@ -50,26 +50,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="timelineContextRequest"></param>
         /// <returns>ApiResponse of OptionalBeatmapResult</returns>
         /// <summary>
-        /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-        /// </summary>
-        /// <remarks>
-        /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineContextAddCameraRequest"></param>
-        /// <returns>TimelineContext</returns>
-        TimelineContext AddCamera(TimelineContextAddCameraRequest timelineContextAddCameraRequest);
-
-        /// <summary>
-        /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-        /// </summary>
-        /// <remarks>
-        /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineContextAddCameraRequest"></param>
-        /// <returns>ApiResponse of TimelineContext</returns>
-        /// <summary>
         /// Add a scene to a timeline context; scenes may belong to worlds and timelines.
         /// </summary>
         /// <remarks>
@@ -150,10 +130,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="timelineContextTimeRequest"></param>
         /// <returns>ApiResponse of TimelineContextInfo</returns>
         /// <summary>
-        /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        /// Create an empty timeline context that can host scenes, mapsets and difficulties.
         /// </summary>
         /// <remarks>
-        /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        /// Create an empty timeline context that can host scenes, mapsets and difficulties.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
@@ -161,10 +141,10 @@ namespace tochiRes.osbTK.Api
         TimelineContext Create(TimelineContextCreateRequest timelineContextCreateRequest);
 
         /// <summary>
-        /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        /// Create an empty timeline context that can host scenes, mapsets and difficulties.
         /// </summary>
         /// <remarks>
-        /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        /// Create an empty timeline context that can host scenes, mapsets and difficulties.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
@@ -240,28 +220,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="timelineContextRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OptionalBeatmapResult)</returns>
-        /// <summary>
-        /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-        /// </summary>
-        /// <remarks>
-        /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineContextAddCameraRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContext</returns>
-        System.Threading.Tasks.Task<TimelineContext> AddCameraAsync(TimelineContextAddCameraRequest timelineContextAddCameraRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-        /// </summary>
-        /// <remarks>
-        /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineContextAddCameraRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContext)</returns>
         /// <summary>
         /// Add a scene to a timeline context; scenes may belong to worlds and timelines.
         /// </summary>
@@ -351,10 +309,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (TimelineContextInfo)</returns>
         /// <summary>
-        /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        /// Create an empty timeline context that can host scenes, mapsets and difficulties.
         /// </summary>
         /// <remarks>
-        /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        /// Create an empty timeline context that can host scenes, mapsets and difficulties.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
@@ -363,10 +321,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<TimelineContext> CreateAsync(TimelineContextCreateRequest timelineContextCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        /// Create an empty timeline context that can host scenes, mapsets and difficulties.
         /// </summary>
         /// <remarks>
-        /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        /// Create an empty timeline context that can host scenes, mapsets and difficulties.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
@@ -740,123 +698,6 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("ActiveBeatmap", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines. Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineContextAddCameraRequest"></param>
-        /// <returns>TimelineContext</returns>
-        public TimelineContext AddCamera(TimelineContextAddCameraRequest timelineContextAddCameraRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = _AddCameraWithHttpInfo(timelineContextAddCameraRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines. Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineContextAddCameraRequest"></param>
-        /// <returns>ApiResponse of TimelineContext</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<TimelineContext> _AddCameraWithHttpInfo(TimelineContextAddCameraRequest timelineContextAddCameraRequest)
-        {
-            // verify the required parameter 'timelineContextAddCameraRequest' is set
-            if (timelineContextAddCameraRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineContextAddCameraRequest' when calling TimelineContextAPI->AddCamera");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = timelineContextAddCameraRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<TimelineContext>("/bridge/TimelineContext.addCamera", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("AddCamera", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines. Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineContextAddCameraRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of TimelineContext</returns>
-        public async System.Threading.Tasks.Task<TimelineContext> AddCameraAsync(TimelineContextAddCameraRequest timelineContextAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<TimelineContext> localVarResponse = await _AddCameraWithHttpInfoAsync(timelineContextAddCameraRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines. Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="timelineContextAddCameraRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (TimelineContext)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<TimelineContext>> _AddCameraWithHttpInfoAsync(TimelineContextAddCameraRequest timelineContextAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'timelineContextAddCameraRequest' is set
-            if (timelineContextAddCameraRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'timelineContextAddCameraRequest' when calling TimelineContextAPI->AddCamera");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = timelineContextAddCameraRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<TimelineContext>("/bridge/TimelineContext.addCamera", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("AddCamera", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -1332,7 +1173,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties. Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        /// Create an empty timeline context that can host scenes, mapsets and difficulties. Create an empty timeline context that can host scenes, mapsets and difficulties.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
@@ -1344,7 +1185,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties. Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        /// Create an empty timeline context that can host scenes, mapsets and difficulties. Create an empty timeline context that can host scenes, mapsets and difficulties.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
@@ -1388,7 +1229,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties. Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        /// Create an empty timeline context that can host scenes, mapsets and difficulties. Create an empty timeline context that can host scenes, mapsets and difficulties.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>
@@ -1401,7 +1242,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties. Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        /// Create an empty timeline context that can host scenes, mapsets and difficulties. Create an empty timeline context that can host scenes, mapsets and difficulties.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="timelineContextCreateRequest"></param>

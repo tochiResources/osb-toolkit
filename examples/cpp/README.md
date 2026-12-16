@@ -56,7 +56,7 @@ discovery and host helpers live in
 | [`procedural.cpp`](./libraries/procedural.cpp)   | Procedural library: generating projected sprite cells from a source bitmap.              |
 | [`text.cpp`](./libraries/text.cpp)               | Text library: laying out glyphs into a layout and a 3D plane.                            |
 | [`scene2d.cpp`](./libraries/scene2d.cpp)         | 2D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
-| [`scene3d.cpp`](./libraries/scene3d.cpp)         | 3D scene value library: nodes, sprites, lines, triangles, meshes, cameras and baking.    |
+| [`scene3d.cpp`](./libraries/scene3d.cpp)         | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 
 The TypeScript `libraries/io` example is a JavaScript host helper with no
 counterpart in the C++ SDK; C++ examples use `std::filesystem` / `std::fstream`

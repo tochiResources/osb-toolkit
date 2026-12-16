@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A timeline context: a timeline hosted by a world or scene that can contain cameras and scenes and owns switchable mapsets/difficulties for generator context queries.
+    /// A timeline context: a timeline hosted by a world or scene that can contain scenes and owns switchable mapsets/difficulties for generator context queries.
     /// </summary>
     [DataContract(Name = "TimelineContext")]
     public partial class TimelineContext : IValidatableObject
@@ -39,18 +39,16 @@ namespace tochiRes.osbTK.Model
         /// </summary>
         /// <param name="activeDifficulty">The selected difficulty name (&#x60;.osu&#x60; &#x60;version&#x60;) in the active mapset..</param>
         /// <param name="activeMapset">The selected mapset name..</param>
-        /// <param name="cameras">Cameras hosted by the timeline..</param>
         /// <param name="endTime">The timeline&#39;s end time in milliseconds..</param>
         /// <param name="index">The timeline&#39;s selection index (largest active index wins)..</param>
         /// <param name="mapsets">Mapsets assigned to the timeline..</param>
         /// <param name="name">A label for debugging..</param>
         /// <param name="scenes">Scenes hosted by the timeline..</param>
         /// <param name="startTime">The timeline&#39;s start time in milliseconds..</param>
-        public TimelineContext(string activeDifficulty = default, string activeMapset = default, List<SceneCameraValue> cameras = default, double? endTime = default, long? index = default, List<Mapset> mapsets = default, string name = default, List<Scene> scenes = default, double? startTime = default)
+        public TimelineContext(string activeDifficulty = default, string activeMapset = default, double? endTime = default, long? index = default, List<Mapset> mapsets = default, string name = default, List<Scene> scenes = default, double? startTime = default)
         {
             this.ActiveDifficulty = activeDifficulty;
             this.ActiveMapset = activeMapset;
-            this.Cameras = cameras;
             this.EndTime = endTime;
             this.Index = index;
             this.Mapsets = mapsets;
@@ -72,13 +70,6 @@ namespace tochiRes.osbTK.Model
         /// <value>The selected mapset name.</value>
         [DataMember(Name = "activeMapset", EmitDefaultValue = true)]
         public string ActiveMapset { get; set; }
-
-        /// <summary>
-        /// Cameras hosted by the timeline.
-        /// </summary>
-        /// <value>Cameras hosted by the timeline.</value>
-        [DataMember(Name = "cameras", EmitDefaultValue = false)]
-        public List<SceneCameraValue> Cameras { get; set; }
 
         /// <summary>
         /// The timeline&#39;s end time in milliseconds.
@@ -132,7 +123,6 @@ namespace tochiRes.osbTK.Model
             sb.Append("class TimelineContext {\n");
             sb.Append("  ActiveDifficulty: ").Append(ActiveDifficulty).Append("\n");
             sb.Append("  ActiveMapset: ").Append(ActiveMapset).Append("\n");
-            sb.Append("  Cameras: ").Append(Cameras).Append("\n");
             sb.Append("  EndTime: ").Append(EndTime).Append("\n");
             sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  Mapsets: ").Append(Mapsets).Append("\n");

@@ -1539,8 +1539,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create an empty 2D camera value for use in a scene.
-     * Create an empty 2D camera value for use in a scene.
+     * Create an empty 2D camera value for use in a world.
+     * Create an empty 2D camera value for use in a world.
      */
     protected async _createCamera2dRaw(requestParameters: ApiGeneratorAPICreateCamera2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2d>> {
         const requestOptions = await this._createCamera2dRequestOpts(requestParameters);
@@ -1550,8 +1550,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create an empty 2D camera value for use in a scene.
-     * Create an empty 2D camera value for use in a scene.
+     * Create an empty 2D camera value for use in a world.
+     * Create an empty 2D camera value for use in a world.
      */
     async createCamera2d(generatorCamera2dCreateRequest: GeneratorCamera2dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2d> {
         const response = await this._createCamera2dRaw({ generatorCamera2dCreateRequest: generatorCamera2dCreateRequest }, initOverrides);
@@ -1588,8 +1588,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create an empty 3D camera value for use in a scene.
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
+     * Create an empty 3D camera value for use in a world.
      */
     protected async _createCamera3dRaw(requestParameters: ApiGeneratorAPICreateCamera3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera3d>> {
         const requestOptions = await this._createCamera3dRequestOpts(requestParameters);
@@ -1599,8 +1599,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create an empty 3D camera value for use in a scene.
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
+     * Create an empty 3D camera value for use in a world.
      */
     async createCamera3d(generatorCamera3dCreateRequest: GeneratorCamera3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3d> {
         const response = await this._createCamera3dRaw({ generatorCamera3dCreateRequest: generatorCamera3dCreateRequest }, initOverrides);
@@ -2166,8 +2166,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Find a generator or scene camera by index or name.
-     * Find a generator or scene camera by index or name.
+     * Find a generator or world camera by index or name.
+     * Find a generator or world camera by index or name.
      */
     protected async _getCameraRaw(requestParameters: ApiGeneratorAPIGetCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<SceneCameraValue>> {
         const requestOptions = await this._getCameraRequestOpts(requestParameters);
@@ -2177,8 +2177,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Find a generator or scene camera by index or name.
-     * Find a generator or scene camera by index or name.
+     * Find a generator or world camera by index or name.
+     * Find a generator or world camera by index or name.
      */
     async getCamera(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<SceneCameraValue> {
         const response = await this._getCameraRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
@@ -2215,8 +2215,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Find a 2D generator or scene camera by index or name.
-     * Find a 2D generator or scene camera by index or name.
+     * Find a 2D generator or world camera by index or name.
+     * Find a 2D generator or world camera by index or name.
      */
     protected async _getCamera2dRaw(requestParameters: ApiGeneratorAPIGetCamera2dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera2d>> {
         const requestOptions = await this._getCamera2dRequestOpts(requestParameters);
@@ -2226,8 +2226,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Find a 2D generator or scene camera by index or name.
-     * Find a 2D generator or scene camera by index or name.
+     * Find a 2D generator or world camera by index or name.
+     * Find a 2D generator or world camera by index or name.
      */
     async getCamera2d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera2d> {
         const response = await this._getCamera2dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);
@@ -2264,8 +2264,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Find a 3D generator or scene camera by index or name.
-     * Find a 3D generator or scene camera by index or name.
+     * Find a 3D generator or world camera by index or name.
+     * Find a 3D generator or world camera by index or name.
      */
     protected async _getCamera3dRaw(requestParameters: ApiGeneratorAPIGetCamera3dRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera3d>> {
         const requestOptions = await this._getCamera3dRequestOpts(requestParameters);
@@ -2275,8 +2275,8 @@ export class GeneratorAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Find a 3D generator or scene camera by index or name.
-     * Find a 3D generator or scene camera by index or name.
+     * Find a 3D generator or world camera by index or name.
+     * Find a 3D generator or world camera by index or name.
      */
     async getCamera3d(generatorObjectRequest: GeneratorObjectRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3d> {
         const response = await this._getCamera3dRaw({ generatorObjectRequest: generatorObjectRequest }, initOverrides);

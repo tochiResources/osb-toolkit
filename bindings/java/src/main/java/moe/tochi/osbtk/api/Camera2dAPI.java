@@ -137,8 +137,8 @@ public class Camera2dAPI {
     }
 
     /**
-     * Create an empty 2D camera value to keyframe in a scene.
-     * Create an empty 2D camera value to keyframe in a scene.
+     * Create an empty 2D camera value to add to a world.
+     * Create an empty 2D camera value to add to a world.
      * @return Camera2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -154,8 +154,8 @@ public class Camera2dAPI {
     }
 
     /**
-     * Create an empty 2D camera value to keyframe in a scene.
-     * Create an empty 2D camera value to keyframe in a scene.
+     * Create an empty 2D camera value to add to a world.
+     * Create an empty 2D camera value to add to a world.
      * @return ApiResponse&lt;Camera2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
      * @http.response.details
@@ -172,8 +172,8 @@ public class Camera2dAPI {
     }
 
     /**
-     * Create an empty 2D camera value to keyframe in a scene. (asynchronously)
-     * Create an empty 2D camera value to keyframe in a scene.
+     * Create an empty 2D camera value to add to a world. (asynchronously)
+     * Create an empty 2D camera value to add to a world.
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
      * @throws ApiException If fail to process the API call, e.g. serializing the request body object

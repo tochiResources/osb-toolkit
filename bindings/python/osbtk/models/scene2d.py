@@ -19,7 +19,6 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
-from osbtk.models.camera2d import Camera2d
 from osbtk.models.node2d import Node2d
 from typing import Optional, Set
 from typing_extensions import Self
@@ -27,17 +26,15 @@ from pydantic_core import to_jsonable_python
 
 class Scene2d(BaseModel):
     """
-    A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
+    A plain 2D scene: a node tree, timelines and a time range. Cameras belong to worlds, never scenes.
     """ # noqa: E501
-    camera: Optional[Camera2d] = Field(default=None, description="The legacy/single camera (used when `cameras` is empty).")
-    cameras: Optional[List[Camera2d]] = Field(default=None, description="The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.")
     end_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The bake end time in milliseconds.", alias="endTime")
     index: Optional[StrictInt] = Field(default=None, description="The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
     root: Optional[Node2d] = Field(default=None, description="The root node.")
     start_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The bake start time in milliseconds.", alias="startTime")
     timelines: Optional[List[TimelineContext]] = Field(default=None, description="Timelines hosted by this scene (the only valid hosts are worlds, scenes and timelines).")
-    __properties: ClassVar[List[str]] = ["camera", "cameras", "endTime", "index", "name", "root", "startTime", "timelines"]
+    __properties: ClassVar[List[str]] = ["endTime", "index", "name", "root", "startTime", "timelines"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,15 +75,6 @@ class Scene2d(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of camera
-        if self.camera:
-            _dict['camera'] = self.camera.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of each item in cameras (list)
-        _items = []
-        if self.cameras:
-            for _item_cameras in self.cameras:
-                _items.append(_item_cameras.to_dict() if _item_cameras is not None else None)
-            _dict['cameras'] = _items
         # override the default output from pydantic by calling `to_dict()` of root
         if self.root:
             _dict['root'] = self.root.to_dict()
@@ -96,11 +84,6 @@ class Scene2d(BaseModel):
             for _item_timelines in self.timelines:
                 _items.append(_item_timelines.to_dict() if _item_timelines is not None else None)
             _dict['timelines'] = _items
-        # set to None if camera (nullable) is None
-        # and model_fields_set contains the field
-        if self.camera is None and "camera" in self.model_fields_set:
-            _dict['camera'] = None
-
         # set to None if end_time (nullable) is None
         # and model_fields_set contains the field
         if self.end_time is None and "end_time" in self.model_fields_set:
@@ -133,8 +116,6 @@ class Scene2d(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "camera": Camera2d.from_dict(obj["camera"]) if obj.get("camera") is not None else None,
-            "cameras": [Camera2d.from_dict(_item) for _item in obj["cameras"]] if obj.get("cameras") is not None else None,
             "endTime": obj.get("endTime"),
             "index": obj.get("index"),
             "name": obj.get("name"),

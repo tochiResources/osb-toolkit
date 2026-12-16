@@ -26,17 +26,6 @@ func (c timelineContextBase) ActiveBeatmap(ctx context.Context, options osbClien
 	return c.api().ActiveBeatmap(ctx).TimelineContextRequest(*body).Execute()
 }
 
-// AddCamera: Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-//
-// ctx: The request context.
-// options: Wire request for `TimelineContext.addCamera` with its payload fields.
-//
-// returns: The timeline with the camera added
-func (c timelineContextBase) AddCamera(ctx context.Context, options osbClient.TimelineContextAddCameraOptions) (*osbtk.TimelineContext, *http.Response, error) {
-	body := osbtk.NewTimelineContextAddCameraRequest(options.Camera, options.Timeline)
-	return c.api().AddCamera(ctx).TimelineContextAddCameraRequest(*body).Execute()
-}
-
 // AddScene: Add a scene to a timeline context; scenes may belong to worlds and timelines.
 //
 // ctx: The request context.
@@ -93,7 +82,7 @@ func (c timelineContextBase) ContextInfo(ctx context.Context, options osbClient.
 	return c.api().ContextInfo(ctx).TimelineContextTimeRequest(*body).Execute()
 }
 
-// Create: Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+// Create: Create an empty timeline context that can host scenes, mapsets and difficulties.
 //
 // ctx: The request context.
 // options: Wire request for `TimelineContext.create` with its payload fields.

@@ -59,7 +59,7 @@ Build the native library first (`cargo build -p osb-native --release` or
 | [`procedural.go`](./libraries/procedural.go)   | `go run ./libraries/procedural.go`  | Procedural library: generating projected sprite cells from a source bitmap.                |
 | [`text.go`](./libraries/text.go)               | `go run ./libraries/text.go`        | Text library: laying out glyphs into a layout and a 3D plane.                              |
 | [`scene2d.go`](./libraries/scene2d.go)         | `go run ./libraries/scene2d.go`     | 2D scene value library: nodes, sprites, lines, triangles, meshes and baking.               |
-| [`scene3d.go`](./libraries/scene3d.go)         | `go run ./libraries/scene3d.go`     | 3D scene value library: nodes, sprites, lines, triangles, meshes, cameras and baking.      |
+| [`scene3d.go`](./libraries/scene3d.go)         | `go run ./libraries/scene3d.go`     | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.               |
 | [`io.go`](./libraries/io.go)                   | `go run ./libraries/io.go`          | Filesystem IO operations via the Go standard library (the SDK has no generated IO client). |
 
 ## Running

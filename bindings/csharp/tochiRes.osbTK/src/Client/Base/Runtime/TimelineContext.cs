@@ -36,22 +36,6 @@ public class TimelineContext
     public static Model.OptionalBeatmapResult ActiveBeatmap(TimelineContextOptions options) => Api.ActiveBeatmap(new Model.TimelineContextRequest(options.Timeline));
 
     /// <summary>
-    /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-    /// </summary>
-    /// <param name="Camera">The camera to add.</param>
-    /// <param name="Timeline">The timeline to update.</param>
-    /// <returns>The timeline with the camera added</returns>
-    public static Model.TimelineContext AddCamera(Model.SceneCameraValue Camera, Model.TimelineContext Timeline) =>
-        AddCamera(new TimelineContextAddCameraOptions { Camera = Camera, Timeline = Timeline });
-
-    /// <summary>
-    /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-    /// </summary>
-    /// <param name="options">Wire request for `TimelineContext.addCamera` with its payload fields.</param>
-    /// <returns>The timeline with the camera added</returns>
-    public static Model.TimelineContext AddCamera(TimelineContextAddCameraOptions options) => Api.AddCamera(new Model.TimelineContextAddCameraRequest(options.Camera, options.Timeline));
-
-    /// <summary>
     /// Add a scene to a timeline context; scenes may belong to worlds and timelines.
     /// </summary>
     /// <param name="Scene">The scene to add.</param>
@@ -155,14 +139,14 @@ public class TimelineContext
     public static Model.TimelineContextInfo ContextInfo(TimelineContextTimeOptions options) => Api.ContextInfo(new Model.TimelineContextTimeRequest(options.Time, options.Timeline));
 
     /// <summary>
-    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     /// </summary>
     /// <returns>The new timeline context</returns>
     public static Model.TimelineContext Create() =>
         Create(new TimelineContextCreateOptions {  });
 
     /// <summary>
-    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     /// </summary>
     /// <param name="EndTime">The timeline's end time in milliseconds.</param>
     /// <returns>The new timeline context</returns>
@@ -170,7 +154,7 @@ public class TimelineContext
         Create(new TimelineContextCreateOptions { EndTime = EndTime });
 
     /// <summary>
-    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     /// </summary>
     /// <param name="EndTime">The timeline's end time in milliseconds.</param>
     /// <param name="Index">The timeline's selection index.</param>
@@ -179,7 +163,7 @@ public class TimelineContext
         Create(new TimelineContextCreateOptions { EndTime = EndTime, Index = Index });
 
     /// <summary>
-    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     /// </summary>
     /// <param name="EndTime">The timeline's end time in milliseconds.</param>
     /// <param name="Index">The timeline's selection index.</param>
@@ -189,7 +173,7 @@ public class TimelineContext
         Create(new TimelineContextCreateOptions { EndTime = EndTime, Index = Index, Name = Name });
 
     /// <summary>
-    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     /// </summary>
     /// <param name="EndTime">The timeline's end time in milliseconds.</param>
     /// <param name="Index">The timeline's selection index.</param>
@@ -200,7 +184,7 @@ public class TimelineContext
         Create(new TimelineContextCreateOptions { EndTime = EndTime, Index = Index, Name = Name, StartTime = StartTime });
 
     /// <summary>
-    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     /// </summary>
     /// <param name="options">Wire request for `TimelineContext.create` with its payload fields.</param>
     /// <returns>The new timeline context</returns>

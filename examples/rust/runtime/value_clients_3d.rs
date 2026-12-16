@@ -3,9 +3,7 @@
 // Run from the repository root:
 //   cargo run --manifest-path examples/rust/Cargo.toml --example value_clients_3d
 
-use osb_sdk::models::{
-    BakeOptions, Camera3d, Keyframe3, Node3d, Node3dKind, OsbLayer, Scene3d,
-};
+use osb_sdk::models::{BakeOptions, Node3d, Node3dKind, OsbLayer, Scene3d};
 use osb_sdk::osb_client::{
     Client, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dGenerateOptions,
     Scene3dTimeRangeOptions,
@@ -36,13 +34,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         scene,
     })?;
     let scene = Scene3d {
-        camera: Some(Box::new(Camera3d {
-            position: Some(vec![Keyframe3 {
-                time: 0.0,
-                value: vec![0.0, 0.0, 5.0],
-            }]),
-            ..Default::default()
-        })),
         options: Some(Box::new(BakeOptions {
             end_time: Some(Some(0.0)),
             ..Default::default()

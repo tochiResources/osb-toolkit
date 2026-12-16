@@ -1,9 +1,13 @@
 //! World-space configuration shared by cameras, depth-of-field and LODs.
 //!
 //! A storyboard has one world. Its initial space is deliberately much larger
-//! than a scene (default 20x, expected 10x-50x) so 3D cameras, depth-of-field
-//! ranges and level-of-detail thresholds are expressed in stable world units
-//! rather than per-scene pixels.
+//! than a scene (default 20x, configurable and clamped to 10x-50x) so 3D
+//! cameras, depth-of-field ranges and level-of-detail thresholds are expressed
+//! in stable world units rather than per-scene pixels. An explicit world `size`
+//! is not capped, and a resolved world space always covers the clip range of
+//! every camera hosted by the world: its near clip is never larger than a
+//! camera's near clip and its far clip is never smaller than a camera's far
+//! clip, so camera clipping cannot produce a world-space black hole.
 
 use crate::math::{Vec2, Vec3};
 use crate::storyboarding3d::DofSample;
@@ -83,8 +87,10 @@ impl WorldSpace {
                 scene_size.z * scale,
             ));
         let max_extent = size.x.max(size.y).max(size.z);
-        let near_clip = config.near_clip.unwrap_or((max_extent * 0.0005).max(1.0));
-        let far_clip = config.far_clip.unwrap_or(max_extent * 2.0);
+        let default_near = (max_extent * 0.0005).max(1.0);
+        let default_far = (max_extent * 2.0).max(default_near + 1.0);
+        let near_clip = config.near_clip.unwrap_or(default_near).max(1e-6);
+        let far_clip = config.far_clip.unwrap_or(default_far).max(near_clip + 1e-6);
         let dof_focus = config.dof_focus.unwrap_or(max_extent * 0.25);
         let dof_range = config.dof_range.unwrap_or(max_extent * 0.1);
         let dof_max_blur = config.dof_max_blur.unwrap_or(8.0);
@@ -106,6 +112,22 @@ impl WorldSpace {
             dof_max_blur,
             lod_distances,
         }
+    }
+
+    /// Expands the resolved clip range so it covers the given camera clips.
+    ///
+    /// The near clip is lowered to `camera_near` when the camera sees closer
+    /// than the world default, and the far clip is raised to `camera_far` when
+    /// the camera sees farther than the world default. In other words the
+    /// world's visible depth range never clips inside a hosted camera's range.
+    pub fn cover_camera_clips(mut self, camera_near: Option<f64>, camera_far: Option<f64>) -> Self {
+        if let Some(near) = camera_near.filter(|value| value.is_finite()) {
+            self.near_clip = self.near_clip.min(near.max(1e-6));
+        }
+        if let Some(far) = camera_far.filter(|value| value.is_finite()) {
+            self.far_clip = self.far_clip.max(far.max(self.near_clip + 1e-6));
+        }
+        self
     }
 
     /// Builds a world space from optional scale/size and explicit overrides.
@@ -220,5 +242,48 @@ mod tests {
             ..Default::default()
         });
         assert_eq!(large.scale, MAX_WORLD_SCALE);
+    }
+
+    #[test]
+    fn explicit_world_size_has_no_upper_bound() {
+        let huge = Vec3::new(1_000_000.0, 2_000_000.0, 3_000_000.0);
+        let space = WorldSpace::from_config(&WorldSpaceConfig {
+            size: Some(huge),
+            ..Default::default()
+        });
+        assert_eq!(space.size, huge);
+        assert_eq!(space.max_extent(), 3_000_000.0);
+    }
+
+    #[test]
+    fn world_space_clip_range_covers_hosted_camera_clips() {
+        let space = WorldSpace::default();
+        // An explicit camera that sees much closer and much farther than the
+        // world defaults expands the resolved world clip range around it.
+        let covered = space
+            .clone()
+            .cover_camera_clips(Some(0.01), Some(500_000.0));
+        assert!(covered.near_clip <= 0.01);
+        assert!(covered.far_clip >= 500_000.0);
+        assert!(covered.far_clip > covered.near_clip);
+
+        // A tighter explicit world clip range is widened to the camera's range
+        // instead of clipping its view.
+        let tight = WorldSpace::from_config(&WorldSpaceConfig {
+            near_clip: Some(50.0),
+            far_clip: Some(100.0),
+            ..Default::default()
+        })
+        .cover_camera_clips(Some(1.0), Some(1000.0));
+        assert!(tight.near_clip <= 1.0);
+        assert!(tight.far_clip >= 1000.0);
+
+        // Camera clips inside the world default range leave the world defaults
+        // unchanged.
+        let unchanged = space
+            .clone()
+            .cover_camera_clips(Some(space.near_clip * 2.0), Some(space.far_clip * 0.5));
+        assert_eq!(unchanged.near_clip, space.near_clip);
+        assert_eq!(unchanged.far_clip, space.far_clip);
     }
 }

@@ -38,7 +38,7 @@ pub struct WorldSpace {
         skip_serializing_if = "Option::is_none"
     )]
     pub dof_range: Option<Option<f64>>,
-    /// Default camera far clip plane in world units.
+    /// Default camera far clip plane in world units. A resolved world space always covers every hosted camera's far clip range, so it is never narrower than a camera's far clip.
     #[serde(
         rename = "farClip",
         default,
@@ -54,7 +54,7 @@ pub struct WorldSpace {
         skip_serializing_if = "Option::is_none"
     )]
     pub lod_distances: Option<Option<Vec<f64>>>,
-    /// Default camera near clip plane in world units.
+    /// Default camera near clip plane in world units. A resolved world space always covers every hosted camera's near clip range, so it is never narrower than a camera's near clip.
     #[serde(
         rename = "nearClip",
         default,
@@ -62,7 +62,7 @@ pub struct WorldSpace {
         skip_serializing_if = "Option::is_none"
     )]
     pub near_clip: Option<Option<f64>>,
-    /// The uniform world/scene scale factor (default `20`, expected `10..=50`).
+    /// The uniform world/scene scale factor (default `20`; clamped to `10..=50`).
     #[serde(
         rename = "scale",
         default,
@@ -70,7 +70,7 @@ pub struct WorldSpace {
         skip_serializing_if = "Option::is_none"
     )]
     pub scale: Option<Option<f64>>,
-    /// An explicit world extent `[x, y, z]`; overrides `scale` when present.
+    /// An explicit world extent `[x, y, z]`; overrides `scale` when present and has no upper bound (the derived default scale is the only clamped value).
     #[serde(
         rename = "size",
         default,

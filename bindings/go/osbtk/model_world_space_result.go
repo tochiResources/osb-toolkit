@@ -27,13 +27,13 @@ type WorldSpaceResult struct {
 	DofMaxBlur float64 `json:"dofMaxBlur"`
 	// Default depth-of-field range.
 	DofRange float64 `json:"dofRange"`
-	// Default camera far clip plane.
+	// Resolved far clip plane; always covers every hosted camera's far clip range.
 	FarClip float64 `json:"farClip"`
 	// LOD distance thresholds in world units.
 	LodDistances []float64 `json:"lodDistances"`
 	// Number of LOD levels (`lodDistances` length plus the closest level).
 	LodLevels int32 `json:"lodLevels"`
-	// Default camera near clip plane.
+	// Resolved near clip plane; always covers every hosted camera's near clip range.
 	NearClip float64 `json:"nearClip"`
 	// The uniform world/scene scale factor.
 	Scale float64 `json:"scale"`

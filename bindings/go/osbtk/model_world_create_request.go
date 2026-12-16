@@ -19,12 +19,38 @@ var _ MappedNullable = &WorldCreateRequest{}
 
 // WorldCreateRequest Wire request for `World.create` / `Generator.createWorld` with its payload fields.
 type WorldCreateRequest struct {
+	// Top-level nodes hosted by the world; they inherit the world node transform.
+	Children []Node3d `json:"children,omitempty"`
+	// World-root tint keyframes applied to elements in the world.
+	Color []Keyframe4 `json:"color,omitempty"`
 	// Optionally create an initial empty scene of this dimension in the world.
 	Kind NullableDimensionKind `json:"kind,omitempty"`
 	// An optional label for the world.
 	Name NullableString `json:"name,omitempty"`
+	// World-root opacity keyframes applied to elements in the world.
+	Opacity []Keyframe1 `json:"opacity,omitempty"`
+	// World-root pivot keyframes applied to elements in the world.
+	Pivot []Keyframe3 `json:"pivot,omitempty"`
+	// World-root position keyframes applied to elements in the world.
+	Position []Keyframe3 `json:"position,omitempty"`
+	// World-root Euler rotation keyframes in radians applied to elements in the world.
+	Rotation []Keyframe3 `json:"rotation,omitempty"`
+	// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+	RotationQuaternion []Keyframe4 `json:"rotationQuaternion,omitempty"`
+	// World-root X-axis rotation keyframes applied to elements in the world.
+	RotationX []Keyframe1 `json:"rotationX,omitempty"`
+	// World-root Y-axis rotation keyframes applied to elements in the world.
+	RotationY []Keyframe1 `json:"rotationY,omitempty"`
+	// World-root Z-axis rotation keyframes applied to elements in the world.
+	RotationZ []Keyframe1 `json:"rotationZ,omitempty"`
+	// World-root scale keyframes applied to elements in the world.
+	Scale []Keyframe3 `json:"scale,omitempty"`
 	// The world space configuration.
 	Space NullableWorldSpace `json:"space,omitempty"`
+	// The world node's per-field transform timeline applied to elements in the world.
+	Timeline NullableTransformTimeline3d `json:"timeline,omitempty"`
+	// World-root depth-offset keyframes applied to elements in the world.
+	ZDepth []Keyframe1 `json:"zDepth,omitempty"`
 }
 
 // NewWorldCreateRequest instantiates a new WorldCreateRequest object
@@ -42,6 +68,70 @@ func NewWorldCreateRequest() *WorldCreateRequest {
 func NewWorldCreateRequestWithDefaults() *WorldCreateRequest {
 	this := WorldCreateRequest{}
 	return &this
+}
+
+// GetChildren returns the Children field value if set, zero value otherwise.
+func (o *WorldCreateRequest) GetChildren() []Node3d {
+	if o == nil || IsNil(o.Children) {
+		var ret []Node3d
+		return ret
+	}
+	return o.Children
+}
+
+// GetChildrenOk returns a tuple with the Children field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorldCreateRequest) GetChildrenOk() ([]Node3d, bool) {
+	if o == nil || IsNil(o.Children) {
+		return nil, false
+	}
+	return o.Children, true
+}
+
+// HasChildren returns a boolean if a field has been set.
+func (o *WorldCreateRequest) HasChildren() bool {
+	if o != nil && !IsNil(o.Children) {
+		return true
+	}
+
+	return false
+}
+
+// SetChildren gets a reference to the given []Node3d and assigns it to the Children field.
+func (o *WorldCreateRequest) SetChildren(v []Node3d) {
+	o.Children = v
+}
+
+// GetColor returns the Color field value if set, zero value otherwise.
+func (o *WorldCreateRequest) GetColor() []Keyframe4 {
+	if o == nil || IsNil(o.Color) {
+		var ret []Keyframe4
+		return ret
+	}
+	return o.Color
+}
+
+// GetColorOk returns a tuple with the Color field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorldCreateRequest) GetColorOk() ([]Keyframe4, bool) {
+	if o == nil || IsNil(o.Color) {
+		return nil, false
+	}
+	return o.Color, true
+}
+
+// HasColor returns a boolean if a field has been set.
+func (o *WorldCreateRequest) HasColor() bool {
+	if o != nil && !IsNil(o.Color) {
+		return true
+	}
+
+	return false
+}
+
+// SetColor gets a reference to the given []Keyframe4 and assigns it to the Color field.
+func (o *WorldCreateRequest) SetColor(v []Keyframe4) {
+	o.Color = v
 }
 
 // GetKind returns the Kind field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -130,6 +220,294 @@ func (o *WorldCreateRequest) UnsetName() {
 	o.Name.Unset()
 }
 
+// GetOpacity returns the Opacity field value if set, zero value otherwise.
+func (o *WorldCreateRequest) GetOpacity() []Keyframe1 {
+	if o == nil || IsNil(o.Opacity) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.Opacity
+}
+
+// GetOpacityOk returns a tuple with the Opacity field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorldCreateRequest) GetOpacityOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.Opacity) {
+		return nil, false
+	}
+	return o.Opacity, true
+}
+
+// HasOpacity returns a boolean if a field has been set.
+func (o *WorldCreateRequest) HasOpacity() bool {
+	if o != nil && !IsNil(o.Opacity) {
+		return true
+	}
+
+	return false
+}
+
+// SetOpacity gets a reference to the given []Keyframe1 and assigns it to the Opacity field.
+func (o *WorldCreateRequest) SetOpacity(v []Keyframe1) {
+	o.Opacity = v
+}
+
+// GetPivot returns the Pivot field value if set, zero value otherwise.
+func (o *WorldCreateRequest) GetPivot() []Keyframe3 {
+	if o == nil || IsNil(o.Pivot) {
+		var ret []Keyframe3
+		return ret
+	}
+	return o.Pivot
+}
+
+// GetPivotOk returns a tuple with the Pivot field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorldCreateRequest) GetPivotOk() ([]Keyframe3, bool) {
+	if o == nil || IsNil(o.Pivot) {
+		return nil, false
+	}
+	return o.Pivot, true
+}
+
+// HasPivot returns a boolean if a field has been set.
+func (o *WorldCreateRequest) HasPivot() bool {
+	if o != nil && !IsNil(o.Pivot) {
+		return true
+	}
+
+	return false
+}
+
+// SetPivot gets a reference to the given []Keyframe3 and assigns it to the Pivot field.
+func (o *WorldCreateRequest) SetPivot(v []Keyframe3) {
+	o.Pivot = v
+}
+
+// GetPosition returns the Position field value if set, zero value otherwise.
+func (o *WorldCreateRequest) GetPosition() []Keyframe3 {
+	if o == nil || IsNil(o.Position) {
+		var ret []Keyframe3
+		return ret
+	}
+	return o.Position
+}
+
+// GetPositionOk returns a tuple with the Position field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorldCreateRequest) GetPositionOk() ([]Keyframe3, bool) {
+	if o == nil || IsNil(o.Position) {
+		return nil, false
+	}
+	return o.Position, true
+}
+
+// HasPosition returns a boolean if a field has been set.
+func (o *WorldCreateRequest) HasPosition() bool {
+	if o != nil && !IsNil(o.Position) {
+		return true
+	}
+
+	return false
+}
+
+// SetPosition gets a reference to the given []Keyframe3 and assigns it to the Position field.
+func (o *WorldCreateRequest) SetPosition(v []Keyframe3) {
+	o.Position = v
+}
+
+// GetRotation returns the Rotation field value if set, zero value otherwise.
+func (o *WorldCreateRequest) GetRotation() []Keyframe3 {
+	if o == nil || IsNil(o.Rotation) {
+		var ret []Keyframe3
+		return ret
+	}
+	return o.Rotation
+}
+
+// GetRotationOk returns a tuple with the Rotation field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorldCreateRequest) GetRotationOk() ([]Keyframe3, bool) {
+	if o == nil || IsNil(o.Rotation) {
+		return nil, false
+	}
+	return o.Rotation, true
+}
+
+// HasRotation returns a boolean if a field has been set.
+func (o *WorldCreateRequest) HasRotation() bool {
+	if o != nil && !IsNil(o.Rotation) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotation gets a reference to the given []Keyframe3 and assigns it to the Rotation field.
+func (o *WorldCreateRequest) SetRotation(v []Keyframe3) {
+	o.Rotation = v
+}
+
+// GetRotationQuaternion returns the RotationQuaternion field value if set, zero value otherwise.
+func (o *WorldCreateRequest) GetRotationQuaternion() []Keyframe4 {
+	if o == nil || IsNil(o.RotationQuaternion) {
+		var ret []Keyframe4
+		return ret
+	}
+	return o.RotationQuaternion
+}
+
+// GetRotationQuaternionOk returns a tuple with the RotationQuaternion field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorldCreateRequest) GetRotationQuaternionOk() ([]Keyframe4, bool) {
+	if o == nil || IsNil(o.RotationQuaternion) {
+		return nil, false
+	}
+	return o.RotationQuaternion, true
+}
+
+// HasRotationQuaternion returns a boolean if a field has been set.
+func (o *WorldCreateRequest) HasRotationQuaternion() bool {
+	if o != nil && !IsNil(o.RotationQuaternion) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotationQuaternion gets a reference to the given []Keyframe4 and assigns it to the RotationQuaternion field.
+func (o *WorldCreateRequest) SetRotationQuaternion(v []Keyframe4) {
+	o.RotationQuaternion = v
+}
+
+// GetRotationX returns the RotationX field value if set, zero value otherwise.
+func (o *WorldCreateRequest) GetRotationX() []Keyframe1 {
+	if o == nil || IsNil(o.RotationX) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.RotationX
+}
+
+// GetRotationXOk returns a tuple with the RotationX field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorldCreateRequest) GetRotationXOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.RotationX) {
+		return nil, false
+	}
+	return o.RotationX, true
+}
+
+// HasRotationX returns a boolean if a field has been set.
+func (o *WorldCreateRequest) HasRotationX() bool {
+	if o != nil && !IsNil(o.RotationX) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotationX gets a reference to the given []Keyframe1 and assigns it to the RotationX field.
+func (o *WorldCreateRequest) SetRotationX(v []Keyframe1) {
+	o.RotationX = v
+}
+
+// GetRotationY returns the RotationY field value if set, zero value otherwise.
+func (o *WorldCreateRequest) GetRotationY() []Keyframe1 {
+	if o == nil || IsNil(o.RotationY) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.RotationY
+}
+
+// GetRotationYOk returns a tuple with the RotationY field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorldCreateRequest) GetRotationYOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.RotationY) {
+		return nil, false
+	}
+	return o.RotationY, true
+}
+
+// HasRotationY returns a boolean if a field has been set.
+func (o *WorldCreateRequest) HasRotationY() bool {
+	if o != nil && !IsNil(o.RotationY) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotationY gets a reference to the given []Keyframe1 and assigns it to the RotationY field.
+func (o *WorldCreateRequest) SetRotationY(v []Keyframe1) {
+	o.RotationY = v
+}
+
+// GetRotationZ returns the RotationZ field value if set, zero value otherwise.
+func (o *WorldCreateRequest) GetRotationZ() []Keyframe1 {
+	if o == nil || IsNil(o.RotationZ) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.RotationZ
+}
+
+// GetRotationZOk returns a tuple with the RotationZ field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorldCreateRequest) GetRotationZOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.RotationZ) {
+		return nil, false
+	}
+	return o.RotationZ, true
+}
+
+// HasRotationZ returns a boolean if a field has been set.
+func (o *WorldCreateRequest) HasRotationZ() bool {
+	if o != nil && !IsNil(o.RotationZ) {
+		return true
+	}
+
+	return false
+}
+
+// SetRotationZ gets a reference to the given []Keyframe1 and assigns it to the RotationZ field.
+func (o *WorldCreateRequest) SetRotationZ(v []Keyframe1) {
+	o.RotationZ = v
+}
+
+// GetScale returns the Scale field value if set, zero value otherwise.
+func (o *WorldCreateRequest) GetScale() []Keyframe3 {
+	if o == nil || IsNil(o.Scale) {
+		var ret []Keyframe3
+		return ret
+	}
+	return o.Scale
+}
+
+// GetScaleOk returns a tuple with the Scale field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorldCreateRequest) GetScaleOk() ([]Keyframe3, bool) {
+	if o == nil || IsNil(o.Scale) {
+		return nil, false
+	}
+	return o.Scale, true
+}
+
+// HasScale returns a boolean if a field has been set.
+func (o *WorldCreateRequest) HasScale() bool {
+	if o != nil && !IsNil(o.Scale) {
+		return true
+	}
+
+	return false
+}
+
+// SetScale gets a reference to the given []Keyframe3 and assigns it to the Scale field.
+func (o *WorldCreateRequest) SetScale(v []Keyframe3) {
+	o.Scale = v
+}
+
 // GetSpace returns the Space field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *WorldCreateRequest) GetSpace() WorldSpace {
 	if o == nil || IsNil(o.Space.Get()) {
@@ -173,6 +551,81 @@ func (o *WorldCreateRequest) UnsetSpace() {
 	o.Space.Unset()
 }
 
+// GetTimeline returns the Timeline field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *WorldCreateRequest) GetTimeline() TransformTimeline3d {
+	if o == nil || IsNil(o.Timeline.Get()) {
+		var ret TransformTimeline3d
+		return ret
+	}
+	return *o.Timeline.Get()
+}
+
+// GetTimelineOk returns a tuple with the Timeline field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *WorldCreateRequest) GetTimelineOk() (*TransformTimeline3d, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Timeline.Get(), o.Timeline.IsSet()
+}
+
+// HasTimeline returns a boolean if a field has been set.
+func (o *WorldCreateRequest) HasTimeline() bool {
+	if o != nil && o.Timeline.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetTimeline gets a reference to the given NullableTransformTimeline3d and assigns it to the Timeline field.
+func (o *WorldCreateRequest) SetTimeline(v TransformTimeline3d) {
+	o.Timeline.Set(&v)
+}
+
+// SetTimelineNil sets the value for Timeline to be an explicit nil
+func (o *WorldCreateRequest) SetTimelineNil() {
+	o.Timeline.Set(nil)
+}
+
+// UnsetTimeline ensures that no value is present for Timeline, not even an explicit nil
+func (o *WorldCreateRequest) UnsetTimeline() {
+	o.Timeline.Unset()
+}
+
+// GetZDepth returns the ZDepth field value if set, zero value otherwise.
+func (o *WorldCreateRequest) GetZDepth() []Keyframe1 {
+	if o == nil || IsNil(o.ZDepth) {
+		var ret []Keyframe1
+		return ret
+	}
+	return o.ZDepth
+}
+
+// GetZDepthOk returns a tuple with the ZDepth field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+func (o *WorldCreateRequest) GetZDepthOk() ([]Keyframe1, bool) {
+	if o == nil || IsNil(o.ZDepth) {
+		return nil, false
+	}
+	return o.ZDepth, true
+}
+
+// HasZDepth returns a boolean if a field has been set.
+func (o *WorldCreateRequest) HasZDepth() bool {
+	if o != nil && !IsNil(o.ZDepth) {
+		return true
+	}
+
+	return false
+}
+
+// SetZDepth gets a reference to the given []Keyframe1 and assigns it to the ZDepth field.
+func (o *WorldCreateRequest) SetZDepth(v []Keyframe1) {
+	o.ZDepth = v
+}
+
 func (o WorldCreateRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -183,14 +636,53 @@ func (o WorldCreateRequest) MarshalJSON() ([]byte, error) {
 
 func (o WorldCreateRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
+	if !IsNil(o.Children) {
+		toSerialize["children"] = o.Children
+	}
+	if !IsNil(o.Color) {
+		toSerialize["color"] = o.Color
+	}
 	if o.Kind.IsSet() {
 		toSerialize["kind"] = o.Kind.Get()
 	}
 	if o.Name.IsSet() {
 		toSerialize["name"] = o.Name.Get()
 	}
+	if !IsNil(o.Opacity) {
+		toSerialize["opacity"] = o.Opacity
+	}
+	if !IsNil(o.Pivot) {
+		toSerialize["pivot"] = o.Pivot
+	}
+	if !IsNil(o.Position) {
+		toSerialize["position"] = o.Position
+	}
+	if !IsNil(o.Rotation) {
+		toSerialize["rotation"] = o.Rotation
+	}
+	if !IsNil(o.RotationQuaternion) {
+		toSerialize["rotationQuaternion"] = o.RotationQuaternion
+	}
+	if !IsNil(o.RotationX) {
+		toSerialize["rotationX"] = o.RotationX
+	}
+	if !IsNil(o.RotationY) {
+		toSerialize["rotationY"] = o.RotationY
+	}
+	if !IsNil(o.RotationZ) {
+		toSerialize["rotationZ"] = o.RotationZ
+	}
+	if !IsNil(o.Scale) {
+		toSerialize["scale"] = o.Scale
+	}
 	if o.Space.IsSet() {
 		toSerialize["space"] = o.Space.Get()
+	}
+	if o.Timeline.IsSet() {
+		toSerialize["timeline"] = o.Timeline.Get()
+	}
+	if !IsNil(o.ZDepth) {
+		toSerialize["zDepth"] = o.ZDepth
 	}
 	return toSerialize, nil
 }

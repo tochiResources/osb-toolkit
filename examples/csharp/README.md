@@ -61,7 +61,7 @@ point. A small build target stamps the selected entry point so incremental
 | [`Procedural.cs`](./libraries/Procedural.cs)   | Procedural library: generating projected sprite cells from a source bitmap.              |
 | [`Text.cs`](./libraries/Text.cs)               | Text library: laying out glyphs into a layout and a 3D plane.                            |
 | [`Scene2d.cs`](./libraries/Scene2d.cs)         | 2D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
-| [`Scene3d.cs`](./libraries/Scene3d.cs)         | 3D scene value library: nodes, sprites, lines, triangles, meshes, cameras and baking.    |
+| [`Scene3d.cs`](./libraries/Scene3d.cs)         | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 | [`Io.cs`](./libraries/Io.cs)                   | Host filesystem IO with .NET `System.IO` (the C# SDK has no separate `IO` client).       |
 
 ## Running

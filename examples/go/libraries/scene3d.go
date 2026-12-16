@@ -1,6 +1,6 @@
 //go:build ignore
 
-// 3D scene value library: nodes, sprites, lines, triangles, meshes, cameras and baking.
+// 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.
 //
 // Run from examples/go:
 //   go run ./libraries/scene3d.go
@@ -52,14 +52,8 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	camera, _, err := client.Scene3d.CreateCamera(ctx, options.Camera3dCreateOptions{})
-	if err != nil {
-		panic(err)
-	}
-
 	scene := osbtk.Scene3d{
-		Nodes:  []osbtk.Node3d{*node},
-		Camera: camera,
+		Nodes: []osbtk.Node3d{*node},
 	}
 	withSprite, _, err := client.Scene3d.AddChild(ctx, options.Scene3dAddChildOptions{Child: *sprite, Scene: scene})
 	if err != nil {

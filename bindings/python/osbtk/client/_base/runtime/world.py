@@ -4,12 +4,17 @@ from ....api.world_api import WorldAPI
 from ....models.active_item_result import ActiveItemResult
 from ....models.bake_options import BakeOptions
 from ....models.dimension_kind import DimensionKind
+from ....models.keyframe1 import Keyframe1
+from ....models.keyframe3 import Keyframe3
+from ....models.keyframe4 import Keyframe4
 from ....models.lod_sample_result import LodSampleResult
+from ....models.node3d import Node3d
 from ....models.scene import Scene
 from ....models.scene_camera_value import SceneCameraValue
 from ....models.storyboard import Storyboard
 from ....models.time_range_result import TimeRangeResult
 from ....models.timeline_context import TimelineContext
+from ....models.transform_timeline3d import TransformTimeline3d
 from ....models.world import World
 from ....models.world_add_camera_request import WorldAddCameraRequest
 from ....models.world_add_scene_request import WorldAddSceneRequest
@@ -193,7 +198,7 @@ class World:
     @overload
     @classmethod
     def add_camera(cls, camera: SceneCameraValue, world: World) -> World:
-        """Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        """Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
 
         Args:
             camera: The camera to add.
@@ -207,7 +212,7 @@ class World:
     @overload
     @classmethod
     def add_camera(cls, options: WorldAddCameraOptions) -> World:
-        """Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        """Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
 
         Args:
             options: Wire request for `World.addCamera` with its payload fields.
@@ -219,7 +224,7 @@ class World:
 
     @classmethod
     def add_camera(cls, *args: object, **kwargs: object) -> World:
-        """Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        """Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
 
         Returns:
             The world with the camera added
@@ -304,7 +309,7 @@ class World:
     @overload
     @classmethod
     def create(cls) -> World:
-        """Create an empty world value with its default 10x-50x scene-space configuration.
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
         Returns:
             The new world value
@@ -313,10 +318,39 @@ class World:
 
     @overload
     @classmethod
-    def create(cls, kind: Optional[DimensionKind]) -> World:
-        """Create an empty world value with its default 10x-50x scene-space configuration.
+    def create(cls, children: Optional[List[Node3d]]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
         Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+
+        Returns:
+            The new world value
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+
+        Returns:
+            The new world value
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
             kind: Optionally create an initial empty scene of this dimension in the world.
 
         Returns:
@@ -326,10 +360,12 @@ class World:
 
     @overload
     @classmethod
-    def create(cls, kind: Optional[DimensionKind], name: Optional[str]) -> World:
-        """Create an empty world value with its default 10x-50x scene-space configuration.
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
         Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
             kind: Optionally create an initial empty scene of this dimension in the world.
             name: An optional label for the world.
 
@@ -340,12 +376,212 @@ class World:
 
     @overload
     @classmethod
-    def create(cls, kind: Optional[DimensionKind], name: Optional[str], space: Optional[WorldSpace]) -> World:
-        """Create an empty world value with its default 10x-50x scene-space configuration.
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
         Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
             kind: Optionally create an initial empty scene of this dimension in the world.
             name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+
+        Returns:
+            The new world value
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+
+        Returns:
+            The new world value
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+
+        Returns:
+            The new world value
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+
+        Returns:
+            The new world value
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+
+        Returns:
+            The new world value
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]], rotationX: Optional[List[Keyframe1]]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
+
+        Returns:
+            The new world value
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
+            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
+
+        Returns:
+            The new world value
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
+            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
+            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
+
+        Returns:
+            The new world value
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]], scale: Optional[List[Keyframe3]]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
+            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
+            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
+            scale: World-root scale keyframes applied to elements in the world.
+
+        Returns:
+            The new world value
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]], scale: Optional[List[Keyframe3]], space: Optional[WorldSpace]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
+            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
+            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
+            scale: World-root scale keyframes applied to elements in the world.
             space: The world space configuration.
 
         Returns:
@@ -355,8 +591,63 @@ class World:
 
     @overload
     @classmethod
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]], scale: Optional[List[Keyframe3]], space: Optional[WorldSpace], timeline: Optional[TransformTimeline3d]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
+            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
+            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
+            scale: World-root scale keyframes applied to elements in the world.
+            space: The world space configuration.
+            timeline: The world node's per-field transform timeline applied to elements in the world.
+
+        Returns:
+            The new world value
+        """
+        ...
+
+    @overload
+    @classmethod
+    def create(cls, children: Optional[List[Node3d]], color: Optional[List[Keyframe4]], kind: Optional[DimensionKind], name: Optional[str], opacity: Optional[List[Keyframe1]], pivot: Optional[List[Keyframe3]], position: Optional[List[Keyframe3]], rotation: Optional[List[Keyframe3]], rotationQuaternion: Optional[List[Keyframe4]], rotationX: Optional[List[Keyframe1]], rotationY: Optional[List[Keyframe1]], rotationZ: Optional[List[Keyframe1]], scale: Optional[List[Keyframe3]], space: Optional[WorldSpace], timeline: Optional[TransformTimeline3d], zDepth: Optional[List[Keyframe1]]) -> World:
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+
+        Args:
+            children: Top-level nodes hosted by the world; they inherit the world node transform.
+            color: World-root tint keyframes applied to elements in the world.
+            kind: Optionally create an initial empty scene of this dimension in the world.
+            name: An optional label for the world.
+            opacity: World-root opacity keyframes applied to elements in the world.
+            pivot: World-root pivot keyframes applied to elements in the world.
+            position: World-root position keyframes applied to elements in the world.
+            rotation: World-root Euler rotation keyframes in radians applied to elements in the world.
+            rotationQuaternion: World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+            rotationX: World-root X-axis rotation keyframes applied to elements in the world.
+            rotationY: World-root Y-axis rotation keyframes applied to elements in the world.
+            rotationZ: World-root Z-axis rotation keyframes applied to elements in the world.
+            scale: World-root scale keyframes applied to elements in the world.
+            space: The world space configuration.
+            timeline: The world node's per-field transform timeline applied to elements in the world.
+            zDepth: World-root depth-offset keyframes applied to elements in the world.
+
+        Returns:
+            The new world value
+        """
+        ...
+
+    @overload
+    @classmethod
     def create(cls, options: WorldCreateOptions) -> World:
-        """Create an empty world value with its default 10x-50x scene-space configuration.
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
         Args:
             options: Wire request for `World.create` / `Generator.createWorld` with its payload fields.
@@ -368,7 +659,7 @@ class World:
 
     @classmethod
     def create(cls, *args: object, **kwargs: object) -> World:
-        """Create an empty world value with its default 10x-50x scene-space configuration.
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
         Returns:
             The new world value
@@ -416,7 +707,7 @@ class World:
     @overload
     @classmethod
     def generate(cls, world: World) -> Storyboard:
-        """Bake a world's active scenes and cameras through its world space into a storyboard model.
+        """Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 
         Args:
             world: The world to bake.
@@ -429,7 +720,7 @@ class World:
     @overload
     @classmethod
     def generate(cls, world: World, options: Optional[BakeOptions]) -> Storyboard:
-        """Bake a world's active scenes and cameras through its world space into a storyboard model.
+        """Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 
         Args:
             world: The world to bake.
@@ -443,7 +734,7 @@ class World:
     @overload
     @classmethod
     def generate(cls, options: WorldGenerateOptions) -> Storyboard:
-        """Bake a world's active scenes and cameras through its world space into a storyboard model.
+        """Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 
         Args:
             options: Wire request for `World.generate` with its payload fields.
@@ -455,7 +746,7 @@ class World:
 
     @classmethod
     def generate(cls, *args: object, **kwargs: object) -> Storyboard:
-        """Bake a world's active scenes and cameras through its world space into a storyboard model.
+        """Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 
         Returns:
             The baked storyboard model
@@ -503,7 +794,7 @@ class World:
     @overload
     @classmethod
     def space(cls, world: World) -> WorldSpaceResult:
-        """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
 
         Args:
             world: The world to inspect.
@@ -516,7 +807,7 @@ class World:
     @overload
     @classmethod
     def space(cls, options: WorldOptions) -> WorldSpaceResult:
-        """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
 
         Args:
             options: A world inspection request.
@@ -528,7 +819,7 @@ class World:
 
     @classmethod
     def space(cls, *args: object, **kwargs: object) -> WorldSpaceResult:
-        """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
 
         Returns:
             The resolved world space
@@ -539,7 +830,7 @@ class World:
     @overload
     @classmethod
     def time_range(cls, world: World) -> TimeRangeResult:
-        """Return the keyframed time span across a world's scenes, cameras and timelines.
+        """Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
 
         Args:
             world: The world to inspect.
@@ -552,7 +843,7 @@ class World:
     @overload
     @classmethod
     def time_range(cls, options: WorldOptions) -> TimeRangeResult:
-        """Return the keyframed time span across a world's scenes, cameras and timelines.
+        """Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
 
         Args:
             options: A world inspection request.
@@ -564,7 +855,7 @@ class World:
 
     @classmethod
     def time_range(cls, *args: object, **kwargs: object) -> TimeRangeResult:
-        """Return the keyframed time span across a world's scenes, cameras and timelines.
+        """Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
 
         Returns:
             The world's keyframed span

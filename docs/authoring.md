@@ -259,18 +259,23 @@ material names). Their factories are `Line2d.create`, `Triangle2d.create` and
 `Mesh2d.create` on the same entry point as the scene clients.
 
 `Scene3d` mirrors this with `createNode`, `createSprite`, `createLine`,
-`createTriangle`, `createMesh`, `createCamera`, `addChild`, `timeRange` and
-`generate`:
+`createTriangle`, `createMesh`, `addChild`, `timeRange` and `generate`; cameras
+belong to worlds, not scenes:
 
 ```ts
 const sprite = await client.scene3d.createSprite({ texturePath: 'sb/dot.png', origin: 4 });
 const node = await client.scene3d.createNode({ name: 'root' });
 const scene3d = await client.scene3d.addChild(sprite, { nodes: [node] });
 const values = await createStoryboard(async generator => {
-  const scene = await generator.generateScene({ scene3d: { nodes: scene3d.nodes, camera: {} } });
+  const scene = await generator.generateScene({
+    scene: { scene3d: { nodes: scene3d.nodes, options: { endTime: 0 } } },
+  });
   return { sprite, node, scene };
 });
 ```
+
+`Scene3d.generate` bakes through a default camera. Use `World.generate` to bake
+through a camera hosted by a world.
 
 `Object3d.parseObj`/`parseStl`/`parseGltf`, `Subdivision.sprite`,
 `Procedural.generate` and `Text.layout`/`plane` are generated library classes.
@@ -315,33 +320,47 @@ group export with the group transform baked in.
 
 A generator runtime has **one world** and can create **multiple scenes**.
 `Generator.createWorld` fails if the runtime already has a world; `Generator.createScene2d` / `createScene3d`
-adds another scene. A world's initial space is 20x a scene by default (configurable
-between 10x and 50x), and that world space drives camera clip defaults, depth-of-field
-and LOD thresholds (`World.space`, `World.lodAt`, `World.dofAt`).
+adds another scene. A world's initial space is 20x a scene by default
+(configurable and clamped between 10x and 50x), while an explicit world `size`
+has no upper bound. That world space drives camera clip defaults, depth-of-field
+and LOD thresholds (`World.space`, `World.lodAt`, `World.dofAt`). A resolved
+world space always covers every hosted camera's clip range: its near clip is
+never larger than a camera's near clip and its far clip is never smaller than a
+camera's far clip, so camera clipping cannot create a world-space black hole.
 
 Cameras extend nodes: they carry a name, selection index, transform timeline,
-opacity/tint and child nodes, and may be animated like any other node. Cameras may
-only be added to worlds, scenes and timelines; scenes may only be added to worlds
-and timelines; timelines may only be added to worlds and scenes. The active camera
-and active scene are the active-command entries with the largest index:
+opacity/tint, child nodes and their own near/far clip planes. They may only be
+added to worlds; scenes contain nodes and timelines only, never cameras or
+camera clip settings. Timelines may host scenes and mapsets, and scenes may be
+added to worlds and timelines. The active camera and active scene are the
+active-command entries with the largest index:
 
 ```ts
 const world = await sb.createWorld({ name: 'main' });
 const scene = await sb.createScene2d();
 const timeline = await sb.createTimeline({ name: 'context' });
 
-const camA = await client.scene2d.createCamera();
-const camB = { ...(await client.scene2d.createCamera()), index: 10 };
-const withCamera = await client.scene2d.addCamera({ scene: scene.scene2d!, camera: camB });
-const active = await client.scene2d.activeCamera({ scene: withCamera, time: 0 });
+const camA = await client.camera2d.create();
+const camB = { ...(await client.camera2d.create()), index: 10 };
+const withCamera = await client.world.addCamera({ world, camera: { camera2d: camB } });
+const active = await client.world.activeCamera({ world: withCamera, time: 0 });
 ```
 
-`World.addScene`, `World.addCamera`, `World.addTimeline`, `Scene2d.addCamera`/
-`addTimeline`, `Scene3d.addCamera`/`addTimeline`, and `TimelineContext.addCamera`/
-`addScene` enforce the ownership rules. `World.generate` bakes the active scene
-through its active camera using the world space.
+Worlds also inherit node transform fields (`position`, `scale`, `rotation`,
+`rotationX`/`rotationY`/`rotationZ`, `rotationQuaternion`, `pivot`, `zDepth`,
+`color`, `opacity`, `timeline`) and top-level `children` nodes. Those fields
+transform the elements in the world (scenes, timelines and world children) when
+the world is generated; they do not transform world space or the world's bounds
+themselves.
 
-A timeline context can host cameras and scenes and owns switchable mapsets and
+`World.addScene`, `World.addCamera`, `World.addTimeline`, `Scene2d.addTimeline`,
+`Scene3d.addTimeline`, and `TimelineContext.addScene` enforce the ownership
+rules. `World.generate` bakes the active scene and any world children through
+the active world camera (or the default camera when none is hosted) using the
+world space. `World.space` resolves the same clip range including every hosted
+camera's explicit clips.
+
+A timeline context can host scenes and owns switchable mapsets and
 `.osu` difficulties. Generator context queries (`Generator.beatmap`, `bpmAt`,
 `beatDurationAt`, `hitObjects`, `timingPoints`, ...) read the active timeline
 difficulty first:

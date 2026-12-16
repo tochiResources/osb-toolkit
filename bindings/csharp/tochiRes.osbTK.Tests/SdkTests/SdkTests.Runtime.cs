@@ -322,7 +322,6 @@ public partial class SdkTests
         );
         Scene3d scene = new(
             nodes: [sprite],
-            camera: new Camera3d(position: [new Keyframe3(time: 0, value: [0, 0, 5])]),
             options: new BakeOptions(endTime: 0)
         );
         Assert.NotNull(node);

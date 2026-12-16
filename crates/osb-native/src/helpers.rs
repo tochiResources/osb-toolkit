@@ -1389,21 +1389,6 @@ pub(crate) fn parse_camera2d(value: Option<&Value>) -> Result<Camera2d, String> 
     Ok(camera)
 }
 
-fn camera2d_json(camera: &Camera2d) -> Value {
-    json!({
-        "name": camera.name,
-        "index": camera.index,
-        "position": channel_json(&camera.position),
-        "zoom": channel_json(&camera.zoom),
-        "rotation": channel_json(&camera.rotation),
-        "anchor": channel_json(&camera.anchor),
-        "opacity": channel_json(&camera.opacity),
-        "color": channel_json(&camera.color),
-        "timeline": camera.timeline.as_ref().map(transform_timeline2d_json),
-        "children": camera.children.iter().map(|child| node2d_json(child.as_ref())).collect::<Vec<Value>>(),
-    })
-}
-
 pub(crate) fn parse_scene2d(value: &Value) -> Result<Scene2d, String> {
     if !value.is_object() && !value.is_null() {
         return Err("a 2d scene must be an object".to_string());
@@ -1413,12 +1398,6 @@ pub(crate) fn parse_scene2d(value: &Value) -> Result<Scene2d, String> {
         .map(parse_node2d_base)
         .transpose()?
         .unwrap_or_default();
-    let mut cameras = Vec::new();
-    if let Some(list) = value.get("cameras").and_then(Value::as_array) {
-        for camera in list {
-            cameras.push(parse_camera2d(Some(camera))?);
-        }
-    }
     Ok(Scene2d {
         name: value
             .get("name")
@@ -1427,8 +1406,6 @@ pub(crate) fn parse_scene2d(value: &Value) -> Result<Scene2d, String> {
             .to_string(),
         index: value.get("index").and_then(Value::as_i64),
         root,
-        camera: parse_camera2d(value.get("camera"))?,
-        cameras,
         start_time: number(value, "startTime", 0.0),
         end_time: number(value, "endTime", 0.0),
     })
@@ -1439,8 +1416,6 @@ fn scene2d_json(scene: &Scene2d) -> Value {
         "name": scene.name,
         "index": scene.index,
         "root": node2d_json(&scene.root),
-        "camera": camera2d_json(&scene.camera),
-        "cameras": scene.cameras.iter().map(camera2d_json).collect::<Vec<Value>>(),
         "startTime": scene.start_time,
         "endTime": scene.end_time,
     })

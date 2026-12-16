@@ -24,11 +24,6 @@ import {
     TimelineContextToJSON,
 } from '../models/TimelineContext';
 import {
-    type TimelineContextAddCameraRequest,
-    TimelineContextAddCameraRequestFromJSON,
-    TimelineContextAddCameraRequestToJSON,
-} from '../models/TimelineContextAddCameraRequest';
-import {
     type TimelineContextAddSceneRequest,
     TimelineContextAddSceneRequestFromJSON,
     TimelineContextAddSceneRequestToJSON,
@@ -79,13 +74,6 @@ export interface ApiTimelineContextAPIActiveBeatmapRequest {
      * 
      */
     timelineContextRequest: TimelineContextRequest;
-}
-
-export interface ApiTimelineContextAPIAddCameraRequest {
-    /**
-     * 
-     */
-    timelineContextAddCameraRequest: TimelineContextAddCameraRequest;
 }
 
 export interface ApiTimelineContextAPIAddSceneRequest {
@@ -188,55 +176,6 @@ export class TimelineContextAPI extends runtime.BaseAPI {
      */
     async activeBeatmap(timelineContextRequest: TimelineContextRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<OptionalBeatmapResult> {
         const response = await this._activeBeatmapRaw({ timelineContextRequest: timelineContextRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for addCamera without sending the request
-     */
-    protected async _addCameraRequestOpts(requestParameters: ApiTimelineContextAPIAddCameraRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['timelineContextAddCameraRequest'] == null) {
-            throw new runtime.RequiredError(
-                'timelineContextAddCameraRequest',
-                'Required parameter "timelineContextAddCameraRequest" was null or undefined when calling addCamera().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/TimelineContext.addCamera`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: TimelineContextAddCameraRequestToJSON(requestParameters['timelineContextAddCameraRequest']),
-        };
-    }
-
-    /**
-     * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-     * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-     */
-    protected async _addCameraRaw(requestParameters: ApiTimelineContextAPIAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
-        const requestOptions = await this._addCameraRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => TimelineContextFromJSON(jsonValue));
-    }
-
-    /**
-     * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-     * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-     */
-    async addCamera(timelineContextAddCameraRequest: TimelineContextAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
-        const response = await this._addCameraRaw({ timelineContextAddCameraRequest: timelineContextAddCameraRequest }, initOverrides);
         return await response.value();
     }
 
@@ -466,8 +405,8 @@ export class TimelineContextAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      */
     protected async _createRaw(requestParameters: ApiTimelineContextAPICreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<TimelineContext>> {
         const requestOptions = await this._createRequestOpts(requestParameters);
@@ -477,8 +416,8 @@ export class TimelineContextAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      */
     async create(timelineContextCreateRequest: TimelineContextCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<TimelineContext> {
         const response = await this._createRaw({ timelineContextCreateRequest: timelineContextCreateRequest }, initOverrides);

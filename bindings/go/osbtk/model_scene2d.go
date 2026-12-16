@@ -17,12 +17,8 @@ import (
 // checks if the Scene2d type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Scene2d{}
 
-// Scene2d A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
+// Scene2d A plain 2D scene: a node tree, timelines and a time range. Cameras belong to worlds, never scenes.
 type Scene2d struct {
-	// The legacy/single camera (used when `cameras` is empty).
-	Camera NullableCamera2d `json:"camera,omitempty"`
-	// The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
-	Cameras []Camera2d `json:"cameras,omitempty"`
 	// The bake end time in milliseconds.
 	EndTime NullableFloat64 `json:"endTime,omitempty"`
 	// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
@@ -52,81 +48,6 @@ func NewScene2d() *Scene2d {
 func NewScene2dWithDefaults() *Scene2d {
 	this := Scene2d{}
 	return &this
-}
-
-// GetCamera returns the Camera field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Scene2d) GetCamera() Camera2d {
-	if o == nil || IsNil(o.Camera.Get()) {
-		var ret Camera2d
-		return ret
-	}
-	return *o.Camera.Get()
-}
-
-// GetCameraOk returns a tuple with the Camera field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Scene2d) GetCameraOk() (*Camera2d, bool) {
-	if o == nil {
-		return nil, false
-	}
-	return o.Camera.Get(), o.Camera.IsSet()
-}
-
-// HasCamera returns a boolean if a field has been set.
-func (o *Scene2d) HasCamera() bool {
-	if o != nil && o.Camera.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetCamera gets a reference to the given NullableCamera2d and assigns it to the Camera field.
-func (o *Scene2d) SetCamera(v Camera2d) {
-	o.Camera.Set(&v)
-}
-
-// SetCameraNil sets the value for Camera to be an explicit nil
-func (o *Scene2d) SetCameraNil() {
-	o.Camera.Set(nil)
-}
-
-// UnsetCamera ensures that no value is present for Camera, not even an explicit nil
-func (o *Scene2d) UnsetCamera() {
-	o.Camera.Unset()
-}
-
-// GetCameras returns the Cameras field value if set, zero value otherwise.
-func (o *Scene2d) GetCameras() []Camera2d {
-	if o == nil || IsNil(o.Cameras) {
-		var ret []Camera2d
-		return ret
-	}
-	return o.Cameras
-}
-
-// GetCamerasOk returns a tuple with the Cameras field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *Scene2d) GetCamerasOk() ([]Camera2d, bool) {
-	if o == nil || IsNil(o.Cameras) {
-		return nil, false
-	}
-	return o.Cameras, true
-}
-
-// HasCameras returns a boolean if a field has been set.
-func (o *Scene2d) HasCameras() bool {
-	if o != nil && !IsNil(o.Cameras) {
-		return true
-	}
-
-	return false
-}
-
-// SetCameras gets a reference to the given []Camera2d and assigns it to the Cameras field.
-func (o *Scene2d) SetCameras(v []Camera2d) {
-	o.Cameras = v
 }
 
 // GetEndTime returns the EndTime field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -375,12 +296,6 @@ func (o Scene2d) MarshalJSON() ([]byte, error) {
 
 func (o Scene2d) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if o.Camera.IsSet() {
-		toSerialize["camera"] = o.Camera.Get()
-	}
-	if !IsNil(o.Cameras) {
-		toSerialize["cameras"] = o.Cameras
-	}
 	if o.EndTime.IsSet() {
 		toSerialize["endTime"] = o.EndTime.Get()
 	}

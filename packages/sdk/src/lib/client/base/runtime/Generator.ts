@@ -16,6 +16,9 @@ import type { FftResult } from '../../../models/FftResult';
 import type { GeneratorContextInfo } from '../../../models/GeneratorContextInfo';
 import type { HitObjectsResult } from '../../../models/HitObjectsResult';
 import type { IntResult } from '../../../models/IntResult';
+import type { Keyframe1 } from '../../../models/Keyframe1';
+import type { Keyframe3 } from '../../../models/Keyframe3';
+import type { Keyframe4 } from '../../../models/Keyframe4';
 import type { LoadBeatmapResult } from '../../../models/LoadBeatmapResult';
 import type { Mapset } from '../../../models/Mapset';
 import type { Node2d } from '../../../models/Node2d';
@@ -33,6 +36,7 @@ import type { TimelineContext } from '../../../models/TimelineContext';
 import type { TimelineContextInfo } from '../../../models/TimelineContextInfo';
 import type { TimingPointsResult } from '../../../models/TimingPointsResult';
 import type { TimingTicksResult } from '../../../models/TimingTicksResult';
+import type { TransformTimeline3d } from '../../../models/TransformTimeline3d';
 import type { World } from '../../../models/World';
 import type { WorldSpace } from '../../../models/WorldSpace';
 import type { Audio } from '../../runtime/Audio';
@@ -630,13 +634,13 @@ export abstract class Generator implements Disposable {
     }
 
     /**
-     * Create an empty 2D camera value for use in a scene.
+     * Create an empty 2D camera value for use in a world.
      *
      * @returns A new 2D camera value
      */
     async createCamera2d(): Promise<Camera2d>;
     /**
-     * Create an empty 2D camera value for use in a scene.
+     * Create an empty 2D camera value for use in a world.
      *
      * @param index An optional camera selection index.
      *
@@ -644,7 +648,7 @@ export abstract class Generator implements Disposable {
      */
     async createCamera2d(index: number | null): Promise<Camera2d>;
     /**
-     * Create an empty 2D camera value for use in a scene.
+     * Create an empty 2D camera value for use in a world.
      *
      * @param index An optional camera selection index.
      * @param name An optional camera name for generator lookups.
@@ -653,7 +657,7 @@ export abstract class Generator implements Disposable {
      */
     async createCamera2d(index: number | null, name: string | null): Promise<Camera2d>;
     /**
-     * Create an empty 2D camera value for use in a scene.
+     * Create an empty 2D camera value for use in a world.
      *
      * @param options Create a 2D camera value for a generator runtime.
      *
@@ -661,7 +665,7 @@ export abstract class Generator implements Disposable {
      */
     async createCamera2d(options: GeneratorCamera2dCreateOptions): Promise<Camera2d>;
     /**
-     * Create an empty 2D camera value for use in a scene.
+     * Create an empty 2D camera value for use in a world.
      *
      * @param options Create a 2D camera value for a generator runtime.
      *
@@ -675,13 +679,13 @@ export abstract class Generator implements Disposable {
     }
 
     /**
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
      *
      * @returns A new 3D camera value
      */
     async createCamera3d(): Promise<Camera3d>;
     /**
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
      *
      * @param index An optional camera selection index.
      *
@@ -689,7 +693,7 @@ export abstract class Generator implements Disposable {
      */
     async createCamera3d(index: number | null): Promise<Camera3d>;
     /**
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
      *
      * @param index An optional camera selection index.
      * @param kind The 3D projection kind (default perspective).
@@ -698,7 +702,7 @@ export abstract class Generator implements Disposable {
      */
     async createCamera3d(index: number | null, kind: Camera3dKind | null): Promise<Camera3d>;
     /**
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
      *
      * @param index An optional camera selection index.
      * @param kind The 3D projection kind (default perspective).
@@ -708,7 +712,7 @@ export abstract class Generator implements Disposable {
      */
     async createCamera3d(index: number | null, kind: Camera3dKind | null, name: string | null): Promise<Camera3d>;
     /**
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
      *
      * @param options Create a 3D camera value for a generator runtime.
      *
@@ -716,7 +720,7 @@ export abstract class Generator implements Disposable {
      */
     async createCamera3d(options: GeneratorCamera3dCreateOptions): Promise<Camera3d>;
     /**
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
      *
      * @param options Create a 3D camera value for a generator runtime.
      *
@@ -1058,30 +1062,251 @@ export abstract class Generator implements Disposable {
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     *
+     * @returns The created world value
+     */
+    async createWorld(children: Node3d[]): Promise<World>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     *
+     * @returns The created world value
+     */
+    async createWorld(children: Node3d[], color: Keyframe4[]): Promise<World>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
      * @param kind Optionally create an initial empty scene of this dimension in the world.
      *
      * @returns The created world value
      */
-    async createWorld(kind: DimensionKind | null): Promise<World>;
+    async createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null): Promise<World>;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
      * @param kind Optionally create an initial empty scene of this dimension in the world.
      * @param name An optional label for the world.
      *
      * @returns The created world value
      */
-    async createWorld(kind: DimensionKind | null, name: string | null): Promise<World>;
+    async createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null): Promise<World>;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
      * @param kind Optionally create an initial empty scene of this dimension in the world.
      * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     *
+     * @returns The created world value
+     */
+    async createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[]): Promise<World>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     *
+     * @returns The created world value
+     */
+    async createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[]): Promise<World>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     *
+     * @returns The created world value
+     */
+    async createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[]): Promise<World>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     *
+     * @returns The created world value
+     */
+    async createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[]): Promise<World>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     *
+     * @returns The created world value
+     */
+    async createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[]): Promise<World>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
+     *
+     * @returns The created world value
+     */
+    async createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[]): Promise<World>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
+     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
+     *
+     * @returns The created world value
+     */
+    async createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[]): Promise<World>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
+     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
+     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
+     *
+     * @returns The created world value
+     */
+    async createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[]): Promise<World>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
+     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
+     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
+     * @param scale World-root scale keyframes applied to elements in the world.
+     *
+     * @returns The created world value
+     */
+    async createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[]): Promise<World>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
+     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
+     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
+     * @param scale World-root scale keyframes applied to elements in the world.
      * @param space The world space configuration.
      *
      * @returns The created world value
      */
-    async createWorld(kind: DimensionKind | null, name: string | null, space: WorldSpace | null): Promise<World>;
+    async createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null): Promise<World>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
+     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
+     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
+     * @param scale World-root scale keyframes applied to elements in the world.
+     * @param space The world space configuration.
+     * @param timeline The world node's per-field transform timeline applied to elements in the world.
+     *
+     * @returns The created world value
+     */
+    async createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null, timeline: TransformTimeline3d | null): Promise<World>;
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
+     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
+     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
+     * @param scale World-root scale keyframes applied to elements in the world.
+     * @param space The world space configuration.
+     * @param timeline The world node's per-field transform timeline applied to elements in the world.
+     * @param zDepth World-root depth-offset keyframes applied to elements in the world.
+     *
+     * @returns The created world value
+     */
+    async createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null, timeline: TransformTimeline3d | null, zDepth: Keyframe1[]): Promise<World>;
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
@@ -1097,10 +1322,10 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created world value
      */
-    async createWorld(optionsOrKind?: WorldCreateOptions | DimensionKind | null, name?: string | null, space?: WorldSpace | null): Promise<World> {
-        const options: WorldCreateOptions = isWorldCreateOptions(optionsOrKind)
-            ? optionsOrKind
-            : ({ kind: optionsOrKind, name: name, space: space } as WorldCreateOptions);
+    async createWorld(optionsOrChildren?: WorldCreateOptions | Node3d[], color?: Keyframe4[], kind?: DimensionKind | null, name?: string | null, opacity?: Keyframe1[], pivot?: Keyframe3[], position?: Keyframe3[], rotation?: Keyframe3[], rotationQuaternion?: Keyframe4[], rotationX?: Keyframe1[], rotationY?: Keyframe1[], rotationZ?: Keyframe1[], scale?: Keyframe3[], space?: WorldSpace | null, timeline?: TransformTimeline3d | null, zDepth?: Keyframe1[]): Promise<World> {
+        const options: WorldCreateOptions = isWorldCreateOptions(optionsOrChildren)
+            ? optionsOrChildren
+            : ({ children: optionsOrChildren, color: color, kind: kind, name: name, opacity: opacity, pivot: pivot, position: position, rotation: rotation, rotationQuaternion: rotationQuaternion, rotationX: rotationX, rotationY: rotationY, rotationZ: rotationZ, scale: scale, space: space, timeline: timeline, zDepth: zDepth } as WorldCreateOptions);
         return this.api.createWorld(options);
     }
 
@@ -1204,7 +1429,7 @@ export abstract class Generator implements Disposable {
     }
 
     /**
-     * Find a generator or scene camera by index or name.
+     * Find a generator or world camera by index or name.
      *
      * @param index The Camera index to look up.
      *
@@ -1212,7 +1437,7 @@ export abstract class Generator implements Disposable {
      */
     async getCamera(index: number): Promise<SceneCameraValue>;
     /**
-     * Find a generator or scene camera by index or name.
+     * Find a generator or world camera by index or name.
      *
      * @param name The Camera name to look up.
      *
@@ -1220,7 +1445,7 @@ export abstract class Generator implements Disposable {
      */
     async getCamera(name: string): Promise<SceneCameraValue>;
     /**
-     * Find a generator or scene camera by index or name.
+     * Find a generator or world camera by index or name.
      *
      * @param indexOrName The Camera index or name to look up.
      *
@@ -1232,7 +1457,7 @@ export abstract class Generator implements Disposable {
     }
 
     /**
-     * Find a 2D generator or scene camera by index or name.
+     * Find a 2D generator or world camera by index or name.
      *
      * @param index The Camera2d index to look up.
      *
@@ -1240,7 +1465,7 @@ export abstract class Generator implements Disposable {
      */
     async getCamera2d(index: number): Promise<Camera2d>;
     /**
-     * Find a 2D generator or scene camera by index or name.
+     * Find a 2D generator or world camera by index or name.
      *
      * @param name The Camera2d name to look up.
      *
@@ -1248,7 +1473,7 @@ export abstract class Generator implements Disposable {
      */
     async getCamera2d(name: string): Promise<Camera2d>;
     /**
-     * Find a 2D generator or scene camera by index or name.
+     * Find a 2D generator or world camera by index or name.
      *
      * @param indexOrName The Camera2d index or name to look up.
      *
@@ -1260,7 +1485,7 @@ export abstract class Generator implements Disposable {
     }
 
     /**
-     * Find a 3D generator or scene camera by index or name.
+     * Find a 3D generator or world camera by index or name.
      *
      * @param index The Camera3d index to look up.
      *
@@ -1268,7 +1493,7 @@ export abstract class Generator implements Disposable {
      */
     async getCamera3d(index: number): Promise<Camera3d>;
     /**
-     * Find a 3D generator or scene camera by index or name.
+     * Find a 3D generator or world camera by index or name.
      *
      * @param name The Camera3d name to look up.
      *
@@ -1276,7 +1501,7 @@ export abstract class Generator implements Disposable {
      */
     async getCamera3d(name: string): Promise<Camera3d>;
     /**
-     * Find a 3D generator or scene camera by index or name.
+     * Find a 3D generator or world camera by index or name.
      *
      * @param indexOrName The Camera3d index or name to look up.
      *

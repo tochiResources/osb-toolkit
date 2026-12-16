@@ -8,20 +8,6 @@ import { invoke } from '../wasm.js';
  */
 export class Scene2d {
   /**
-   * Select a 2D scene's active camera: the active-command camera with the largest index.
-   */
-  static activeCamera(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Scene2d.activeCamera' });
-  }
-
-  /**
-   * Add a 2D camera node to a scene and return the updated scene.
-   */
-  static addCamera(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Scene2d.addCamera' });
-  }
-
-  /**
    * Append a child node to a 2D scene and return the updated scene.
    */
   static addChild(request: StatelessRequest = {}): Json {
@@ -33,13 +19,6 @@ export class Scene2d {
    */
   static addTimeline(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'Scene2d.addTimeline' });
-  }
-
-  /**
-   * Create an empty 2D camera value for a 2D scene.
-   */
-  static createCamera(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Scene2d.createCamera' });
   }
 
   /**

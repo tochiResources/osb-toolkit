@@ -188,13 +188,6 @@ class OsbTKSdkRuntimeTest {
         Scene3d bakedScene =
                 new Scene3d()
                         .nodes(List.of(sprite))
-                        .camera(
-                                new Camera3d()
-                                        .position(
-                                                List.of(
-                                                        new Keyframe3()
-                                                                .time(0.0)
-                                                                .value(List.of(0.0, 0.0, 5.0)))))
                         .options(new BakeOptions().endTime(0.0));
         BakedStoryboard baked = osb.Scene3d.generate(bakedScene);
         assertEquals(1, baked.getSprites().size());

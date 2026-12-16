@@ -5,15 +5,11 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Scene2dAPI;
-import moe.tochi.osbtk.model.ActiveItemResult;
-import moe.tochi.osbtk.model.Camera2d;
 import moe.tochi.osbtk.model.Line2dCreateRequest;
 import moe.tochi.osbtk.model.Mesh2dCreateRequest;
 import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
-import moe.tochi.osbtk.model.Scene2dActiveCameraRequest;
-import moe.tochi.osbtk.model.Scene2dAddCameraRequest;
 import moe.tochi.osbtk.model.Scene2dAddChildRequest;
 import moe.tochi.osbtk.model.Scene2dAddTimelineRequest;
 import moe.tochi.osbtk.model.Scene2dCreateNodeRequest;
@@ -26,8 +22,6 @@ import moe.tochi.osbtk.model.TimelineContext;
 import moe.tochi.osbtk.model.Triangle2dCreateRequest;
 import moe.tochi.osbtk.client.Line2dCreateOptions;
 import moe.tochi.osbtk.client.Mesh2dCreateOptions;
-import moe.tochi.osbtk.client.Scene2dActiveCameraOptions;
-import moe.tochi.osbtk.client.Scene2dAddCameraOptions;
 import moe.tochi.osbtk.client.Scene2dAddChildOptions;
 import moe.tochi.osbtk.client.Scene2dAddTimelineOptions;
 import moe.tochi.osbtk.client.Scene2dCreateNodeOptions;
@@ -57,67 +51,6 @@ public class Scene2d {
      */
     protected static Scene2dAPI api() {
         return new Scene2dAPI(configuration());
-    }
-
-    /**
-     * Select a 2D scene's active camera: the active-command camera with the largest index.
-     *
-     * @param scene The scene to inspect.
-     *
-     * @return The active 2D scene camera selection
-     */
-    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(moe.tochi.osbtk.model.Scene2d scene) throws ApiException {
-        return activeCamera(Scene2dActiveCameraOptions.builder().scene(scene).build());
-    }
-
-    /**
-     * Select a 2D scene's active camera: the active-command camera with the largest index.
-     *
-     * @param scene The scene to inspect.
-     * @param time The query time in milliseconds (any time when omitted).
-     *
-     * @return The active 2D scene camera selection
-     */
-    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(moe.tochi.osbtk.model.Scene2d scene, Double time) throws ApiException {
-        return activeCamera(Scene2dActiveCameraOptions.builder().scene(scene).time(time).build());
-    }
-
-    /**
-     * Select a 2D scene's active camera: the active-command camera with the largest index.
-     *
-     * @param options Wire request for `Scene2d.activeCamera` with its payload fields.
-     *
-     * @return The active 2D scene camera selection
-     */
-    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(Scene2dActiveCameraOptions options) throws ApiException {
-        return api().activeCamera(new Scene2dActiveCameraRequest()
-            .scene(options.scene)
-            .time(options.time));
-    }
-
-    /**
-     * Add a 2D camera node to a scene and return the updated scene.
-     *
-     * @param camera The camera to add.
-     * @param scene The scene to update.
-     *
-     * @return The scene with the camera added
-     */
-    public static moe.tochi.osbtk.model.Scene2d addCamera(Camera2d camera, moe.tochi.osbtk.model.Scene2d scene) throws ApiException {
-        return addCamera(Scene2dAddCameraOptions.builder().camera(camera).scene(scene).build());
-    }
-
-    /**
-     * Add a 2D camera node to a scene and return the updated scene.
-     *
-     * @param options Wire request for `Scene2d.addCamera` with its payload fields.
-     *
-     * @return The scene with the camera added
-     */
-    public static moe.tochi.osbtk.model.Scene2d addCamera(Scene2dAddCameraOptions options) throws ApiException {
-        return api().addCamera(new Scene2dAddCameraRequest()
-            .camera(options.camera)
-            .scene(options.scene));
     }
 
     /**
@@ -168,15 +101,6 @@ public class Scene2d {
         return api().addTimeline(new Scene2dAddTimelineRequest()
             .scene(options.scene)
             .timeline(options.timeline));
-    }
-
-    /**
-     * Create an empty 2D camera value for a 2D scene.
-     *
-     * @return A new 2D camera value
-     */
-    public static moe.tochi.osbtk.model.Camera2d createCamera() throws ApiException {
-        return api().createCamera();
     }
 
     /**

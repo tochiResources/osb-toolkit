@@ -40,7 +40,9 @@ export interface WorldSpace {
      */
     dofRange?: number | null;
     /**
-     * Default camera far clip plane in world units.
+     * Default camera far clip plane in world units. A resolved world space always
+     * covers every hosted camera's far clip range, so it is never narrower than a
+     * camera's far clip.
      */
     farClip?: number | null;
     /**
@@ -48,15 +50,18 @@ export interface WorldSpace {
      */
     lodDistances?: Array<number> | null;
     /**
-     * Default camera near clip plane in world units.
+     * Default camera near clip plane in world units. A resolved world space always
+     * covers every hosted camera's near clip range, so it is never narrower than a
+     * camera's near clip.
      */
     nearClip?: number | null;
     /**
-     * The uniform world/scene scale factor (default `20`, expected `10..=50`).
+     * The uniform world/scene scale factor (default `20`; clamped to `10..=50`).
      */
     scale?: number | null;
     /**
-     * An explicit world extent `[x, y, z]`; overrides `scale` when present.
+     * An explicit world extent `[x, y, z]`; overrides `scale` when present and has no
+     * upper bound (the derived default scale is the only clamped value).
      */
     size?: Vector3 | null;
 }

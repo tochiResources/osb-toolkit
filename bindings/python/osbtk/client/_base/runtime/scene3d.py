@@ -1,19 +1,13 @@
 from __future__ import annotations
 
 from ....api.scene3d_api import Scene3dAPI
-from ....models.active_item_result import ActiveItemResult
 from ....models.baked_storyboard import BakedStoryboard
-from ....models.camera3d import Camera3d
-from ....models.camera3d_create_request import Camera3dCreateRequest
-from ....models.camera3d_kind import Camera3dKind
 from ....models.line3d_create_request import Line3dCreateRequest
 from ....models.mesh3d_create_request import Mesh3dCreateRequest
 from ....models.node3d import Node3d
 from ....models.node3d_create_request import Node3dCreateRequest
 from ....models.osb_layer import OsbLayer
 from ....models.scene3d import Scene3d
-from ....models.scene3d_active_camera_request import Scene3dActiveCameraRequest
-from ....models.scene3d_add_camera_request import Scene3dAddCameraRequest
 from ....models.scene3d_add_child_request import Scene3dAddChildRequest
 from ....models.scene3d_add_timeline_request import Scene3dAddTimelineRequest
 from ....models.scene3d_generate_request import Scene3dGenerateRequest
@@ -22,7 +16,7 @@ from ....models.scene3d_time_range_result import Scene3dTimeRangeResult
 from ....models.sprite3d_create_request import Sprite3dCreateRequest
 from ....models.timeline_context import TimelineContext
 from ....models.triangle3d_create_request import Triangle3dCreateRequest
-from ...options import Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dActiveCameraOptions, Scene3dAddCameraOptions, Scene3dAddChildOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Sprite3dCreateOptions, Triangle3dCreateOptions, to_kwargs
+from ...options import Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Sprite3dCreateOptions, Triangle3dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -39,93 +33,6 @@ class Scene3d:
     def _api(cls) -> Scene3dAPI:
         """Returns the generated `Scene3d` API bound to the stateless native bridge."""
         return Scene3dAPI(cls._configuration())
-
-    @overload
-    @classmethod
-    def active_camera(cls, scene: Scene3d) -> ActiveItemResult:
-        """Select a 3D scene's active camera: the active-command camera with the largest index.
-
-        Args:
-            scene: The scene to inspect.
-
-        Returns:
-            The active 3D scene camera selection
-        """
-        ...
-
-    @overload
-    @classmethod
-    def active_camera(cls, scene: Scene3d, time: Optional[float]) -> ActiveItemResult:
-        """Select a 3D scene's active camera: the active-command camera with the largest index.
-
-        Args:
-            scene: The scene to inspect.
-            time: The query time in milliseconds (any time when omitted).
-
-        Returns:
-            The active 3D scene camera selection
-        """
-        ...
-
-    @overload
-    @classmethod
-    def active_camera(cls, options: Scene3dActiveCameraOptions) -> ActiveItemResult:
-        """Select a 3D scene's active camera: the active-command camera with the largest index.
-
-        Args:
-            options: Wire request for `Scene3d.activeCamera` with its payload fields.
-
-        Returns:
-            The active 3D scene camera selection
-        """
-        ...
-
-    @classmethod
-    def active_camera(cls, *args: object, **kwargs: object) -> ActiveItemResult:
-        """Select a 3D scene's active camera: the active-command camera with the largest index.
-
-        Returns:
-            The active 3D scene camera selection
-        """
-        options = args[0] if args and isinstance(args[0], Scene3dActiveCameraOptions) else Scene3dActiveCameraOptions(*args, **kwargs)
-        return cls._api().active_camera(Scene3dActiveCameraRequest(**to_kwargs(options)))
-
-    @overload
-    @classmethod
-    def add_camera(cls, camera: Camera3d, scene: Scene3d) -> Scene3d:
-        """Add a 3D camera node to a scene and return the updated scene.
-
-        Args:
-            camera: The camera to add.
-            scene: The scene to update.
-
-        Returns:
-            The scene with the camera added
-        """
-        ...
-
-    @overload
-    @classmethod
-    def add_camera(cls, options: Scene3dAddCameraOptions) -> Scene3d:
-        """Add a 3D camera node to a scene and return the updated scene.
-
-        Args:
-            options: Wire request for `Scene3d.addCamera` with its payload fields.
-
-        Returns:
-            The scene with the camera added
-        """
-        ...
-
-    @classmethod
-    def add_camera(cls, *args: object, **kwargs: object) -> Scene3d:
-        """Add a 3D camera node to a scene and return the updated scene.
-
-        Returns:
-            The scene with the camera added
-        """
-        options = args[0] if args and isinstance(args[0], Scene3dAddCameraOptions) else Scene3dAddCameraOptions(*args, **kwargs)
-        return cls._api().add_camera(Scene3dAddCameraRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -200,52 +107,6 @@ class Scene3d:
         """
         options = args[0] if args and isinstance(args[0], Scene3dAddTimelineOptions) else Scene3dAddTimelineOptions(*args, **kwargs)
         return cls._api().add_timeline(Scene3dAddTimelineRequest(**to_kwargs(options)))
-
-    @overload
-    @classmethod
-    def create_camera(cls) -> Camera3d:
-        """Create an empty 3D camera value of the requested kind.
-
-        Returns:
-            A new 3D camera value
-        """
-        ...
-
-    @overload
-    @classmethod
-    def create_camera(cls, kind: Optional[Camera3dKind]) -> Camera3d:
-        """Create an empty 3D camera value of the requested kind.
-
-        Args:
-            kind: The camera projection (default perspective).
-
-        Returns:
-            A new 3D camera value
-        """
-        ...
-
-    @overload
-    @classmethod
-    def create_camera(cls, options: Camera3dCreateOptions) -> Camera3d:
-        """Create an empty 3D camera value of the requested kind.
-
-        Args:
-            options: Create an empty 3D camera value of the requested kind.
-
-        Returns:
-            A new 3D camera value
-        """
-        ...
-
-    @classmethod
-    def create_camera(cls, *args: object, **kwargs: object) -> Camera3d:
-        """Create an empty 3D camera value of the requested kind.
-
-        Returns:
-            A new 3D camera value
-        """
-        options = args[0] if args and isinstance(args[0], Camera3dCreateOptions) else Camera3dCreateOptions(*args, **kwargs)
-        return cls._api().create_camera(Camera3dCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -599,7 +460,7 @@ class Scene3d:
     @overload
     @classmethod
     def generate(cls, input: Scene3d) -> BakedStoryboard:
-        """Bake a 3D scene into a storyboard model with resolved command spans.
+        """Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
 
         Args:
             input: The 3D scene.
@@ -612,7 +473,7 @@ class Scene3d:
     @overload
     @classmethod
     def generate(cls, options: Scene3dGenerateOptions) -> BakedStoryboard:
-        """Bake a 3D scene into a storyboard model with resolved command spans.
+        """Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
 
         Args:
             options: A `Scene3d.generate` request: a plain 3D scene.
@@ -624,7 +485,7 @@ class Scene3d:
 
     @classmethod
     def generate(cls, *args: object, **kwargs: object) -> BakedStoryboard:
-        """Bake a 3D scene into a storyboard model with resolved command spans.
+        """Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
 
         Returns:
             Baked command spans
@@ -635,7 +496,7 @@ class Scene3d:
     @overload
     @classmethod
     def time_range(cls, scene: Scene3d) -> Scene3dTimeRangeResult:
-        """Return the 3D scene's keyframed time span.
+        """Return the 3D scene's node and timeline keyframed time span.
 
         Args:
             scene: The scene to inspect.
@@ -648,7 +509,7 @@ class Scene3d:
     @overload
     @classmethod
     def time_range(cls, options: Scene3dTimeRangeOptions) -> Scene3dTimeRangeResult:
-        """Return the 3D scene's keyframed time span.
+        """Return the 3D scene's node and timeline keyframed time span.
 
         Args:
             options: A `Scene3d.timeRange` request: read a scene's keyframed span.
@@ -660,7 +521,7 @@ class Scene3d:
 
     @classmethod
     def time_range(cls, *args: object, **kwargs: object) -> Scene3dTimeRangeResult:
-        """Return the 3D scene's keyframed time span.
+        """Return the 3D scene's node and timeline keyframed time span.
 
         Returns:
             The scene's keyframed span

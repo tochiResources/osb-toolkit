@@ -15,6 +15,12 @@ because those languages do not overload. Single-field results are
 unwrapped: `OkResult` is
 `void`, `BoolResult` a boolean, scalar wrappers a number, and so on.
 
+Worlds own world space, hosted cameras and their clip defaults; resolved
+world space always covers every hosted camera clip range. Scenes contain
+nodes and timelines only, never cameras or clip settings. The world root
+also inherits node transform fields that transform elements in the world
+without transforming world space itself.
+
 ## Runtime
 
 - [Animation](./runtime/Animation.md)

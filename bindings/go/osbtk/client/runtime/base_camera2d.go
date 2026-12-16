@@ -15,7 +15,7 @@ func (c camera2dBase) api() *osbtk.Camera2dService {
 	return osbtk.StatelessAPI().Camera2dAPI
 }
 
-// Create: Create an empty 2D camera value to keyframe in a scene.
+// Create: Create an empty 2D camera value to add to a world.
 //
 // ctx: The request context.
 //

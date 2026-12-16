@@ -25,24 +25,6 @@ A timeline inspection request.
 | --- | --- | --- | --- |
 | `timeline` | `TimelineContext` | yes | The timeline to inspect. |
 
-### `addCamera`
-
-Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-
-```ts
-static addCamera(camera: SceneCameraValue, timeline: TimelineContext): TimelineContextModel
-static addCamera(options: TimelineContextAddCameraOptions): TimelineContextModel
-```
-
-**Options — `TimelineContextAddCameraOptions`**
-
-Wire request for `TimelineContext.addCamera` with its payload fields.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `camera` | `SceneCameraValue` | yes | The camera to add. |
-| `timeline` | `TimelineContext` | yes | The timeline to update. |
-
 ### `addScene`
 
 Add a scene to a timeline context; scenes may belong to worlds and timelines.
@@ -124,7 +106,7 @@ A timeline context info query at a time.
 
 ### `create`
 
-Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+Create an empty timeline context that can host scenes, mapsets and difficulties.
 
 ```ts
 static create(): TimelineContextModel

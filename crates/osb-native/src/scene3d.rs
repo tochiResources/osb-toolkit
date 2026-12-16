@@ -12,15 +12,18 @@ pub fn generate_scene3d(value: &Value) -> String {
         Ok(scene) => scene,
         Err(error) => return error_json(&error.to_string()),
     };
-    let selected_camera =
-        crate::world_ops::select_active_camera3d(&scene, scene.options.start_time);
-    let mut selected = scene;
-    selected.camera = selected_camera;
-    selected.cameras = Vec::new();
-    let scene_value = match serde_json::to_value(&selected) {
+    let mut scene_value = match serde_json::to_value(&scene) {
         Ok(value) => value,
         Err(error) => return error_json(&error.to_string()),
     };
+    if let Some(object) = scene_value.as_object_mut() {
+        match serde_json::to_value(crate::world_ops::fallback_camera3d()) {
+            Ok(camera) => {
+                object.insert("camera".to_string(), camera);
+            }
+            Err(error) => return error_json(&error.to_string()),
+        }
+    }
     let input: Bake3dInput = match serde_json::from_value(scene_value) {
         Ok(input) => input,
         Err(error) => return error_json(&error.to_string()),
@@ -80,7 +83,7 @@ pub fn add_child(value: &Value) -> String {
     };
     if child_node.is_scene.unwrap_or(false) || child_node.is_camera.unwrap_or(false) {
         return error_json(
-            "a camera or scene may only be added to a world, scene or timeline; use addCamera/addScene/addTimeline on the host",
+            "a camera or scene may only be added to a world or timeline; use World.addCamera/addScene or TimelineContext.addScene",
         );
     }
     let mut scene = scene.clone();
@@ -97,14 +100,14 @@ pub fn add_child(value: &Value) -> String {
     to_json(&scene)
 }
 
-/// `Scene3d.timeRange`: the keyframed span of the nodes and camera.
+/// `Scene3d.timeRange`: the keyframed span of the scene's nodes and timelines.
 pub fn time_range(value: &Value) -> String {
     let Some(scene) = value.get("scene") else {
         return error_json("Scene3d.timeRange requires `scene`");
     };
     let mut times = Vec::new();
     collect_times(scene.get("nodes").unwrap_or(&Value::Null), &mut times);
-    collect_times(scene.get("camera").unwrap_or(&Value::Null), &mut times);
+    collect_times(scene.get("timelines").unwrap_or(&Value::Null), &mut times);
     let start = times.iter().copied().fold(None, |min: Option<f64>, time| {
         Some(min.map_or(time, |value| value.min(time)))
     });

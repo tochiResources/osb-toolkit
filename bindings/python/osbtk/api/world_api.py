@@ -885,9 +885,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> World:
-        """Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        """Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
 
-        Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
 
         :param world_add_camera_request: (required)
         :type world_add_camera_request: WorldAddCameraRequest
@@ -952,9 +952,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[World]:
-        """Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        """Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
 
-        Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
 
         :param world_add_camera_request: (required)
         :type world_add_camera_request: WorldAddCameraRequest
@@ -1019,9 +1019,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        """Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
 
-        Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+        Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
 
         :param world_add_camera_request: (required)
         :type world_add_camera_request: WorldAddCameraRequest
@@ -1704,9 +1704,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> World:
-        """Create an empty world value with its default 10x-50x scene-space configuration.
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
-        Create an empty world value with its default 10x-50x scene-space configuration.
+        Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
         :param world_create_request: (required)
         :type world_create_request: WorldCreateRequest
@@ -1771,9 +1771,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[World]:
-        """Create an empty world value with its default 10x-50x scene-space configuration.
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
-        Create an empty world value with its default 10x-50x scene-space configuration.
+        Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
         :param world_create_request: (required)
         :type world_create_request: WorldCreateRequest
@@ -1838,9 +1838,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create an empty world value with its default 10x-50x scene-space configuration.
+        """Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
-        Create an empty world value with its default 10x-50x scene-space configuration.
+        Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
         :param world_create_request: (required)
         :type world_create_request: WorldCreateRequest
@@ -2250,9 +2250,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Storyboard:
-        """Bake a world's active scenes and cameras through its world space into a storyboard model.
+        """Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 
-        Bake a world's active scenes and cameras through its world space into a storyboard model.
+        Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 
         :param world_generate_request: (required)
         :type world_generate_request: WorldGenerateRequest
@@ -2317,9 +2317,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Storyboard]:
-        """Bake a world's active scenes and cameras through its world space into a storyboard model.
+        """Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 
-        Bake a world's active scenes and cameras through its world space into a storyboard model.
+        Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 
         :param world_generate_request: (required)
         :type world_generate_request: WorldGenerateRequest
@@ -2384,9 +2384,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Bake a world's active scenes and cameras through its world space into a storyboard model.
+        """Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 
-        Bake a world's active scenes and cameras through its world space into a storyboard model.
+        Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 
         :param world_generate_request: (required)
         :type world_generate_request: WorldGenerateRequest
@@ -2796,9 +2796,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> WorldSpaceResult:
-        """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
 
-        Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
 
         :param world_request: (required)
         :type world_request: WorldRequest
@@ -2863,9 +2863,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[WorldSpaceResult]:
-        """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
 
-        Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
 
         :param world_request: (required)
         :type world_request: WorldRequest
@@ -2930,9 +2930,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        """Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
 
-        Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+        Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
 
         :param world_request: (required)
         :type world_request: WorldRequest
@@ -3069,9 +3069,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> TimeRangeResult:
-        """Return the keyframed time span across a world's scenes, cameras and timelines.
+        """Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
 
-        Return the keyframed time span across a world's scenes, cameras and timelines.
+        Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
 
         :param world_request: (required)
         :type world_request: WorldRequest
@@ -3136,9 +3136,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[TimeRangeResult]:
-        """Return the keyframed time span across a world's scenes, cameras and timelines.
+        """Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
 
-        Return the keyframed time span across a world's scenes, cameras and timelines.
+        Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
 
         :param world_request: (required)
         :type world_request: WorldRequest
@@ -3203,9 +3203,9 @@ class WorldAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Return the keyframed time span across a world's scenes, cameras and timelines.
+        """Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
 
-        Return the keyframed time span across a world's scenes, cameras and timelines.
+        Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
 
         :param world_request: (required)
         :type world_request: WorldRequest

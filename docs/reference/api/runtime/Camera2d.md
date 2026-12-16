@@ -10,7 +10,7 @@ unwrapped into ordinary values.
 
 ### `create`
 
-Create an empty 2D camera value to keyframe in a scene.
+Create an empty 2D camera value to add to a world.
 
 ```ts
 static create(): Camera2dModel

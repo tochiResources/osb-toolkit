@@ -11,12 +11,18 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// World : A world container: the single root space hosting scenes, cameras and timelines.
+/// World : A world container: the single root space hosting scenes, cameras and timelines. It inherits node transform fields so it can transform the elements in the world; those fields never transform world space or the world's bounds.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct World {
     /// Cameras hosted by the world.
     #[serde(rename = "cameras", skip_serializing_if = "Option::is_none")]
     pub cameras: Option<Vec<models::SceneCameraValue>>,
+    /// Top-level nodes hosted by the world; they inherit the world node transform.
+    #[serde(rename = "children", skip_serializing_if = "Option::is_none")]
+    pub children: Option<Vec<models::Node3d>>,
+    /// World-root tint keyframes applied to elements in the world.
+    #[serde(rename = "color", skip_serializing_if = "Option::is_none")]
+    pub color: Option<Vec<models::Keyframe4>>,
     /// The world's end time in milliseconds.
     #[serde(
         rename = "endTime",
@@ -33,6 +39,33 @@ pub struct World {
         skip_serializing_if = "Option::is_none"
     )]
     pub name: Option<Option<String>>,
+    /// World-root opacity keyframes applied to elements in the world.
+    #[serde(rename = "opacity", skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<Vec<models::Keyframe1>>,
+    /// World-root pivot keyframes applied to elements in the world.
+    #[serde(rename = "pivot", skip_serializing_if = "Option::is_none")]
+    pub pivot: Option<Vec<models::Keyframe3>>,
+    /// World-root position keyframes applied to elements in the world.
+    #[serde(rename = "position", skip_serializing_if = "Option::is_none")]
+    pub position: Option<Vec<models::Keyframe3>>,
+    /// World-root Euler rotation keyframes in radians applied to elements in the world.
+    #[serde(rename = "rotation", skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<Vec<models::Keyframe3>>,
+    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+    #[serde(rename = "rotationQuaternion", skip_serializing_if = "Option::is_none")]
+    pub rotation_quaternion: Option<Vec<models::Keyframe4>>,
+    /// World-root X-axis rotation keyframes applied to elements in the world.
+    #[serde(rename = "rotationX", skip_serializing_if = "Option::is_none")]
+    pub rotation_x: Option<Vec<models::Keyframe1>>,
+    /// World-root Y-axis rotation keyframes applied to elements in the world.
+    #[serde(rename = "rotationY", skip_serializing_if = "Option::is_none")]
+    pub rotation_y: Option<Vec<models::Keyframe1>>,
+    /// World-root Z-axis rotation keyframes applied to elements in the world.
+    #[serde(rename = "rotationZ", skip_serializing_if = "Option::is_none")]
+    pub rotation_z: Option<Vec<models::Keyframe1>>,
+    /// World-root scale keyframes applied to elements in the world.
+    #[serde(rename = "scale", skip_serializing_if = "Option::is_none")]
+    pub scale: Option<Vec<models::Keyframe3>>,
     /// Scenes hosted by the world.
     #[serde(rename = "scenes", skip_serializing_if = "Option::is_none")]
     pub scenes: Option<Vec<models::Scene>>,
@@ -52,22 +85,46 @@ pub struct World {
         skip_serializing_if = "Option::is_none"
     )]
     pub start_time: Option<Option<f64>>,
+    /// The world node's per-field transform timeline applied to elements in the world.
+    #[serde(
+        rename = "timeline",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub timeline: Option<Option<Box<models::TransformTimeline3d>>>,
     /// Timelines hosted by the world.
     #[serde(rename = "timelines", skip_serializing_if = "Option::is_none")]
     pub timelines: Option<Vec<models::TimelineContext>>,
+    /// World-root depth-offset keyframes applied to elements in the world.
+    #[serde(rename = "zDepth", skip_serializing_if = "Option::is_none")]
+    pub z_depth: Option<Vec<models::Keyframe1>>,
 }
 
 impl World {
-    /// A world container: the single root space hosting scenes, cameras and timelines.
+    /// A world container: the single root space hosting scenes, cameras and timelines. It inherits node transform fields so it can transform the elements in the world; those fields never transform world space or the world's bounds.
     pub fn new() -> World {
         World {
             cameras: None,
+            children: None,
+            color: None,
             end_time: None,
             name: None,
+            opacity: None,
+            pivot: None,
+            position: None,
+            rotation: None,
+            rotation_quaternion: None,
+            rotation_x: None,
+            rotation_y: None,
+            rotation_z: None,
+            scale: None,
             scenes: None,
             space: None,
             start_time: None,
+            timeline: None,
             timelines: None,
+            z_depth: None,
         }
     }
 }

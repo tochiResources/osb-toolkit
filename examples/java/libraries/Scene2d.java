@@ -11,7 +11,6 @@ import moe.tochi.osbtk.api.Triangle2dAPI;
 import moe.tochi.osbtk.client.Line2dCreateOptions;
 import moe.tochi.osbtk.client.Mesh2dCreateOptions;
 import moe.tochi.osbtk.client.Triangle2dCreateOptions;
-import moe.tochi.osbtk.model.Camera2d;
 import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.OsbLayer;
 import moe.tochi.osbtk.model.OsbOrigin;
@@ -33,7 +32,6 @@ public final class Scene2d {
                                 .texturePath("sb/dot.png")
                                 .origin(OsbOrigin.CENTRE)
                                 .build());
-        Camera2d camera = moe.tochi.osbtk.client.runtime.Scene2d.createCamera();
         Node2d line =
                 moe.tochi.osbtk.client.runtime.Line2d
                         .create(
@@ -67,7 +65,6 @@ public final class Scene2d {
                 Examples.map(
                         "created",
                                 Examples.map(
-                                        "camera", camera != null,
                                         "triangle", triangle.getTriangle() != null,
                                         "mesh", mesh.getMesh() != null),
                         "layers", baked.getLayers().size(),

@@ -440,7 +440,8 @@ pub struct BakeOptions {
     pub depth_buckets: Option<u8>,
 }
 
-/// A plain 3D scene: nodes, ordered cameras, timelines and bake options.
+/// A plain 3D scene: nodes, timelines and bake options. Cameras and their clip
+/// planes belong to worlds, never scenes.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene3d {
@@ -453,13 +454,6 @@ pub struct Scene3d {
     pub index: Option<i64>,
     /// The root nodes.
     pub nodes: Vec<Node3d>,
-    /// The legacy/single camera (used when `cameras` is empty).
-    #[serde(default)]
-    pub camera: Camera3d,
-    /// The scene's cameras, ordered by insertion. The active camera is the one
-    /// with active commands and the largest index.
-    #[serde(default)]
-    pub cameras: Vec<Camera3d>,
     /// Timelines hosted by this scene.
     #[serde(default)]
     #[schema(no_recursion)]

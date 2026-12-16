@@ -475,14 +475,14 @@ public abstract class Generator : IDisposable
     }
 
     /// <summary>
-    /// Create an empty 2D camera value for use in a scene.
+    /// Create an empty 2D camera value for use in a world.
     /// </summary>
     /// <returns>A new 2D camera value</returns>
     public Model.Camera2d CreateCamera2d() =>
         this.CreateCamera2d(new GeneratorCamera2dCreateOptions {  });
 
     /// <summary>
-    /// Create an empty 2D camera value for use in a scene.
+    /// Create an empty 2D camera value for use in a world.
     /// </summary>
     /// <param name="Index">An optional camera selection index.</param>
     /// <returns>A new 2D camera value</returns>
@@ -490,7 +490,7 @@ public abstract class Generator : IDisposable
         this.CreateCamera2d(new GeneratorCamera2dCreateOptions { Index = Index });
 
     /// <summary>
-    /// Create an empty 2D camera value for use in a scene.
+    /// Create an empty 2D camera value for use in a world.
     /// </summary>
     /// <param name="Index">An optional camera selection index.</param>
     /// <param name="Name">An optional camera name for generator lookups.</param>
@@ -499,21 +499,21 @@ public abstract class Generator : IDisposable
         this.CreateCamera2d(new GeneratorCamera2dCreateOptions { Index = Index, Name = Name });
 
     /// <summary>
-    /// Create an empty 2D camera value for use in a scene.
+    /// Create an empty 2D camera value for use in a world.
     /// </summary>
     /// <param name="options">Create a 2D camera value for a generator runtime.</param>
     /// <returns>A new 2D camera value</returns>
     public Model.Camera2d CreateCamera2d(GeneratorCamera2dCreateOptions options) => api.CreateCamera2d(new Model.GeneratorCamera2dCreateRequest(options.Index, options.Name));
 
     /// <summary>
-    /// Create an empty 3D camera value for use in a scene.
+    /// Create an empty 3D camera value for use in a world.
     /// </summary>
     /// <returns>A new 3D camera value</returns>
     public Model.Camera3d CreateCamera3d() =>
         this.CreateCamera3d(new GeneratorCamera3dCreateOptions {  });
 
     /// <summary>
-    /// Create an empty 3D camera value for use in a scene.
+    /// Create an empty 3D camera value for use in a world.
     /// </summary>
     /// <param name="Index">An optional camera selection index.</param>
     /// <returns>A new 3D camera value</returns>
@@ -521,7 +521,7 @@ public abstract class Generator : IDisposable
         this.CreateCamera3d(new GeneratorCamera3dCreateOptions { Index = Index });
 
     /// <summary>
-    /// Create an empty 3D camera value for use in a scene.
+    /// Create an empty 3D camera value for use in a world.
     /// </summary>
     /// <param name="Index">An optional camera selection index.</param>
     /// <param name="Kind">The 3D projection kind (default perspective).</param>
@@ -530,7 +530,7 @@ public abstract class Generator : IDisposable
         this.CreateCamera3d(new GeneratorCamera3dCreateOptions { Index = Index, Kind = Kind });
 
     /// <summary>
-    /// Create an empty 3D camera value for use in a scene.
+    /// Create an empty 3D camera value for use in a world.
     /// </summary>
     /// <param name="Index">An optional camera selection index.</param>
     /// <param name="Kind">The 3D projection kind (default perspective).</param>
@@ -540,7 +540,7 @@ public abstract class Generator : IDisposable
         this.CreateCamera3d(new GeneratorCamera3dCreateOptions { Index = Index, Kind = Kind, Name = Name });
 
     /// <summary>
-    /// Create an empty 3D camera value for use in a scene.
+    /// Create an empty 3D camera value for use in a world.
     /// </summary>
     /// <param name="options">Create a 3D camera value for a generator runtime.</param>
     /// <returns>A new 3D camera value</returns>
@@ -768,36 +768,257 @@ public abstract class Generator : IDisposable
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
     /// </summary>
-    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(Model.DimensionKind? Kind) =>
-        this.CreateWorld(new WorldCreateOptions { Kind = Kind });
+    public Model.World CreateWorld(List<Model.Node3d> Children) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children });
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
     /// </summary>
-    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
-    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(Model.DimensionKind? Kind, string Name) =>
-        this.CreateWorld(new WorldCreateOptions { Kind = Kind, Name = Name });
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color });
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
     /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
     /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
     /// <param name="Name">An optional label for the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
+    /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
+    /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
+    /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
+    /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
+    /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
+    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
+    /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
+    /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
+    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
+    /// <param name="RotationX">World-root X-axis rotation keyframes applied to elements in the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion, List<Model.Keyframe1> RotationX) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion, RotationX = RotationX });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
+    /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
+    /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
+    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
+    /// <param name="RotationX">World-root X-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="RotationY">World-root Y-axis rotation keyframes applied to elements in the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion, RotationX = RotationX, RotationY = RotationY });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
+    /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
+    /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
+    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
+    /// <param name="RotationX">World-root X-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="RotationY">World-root Y-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="RotationZ">World-root Z-axis rotation keyframes applied to elements in the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
+    /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
+    /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
+    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
+    /// <param name="RotationX">World-root X-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="RotationY">World-root Y-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="RotationZ">World-root Z-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="Scale">World-root scale keyframes applied to elements in the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ, List<Model.Keyframe3> Scale) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
+    /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
+    /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
+    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
+    /// <param name="RotationX">World-root X-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="RotationY">World-root Y-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="RotationZ">World-root Z-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="Scale">World-root scale keyframes applied to elements in the world.</param>
     /// <param name="Space">The world space configuration.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(Model.DimensionKind? Kind, string Name, Model.WorldSpace Space) =>
-        this.CreateWorld(new WorldCreateOptions { Kind = Kind, Name = Name, Space = Space });
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ, List<Model.Keyframe3> Scale, Model.WorldSpace Space) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Space = Space });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
+    /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
+    /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
+    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
+    /// <param name="RotationX">World-root X-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="RotationY">World-root Y-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="RotationZ">World-root Z-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="Scale">World-root scale keyframes applied to elements in the world.</param>
+    /// <param name="Space">The world space configuration.</param>
+    /// <param name="Timeline">The world node's per-field transform timeline applied to elements in the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ, List<Model.Keyframe3> Scale, Model.WorldSpace Space, Model.TransformTimeline3d Timeline) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Space = Space, Timeline = Timeline });
+
+    /// <summary>
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    /// </summary>
+    /// <param name="Children">Top-level nodes hosted by the world; they inherit the world node transform.</param>
+    /// <param name="Color">World-root tint keyframes applied to elements in the world.</param>
+    /// <param name="Kind">Optionally create an initial empty scene of this dimension in the world.</param>
+    /// <param name="Name">An optional label for the world.</param>
+    /// <param name="Opacity">World-root opacity keyframes applied to elements in the world.</param>
+    /// <param name="Pivot">World-root pivot keyframes applied to elements in the world.</param>
+    /// <param name="Position">World-root position keyframes applied to elements in the world.</param>
+    /// <param name="Rotation">World-root Euler rotation keyframes in radians applied to elements in the world.</param>
+    /// <param name="RotationQuaternion">World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.</param>
+    /// <param name="RotationX">World-root X-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="RotationY">World-root Y-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="RotationZ">World-root Z-axis rotation keyframes applied to elements in the world.</param>
+    /// <param name="Scale">World-root scale keyframes applied to elements in the world.</param>
+    /// <param name="Space">The world space configuration.</param>
+    /// <param name="Timeline">The world node's per-field transform timeline applied to elements in the world.</param>
+    /// <param name="ZDepth">World-root depth-offset keyframes applied to elements in the world.</param>
+    /// <returns>The created world value</returns>
+    public Model.World CreateWorld(List<Model.Node3d> Children, List<Model.Keyframe4> Color, Model.DimensionKind? Kind, string Name, List<Model.Keyframe1> Opacity, List<Model.Keyframe3> Pivot, List<Model.Keyframe3> Position, List<Model.Keyframe3> Rotation, List<Model.Keyframe4> RotationQuaternion, List<Model.Keyframe1> RotationX, List<Model.Keyframe1> RotationY, List<Model.Keyframe1> RotationZ, List<Model.Keyframe3> Scale, Model.WorldSpace Space, Model.TransformTimeline3d Timeline, List<Model.Keyframe1> ZDepth) =>
+        this.CreateWorld(new WorldCreateOptions { Children = Children, Color = Color, Kind = Kind, Name = Name, Opacity = Opacity, Pivot = Pivot, Position = Position, Rotation = Rotation, RotationQuaternion = RotationQuaternion, RotationX = RotationX, RotationY = RotationY, RotationZ = RotationZ, Scale = Scale, Space = Space, Timeline = Timeline, ZDepth = ZDepth });
 
     /// <summary>
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
     /// </summary>
     /// <param name="options">Wire request for `World.create` / `Generator.createWorld` with its payload fields.</param>
     /// <returns>The created world value</returns>
-    public Model.World CreateWorld(WorldCreateOptions options) => api.CreateWorld(new Model.WorldCreateRequest(options.Kind, options.Name, options.Space));
+    public Model.World CreateWorld(WorldCreateOptions options) => api.CreateWorld(new Model.WorldCreateRequest(options.Children, options.Color, options.Kind, options.Name, options.Opacity, options.Pivot, options.Position, options.Rotation, options.RotationQuaternion, options.RotationX, options.RotationY, options.RotationZ, options.Scale, options.Space, options.Timeline, options.ZDepth));
 
     /// <summary>
     /// Build and return the storyboard model authored through the generator runtime.
@@ -851,42 +1072,42 @@ public abstract class Generator : IDisposable
     public Model.BitmapInfo GetBitmap(PathOptions options) => api.GetBitmap(new Model.PathRequest(options.Path));
 
     /// <summary>
-    /// Find a generator or scene camera by index or name.
+    /// Find a generator or world camera by index or name.
     /// </summary>
     /// <param name="Index">The Camera index to look up.</param>
     /// <returns>The matching camera value</returns>
     public Model.SceneCameraValue GetCamera(int Index) => api.GetCamera(new Model.GeneratorObjectRequest { Index = Index });
 
     /// <summary>
-    /// Find a generator or scene camera by index or name.
+    /// Find a generator or world camera by index or name.
     /// </summary>
     /// <param name="Name">The Camera name to look up.</param>
     /// <returns>The matching camera value</returns>
     public Model.SceneCameraValue GetCamera(string Name) => api.GetCamera(new Model.GeneratorObjectRequest { Name = Name });
 
     /// <summary>
-    /// Find a 2D generator or scene camera by index or name.
+    /// Find a 2D generator or world camera by index or name.
     /// </summary>
     /// <param name="Index">The Camera2d index to look up.</param>
     /// <returns>The matching 2D camera value</returns>
     public Model.Camera2d GetCamera2d(int Index) => api.GetCamera2d(new Model.GeneratorObjectRequest { Index = Index });
 
     /// <summary>
-    /// Find a 2D generator or scene camera by index or name.
+    /// Find a 2D generator or world camera by index or name.
     /// </summary>
     /// <param name="Name">The Camera2d name to look up.</param>
     /// <returns>The matching 2D camera value</returns>
     public Model.Camera2d GetCamera2d(string Name) => api.GetCamera2d(new Model.GeneratorObjectRequest { Name = Name });
 
     /// <summary>
-    /// Find a 3D generator or scene camera by index or name.
+    /// Find a 3D generator or world camera by index or name.
     /// </summary>
     /// <param name="Index">The Camera3d index to look up.</param>
     /// <returns>The matching 3D camera value</returns>
     public Model.Camera3d GetCamera3d(int Index) => api.GetCamera3d(new Model.GeneratorObjectRequest { Index = Index });
 
     /// <summary>
-    /// Find a 3D generator or scene camera by index or name.
+    /// Find a 3D generator or world camera by index or name.
     /// </summary>
     /// <param name="Name">The Camera3d name to look up.</param>
     /// <returns>The matching 3D camera value</returns>

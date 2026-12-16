@@ -143,14 +143,8 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 	if _, _, err := client.Scene3d.TimeRange(ctx, osbClient.Scene3dTimeRangeOptions{Scene: *scene}); err != nil {
 		t.Fatal(err)
 	}
-	five := 5.0
 	baked, _, err := client.Scene3d.Generate(ctx, osbClient.Scene3dGenerateOptions{
-		Input: osbtk.Scene3d{
-			Nodes: scene.Nodes,
-			Camera: &osbtk.Camera3d{
-				Position: []osbtk.Keyframe3{{Time: 0, Value: []float64{0, 0, five}}},
-			},
-		},
+		Input: osbtk.Scene3d{Nodes: scene.Nodes},
 	})
 	if err != nil {
 		t.Fatal(err)

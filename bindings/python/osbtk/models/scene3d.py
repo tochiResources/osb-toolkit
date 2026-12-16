@@ -29,16 +29,14 @@ _MODEL_FIELD_UNSET: Any = object()
 
 class Scene3d(BaseModel):
     """
-    A plain 3D scene: nodes, ordered cameras, timelines and bake options.
+    A plain 3D scene: nodes, timelines and bake options. Cameras and their clip planes belong to worlds, never scenes.
     """ # noqa: E501
-    camera: Optional[Camera3d] = Field(default=None, description="The legacy/single camera (used when `cameras` is empty).")
-    cameras: Optional[List[Camera3d]] = Field(default=None, description="The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.")
     index: Optional[StrictInt] = Field(default=None, description="The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
     nodes: List[Node3d] = Field(description="The root nodes.")
     options: Optional[BakeOptions] = Field(default=None, description="The bake options.")
     timelines: Optional[List[TimelineContext]] = Field(default=None, description="Timelines hosted by this scene.")
-    __properties: ClassVar[List[str]] = ["camera", "cameras", "index", "name", "nodes", "options", "timelines"]
+    __properties: ClassVar[List[str]] = ["index", "name", "nodes", "options", "timelines"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -89,15 +87,6 @@ class Scene3d(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of camera
-        if self.camera:
-            _dict['camera'] = self.camera.to_dict()
-        # override the default output from pydantic by calling `to_dict()` of each item in cameras (list)
-        _items = []
-        if self.cameras:
-            for _item_cameras in self.cameras:
-                _items.append(_item_cameras.to_dict() if _item_cameras is not None else None)
-            _dict['cameras'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in nodes (list)
         _items = []
         if self.nodes:
@@ -135,8 +124,6 @@ class Scene3d(BaseModel):
             return cls.model_validate(obj)
 
         _obj = cls.model_validate({
-            "camera": Camera3d.from_dict(obj["camera"]) if obj.get("camera") is not None else None,
-            "cameras": [Camera3d.from_dict(_item) for _item in obj["cameras"]] if obj.get("cameras") is not None else None,
             "index": obj.get("index"),
             "name": obj.get("name"),
             "nodes": [Node3d.from_dict(_item) for _item in obj["nodes"]] if obj.get("nodes") is not None else None,
@@ -145,7 +132,6 @@ class Scene3d(BaseModel):
         })
         return _obj
 
-from osbtk.models.camera3d import Camera3d
 from osbtk.models.node3d import Node3d
 from osbtk.models.timeline_context import TimelineContext
 # TODO: Rewrite to not use raise_errors

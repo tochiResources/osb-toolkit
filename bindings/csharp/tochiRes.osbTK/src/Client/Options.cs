@@ -9701,74 +9701,6 @@ public sealed class SampleWriteOsbOptions
 }
 
 /// <summary>
-/// Wire request for `Scene2d.activeCamera` with its payload fields.
-/// </summary>
-public sealed class Scene2dActiveCameraOptions
-{
-    /// <summary>
-    /// The scene to inspect.
-    /// </summary>
-    public Scene2d Scene { get; set; }
-
-    /// <summary>
-    /// The query time in milliseconds (any time when omitted).
-    /// </summary>
-    public double? Time { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of Scene2dActiveCameraOptions.
-    /// </summary>
-    public Scene2dActiveCameraOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of Scene2dActiveCameraOptions with positional values.
-    /// </summary>
-    public Scene2dActiveCameraOptions(Scene2d Scene)
-    {
-        this.Scene = Scene;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Scene2dActiveCameraOptions with positional values.
-    /// </summary>
-    public Scene2dActiveCameraOptions(Scene2d Scene, double? Time)
-    {
-        this.Scene = Scene;
-        this.Time = Time;
-    }
-}
-
-/// <summary>
-/// Wire request for `Scene2d.addCamera` with its payload fields.
-/// </summary>
-public sealed class Scene2dAddCameraOptions
-{
-    /// <summary>
-    /// The camera to add.
-    /// </summary>
-    public Camera2d Camera { get; set; }
-
-    /// <summary>
-    /// The scene to update.
-    /// </summary>
-    public Scene2d Scene { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of Scene2dAddCameraOptions.
-    /// </summary>
-    public Scene2dAddCameraOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of Scene2dAddCameraOptions with positional values.
-    /// </summary>
-    public Scene2dAddCameraOptions(Camera2d Camera, Scene2d Scene)
-    {
-        this.Camera = Camera;
-        this.Scene = Scene;
-    }
-}
-
-/// <summary>
 /// A `Scene2d.addChild` request: append a node to a scene's root.
 /// </summary>
 public sealed class Scene2dAddChildOptions
@@ -9910,74 +9842,6 @@ public sealed class Scene2dTimeRangeOptions
     /// </summary>
     public Scene2dTimeRangeOptions(Scene2d Scene)
     {
-        this.Scene = Scene;
-    }
-}
-
-/// <summary>
-/// Wire request for `Scene3d.activeCamera` with its payload fields.
-/// </summary>
-public sealed class Scene3dActiveCameraOptions
-{
-    /// <summary>
-    /// The scene to inspect.
-    /// </summary>
-    public Scene3d Scene { get; set; }
-
-    /// <summary>
-    /// The query time in milliseconds (any time when omitted).
-    /// </summary>
-    public double? Time { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of Scene3dActiveCameraOptions.
-    /// </summary>
-    public Scene3dActiveCameraOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of Scene3dActiveCameraOptions with positional values.
-    /// </summary>
-    public Scene3dActiveCameraOptions(Scene3d Scene)
-    {
-        this.Scene = Scene;
-    }
-
-    /// <summary>
-    /// Initializes a new instance of Scene3dActiveCameraOptions with positional values.
-    /// </summary>
-    public Scene3dActiveCameraOptions(Scene3d Scene, double? Time)
-    {
-        this.Scene = Scene;
-        this.Time = Time;
-    }
-}
-
-/// <summary>
-/// Wire request for `Scene3d.addCamera` with its payload fields.
-/// </summary>
-public sealed class Scene3dAddCameraOptions
-{
-    /// <summary>
-    /// The camera to add.
-    /// </summary>
-    public Camera3d Camera { get; set; }
-
-    /// <summary>
-    /// The scene to update.
-    /// </summary>
-    public Scene3d Scene { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of Scene3dAddCameraOptions.
-    /// </summary>
-    public Scene3dAddCameraOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of Scene3dAddCameraOptions with positional values.
-    /// </summary>
-    public Scene3dAddCameraOptions(Camera3d Camera, Scene3d Scene)
-    {
-        this.Camera = Camera;
         this.Scene = Scene;
     }
 }
@@ -11501,36 +11365,6 @@ public sealed class TimelineClipCountOptions
 }
 
 /// <summary>
-/// Wire request for `TimelineContext.addCamera` with its payload fields.
-/// </summary>
-public sealed class TimelineContextAddCameraOptions
-{
-    /// <summary>
-    /// The camera to add.
-    /// </summary>
-    public SceneCameraValue Camera { get; set; }
-
-    /// <summary>
-    /// The timeline to update.
-    /// </summary>
-    public TimelineContext Timeline { get; set; }
-
-    /// <summary>
-    /// Initializes a new instance of TimelineContextAddCameraOptions.
-    /// </summary>
-    public TimelineContextAddCameraOptions() { }
-
-    /// <summary>
-    /// Initializes a new instance of TimelineContextAddCameraOptions with positional values.
-    /// </summary>
-    public TimelineContextAddCameraOptions(SceneCameraValue Camera, TimelineContext Timeline)
-    {
-        this.Camera = Camera;
-        this.Timeline = Timeline;
-    }
-}
-
-/// <summary>
 /// Wire request for `TimelineContext.addScene` with its payload fields.
 /// </summary>
 public sealed class TimelineContextAddSceneOptions
@@ -12580,6 +12414,16 @@ public sealed class WorldAddTimelineOptions
 public sealed class WorldCreateOptions
 {
     /// <summary>
+    /// Top-level nodes hosted by the world; they inherit the world node transform.
+    /// </summary>
+    public List<Node3d> Children { get; set; }
+
+    /// <summary>
+    /// World-root tint keyframes applied to elements in the world.
+    /// </summary>
+    public List<Keyframe4> Color { get; set; }
+
+    /// <summary>
     /// Optionally create an initial empty scene of this dimension in the world.
     /// </summary>
     public DimensionKind? Kind { get; set; }
@@ -12590,9 +12434,64 @@ public sealed class WorldCreateOptions
     public string Name { get; set; }
 
     /// <summary>
+    /// World-root opacity keyframes applied to elements in the world.
+    /// </summary>
+    public List<Keyframe1> Opacity { get; set; }
+
+    /// <summary>
+    /// World-root pivot keyframes applied to elements in the world.
+    /// </summary>
+    public List<Keyframe3> Pivot { get; set; }
+
+    /// <summary>
+    /// World-root position keyframes applied to elements in the world.
+    /// </summary>
+    public List<Keyframe3> Position { get; set; }
+
+    /// <summary>
+    /// World-root Euler rotation keyframes in radians applied to elements in the world.
+    /// </summary>
+    public List<Keyframe3> Rotation { get; set; }
+
+    /// <summary>
+    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+    /// </summary>
+    public List<Keyframe4> RotationQuaternion { get; set; }
+
+    /// <summary>
+    /// World-root X-axis rotation keyframes applied to elements in the world.
+    /// </summary>
+    public List<Keyframe1> RotationX { get; set; }
+
+    /// <summary>
+    /// World-root Y-axis rotation keyframes applied to elements in the world.
+    /// </summary>
+    public List<Keyframe1> RotationY { get; set; }
+
+    /// <summary>
+    /// World-root Z-axis rotation keyframes applied to elements in the world.
+    /// </summary>
+    public List<Keyframe1> RotationZ { get; set; }
+
+    /// <summary>
+    /// World-root scale keyframes applied to elements in the world.
+    /// </summary>
+    public List<Keyframe3> Scale { get; set; }
+
+    /// <summary>
     /// The world space configuration.
     /// </summary>
     public WorldSpace Space { get; set; }
+
+    /// <summary>
+    /// The world node's per-field transform timeline applied to elements in the world.
+    /// </summary>
+    public TransformTimeline3d Timeline { get; set; }
+
+    /// <summary>
+    /// World-root depth-offset keyframes applied to elements in the world.
+    /// </summary>
+    public List<Keyframe1> ZDepth { get; set; }
 
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions.
@@ -12602,16 +12501,37 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(DimensionKind? Kind)
+    public WorldCreateOptions(List<Node3d> Children)
     {
+        this.Children = Children;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color)
+    {
+        this.Children = Children;
+        this.Color = Color;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind)
+    {
+        this.Children = Children;
+        this.Color = Color;
         this.Kind = Kind;
     }
 
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(DimensionKind? Kind, string Name)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name)
     {
+        this.Children = Children;
+        this.Color = Color;
         this.Kind = Kind;
         this.Name = Name;
     }
@@ -12619,11 +12539,211 @@ public sealed class WorldCreateOptions
     /// <summary>
     /// Initializes a new instance of WorldCreateOptions with positional values.
     /// </summary>
-    public WorldCreateOptions(DimensionKind? Kind, string Name, WorldSpace Space)
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity)
     {
+        this.Children = Children;
+        this.Color = Color;
         this.Kind = Kind;
         this.Name = Name;
+        this.Opacity = Opacity;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe3> Pivot)
+    {
+        this.Children = Children;
+        this.Color = Color;
+        this.Kind = Kind;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Pivot = Pivot;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe3> Pivot, List<Keyframe3> Position)
+    {
+        this.Children = Children;
+        this.Color = Color;
+        this.Kind = Kind;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Pivot = Pivot;
+        this.Position = Position;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation)
+    {
+        this.Children = Children;
+        this.Color = Color;
+        this.Kind = Kind;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Pivot = Pivot;
+        this.Position = Position;
+        this.Rotation = Rotation;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe4> RotationQuaternion)
+    {
+        this.Children = Children;
+        this.Color = Color;
+        this.Kind = Kind;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Pivot = Pivot;
+        this.Position = Position;
+        this.Rotation = Rotation;
+        this.RotationQuaternion = RotationQuaternion;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe4> RotationQuaternion, List<Keyframe1> RotationX)
+    {
+        this.Children = Children;
+        this.Color = Color;
+        this.Kind = Kind;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Pivot = Pivot;
+        this.Position = Position;
+        this.Rotation = Rotation;
+        this.RotationQuaternion = RotationQuaternion;
+        this.RotationX = RotationX;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe4> RotationQuaternion, List<Keyframe1> RotationX, List<Keyframe1> RotationY)
+    {
+        this.Children = Children;
+        this.Color = Color;
+        this.Kind = Kind;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Pivot = Pivot;
+        this.Position = Position;
+        this.Rotation = Rotation;
+        this.RotationQuaternion = RotationQuaternion;
+        this.RotationX = RotationX;
+        this.RotationY = RotationY;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe4> RotationQuaternion, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ)
+    {
+        this.Children = Children;
+        this.Color = Color;
+        this.Kind = Kind;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Pivot = Pivot;
+        this.Position = Position;
+        this.Rotation = Rotation;
+        this.RotationQuaternion = RotationQuaternion;
+        this.RotationX = RotationX;
+        this.RotationY = RotationY;
+        this.RotationZ = RotationZ;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe4> RotationQuaternion, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ, List<Keyframe3> Scale)
+    {
+        this.Children = Children;
+        this.Color = Color;
+        this.Kind = Kind;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Pivot = Pivot;
+        this.Position = Position;
+        this.Rotation = Rotation;
+        this.RotationQuaternion = RotationQuaternion;
+        this.RotationX = RotationX;
+        this.RotationY = RotationY;
+        this.RotationZ = RotationZ;
+        this.Scale = Scale;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe4> RotationQuaternion, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ, List<Keyframe3> Scale, WorldSpace Space)
+    {
+        this.Children = Children;
+        this.Color = Color;
+        this.Kind = Kind;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Pivot = Pivot;
+        this.Position = Position;
+        this.Rotation = Rotation;
+        this.RotationQuaternion = RotationQuaternion;
+        this.RotationX = RotationX;
+        this.RotationY = RotationY;
+        this.RotationZ = RotationZ;
+        this.Scale = Scale;
         this.Space = Space;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe4> RotationQuaternion, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ, List<Keyframe3> Scale, WorldSpace Space, TransformTimeline3d Timeline)
+    {
+        this.Children = Children;
+        this.Color = Color;
+        this.Kind = Kind;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Pivot = Pivot;
+        this.Position = Position;
+        this.Rotation = Rotation;
+        this.RotationQuaternion = RotationQuaternion;
+        this.RotationX = RotationX;
+        this.RotationY = RotationY;
+        this.RotationZ = RotationZ;
+        this.Scale = Scale;
+        this.Space = Space;
+        this.Timeline = Timeline;
+    }
+
+    /// <summary>
+    /// Initializes a new instance of WorldCreateOptions with positional values.
+    /// </summary>
+    public WorldCreateOptions(List<Node3d> Children, List<Keyframe4> Color, DimensionKind? Kind, string Name, List<Keyframe1> Opacity, List<Keyframe3> Pivot, List<Keyframe3> Position, List<Keyframe3> Rotation, List<Keyframe4> RotationQuaternion, List<Keyframe1> RotationX, List<Keyframe1> RotationY, List<Keyframe1> RotationZ, List<Keyframe3> Scale, WorldSpace Space, TransformTimeline3d Timeline, List<Keyframe1> ZDepth)
+    {
+        this.Children = Children;
+        this.Color = Color;
+        this.Kind = Kind;
+        this.Name = Name;
+        this.Opacity = Opacity;
+        this.Pivot = Pivot;
+        this.Position = Position;
+        this.Rotation = Rotation;
+        this.RotationQuaternion = RotationQuaternion;
+        this.RotationX = RotationX;
+        this.RotationY = RotationY;
+        this.RotationZ = RotationZ;
+        this.Scale = Scale;
+        this.Space = Space;
+        this.Timeline = Timeline;
+        this.ZDepth = ZDepth;
     }
 }
 

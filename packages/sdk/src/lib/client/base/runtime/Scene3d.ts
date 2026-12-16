@@ -1,17 +1,14 @@
 import type { Configuration } from '../../../runtime';
 import type { Layer } from '../../runtime/Layer';
 import type { Scene3dAPI } from '../../../api/Scene3dAPI';
-import type { ActiveItemResult } from '../../../models/ActiveItemResult';
 import type { BakedStoryboard } from '../../../models/BakedStoryboard';
-import type { Camera3d } from '../../../models/Camera3d';
-import type { Camera3dKind } from '../../../models/Camera3dKind';
 import type { Node3d } from '../../../models/Node3d';
 import type { OsbLayer } from '../../../models/OsbLayer';
 import type { Scene3d as Scene3dModel } from '../../../models/Scene3d';
 import type { Scene3dTimeRangeResult } from '../../../models/Scene3dTimeRangeResult';
 import type { TimelineContext } from '../../../models/TimelineContext';
-import type { Camera3dCreateOptions, Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dActiveCameraOptions, Scene3dAddCameraOptions, Scene3dAddChildOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Sprite3dCreateOptions, Triangle3dCreateOptions } from '../../options';
-import { isCamera3dCreateOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isScene3dActiveCameraOptions, isScene3dAddCameraOptions, isScene3dAddChildOptions, isScene3dAddTimelineOptions, isScene3dGenerateOptions, isScene3dTimeRangeOptions, isSprite3dCreateOptions, isTriangle3dCreateOptions } from '../../options';
+import type { Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Sprite3dCreateOptions, Triangle3dCreateOptions } from '../../options';
+import { isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isScene3dAddChildOptions, isScene3dAddTimelineOptions, isScene3dGenerateOptions, isScene3dTimeRangeOptions, isSprite3dCreateOptions, isTriangle3dCreateOptions } from '../../options';
 
 /**
  * The stateless osbClient `Scene3d` base client.
@@ -25,76 +22,6 @@ export class Scene3d {
     /** The generated `Scene3d` API client bound to the stateless native bridge. */
     protected static get api(): Scene3dAPI {
         throw new Error('osbClient `Scene3d` must be bound to a stateless native bridge.');
-    }
-
-    /**
-     * Select a 3D scene's active camera: the active-command camera with the largest index.
-     *
-     * @param scene The scene to inspect.
-     *
-     * @returns The active 3D scene camera selection
-     */
-    static async activeCamera(scene: Scene3dModel): Promise<ActiveItemResult>;
-    /**
-     * Select a 3D scene's active camera: the active-command camera with the largest index.
-     *
-     * @param scene The scene to inspect.
-     * @param time The query time in milliseconds (any time when omitted).
-     *
-     * @returns The active 3D scene camera selection
-     */
-    static async activeCamera(scene: Scene3dModel, time: number | null): Promise<ActiveItemResult>;
-    /**
-     * Select a 3D scene's active camera: the active-command camera with the largest index.
-     *
-     * @param options Wire request for `Scene3d.activeCamera` with its payload fields.
-     *
-     * @returns The active 3D scene camera selection
-     */
-    static async activeCamera(options: Scene3dActiveCameraOptions): Promise<ActiveItemResult>;
-    /**
-     * Select a 3D scene's active camera: the active-command camera with the largest index.
-     *
-     * @param options Wire request for `Scene3d.activeCamera` with its payload fields.
-     *
-     * @returns The active 3D scene camera selection
-     */
-    static async activeCamera(optionsOrScene?: Scene3dActiveCameraOptions | Scene3dModel, time?: number | null): Promise<ActiveItemResult> {
-        const options: Scene3dActiveCameraOptions = isScene3dActiveCameraOptions(optionsOrScene)
-            ? optionsOrScene
-            : ({ scene: optionsOrScene, time: time } as Scene3dActiveCameraOptions);
-        return this.api.activeCamera(options);
-    }
-
-    /**
-     * Add a 3D camera node to a scene and return the updated scene.
-     *
-     * @param camera The camera to add.
-     * @param scene The scene to update.
-     *
-     * @returns The scene with the camera added
-     */
-    static async addCamera(camera: Camera3d, scene: Scene3dModel): Promise<Scene3dModel>;
-    /**
-     * Add a 3D camera node to a scene and return the updated scene.
-     *
-     * @param options Wire request for `Scene3d.addCamera` with its payload fields.
-     *
-     * @returns The scene with the camera added
-     */
-    static async addCamera(options: Scene3dAddCameraOptions): Promise<Scene3dModel>;
-    /**
-     * Add a 3D camera node to a scene and return the updated scene.
-     *
-     * @param options Wire request for `Scene3d.addCamera` with its payload fields.
-     *
-     * @returns The scene with the camera added
-     */
-    static async addCamera(optionsOrCamera?: Scene3dAddCameraOptions | Camera3d, scene?: Scene3dModel): Promise<Scene3dModel> {
-        const options: Scene3dAddCameraOptions = isScene3dAddCameraOptions(optionsOrCamera)
-            ? optionsOrCamera
-            : ({ camera: optionsOrCamera, scene: scene } as Scene3dAddCameraOptions);
-        return this.api.addCamera(options);
     }
 
     /**
@@ -157,42 +84,6 @@ export class Scene3d {
             ? optionsOrScene
             : ({ scene: optionsOrScene, timeline: timeline } as Scene3dAddTimelineOptions);
         return this.api.addTimeline(options);
-    }
-
-    /**
-     * Create an empty 3D camera value of the requested kind.
-     *
-     * @returns A new 3D camera value
-     */
-    static async createCamera(): Promise<Camera3d>;
-    /**
-     * Create an empty 3D camera value of the requested kind.
-     *
-     * @param kind The camera projection (default perspective).
-     *
-     * @returns A new 3D camera value
-     */
-    static async createCamera(kind: Camera3dKind | null): Promise<Camera3d>;
-    /**
-     * Create an empty 3D camera value of the requested kind.
-     *
-     * @param options Create an empty 3D camera value of the requested kind.
-     *
-     * @returns A new 3D camera value
-     */
-    static async createCamera(options: Camera3dCreateOptions): Promise<Camera3d>;
-    /**
-     * Create an empty 3D camera value of the requested kind.
-     *
-     * @param options Create an empty 3D camera value of the requested kind.
-     *
-     * @returns A new 3D camera value
-     */
-    static async createCamera(optionsOrKind?: Camera3dCreateOptions | Camera3dKind | null): Promise<Camera3d> {
-        const options: Camera3dCreateOptions = isCamera3dCreateOptions(optionsOrKind)
-            ? optionsOrKind
-            : ({ kind: optionsOrKind } as Camera3dCreateOptions);
-        return this.api.createCamera(options);
     }
 
     /**
@@ -464,7 +355,7 @@ export class Scene3d {
     }
 
     /**
-     * Bake a 3D scene into a storyboard model with resolved command spans.
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
      *
      * @param input The 3D scene.
      *
@@ -472,7 +363,7 @@ export class Scene3d {
      */
     static async generate(input: Scene3dModel): Promise<BakedStoryboard>;
     /**
-     * Bake a 3D scene into a storyboard model with resolved command spans.
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
      *
      * @param options A `Scene3d.generate` request: a plain 3D scene.
      *
@@ -480,7 +371,7 @@ export class Scene3d {
      */
     static async generate(options: Scene3dGenerateOptions): Promise<BakedStoryboard>;
     /**
-     * Bake a 3D scene into a storyboard model with resolved command spans.
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
      *
      * @param options A `Scene3d.generate` request: a plain 3D scene.
      *
@@ -494,7 +385,7 @@ export class Scene3d {
     }
 
     /**
-     * Return the 3D scene's keyframed time span.
+     * Return the 3D scene's node and timeline keyframed time span.
      *
      * @param scene The scene to inspect.
      *
@@ -502,7 +393,7 @@ export class Scene3d {
      */
     static async timeRange(scene: Scene3dModel): Promise<Scene3dTimeRangeResult>;
     /**
-     * Return the 3D scene's keyframed time span.
+     * Return the 3D scene's node and timeline keyframed time span.
      *
      * @param options A `Scene3d.timeRange` request: read a scene's keyframed span.
      *
@@ -510,7 +401,7 @@ export class Scene3d {
      */
     static async timeRange(options: Scene3dTimeRangeOptions): Promise<Scene3dTimeRangeResult>;
     /**
-     * Return the 3D scene's keyframed time span.
+     * Return the 3D scene's node and timeline keyframed time span.
      *
      * @param options A `Scene3d.timeRange` request: read a scene's keyframed span.
      *

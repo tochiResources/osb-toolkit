@@ -53,9 +53,9 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Camera2d:
-        """Create an empty 2D camera value to keyframe in a scene.
+        """Create an empty 2D camera value to add to a world.
 
-        Create an empty 2D camera value to keyframe in a scene.
+        Create an empty 2D camera value to add to a world.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -116,9 +116,9 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Camera2d]:
-        """Create an empty 2D camera value to keyframe in a scene.
+        """Create an empty 2D camera value to add to a world.
 
-        Create an empty 2D camera value to keyframe in a scene.
+        Create an empty 2D camera value to add to a world.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request
@@ -179,9 +179,9 @@ class Camera2dAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create an empty 2D camera value to keyframe in a scene.
+        """Create an empty 2D camera value to add to a world.
 
-        Create an empty 2D camera value to keyframe in a scene.
+        Create an empty 2D camera value to add to a world.
 
         :param _request_timeout: timeout setting for this request. If one
                                  number provided, it will be total request

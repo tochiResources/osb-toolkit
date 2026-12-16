@@ -22,6 +22,9 @@ import type { EasingSegment } from '../models/EasingSegment';
 import type { ExportSettings } from '../models/ExportSettings';
 import type { GlyphAtlas } from '../models/GlyphAtlas';
 import type { ImageOptions } from '../models/ImageOptions';
+import type { Keyframe1 } from '../models/Keyframe1';
+import type { Keyframe3 } from '../models/Keyframe3';
+import type { Keyframe4 } from '../models/Keyframe4';
 import type { LoopSample } from '../models/LoopSample';
 import type { Mapset } from '../models/Mapset';
 import type { Matrix4 } from '../models/Matrix4';
@@ -49,6 +52,7 @@ import type { StoryboardCommandKind } from '../models/StoryboardCommandKind';
 import type { TextOptions } from '../models/TextOptions';
 import type { TimelineContext } from '../models/TimelineContext';
 import type { TimelineTree } from '../models/TimelineTree';
+import type { TransformTimeline3d } from '../models/TransformTimeline3d';
 import type { Vector2 } from '../models/Vector2';
 import type { Vector3 } from '../models/Vector3';
 import type { World } from '../models/World';
@@ -4454,44 +4458,6 @@ export function isSampleWriteOsbOptions(value: unknown): value is SampleWriteOsb
 }
 
 /**
- * Wire request for `Scene2d.activeCamera` with its payload fields.
- */
-export interface Scene2dActiveCameraOptions {
-    /**
-     * The scene to inspect.
-     */
-    scene: Scene2d;
-    /**
-     * The query time in milliseconds (any time when omitted).
-     */
-    time?: number | null;
-}
-
-/** Type guard for {@link Scene2dActiveCameraOptions}. */
-export function isScene2dActiveCameraOptions(value: unknown): value is Scene2dActiveCameraOptions {
-    return typeof value === 'object' && value !== null && ('scene' in value);
-}
-
-/**
- * Wire request for `Scene2d.addCamera` with its payload fields.
- */
-export interface Scene2dAddCameraOptions {
-    /**
-     * The camera to add.
-     */
-    camera: Camera2d;
-    /**
-     * The scene to update.
-     */
-    scene: Scene2d;
-}
-
-/** Type guard for {@link Scene2dAddCameraOptions}. */
-export function isScene2dAddCameraOptions(value: unknown): value is Scene2dAddCameraOptions {
-    return typeof value === 'object' && value !== null && ('camera' in value && 'scene' in value);
-}
-
-/**
  * A `Scene2d.addChild` request: append a node to a scene's root.
  */
 export interface Scene2dAddChildOptions {
@@ -4576,44 +4542,6 @@ export interface Scene2dTimeRangeOptions {
 /** Type guard for {@link Scene2dTimeRangeOptions}. */
 export function isScene2dTimeRangeOptions(value: unknown): value is Scene2dTimeRangeOptions {
     return typeof value === 'object' && value !== null && ('scene' in value);
-}
-
-/**
- * Wire request for `Scene3d.activeCamera` with its payload fields.
- */
-export interface Scene3dActiveCameraOptions {
-    /**
-     * The scene to inspect.
-     */
-    scene: Scene3d;
-    /**
-     * The query time in milliseconds (any time when omitted).
-     */
-    time?: number | null;
-}
-
-/** Type guard for {@link Scene3dActiveCameraOptions}. */
-export function isScene3dActiveCameraOptions(value: unknown): value is Scene3dActiveCameraOptions {
-    return typeof value === 'object' && value !== null && ('scene' in value);
-}
-
-/**
- * Wire request for `Scene3d.addCamera` with its payload fields.
- */
-export interface Scene3dAddCameraOptions {
-    /**
-     * The camera to add.
-     */
-    camera: Camera3d;
-    /**
-     * The scene to update.
-     */
-    scene: Scene3d;
-}
-
-/** Type guard for {@link Scene3dAddCameraOptions}. */
-export function isScene3dAddCameraOptions(value: unknown): value is Scene3dAddCameraOptions {
-    return typeof value === 'object' && value !== null && ('camera' in value && 'scene' in value);
 }
 
 /**
@@ -5307,25 +5235,6 @@ export function isTimelineClipCountOptions(value: unknown): value is TimelineCli
 }
 
 /**
- * Wire request for `TimelineContext.addCamera` with its payload fields.
- */
-export interface TimelineContextAddCameraOptions {
-    /**
-     * The camera to add.
-     */
-    camera: SceneCameraValue;
-    /**
-     * The timeline to update.
-     */
-    timeline: TimelineContext;
-}
-
-/** Type guard for {@link TimelineContextAddCameraOptions}. */
-export function isTimelineContextAddCameraOptions(value: unknown): value is TimelineContextAddCameraOptions {
-    return typeof value === 'object' && value !== null && ('camera' in value && 'timeline' in value);
-}
-
-/**
  * Wire request for `TimelineContext.addScene` with its payload fields.
  */
 export interface TimelineContextAddSceneOptions {
@@ -5876,6 +5785,14 @@ export function isWorldAddTimelineOptions(value: unknown): value is WorldAddTime
  */
 export interface WorldCreateOptions {
     /**
+     * Top-level nodes hosted by the world; they inherit the world node transform.
+     */
+    children?: Node3d[];
+    /**
+     * World-root tint keyframes applied to elements in the world.
+     */
+    color?: Keyframe4[];
+    /**
      * Optionally create an initial empty scene of this dimension in the world.
      */
     kind?: DimensionKind | null;
@@ -5884,14 +5801,58 @@ export interface WorldCreateOptions {
      */
     name?: string | null;
     /**
+     * World-root opacity keyframes applied to elements in the world.
+     */
+    opacity?: Keyframe1[];
+    /**
+     * World-root pivot keyframes applied to elements in the world.
+     */
+    pivot?: Keyframe3[];
+    /**
+     * World-root position keyframes applied to elements in the world.
+     */
+    position?: Keyframe3[];
+    /**
+     * World-root Euler rotation keyframes in radians applied to elements in the world.
+     */
+    rotation?: Keyframe3[];
+    /**
+     * World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     */
+    rotationQuaternion?: Keyframe4[];
+    /**
+     * World-root X-axis rotation keyframes applied to elements in the world.
+     */
+    rotationX?: Keyframe1[];
+    /**
+     * World-root Y-axis rotation keyframes applied to elements in the world.
+     */
+    rotationY?: Keyframe1[];
+    /**
+     * World-root Z-axis rotation keyframes applied to elements in the world.
+     */
+    rotationZ?: Keyframe1[];
+    /**
+     * World-root scale keyframes applied to elements in the world.
+     */
+    scale?: Keyframe3[];
+    /**
      * The world space configuration.
      */
     space?: WorldSpace | null;
+    /**
+     * The world node's per-field transform timeline applied to elements in the world.
+     */
+    timeline?: TransformTimeline3d | null;
+    /**
+     * World-root depth-offset keyframes applied to elements in the world.
+     */
+    zDepth?: Keyframe1[];
 }
 
 /** Type guard for {@link WorldCreateOptions}. */
 export function isWorldCreateOptions(value: unknown): value is WorldCreateOptions {
-    return typeof value === 'object' && value !== null && ('kind' in value || 'name' in value || 'space' in value);
+    return typeof value === 'object' && value !== null && ('children' in value || 'color' in value || 'kind' in value || 'name' in value || 'opacity' in value || 'pivot' in value || 'position' in value || 'rotation' in value || 'rotationQuaternion' in value || 'rotationX' in value || 'rotationY' in value || 'rotationZ' in value || 'scale' in value || 'space' in value || 'timeline' in value || 'zDepth' in value);
 }
 
 /**

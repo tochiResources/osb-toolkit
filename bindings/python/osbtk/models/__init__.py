@@ -353,8 +353,6 @@ from osbtk.models.samples_result import SamplesResult
 from osbtk.models.scalar_result import ScalarResult
 from osbtk.models.scene import Scene
 from osbtk.models.scene2d import Scene2d
-from osbtk.models.scene2d_active_camera_request import Scene2dActiveCameraRequest
-from osbtk.models.scene2d_add_camera_request import Scene2dAddCameraRequest
 from osbtk.models.scene2d_add_child_request import Scene2dAddChildRequest
 from osbtk.models.scene2d_add_timeline_request import Scene2dAddTimelineRequest
 from osbtk.models.scene2d_create_node_request import Scene2dCreateNodeRequest
@@ -362,8 +360,6 @@ from osbtk.models.scene2d_generate_request import Scene2dGenerateRequest
 from osbtk.models.scene2d_time_range_request import Scene2dTimeRangeRequest
 from osbtk.models.scene2d_time_range_result import Scene2dTimeRangeResult
 from osbtk.models.scene3d import Scene3d
-from osbtk.models.scene3d_active_camera_request import Scene3dActiveCameraRequest
-from osbtk.models.scene3d_add_camera_request import Scene3dAddCameraRequest
 from osbtk.models.scene3d_add_child_request import Scene3dAddChildRequest
 from osbtk.models.scene3d_add_timeline_request import Scene3dAddTimelineRequest
 from osbtk.models.scene3d_generate_request import Scene3dGenerateRequest
@@ -442,7 +438,6 @@ from osbtk.models.timeline_clip_count_request import TimelineClipCountRequest
 from osbtk.models.timeline_clip_item import TimelineClipItem
 from osbtk.models.timeline_clip_list_result import TimelineClipListResult
 from osbtk.models.timeline_context import TimelineContext
-from osbtk.models.timeline_context_add_camera_request import TimelineContextAddCameraRequest
 from osbtk.models.timeline_context_add_scene_request import TimelineContextAddSceneRequest
 from osbtk.models.timeline_context_assign_difficulty_request import TimelineContextAssignDifficultyRequest
 from osbtk.models.timeline_context_assign_mapset_request import TimelineContextAssignMapsetRequest

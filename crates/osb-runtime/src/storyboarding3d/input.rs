@@ -1274,7 +1274,7 @@ fn bitmap_size(input: &NodeInput) -> Vec2 {
         .unwrap_or(Vec2::ONE)
 }
 
-fn build_node_base(input: &NodeInput) -> Node3d {
+pub fn build_node_base(input: &NodeInput) -> Node3d {
     let mut node = Node3d::new(input.name.clone().unwrap_or_default());
     node.layer = input.layer;
     for kf in &input.position {

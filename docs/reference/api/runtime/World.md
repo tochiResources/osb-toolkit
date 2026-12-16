@@ -67,7 +67,7 @@ A world active-selection query at a time.
 
 ### `addCamera`
 
-Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
 
 ```ts
 static addCamera(camera: SceneCameraValue, world: World): WorldModel
@@ -121,13 +121,26 @@ Wire request for `World.addTimeline` with its payload fields.
 
 ### `create`
 
-Create an empty world value with its default 10x-50x scene-space configuration.
+Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
 ```ts
 static create(): WorldModel
-static create(kind: DimensionKind | null): WorldModel
-static create(kind: DimensionKind | null, name: string | null): WorldModel
-static create(kind: DimensionKind | null, name: string | null, space: WorldSpace | null): WorldModel
+static create(children: Node3d[]): WorldModel
+static create(children: Node3d[], color: Keyframe4[]): WorldModel
+static create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null): WorldModel
+static create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null): WorldModel
+static create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[]): WorldModel
+static create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[]): WorldModel
+static create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[]): WorldModel
+static create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[]): WorldModel
+static create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[]): WorldModel
+static create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[]): WorldModel
+static create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[]): WorldModel
+static create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[]): WorldModel
+static create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[]): WorldModel
+static create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null): WorldModel
+static create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null, timeline: TransformTimeline3d | null): WorldModel
+static create(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null, timeline: TransformTimeline3d | null, zDepth: Keyframe1[]): WorldModel
 static create(options: WorldCreateOptions): WorldModel
 ```
 
@@ -137,9 +150,22 @@ Wire request for `World.create` / `Generator.createWorld` with its payload field
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
+| `children` | `Node3d[]` | no | Top-level nodes hosted by the world; they inherit the world node transform. |
+| `color` | `Keyframe4[]` | no | World-root tint keyframes applied to elements in the world. |
 | `kind` | `DimensionKind | null` | no | Optionally create an initial empty scene of this dimension in the world. |
 | `name` | `string | null` | no | An optional label for the world. |
+| `opacity` | `Keyframe1[]` | no | World-root opacity keyframes applied to elements in the world. |
+| `pivot` | `Keyframe3[]` | no | World-root pivot keyframes applied to elements in the world. |
+| `position` | `Keyframe3[]` | no | World-root position keyframes applied to elements in the world. |
+| `rotation` | `Keyframe3[]` | no | World-root Euler rotation keyframes in radians applied to elements in the world. |
+| `rotationQuaternion` | `Keyframe4[]` | no | World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world. |
+| `rotationX` | `Keyframe1[]` | no | World-root X-axis rotation keyframes applied to elements in the world. |
+| `rotationY` | `Keyframe1[]` | no | World-root Y-axis rotation keyframes applied to elements in the world. |
+| `rotationZ` | `Keyframe1[]` | no | World-root Z-axis rotation keyframes applied to elements in the world. |
+| `scale` | `Keyframe3[]` | no | World-root scale keyframes applied to elements in the world. |
 | `space` | `WorldSpace | null` | no | The world space configuration. |
+| `timeline` | `TransformTimeline3d | null` | no | The world node's per-field transform timeline applied to elements in the world. |
+| `zDepth` | `Keyframe1[]` | no | World-root depth-offset keyframes applied to elements in the world. |
 
 ### `dofAt`
 
@@ -161,7 +187,7 @@ A world distance query (LOD/DOF).
 
 ### `generate`
 
-Bake a world's active scenes and cameras through its world space into a storyboard model.
+Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 
 ```ts
 static generate(world: World): Storyboard
@@ -198,7 +224,7 @@ A world distance query (LOD/DOF).
 
 ### `space`
 
-Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
 
 ```ts
 static space(world: World): WorldSpaceResult
@@ -215,7 +241,7 @@ A world inspection request.
 
 ### `timeRange`
 
-Return the keyframed time span across a world's scenes, cameras and timelines.
+Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
 
 ```ts
 static timeRange(world: World): TimeRangeResult

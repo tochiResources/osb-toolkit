@@ -3,8 +3,6 @@
 
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
-| **camera** | [**Camera2d**](Camera2d.md) | The legacy/single camera (used when &#x60;cameras&#x60; is empty). | [optional] [default to null] |
-| **cameras** | [**List**](Camera2d.md) | The scene&#39;s cameras, ordered by insertion. The active camera is the one with active commands and the largest index. | [optional] [default to null] |
 | **endTime** | **Double** | The bake end time in milliseconds. | [optional] [default to null] |
 | **index** | **Long** | The scene&#39;s selection index. The active scene is the active scene with the largest index (the list position is used when omitted). | [optional] [default to null] |
 | **name** | **String** | A label for debugging. | [optional] [default to null] |

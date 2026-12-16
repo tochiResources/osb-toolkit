@@ -54,7 +54,7 @@ file staging and host helpers live in
 | [`procedural.py`](./libraries/procedural.py)   | Procedural library: generating projected sprite cells from a source bitmap.              |
 | [`text.py`](./libraries/text.py)               | Text library: laying out glyphs into a layout and a 3D plane.                            |
 | [`scene2d.py`](./libraries/scene2d.py)         | 2D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
-| [`scene3d.py`](./libraries/scene3d.py)         | 3D scene value library: nodes, sprites, lines, triangles, meshes, cameras and baking.    |
+| [`scene3d.py`](./libraries/scene3d.py)         | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 
 ## Running
 

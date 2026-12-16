@@ -30,46 +30,6 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-        /// </summary>
-        /// <remarks>
-        /// Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dActiveCameraRequest"></param>
-        /// <returns>ActiveItemResult</returns>
-        ActiveItemResult ActiveCamera(Scene3dActiveCameraRequest scene3dActiveCameraRequest);
-
-        /// <summary>
-        /// Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-        /// </summary>
-        /// <remarks>
-        /// Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dActiveCameraRequest"></param>
-        /// <returns>ApiResponse of ActiveItemResult</returns>
-        /// <summary>
-        /// Add a 3D camera node to a scene and return the updated scene.
-        /// </summary>
-        /// <remarks>
-        /// Add a 3D camera node to a scene and return the updated scene.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dAddCameraRequest"></param>
-        /// <returns>Scene3d</returns>
-        Scene3d AddCamera(Scene3dAddCameraRequest scene3dAddCameraRequest);
-
-        /// <summary>
-        /// Add a 3D camera node to a scene and return the updated scene.
-        /// </summary>
-        /// <remarks>
-        /// Add a 3D camera node to a scene and return the updated scene.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dAddCameraRequest"></param>
-        /// <returns>ApiResponse of Scene3d</returns>
-        /// <summary>
         /// Append a child node to a 3D scene and return the updated scene.
         /// </summary>
         /// <remarks>
@@ -109,26 +69,6 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dAddTimelineRequest"></param>
         /// <returns>ApiResponse of Scene3d</returns>
-        /// <summary>
-        /// Create an empty 3D camera value of the requested kind.
-        /// </summary>
-        /// <remarks>
-        /// Create an empty 3D camera value of the requested kind.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
-        /// <returns>Camera3d</returns>
-        Camera3d CreateCamera(Camera3dCreateRequest camera3dCreateRequest);
-
-        /// <summary>
-        /// Create an empty 3D camera value of the requested kind.
-        /// </summary>
-        /// <remarks>
-        /// Create an empty 3D camera value of the requested kind.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
-        /// <returns>ApiResponse of Camera3d</returns>
         /// <summary>
         /// Create a 3D line node for a scene with optional thickness and bitmap size.
         /// </summary>
@@ -230,10 +170,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="triangle3dCreateRequest"></param>
         /// <returns>ApiResponse of Node3d</returns>
         /// <summary>
-        /// Bake a 3D scene into a storyboard model with resolved command spans.
+        /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
         /// </summary>
         /// <remarks>
-        /// Bake a 3D scene into a storyboard model with resolved command spans.
+        /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dGenerateRequest"></param>
@@ -241,19 +181,19 @@ namespace tochiRes.osbTK.Api
         BakedStoryboard Generate(Scene3dGenerateRequest scene3dGenerateRequest);
 
         /// <summary>
-        /// Bake a 3D scene into a storyboard model with resolved command spans.
+        /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
         /// </summary>
         /// <remarks>
-        /// Bake a 3D scene into a storyboard model with resolved command spans.
+        /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dGenerateRequest"></param>
         /// <returns>ApiResponse of BakedStoryboard</returns>
         /// <summary>
-        /// Return the 3D scene&#39;s keyframed time span.
+        /// Return the 3D scene&#39;s node and timeline keyframed time span.
         /// </summary>
         /// <remarks>
-        /// Return the 3D scene&#39;s keyframed time span.
+        /// Return the 3D scene&#39;s node and timeline keyframed time span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dTimeRangeRequest"></param>
@@ -261,10 +201,10 @@ namespace tochiRes.osbTK.Api
         Scene3dTimeRangeResult TimeRange(Scene3dTimeRangeRequest scene3dTimeRangeRequest);
 
         /// <summary>
-        /// Return the 3D scene&#39;s keyframed time span.
+        /// Return the 3D scene&#39;s node and timeline keyframed time span.
         /// </summary>
         /// <remarks>
-        /// Return the 3D scene&#39;s keyframed time span.
+        /// Return the 3D scene&#39;s node and timeline keyframed time span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dTimeRangeRequest"></param>
@@ -278,50 +218,6 @@ namespace tochiRes.osbTK.Api
     public interface IScene3dAPIAsync : IApiAccessor
     {
         #region Asynchronous Operations
-        /// <summary>
-        /// Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-        /// </summary>
-        /// <remarks>
-        /// Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dActiveCameraRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ActiveItemResult</returns>
-        System.Threading.Tasks.Task<ActiveItemResult> ActiveCameraAsync(Scene3dActiveCameraRequest scene3dActiveCameraRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-        /// </summary>
-        /// <remarks>
-        /// Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dActiveCameraRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (ActiveItemResult)</returns>
-        /// <summary>
-        /// Add a 3D camera node to a scene and return the updated scene.
-        /// </summary>
-        /// <remarks>
-        /// Add a 3D camera node to a scene and return the updated scene.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dAddCameraRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Scene3d</returns>
-        System.Threading.Tasks.Task<Scene3d> AddCameraAsync(Scene3dAddCameraRequest scene3dAddCameraRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Add a 3D camera node to a scene and return the updated scene.
-        /// </summary>
-        /// <remarks>
-        /// Add a 3D camera node to a scene and return the updated scene.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dAddCameraRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Scene3d)</returns>
         /// <summary>
         /// Append a child node to a 3D scene and return the updated scene.
         /// </summary>
@@ -366,28 +262,6 @@ namespace tochiRes.osbTK.Api
         /// <param name="scene3dAddTimelineRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Scene3d)</returns>
-        /// <summary>
-        /// Create an empty 3D camera value of the requested kind.
-        /// </summary>
-        /// <remarks>
-        /// Create an empty 3D camera value of the requested kind.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Camera3d</returns>
-        System.Threading.Tasks.Task<Camera3d> CreateCameraAsync(Camera3dCreateRequest camera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
-
-        /// <summary>
-        /// Create an empty 3D camera value of the requested kind.
-        /// </summary>
-        /// <remarks>
-        /// Create an empty 3D camera value of the requested kind.
-        /// </remarks>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Camera3d)</returns>
         /// <summary>
         /// Create a 3D line node for a scene with optional thickness and bitmap size.
         /// </summary>
@@ -499,10 +373,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Node3d)</returns>
         /// <summary>
-        /// Bake a 3D scene into a storyboard model with resolved command spans.
+        /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
         /// </summary>
         /// <remarks>
-        /// Bake a 3D scene into a storyboard model with resolved command spans.
+        /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dGenerateRequest"></param>
@@ -511,20 +385,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<BakedStoryboard> GenerateAsync(Scene3dGenerateRequest scene3dGenerateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Bake a 3D scene into a storyboard model with resolved command spans.
+        /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
         /// </summary>
         /// <remarks>
-        /// Bake a 3D scene into a storyboard model with resolved command spans.
+        /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dGenerateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BakedStoryboard)</returns>
         /// <summary>
-        /// Return the 3D scene&#39;s keyframed time span.
+        /// Return the 3D scene&#39;s node and timeline keyframed time span.
         /// </summary>
         /// <remarks>
-        /// Return the 3D scene&#39;s keyframed time span.
+        /// Return the 3D scene&#39;s node and timeline keyframed time span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dTimeRangeRequest"></param>
@@ -533,10 +407,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Scene3dTimeRangeResult> TimeRangeAsync(Scene3dTimeRangeRequest scene3dTimeRangeRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Return the 3D scene&#39;s keyframed time span.
+        /// Return the 3D scene&#39;s node and timeline keyframed time span.
         /// </summary>
         /// <remarks>
-        /// Return the 3D scene&#39;s keyframed time span.
+        /// Return the 3D scene&#39;s node and timeline keyframed time span.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dTimeRangeRequest"></param>
@@ -753,240 +627,6 @@ namespace tochiRes.osbTK.Api
                 return _exceptionFactory;
             }
             set { _exceptionFactory = value; }
-        }
-
-        /// <summary>
-        /// Select a 3D scene&#39;s active camera: the active-command camera with the largest index. Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dActiveCameraRequest"></param>
-        /// <returns>ActiveItemResult</returns>
-        public ActiveItemResult ActiveCamera(Scene3dActiveCameraRequest scene3dActiveCameraRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<ActiveItemResult> localVarResponse = _ActiveCameraWithHttpInfo(scene3dActiveCameraRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Select a 3D scene&#39;s active camera: the active-command camera with the largest index. Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dActiveCameraRequest"></param>
-        /// <returns>ApiResponse of ActiveItemResult</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<ActiveItemResult> _ActiveCameraWithHttpInfo(Scene3dActiveCameraRequest scene3dActiveCameraRequest)
-        {
-            // verify the required parameter 'scene3dActiveCameraRequest' is set
-            if (scene3dActiveCameraRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene3dActiveCameraRequest' when calling Scene3dAPI->ActiveCamera");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = scene3dActiveCameraRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<ActiveItemResult>("/bridge/Scene3d.activeCamera", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("ActiveCamera", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Select a 3D scene&#39;s active camera: the active-command camera with the largest index. Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dActiveCameraRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ActiveItemResult</returns>
-        public async System.Threading.Tasks.Task<ActiveItemResult> ActiveCameraAsync(Scene3dActiveCameraRequest scene3dActiveCameraRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<ActiveItemResult> localVarResponse = await _ActiveCameraWithHttpInfoAsync(scene3dActiveCameraRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Select a 3D scene&#39;s active camera: the active-command camera with the largest index. Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dActiveCameraRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (ActiveItemResult)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<ActiveItemResult>> _ActiveCameraWithHttpInfoAsync(Scene3dActiveCameraRequest scene3dActiveCameraRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'scene3dActiveCameraRequest' is set
-            if (scene3dActiveCameraRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene3dActiveCameraRequest' when calling Scene3dAPI->ActiveCamera");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = scene3dActiveCameraRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<ActiveItemResult>("/bridge/Scene3d.activeCamera", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("ActiveCamera", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Add a 3D camera node to a scene and return the updated scene. Add a 3D camera node to a scene and return the updated scene.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dAddCameraRequest"></param>
-        /// <returns>Scene3d</returns>
-        public Scene3d AddCamera(Scene3dAddCameraRequest scene3dAddCameraRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Scene3d> localVarResponse = _AddCameraWithHttpInfo(scene3dAddCameraRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Add a 3D camera node to a scene and return the updated scene. Add a 3D camera node to a scene and return the updated scene.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dAddCameraRequest"></param>
-        /// <returns>ApiResponse of Scene3d</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Scene3d> _AddCameraWithHttpInfo(Scene3dAddCameraRequest scene3dAddCameraRequest)
-        {
-            // verify the required parameter 'scene3dAddCameraRequest' is set
-            if (scene3dAddCameraRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene3dAddCameraRequest' when calling Scene3dAPI->AddCamera");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = scene3dAddCameraRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<Scene3d>("/bridge/Scene3d.addCamera", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("AddCamera", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Add a 3D camera node to a scene and return the updated scene. Add a 3D camera node to a scene and return the updated scene.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dAddCameraRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Scene3d</returns>
-        public async System.Threading.Tasks.Task<Scene3d> AddCameraAsync(Scene3dAddCameraRequest scene3dAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Scene3d> localVarResponse = await _AddCameraWithHttpInfoAsync(scene3dAddCameraRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Add a 3D camera node to a scene and return the updated scene. Add a 3D camera node to a scene and return the updated scene.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="scene3dAddCameraRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Scene3d)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Scene3d>> _AddCameraWithHttpInfoAsync(Scene3dAddCameraRequest scene3dAddCameraRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'scene3dAddCameraRequest' is set
-            if (scene3dAddCameraRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'scene3dAddCameraRequest' when calling Scene3dAPI->AddCamera");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = scene3dAddCameraRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Scene3d>("/bridge/Scene3d.addCamera", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("AddCamera", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
         }
 
         /// <summary>
@@ -1217,123 +857,6 @@ namespace tochiRes.osbTK.Api
             if (this.ExceptionFactory != null)
             {
                 Exception _exception = this.ExceptionFactory("AddTimeline", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Create an empty 3D camera value of the requested kind. Create an empty 3D camera value of the requested kind.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
-        /// <returns>Camera3d</returns>
-        public Camera3d CreateCamera(Camera3dCreateRequest camera3dCreateRequest)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Camera3d> localVarResponse = _CreateCameraWithHttpInfo(camera3dCreateRequest);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Create an empty 3D camera value of the requested kind. Create an empty 3D camera value of the requested kind.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
-        /// <returns>ApiResponse of Camera3d</returns>
-        protected tochiRes.osbTK.Client.ApiResponse<Camera3d> _CreateCameraWithHttpInfo(Camera3dCreateRequest camera3dCreateRequest)
-        {
-            // verify the required parameter 'camera3dCreateRequest' is set
-            if (camera3dCreateRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dCreateRequest' when calling Scene3dAPI->CreateCamera");
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = camera3dCreateRequest;
-
-
-            // make the HTTP request
-            var localVarResponse = this.Client.Post<Camera3d>("/bridge/Scene3d.createCamera", localVarRequestOptions, this.Configuration);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("CreateCamera", localVarResponse);
-                if (_exception != null) throw _exception;
-            }
-
-            return localVarResponse;
-        }
-
-        /// <summary>
-        /// Create an empty 3D camera value of the requested kind. Create an empty 3D camera value of the requested kind.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of Camera3d</returns>
-        public async System.Threading.Tasks.Task<Camera3d> CreateCameraAsync(Camera3dCreateRequest camera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            tochiRes.osbTK.Client.ApiResponse<Camera3d> localVarResponse = await _CreateCameraWithHttpInfoAsync(camera3dCreateRequest, cancellationToken).ConfigureAwait(false);
-            return localVarResponse.Data;
-        }
-
-        /// <summary>
-        /// Create an empty 3D camera value of the requested kind. Create an empty 3D camera value of the requested kind.
-        /// </summary>
-        /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
-        /// <param name="camera3dCreateRequest"></param>
-        /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
-        /// <returns>Task of ApiResponse (Camera3d)</returns>
-        protected async System.Threading.Tasks.Task<tochiRes.osbTK.Client.ApiResponse<Camera3d>> _CreateCameraWithHttpInfoAsync(Camera3dCreateRequest camera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default)
-        {
-            // verify the required parameter 'camera3dCreateRequest' is set
-            if (camera3dCreateRequest == null)
-                throw new tochiRes.osbTK.Client.ApiException(400, "Missing required parameter 'camera3dCreateRequest' when calling Scene3dAPI->CreateCamera");
-
-
-            tochiRes.osbTK.Client.RequestOptions localVarRequestOptions = new tochiRes.osbTK.Client.RequestOptions();
-
-            string[] _contentTypes = new string[] {
-                "application/json"
-            };
-
-            // to determine the Accept header
-            string[] _accepts = new string[] {
-                "application/json"
-            };
-
-
-            var localVarContentType = tochiRes.osbTK.Client.ClientUtils.SelectHeaderContentType(_contentTypes);
-            if (localVarContentType != null) localVarRequestOptions.HeaderParameters.Add("Content-Type", localVarContentType);
-
-            var localVarAccept = tochiRes.osbTK.Client.ClientUtils.SelectHeaderAccept(_accepts);
-            if (localVarAccept != null) localVarRequestOptions.HeaderParameters.Add("Accept", localVarAccept);
-
-            localVarRequestOptions.Data = camera3dCreateRequest;
-
-
-            // make the HTTP request
-
-            var localVarResponse = await this.AsynchronousClient.PostAsync<Camera3d>("/bridge/Scene3d.createCamera", localVarRequestOptions, this.Configuration, cancellationToken).ConfigureAwait(false);
-
-            if (this.ExceptionFactory != null)
-            {
-                Exception _exception = this.ExceptionFactory("CreateCamera", localVarResponse);
                 if (_exception != null) throw _exception;
             }
 
@@ -1926,7 +1449,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Bake a 3D scene into a storyboard model with resolved command spans. Bake a 3D scene into a storyboard model with resolved command spans.
+        /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera. Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dGenerateRequest"></param>
@@ -1938,7 +1461,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Bake a 3D scene into a storyboard model with resolved command spans. Bake a 3D scene into a storyboard model with resolved command spans.
+        /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera. Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dGenerateRequest"></param>
@@ -1982,7 +1505,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Bake a 3D scene into a storyboard model with resolved command spans. Bake a 3D scene into a storyboard model with resolved command spans.
+        /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera. Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dGenerateRequest"></param>
@@ -1995,7 +1518,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Bake a 3D scene into a storyboard model with resolved command spans. Bake a 3D scene into a storyboard model with resolved command spans.
+        /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera. Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dGenerateRequest"></param>
@@ -2043,7 +1566,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Return the 3D scene&#39;s keyframed time span. Return the 3D scene&#39;s keyframed time span.
+        /// Return the 3D scene&#39;s node and timeline keyframed time span. Return the 3D scene&#39;s node and timeline keyframed time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dTimeRangeRequest"></param>
@@ -2055,7 +1578,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Return the 3D scene&#39;s keyframed time span. Return the 3D scene&#39;s keyframed time span.
+        /// Return the 3D scene&#39;s node and timeline keyframed time span. Return the 3D scene&#39;s node and timeline keyframed time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dTimeRangeRequest"></param>
@@ -2099,7 +1622,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Return the 3D scene&#39;s keyframed time span. Return the 3D scene&#39;s keyframed time span.
+        /// Return the 3D scene&#39;s node and timeline keyframed time span. Return the 3D scene&#39;s node and timeline keyframed time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dTimeRangeRequest"></param>
@@ -2112,7 +1635,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Return the 3D scene&#39;s keyframed time span. Return the 3D scene&#39;s keyframed time span.
+        /// Return the 3D scene&#39;s node and timeline keyframed time span. Return the 3D scene&#39;s node and timeline keyframed time span.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="scene3dTimeRangeRequest"></param>

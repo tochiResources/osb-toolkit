@@ -29,7 +29,7 @@ export class World {
   }
 
   /**
-   * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+   * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
    */
   static addCamera(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'World.addCamera' });
@@ -50,7 +50,7 @@ export class World {
   }
 
   /**
-   * Create an empty world value with its default 10x-50x scene-space configuration.
+   * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
    */
   static create(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'World.create' });
@@ -64,7 +64,7 @@ export class World {
   }
 
   /**
-   * Bake a world's active scenes and cameras through its world space into a storyboard model.
+   * Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
    */
   static generate(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'World.generate' });
@@ -78,14 +78,14 @@ export class World {
   }
 
   /**
-   * Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+   * Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
    */
   static space(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'World.space' });
   }
 
   /**
-   * Return the keyframed time span across a world's scenes, cameras and timelines.
+   * Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
    */
   static timeRange(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'World.timeRange' });

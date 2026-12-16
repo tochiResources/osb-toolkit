@@ -338,8 +338,6 @@
 - [SampleWriteOsbRequest](./SampleWriteOsbRequest.md)
 - [SamplesResult](./SamplesResult.md)
 - [ScalarResult](./ScalarResult.md)
-- [Scene2dActiveCameraRequest](./Scene2dActiveCameraRequest.md)
-- [Scene2dAddCameraRequest](./Scene2dAddCameraRequest.md)
 - [Scene2dAddChildRequest](./Scene2dAddChildRequest.md)
 - [Scene2dAddTimelineRequest](./Scene2dAddTimelineRequest.md)
 - [Scene2dCreateNodeRequest](./Scene2dCreateNodeRequest.md)
@@ -347,8 +345,6 @@
 - [Scene2dTimeRangeRequest](./Scene2dTimeRangeRequest.md)
 - [Scene2dTimeRangeResult](./Scene2dTimeRangeResult.md)
 - [Scene2d](./Scene2d.md)
-- [Scene3dActiveCameraRequest](./Scene3dActiveCameraRequest.md)
-- [Scene3dAddCameraRequest](./Scene3dAddCameraRequest.md)
 - [Scene3dAddChildRequest](./Scene3dAddChildRequest.md)
 - [Scene3dAddTimelineRequest](./Scene3dAddTimelineRequest.md)
 - [Scene3dGenerateRequest](./Scene3dGenerateRequest.md)
@@ -427,7 +423,6 @@
 - [TimelineClipItem](./TimelineClipItem.md)
 - [TimelineClipListResult](./TimelineClipListResult.md)
 - [TimelineClip](./TimelineClip.md)
-- [TimelineContextAddCameraRequest](./TimelineContextAddCameraRequest.md)
 - [TimelineContextAddSceneRequest](./TimelineContextAddSceneRequest.md)
 - [TimelineContextAssignDifficultyRequest](./TimelineContextAssignDifficultyRequest.md)
 - [TimelineContextAssignMapsetRequest](./TimelineContextAssignMapsetRequest.md)
@@ -505,7 +500,7 @@ directly (shown as `—`).
 | [`BeatmapValueRequest`](./BeatmapValueRequest.md) | `BeatmapValueOptions` | [`Beatmap`](../runtime/Beatmap.md) |
 | [`BooleanRequest`](./BooleanRequest.md) | `BooleanOptions` | [`Curve`](../core/Curve.md) |
 | [`Camera2dStateRequest`](./Camera2dStateRequest.md) | `Camera2dStateOptions` | [`Camera2d`](../runtime/Camera2d.md) |
-| [`Camera3dCreateRequest`](./Camera3dCreateRequest.md) | `Camera3dCreateOptions` | [`Camera3d`](../runtime/Camera3d.md), [`Scene3d`](../runtime/Scene3d.md) |
+| [`Camera3dCreateRequest`](./Camera3dCreateRequest.md) | `Camera3dCreateOptions` | [`Camera3d`](../runtime/Camera3d.md) |
 | [`Camera3dLinearizeZRequest`](./Camera3dLinearizeZRequest.md) | `Camera3dLinearizeZOptions` | [`Camera3d`](../runtime/Camera3d.md) |
 | [`Camera3dOpacityAtRequest`](./Camera3dOpacityAtRequest.md) | `Camera3dOpacityAtOptions` | [`Camera3d`](../runtime/Camera3d.md) |
 | [`Camera3dStateRequest`](./Camera3dStateRequest.md) | `Camera3dStateOptions` | [`Camera3d`](../runtime/Camera3d.md) |
@@ -680,15 +675,11 @@ directly (shown as `—`).
 | [`SampleExcludeRequest`](./SampleExcludeRequest.md) | `SampleExcludeOptions` | [`Sample`](../runtime/Sample.md) |
 | [`SampleHandleRequest`](./SampleHandleRequest.md) | — | [`Sample`](../runtime/Sample.md) |
 | [`SampleWriteOsbRequest`](./SampleWriteOsbRequest.md) | `SampleWriteOsbOptions` | [`Sample`](../runtime/Sample.md) |
-| [`Scene2dActiveCameraRequest`](./Scene2dActiveCameraRequest.md) | `Scene2dActiveCameraOptions` | [`Scene2d`](../runtime/Scene2d.md) |
-| [`Scene2dAddCameraRequest`](./Scene2dAddCameraRequest.md) | `Scene2dAddCameraOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dAddChildRequest`](./Scene2dAddChildRequest.md) | `Scene2dAddChildOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dAddTimelineRequest`](./Scene2dAddTimelineRequest.md) | `Scene2dAddTimelineOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dCreateNodeRequest`](./Scene2dCreateNodeRequest.md) | `Scene2dCreateNodeOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dGenerateRequest`](./Scene2dGenerateRequest.md) | `Scene2dGenerateOptions` | [`Scene2d`](../runtime/Scene2d.md) |
 | [`Scene2dTimeRangeRequest`](./Scene2dTimeRangeRequest.md) | `Scene2dTimeRangeOptions` | [`Scene2d`](../runtime/Scene2d.md) |
-| [`Scene3dActiveCameraRequest`](./Scene3dActiveCameraRequest.md) | `Scene3dActiveCameraOptions` | [`Scene3d`](../runtime/Scene3d.md) |
-| [`Scene3dAddCameraRequest`](./Scene3dAddCameraRequest.md) | `Scene3dAddCameraOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`Scene3dAddChildRequest`](./Scene3dAddChildRequest.md) | `Scene3dAddChildOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`Scene3dAddTimelineRequest`](./Scene3dAddTimelineRequest.md) | `Scene3dAddTimelineOptions` | [`Scene3d`](../runtime/Scene3d.md) |
 | [`Scene3dGenerateRequest`](./Scene3dGenerateRequest.md) | `Scene3dGenerateOptions` | [`Scene3d`](../runtime/Scene3d.md) |
@@ -718,7 +709,6 @@ directly (shown as `—`).
 | [`TimelineAllClipsRequest`](./TimelineAllClipsRequest.md) | `TimelineAllClipsOptions` | [`Timeline`](../core/Timeline.md) |
 | [`TimelineChildCountRequest`](./TimelineChildCountRequest.md) | `TimelineChildCountOptions` | [`Timeline`](../core/Timeline.md) |
 | [`TimelineClipCountRequest`](./TimelineClipCountRequest.md) | `TimelineClipCountOptions` | [`Timeline`](../core/Timeline.md) |
-| [`TimelineContextAddCameraRequest`](./TimelineContextAddCameraRequest.md) | `TimelineContextAddCameraOptions` | [`TimelineContext`](../runtime/TimelineContext.md) |
 | [`TimelineContextAddSceneRequest`](./TimelineContextAddSceneRequest.md) | `TimelineContextAddSceneOptions` | [`TimelineContext`](../runtime/TimelineContext.md) |
 | [`TimelineContextAssignDifficultyRequest`](./TimelineContextAssignDifficultyRequest.md) | `TimelineContextAssignDifficultyOptions` | [`TimelineContext`](../runtime/TimelineContext.md) |
 | [`TimelineContextAssignMapsetRequest`](./TimelineContextAssignMapsetRequest.md) | `TimelineContextAssignMapsetOptions` | [`TimelineContext`](../runtime/TimelineContext.md) |

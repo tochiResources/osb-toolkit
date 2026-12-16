@@ -1,8 +1,6 @@
 import type { Configuration } from '../../../runtime';
 import type { Layer } from '../../runtime/Layer';
 import type { Scene2dAPI } from '../../../api/Scene2dAPI';
-import type { ActiveItemResult } from '../../../models/ActiveItemResult';
-import type { Camera2d } from '../../../models/Camera2d';
 import type { Node2d } from '../../../models/Node2d';
 import type { OsbLayer } from '../../../models/OsbLayer';
 import type { OsbOrigin } from '../../../models/OsbOrigin';
@@ -10,8 +8,8 @@ import type { Scene2d as Scene2dModel } from '../../../models/Scene2d';
 import type { Scene2dTimeRangeResult } from '../../../models/Scene2dTimeRangeResult';
 import type { Storyboard } from '../../../models/Storyboard';
 import type { TimelineContext } from '../../../models/TimelineContext';
-import type { Line2dCreateOptions, Mesh2dCreateOptions, Scene2dActiveCameraOptions, Scene2dAddCameraOptions, Scene2dAddChildOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, Sprite2dCreateOptions, Triangle2dCreateOptions } from '../../options';
-import { isLine2dCreateOptions, isMesh2dCreateOptions, isScene2dActiveCameraOptions, isScene2dAddCameraOptions, isScene2dAddChildOptions, isScene2dAddTimelineOptions, isScene2dCreateNodeOptions, isScene2dGenerateOptions, isScene2dTimeRangeOptions, isSprite2dCreateOptions, isTriangle2dCreateOptions } from '../../options';
+import type { Line2dCreateOptions, Mesh2dCreateOptions, Scene2dAddChildOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, Sprite2dCreateOptions, Triangle2dCreateOptions } from '../../options';
+import { isLine2dCreateOptions, isMesh2dCreateOptions, isScene2dAddChildOptions, isScene2dAddTimelineOptions, isScene2dCreateNodeOptions, isScene2dGenerateOptions, isScene2dTimeRangeOptions, isSprite2dCreateOptions, isTriangle2dCreateOptions } from '../../options';
 
 /**
  * The stateless osbClient `Scene2d` base client.
@@ -25,76 +23,6 @@ export class Scene2d {
     /** The generated `Scene2d` API client bound to the stateless native bridge. */
     protected static get api(): Scene2dAPI {
         throw new Error('osbClient `Scene2d` must be bound to a stateless native bridge.');
-    }
-
-    /**
-     * Select a 2D scene's active camera: the active-command camera with the largest index.
-     *
-     * @param scene The scene to inspect.
-     *
-     * @returns The active 2D scene camera selection
-     */
-    static async activeCamera(scene: Scene2dModel): Promise<ActiveItemResult>;
-    /**
-     * Select a 2D scene's active camera: the active-command camera with the largest index.
-     *
-     * @param scene The scene to inspect.
-     * @param time The query time in milliseconds (any time when omitted).
-     *
-     * @returns The active 2D scene camera selection
-     */
-    static async activeCamera(scene: Scene2dModel, time: number | null): Promise<ActiveItemResult>;
-    /**
-     * Select a 2D scene's active camera: the active-command camera with the largest index.
-     *
-     * @param options Wire request for `Scene2d.activeCamera` with its payload fields.
-     *
-     * @returns The active 2D scene camera selection
-     */
-    static async activeCamera(options: Scene2dActiveCameraOptions): Promise<ActiveItemResult>;
-    /**
-     * Select a 2D scene's active camera: the active-command camera with the largest index.
-     *
-     * @param options Wire request for `Scene2d.activeCamera` with its payload fields.
-     *
-     * @returns The active 2D scene camera selection
-     */
-    static async activeCamera(optionsOrScene?: Scene2dActiveCameraOptions | Scene2dModel, time?: number | null): Promise<ActiveItemResult> {
-        const options: Scene2dActiveCameraOptions = isScene2dActiveCameraOptions(optionsOrScene)
-            ? optionsOrScene
-            : ({ scene: optionsOrScene, time: time } as Scene2dActiveCameraOptions);
-        return this.api.activeCamera(options);
-    }
-
-    /**
-     * Add a 2D camera node to a scene and return the updated scene.
-     *
-     * @param camera The camera to add.
-     * @param scene The scene to update.
-     *
-     * @returns The scene with the camera added
-     */
-    static async addCamera(camera: Camera2d, scene: Scene2dModel): Promise<Scene2dModel>;
-    /**
-     * Add a 2D camera node to a scene and return the updated scene.
-     *
-     * @param options Wire request for `Scene2d.addCamera` with its payload fields.
-     *
-     * @returns The scene with the camera added
-     */
-    static async addCamera(options: Scene2dAddCameraOptions): Promise<Scene2dModel>;
-    /**
-     * Add a 2D camera node to a scene and return the updated scene.
-     *
-     * @param options Wire request for `Scene2d.addCamera` with its payload fields.
-     *
-     * @returns The scene with the camera added
-     */
-    static async addCamera(optionsOrCamera?: Scene2dAddCameraOptions | Camera2d, scene?: Scene2dModel): Promise<Scene2dModel> {
-        const options: Scene2dAddCameraOptions = isScene2dAddCameraOptions(optionsOrCamera)
-            ? optionsOrCamera
-            : ({ camera: optionsOrCamera, scene: scene } as Scene2dAddCameraOptions);
-        return this.api.addCamera(options);
     }
 
     /**
@@ -157,15 +85,6 @@ export class Scene2d {
             ? optionsOrScene
             : ({ scene: optionsOrScene, timeline: timeline } as Scene2dAddTimelineOptions);
         return this.api.addTimeline(options);
-    }
-
-    /**
-     * Create an empty 2D camera value for a 2D scene.
-     *
-     * @returns A new 2D camera value
-     */
-    static async createCamera(): Promise<Camera2d> {
-        return this.api.createCamera();
     }
 
     /**

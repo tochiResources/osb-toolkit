@@ -25,6 +25,9 @@ from ..models.easing_segment import EasingSegment
 from ..models.export_settings import ExportSettings
 from ..models.glyph_atlas import GlyphAtlas
 from ..models.image_options import ImageOptions
+from ..models.keyframe1 import Keyframe1
+from ..models.keyframe3 import Keyframe3
+from ..models.keyframe4 import Keyframe4
 from ..models.loop_sample import LoopSample
 from ..models.mapset import Mapset
 from ..models.matrix4 import Matrix4
@@ -52,6 +55,7 @@ from ..models.storyboard_command_kind import StoryboardCommandKind
 from ..models.text_options import TextOptions
 from ..models.timeline_context import TimelineContext
 from ..models.timeline_tree import TimelineTree
+from ..models.transform_timeline3d import TransformTimeline3d
 from ..models.vector2 import Vector2
 from ..models.vector3 import Vector3
 from ..models.world import World
@@ -1993,22 +1997,6 @@ class SampleWriteOsbOptions:
     exportSettings: Optional[ExportSettings] = None
 
 @dataclass
-class Scene2dActiveCameraOptions:
-    """Wire request for `Scene2d.activeCamera` with its payload fields."""
-    # The scene to inspect.
-    scene: Scene2d
-    # The query time in milliseconds (any time when omitted).
-    time: Optional[float] = None
-
-@dataclass
-class Scene2dAddCameraOptions:
-    """Wire request for `Scene2d.addCamera` with its payload fields."""
-    # The camera to add.
-    camera: Camera2d
-    # The scene to update.
-    scene: Scene2d
-
-@dataclass
 class Scene2dAddChildOptions:
     """A `Scene2d.addChild` request: append a node to a scene's root."""
     # The node to append.
@@ -2043,22 +2031,6 @@ class Scene2dTimeRangeOptions:
     """A `Scene2d.timeRange` request: read a scene's keyframed span."""
     # The scene to inspect.
     scene: Scene2d
-
-@dataclass
-class Scene3dActiveCameraOptions:
-    """Wire request for `Scene3d.activeCamera` with its payload fields."""
-    # The scene to inspect.
-    scene: Scene3d
-    # The query time in milliseconds (any time when omitted).
-    time: Optional[float] = None
-
-@dataclass
-class Scene3dAddCameraOptions:
-    """Wire request for `Scene3d.addCamera` with its payload fields."""
-    # The camera to add.
-    camera: Camera3d
-    # The scene to update.
-    scene: Scene3d
 
 @dataclass
 class Scene3dAddChildOptions:
@@ -2361,14 +2333,6 @@ class TimelineClipCountOptions:
     timeline: TimelineTree
 
 @dataclass
-class TimelineContextAddCameraOptions:
-    """Wire request for `TimelineContext.addCamera` with its payload fields."""
-    # The camera to add.
-    camera: SceneCameraValue
-    # The timeline to update.
-    timeline: TimelineContext
-
-@dataclass
 class TimelineContextAddSceneOptions:
     """Wire request for `TimelineContext.addScene` with its payload fields."""
     # The scene to add.
@@ -2605,12 +2569,38 @@ class WorldAddTimelineOptions:
 @dataclass
 class WorldCreateOptions:
     """Wire request for `World.create` / `Generator.createWorld` with its payload fields."""
+    # Top-level nodes hosted by the world; they inherit the world node transform.
+    children: Optional[List[Node3d]] = None
+    # World-root tint keyframes applied to elements in the world.
+    color: Optional[List[Keyframe4]] = None
     # Optionally create an initial empty scene of this dimension in the world.
     kind: Optional[DimensionKind] = None
     # An optional label for the world.
     name: Optional[str] = None
+    # World-root opacity keyframes applied to elements in the world.
+    opacity: Optional[List[Keyframe1]] = None
+    # World-root pivot keyframes applied to elements in the world.
+    pivot: Optional[List[Keyframe3]] = None
+    # World-root position keyframes applied to elements in the world.
+    position: Optional[List[Keyframe3]] = None
+    # World-root Euler rotation keyframes in radians applied to elements in the world.
+    rotation: Optional[List[Keyframe3]] = None
+    # World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+    rotationQuaternion: Optional[List[Keyframe4]] = None
+    # World-root X-axis rotation keyframes applied to elements in the world.
+    rotationX: Optional[List[Keyframe1]] = None
+    # World-root Y-axis rotation keyframes applied to elements in the world.
+    rotationY: Optional[List[Keyframe1]] = None
+    # World-root Z-axis rotation keyframes applied to elements in the world.
+    rotationZ: Optional[List[Keyframe1]] = None
+    # World-root scale keyframes applied to elements in the world.
+    scale: Optional[List[Keyframe3]] = None
     # The world space configuration.
     space: Optional[WorldSpace] = None
+    # The world node's per-field transform timeline applied to elements in the world.
+    timeline: Optional[TransformTimeline3d] = None
+    # World-root depth-offset keyframes applied to elements in the world.
+    zDepth: Optional[List[Keyframe1]] = None
 
 @dataclass
 class WorldDistanceOptions:

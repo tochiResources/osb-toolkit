@@ -2401,8 +2401,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Create an empty 2D camera value for use in a scene.
-     * Create an empty 2D camera value for use in a scene.
+     * Create an empty 2D camera value for use in a world.
+     * Create an empty 2D camera value for use in a world.
      * @param generatorCamera2dCreateRequest  (required)
      * @return Camera2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2419,8 +2419,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Create an empty 2D camera value for use in a scene.
-     * Create an empty 2D camera value for use in a scene.
+     * Create an empty 2D camera value for use in a world.
+     * Create an empty 2D camera value for use in a world.
      * @param generatorCamera2dCreateRequest  (required)
      * @return ApiResponse&lt;Camera2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2438,8 +2438,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Create an empty 2D camera value for use in a scene. (asynchronously)
-     * Create an empty 2D camera value for use in a scene.
+     * Create an empty 2D camera value for use in a world. (asynchronously)
+     * Create an empty 2D camera value for use in a world.
      * @param generatorCamera2dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -2528,8 +2528,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Create an empty 3D camera value for use in a scene.
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
+     * Create an empty 3D camera value for use in a world.
      * @param generatorCamera3dCreateRequest  (required)
      * @return Camera3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2546,8 +2546,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Create an empty 3D camera value for use in a scene.
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
+     * Create an empty 3D camera value for use in a world.
      * @param generatorCamera3dCreateRequest  (required)
      * @return ApiResponse&lt;Camera3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -2565,8 +2565,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Create an empty 3D camera value for use in a scene. (asynchronously)
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world. (asynchronously)
+     * Create an empty 3D camera value for use in a world.
      * @param generatorCamera3dCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4042,8 +4042,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Find a generator or scene camera by index or name.
-     * Find a generator or scene camera by index or name.
+     * Find a generator or world camera by index or name.
+     * Find a generator or world camera by index or name.
      * @param generatorObjectRequest  (required)
      * @return SceneCameraValue
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4060,8 +4060,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Find a generator or scene camera by index or name.
-     * Find a generator or scene camera by index or name.
+     * Find a generator or world camera by index or name.
+     * Find a generator or world camera by index or name.
      * @param generatorObjectRequest  (required)
      * @return ApiResponse&lt;SceneCameraValue&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4079,8 +4079,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Find a generator or scene camera by index or name. (asynchronously)
-     * Find a generator or scene camera by index or name.
+     * Find a generator or world camera by index or name. (asynchronously)
+     * Find a generator or world camera by index or name.
      * @param generatorObjectRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4169,8 +4169,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Find a 2D generator or scene camera by index or name.
-     * Find a 2D generator or scene camera by index or name.
+     * Find a 2D generator or world camera by index or name.
+     * Find a 2D generator or world camera by index or name.
      * @param generatorObjectRequest  (required)
      * @return Camera2d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4187,8 +4187,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Find a 2D generator or scene camera by index or name.
-     * Find a 2D generator or scene camera by index or name.
+     * Find a 2D generator or world camera by index or name.
+     * Find a 2D generator or world camera by index or name.
      * @param generatorObjectRequest  (required)
      * @return ApiResponse&lt;Camera2d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4206,8 +4206,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Find a 2D generator or scene camera by index or name. (asynchronously)
-     * Find a 2D generator or scene camera by index or name.
+     * Find a 2D generator or world camera by index or name. (asynchronously)
+     * Find a 2D generator or world camera by index or name.
      * @param generatorObjectRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -4296,8 +4296,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Find a 3D generator or scene camera by index or name.
-     * Find a 3D generator or scene camera by index or name.
+     * Find a 3D generator or world camera by index or name.
+     * Find a 3D generator or world camera by index or name.
      * @param generatorObjectRequest  (required)
      * @return Camera3d
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4314,8 +4314,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Find a 3D generator or scene camera by index or name.
-     * Find a 3D generator or scene camera by index or name.
+     * Find a 3D generator or world camera by index or name.
+     * Find a 3D generator or world camera by index or name.
      * @param generatorObjectRequest  (required)
      * @return ApiResponse&lt;Camera3d&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -4333,8 +4333,8 @@ public class GeneratorAPI {
     }
 
     /**
-     * Find a 3D generator or scene camera by index or name. (asynchronously)
-     * Find a 3D generator or scene camera by index or name.
+     * Find a 3D generator or world camera by index or name. (asynchronously)
+     * Find a 3D generator or world camera by index or name.
      * @param generatorObjectRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

@@ -23,6 +23,7 @@ from osbtk.models.camera3d_kind import Camera3dKind
 from osbtk.models.keyframe1 import Keyframe1
 from osbtk.models.keyframe3 import Keyframe3
 from osbtk.models.keyframe4 import Keyframe4
+from osbtk.models.node3d import Node3d
 from osbtk.models.transform_timeline3d import TransformTimeline3d
 from typing import Optional, Set
 from typing_extensions import Self
@@ -278,7 +279,4 @@ class Camera3d(BaseModel):
         })
         return _obj
 
-from osbtk.models.node3d import Node3d
-# TODO: Rewrite to not use raise_errors
-Camera3d.model_rebuild(raise_errors=False)
 

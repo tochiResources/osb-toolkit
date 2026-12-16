@@ -279,7 +279,8 @@ pub struct Camera2d {
     pub children: Vec<Node2d>,
 }
 
-/// A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
+/// A plain 2D scene: a node tree, timelines and a time range. Cameras belong to
+/// worlds, never scenes.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2d {
@@ -293,13 +294,6 @@ pub struct Scene2d {
     /// The root node.
     #[serde(default)]
     pub root: Node2d,
-    /// The legacy/single camera (used when `cameras` is empty).
-    #[serde(default)]
-    pub camera: Option<Camera2d>,
-    /// The scene's cameras, ordered by insertion. The active camera is the one
-    /// with active commands and the largest index.
-    #[serde(default)]
-    pub cameras: Vec<Camera2d>,
     /// Timelines hosted by this scene (the only valid hosts are worlds, scenes
     /// and timelines).
     #[serde(default)]

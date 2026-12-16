@@ -25,7 +25,6 @@ import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.Mapset;
 import moe.tochi.osbtk.model.Scene;
-import moe.tochi.osbtk.model.SceneCameraValue;
 import org.openapitools.jackson.nullable.JsonNullable;
 
 import com.google.gson.Gson;
@@ -53,7 +52,7 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A timeline context: a timeline hosted by a world or scene that can contain cameras and scenes and owns switchable mapsets/difficulties for generator context queries.
+ * A timeline context: a timeline hosted by a world or scene that can contain scenes and owns switchable mapsets/difficulties for generator context queries.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class TimelineContext {
@@ -66,11 +65,6 @@ public class TimelineContext {
   @SerializedName(SERIALIZED_NAME_ACTIVE_MAPSET)
   @javax.annotation.Nullable
   private String activeMapset;
-
-  public static final String SERIALIZED_NAME_CAMERAS = "cameras";
-  @SerializedName(SERIALIZED_NAME_CAMERAS)
-  @javax.annotation.Nullable
-  private List<SceneCameraValue> cameras = new ArrayList<>();
 
   public static final String SERIALIZED_NAME_END_TIME = "endTime";
   @SerializedName(SERIALIZED_NAME_END_TIME)
@@ -140,33 +134,6 @@ public class TimelineContext {
 
   public void setActiveMapset(@javax.annotation.Nullable String activeMapset) {
     this.activeMapset = activeMapset;
-  }
-
-
-  public TimelineContext cameras(@javax.annotation.Nullable List<SceneCameraValue> cameras) {
-    this.cameras = cameras;
-    return this;
-  }
-
-  public TimelineContext addCamerasItem(SceneCameraValue camerasItem) {
-    if (this.cameras == null) {
-      this.cameras = new ArrayList<>();
-    }
-    this.cameras.add(camerasItem);
-    return this;
-  }
-
-  /**
-   * Cameras hosted by the timeline.
-   * @return cameras
-   */
-  @javax.annotation.Nullable
-  public List<SceneCameraValue> getCameras() {
-    return cameras;
-  }
-
-  public void setCameras(@javax.annotation.Nullable List<SceneCameraValue> cameras) {
-    this.cameras = cameras;
   }
 
 
@@ -312,7 +279,6 @@ public class TimelineContext {
     TimelineContext timelineContext = (TimelineContext) o;
     return Objects.equals(this.activeDifficulty, timelineContext.activeDifficulty) &&
         Objects.equals(this.activeMapset, timelineContext.activeMapset) &&
-        Objects.equals(this.cameras, timelineContext.cameras) &&
         Objects.equals(this.endTime, timelineContext.endTime) &&
         Objects.equals(this.index, timelineContext.index) &&
         Objects.equals(this.mapsets, timelineContext.mapsets) &&
@@ -327,7 +293,7 @@ public class TimelineContext {
 
   @Override
   public int hashCode() {
-    return Objects.hash(activeDifficulty, activeMapset, cameras, endTime, index, mapsets, name, scenes, startTime);
+    return Objects.hash(activeDifficulty, activeMapset, endTime, index, mapsets, name, scenes, startTime);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -343,7 +309,6 @@ public class TimelineContext {
     sb.append("class TimelineContext {\n");
     sb.append("    activeDifficulty: ").append(toIndentedString(activeDifficulty)).append("\n");
     sb.append("    activeMapset: ").append(toIndentedString(activeMapset)).append("\n");
-    sb.append("    cameras: ").append(toIndentedString(cameras)).append("\n");
     sb.append("    endTime: ").append(toIndentedString(endTime)).append("\n");
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    mapsets: ").append(toIndentedString(mapsets)).append("\n");
@@ -368,7 +333,7 @@ public class TimelineContext {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("activeDifficulty", "activeMapset", "cameras", "endTime", "index", "mapsets", "name", "scenes", "startTime"));
+    openapiFields = new HashSet<String>(Arrays.asList("activeDifficulty", "activeMapset", "endTime", "index", "mapsets", "name", "scenes", "startTime"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -400,20 +365,6 @@ public class TimelineContext {
       }
       if ((jsonObj.get("activeMapset") != null && !jsonObj.get("activeMapset").isJsonNull()) && !jsonObj.get("activeMapset").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `activeMapset` to be a primitive type in the JSON string but got `%s`", jsonObj.get("activeMapset").toString()));
-      }
-      if (jsonObj.get("cameras") != null && !jsonObj.get("cameras").isJsonNull()) {
-        JsonArray jsonArraycameras = jsonObj.getAsJsonArray("cameras");
-        if (jsonArraycameras != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("cameras").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cameras` to be an array in the JSON string but got `%s`", jsonObj.get("cameras").toString()));
-          }
-
-          // validate the optional field `cameras` (array)
-          for (int i = 0; i < jsonArraycameras.size(); i++) {
-            SceneCameraValue.validateJsonElement(jsonArraycameras.get(i));
-          };
-        }
       }
       if (jsonObj.get("mapsets") != null && !jsonObj.get("mapsets").isJsonNull()) {
         JsonArray jsonArraymapsets = jsonObj.getAsJsonArray("mapsets");

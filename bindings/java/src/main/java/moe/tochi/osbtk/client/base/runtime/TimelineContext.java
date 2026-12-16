@@ -9,8 +9,6 @@ import moe.tochi.osbtk.model.Beatmap;
 import moe.tochi.osbtk.model.Mapset;
 import moe.tochi.osbtk.model.OptionalBeatmapResult;
 import moe.tochi.osbtk.model.Scene;
-import moe.tochi.osbtk.model.SceneCameraValue;
-import moe.tochi.osbtk.model.TimelineContextAddCameraRequest;
 import moe.tochi.osbtk.model.TimelineContextAddSceneRequest;
 import moe.tochi.osbtk.model.TimelineContextAssignDifficultyRequest;
 import moe.tochi.osbtk.model.TimelineContextAssignMapsetRequest;
@@ -20,7 +18,6 @@ import moe.tochi.osbtk.model.TimelineContextRequest;
 import moe.tochi.osbtk.model.TimelineContextSelectDifficultyRequest;
 import moe.tochi.osbtk.model.TimelineContextSelectMapsetRequest;
 import moe.tochi.osbtk.model.TimelineContextTimeRequest;
-import moe.tochi.osbtk.client.TimelineContextAddCameraOptions;
 import moe.tochi.osbtk.client.TimelineContextAddSceneOptions;
 import moe.tochi.osbtk.client.TimelineContextAssignDifficultyOptions;
 import moe.tochi.osbtk.client.TimelineContextAssignMapsetOptions;
@@ -73,31 +70,6 @@ public class TimelineContext {
      */
     public static moe.tochi.osbtk.model.OptionalBeatmapResult activeBeatmap(TimelineContextOptions options) throws ApiException {
         return api().activeBeatmap(new TimelineContextRequest()
-            .timeline(options.timeline));
-    }
-
-    /**
-     * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-     *
-     * @param camera The camera to add.
-     * @param timeline The timeline to update.
-     *
-     * @return The timeline with the camera added
-     */
-    public static moe.tochi.osbtk.model.TimelineContext addCamera(SceneCameraValue camera, moe.tochi.osbtk.model.TimelineContext timeline) throws ApiException {
-        return addCamera(TimelineContextAddCameraOptions.builder().camera(camera).timeline(timeline).build());
-    }
-
-    /**
-     * Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-     *
-     * @param options Wire request for `TimelineContext.addCamera` with its payload fields.
-     *
-     * @return The timeline with the camera added
-     */
-    public static moe.tochi.osbtk.model.TimelineContext addCamera(TimelineContextAddCameraOptions options) throws ApiException {
-        return api().addCamera(new TimelineContextAddCameraRequest()
-            .camera(options.camera)
             .timeline(options.timeline));
     }
 
@@ -256,7 +228,7 @@ public class TimelineContext {
     }
 
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
      * @return The new timeline context
      */
@@ -265,7 +237,7 @@ public class TimelineContext {
     }
 
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
      * @param endTime The timeline's end time in milliseconds.
      *
@@ -276,7 +248,7 @@ public class TimelineContext {
     }
 
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
      * @param endTime The timeline's end time in milliseconds.
      * @param index The timeline's selection index.
@@ -288,7 +260,7 @@ public class TimelineContext {
     }
 
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
      * @param endTime The timeline's end time in milliseconds.
      * @param index The timeline's selection index.
@@ -301,7 +273,7 @@ public class TimelineContext {
     }
 
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
      * @param endTime The timeline's end time in milliseconds.
      * @param index The timeline's selection index.
@@ -315,7 +287,7 @@ public class TimelineContext {
     }
 
     /**
-     * Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+     * Create an empty timeline context that can host scenes, mapsets and difficulties.
      *
      * @param options Wire request for `TimelineContext.create` with its payload fields.
      *

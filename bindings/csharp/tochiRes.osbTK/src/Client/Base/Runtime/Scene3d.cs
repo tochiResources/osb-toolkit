@@ -21,46 +21,6 @@ public class Scene3d
         new Scene3dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 
     /// <summary>
-    /// Select a 3D scene's active camera: the active-command camera with the largest index.
-    /// </summary>
-    /// <param name="Scene">The scene to inspect.</param>
-    /// <returns>The active 3D scene camera selection</returns>
-    public static Model.ActiveItemResult ActiveCamera(Model.Scene3d Scene) =>
-        ActiveCamera(new Scene3dActiveCameraOptions { Scene = Scene });
-
-    /// <summary>
-    /// Select a 3D scene's active camera: the active-command camera with the largest index.
-    /// </summary>
-    /// <param name="Scene">The scene to inspect.</param>
-    /// <param name="Time">The query time in milliseconds (any time when omitted).</param>
-    /// <returns>The active 3D scene camera selection</returns>
-    public static Model.ActiveItemResult ActiveCamera(Model.Scene3d Scene, double? Time) =>
-        ActiveCamera(new Scene3dActiveCameraOptions { Scene = Scene, Time = Time });
-
-    /// <summary>
-    /// Select a 3D scene's active camera: the active-command camera with the largest index.
-    /// </summary>
-    /// <param name="options">Wire request for `Scene3d.activeCamera` with its payload fields.</param>
-    /// <returns>The active 3D scene camera selection</returns>
-    public static Model.ActiveItemResult ActiveCamera(Scene3dActiveCameraOptions options) => Api.ActiveCamera(new Model.Scene3dActiveCameraRequest(options.Scene, options.Time));
-
-    /// <summary>
-    /// Add a 3D camera node to a scene and return the updated scene.
-    /// </summary>
-    /// <param name="Camera">The camera to add.</param>
-    /// <param name="Scene">The scene to update.</param>
-    /// <returns>The scene with the camera added</returns>
-    public static Model.Scene3d AddCamera(Model.Camera3d Camera, Model.Scene3d Scene) =>
-        AddCamera(new Scene3dAddCameraOptions { Camera = Camera, Scene = Scene });
-
-    /// <summary>
-    /// Add a 3D camera node to a scene and return the updated scene.
-    /// </summary>
-    /// <param name="options">Wire request for `Scene3d.addCamera` with its payload fields.</param>
-    /// <returns>The scene with the camera added</returns>
-    public static Model.Scene3d AddCamera(Scene3dAddCameraOptions options) => Api.AddCamera(new Model.Scene3dAddCameraRequest(options.Camera, options.Scene));
-
-    /// <summary>
     /// Append a child node to a 3D scene and return the updated scene.
     /// </summary>
     /// <param name="Child">The node to append.</param>
@@ -91,28 +51,6 @@ public class Scene3d
     /// <param name="options">Wire request for `Scene3d.addTimeline` with its payload fields.</param>
     /// <returns>The scene with the timeline added</returns>
     public static Model.Scene3d AddTimeline(Scene3dAddTimelineOptions options) => Api.AddTimeline(new Model.Scene3dAddTimelineRequest(options.Scene, options.Timeline));
-
-    /// <summary>
-    /// Create an empty 3D camera value of the requested kind.
-    /// </summary>
-    /// <returns>A new 3D camera value</returns>
-    public static Model.Camera3d CreateCamera() =>
-        CreateCamera(new Camera3dCreateOptions {  });
-
-    /// <summary>
-    /// Create an empty 3D camera value of the requested kind.
-    /// </summary>
-    /// <param name="Kind">The camera projection (default perspective).</param>
-    /// <returns>A new 3D camera value</returns>
-    public static Model.Camera3d CreateCamera(Model.Camera3dKind? Kind) =>
-        CreateCamera(new Camera3dCreateOptions { Kind = Kind });
-
-    /// <summary>
-    /// Create an empty 3D camera value of the requested kind.
-    /// </summary>
-    /// <param name="options">Create an empty 3D camera value of the requested kind.</param>
-    /// <returns>A new 3D camera value</returns>
-    public static Model.Camera3d CreateCamera(Camera3dCreateOptions options) => Api.CreateCamera(new Model.Camera3dCreateRequest(options.Kind));
 
     /// <summary>
     /// Create a 3D line node for a scene with optional thickness and bitmap size.
@@ -303,7 +241,7 @@ public class Scene3d
     public static Model.Node3d CreateTriangle(Triangle3dCreateOptions options) => Api.CreateTriangle(new Model.Triangle3dCreateRequest(options.BitmapSize, options.Name, options.Origin, options.TexturePath));
 
     /// <summary>
-    /// Bake a 3D scene into a storyboard model with resolved command spans.
+    /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
     /// </summary>
     /// <param name="Input">The 3D scene.</param>
     /// <returns>Baked command spans</returns>
@@ -311,14 +249,14 @@ public class Scene3d
         Generate(new Scene3dGenerateOptions { Input = Input });
 
     /// <summary>
-    /// Bake a 3D scene into a storyboard model with resolved command spans.
+    /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
     /// </summary>
     /// <param name="options">A `Scene3d.generate` request: a plain 3D scene.</param>
     /// <returns>Baked command spans</returns>
     public static Model.BakedStoryboard Generate(Scene3dGenerateOptions options) => Api.Generate(new Model.Scene3dGenerateRequest(options.Input));
 
     /// <summary>
-    /// Return the 3D scene's keyframed time span.
+    /// Return the 3D scene's node and timeline keyframed time span.
     /// </summary>
     /// <param name="Scene">The scene to inspect.</param>
     /// <returns>The scene's keyframed span</returns>
@@ -326,7 +264,7 @@ public class Scene3d
         TimeRange(new Scene3dTimeRangeOptions { Scene = Scene });
 
     /// <summary>
-    /// Return the 3D scene's keyframed time span.
+    /// Return the 3D scene's node and timeline keyframed time span.
     /// </summary>
     /// <param name="options">A `Scene3d.timeRange` request: read a scene's keyframed span.</param>
     /// <returns>The scene's keyframed span</returns>

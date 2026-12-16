@@ -52,7 +52,7 @@ live in [`shared/Examples.java`](./shared/Examples.java).
 | [`Procedural.java`](./libraries/Procedural.java)   | Procedural library: generating projected sprite cells from a source bitmap.              |
 | [`Text.java`](./libraries/Text.java)               | Text library: laying out glyphs into a layout and a 3D plane.                            |
 | [`Scene2d.java`](./libraries/Scene2d.java)         | 2D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
-| [`Scene3d.java`](./libraries/Scene3d.java)         | 3D scene value library: nodes, sprites, lines, triangles, meshes, cameras and baking.    |
+| [`Scene3d.java`](./libraries/Scene3d.java)         | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 
 The TypeScript `libraries/io` example has no Java counterpart because the Java
 SDK does not expose an IO client.

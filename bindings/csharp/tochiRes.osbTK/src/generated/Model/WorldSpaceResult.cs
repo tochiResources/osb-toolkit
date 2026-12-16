@@ -45,10 +45,10 @@ namespace tochiRes.osbTK.Model
         /// <param name="dofFocus">Default depth-of-field focus distance. (required).</param>
         /// <param name="dofMaxBlur">Default depth-of-field maximum blur. (required).</param>
         /// <param name="dofRange">Default depth-of-field range. (required).</param>
-        /// <param name="farClip">Default camera far clip plane. (required).</param>
+        /// <param name="farClip">Resolved far clip plane; always covers every hosted camera&#39;s far clip range. (required).</param>
         /// <param name="lodDistances">LOD distance thresholds in world units. (required).</param>
         /// <param name="lodLevels">Number of LOD levels (&#x60;lodDistances&#x60; length plus the closest level). (required).</param>
-        /// <param name="nearClip">Default camera near clip plane. (required).</param>
+        /// <param name="nearClip">Resolved near clip plane; always covers every hosted camera&#39;s near clip range. (required).</param>
         /// <param name="scale">The uniform world/scene scale factor. (required).</param>
         /// <param name="sceneSize">The reference scene extent &#x60;[x, y, z]&#x60; in scene units. (required).</param>
         /// <param name="size">The world extent &#x60;[x, y, z]&#x60; in world units. (required).</param>
@@ -103,9 +103,9 @@ namespace tochiRes.osbTK.Model
         public double DofRange { get; set; }
 
         /// <summary>
-        /// Default camera far clip plane.
+        /// Resolved far clip plane; always covers every hosted camera&#39;s far clip range.
         /// </summary>
-        /// <value>Default camera far clip plane.</value>
+        /// <value>Resolved far clip plane; always covers every hosted camera&#39;s far clip range.</value>
         [DataMember(Name = "farClip", IsRequired = true, EmitDefaultValue = true)]
         public double FarClip { get; set; }
 
@@ -124,9 +124,9 @@ namespace tochiRes.osbTK.Model
         public int LodLevels { get; set; }
 
         /// <summary>
-        /// Default camera near clip plane.
+        /// Resolved near clip plane; always covers every hosted camera&#39;s near clip range.
         /// </summary>
-        /// <value>Default camera near clip plane.</value>
+        /// <value>Resolved near clip plane; always covers every hosted camera&#39;s near clip range.</value>
         [DataMember(Name = "nearClip", IsRequired = true, EmitDefaultValue = true)]
         public double NearClip { get; set; }
 

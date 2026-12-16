@@ -8,43 +8,6 @@ unwrapped into ordinary values.
 
 ## Methods
 
-### `activeCamera`
-
-Select a 3D scene's active camera: the active-command camera with the largest index.
-
-```ts
-static activeCamera(scene: Scene3d): ActiveItemResult
-static activeCamera(scene: Scene3d, time: number | null): ActiveItemResult
-static activeCamera(options: Scene3dActiveCameraOptions): ActiveItemResult
-```
-
-**Options — `Scene3dActiveCameraOptions`**
-
-Wire request for `Scene3d.activeCamera` with its payload fields.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `scene` | `Scene3d` | yes | The scene to inspect. |
-| `time` | `number | null` | no | The query time in milliseconds (any time when omitted). |
-
-### `addCamera`
-
-Add a 3D camera node to a scene and return the updated scene.
-
-```ts
-static addCamera(camera: Camera3d, scene: Scene3d): Scene3dModel
-static addCamera(options: Scene3dAddCameraOptions): Scene3dModel
-```
-
-**Options — `Scene3dAddCameraOptions`**
-
-Wire request for `Scene3d.addCamera` with its payload fields.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `camera` | `Camera3d` | yes | The camera to add. |
-| `scene` | `Scene3d` | yes | The scene to update. |
-
 ### `addChild`
 
 Append a child node to a 3D scene and return the updated scene.
@@ -80,24 +43,6 @@ Wire request for `Scene3d.addTimeline` with its payload fields.
 | --- | --- | --- | --- |
 | `scene` | `Scene3d` | yes | The scene to update. |
 | `timeline` | `TimelineContext` | yes | The timeline to add. |
-
-### `createCamera`
-
-Create an empty 3D camera value of the requested kind.
-
-```ts
-static createCamera(): Camera3d
-static createCamera(kind: Camera3dKind | null): Camera3d
-static createCamera(options: Camera3dCreateOptions): Camera3d
-```
-
-**Options — `Camera3dCreateOptions`**
-
-Create an empty 3D camera value of the requested kind.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `kind` | `Camera3dKind | null` | no | The camera projection (default perspective). |
 
 ### `createLine`
 
@@ -208,7 +153,7 @@ Create a 3D triangle node with optional texture, origin and bitmap size.
 
 ### `generate`
 
-Bake a 3D scene into a storyboard model with resolved command spans.
+Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
 
 ```ts
 static generate(input: Scene3d): BakedStoryboard
@@ -225,7 +170,7 @@ A `Scene3d.generate` request: a plain 3D scene.
 
 ### `timeRange`
 
-Return the 3D scene's keyframed time span.
+Return the 3D scene's node and timeline keyframed time span.
 
 ```ts
 static timeRange(scene: Scene3d): Scene3dTimeRangeResult

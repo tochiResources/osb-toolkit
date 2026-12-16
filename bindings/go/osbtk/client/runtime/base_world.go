@@ -57,7 +57,7 @@ func (c worldBase) ActiveTimeline(ctx context.Context, options osbClient.WorldTi
 	return c.api().ActiveTimeline(ctx).WorldTimeRequest(*body).Execute()
 }
 
-// AddCamera: Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+// AddCamera: Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
 //
 // ctx: The request context.
 // options: Wire request for `World.addCamera` with its payload fields.
@@ -90,7 +90,7 @@ func (c worldBase) AddTimeline(ctx context.Context, options osbClient.WorldAddTi
 	return c.api().AddTimeline(ctx).WorldAddTimelineRequest(*body).Execute()
 }
 
-// Create: Create an empty world value with its default 10x-50x scene-space configuration.
+// Create: Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 //
 // ctx: The request context.
 // options: Wire request for `World.create` / `Generator.createWorld` with its payload fields.
@@ -98,14 +98,53 @@ func (c worldBase) AddTimeline(ctx context.Context, options osbClient.WorldAddTi
 // returns: The new world value
 func (c worldBase) Create(ctx context.Context, options osbClient.WorldCreateOptions) (*osbtk.World, *http.Response, error) {
 	body := osbtk.NewWorldCreateRequest()
+	if options.Children != nil {
+		body.SetChildren(options.Children)
+	}
+	if options.Color != nil {
+		body.SetColor(options.Color)
+	}
 	if options.Kind != nil {
 		body.SetKind(*options.Kind)
 	}
 	if options.Name != nil {
 		body.SetName(*options.Name)
 	}
+	if options.Opacity != nil {
+		body.SetOpacity(options.Opacity)
+	}
+	if options.Pivot != nil {
+		body.SetPivot(options.Pivot)
+	}
+	if options.Position != nil {
+		body.SetPosition(options.Position)
+	}
+	if options.Rotation != nil {
+		body.SetRotation(options.Rotation)
+	}
+	if options.RotationQuaternion != nil {
+		body.SetRotationQuaternion(options.RotationQuaternion)
+	}
+	if options.RotationX != nil {
+		body.SetRotationX(options.RotationX)
+	}
+	if options.RotationY != nil {
+		body.SetRotationY(options.RotationY)
+	}
+	if options.RotationZ != nil {
+		body.SetRotationZ(options.RotationZ)
+	}
+	if options.Scale != nil {
+		body.SetScale(options.Scale)
+	}
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
+	}
+	if options.Timeline != nil {
+		body.SetTimeline(*options.Timeline)
+	}
+	if options.ZDepth != nil {
+		body.SetZDepth(options.ZDepth)
 	}
 	return c.api().Create(ctx).WorldCreateRequest(*body).Execute()
 }
@@ -121,7 +160,7 @@ func (c worldBase) DofAt(ctx context.Context, options osbClient.WorldDistanceOpt
 	return c.api().DofAt(ctx).WorldDistanceRequest(*body).Execute()
 }
 
-// Generate: Bake a world's active scenes and cameras through its world space into a storyboard model.
+// Generate: Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 //
 // ctx: The request context.
 // options: Wire request for `World.generate` with its payload fields.
@@ -146,7 +185,7 @@ func (c worldBase) LodAt(ctx context.Context, options osbClient.WorldDistanceOpt
 	return c.api().LodAt(ctx).WorldDistanceRequest(*body).Execute()
 }
 
-// Space: Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+// Space: Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
 //
 // ctx: The request context.
 // options: A world inspection request.
@@ -157,7 +196,7 @@ func (c worldBase) Space(ctx context.Context, options osbClient.WorldOptions) (*
 	return c.api().Space(ctx).WorldRequest(*body).Execute()
 }
 
-// TimeRange: Return the keyframed time span across a world's scenes, cameras and timelines.
+// TimeRange: Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
 //
 // ctx: The request context.
 // options: A world inspection request.

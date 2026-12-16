@@ -15,31 +15,6 @@ func (c scene2dBase) api() *osbtk.Scene2dService {
 	return osbtk.StatelessAPI().Scene2dAPI
 }
 
-// ActiveCamera: Select a 2D scene's active camera: the active-command camera with the largest index.
-//
-// ctx: The request context.
-// options: Wire request for `Scene2d.activeCamera` with its payload fields.
-//
-// returns: The active 2D scene camera selection
-func (c scene2dBase) ActiveCamera(ctx context.Context, options osbClient.Scene2dActiveCameraOptions) (*osbtk.ActiveItemResult, *http.Response, error) {
-	body := osbtk.NewScene2dActiveCameraRequest(options.Scene)
-	if options.Time != nil {
-		body.SetTime(*options.Time)
-	}
-	return c.api().ActiveCamera(ctx).Scene2dActiveCameraRequest(*body).Execute()
-}
-
-// AddCamera: Add a 2D camera node to a scene and return the updated scene.
-//
-// ctx: The request context.
-// options: Wire request for `Scene2d.addCamera` with its payload fields.
-//
-// returns: The scene with the camera added
-func (c scene2dBase) AddCamera(ctx context.Context, options osbClient.Scene2dAddCameraOptions) (*osbtk.Scene2d, *http.Response, error) {
-	body := osbtk.NewScene2dAddCameraRequest(options.Camera, options.Scene)
-	return c.api().AddCamera(ctx).Scene2dAddCameraRequest(*body).Execute()
-}
-
 // AddChild: Append a child node to a 2D scene and return the updated scene.
 //
 // ctx: The request context.
@@ -60,15 +35,6 @@ func (c scene2dBase) AddChild(ctx context.Context, options osbClient.Scene2dAddC
 func (c scene2dBase) AddTimeline(ctx context.Context, options osbClient.Scene2dAddTimelineOptions) (*osbtk.Scene2d, *http.Response, error) {
 	body := osbtk.NewScene2dAddTimelineRequest(options.Scene, options.Timeline)
 	return c.api().AddTimeline(ctx).Scene2dAddTimelineRequest(*body).Execute()
-}
-
-// CreateCamera: Create an empty 2D camera value for a 2D scene.
-//
-// ctx: The request context.
-//
-// returns: A new 2D camera value
-func (c scene2dBase) CreateCamera(ctx context.Context) (*osbtk.Camera2d, *http.Response, error) {
-	return c.api().CreateCamera(ctx).Execute()
 }
 
 // CreateLine: Create a 2D line node value referencing a line texture.

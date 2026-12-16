@@ -237,13 +237,9 @@ func TestDiagnostics(t *testing.T) {
 }
 
 func TestScene3dGenerate(t *testing.T) {
-	five := 5.0
 	sprite := "sb/dot.png"
 	scene := Scene3d{
 		Nodes: []Node3d{{Sprite: &sprite}},
-		Camera: &Camera3d{
-			Position: []Keyframe3{{Time: 0, Value: []float64{0, 0, five}}},
-		},
 	}
 	client, err := Client()
 	if err != nil {

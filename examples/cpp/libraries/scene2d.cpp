@@ -20,11 +20,6 @@ int main() {
                 sprite_options.texture_path = "sb/dot.png";
                 sprite_options.origin = osbtk::sdk::OsbOrigin::Centre;
                 const osbtk::sdk::Json sprite = osbtk::osb_client::Scene2d::create_sprite(sprite_options);
-                // `Scene2d.createCamera` has no options; the raw request avoids the
-                // generated wrapper passing an empty object body.
-                const osbtk::sdk::Json camera =
-                    examples::raw_call(lib, "Scene2d.createCamera", "{}");
-
                 osbtk::osb_client::Line2dCreateOptions line_options;
                 line_options.texture_path = "sb/line.png";
                 line_options.origin = osbtk::sdk::OsbOrigin::CentreLeft;
@@ -61,7 +56,6 @@ int main() {
                 range_options.scene_json = examples::json_text(with_line);
                 const osbtk::sdk::Json range = osbtk::osb_client::Scene2d::time_range(range_options);
 
-                examples::print_field("camera", camera.is_object());
                 examples::print_field("triangle", triangle.find("triangle") != nullptr);
                 examples::print_field("mesh", mesh.find("mesh") != nullptr);
                 examples::print_field("layers", static_cast<int>(baked.at("layers").array().size()));

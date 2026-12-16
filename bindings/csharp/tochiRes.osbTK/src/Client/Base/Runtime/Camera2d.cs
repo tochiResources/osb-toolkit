@@ -21,7 +21,7 @@ public class Camera2d
         new Camera2dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 
     /// <summary>
-    /// Create an empty 2D camera value to keyframe in a scene.
+    /// Create an empty 2D camera value to add to a world.
     /// </summary>
     /// <returns>A new 2D camera value</returns>
     public static Model.Camera2d Create() => Api.Create();

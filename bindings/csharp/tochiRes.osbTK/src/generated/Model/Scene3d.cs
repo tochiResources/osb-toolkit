@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A plain 3D scene: nodes, ordered cameras, timelines and bake options.
+    /// A plain 3D scene: nodes, timelines and bake options. Cameras and their clip planes belong to worlds, never scenes.
     /// </summary>
     [DataContract(Name = "Scene3d")]
     public partial class Scene3d : IValidatableObject
@@ -42,14 +42,12 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Scene3d" /> class.
         /// </summary>
-        /// <param name="camera">The legacy/single camera (used when &#x60;cameras&#x60; is empty)..</param>
-        /// <param name="cameras">The scene&#39;s cameras, ordered by insertion. The active camera is the one with active commands and the largest index..</param>
         /// <param name="index">The scene&#39;s selection index. The active scene is the active scene with the largest index (the list position is used when omitted)..</param>
         /// <param name="name">A label for debugging..</param>
         /// <param name="nodes">The root nodes. (required).</param>
         /// <param name="options">The bake options..</param>
         /// <param name="timelines">Timelines hosted by this scene..</param>
-        public Scene3d(Camera3d camera = default, List<Camera3d> cameras = default, long? index = default, string name = default, List<Node3d> nodes = default, BakeOptions options = default, List<TimelineContext> timelines = default)
+        public Scene3d(long? index = default, string name = default, List<Node3d> nodes = default, BakeOptions options = default, List<TimelineContext> timelines = default)
         {
             // to ensure "nodes" is required (not null)
             if (nodes == null)
@@ -57,8 +55,6 @@ namespace tochiRes.osbTK.Model
                 throw new ArgumentNullException("nodes is a required property for Scene3d and cannot be null");
             }
             this.Nodes = nodes;
-            this.Camera = camera;
-            this.Cameras = cameras;
             this.Index = index;
             this.Name = name;
             this.Options = options;
@@ -73,20 +69,6 @@ namespace tochiRes.osbTK.Model
         {
             this.Nodes = Nodes;
         }
-
-        /// <summary>
-        /// The legacy/single camera (used when &#x60;cameras&#x60; is empty).
-        /// </summary>
-        /// <value>The legacy/single camera (used when &#x60;cameras&#x60; is empty).</value>
-        [DataMember(Name = "camera", EmitDefaultValue = false)]
-        public Camera3d Camera { get; set; }
-
-        /// <summary>
-        /// The scene&#39;s cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
-        /// </summary>
-        /// <value>The scene&#39;s cameras, ordered by insertion. The active camera is the one with active commands and the largest index.</value>
-        [DataMember(Name = "cameras", EmitDefaultValue = false)]
-        public List<Camera3d> Cameras { get; set; }
 
         /// <summary>
         /// The scene&#39;s selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
@@ -131,8 +113,6 @@ namespace tochiRes.osbTK.Model
         {
             StringBuilder sb = new StringBuilder();
             sb.Append("class Scene3d {\n");
-            sb.Append("  Camera: ").Append(Camera).Append("\n");
-            sb.Append("  Cameras: ").Append(Cameras).Append("\n");
             sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  Nodes: ").Append(Nodes).Append("\n");

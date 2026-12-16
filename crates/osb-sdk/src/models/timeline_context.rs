@@ -11,7 +11,7 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// TimelineContext : A timeline context: a timeline hosted by a world or scene that can contain cameras and scenes and owns switchable mapsets/difficulties for generator context queries.
+/// TimelineContext : A timeline context: a timeline hosted by a world or scene that can contain scenes and owns switchable mapsets/difficulties for generator context queries.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct TimelineContext {
     /// The selected difficulty name (`.osu` `version`) in the active mapset.
@@ -30,9 +30,6 @@ pub struct TimelineContext {
         skip_serializing_if = "Option::is_none"
     )]
     pub active_mapset: Option<Option<String>>,
-    /// Cameras hosted by the timeline.
-    #[serde(rename = "cameras", skip_serializing_if = "Option::is_none")]
-    pub cameras: Option<Vec<models::SceneCameraValue>>,
     /// The timeline's end time in milliseconds.
     #[serde(
         rename = "endTime",
@@ -74,12 +71,11 @@ pub struct TimelineContext {
 }
 
 impl TimelineContext {
-    /// A timeline context: a timeline hosted by a world or scene that can contain cameras and scenes and owns switchable mapsets/difficulties for generator context queries.
+    /// A timeline context: a timeline hosted by a world or scene that can contain scenes and owns switchable mapsets/difficulties for generator context queries.
     pub fn new() -> TimelineContext {
         TimelineContext {
             active_difficulty: None,
             active_mapset: None,
-            cameras: None,
             end_time: None,
             index: None,
             mapsets: None,

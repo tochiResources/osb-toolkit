@@ -1,11 +1,13 @@
 //! World, scene container, timeline-context and camera-selection wire models.
 //!
 //! A storyboard has **one** world and any number of scenes. The world owns the
-//! initial world space (10x-50x a scene), which drives depth-of-field, LOD
-//! thresholds and default camera ranges; scenes are authored in scene space and
-//! hosted by the world or by a timeline. Cameras extend nodes and may only be
-//! added to worlds, scenes and timelines; scenes may only be added to worlds
-//! and timelines; timelines may only be added to worlds and scenes.
+//! initial world space (default 20x, configurable 10x-50x a scene), which drives
+//! depth-of-field, LOD thresholds and default camera ranges; scenes are authored
+//! in scene space and hosted by the world or by a timeline. Worlds host cameras:
+//! cameras extend nodes and belong only to worlds. Scenes may only be added to
+//! worlds and timelines; timelines may only be added to worlds and scenes. The
+//! world root also inherits node transform fields so it can transform the
+//! elements it hosts without transforming world space itself.
 
 use serde::{Deserialize, Serialize};
 use utoipa::ToSchema;
@@ -13,22 +15,29 @@ use utoipa::ToSchema;
 use crate::mapset::Beatmap;
 use crate::math::Vector3;
 use crate::scene_ops::{DimensionKind, Scene, SceneCameraValue};
-use crate::storyboarding3d::BakeOptions;
+use crate::storyboarding3d::{
+    BakeOptions, Keyframe1, Keyframe3, Keyframe4, Node3d, TransformTimeline3d,
+};
 
 /// Configuration for the world's initial space.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct WorldSpace {
-    /// The uniform world/scene scale factor (default `20`, expected `10..=50`).
+    /// The uniform world/scene scale factor (default `20`; clamped to `10..=50`).
     #[serde(default)]
     pub scale: Option<f64>,
-    /// An explicit world extent `[x, y, z]`; overrides `scale` when present.
+    /// An explicit world extent `[x, y, z]`; overrides `scale` when present and has no
+    /// upper bound (the derived default scale is the only clamped value).
     #[serde(default)]
     pub size: Option<Vector3>,
-    /// Default camera near clip plane in world units.
+    /// Default camera near clip plane in world units. A resolved world space always
+    /// covers every hosted camera's near clip range, so it is never narrower than a
+    /// camera's near clip.
     #[serde(default)]
     pub near_clip: Option<f64>,
-    /// Default camera far clip plane in world units.
+    /// Default camera far clip plane in world units. A resolved world space always
+    /// covers every hosted camera's far clip range, so it is never narrower than a
+    /// camera's far clip.
     #[serde(default)]
     pub far_clip: Option<f64>,
     /// Default depth-of-field focus distance in world units.
@@ -55,9 +64,9 @@ pub struct WorldSpaceResult {
     pub scene_size: Vector3,
     /// The uniform world/scene scale factor.
     pub scale: f64,
-    /// Default camera near clip plane.
+    /// Resolved near clip plane; always covers every hosted camera's near clip range.
     pub near_clip: f64,
-    /// Default camera far clip plane.
+    /// Resolved far clip plane; always covers every hosted camera's far clip range.
     pub far_clip: f64,
     /// Default depth-of-field focus distance.
     pub dof_focus: f64,
@@ -110,8 +119,7 @@ pub struct Mapset {
 }
 
 /// A timeline context: a timeline hosted by a world or scene that can contain
-/// cameras and scenes and owns switchable mapsets/difficulties for generator
-/// context queries.
+/// scenes and owns switchable mapsets/difficulties for generator context queries.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineContext {
@@ -127,9 +135,6 @@ pub struct TimelineContext {
     /// The timeline's end time in milliseconds.
     #[serde(default)]
     pub end_time: Option<f64>,
-    /// Cameras hosted by the timeline.
-    #[serde(default)]
-    pub cameras: Vec<SceneCameraValue>,
     /// Scenes hosted by the timeline.
     #[serde(default)]
     #[schema(no_recursion)]
@@ -146,7 +151,8 @@ pub struct TimelineContext {
 }
 
 /// A world container: the single root space hosting scenes, cameras and
-/// timelines.
+/// timelines. It inherits node transform fields so it can transform the elements
+/// in the world; those fields never transform world space or the world's bounds.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct World {
@@ -171,6 +177,46 @@ pub struct World {
     /// The world's end time in milliseconds.
     #[serde(default)]
     pub end_time: Option<f64>,
+    /// World-root position keyframes applied to elements in the world.
+    #[serde(default)]
+    pub position: Vec<Keyframe3>,
+    /// World-root scale keyframes applied to elements in the world.
+    #[serde(default)]
+    pub scale: Vec<Keyframe3>,
+    /// World-root Euler rotation keyframes in radians applied to elements in the world.
+    #[serde(default)]
+    pub rotation: Vec<Keyframe3>,
+    /// World-root X-axis rotation keyframes applied to elements in the world.
+    #[serde(default)]
+    pub rotation_x: Vec<Keyframe1>,
+    /// World-root Y-axis rotation keyframes applied to elements in the world.
+    #[serde(default)]
+    pub rotation_y: Vec<Keyframe1>,
+    /// World-root Z-axis rotation keyframes applied to elements in the world.
+    #[serde(default)]
+    pub rotation_z: Vec<Keyframe1>,
+    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+    #[serde(default)]
+    pub rotation_quaternion: Vec<Keyframe4>,
+    /// World-root pivot keyframes applied to elements in the world.
+    #[serde(default)]
+    pub pivot: Vec<Keyframe3>,
+    /// World-root depth-offset keyframes applied to elements in the world.
+    #[serde(default)]
+    pub z_depth: Vec<Keyframe1>,
+    /// World-root tint keyframes applied to elements in the world.
+    #[serde(default)]
+    pub color: Vec<Keyframe4>,
+    /// World-root opacity keyframes applied to elements in the world.
+    #[serde(default)]
+    pub opacity: Vec<Keyframe1>,
+    /// The world node's per-field transform timeline applied to elements in the world.
+    #[serde(default)]
+    pub timeline: Option<TransformTimeline3d>,
+    /// Top-level nodes hosted by the world; they inherit the world node transform.
+    #[serde(default)]
+    #[schema(no_recursion)]
+    pub children: Vec<Node3d>,
 }
 
 /// The active item and selection metadata for cameras, scenes or timelines.
@@ -264,6 +310,45 @@ pub struct WorldCreateRequest {
     /// Optionally create an initial empty scene of this dimension in the world.
     #[serde(default)]
     pub kind: Option<DimensionKind>,
+    /// World-root position keyframes applied to elements in the world.
+    #[serde(default)]
+    pub position: Vec<Keyframe3>,
+    /// World-root scale keyframes applied to elements in the world.
+    #[serde(default)]
+    pub scale: Vec<Keyframe3>,
+    /// World-root Euler rotation keyframes in radians applied to elements in the world.
+    #[serde(default)]
+    pub rotation: Vec<Keyframe3>,
+    /// World-root X-axis rotation keyframes applied to elements in the world.
+    #[serde(default)]
+    pub rotation_x: Vec<Keyframe1>,
+    /// World-root Y-axis rotation keyframes applied to elements in the world.
+    #[serde(default)]
+    pub rotation_y: Vec<Keyframe1>,
+    /// World-root Z-axis rotation keyframes applied to elements in the world.
+    #[serde(default)]
+    pub rotation_z: Vec<Keyframe1>,
+    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+    #[serde(default)]
+    pub rotation_quaternion: Vec<Keyframe4>,
+    /// World-root pivot keyframes applied to elements in the world.
+    #[serde(default)]
+    pub pivot: Vec<Keyframe3>,
+    /// World-root depth-offset keyframes applied to elements in the world.
+    #[serde(default)]
+    pub z_depth: Vec<Keyframe1>,
+    /// World-root tint keyframes applied to elements in the world.
+    #[serde(default)]
+    pub color: Vec<Keyframe4>,
+    /// World-root opacity keyframes applied to elements in the world.
+    #[serde(default)]
+    pub opacity: Vec<Keyframe1>,
+    /// The world node's per-field transform timeline applied to elements in the world.
+    #[serde(default)]
+    pub timeline: Option<TransformTimeline3d>,
+    /// Top-level nodes hosted by the world; they inherit the world node transform.
+    #[serde(default)]
+    pub children: Vec<Node3d>,
 }
 
 /// Wire request for `World.addScene` with its payload fields.
@@ -331,15 +416,6 @@ pub struct WorldGenerateRequest {
     pub options: BakeOptions,
 }
 
-/// Wire request for `Scene2d.addCamera` with its payload fields.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
-pub struct Scene2dAddCameraRequest {
-    /// The scene to update.
-    pub scene: crate::storyboarding2d::Scene2d,
-    /// The camera to add.
-    pub camera: crate::storyboarding2d::Camera2d,
-}
-
 /// Wire request for `Scene2d.addTimeline` with its payload fields.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Scene2dAddTimelineRequest {
@@ -349,26 +425,6 @@ pub struct Scene2dAddTimelineRequest {
     pub timeline: TimelineContext,
 }
 
-/// Wire request for `Scene2d.activeCamera` with its payload fields.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene2dActiveCameraRequest {
-    /// The scene to inspect.
-    pub scene: crate::storyboarding2d::Scene2d,
-    /// The query time in milliseconds (any time when omitted).
-    #[serde(default)]
-    pub time: Option<f64>,
-}
-
-/// Wire request for `Scene3d.addCamera` with its payload fields.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
-pub struct Scene3dAddCameraRequest {
-    /// The scene to update.
-    pub scene: crate::storyboarding3d::Scene3d,
-    /// The camera to add.
-    pub camera: crate::storyboarding3d::Camera3d,
-}
-
 /// Wire request for `Scene3d.addTimeline` with its payload fields.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Scene3dAddTimelineRequest {
@@ -376,17 +432,6 @@ pub struct Scene3dAddTimelineRequest {
     pub scene: crate::storyboarding3d::Scene3d,
     /// The timeline to add.
     pub timeline: TimelineContext,
-}
-
-/// Wire request for `Scene3d.activeCamera` with its payload fields.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene3dActiveCameraRequest {
-    /// The scene to inspect.
-    pub scene: crate::storyboarding3d::Scene3d,
-    /// The query time in milliseconds (any time when omitted).
-    #[serde(default)]
-    pub time: Option<f64>,
 }
 
 /// Wire request for `TimelineContext.create` with its payload fields.
@@ -412,15 +457,6 @@ pub struct TimelineContextCreateRequest {
 pub struct TimelineContextRequest {
     /// The timeline to inspect.
     pub timeline: TimelineContext,
-}
-
-/// Wire request for `TimelineContext.addCamera` with its payload fields.
-#[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
-pub struct TimelineContextAddCameraRequest {
-    /// The timeline to update.
-    pub timeline: TimelineContext,
-    /// The camera to add.
-    pub camera: SceneCameraValue,
 }
 
 /// Wire request for `TimelineContext.addScene` with its payload fields.

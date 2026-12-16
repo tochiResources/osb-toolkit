@@ -20,8 +20,15 @@ import com.google.gson.annotations.SerializedName;
 import com.google.gson.stream.JsonReader;
 import com.google.gson.stream.JsonWriter;
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.Arrays;
+import java.util.List;
 import moe.tochi.osbtk.model.DimensionKind;
+import moe.tochi.osbtk.model.Keyframe1;
+import moe.tochi.osbtk.model.Keyframe3;
+import moe.tochi.osbtk.model.Keyframe4;
+import moe.tochi.osbtk.model.Node3d;
+import moe.tochi.osbtk.model.TransformTimeline3d;
 import moe.tochi.osbtk.model.WorldSpace;
 import org.openapitools.jackson.nullable.JsonNullable;
 
@@ -54,6 +61,16 @@ import moe.tochi.osbtk.JSON;
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class WorldCreateRequest {
+  public static final String SERIALIZED_NAME_CHILDREN = "children";
+  @SerializedName(SERIALIZED_NAME_CHILDREN)
+  @javax.annotation.Nullable
+  private List<Node3d> children = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_COLOR = "color";
+  @SerializedName(SERIALIZED_NAME_COLOR)
+  @javax.annotation.Nullable
+  private List<Keyframe4> color = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_KIND = "kind";
   @SerializedName(SERIALIZED_NAME_KIND)
   @javax.annotation.Nullable
@@ -64,13 +81,122 @@ public class WorldCreateRequest {
   @javax.annotation.Nullable
   private String name;
 
+  public static final String SERIALIZED_NAME_OPACITY = "opacity";
+  @SerializedName(SERIALIZED_NAME_OPACITY)
+  @javax.annotation.Nullable
+  private List<Keyframe1> opacity = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_PIVOT = "pivot";
+  @SerializedName(SERIALIZED_NAME_PIVOT)
+  @javax.annotation.Nullable
+  private List<Keyframe3> pivot = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_POSITION = "position";
+  @SerializedName(SERIALIZED_NAME_POSITION)
+  @javax.annotation.Nullable
+  private List<Keyframe3> position = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_ROTATION = "rotation";
+  @SerializedName(SERIALIZED_NAME_ROTATION)
+  @javax.annotation.Nullable
+  private List<Keyframe3> rotation = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_ROTATION_QUATERNION = "rotationQuaternion";
+  @SerializedName(SERIALIZED_NAME_ROTATION_QUATERNION)
+  @javax.annotation.Nullable
+  private List<Keyframe4> rotationQuaternion = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_ROTATION_X = "rotationX";
+  @SerializedName(SERIALIZED_NAME_ROTATION_X)
+  @javax.annotation.Nullable
+  private List<Keyframe1> rotationX = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_ROTATION_Y = "rotationY";
+  @SerializedName(SERIALIZED_NAME_ROTATION_Y)
+  @javax.annotation.Nullable
+  private List<Keyframe1> rotationY = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_ROTATION_Z = "rotationZ";
+  @SerializedName(SERIALIZED_NAME_ROTATION_Z)
+  @javax.annotation.Nullable
+  private List<Keyframe1> rotationZ = new ArrayList<>();
+
+  public static final String SERIALIZED_NAME_SCALE = "scale";
+  @SerializedName(SERIALIZED_NAME_SCALE)
+  @javax.annotation.Nullable
+  private List<Keyframe3> scale = new ArrayList<>();
+
   public static final String SERIALIZED_NAME_SPACE = "space";
   @SerializedName(SERIALIZED_NAME_SPACE)
   @javax.annotation.Nullable
   private WorldSpace space;
 
+  public static final String SERIALIZED_NAME_TIMELINE = "timeline";
+  @SerializedName(SERIALIZED_NAME_TIMELINE)
+  @javax.annotation.Nullable
+  private TransformTimeline3d timeline;
+
+  public static final String SERIALIZED_NAME_Z_DEPTH = "zDepth";
+  @SerializedName(SERIALIZED_NAME_Z_DEPTH)
+  @javax.annotation.Nullable
+  private List<Keyframe1> zDepth = new ArrayList<>();
+
   public WorldCreateRequest() {
   }
+
+  public WorldCreateRequest children(@javax.annotation.Nullable List<Node3d> children) {
+    this.children = children;
+    return this;
+  }
+
+  public WorldCreateRequest addChildrenItem(Node3d childrenItem) {
+    if (this.children == null) {
+      this.children = new ArrayList<>();
+    }
+    this.children.add(childrenItem);
+    return this;
+  }
+
+  /**
+   * Top-level nodes hosted by the world; they inherit the world node transform.
+   * @return children
+   */
+  @javax.annotation.Nullable
+  public List<Node3d> getChildren() {
+    return children;
+  }
+
+  public void setChildren(@javax.annotation.Nullable List<Node3d> children) {
+    this.children = children;
+  }
+
+
+  public WorldCreateRequest color(@javax.annotation.Nullable List<Keyframe4> color) {
+    this.color = color;
+    return this;
+  }
+
+  public WorldCreateRequest addColorItem(Keyframe4 colorItem) {
+    if (this.color == null) {
+      this.color = new ArrayList<>();
+    }
+    this.color.add(colorItem);
+    return this;
+  }
+
+  /**
+   * World-root tint keyframes applied to elements in the world.
+   * @return color
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe4> getColor() {
+    return color;
+  }
+
+  public void setColor(@javax.annotation.Nullable List<Keyframe4> color) {
+    this.color = color;
+  }
+
 
   public WorldCreateRequest kind(@javax.annotation.Nullable DimensionKind kind) {
     this.kind = kind;
@@ -110,6 +236,249 @@ public class WorldCreateRequest {
   }
 
 
+  public WorldCreateRequest opacity(@javax.annotation.Nullable List<Keyframe1> opacity) {
+    this.opacity = opacity;
+    return this;
+  }
+
+  public WorldCreateRequest addOpacityItem(Keyframe1 opacityItem) {
+    if (this.opacity == null) {
+      this.opacity = new ArrayList<>();
+    }
+    this.opacity.add(opacityItem);
+    return this;
+  }
+
+  /**
+   * World-root opacity keyframes applied to elements in the world.
+   * @return opacity
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getOpacity() {
+    return opacity;
+  }
+
+  public void setOpacity(@javax.annotation.Nullable List<Keyframe1> opacity) {
+    this.opacity = opacity;
+  }
+
+
+  public WorldCreateRequest pivot(@javax.annotation.Nullable List<Keyframe3> pivot) {
+    this.pivot = pivot;
+    return this;
+  }
+
+  public WorldCreateRequest addPivotItem(Keyframe3 pivotItem) {
+    if (this.pivot == null) {
+      this.pivot = new ArrayList<>();
+    }
+    this.pivot.add(pivotItem);
+    return this;
+  }
+
+  /**
+   * World-root pivot keyframes applied to elements in the world.
+   * @return pivot
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe3> getPivot() {
+    return pivot;
+  }
+
+  public void setPivot(@javax.annotation.Nullable List<Keyframe3> pivot) {
+    this.pivot = pivot;
+  }
+
+
+  public WorldCreateRequest position(@javax.annotation.Nullable List<Keyframe3> position) {
+    this.position = position;
+    return this;
+  }
+
+  public WorldCreateRequest addPositionItem(Keyframe3 positionItem) {
+    if (this.position == null) {
+      this.position = new ArrayList<>();
+    }
+    this.position.add(positionItem);
+    return this;
+  }
+
+  /**
+   * World-root position keyframes applied to elements in the world.
+   * @return position
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe3> getPosition() {
+    return position;
+  }
+
+  public void setPosition(@javax.annotation.Nullable List<Keyframe3> position) {
+    this.position = position;
+  }
+
+
+  public WorldCreateRequest rotation(@javax.annotation.Nullable List<Keyframe3> rotation) {
+    this.rotation = rotation;
+    return this;
+  }
+
+  public WorldCreateRequest addRotationItem(Keyframe3 rotationItem) {
+    if (this.rotation == null) {
+      this.rotation = new ArrayList<>();
+    }
+    this.rotation.add(rotationItem);
+    return this;
+  }
+
+  /**
+   * World-root Euler rotation keyframes in radians applied to elements in the world.
+   * @return rotation
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe3> getRotation() {
+    return rotation;
+  }
+
+  public void setRotation(@javax.annotation.Nullable List<Keyframe3> rotation) {
+    this.rotation = rotation;
+  }
+
+
+  public WorldCreateRequest rotationQuaternion(@javax.annotation.Nullable List<Keyframe4> rotationQuaternion) {
+    this.rotationQuaternion = rotationQuaternion;
+    return this;
+  }
+
+  public WorldCreateRequest addRotationQuaternionItem(Keyframe4 rotationQuaternionItem) {
+    if (this.rotationQuaternion == null) {
+      this.rotationQuaternion = new ArrayList<>();
+    }
+    this.rotationQuaternion.add(rotationQuaternionItem);
+    return this;
+  }
+
+  /**
+   * World-root quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; applied to elements in the world.
+   * @return rotationQuaternion
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe4> getRotationQuaternion() {
+    return rotationQuaternion;
+  }
+
+  public void setRotationQuaternion(@javax.annotation.Nullable List<Keyframe4> rotationQuaternion) {
+    this.rotationQuaternion = rotationQuaternion;
+  }
+
+
+  public WorldCreateRequest rotationX(@javax.annotation.Nullable List<Keyframe1> rotationX) {
+    this.rotationX = rotationX;
+    return this;
+  }
+
+  public WorldCreateRequest addRotationXItem(Keyframe1 rotationXItem) {
+    if (this.rotationX == null) {
+      this.rotationX = new ArrayList<>();
+    }
+    this.rotationX.add(rotationXItem);
+    return this;
+  }
+
+  /**
+   * World-root X-axis rotation keyframes applied to elements in the world.
+   * @return rotationX
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getRotationX() {
+    return rotationX;
+  }
+
+  public void setRotationX(@javax.annotation.Nullable List<Keyframe1> rotationX) {
+    this.rotationX = rotationX;
+  }
+
+
+  public WorldCreateRequest rotationY(@javax.annotation.Nullable List<Keyframe1> rotationY) {
+    this.rotationY = rotationY;
+    return this;
+  }
+
+  public WorldCreateRequest addRotationYItem(Keyframe1 rotationYItem) {
+    if (this.rotationY == null) {
+      this.rotationY = new ArrayList<>();
+    }
+    this.rotationY.add(rotationYItem);
+    return this;
+  }
+
+  /**
+   * World-root Y-axis rotation keyframes applied to elements in the world.
+   * @return rotationY
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getRotationY() {
+    return rotationY;
+  }
+
+  public void setRotationY(@javax.annotation.Nullable List<Keyframe1> rotationY) {
+    this.rotationY = rotationY;
+  }
+
+
+  public WorldCreateRequest rotationZ(@javax.annotation.Nullable List<Keyframe1> rotationZ) {
+    this.rotationZ = rotationZ;
+    return this;
+  }
+
+  public WorldCreateRequest addRotationZItem(Keyframe1 rotationZItem) {
+    if (this.rotationZ == null) {
+      this.rotationZ = new ArrayList<>();
+    }
+    this.rotationZ.add(rotationZItem);
+    return this;
+  }
+
+  /**
+   * World-root Z-axis rotation keyframes applied to elements in the world.
+   * @return rotationZ
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getRotationZ() {
+    return rotationZ;
+  }
+
+  public void setRotationZ(@javax.annotation.Nullable List<Keyframe1> rotationZ) {
+    this.rotationZ = rotationZ;
+  }
+
+
+  public WorldCreateRequest scale(@javax.annotation.Nullable List<Keyframe3> scale) {
+    this.scale = scale;
+    return this;
+  }
+
+  public WorldCreateRequest addScaleItem(Keyframe3 scaleItem) {
+    if (this.scale == null) {
+      this.scale = new ArrayList<>();
+    }
+    this.scale.add(scaleItem);
+    return this;
+  }
+
+  /**
+   * World-root scale keyframes applied to elements in the world.
+   * @return scale
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe3> getScale() {
+    return scale;
+  }
+
+  public void setScale(@javax.annotation.Nullable List<Keyframe3> scale) {
+    this.scale = scale;
+  }
+
+
   public WorldCreateRequest space(@javax.annotation.Nullable WorldSpace space) {
     this.space = space;
     return this;
@@ -129,6 +498,52 @@ public class WorldCreateRequest {
   }
 
 
+  public WorldCreateRequest timeline(@javax.annotation.Nullable TransformTimeline3d timeline) {
+    this.timeline = timeline;
+    return this;
+  }
+
+  /**
+   * The world node&#39;s per-field transform timeline applied to elements in the world.
+   * @return timeline
+   */
+  @javax.annotation.Nullable
+  public TransformTimeline3d getTimeline() {
+    return timeline;
+  }
+
+  public void setTimeline(@javax.annotation.Nullable TransformTimeline3d timeline) {
+    this.timeline = timeline;
+  }
+
+
+  public WorldCreateRequest zDepth(@javax.annotation.Nullable List<Keyframe1> zDepth) {
+    this.zDepth = zDepth;
+    return this;
+  }
+
+  public WorldCreateRequest addZDepthItem(Keyframe1 zDepthItem) {
+    if (this.zDepth == null) {
+      this.zDepth = new ArrayList<>();
+    }
+    this.zDepth.add(zDepthItem);
+    return this;
+  }
+
+  /**
+   * World-root depth-offset keyframes applied to elements in the world.
+   * @return zDepth
+   */
+  @javax.annotation.Nullable
+  public List<Keyframe1> getzDepth() {
+    return zDepth;
+  }
+
+  public void setzDepth(@javax.annotation.Nullable List<Keyframe1> zDepth) {
+    this.zDepth = zDepth;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -139,9 +554,22 @@ public class WorldCreateRequest {
       return false;
     }
     WorldCreateRequest worldCreateRequest = (WorldCreateRequest) o;
-    return Objects.equals(this.kind, worldCreateRequest.kind) &&
+    return Objects.equals(this.children, worldCreateRequest.children) &&
+        Objects.equals(this.color, worldCreateRequest.color) &&
+        Objects.equals(this.kind, worldCreateRequest.kind) &&
         Objects.equals(this.name, worldCreateRequest.name) &&
-        Objects.equals(this.space, worldCreateRequest.space);
+        Objects.equals(this.opacity, worldCreateRequest.opacity) &&
+        Objects.equals(this.pivot, worldCreateRequest.pivot) &&
+        Objects.equals(this.position, worldCreateRequest.position) &&
+        Objects.equals(this.rotation, worldCreateRequest.rotation) &&
+        Objects.equals(this.rotationQuaternion, worldCreateRequest.rotationQuaternion) &&
+        Objects.equals(this.rotationX, worldCreateRequest.rotationX) &&
+        Objects.equals(this.rotationY, worldCreateRequest.rotationY) &&
+        Objects.equals(this.rotationZ, worldCreateRequest.rotationZ) &&
+        Objects.equals(this.scale, worldCreateRequest.scale) &&
+        Objects.equals(this.space, worldCreateRequest.space) &&
+        Objects.equals(this.timeline, worldCreateRequest.timeline) &&
+        Objects.equals(this.zDepth, worldCreateRequest.zDepth);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -150,7 +578,7 @@ public class WorldCreateRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(kind, name, space);
+    return Objects.hash(children, color, kind, name, opacity, pivot, position, rotation, rotationQuaternion, rotationX, rotationY, rotationZ, scale, space, timeline, zDepth);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -164,9 +592,22 @@ public class WorldCreateRequest {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class WorldCreateRequest {\n");
+    sb.append("    children: ").append(toIndentedString(children)).append("\n");
+    sb.append("    color: ").append(toIndentedString(color)).append("\n");
     sb.append("    kind: ").append(toIndentedString(kind)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
+    sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
+    sb.append("    pivot: ").append(toIndentedString(pivot)).append("\n");
+    sb.append("    position: ").append(toIndentedString(position)).append("\n");
+    sb.append("    rotation: ").append(toIndentedString(rotation)).append("\n");
+    sb.append("    rotationQuaternion: ").append(toIndentedString(rotationQuaternion)).append("\n");
+    sb.append("    rotationX: ").append(toIndentedString(rotationX)).append("\n");
+    sb.append("    rotationY: ").append(toIndentedString(rotationY)).append("\n");
+    sb.append("    rotationZ: ").append(toIndentedString(rotationZ)).append("\n");
+    sb.append("    scale: ").append(toIndentedString(scale)).append("\n");
     sb.append("    space: ").append(toIndentedString(space)).append("\n");
+    sb.append("    timeline: ").append(toIndentedString(timeline)).append("\n");
+    sb.append("    zDepth: ").append(toIndentedString(zDepth)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -185,7 +626,7 @@ public class WorldCreateRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("kind", "name", "space"));
+    openapiFields = new HashSet<String>(Arrays.asList("children", "color", "kind", "name", "opacity", "pivot", "position", "rotation", "rotationQuaternion", "rotationX", "rotationY", "rotationZ", "scale", "space", "timeline", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);
@@ -212,6 +653,34 @@ public class WorldCreateRequest {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
+      if (jsonObj.get("children") != null && !jsonObj.get("children").isJsonNull()) {
+        JsonArray jsonArraychildren = jsonObj.getAsJsonArray("children");
+        if (jsonArraychildren != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("children").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `children` to be an array in the JSON string but got `%s`", jsonObj.get("children").toString()));
+          }
+
+          // validate the optional field `children` (array)
+          for (int i = 0; i < jsonArraychildren.size(); i++) {
+            Node3d.validateJsonElement(jsonArraychildren.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("color") != null && !jsonObj.get("color").isJsonNull()) {
+        JsonArray jsonArraycolor = jsonObj.getAsJsonArray("color");
+        if (jsonArraycolor != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("color").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `color` to be an array in the JSON string but got `%s`", jsonObj.get("color").toString()));
+          }
+
+          // validate the optional field `color` (array)
+          for (int i = 0; i < jsonArraycolor.size(); i++) {
+            Keyframe4.validateJsonElement(jsonArraycolor.get(i));
+          };
+        }
+      }
       // validate the optional field `kind`
       if (jsonObj.get("kind") != null && !jsonObj.get("kind").isJsonNull()) {
         DimensionKind.validateJsonElement(jsonObj.get("kind"));
@@ -219,9 +688,153 @@ public class WorldCreateRequest {
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }
+      if (jsonObj.get("opacity") != null && !jsonObj.get("opacity").isJsonNull()) {
+        JsonArray jsonArrayopacity = jsonObj.getAsJsonArray("opacity");
+        if (jsonArrayopacity != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("opacity").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `opacity` to be an array in the JSON string but got `%s`", jsonObj.get("opacity").toString()));
+          }
+
+          // validate the optional field `opacity` (array)
+          for (int i = 0; i < jsonArrayopacity.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArrayopacity.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("pivot") != null && !jsonObj.get("pivot").isJsonNull()) {
+        JsonArray jsonArraypivot = jsonObj.getAsJsonArray("pivot");
+        if (jsonArraypivot != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("pivot").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `pivot` to be an array in the JSON string but got `%s`", jsonObj.get("pivot").toString()));
+          }
+
+          // validate the optional field `pivot` (array)
+          for (int i = 0; i < jsonArraypivot.size(); i++) {
+            Keyframe3.validateJsonElement(jsonArraypivot.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("position") != null && !jsonObj.get("position").isJsonNull()) {
+        JsonArray jsonArrayposition = jsonObj.getAsJsonArray("position");
+        if (jsonArrayposition != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("position").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `position` to be an array in the JSON string but got `%s`", jsonObj.get("position").toString()));
+          }
+
+          // validate the optional field `position` (array)
+          for (int i = 0; i < jsonArrayposition.size(); i++) {
+            Keyframe3.validateJsonElement(jsonArrayposition.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("rotation") != null && !jsonObj.get("rotation").isJsonNull()) {
+        JsonArray jsonArrayrotation = jsonObj.getAsJsonArray("rotation");
+        if (jsonArrayrotation != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("rotation").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rotation` to be an array in the JSON string but got `%s`", jsonObj.get("rotation").toString()));
+          }
+
+          // validate the optional field `rotation` (array)
+          for (int i = 0; i < jsonArrayrotation.size(); i++) {
+            Keyframe3.validateJsonElement(jsonArrayrotation.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("rotationQuaternion") != null && !jsonObj.get("rotationQuaternion").isJsonNull()) {
+        JsonArray jsonArrayrotationQuaternion = jsonObj.getAsJsonArray("rotationQuaternion");
+        if (jsonArrayrotationQuaternion != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("rotationQuaternion").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rotationQuaternion` to be an array in the JSON string but got `%s`", jsonObj.get("rotationQuaternion").toString()));
+          }
+
+          // validate the optional field `rotationQuaternion` (array)
+          for (int i = 0; i < jsonArrayrotationQuaternion.size(); i++) {
+            Keyframe4.validateJsonElement(jsonArrayrotationQuaternion.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("rotationX") != null && !jsonObj.get("rotationX").isJsonNull()) {
+        JsonArray jsonArrayrotationX = jsonObj.getAsJsonArray("rotationX");
+        if (jsonArrayrotationX != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("rotationX").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rotationX` to be an array in the JSON string but got `%s`", jsonObj.get("rotationX").toString()));
+          }
+
+          // validate the optional field `rotationX` (array)
+          for (int i = 0; i < jsonArrayrotationX.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArrayrotationX.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("rotationY") != null && !jsonObj.get("rotationY").isJsonNull()) {
+        JsonArray jsonArrayrotationY = jsonObj.getAsJsonArray("rotationY");
+        if (jsonArrayrotationY != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("rotationY").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rotationY` to be an array in the JSON string but got `%s`", jsonObj.get("rotationY").toString()));
+          }
+
+          // validate the optional field `rotationY` (array)
+          for (int i = 0; i < jsonArrayrotationY.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArrayrotationY.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("rotationZ") != null && !jsonObj.get("rotationZ").isJsonNull()) {
+        JsonArray jsonArrayrotationZ = jsonObj.getAsJsonArray("rotationZ");
+        if (jsonArrayrotationZ != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("rotationZ").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `rotationZ` to be an array in the JSON string but got `%s`", jsonObj.get("rotationZ").toString()));
+          }
+
+          // validate the optional field `rotationZ` (array)
+          for (int i = 0; i < jsonArrayrotationZ.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArrayrotationZ.get(i));
+          };
+        }
+      }
+      if (jsonObj.get("scale") != null && !jsonObj.get("scale").isJsonNull()) {
+        JsonArray jsonArrayscale = jsonObj.getAsJsonArray("scale");
+        if (jsonArrayscale != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("scale").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `scale` to be an array in the JSON string but got `%s`", jsonObj.get("scale").toString()));
+          }
+
+          // validate the optional field `scale` (array)
+          for (int i = 0; i < jsonArrayscale.size(); i++) {
+            Keyframe3.validateJsonElement(jsonArrayscale.get(i));
+          };
+        }
+      }
       // validate the optional field `space`
       if (jsonObj.get("space") != null && !jsonObj.get("space").isJsonNull()) {
         WorldSpace.validateJsonElement(jsonObj.get("space"));
+      }
+      // validate the optional field `timeline`
+      if (jsonObj.get("timeline") != null && !jsonObj.get("timeline").isJsonNull()) {
+        TransformTimeline3d.validateJsonElement(jsonObj.get("timeline"));
+      }
+      if (jsonObj.get("zDepth") != null && !jsonObj.get("zDepth").isJsonNull()) {
+        JsonArray jsonArrayzDepth = jsonObj.getAsJsonArray("zDepth");
+        if (jsonArrayzDepth != null) {
+          // ensure the json data is an array
+          if (!jsonObj.get("zDepth").isJsonArray()) {
+            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `zDepth` to be an array in the JSON string but got `%s`", jsonObj.get("zDepth").toString()));
+          }
+
+          // validate the optional field `zDepth` (array)
+          for (int i = 0; i < jsonArrayzDepth.size(); i++) {
+            Keyframe1.validateJsonElement(jsonArrayzDepth.get(i));
+          };
+        }
       }
   }
 

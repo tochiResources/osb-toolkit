@@ -86,13 +86,6 @@ fn embeds_a_2d_scene_in_a_3d_scene() {
             scene2d: Some(Some(Box::new(scene2d))),
             ..Default::default()
         }],
-        camera: Some(Box::new(models::Camera3d {
-            position: Some(vec![models::Keyframe3 {
-                time: 0.0,
-                value: vec![0.0, 0.0, 5.0],
-            }]),
-            ..Default::default()
-        })),
         options: Some(Box::new(models::BakeOptions {
             end_time: Some(Some(0.0)),
             ..Default::default()
@@ -130,13 +123,6 @@ fn builds_a_3d_scene_with_value_ops() {
     })
     .unwrap();
     let scene = models::Scene3d {
-        camera: Some(Box::new(models::Camera3d {
-            position: Some(vec![models::Keyframe3 {
-                time: 0.0,
-                value: vec![0.0, 0.0, 5.0],
-            }]),
-            ..Default::default()
-        })),
         options: Some(Box::new(models::BakeOptions {
             end_time: Some(Some(0.0)),
             ..Default::default()

@@ -36,10 +36,11 @@ describe('@tochii/osb-sdk-js (core)', () => {
     expect(sprite.kind).toBe('sprite');
     const storyboard = await createStoryboard(async generator =>
       generator.generateScene({
-        scene3d: {
-          nodes: [sprite],
-          camera: { position: [{ time: 0, value: [0, 0, 5] }] },
-          options: { endTime: 0 },
+        scene: {
+          scene3d: {
+            nodes: [sprite],
+            options: { endTime: 0 },
+          },
         },
       })
     );

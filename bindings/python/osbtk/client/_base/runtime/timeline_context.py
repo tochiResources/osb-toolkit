@@ -5,9 +5,7 @@ from ....models.beatmap import Beatmap
 from ....models.mapset import Mapset
 from ....models.optional_beatmap_result import OptionalBeatmapResult
 from ....models.scene import Scene
-from ....models.scene_camera_value import SceneCameraValue
 from ....models.timeline_context import TimelineContext
-from ....models.timeline_context_add_camera_request import TimelineContextAddCameraRequest
 from ....models.timeline_context_add_scene_request import TimelineContextAddSceneRequest
 from ....models.timeline_context_assign_difficulty_request import TimelineContextAssignDifficultyRequest
 from ....models.timeline_context_assign_mapset_request import TimelineContextAssignMapsetRequest
@@ -17,7 +15,7 @@ from ....models.timeline_context_request import TimelineContextRequest
 from ....models.timeline_context_select_difficulty_request import TimelineContextSelectDifficultyRequest
 from ....models.timeline_context_select_mapset_request import TimelineContextSelectMapsetRequest
 from ....models.timeline_context_time_request import TimelineContextTimeRequest
-from ...options import TimelineContextAddCameraOptions, TimelineContextAddSceneOptions, TimelineContextAssignDifficultyOptions, TimelineContextAssignMapsetOptions, TimelineContextCreateOptions, TimelineContextOptions, TimelineContextSelectDifficultyOptions, TimelineContextSelectMapsetOptions, TimelineContextTimeOptions, to_kwargs
+from ...options import TimelineContextAddSceneOptions, TimelineContextAssignDifficultyOptions, TimelineContextAssignMapsetOptions, TimelineContextCreateOptions, TimelineContextOptions, TimelineContextSelectDifficultyOptions, TimelineContextSelectMapsetOptions, TimelineContextTimeOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload
 
@@ -70,43 +68,6 @@ class TimelineContext:
         """
         options = args[0] if args and isinstance(args[0], TimelineContextOptions) else TimelineContextOptions(*args, **kwargs)
         return cls._api().active_beatmap(TimelineContextRequest(**to_kwargs(options)))
-
-    @overload
-    @classmethod
-    def add_camera(cls, camera: SceneCameraValue, timeline: TimelineContext) -> TimelineContext:
-        """Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-
-        Args:
-            camera: The camera to add.
-            timeline: The timeline to update.
-
-        Returns:
-            The timeline with the camera added
-        """
-        ...
-
-    @overload
-    @classmethod
-    def add_camera(cls, options: TimelineContextAddCameraOptions) -> TimelineContext:
-        """Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-
-        Args:
-            options: Wire request for `TimelineContext.addCamera` with its payload fields.
-
-        Returns:
-            The timeline with the camera added
-        """
-        ...
-
-    @classmethod
-    def add_camera(cls, *args: object, **kwargs: object) -> TimelineContext:
-        """Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-
-        Returns:
-            The timeline with the camera added
-        """
-        options = args[0] if args and isinstance(args[0], TimelineContextAddCameraOptions) else TimelineContextAddCameraOptions(*args, **kwargs)
-        return cls._api().add_camera(TimelineContextAddCameraRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -318,7 +279,7 @@ class TimelineContext:
     @overload
     @classmethod
     def create(cls) -> TimelineContext:
-        """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        """Create an empty timeline context that can host scenes, mapsets and difficulties.
 
         Returns:
             The new timeline context
@@ -328,7 +289,7 @@ class TimelineContext:
     @overload
     @classmethod
     def create(cls, endTime: Optional[float]) -> TimelineContext:
-        """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        """Create an empty timeline context that can host scenes, mapsets and difficulties.
 
         Args:
             endTime: The timeline's end time in milliseconds.
@@ -341,7 +302,7 @@ class TimelineContext:
     @overload
     @classmethod
     def create(cls, endTime: Optional[float], index: Optional[int]) -> TimelineContext:
-        """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        """Create an empty timeline context that can host scenes, mapsets and difficulties.
 
         Args:
             endTime: The timeline's end time in milliseconds.
@@ -355,7 +316,7 @@ class TimelineContext:
     @overload
     @classmethod
     def create(cls, endTime: Optional[float], index: Optional[int], name: Optional[str]) -> TimelineContext:
-        """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        """Create an empty timeline context that can host scenes, mapsets and difficulties.
 
         Args:
             endTime: The timeline's end time in milliseconds.
@@ -370,7 +331,7 @@ class TimelineContext:
     @overload
     @classmethod
     def create(cls, endTime: Optional[float], index: Optional[int], name: Optional[str], startTime: Optional[float]) -> TimelineContext:
-        """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        """Create an empty timeline context that can host scenes, mapsets and difficulties.
 
         Args:
             endTime: The timeline's end time in milliseconds.
@@ -386,7 +347,7 @@ class TimelineContext:
     @overload
     @classmethod
     def create(cls, options: TimelineContextCreateOptions) -> TimelineContext:
-        """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        """Create an empty timeline context that can host scenes, mapsets and difficulties.
 
         Args:
             options: Wire request for `TimelineContext.create` with its payload fields.
@@ -398,7 +359,7 @@ class TimelineContext:
 
     @classmethod
     def create(cls, *args: object, **kwargs: object) -> TimelineContext:
-        """Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+        """Create an empty timeline context that can host scenes, mapsets and difficulties.
 
         Returns:
             The new timeline context

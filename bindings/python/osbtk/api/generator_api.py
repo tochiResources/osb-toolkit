@@ -4777,9 +4777,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Camera2d:
-        """Create an empty 2D camera value for use in a scene.
+        """Create an empty 2D camera value for use in a world.
 
-        Create an empty 2D camera value for use in a scene.
+        Create an empty 2D camera value for use in a world.
 
         :param generator_camera2d_create_request: (required)
         :type generator_camera2d_create_request: GeneratorCamera2dCreateRequest
@@ -4844,9 +4844,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Camera2d]:
-        """Create an empty 2D camera value for use in a scene.
+        """Create an empty 2D camera value for use in a world.
 
-        Create an empty 2D camera value for use in a scene.
+        Create an empty 2D camera value for use in a world.
 
         :param generator_camera2d_create_request: (required)
         :type generator_camera2d_create_request: GeneratorCamera2dCreateRequest
@@ -4911,9 +4911,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create an empty 2D camera value for use in a scene.
+        """Create an empty 2D camera value for use in a world.
 
-        Create an empty 2D camera value for use in a scene.
+        Create an empty 2D camera value for use in a world.
 
         :param generator_camera2d_create_request: (required)
         :type generator_camera2d_create_request: GeneratorCamera2dCreateRequest
@@ -5050,9 +5050,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Camera3d:
-        """Create an empty 3D camera value for use in a scene.
+        """Create an empty 3D camera value for use in a world.
 
-        Create an empty 3D camera value for use in a scene.
+        Create an empty 3D camera value for use in a world.
 
         :param generator_camera3d_create_request: (required)
         :type generator_camera3d_create_request: GeneratorCamera3dCreateRequest
@@ -5117,9 +5117,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Camera3d]:
-        """Create an empty 3D camera value for use in a scene.
+        """Create an empty 3D camera value for use in a world.
 
-        Create an empty 3D camera value for use in a scene.
+        Create an empty 3D camera value for use in a world.
 
         :param generator_camera3d_create_request: (required)
         :type generator_camera3d_create_request: GeneratorCamera3dCreateRequest
@@ -5184,9 +5184,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Create an empty 3D camera value for use in a scene.
+        """Create an empty 3D camera value for use in a world.
 
-        Create an empty 3D camera value for use in a scene.
+        Create an empty 3D camera value for use in a world.
 
         :param generator_camera3d_create_request: (required)
         :type generator_camera3d_create_request: GeneratorCamera3dCreateRequest
@@ -8298,9 +8298,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> SceneCameraValue:
-        """Find a generator or scene camera by index or name.
+        """Find a generator or world camera by index or name.
 
-        Find a generator or scene camera by index or name.
+        Find a generator or world camera by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest
@@ -8365,9 +8365,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[SceneCameraValue]:
-        """Find a generator or scene camera by index or name.
+        """Find a generator or world camera by index or name.
 
-        Find a generator or scene camera by index or name.
+        Find a generator or world camera by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest
@@ -8432,9 +8432,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Find a generator or scene camera by index or name.
+        """Find a generator or world camera by index or name.
 
-        Find a generator or scene camera by index or name.
+        Find a generator or world camera by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest
@@ -8571,9 +8571,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Camera2d:
-        """Find a 2D generator or scene camera by index or name.
+        """Find a 2D generator or world camera by index or name.
 
-        Find a 2D generator or scene camera by index or name.
+        Find a 2D generator or world camera by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest
@@ -8638,9 +8638,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Camera2d]:
-        """Find a 2D generator or scene camera by index or name.
+        """Find a 2D generator or world camera by index or name.
 
-        Find a 2D generator or scene camera by index or name.
+        Find a 2D generator or world camera by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest
@@ -8705,9 +8705,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Find a 2D generator or scene camera by index or name.
+        """Find a 2D generator or world camera by index or name.
 
-        Find a 2D generator or scene camera by index or name.
+        Find a 2D generator or world camera by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest
@@ -8844,9 +8844,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> Camera3d:
-        """Find a 3D generator or scene camera by index or name.
+        """Find a 3D generator or world camera by index or name.
 
-        Find a 3D generator or scene camera by index or name.
+        Find a 3D generator or world camera by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest
@@ -8911,9 +8911,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> ApiResponse[Camera3d]:
-        """Find a 3D generator or scene camera by index or name.
+        """Find a 3D generator or world camera by index or name.
 
-        Find a 3D generator or scene camera by index or name.
+        Find a 3D generator or world camera by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest
@@ -8978,9 +8978,9 @@ class GeneratorAPI:
         _headers: Optional[Dict[StrictStr, Any]] = None,
         _host_index: Annotated[StrictInt, Field(ge=0, le=0)] = 0,
     ) -> RESTResponseType:
-        """Find a 3D generator or scene camera by index or name.
+        """Find a 3D generator or world camera by index or name.
 
-        Find a 3D generator or scene camera by index or name.
+        Find a 3D generator or world camera by index or name.
 
         :param generator_object_request: (required)
         :type generator_object_request: GeneratorObjectRequest

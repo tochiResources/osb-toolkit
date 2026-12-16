@@ -5,18 +5,12 @@ import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
 import moe.tochi.osbtk.api.Scene3dAPI;
-import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.BakedStoryboard;
-import moe.tochi.osbtk.model.Camera3d;
-import moe.tochi.osbtk.model.Camera3dCreateRequest;
-import moe.tochi.osbtk.model.Camera3dKind;
 import moe.tochi.osbtk.model.Line3dCreateRequest;
 import moe.tochi.osbtk.model.Mesh3dCreateRequest;
 import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Node3dCreateRequest;
 import moe.tochi.osbtk.model.OsbLayer;
-import moe.tochi.osbtk.model.Scene3dActiveCameraRequest;
-import moe.tochi.osbtk.model.Scene3dAddCameraRequest;
 import moe.tochi.osbtk.model.Scene3dAddChildRequest;
 import moe.tochi.osbtk.model.Scene3dAddTimelineRequest;
 import moe.tochi.osbtk.model.Scene3dGenerateRequest;
@@ -25,12 +19,9 @@ import moe.tochi.osbtk.model.Scene3dTimeRangeResult;
 import moe.tochi.osbtk.model.Sprite3dCreateRequest;
 import moe.tochi.osbtk.model.TimelineContext;
 import moe.tochi.osbtk.model.Triangle3dCreateRequest;
-import moe.tochi.osbtk.client.Camera3dCreateOptions;
 import moe.tochi.osbtk.client.Line3dCreateOptions;
 import moe.tochi.osbtk.client.Mesh3dCreateOptions;
 import moe.tochi.osbtk.client.Node3dCreateOptions;
-import moe.tochi.osbtk.client.Scene3dActiveCameraOptions;
-import moe.tochi.osbtk.client.Scene3dAddCameraOptions;
 import moe.tochi.osbtk.client.Scene3dAddChildOptions;
 import moe.tochi.osbtk.client.Scene3dAddTimelineOptions;
 import moe.tochi.osbtk.client.Scene3dGenerateOptions;
@@ -59,67 +50,6 @@ public class Scene3d {
      */
     protected static Scene3dAPI api() {
         return new Scene3dAPI(configuration());
-    }
-
-    /**
-     * Select a 3D scene's active camera: the active-command camera with the largest index.
-     *
-     * @param scene The scene to inspect.
-     *
-     * @return The active 3D scene camera selection
-     */
-    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(moe.tochi.osbtk.model.Scene3d scene) throws ApiException {
-        return activeCamera(Scene3dActiveCameraOptions.builder().scene(scene).build());
-    }
-
-    /**
-     * Select a 3D scene's active camera: the active-command camera with the largest index.
-     *
-     * @param scene The scene to inspect.
-     * @param time The query time in milliseconds (any time when omitted).
-     *
-     * @return The active 3D scene camera selection
-     */
-    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(moe.tochi.osbtk.model.Scene3d scene, Double time) throws ApiException {
-        return activeCamera(Scene3dActiveCameraOptions.builder().scene(scene).time(time).build());
-    }
-
-    /**
-     * Select a 3D scene's active camera: the active-command camera with the largest index.
-     *
-     * @param options Wire request for `Scene3d.activeCamera` with its payload fields.
-     *
-     * @return The active 3D scene camera selection
-     */
-    public static moe.tochi.osbtk.model.ActiveItemResult activeCamera(Scene3dActiveCameraOptions options) throws ApiException {
-        return api().activeCamera(new Scene3dActiveCameraRequest()
-            .scene(options.scene)
-            .time(options.time));
-    }
-
-    /**
-     * Add a 3D camera node to a scene and return the updated scene.
-     *
-     * @param camera The camera to add.
-     * @param scene The scene to update.
-     *
-     * @return The scene with the camera added
-     */
-    public static moe.tochi.osbtk.model.Scene3d addCamera(Camera3d camera, moe.tochi.osbtk.model.Scene3d scene) throws ApiException {
-        return addCamera(Scene3dAddCameraOptions.builder().camera(camera).scene(scene).build());
-    }
-
-    /**
-     * Add a 3D camera node to a scene and return the updated scene.
-     *
-     * @param options Wire request for `Scene3d.addCamera` with its payload fields.
-     *
-     * @return The scene with the camera added
-     */
-    public static moe.tochi.osbtk.model.Scene3d addCamera(Scene3dAddCameraOptions options) throws ApiException {
-        return api().addCamera(new Scene3dAddCameraRequest()
-            .camera(options.camera)
-            .scene(options.scene));
     }
 
     /**
@@ -170,38 +100,6 @@ public class Scene3d {
         return api().addTimeline(new Scene3dAddTimelineRequest()
             .scene(options.scene)
             .timeline(options.timeline));
-    }
-
-    /**
-     * Create an empty 3D camera value of the requested kind.
-     *
-     * @return A new 3D camera value
-     */
-    public static moe.tochi.osbtk.model.Camera3d createCamera() throws ApiException {
-        return createCamera(Camera3dCreateOptions.builder().build());
-    }
-
-    /**
-     * Create an empty 3D camera value of the requested kind.
-     *
-     * @param kind The camera projection (default perspective).
-     *
-     * @return A new 3D camera value
-     */
-    public static moe.tochi.osbtk.model.Camera3d createCamera(Camera3dKind kind) throws ApiException {
-        return createCamera(Camera3dCreateOptions.builder().kind(kind).build());
-    }
-
-    /**
-     * Create an empty 3D camera value of the requested kind.
-     *
-     * @param options Create an empty 3D camera value of the requested kind.
-     *
-     * @return A new 3D camera value
-     */
-    public static moe.tochi.osbtk.model.Camera3d createCamera(Camera3dCreateOptions options) throws ApiException {
-        return api().createCamera(new Camera3dCreateRequest()
-            .kind(options.kind));
     }
 
     /**
@@ -478,7 +376,7 @@ public class Scene3d {
     }
 
     /**
-     * Bake a 3D scene into a storyboard model with resolved command spans.
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
      *
      * @param input The 3D scene.
      *
@@ -489,7 +387,7 @@ public class Scene3d {
     }
 
     /**
-     * Bake a 3D scene into a storyboard model with resolved command spans.
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
      *
      * @param options A `Scene3d.generate` request: a plain 3D scene.
      *
@@ -501,7 +399,7 @@ public class Scene3d {
     }
 
     /**
-     * Return the 3D scene's keyframed time span.
+     * Return the 3D scene's node and timeline keyframed time span.
      *
      * @param scene The scene to inspect.
      *
@@ -512,7 +410,7 @@ public class Scene3d {
     }
 
     /**
-     * Return the 3D scene's keyframed time span.
+     * Return the 3D scene's node and timeline keyframed time span.
      *
      * @param options A `Scene3d.timeRange` request: read a scene's keyframed span.
      *

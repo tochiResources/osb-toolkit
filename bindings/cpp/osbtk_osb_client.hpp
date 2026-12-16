@@ -610,12 +610,8 @@ struct Keyframe1 {
     double value = 0.0;
 };
 
-/// A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
+/// A plain 2D scene: a node tree, timelines and a time range. Cameras belong to worlds, never scenes.
 struct Scene2dModel {
-    /// The legacy/single camera (used when `cameras` is empty).
-    std::optional<Camera2dModel> camera;
-    /// The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
-    std::optional<std::vector<Camera2dModel>> cameras;
     /// The bake end time in milliseconds.
     std::optional<double> end_time;
     /// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
@@ -1264,14 +1260,6 @@ struct Shape {
     std::optional<std::string> text;
 };
 
-/// A 2D-or-3D camera value.
-struct SceneCameraValue {
-    /// A 2D camera.
-    std::optional<Camera2dModel> camera2d;
-    /// A 3D camera.
-    std::optional<Camera3dModel> camera3d;
-};
-
 /// Bake options.
 struct BakeOptions {
     /// Use adaptive time sampling (default).
@@ -1298,12 +1286,8 @@ struct BakeOptions {
     std::optional<double> tolerance2d;
 };
 
-/// A plain 3D scene: nodes, ordered cameras, timelines and bake options.
+/// A plain 3D scene: nodes, timelines and bake options. Cameras and their clip planes belong to worlds, never scenes.
 struct Scene3dModel {
-    /// The legacy/single camera (used when `cameras` is empty).
-    std::optional<Camera3dModel> camera;
-    /// The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
-    std::optional<std::vector<Camera3dModel>> cameras;
     /// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
     std::optional<int> index;
     /// A label for debugging.
@@ -1324,14 +1308,12 @@ struct Scene {
     std::optional<Scene3dModel> scene3d;
 };
 
-/// A timeline context: a timeline hosted by a world or scene that can contain cameras and scenes and owns switchable mapsets/difficulties for generator context queries.
+/// A timeline context: a timeline hosted by a world or scene that can contain scenes and owns switchable mapsets/difficulties for generator context queries.
 struct TimelineContextModel {
     /// The selected difficulty name (`.osu` `version`) in the active mapset.
     std::optional<std::string> active_difficulty;
     /// The selected mapset name.
     std::optional<std::string> active_mapset;
-    /// Cameras hosted by the timeline.
-    std::optional<std::vector<SceneCameraValue>> cameras;
     /// The timeline's end time in milliseconds.
     std::optional<double> end_time;
     /// The timeline's selection index (largest active index wins).
@@ -1386,6 +1368,14 @@ struct TimelineTree {
     std::optional<std::vector<TimelineClipItem>> clips;
 };
 
+/// A 2D-or-3D camera value.
+struct SceneCameraValue {
+    /// A 2D camera.
+    std::optional<Camera2dModel> camera2d;
+    /// A 3D camera.
+    std::optional<Camera3dModel> camera3d;
+};
+
 /// Configuration for the world's initial space.
 struct WorldSpace {
     /// Default depth-of-field focus distance in world units.
@@ -1394,34 +1384,60 @@ struct WorldSpace {
     std::optional<double> dof_max_blur;
     /// Default depth-of-field sharp-band half-width in world units.
     std::optional<double> dof_range;
-    /// Default camera far clip plane in world units.
+    /// Default camera far clip plane in world units. A resolved world space always covers every hosted camera's far clip range, so it is never narrower than a camera's far clip.
     std::optional<double> far_clip;
     /// Explicit LOD distance thresholds in world units (ascending).
     std::optional<std::vector<double>> lod_distances;
-    /// Default camera near clip plane in world units.
+    /// Default camera near clip plane in world units. A resolved world space always covers every hosted camera's near clip range, so it is never narrower than a camera's near clip.
     std::optional<double> near_clip;
-    /// The uniform world/scene scale factor (default `20`, expected `10..=50`).
+    /// The uniform world/scene scale factor (default `20`; clamped to `10..=50`).
     std::optional<double> scale;
-    /// An explicit world extent `[x, y, z]`; overrides `scale` when present.
+    /// An explicit world extent `[x, y, z]`; overrides `scale` when present and has no upper bound (the derived default scale is the only clamped value).
     std::optional<sdk::Vector3> size;
 };
 
-/// A world container: the single root space hosting scenes, cameras and timelines.
+/// A world container: the single root space hosting scenes, cameras and timelines. It inherits node transform fields so it can transform the elements in the world; those fields never transform world space or the world's bounds.
 struct WorldModel {
     /// Cameras hosted by the world.
     std::optional<std::vector<SceneCameraValue>> cameras;
+    /// Top-level nodes hosted by the world; they inherit the world node transform.
+    std::optional<std::vector<Node3dModel>> children;
+    /// World-root tint keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe4>> color;
     /// The world's end time in milliseconds.
     std::optional<double> end_time;
     /// A label for debugging.
     std::optional<std::string> name;
+    /// World-root opacity keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe1>> opacity;
+    /// World-root pivot keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe3>> pivot;
+    /// World-root position keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe3>> position;
+    /// World-root Euler rotation keyframes in radians applied to elements in the world.
+    std::optional<std::vector<Keyframe3>> rotation;
+    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+    std::optional<std::vector<Keyframe4>> rotation_quaternion;
+    /// World-root X-axis rotation keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe1>> rotation_x;
+    /// World-root Y-axis rotation keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe1>> rotation_y;
+    /// World-root Z-axis rotation keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe1>> rotation_z;
+    /// World-root scale keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe3>> scale;
     /// Scenes hosted by the world.
     std::optional<std::vector<Scene>> scenes;
     /// The world space configuration.
     std::optional<WorldSpace> space;
     /// The world's start time in milliseconds.
     std::optional<double> start_time;
+    /// The world node's per-field transform timeline applied to elements in the world.
+    std::optional<TransformTimeline3d> timeline;
     /// Timelines hosted by the world.
     std::optional<std::vector<TimelineContextModel>> timelines;
+    /// World-root depth-offset keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe1>> z_depth;
 };
 
 /// An easing evaluation request.
@@ -3350,22 +3366,6 @@ struct SampleWriteOsbOptions {
     std::optional<ExportSettings> export_settings;
 };
 
-/// Wire request for `Scene2d.activeCamera` with its payload fields.
-struct Scene2dActiveCameraOptions {
-    /// The scene to inspect.
-    Scene2dModel scene = {};
-    /// The query time in milliseconds (any time when omitted).
-    std::optional<double> time;
-};
-
-/// Wire request for `Scene2d.addCamera` with its payload fields.
-struct Scene2dAddCameraOptions {
-    /// The camera to add.
-    Camera2dModel camera = {};
-    /// The scene to update.
-    Scene2dModel scene = {};
-};
-
 /// A `Scene2d.addChild` request: append a node to a scene's root.
 struct Scene2dAddChildOptions {
     /// The scene as JSON.
@@ -3400,22 +3400,6 @@ struct Scene2dGenerateOptions {
 struct Scene2dTimeRangeOptions {
     /// The scene as JSON.
     std::string scene_json = "{}";
-};
-
-/// Wire request for `Scene3d.activeCamera` with its payload fields.
-struct Scene3dActiveCameraOptions {
-    /// The scene to inspect.
-    Scene3dModel scene = {};
-    /// The query time in milliseconds (any time when omitted).
-    std::optional<double> time;
-};
-
-/// Wire request for `Scene3d.addCamera` with its payload fields.
-struct Scene3dAddCameraOptions {
-    /// The camera to add.
-    Camera3dModel camera = {};
-    /// The scene to update.
-    Scene3dModel scene = {};
 };
 
 /// A `Scene3d.addChild` request: append a node to a scene's root list.
@@ -3712,14 +3696,6 @@ struct TimelineClipCountOptions {
     TimelineTree timeline = {};
 };
 
-/// Wire request for `TimelineContext.addCamera` with its payload fields.
-struct TimelineContextAddCameraOptions {
-    /// The camera to add.
-    SceneCameraValue camera = {};
-    /// The timeline to update.
-    TimelineContextModel timeline = {};
-};
-
 /// Wire request for `TimelineContext.addScene` with its payload fields.
 struct TimelineContextAddSceneOptions {
     /// The scene to add.
@@ -3962,12 +3938,38 @@ struct WorldAddTimelineOptions {
 
 /// Wire request for `World.create` / `Generator.createWorld` with its payload fields.
 struct WorldCreateOptions {
+    /// Top-level nodes hosted by the world; they inherit the world node transform.
+    std::optional<std::vector<Node3dModel>> children;
+    /// World-root tint keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe4>> color;
     /// Optionally create an initial empty scene of this dimension in the world.
     std::optional<std::string> kind;
     /// An optional label for the world.
     std::optional<std::string> name;
+    /// World-root opacity keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe1>> opacity;
+    /// World-root pivot keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe3>> pivot;
+    /// World-root position keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe3>> position;
+    /// World-root Euler rotation keyframes in radians applied to elements in the world.
+    std::optional<std::vector<Keyframe3>> rotation;
+    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+    std::optional<std::vector<Keyframe4>> rotation_quaternion;
+    /// World-root X-axis rotation keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe1>> rotation_x;
+    /// World-root Y-axis rotation keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe1>> rotation_y;
+    /// World-root Z-axis rotation keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe1>> rotation_z;
+    /// World-root scale keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe3>> scale;
     /// The world space configuration.
     std::optional<WorldSpace> space;
+    /// The world node's per-field transform timeline applied to elements in the world.
+    std::optional<TransformTimeline3d> timeline;
+    /// World-root depth-offset keyframes applied to elements in the world.
+    std::optional<std::vector<Keyframe1>> z_depth;
 };
 
 /// A world distance query (LOD/DOF).
@@ -4072,7 +4074,6 @@ inline std::string json(const RgbaColor& value);
 inline std::string json(const LinearGradient& value);
 inline std::string json(const PatternFill& value);
 inline std::string json(const Shape& value);
-inline std::string json(const SceneCameraValue& value);
 inline std::string json(const BakeOptions& value);
 inline std::string json(const Scene3dModel& value);
 inline std::string json(const Scene& value);
@@ -4081,6 +4082,7 @@ inline std::string json(const GlyphAtlas& value);
 inline std::string json(const TextOptions& value);
 inline std::string json(const TimelineClipItem& value);
 inline std::string json(const TimelineTree& value);
+inline std::string json(const SceneCameraValue& value);
 inline std::string json(const WorldSpace& value);
 inline std::string json(const WorldModel& value);
 inline std::string json(const std::vector<sdk::Vector2>& value);
@@ -4098,7 +4100,6 @@ inline std::string json(const std::vector<TimelineModel>& value);
 inline std::string json(const std::vector<TimelineClip>& value);
 inline std::string json(const std::vector<Channel2d>& value);
 inline std::string json(const std::vector<Node2dModel>& value);
-inline std::string json(const std::vector<Camera2dModel>& value);
 inline std::string json(const std::vector<Node3dModel>& value);
 inline std::string json(const std::vector<Keyframe4>& value);
 inline std::string json(const std::vector<Keyframe3>& value);
@@ -4113,12 +4114,11 @@ inline std::string json(const std::vector<StoryboardSample>& value);
 inline std::string json(const std::vector<StoryboardSprite>& value);
 inline std::string json(const std::vector<StoryboardLayer>& value);
 inline std::string json(const std::vector<BeatmapModel>& value);
-inline std::string json(const std::vector<Camera3dModel>& value);
-inline std::string json(const std::vector<SceneCameraValue>& value);
 inline std::string json(const std::vector<Mapset>& value);
 inline std::string json(const std::vector<Scene>& value);
 inline std::string json(const std::vector<TimelineTree>& value);
 inline std::string json(const std::vector<TimelineClipItem>& value);
+inline std::string json(const std::vector<SceneCameraValue>& value);
 inline std::string json(const std::vector<TimelineContextModel>& value);
 inline std::string json(const std::vector<ColorStop>& value);
 inline std::string json(const std::vector<EasingSegment>& value);
@@ -4618,8 +4618,6 @@ inline std::string json(const Scene2dModel& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
-    if (value.camera) add("camera", json(*value.camera));
-    if (value.cameras) add("cameras", json(*value.cameras));
     if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
     if (value.index) add("index", std::to_string(*value.index));
     if (value.name) add("name", sdk::detail::quote(*value.name));
@@ -5277,20 +5275,6 @@ inline std::string json(const Shape& value) {
     return body;
 }
 
-inline std::string json(const SceneCameraValue& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    if (value.camera2d) add("camera2d", json(*value.camera2d));
-    if (value.camera3d) add("camera3d", json(*value.camera3d));
-    body += "}";
-    return body;
-}
-
 inline std::string json(const BakeOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -5322,8 +5306,6 @@ inline std::string json(const Scene3dModel& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
-    if (value.camera) add("camera", json(*value.camera));
-    if (value.cameras) add("cameras", json(*value.cameras));
     if (value.index) add("index", std::to_string(*value.index));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     add("nodes", json(value.nodes));
@@ -5357,7 +5339,6 @@ inline std::string json(const TimelineContextModel& value) {
     };
     if (value.active_difficulty) add("activeDifficulty", sdk::detail::quote(*value.active_difficulty));
     if (value.active_mapset) add("activeMapset", sdk::detail::quote(*value.active_mapset));
-    if (value.cameras) add("cameras", json(*value.cameras));
     if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
     if (value.index) add("index", std::to_string(*value.index));
     if (value.mapsets) add("mapsets", json(*value.mapsets));
@@ -5428,6 +5409,20 @@ inline std::string json(const TimelineTree& value) {
     return body;
 }
 
+inline std::string json(const SceneCameraValue& value) {
+    std::string body = "{";
+    bool first = true;
+    const auto add = [&](const char* key, const std::string& encoded) {
+        if (!first) body += ",";
+        first = false;
+        body += "\"" + std::string(key) + "\":" + encoded;
+    };
+    if (value.camera2d) add("camera2d", json(*value.camera2d));
+    if (value.camera3d) add("camera3d", json(*value.camera3d));
+    body += "}";
+    return body;
+}
+
 inline std::string json(const WorldSpace& value) {
     std::string body = "{";
     bool first = true;
@@ -5457,12 +5452,25 @@ inline std::string json(const WorldModel& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.cameras) add("cameras", json(*value.cameras));
+    if (value.children) add("children", json(*value.children));
+    if (value.color) add("color", json(*value.color));
     if (value.end_time) add("endTime", sdk::detail::number(*value.end_time));
     if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.opacity) add("opacity", json(*value.opacity));
+    if (value.pivot) add("pivot", json(*value.pivot));
+    if (value.position) add("position", json(*value.position));
+    if (value.rotation) add("rotation", json(*value.rotation));
+    if (value.rotation_quaternion) add("rotationQuaternion", json(*value.rotation_quaternion));
+    if (value.rotation_x) add("rotationX", json(*value.rotation_x));
+    if (value.rotation_y) add("rotationY", json(*value.rotation_y));
+    if (value.rotation_z) add("rotationZ", json(*value.rotation_z));
+    if (value.scale) add("scale", json(*value.scale));
     if (value.scenes) add("scenes", json(*value.scenes));
     if (value.space) add("space", json(*value.space));
     if (value.start_time) add("startTime", sdk::detail::number(*value.start_time));
+    if (value.timeline) add("timeline", json(*value.timeline));
     if (value.timelines) add("timelines", json(*value.timelines));
+    if (value.z_depth) add("zDepth", json(*value.z_depth));
     body += "}";
     return body;
 }
@@ -5557,12 +5565,6 @@ inline std::string json(const std::vector<Node2dModel>& value) {
     });
 }
 
-inline std::string json(const std::vector<Camera2dModel>& value) {
-    return detail::array_json(value, [](const Camera2dModel& item) {
-        return json(item);
-    });
-}
-
 inline std::string json(const std::vector<Node3dModel>& value) {
     return detail::array_json(value, [](const Node3dModel& item) {
         return json(item);
@@ -5647,18 +5649,6 @@ inline std::string json(const std::vector<BeatmapModel>& value) {
     });
 }
 
-inline std::string json(const std::vector<Camera3dModel>& value) {
-    return detail::array_json(value, [](const Camera3dModel& item) {
-        return json(item);
-    });
-}
-
-inline std::string json(const std::vector<SceneCameraValue>& value) {
-    return detail::array_json(value, [](const SceneCameraValue& item) {
-        return json(item);
-    });
-}
-
 inline std::string json(const std::vector<Mapset>& value) {
     return detail::array_json(value, [](const Mapset& item) {
         return json(item);
@@ -5679,6 +5669,12 @@ inline std::string json(const std::vector<TimelineTree>& value) {
 
 inline std::string json(const std::vector<TimelineClipItem>& value) {
     return detail::array_json(value, [](const TimelineClipItem& item) {
+        return json(item);
+    });
+}
+
+inline std::string json(const std::vector<SceneCameraValue>& value) {
+    return detail::array_json(value, [](const SceneCameraValue& item) {
         return json(item);
     });
 }
@@ -8020,34 +8016,6 @@ inline std::string request_json(const SampleWriteOsbOptions& value) {
     return body;
 }
 
-inline std::string request_json(const Scene2dActiveCameraOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("scene", json(value.scene));
-    if (value.time) add("time", sdk::detail::number(*value.time));
-    body += "}";
-    return body;
-}
-
-inline std::string request_json(const Scene2dAddCameraOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("camera", json(value.camera));
-    add("scene", json(value.scene));
-    body += "}";
-    return body;
-}
-
 inline std::string request_json(const Scene2dAddTimelineOptions& value) {
     std::string body = "{";
     bool first = true;
@@ -8058,34 +8026,6 @@ inline std::string request_json(const Scene2dAddTimelineOptions& value) {
     };
     add("scene", json(value.scene));
     add("timeline", json(value.timeline));
-    body += "}";
-    return body;
-}
-
-inline std::string request_json(const Scene3dActiveCameraOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("scene", json(value.scene));
-    if (value.time) add("time", sdk::detail::number(*value.time));
-    body += "}";
-    return body;
-}
-
-inline std::string request_json(const Scene3dAddCameraOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("camera", json(value.camera));
-    add("scene", json(value.scene));
     body += "}";
     return body;
 }
@@ -8397,20 +8337,6 @@ inline std::string request_json(const TimelineClipCountOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
-    add("timeline", json(value.timeline));
-    body += "}";
-    return body;
-}
-
-inline std::string request_json(const TimelineContextAddCameraOptions& value) {
-    std::string body = "{";
-    bool first = true;
-    const auto add = [&](const char* key, const std::string& encoded) {
-        if (!first) body += ",";
-        first = false;
-        body += "\"" + std::string(key) + "\":" + encoded;
-    };
-    add("camera", json(value.camera));
     add("timeline", json(value.timeline));
     body += "}";
     return body;
@@ -8801,9 +8727,22 @@ inline std::string request_json(const WorldCreateOptions& value) {
         first = false;
         body += "\"" + std::string(key) + "\":" + encoded;
     };
+    if (value.children) add("children", json(*value.children));
+    if (value.color) add("color", json(*value.color));
     if (value.kind) add("kind", sdk::detail::quote(*value.kind));
     if (value.name) add("name", sdk::detail::quote(*value.name));
+    if (value.opacity) add("opacity", json(*value.opacity));
+    if (value.pivot) add("pivot", json(*value.pivot));
+    if (value.position) add("position", json(*value.position));
+    if (value.rotation) add("rotation", json(*value.rotation));
+    if (value.rotation_quaternion) add("rotationQuaternion", json(*value.rotation_quaternion));
+    if (value.rotation_x) add("rotationX", json(*value.rotation_x));
+    if (value.rotation_y) add("rotationY", json(*value.rotation_y));
+    if (value.rotation_z) add("rotationZ", json(*value.rotation_z));
+    if (value.scale) add("scale", json(*value.scale));
     if (value.space) add("space", json(*value.space));
+    if (value.timeline) add("timeline", json(*value.timeline));
+    if (value.z_depth) add("zDepth", json(*value.z_depth));
     body += "}";
     return body;
 }
@@ -10682,7 +10621,7 @@ protected:
 /// The stateless osb_client `Camera2d` base client.
 class Camera2dBase {
 public:
-    /// Create an empty 2D camera value to keyframe in a scene.
+    /// Create an empty 2D camera value to add to a world.
     static Json create();
 
     /// Sample a 2D camera's position, zoom and rotation at a time.
@@ -11066,21 +11005,6 @@ protected:
 /// The stateless osb_client `Scene2d` base client.
 class Scene2dBase {
 public:
-    /// Select a 2D scene's active camera: the active-command camera with the largest index.
-    static Json active_camera(const Scene2dActiveCameraOptions& options);
-
-    /// Select a 2D scene's active camera: the active-command camera with the largest index.
-    template <typename T, std::enable_if_t<std::is_constructible_v<Scene2dModel, T>, int> = 0> static Json active_camera(T&& value);
-
-    /// Select a 2D scene's active camera: the active-command camera with the largest index.
-    static Json active_camera(Scene2dModel scene, std::optional<double> time);
-
-    /// Add a 2D camera node to a scene and return the updated scene.
-    static Json add_camera(const Scene2dAddCameraOptions& options);
-
-    /// Add a 2D camera node to a scene and return the updated scene.
-    static Json add_camera(Camera2dModel camera, Scene2dModel scene);
-
     /// Append a child node to a 2D scene and return the updated scene.
     static Json add_child(const Scene2dAddChildOptions& options);
 
@@ -11092,9 +11016,6 @@ public:
 
     /// Add a timeline context to a 2D scene and return the updated scene.
     static Json add_timeline(Scene2dModel scene, TimelineContextModel timeline);
-
-    /// Create an empty 2D camera value for a 2D scene.
-    static Json create_camera();
 
     /// Create a 2D line node value referencing a line texture.
     static Json create_line(const Line2dCreateOptions& options);
@@ -11191,21 +11112,6 @@ protected:
 /// The stateless osb_client `Scene3d` base client.
 class Scene3dBase {
 public:
-    /// Select a 3D scene's active camera: the active-command camera with the largest index.
-    static Json active_camera(const Scene3dActiveCameraOptions& options);
-
-    /// Select a 3D scene's active camera: the active-command camera with the largest index.
-    template <typename T, std::enable_if_t<std::is_constructible_v<Scene3dModel, T>, int> = 0> static Json active_camera(T&& value);
-
-    /// Select a 3D scene's active camera: the active-command camera with the largest index.
-    static Json active_camera(Scene3dModel scene, std::optional<double> time);
-
-    /// Add a 3D camera node to a scene and return the updated scene.
-    static Json add_camera(const Scene3dAddCameraOptions& options);
-
-    /// Add a 3D camera node to a scene and return the updated scene.
-    static Json add_camera(Camera3dModel camera, Scene3dModel scene);
-
     /// Append a child node to a 3D scene and return the updated scene.
     static Json add_child(const Scene3dAddChildOptions& options);
 
@@ -11217,15 +11123,6 @@ public:
 
     /// Add a timeline context to a 3D scene and return the updated scene.
     static Json add_timeline(Scene3dModel scene, TimelineContextModel timeline);
-
-    /// Create an empty 3D camera value of the requested kind.
-    static Json create_camera(const Camera3dCreateOptions& options);
-
-    /// Create an empty 3D camera value of the requested kind.
-    static Json create_camera();
-
-    /// Create an empty 3D camera value of the requested kind.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json create_camera(T&& value);
 
     /// Create a 3D line node for a scene with optional thickness and bitmap size.
     static Json create_line(const Line3dCreateOptions& options);
@@ -11293,16 +11190,16 @@ public:
     /// Create a 3D triangle node for a scene with a texture path and optional origin.
     static Json create_triangle(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
 
-    /// Bake a 3D scene into a storyboard model with resolved command spans.
+    /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
     static Json generate(const Scene3dGenerateOptions& options);
 
-    /// Bake a 3D scene into a storyboard model with resolved command spans.
+    /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json generate(T&& value);
 
-    /// Return the 3D scene's keyframed time span.
+    /// Return the 3D scene's node and timeline keyframed time span.
     static Json time_range(const Scene3dTimeRangeOptions& options);
 
-    /// Return the 3D scene's keyframed time span.
+    /// Return the 3D scene's node and timeline keyframed time span.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json time_range(T&& value);
 
 protected:
@@ -11654,10 +11551,10 @@ public:
     /// Select the active world timeline: the active-command timeline with the largest index.
     static Json active_timeline(WorldModel world, std::optional<double> time);
 
-    /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
     static Json add_camera(const WorldAddCameraOptions& options);
 
-    /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
     static Json add_camera(SceneCameraValue camera, WorldModel world);
 
     /// Add a 2D or 3D scene to a world; scenes may only belong to worlds and timelines.
@@ -11672,20 +11569,59 @@ public:
     /// Add a timeline context to a world; timelines may only belong to worlds and scenes.
     static Json add_timeline(TimelineContextModel timeline, WorldModel world);
 
-    /// Create an empty world value with its default 10x-50x scene-space configuration.
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
     static Json create(const WorldCreateOptions& options);
 
-    /// Create an empty world value with its default 10x-50x scene-space configuration.
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
     static Json create();
 
-    /// Create an empty world value with its default 10x-50x scene-space configuration.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json create(T&& value);
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int> = 0> static Json create(T&& value);
 
-    /// Create an empty world value with its default 10x-50x scene-space configuration.
-    static Json create(std::optional<std::string> kind, std::optional<std::string> name);
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color);
 
-    /// Create an empty world value with its default 10x-50x scene-space configuration.
-    static Json create(std::optional<std::string> kind, std::optional<std::string> name, std::optional<WorldSpace> space);
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline);
+
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+    static Json create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline, std::optional<std::vector<Keyframe1>> z_depth);
 
     /// Sample world-space depth-of-field opacity and blur for a camera distance.
     static Json dof_at(const WorldDistanceOptions& options);
@@ -11693,13 +11629,13 @@ public:
     /// Sample world-space depth-of-field opacity and blur for a camera distance.
     static Json dof_at(double distance, WorldModel world);
 
-    /// Bake a world's active scenes and cameras through its world space into a storyboard model.
+    /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
     static Json generate(const WorldGenerateOptions& options);
 
-    /// Bake a world's active scenes and cameras through its world space into a storyboard model.
+    /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
     template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json generate(T&& value);
 
-    /// Bake a world's active scenes and cameras through its world space into a storyboard model.
+    /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
     static Json generate(WorldModel world, std::optional<BakeOptions> options);
 
     /// Select the world-space LOD level for a distance in world units.
@@ -11708,16 +11644,16 @@ public:
     /// Select the world-space LOD level for a distance in world units.
     static Json lod_at(double distance, WorldModel world);
 
-    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
     static Json space(const WorldOptions& options);
 
-    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
     template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json space(T&& value);
 
-    /// Return the keyframed time span across a world's scenes, cameras and timelines.
+    /// Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
     static Json time_range(const WorldOptions& options);
 
-    /// Return the keyframed time span across a world's scenes, cameras and timelines.
+    /// Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
     template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json time_range(T&& value);
 
 protected:
@@ -11733,12 +11669,6 @@ public:
 
     /// Return the active .osu beatmap selected by a timeline's mapset and difficulty context.
     template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextModel, T>, int> = 0> static Json active_beatmap(T&& value);
-
-    /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-    static Json add_camera(const TimelineContextAddCameraOptions& options);
-
-    /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-    static Json add_camera(SceneCameraValue camera, TimelineContextModel timeline);
 
     /// Add a scene to a timeline context; scenes may belong to worlds and timelines.
     static Json add_scene(const TimelineContextAddSceneOptions& options);
@@ -11776,22 +11706,22 @@ public:
     /// Return the active mapset, difficulty, beatmap metadata and sampled BPM of a timeline context.
     static Json context_info(TimelineContextModel timeline, std::optional<double> time);
 
-    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     static Json create(const TimelineContextCreateOptions& options);
 
-    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     static Json create();
 
-    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<double>, T>, int> = 0> static Json create(T&& value);
 
-    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     static Json create(std::optional<double> end_time, std::optional<int> index);
 
-    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     static Json create(std::optional<double> end_time, std::optional<int> index, std::optional<std::string> name);
 
-    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     static Json create(std::optional<double> end_time, std::optional<int> index, std::optional<std::string> name, std::optional<double> start_time);
 
     /// Switch a timeline's active .osu difficulty by name.
@@ -12745,31 +12675,31 @@ public:
     /// Create an audio client bound to this generator's runtime.
     Audio create_audio();
 
-    /// Create an empty 2D camera value for use in a scene.
+    /// Create an empty 2D camera value for use in a world.
     Json create_camera2d(const GeneratorCamera2dCreateOptions& options);
 
-    /// Create an empty 2D camera value for use in a scene.
+    /// Create an empty 2D camera value for use in a world.
     Json create_camera2d();
 
-    /// Create an empty 2D camera value for use in a scene.
+    /// Create an empty 2D camera value for use in a world.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Json create_camera2d(T&& value);
 
-    /// Create an empty 2D camera value for use in a scene.
+    /// Create an empty 2D camera value for use in a world.
     Json create_camera2d(std::optional<int> index, std::optional<std::string> name);
 
-    /// Create an empty 3D camera value for use in a scene.
+    /// Create an empty 3D camera value for use in a world.
     Json create_camera3d(const GeneratorCamera3dCreateOptions& options);
 
-    /// Create an empty 3D camera value for use in a scene.
+    /// Create an empty 3D camera value for use in a world.
     Json create_camera3d();
 
-    /// Create an empty 3D camera value for use in a scene.
+    /// Create an empty 3D camera value for use in a world.
     template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<int>, T>, int> = 0> Json create_camera3d(T&& value);
 
-    /// Create an empty 3D camera value for use in a scene.
+    /// Create an empty 3D camera value for use in a world.
     Json create_camera3d(std::optional<int> index, std::optional<std::string> kind);
 
-    /// Create an empty 3D camera value for use in a scene.
+    /// Create an empty 3D camera value for use in a world.
     Json create_camera3d(std::optional<int> index, std::optional<std::string> kind, std::optional<std::string> name);
 
     /// Create an anonymous nested child group beneath a layer selected like getLayer.
@@ -12842,13 +12772,52 @@ public:
     Json create_world();
 
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> Json create_world(T&& value);
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int> = 0> Json create_world(T&& value);
 
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    Json create_world(std::optional<std::string> kind, std::optional<std::string> name);
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color);
 
     /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
-    Json create_world(std::optional<std::string> kind, std::optional<std::string> name, std::optional<WorldSpace> space);
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline);
+
+    /// Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+    Json create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline, std::optional<std::vector<Keyframe1>> z_depth);
 
     /// Build and return the storyboard model authored through the generator runtime.
     virtual Json generate();
@@ -17786,34 +17755,6 @@ inline Json TextBase::plane(GlyphAtlas atlas, std::string text, std::optional<Te
     return plane(positional_options);
 }
 
-inline Json Scene2dBase::active_camera(const Scene2dActiveCameraOptions& options) {
-    return detail::call(configuration(), "Scene2d.activeCamera", request_json(options));
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<Scene2dModel, T>, int>> inline Json Scene2dBase::active_camera(T&& value) {
-    Scene2dActiveCameraOptions positional_options;
-    positional_options.scene = std::forward<T>(value);
-    return active_camera(positional_options);
-}
-
-inline Json Scene2dBase::active_camera(Scene2dModel scene, std::optional<double> time) {
-    Scene2dActiveCameraOptions positional_options;
-    positional_options.scene = scene;
-    positional_options.time = time;
-    return active_camera(positional_options);
-}
-
-inline Json Scene2dBase::add_camera(const Scene2dAddCameraOptions& options) {
-    return detail::call(configuration(), "Scene2d.addCamera", request_json(options));
-}
-
-inline Json Scene2dBase::add_camera(Camera2dModel camera, Scene2dModel scene) {
-    Scene2dAddCameraOptions positional_options;
-    positional_options.camera = camera;
-    positional_options.scene = scene;
-    return add_camera(positional_options);
-}
-
 inline Json Scene2dBase::add_child(const Scene2dAddChildOptions& options) {
     return detail::call(configuration(), "Scene2d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
 }
@@ -17834,10 +17775,6 @@ inline Json Scene2dBase::add_timeline(Scene2dModel scene, TimelineContextModel t
     positional_options.scene = scene;
     positional_options.timeline = timeline;
     return add_timeline(positional_options);
-}
-
-inline Json Scene2dBase::create_camera() {
-    return detail::call(configuration(), "Scene2d.createCamera", "{}");
 }
 
 inline Json Scene2dBase::create_line(const Line2dCreateOptions& options) {
@@ -18023,34 +17960,6 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, 
     return time_range(positional_options);
 }
 
-inline Json Scene3dBase::active_camera(const Scene3dActiveCameraOptions& options) {
-    return detail::call(configuration(), "Scene3d.activeCamera", request_json(options));
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<Scene3dModel, T>, int>> inline Json Scene3dBase::active_camera(T&& value) {
-    Scene3dActiveCameraOptions positional_options;
-    positional_options.scene = std::forward<T>(value);
-    return active_camera(positional_options);
-}
-
-inline Json Scene3dBase::active_camera(Scene3dModel scene, std::optional<double> time) {
-    Scene3dActiveCameraOptions positional_options;
-    positional_options.scene = scene;
-    positional_options.time = time;
-    return active_camera(positional_options);
-}
-
-inline Json Scene3dBase::add_camera(const Scene3dAddCameraOptions& options) {
-    return detail::call(configuration(), "Scene3d.addCamera", request_json(options));
-}
-
-inline Json Scene3dBase::add_camera(Camera3dModel camera, Scene3dModel scene) {
-    Scene3dAddCameraOptions positional_options;
-    positional_options.camera = camera;
-    positional_options.scene = scene;
-    return add_camera(positional_options);
-}
-
 inline Json Scene3dBase::add_child(const Scene3dAddChildOptions& options) {
     return detail::call(configuration(), "Scene3d.addChild", "{\"scene\":" + options.scene_json + ",\"child\":" + options.child_json + "}");
 }
@@ -18071,21 +17980,6 @@ inline Json Scene3dBase::add_timeline(Scene3dModel scene, TimelineContextModel t
     positional_options.scene = scene;
     positional_options.timeline = timeline;
     return add_timeline(positional_options);
-}
-
-inline Json Scene3dBase::create_camera(const Camera3dCreateOptions& options) {
-    return detail::call(configuration(), "Scene3d.createCamera", request_json(options));
-}
-
-inline Json Scene3dBase::create_camera() {
-    Camera3dCreateOptions positional_options;
-    return create_camera(positional_options);
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json Scene3dBase::create_camera(T&& value) {
-    Camera3dCreateOptions positional_options;
-    positional_options.kind = std::forward<T>(value);
-    return create_camera(positional_options);
 }
 
 inline Json Scene3dBase::create_line(const Line3dCreateOptions& options) {
@@ -18870,24 +18764,219 @@ inline Json WorldBase::create() {
     return create(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json WorldBase::create(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int>> inline Json WorldBase::create(T&& value) {
     WorldCreateOptions positional_options;
-    positional_options.kind = std::forward<T>(value);
+    positional_options.children = std::forward<T>(value);
     return create(positional_options);
 }
 
-inline Json WorldBase::create(std::optional<std::string> kind, std::optional<std::string> name) {
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color) {
     WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
     positional_options.kind = kind;
     positional_options.name = name;
     return create(positional_options);
 }
 
-inline Json WorldBase::create(std::optional<std::string> kind, std::optional<std::string> name, std::optional<WorldSpace> space) {
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity) {
     WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
     positional_options.kind = kind;
     positional_options.name = name;
+    positional_options.opacity = opacity;
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    positional_options.rotation_x = rotation_x;
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    positional_options.rotation_x = rotation_x;
+    positional_options.rotation_y = rotation_y;
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    positional_options.rotation_x = rotation_x;
+    positional_options.rotation_y = rotation_y;
+    positional_options.rotation_z = rotation_z;
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    positional_options.rotation_x = rotation_x;
+    positional_options.rotation_y = rotation_y;
+    positional_options.rotation_z = rotation_z;
+    positional_options.scale = scale;
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    positional_options.rotation_x = rotation_x;
+    positional_options.rotation_y = rotation_y;
+    positional_options.rotation_z = rotation_z;
+    positional_options.scale = scale;
     positional_options.space = space;
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    positional_options.rotation_x = rotation_x;
+    positional_options.rotation_y = rotation_y;
+    positional_options.rotation_z = rotation_z;
+    positional_options.scale = scale;
+    positional_options.space = space;
+    positional_options.timeline = timeline;
+    return create(positional_options);
+}
+
+inline Json WorldBase::create(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline, std::optional<std::vector<Keyframe1>> z_depth) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    positional_options.rotation_x = rotation_x;
+    positional_options.rotation_y = rotation_y;
+    positional_options.rotation_z = rotation_z;
+    positional_options.scale = scale;
+    positional_options.space = space;
+    positional_options.timeline = timeline;
+    positional_options.z_depth = z_depth;
     return create(positional_options);
 }
 
@@ -18958,17 +19047,6 @@ template <typename T, std::enable_if_t<std::is_constructible_v<TimelineContextMo
     TimelineContextOptions positional_options;
     positional_options.timeline = std::forward<T>(value);
     return active_beatmap(positional_options);
-}
-
-inline Json TimelineContextBase::add_camera(const TimelineContextAddCameraOptions& options) {
-    return detail::call(configuration(), "TimelineContext.addCamera", request_json(options));
-}
-
-inline Json TimelineContextBase::add_camera(SceneCameraValue camera, TimelineContextModel timeline) {
-    TimelineContextAddCameraOptions positional_options;
-    positional_options.camera = camera;
-    positional_options.timeline = timeline;
-    return add_camera(positional_options);
 }
 
 inline Json TimelineContextBase::add_scene(const TimelineContextAddSceneOptions& options) {
@@ -21021,24 +21099,219 @@ inline Json GeneratorBase::create_world() {
     return create_world(positional_options);
 }
 
-template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int>> inline Json GeneratorBase::create_world(T&& value) {
+template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<Node3dModel>>, T>, int>> inline Json GeneratorBase::create_world(T&& value) {
     WorldCreateOptions positional_options;
-    positional_options.kind = std::forward<T>(value);
+    positional_options.children = std::forward<T>(value);
     return create_world(positional_options);
 }
 
-inline Json GeneratorBase::create_world(std::optional<std::string> kind, std::optional<std::string> name) {
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color) {
     WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
     positional_options.kind = kind;
     positional_options.name = name;
     return create_world(positional_options);
 }
 
-inline Json GeneratorBase::create_world(std::optional<std::string> kind, std::optional<std::string> name, std::optional<WorldSpace> space) {
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity) {
     WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
     positional_options.kind = kind;
     positional_options.name = name;
+    positional_options.opacity = opacity;
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    positional_options.rotation_x = rotation_x;
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    positional_options.rotation_x = rotation_x;
+    positional_options.rotation_y = rotation_y;
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    positional_options.rotation_x = rotation_x;
+    positional_options.rotation_y = rotation_y;
+    positional_options.rotation_z = rotation_z;
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    positional_options.rotation_x = rotation_x;
+    positional_options.rotation_y = rotation_y;
+    positional_options.rotation_z = rotation_z;
+    positional_options.scale = scale;
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    positional_options.rotation_x = rotation_x;
+    positional_options.rotation_y = rotation_y;
+    positional_options.rotation_z = rotation_z;
+    positional_options.scale = scale;
     positional_options.space = space;
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    positional_options.rotation_x = rotation_x;
+    positional_options.rotation_y = rotation_y;
+    positional_options.rotation_z = rotation_z;
+    positional_options.scale = scale;
+    positional_options.space = space;
+    positional_options.timeline = timeline;
+    return create_world(positional_options);
+}
+
+inline Json GeneratorBase::create_world(std::optional<std::vector<Node3dModel>> children, std::optional<std::vector<Keyframe4>> color, std::optional<std::string> kind, std::optional<std::string> name, std::optional<std::vector<Keyframe1>> opacity, std::optional<std::vector<Keyframe3>> pivot, std::optional<std::vector<Keyframe3>> position, std::optional<std::vector<Keyframe3>> rotation, std::optional<std::vector<Keyframe4>> rotation_quaternion, std::optional<std::vector<Keyframe1>> rotation_x, std::optional<std::vector<Keyframe1>> rotation_y, std::optional<std::vector<Keyframe1>> rotation_z, std::optional<std::vector<Keyframe3>> scale, std::optional<WorldSpace> space, std::optional<TransformTimeline3d> timeline, std::optional<std::vector<Keyframe1>> z_depth) {
+    WorldCreateOptions positional_options;
+    positional_options.children = children;
+    positional_options.color = color;
+    positional_options.kind = kind;
+    positional_options.name = name;
+    positional_options.opacity = opacity;
+    positional_options.pivot = pivot;
+    positional_options.position = position;
+    positional_options.rotation = rotation;
+    positional_options.rotation_quaternion = rotation_quaternion;
+    positional_options.rotation_x = rotation_x;
+    positional_options.rotation_y = rotation_y;
+    positional_options.rotation_z = rotation_z;
+    positional_options.scale = scale;
+    positional_options.space = space;
+    positional_options.timeline = timeline;
+    positional_options.z_depth = z_depth;
     return create_world(positional_options);
 }
 

@@ -30,20 +30,20 @@ namespace tochiRes.osbTK.Api
     {
         #region Synchronous Operations
         /// <summary>
-        /// Create an empty 2D camera value to keyframe in a scene.
+        /// Create an empty 2D camera value to add to a world.
         /// </summary>
         /// <remarks>
-        /// Create an empty 2D camera value to keyframe in a scene.
+        /// Create an empty 2D camera value to add to a world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Camera2d</returns>
         Camera2d Create();
 
         /// <summary>
-        /// Create an empty 2D camera value to keyframe in a scene.
+        /// Create an empty 2D camera value to add to a world.
         /// </summary>
         /// <remarks>
-        /// Create an empty 2D camera value to keyframe in a scene.
+        /// Create an empty 2D camera value to add to a world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of Camera2d</returns>
@@ -77,10 +77,10 @@ namespace tochiRes.osbTK.Api
     {
         #region Asynchronous Operations
         /// <summary>
-        /// Create an empty 2D camera value to keyframe in a scene.
+        /// Create an empty 2D camera value to add to a world.
         /// </summary>
         /// <remarks>
-        /// Create an empty 2D camera value to keyframe in a scene.
+        /// Create an empty 2D camera value to add to a world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -88,10 +88,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Camera2d> CreateAsync(System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Create an empty 2D camera value to keyframe in a scene.
+        /// Create an empty 2D camera value to add to a world.
         /// </summary>
         /// <remarks>
-        /// Create an empty 2D camera value to keyframe in a scene.
+        /// Create an empty 2D camera value to add to a world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -332,7 +332,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 2D camera value to keyframe in a scene. Create an empty 2D camera value to keyframe in a scene.
+        /// Create an empty 2D camera value to add to a world. Create an empty 2D camera value to add to a world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>Camera2d</returns>
@@ -343,7 +343,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 2D camera value to keyframe in a scene. Create an empty 2D camera value to keyframe in a scene.
+        /// Create an empty 2D camera value to add to a world. Create an empty 2D camera value to add to a world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of Camera2d</returns>
@@ -380,7 +380,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 2D camera value to keyframe in a scene. Create an empty 2D camera value to keyframe in a scene.
+        /// Create an empty 2D camera value to add to a world. Create an empty 2D camera value to add to a world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
@@ -392,7 +392,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 2D camera value to keyframe in a scene. Create an empty 2D camera value to keyframe in a scene.
+        /// Create an empty 2D camera value to add to a world. Create an empty 2D camera value to add to a world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>

@@ -23,7 +23,7 @@ pub struct WorldSpaceResult {
     /// Default depth-of-field range.
     #[serde(rename = "dofRange")]
     pub dof_range: f64,
-    /// Default camera far clip plane.
+    /// Resolved far clip plane; always covers every hosted camera's far clip range.
     #[serde(rename = "farClip")]
     pub far_clip: f64,
     /// LOD distance thresholds in world units.
@@ -32,7 +32,7 @@ pub struct WorldSpaceResult {
     /// Number of LOD levels (`lodDistances` length plus the closest level).
     #[serde(rename = "lodLevels")]
     pub lod_levels: i32,
-    /// Default camera near clip plane.
+    /// Resolved near clip plane; always covers every hosted camera's near clip range.
     #[serde(rename = "nearClip")]
     pub near_clip: f64,
     /// The uniform world/scene scale factor.

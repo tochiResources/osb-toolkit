@@ -656,16 +656,21 @@ pub fn generator_generate_scene(value: &Value) -> String {
             &scene.bake(&Scene2dOptions::default()),
         ));
     }
-    let Some(mut scene) = request.scene.scene3d else {
+    let Some(scene) = request.scene.scene3d else {
         return error_json("Generator.generateScene requires a 2d or 3d scene");
     };
-    let camera = crate::world_ops::select_active_camera3d(&scene, scene.options.start_time);
-    scene.camera = camera;
-    scene.cameras = Vec::new();
-    let scene_value = match serde_json::to_value(&scene) {
+    let mut scene_value = match serde_json::to_value(&scene) {
         Ok(value) => value,
         Err(error) => return error_json(&error.to_string()),
     };
+    if let Some(object) = scene_value.as_object_mut() {
+        match serde_json::to_value(crate::world_ops::fallback_camera3d()) {
+            Ok(camera) => {
+                object.insert("camera".to_string(), camera);
+            }
+            Err(error) => return error_json(&error.to_string()),
+        }
+    }
     let input: Bake3dInput = match parse(&scene_value) {
         Ok(input) => input,
         Err(error) => return error_json(&error),
@@ -812,10 +817,6 @@ pub fn generator_create_camera3d(value: &Value) -> String {
     }
 }
 
-pub fn scene2d_create_camera(_value: &Value) -> String {
-    to_json(&osb_api::storyboarding2d::Camera2d::default())
-}
-
 pub fn scene3d_create_line(value: &Value) -> String {
     line3d_create(value)
 }
@@ -826,10 +827,6 @@ pub fn scene3d_create_triangle(value: &Value) -> String {
 
 pub fn scene3d_create_mesh(value: &Value) -> String {
     mesh3d_create(value)
-}
-
-pub fn scene3d_create_camera(value: &Value) -> String {
-    camera3d_create(value)
 }
 
 pub fn object3d_add_child(value: &Value) -> String {

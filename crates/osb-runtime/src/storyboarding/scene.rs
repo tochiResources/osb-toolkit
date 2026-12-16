@@ -1140,9 +1140,8 @@ pub struct ResolvedChannels2d {
     pub time_range: (f64, f64),
 }
 
-/// A 2D scene: a root [`Node2d`], ordered camera nodes and a time range. A
-/// world is a separate container (see `crate::world`) that hosts one or more
-/// scenes.
+/// A 2D scene: a root [`Node2d`] and a time range. Cameras belong to worlds
+/// (`see crate::storyboarding3d::World3d`) rather than scenes.
 #[derive(Debug, Clone)]
 pub struct Scene2d {
     /// A label for the scene.
@@ -1151,10 +1150,6 @@ pub struct Scene2d {
     pub index: Option<i64>,
     /// The scene's root node.
     pub root: Node2d,
-    /// The legacy/single camera (used when `cameras` is empty).
-    pub camera: Camera2d,
-    /// The scene's cameras, ordered by insertion.
-    pub cameras: Vec<Camera2d>,
     /// The scene's start time (used when the options leave the range open).
     pub start_time: f64,
     /// The scene's end time.
@@ -1171,47 +1166,18 @@ impl Default for Scene2d {
 pub type SceneGraph2d = Scene2d;
 
 impl Scene2d {
-    /// An empty scene with an identity root and camera.
+    /// An empty scene with an identity root.
     pub fn new() -> Self {
         Scene2d {
             name: String::new(),
             index: None,
             root: Node2d::default(),
-            camera: Camera2d::identity(),
-            cameras: Vec::new(),
             start_time: 0.0,
             end_time: 0.0,
         }
     }
 
-    /// Selects the active camera: among `cameras` with active commands at
-    /// `time`, the largest index (position when no explicit index is set).
-    /// Falls back to the legacy camera when no camera is active.
-    pub fn active_camera_at(&self, time: Option<f64>) -> Option<&Camera2d> {
-        self.cameras
-            .iter()
-            .enumerate()
-            .filter(|(_, camera)| camera.has_active_commands_at(time))
-            .max_by_key(|(position, camera)| (camera.index.unwrap_or(*position as i64), *position))
-            .map(|(_, camera)| camera)
-    }
-
-    /// The camera used for baking at a start time: the active camera, otherwise
-    /// the largest-index camera when cameras were supplied, otherwise the
-    /// legacy camera.
-    pub fn selected_camera_at(&self, time: Option<f64>) -> &Camera2d {
-        if let Some(camera) = self.active_camera_at(time) {
-            return camera;
-        }
-        self.cameras
-            .iter()
-            .enumerate()
-            .max_by_key(|(position, camera)| (camera.index.unwrap_or(*position as i64), *position))
-            .map(|(_, camera)| camera)
-            .unwrap_or(&self.camera)
-    }
-
-    /// Whether the scene has active commands (nodes, cameras or children).
+    /// Whether the scene has active commands (nodes or children).
     pub fn has_active_commands_at(&self, time: Option<f64>) -> bool {
         let in_range = |range: Option<(f64, f64)>| match (range, time) {
             (Some((start, end)), Some(time)) => time >= start && time <= end,
@@ -1219,16 +1185,10 @@ impl Scene2d {
             _ => false,
         };
         let node_range = self.root.time_range();
-        let active_node = match time {
+        match time {
             Some(time) => in_range(node_range) && node_has_animated_commands(&self.root, time),
             None => in_range(node_range) && node_has_any_commands(&self.root),
-        };
-        active_node
-            || self
-                .cameras
-                .iter()
-                .any(|camera| camera.has_active_commands_at(time))
-            || self.camera.has_active_commands_at(time)
+        }
     }
 
     /// A scene rooted at `root`.
@@ -1253,22 +1213,13 @@ impl Scene2d {
         self
     }
 
-    /// The scene's occupied `[start, end]` range (nodes + cameras).
+    /// The scene's occupied `[start, end]` range (nodes).
     pub fn time_range(&self) -> Option<(f64, f64)> {
-        let mut range = self.root.time_range();
-        for camera in std::iter::once(&self.camera).chain(self.cameras.iter()) {
-            if let Some((start, end)) = camera.time_range() {
-                range = Some(match range {
-                    Some((lo, hi)) => (lo.min(start), hi.max(end)),
-                    None => (start, end),
-                });
-            }
-        }
-        range
+        self.root.time_range()
     }
 
     /// Resolves the scene into per-sprite command sets by sampling the composed
-    /// transforms (camera + nodes) over the sample range.
+    /// node transforms over the sample range.
     pub fn resolve(&self, options: &Scene2dOptions) -> Vec<ResolvedSprite2d> {
         self.resolve_channels(options)
             .iter()
@@ -1276,13 +1227,9 @@ impl Scene2d {
             .collect()
     }
 
-    /// Resolves the scene into per-sprite keyframe channels (active camera applied).
+    /// Resolves the scene into per-sprite keyframe channels with an identity camera.
     pub fn resolve_channels(&self, options: &Scene2dOptions) -> Vec<ResolvedChannels2d> {
-        let time = options
-            .start_time
-            .ne(&options.end_time)
-            .then_some(options.start_time);
-        self.resolve_channels_with(self.selected_camera_at(time), options)
+        self.resolve_channels_with(&Camera2d::identity(), options)
     }
 
     /// Resolves the scene into per-sprite keyframe channels with an explicit
@@ -1341,7 +1288,22 @@ impl Scene2d {
 
     /// Bakes the scene into an existing [`Storyboard`] (so several worlds compose).
     pub fn bake_into(&self, storyboard: &mut Storyboard, options: &Scene2dOptions) {
-        for resolved in self.resolve(options) {
+        self.bake_into_with_camera(storyboard, &Camera2d::identity(), options);
+    }
+
+    /// Bakes the scene into an existing [`Storyboard`] using an explicit camera
+    /// supplied by the hosting world.
+    pub fn bake_into_with_camera(
+        &self,
+        storyboard: &mut Storyboard,
+        camera: &Camera2d,
+        options: &Scene2dOptions,
+    ) {
+        for resolved in self
+            .resolve_channels_with(camera, options)
+            .iter()
+            .map(channels_to_resolved_sprite)
+        {
             let handle =
                 storyboard.create_sprite(resolved.layer, resolved.texture_path, resolved.origin);
             let sprite = storyboard.sprite_mut(handle);

@@ -1936,9 +1936,9 @@ func (r GeneratorAPICreateCamera2dRequest) Execute() (*Camera2d, *http.Response,
 }
 
 /*
-CreateCamera2d Create an empty 2D camera value for use in a scene.
+CreateCamera2d Create an empty 2D camera value for use in a world.
 
-Create an empty 2D camera value for use in a scene.
+Create an empty 2D camera value for use in a world.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateCamera2dRequest
@@ -2047,9 +2047,9 @@ func (r GeneratorAPICreateCamera3dRequest) Execute() (*Camera3d, *http.Response,
 }
 
 /*
-CreateCamera3d Create an empty 3D camera value for use in a scene.
+CreateCamera3d Create an empty 3D camera value for use in a world.
 
-Create an empty 3D camera value for use in a scene.
+Create an empty 3D camera value for use in a world.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPICreateCamera3dRequest
@@ -3368,9 +3368,9 @@ func (r GeneratorAPIGetCameraRequest) Execute() (*SceneCameraValue, *http.Respon
 }
 
 /*
-GetCamera Find a generator or scene camera by index or name.
+GetCamera Find a generator or world camera by index or name.
 
-Find a generator or scene camera by index or name.
+Find a generator or world camera by index or name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetCameraRequest
@@ -3479,9 +3479,9 @@ func (r GeneratorAPIGetCamera2dRequest) Execute() (*Camera2d, *http.Response, er
 }
 
 /*
-GetCamera2d Find a 2D generator or scene camera by index or name.
+GetCamera2d Find a 2D generator or world camera by index or name.
 
-Find a 2D generator or scene camera by index or name.
+Find a 2D generator or world camera by index or name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetCamera2dRequest
@@ -3590,9 +3590,9 @@ func (r GeneratorAPIGetCamera3dRequest) Execute() (*Camera3d, *http.Response, er
 }
 
 /*
-GetCamera3d Find a 3D generator or scene camera by index or name.
+GetCamera3d Find a 3D generator or world camera by index or name.
 
-Find a 3D generator or scene camera by index or name.
+Find a 3D generator or world camera by index or name.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return GeneratorAPIGetCamera3dRequest

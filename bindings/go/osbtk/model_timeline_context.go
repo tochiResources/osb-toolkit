@@ -17,14 +17,12 @@ import (
 // checks if the TimelineContext type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &TimelineContext{}
 
-// TimelineContext A timeline context: a timeline hosted by a world or scene that can contain cameras and scenes and owns switchable mapsets/difficulties for generator context queries.
+// TimelineContext A timeline context: a timeline hosted by a world or scene that can contain scenes and owns switchable mapsets/difficulties for generator context queries.
 type TimelineContext struct {
 	// The selected difficulty name (`.osu` `version`) in the active mapset.
 	ActiveDifficulty NullableString `json:"activeDifficulty,omitempty"`
 	// The selected mapset name.
 	ActiveMapset NullableString `json:"activeMapset,omitempty"`
-	// Cameras hosted by the timeline.
-	Cameras []SceneCameraValue `json:"cameras,omitempty"`
 	// The timeline's end time in milliseconds.
 	EndTime NullableFloat64 `json:"endTime,omitempty"`
 	// The timeline's selection index (largest active index wins).
@@ -140,38 +138,6 @@ func (o *TimelineContext) SetActiveMapsetNil() {
 // UnsetActiveMapset ensures that no value is present for ActiveMapset, not even an explicit nil
 func (o *TimelineContext) UnsetActiveMapset() {
 	o.ActiveMapset.Unset()
-}
-
-// GetCameras returns the Cameras field value if set, zero value otherwise.
-func (o *TimelineContext) GetCameras() []SceneCameraValue {
-	if o == nil || IsNil(o.Cameras) {
-		var ret []SceneCameraValue
-		return ret
-	}
-	return o.Cameras
-}
-
-// GetCamerasOk returns a tuple with the Cameras field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *TimelineContext) GetCamerasOk() ([]SceneCameraValue, bool) {
-	if o == nil || IsNil(o.Cameras) {
-		return nil, false
-	}
-	return o.Cameras, true
-}
-
-// HasCameras returns a boolean if a field has been set.
-func (o *TimelineContext) HasCameras() bool {
-	if o != nil && !IsNil(o.Cameras) {
-		return true
-	}
-
-	return false
-}
-
-// SetCameras gets a reference to the given []SceneCameraValue and assigns it to the Cameras field.
-func (o *TimelineContext) SetCameras(v []SceneCameraValue) {
-	o.Cameras = v
 }
 
 // GetEndTime returns the EndTime field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -425,9 +391,6 @@ func (o TimelineContext) ToMap() (map[string]interface{}, error) {
 	}
 	if o.ActiveMapset.IsSet() {
 		toSerialize["activeMapset"] = o.ActiveMapset.Get()
-	}
-	if !IsNil(o.Cameras) {
-		toSerialize["cameras"] = o.Cameras
 	}
 	if o.EndTime.IsSet() {
 		toSerialize["endTime"] = o.EndTime.Get()

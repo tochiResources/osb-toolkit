@@ -11,20 +11,9 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Scene2d : A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
+/// Scene2d : A plain 2D scene: a node tree, timelines and a time range. Cameras belong to worlds, never scenes.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Scene2d {
-    /// The legacy/single camera (used when `cameras` is empty).
-    #[serde(
-        rename = "camera",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub camera: Option<Option<Box<models::Camera2d>>>,
-    /// The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
-    #[serde(rename = "cameras", skip_serializing_if = "Option::is_none")]
-    pub cameras: Option<Vec<models::Camera2d>>,
     /// The bake end time in milliseconds.
     #[serde(
         rename = "endTime",
@@ -66,11 +55,9 @@ pub struct Scene2d {
 }
 
 impl Scene2d {
-    /// A plain 2D scene: a node tree, ordered cameras, timelines and a time range.
+    /// A plain 2D scene: a node tree, timelines and a time range. Cameras belong to worlds, never scenes.
     pub fn new() -> Scene2d {
         Scene2d {
-            camera: None,
-            cameras: None,
             end_time: None,
             index: None,
             name: None,

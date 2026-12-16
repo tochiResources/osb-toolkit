@@ -20,13 +20,6 @@ import {
     MapsetToJSON,
     MapsetToJSONTyped,
 } from './Mapset';
-import type { SceneCameraValue } from './SceneCameraValue';
-import {
-    SceneCameraValueFromJSON,
-    SceneCameraValueFromJSONTyped,
-    SceneCameraValueToJSON,
-    SceneCameraValueToJSONTyped,
-} from './SceneCameraValue';
 import type { Scene } from './Scene';
 import {
     SceneFromJSON,
@@ -37,8 +30,7 @@ import {
 
 /**
  * A timeline context: a timeline hosted by a world or scene that can contain
- * cameras and scenes and owns switchable mapsets/difficulties for generator
- * context queries.
+ * scenes and owns switchable mapsets/difficulties for generator context queries.
  * @export
  * @interface TimelineContext
  */
@@ -51,10 +43,6 @@ export interface TimelineContext {
      * The selected mapset name.
      */
     activeMapset?: string | null;
-    /**
-     * Cameras hosted by the timeline.
-     */
-    cameras?: Array<SceneCameraValue>;
     /**
      * The timeline's end time in milliseconds.
      */
@@ -106,7 +94,6 @@ export function TimelineContextFromJSONTyped(json: any, ignoreDiscriminator: boo
         
         'activeDifficulty': json['activeDifficulty'] === undefined ? undefined : json['activeDifficulty'] === null ? null : json['activeDifficulty'],
         'activeMapset': json['activeMapset'] === undefined ? undefined : json['activeMapset'] === null ? null : json['activeMapset'],
-        'cameras': json['cameras'] == null ? undefined : ((json['cameras'] as Array<any>).map(SceneCameraValueFromJSON)),
         'endTime': json['endTime'] === undefined ? undefined : json['endTime'] === null ? null : json['endTime'],
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'mapsets': json['mapsets'] == null ? undefined : ((json['mapsets'] as Array<any>).map(MapsetFromJSON)),
@@ -135,7 +122,6 @@ export function TimelineContextToJSONTyped(value?: TimelineContext | null, ignor
         
         'activeDifficulty': value['activeDifficulty'],
         'activeMapset': value['activeMapset'],
-        'cameras': value['cameras'] == null ? undefined : ((value['cameras'] as Array<any>).map(SceneCameraValueToJSON)),
         'endTime': value['endTime'],
         'index': value['index'],
         'mapsets': value['mapsets'] == null ? undefined : ((value['mapsets'] as Array<any>).map(MapsetToJSON)),

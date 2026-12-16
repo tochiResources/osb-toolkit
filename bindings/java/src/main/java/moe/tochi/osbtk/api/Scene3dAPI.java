@@ -27,17 +27,12 @@ import com.google.gson.reflect.TypeToken;
 import java.io.IOException;
 
 
-import moe.tochi.osbtk.model.ActiveItemResult;
 import moe.tochi.osbtk.model.BakedStoryboard;
-import moe.tochi.osbtk.model.Camera3d;
-import moe.tochi.osbtk.model.Camera3dCreateRequest;
 import moe.tochi.osbtk.model.Line3dCreateRequest;
 import moe.tochi.osbtk.model.Mesh3dCreateRequest;
 import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.Node3dCreateRequest;
 import moe.tochi.osbtk.model.Scene3d;
-import moe.tochi.osbtk.model.Scene3dActiveCameraRequest;
-import moe.tochi.osbtk.model.Scene3dAddCameraRequest;
 import moe.tochi.osbtk.model.Scene3dAddChildRequest;
 import moe.tochi.osbtk.model.Scene3dAddTimelineRequest;
 import moe.tochi.osbtk.model.Scene3dGenerateRequest;
@@ -89,260 +84,6 @@ public class Scene3dAPI {
         this.localCustomBaseUrl = customBaseUrl;
     }
 
-    /**
-     * Build call for activeCamera
-     * @param scene3dActiveCameraRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The active 3D scene camera selection </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call activeCameraCall(@javax.annotation.Nonnull Scene3dActiveCameraRequest scene3dActiveCameraRequest, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = scene3dActiveCameraRequest;
-
-        // create path and map variables
-        String localVarPath = "/bridge/Scene3d.activeCamera";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] {  };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call activeCameraValidateBeforeCall(@javax.annotation.Nonnull Scene3dActiveCameraRequest scene3dActiveCameraRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'scene3dActiveCameraRequest' is set
-        if (scene3dActiveCameraRequest == null) {
-            throw new ApiException("Missing the required parameter 'scene3dActiveCameraRequest' when calling activeCamera(Async)");
-        }
-
-        return activeCameraCall(scene3dActiveCameraRequest, _callback);
-
-    }
-
-    /**
-     * Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-     * Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-     * @param scene3dActiveCameraRequest  (required)
-     * @return ActiveItemResult
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The active 3D scene camera selection </td><td>  -  </td></tr>
-     </table>
-     */
-    public ActiveItemResult activeCamera(@javax.annotation.Nonnull Scene3dActiveCameraRequest scene3dActiveCameraRequest) throws ApiException {
-        ApiResponse<ActiveItemResult> localVarResp = _activeCameraWithHttpInfo(scene3dActiveCameraRequest);
-        return localVarResp.getData();
-    }
-
-    /**
-     * Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-     * Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-     * @param scene3dActiveCameraRequest  (required)
-     * @return ApiResponse&lt;ActiveItemResult&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The active 3D scene camera selection </td><td>  -  </td></tr>
-     </table>
-     */
-    protected ApiResponse<ActiveItemResult> _activeCameraWithHttpInfo(@javax.annotation.Nonnull Scene3dActiveCameraRequest scene3dActiveCameraRequest) throws ApiException {
-        okhttp3.Call localVarCall = activeCameraValidateBeforeCall(scene3dActiveCameraRequest, null);
-        Type localVarReturnType = new TypeToken<ActiveItemResult>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * Select a 3D scene&#39;s active camera: the active-command camera with the largest index. (asynchronously)
-     * Select a 3D scene&#39;s active camera: the active-command camera with the largest index.
-     * @param scene3dActiveCameraRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The active 3D scene camera selection </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call activeCameraAsync(@javax.annotation.Nonnull Scene3dActiveCameraRequest scene3dActiveCameraRequest, final ApiCallback<ActiveItemResult> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = activeCameraValidateBeforeCall(scene3dActiveCameraRequest, _callback);
-        Type localVarReturnType = new TypeToken<ActiveItemResult>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
-     * Build call for addCamera
-     * @param scene3dAddCameraRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The scene with the camera added </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call addCameraCall(@javax.annotation.Nonnull Scene3dAddCameraRequest scene3dAddCameraRequest, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = scene3dAddCameraRequest;
-
-        // create path and map variables
-        String localVarPath = "/bridge/Scene3d.addCamera";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] {  };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call addCameraValidateBeforeCall(@javax.annotation.Nonnull Scene3dAddCameraRequest scene3dAddCameraRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'scene3dAddCameraRequest' is set
-        if (scene3dAddCameraRequest == null) {
-            throw new ApiException("Missing the required parameter 'scene3dAddCameraRequest' when calling addCamera(Async)");
-        }
-
-        return addCameraCall(scene3dAddCameraRequest, _callback);
-
-    }
-
-    /**
-     * Add a 3D camera node to a scene and return the updated scene.
-     * Add a 3D camera node to a scene and return the updated scene.
-     * @param scene3dAddCameraRequest  (required)
-     * @return Scene3d
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The scene with the camera added </td><td>  -  </td></tr>
-     </table>
-     */
-    public Scene3d addCamera(@javax.annotation.Nonnull Scene3dAddCameraRequest scene3dAddCameraRequest) throws ApiException {
-        ApiResponse<Scene3d> localVarResp = _addCameraWithHttpInfo(scene3dAddCameraRequest);
-        return localVarResp.getData();
-    }
-
-    /**
-     * Add a 3D camera node to a scene and return the updated scene.
-     * Add a 3D camera node to a scene and return the updated scene.
-     * @param scene3dAddCameraRequest  (required)
-     * @return ApiResponse&lt;Scene3d&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The scene with the camera added </td><td>  -  </td></tr>
-     </table>
-     */
-    protected ApiResponse<Scene3d> _addCameraWithHttpInfo(@javax.annotation.Nonnull Scene3dAddCameraRequest scene3dAddCameraRequest) throws ApiException {
-        okhttp3.Call localVarCall = addCameraValidateBeforeCall(scene3dAddCameraRequest, null);
-        Type localVarReturnType = new TypeToken<Scene3d>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * Add a 3D camera node to a scene and return the updated scene. (asynchronously)
-     * Add a 3D camera node to a scene and return the updated scene.
-     * @param scene3dAddCameraRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> The scene with the camera added </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call addCameraAsync(@javax.annotation.Nonnull Scene3dAddCameraRequest scene3dAddCameraRequest, final ApiCallback<Scene3d> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = addCameraValidateBeforeCall(scene3dAddCameraRequest, _callback);
-        Type localVarReturnType = new TypeToken<Scene3d>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
     /**
      * Build call for addChild
      * @param scene3dAddChildRequest  (required)
@@ -594,133 +335,6 @@ public class Scene3dAPI {
 
         okhttp3.Call localVarCall = addTimelineValidateBeforeCall(scene3dAddTimelineRequest, _callback);
         Type localVarReturnType = new TypeToken<Scene3d>(){}.getType();
-        localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
-        return localVarCall;
-    }
-    /**
-     * Build call for createCamera
-     * @param camera3dCreateRequest  (required)
-     * @param _callback Callback for upload/download progress
-     * @return Call to execute
-     * @throws ApiException If fail to serialize the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 3D camera value </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCameraCall(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest, final ApiCallback _callback) throws ApiException {
-        String basePath = null;
-        // Operation Servers
-        String[] localBasePaths = new String[] {  };
-
-        // Determine Base Path to Use
-        if (localCustomBaseUrl != null){
-            basePath = localCustomBaseUrl;
-        } else if ( localBasePaths.length > 0 ) {
-            basePath = localBasePaths[localHostIndex];
-        } else {
-            basePath = null;
-        }
-
-        Object localVarPostBody = camera3dCreateRequest;
-
-        // create path and map variables
-        String localVarPath = "/bridge/Scene3d.createCamera";
-
-        List<Pair> localVarQueryParams = new ArrayList<Pair>();
-        List<Pair> localVarCollectionQueryParams = new ArrayList<Pair>();
-        Map<String, String> localVarHeaderParams = new HashMap<String, String>();
-        Map<String, String> localVarCookieParams = new HashMap<String, String>();
-        Map<String, Object> localVarFormParams = new HashMap<String, Object>();
-
-        final String[] localVarAccepts = {
-            "application/json"
-        };
-        final String localVarAccept = localVarApiClient.selectHeaderAccept(localVarAccepts);
-        if (localVarAccept != null) {
-            localVarHeaderParams.put("Accept", localVarAccept);
-        }
-
-        final String[] localVarContentTypes = {
-            "application/json"
-        };
-        final String localVarContentType = localVarApiClient.selectHeaderContentType(localVarContentTypes);
-        if (localVarContentType != null) {
-            localVarHeaderParams.put("Content-Type", localVarContentType);
-        }
-
-        String[] localVarAuthNames = new String[] {  };
-        return localVarApiClient.buildCall(basePath, localVarPath, "POST", localVarQueryParams, localVarCollectionQueryParams, localVarPostBody, localVarHeaderParams, localVarCookieParams, localVarFormParams, localVarAuthNames, _callback);
-    }
-
-    @SuppressWarnings("rawtypes")
-    private okhttp3.Call createCameraValidateBeforeCall(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest, final ApiCallback _callback) throws ApiException {
-        // verify the required parameter 'camera3dCreateRequest' is set
-        if (camera3dCreateRequest == null) {
-            throw new ApiException("Missing the required parameter 'camera3dCreateRequest' when calling createCamera(Async)");
-        }
-
-        return createCameraCall(camera3dCreateRequest, _callback);
-
-    }
-
-    /**
-     * Create an empty 3D camera value of the requested kind.
-     * Create an empty 3D camera value of the requested kind.
-     * @param camera3dCreateRequest  (required)
-     * @return Camera3d
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 3D camera value </td><td>  -  </td></tr>
-     </table>
-     */
-    public Camera3d createCamera(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest) throws ApiException {
-        ApiResponse<Camera3d> localVarResp = _createCameraWithHttpInfo(camera3dCreateRequest);
-        return localVarResp.getData();
-    }
-
-    /**
-     * Create an empty 3D camera value of the requested kind.
-     * Create an empty 3D camera value of the requested kind.
-     * @param camera3dCreateRequest  (required)
-     * @return ApiResponse&lt;Camera3d&gt;
-     * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 3D camera value </td><td>  -  </td></tr>
-     </table>
-     */
-    protected ApiResponse<Camera3d> _createCameraWithHttpInfo(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest) throws ApiException {
-        okhttp3.Call localVarCall = createCameraValidateBeforeCall(camera3dCreateRequest, null);
-        Type localVarReturnType = new TypeToken<Camera3d>(){}.getType();
-        return localVarApiClient.execute(localVarCall, localVarReturnType);
-    }
-
-    /**
-     * Create an empty 3D camera value of the requested kind. (asynchronously)
-     * Create an empty 3D camera value of the requested kind.
-     * @param camera3dCreateRequest  (required)
-     * @param _callback The callback to be executed when the API call finishes
-     * @return The request call
-     * @throws ApiException If fail to process the API call, e.g. serializing the request body object
-     * @http.response.details
-     <table border="1">
-       <caption>Response Details</caption>
-        <tr><td> Status Code </td><td> Description </td><td> Response Headers </td></tr>
-        <tr><td> 200 </td><td> A new 3D camera value </td><td>  -  </td></tr>
-     </table>
-     */
-    public okhttp3.Call createCameraAsync(@javax.annotation.Nonnull Camera3dCreateRequest camera3dCreateRequest, final ApiCallback<Camera3d> _callback) throws ApiException {
-
-        okhttp3.Call localVarCall = createCameraValidateBeforeCall(camera3dCreateRequest, _callback);
-        Type localVarReturnType = new TypeToken<Camera3d>(){}.getType();
         localVarApiClient.executeAsync(localVarCall, localVarReturnType, _callback);
         return localVarCall;
     }
@@ -1429,8 +1043,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * Bake a 3D scene into a storyboard model with resolved command spans.
-     * Bake a 3D scene into a storyboard model with resolved command spans.
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
      * @param scene3dGenerateRequest  (required)
      * @return BakedStoryboard
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1447,8 +1061,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * Bake a 3D scene into a storyboard model with resolved command spans.
-     * Bake a 3D scene into a storyboard model with resolved command spans.
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
      * @param scene3dGenerateRequest  (required)
      * @return ApiResponse&lt;BakedStoryboard&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1466,8 +1080,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * Bake a 3D scene into a storyboard model with resolved command spans. (asynchronously)
-     * Bake a 3D scene into a storyboard model with resolved command spans.
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera. (asynchronously)
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
      * @param scene3dGenerateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1556,8 +1170,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * Return the 3D scene&#39;s keyframed time span.
-     * Return the 3D scene&#39;s keyframed time span.
+     * Return the 3D scene&#39;s node and timeline keyframed time span.
+     * Return the 3D scene&#39;s node and timeline keyframed time span.
      * @param scene3dTimeRangeRequest  (required)
      * @return Scene3dTimeRangeResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1574,8 +1188,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * Return the 3D scene&#39;s keyframed time span.
-     * Return the 3D scene&#39;s keyframed time span.
+     * Return the 3D scene&#39;s node and timeline keyframed time span.
+     * Return the 3D scene&#39;s node and timeline keyframed time span.
      * @param scene3dTimeRangeRequest  (required)
      * @return ApiResponse&lt;Scene3dTimeRangeResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1593,8 +1207,8 @@ public class Scene3dAPI {
     }
 
     /**
-     * Return the 3D scene&#39;s keyframed time span. (asynchronously)
-     * Return the 3D scene&#39;s keyframed time span.
+     * Return the 3D scene&#39;s node and timeline keyframed time span. (asynchronously)
+     * Return the 3D scene&#39;s node and timeline keyframed time span.
      * @param scene3dTimeRangeRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

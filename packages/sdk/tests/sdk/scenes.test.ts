@@ -189,4 +189,29 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
       sb.dispose();
     }
   });
+  it('keeps world space covering camera clips and unbounded explicit world sizes', async () => {
+    const huge = await client.world.create({
+      space: { size: { x: 1_000_000, y: 2_000_000, z: 3_000_000 } },
+    });
+    const hugeSpace = await client.world.space({ world: huge });
+    expect(hugeSpace.size).toEqual({ x: 1_000_000, y: 2_000_000, z: 3_000_000 });
+    expect(hugeSpace.scale).toBe(20);
+
+    const clamped = await client.world.create({ space: { scale: 500 } });
+    expect((await client.world.space({ world: clamped })).scale).toBe(50);
+
+    const withCamera = await client.world.addCamera({
+      world: huge,
+      camera: {
+        camera3d: {
+          position: [{ time: 0, value: [0, 0, 5] }],
+          nearClip: [{ time: 0, value: 0.1 }],
+          farClip: [{ time: 0, value: 1_000_000 }],
+        },
+      },
+    });
+    const covered = await client.world.space({ world: withCamera });
+    expect(covered.nearClip).toBeLessThanOrEqual(0.1);
+    expect(covered.farClip).toBeGreaterThanOrEqual(1_000_000);
+  });
 });

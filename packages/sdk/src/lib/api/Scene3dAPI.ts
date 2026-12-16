@@ -14,25 +14,10 @@
 
 import * as runtime from '../runtime';
 import {
-    type ActiveItemResult,
-    ActiveItemResultFromJSON,
-    ActiveItemResultToJSON,
-} from '../models/ActiveItemResult';
-import {
     type BakedStoryboard,
     BakedStoryboardFromJSON,
     BakedStoryboardToJSON,
 } from '../models/BakedStoryboard';
-import {
-    type Camera3d,
-    Camera3dFromJSON,
-    Camera3dToJSON,
-} from '../models/Camera3d';
-import {
-    type Camera3dCreateRequest,
-    Camera3dCreateRequestFromJSON,
-    Camera3dCreateRequestToJSON,
-} from '../models/Camera3dCreateRequest';
 import {
     type Line3dCreateRequest,
     Line3dCreateRequestFromJSON,
@@ -58,16 +43,6 @@ import {
     Scene3dFromJSON,
     Scene3dToJSON,
 } from '../models/Scene3d';
-import {
-    type Scene3dActiveCameraRequest,
-    Scene3dActiveCameraRequestFromJSON,
-    Scene3dActiveCameraRequestToJSON,
-} from '../models/Scene3dActiveCameraRequest';
-import {
-    type Scene3dAddCameraRequest,
-    Scene3dAddCameraRequestFromJSON,
-    Scene3dAddCameraRequestToJSON,
-} from '../models/Scene3dAddCameraRequest';
 import {
     type Scene3dAddChildRequest,
     Scene3dAddChildRequestFromJSON,
@@ -104,20 +79,6 @@ import {
     Triangle3dCreateRequestToJSON,
 } from '../models/Triangle3dCreateRequest';
 
-export interface ApiScene3dAPIActiveCameraRequest {
-    /**
-     * 
-     */
-    scene3dActiveCameraRequest: Scene3dActiveCameraRequest;
-}
-
-export interface ApiScene3dAPIAddCameraRequest {
-    /**
-     * 
-     */
-    scene3dAddCameraRequest: Scene3dAddCameraRequest;
-}
-
 export interface ApiScene3dAPIAddChildRequest {
     /**
      * 
@@ -130,13 +91,6 @@ export interface ApiScene3dAPIAddTimelineRequest {
      * 
      */
     scene3dAddTimelineRequest: Scene3dAddTimelineRequest;
-}
-
-export interface ApiScene3dAPICreateCameraRequest {
-    /**
-     * 
-     */
-    camera3dCreateRequest: Camera3dCreateRequest;
 }
 
 export interface ApiScene3dAPICreateLineRequest {
@@ -192,104 +146,6 @@ export interface ApiScene3dAPITimeRangeRequest {
  * 
  */
 export class Scene3dAPI extends runtime.BaseAPI {
-
-    /**
-     * Creates request options for activeCamera without sending the request
-     */
-    protected async _activeCameraRequestOpts(requestParameters: ApiScene3dAPIActiveCameraRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['scene3dActiveCameraRequest'] == null) {
-            throw new runtime.RequiredError(
-                'scene3dActiveCameraRequest',
-                'Required parameter "scene3dActiveCameraRequest" was null or undefined when calling activeCamera().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Scene3d.activeCamera`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Scene3dActiveCameraRequestToJSON(requestParameters['scene3dActiveCameraRequest']),
-        };
-    }
-
-    /**
-     * Select a 3D scene\'s active camera: the active-command camera with the largest index.
-     * Select a 3D scene\'s active camera: the active-command camera with the largest index.
-     */
-    protected async _activeCameraRaw(requestParameters: ApiScene3dAPIActiveCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<ActiveItemResult>> {
-        const requestOptions = await this._activeCameraRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => ActiveItemResultFromJSON(jsonValue));
-    }
-
-    /**
-     * Select a 3D scene\'s active camera: the active-command camera with the largest index.
-     * Select a 3D scene\'s active camera: the active-command camera with the largest index.
-     */
-    async activeCamera(scene3dActiveCameraRequest: Scene3dActiveCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<ActiveItemResult> {
-        const response = await this._activeCameraRaw({ scene3dActiveCameraRequest: scene3dActiveCameraRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for addCamera without sending the request
-     */
-    protected async _addCameraRequestOpts(requestParameters: ApiScene3dAPIAddCameraRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['scene3dAddCameraRequest'] == null) {
-            throw new runtime.RequiredError(
-                'scene3dAddCameraRequest',
-                'Required parameter "scene3dAddCameraRequest" was null or undefined when calling addCamera().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Scene3d.addCamera`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Scene3dAddCameraRequestToJSON(requestParameters['scene3dAddCameraRequest']),
-        };
-    }
-
-    /**
-     * Add a 3D camera node to a scene and return the updated scene.
-     * Add a 3D camera node to a scene and return the updated scene.
-     */
-    protected async _addCameraRaw(requestParameters: ApiScene3dAPIAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3d>> {
-        const requestOptions = await this._addCameraRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Scene3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Add a 3D camera node to a scene and return the updated scene.
-     * Add a 3D camera node to a scene and return the updated scene.
-     */
-    async addCamera(scene3dAddCameraRequest: Scene3dAddCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3d> {
-        const response = await this._addCameraRaw({ scene3dAddCameraRequest: scene3dAddCameraRequest }, initOverrides);
-        return await response.value();
-    }
 
     /**
      * Creates request options for addChild without sending the request
@@ -386,55 +242,6 @@ export class Scene3dAPI extends runtime.BaseAPI {
      */
     async addTimeline(scene3dAddTimelineRequest: Scene3dAddTimelineRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3d> {
         const response = await this._addTimelineRaw({ scene3dAddTimelineRequest: scene3dAddTimelineRequest }, initOverrides);
-        return await response.value();
-    }
-
-    /**
-     * Creates request options for createCamera without sending the request
-     */
-    protected async _createCameraRequestOpts(requestParameters: ApiScene3dAPICreateCameraRequest): Promise<runtime.RequestOpts> {
-        if (requestParameters['camera3dCreateRequest'] == null) {
-            throw new runtime.RequiredError(
-                'camera3dCreateRequest',
-                'Required parameter "camera3dCreateRequest" was null or undefined when calling createCamera().'
-            );
-        }
-
-        const queryParameters: any = {};
-
-        const headerParameters: runtime.HTTPHeaders = {};
-
-        headerParameters['Content-Type'] = 'application/json';
-
-
-        let urlPath = `/bridge/Scene3d.createCamera`;
-
-        return {
-            path: urlPath,
-            method: 'POST',
-            headers: headerParameters,
-            query: queryParameters,
-            body: Camera3dCreateRequestToJSON(requestParameters['camera3dCreateRequest']),
-        };
-    }
-
-    /**
-     * Create an empty 3D camera value of the requested kind.
-     * Create an empty 3D camera value of the requested kind.
-     */
-    protected async _createCameraRaw(requestParameters: ApiScene3dAPICreateCameraRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Camera3d>> {
-        const requestOptions = await this._createCameraRequestOpts(requestParameters);
-        const response = await this._request(requestOptions, initOverrides);
-
-        return new runtime.JSONApiResponse(response, (jsonValue) => Camera3dFromJSON(jsonValue));
-    }
-
-    /**
-     * Create an empty 3D camera value of the requested kind.
-     * Create an empty 3D camera value of the requested kind.
-     */
-    async createCamera(camera3dCreateRequest: Camera3dCreateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Camera3d> {
-        const response = await this._createCameraRaw({ camera3dCreateRequest: camera3dCreateRequest }, initOverrides);
         return await response.value();
     }
 
@@ -713,8 +520,8 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Bake a 3D scene into a storyboard model with resolved command spans.
-     * Bake a 3D scene into a storyboard model with resolved command spans.
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
      */
     protected async _generateRaw(requestParameters: ApiScene3dAPIGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<BakedStoryboard>> {
         const requestOptions = await this._generateRequestOpts(requestParameters);
@@ -724,8 +531,8 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Bake a 3D scene into a storyboard model with resolved command spans.
-     * Bake a 3D scene into a storyboard model with resolved command spans.
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
+     * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
      */
     async generate(scene3dGenerateRequest: Scene3dGenerateRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<BakedStoryboard> {
         const response = await this._generateRaw({ scene3dGenerateRequest: scene3dGenerateRequest }, initOverrides);
@@ -762,8 +569,8 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Return the 3D scene\'s keyframed time span.
-     * Return the 3D scene\'s keyframed time span.
+     * Return the 3D scene\'s node and timeline keyframed time span.
+     * Return the 3D scene\'s node and timeline keyframed time span.
      */
     protected async _timeRangeRaw(requestParameters: ApiScene3dAPITimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<runtime.ApiResponse<Scene3dTimeRangeResult>> {
         const requestOptions = await this._timeRangeRequestOpts(requestParameters);
@@ -773,8 +580,8 @@ export class Scene3dAPI extends runtime.BaseAPI {
     }
 
     /**
-     * Return the 3D scene\'s keyframed time span.
-     * Return the 3D scene\'s keyframed time span.
+     * Return the 3D scene\'s node and timeline keyframed time span.
+     * Return the 3D scene\'s node and timeline keyframed time span.
      */
     async timeRange(scene3dTimeRangeRequest: Scene3dTimeRangeRequest, initOverrides?: RequestInit | runtime.InitOverrideFunction): Promise<Scene3dTimeRangeResult> {
         const response = await this._timeRangeRaw({ scene3dTimeRangeRequest: scene3dTimeRangeRequest }, initOverrides);

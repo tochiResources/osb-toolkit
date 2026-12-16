@@ -8,7 +8,7 @@ import { invoke } from '../wasm.js';
  */
 export class Camera2d {
   /**
-   * Create an empty 2D camera value to keyframe in a scene.
+   * Create an empty 2D camera value to add to a world.
    */
   static create(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'Camera2d.create' });

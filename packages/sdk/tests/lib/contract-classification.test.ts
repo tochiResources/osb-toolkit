@@ -321,4 +321,41 @@ describe('stateless and runtime contract classification', () => {
     expect(generator).toContain('createAudio');
     expect(generator).toContain('Remember to dispose');
   });
+  it('keeps cameras on worlds and cameras, and gives worlds node transform fields', () => {
+    const contract = JSON.parse(
+      readFileSync(join(root, 'bindings/openapi/osbtk.openapi.json'), 'utf8')
+    ) as {
+      paths: Record<string, { post?: { operationId?: string } }>;
+      components: { schemas: Record<string, { properties?: Record<string, unknown> }> };
+    };
+    const schemas = contract.components.schemas;
+    for (const scene of ['Scene2d', 'Scene3d']) {
+      expect(schemas[scene]?.properties?.camera, `${scene}.camera`).toBeUndefined();
+      expect(schemas[scene]?.properties?.cameras, `${scene}.cameras`).toBeUndefined();
+    }
+    expect(schemas.TimelineContext?.properties?.cameras).toBeUndefined();
+    for (const field of ['position', 'scale', 'rotation', 'timeline', 'children']) {
+      expect(schemas.World?.properties?.[field], `World.${field}`).toBeDefined();
+    }
+    const operations = new Set(
+      Object.values(contract.paths)
+        .map(item => item.post?.operationId)
+        .filter((id): id is string => Boolean(id))
+    );
+    for (const removed of [
+      'Scene2d.addCamera',
+      'Scene2d.activeCamera',
+      'Scene2d.createCamera',
+      'Scene3d.addCamera',
+      'Scene3d.activeCamera',
+      'Scene3d.createCamera',
+      'TimelineContext.addCamera',
+    ]) {
+      expect(operations.has(removed), `${removed} should not be available`).toBe(false);
+    }
+    expect(operations.has('World.addCamera')).toBe(true);
+    expect(operations.has('World.activeCamera')).toBe(true);
+    expect(operations.has('Camera2d.create')).toBe(true);
+    expect(operations.has('Camera3d.create')).toBe(true);
+  });
 });

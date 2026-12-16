@@ -185,20 +185,13 @@ fn drives_the_curve_library() {
 
 #[test]
 fn bakes_a_typed_scene_and_evaluates_custom_easing() {
-    use osb_sdk::models::{BakeOptions, Camera3d, Keyframe3, Node3d, Scene3d};
+    use osb_sdk::models::{BakeOptions, Node3d, Scene3d};
 
     let scene = Scene3d {
         nodes: vec![Node3d {
             sprite: Some("sb/dot.png".to_string()),
             ..Default::default()
         }],
-        camera: Some(Box::new(Camera3d {
-            position: Some(vec![Keyframe3 {
-                time: 0.0,
-                value: vec![0.0, 0.0, 5.0],
-            }]),
-            ..Default::default()
-        })),
         options: Some(Box::new(BakeOptions {
             end_time: Some(Some(0.0)),
             ..Default::default()

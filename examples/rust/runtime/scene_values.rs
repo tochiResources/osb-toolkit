@@ -5,8 +5,7 @@
 //   cargo run --manifest-path examples/rust/Cargo.toml --example scene_values
 
 use osb_sdk::models::{
-    BakeOptions, Camera3d, Keyframe3, Node2d, Node3d, Node3dKind, OsbLayer,
-    OsbOrigin, Scene3d, Sprite2d,
+    BakeOptions, Node2d, Node3d, Node3dKind, OsbLayer, OsbOrigin, Scene3d, Sprite2d,
 };
 use osb_sdk::osb_client::{
     Client, Node3dCreateOptions, Scene2dAddChildOptions, Scene2dCreateNodeOptions,
@@ -58,13 +57,6 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         scene: world,
     })?;
     let world = Scene3d {
-        camera: Some(Box::new(Camera3d {
-            position: Some(vec![Keyframe3 {
-                time: 0.0,
-                value: vec![0.0, 0.0, 5.0],
-            }]),
-            ..Default::default()
-        })),
         options: Some(Box::new(BakeOptions {
             end_time: Some(Some(0.0)),
             ..Default::default()

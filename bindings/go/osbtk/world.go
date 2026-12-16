@@ -370,9 +370,9 @@ func (r WorldAPIAddCameraRequest) Execute() (*World, *http.Response, error) {
 }
 
 /*
-AddCamera Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+AddCamera Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
 
-Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return WorldAPIAddCameraRequest
@@ -703,9 +703,9 @@ func (r WorldAPICreateRequest) Execute() (*World, *http.Response, error) {
 }
 
 /*
-Create Create an empty world value with its default 10x-50x scene-space configuration.
+Create Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
-Create an empty world value with its default 10x-50x scene-space configuration.
+Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return WorldAPICreateRequest
@@ -925,9 +925,9 @@ func (r WorldAPIGenerateRequest) Execute() (*Storyboard, *http.Response, error) 
 }
 
 /*
-Generate Bake a world's active scenes and cameras through its world space into a storyboard model.
+Generate Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 
-Bake a world's active scenes and cameras through its world space into a storyboard model.
+Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return WorldAPIGenerateRequest
@@ -1147,9 +1147,9 @@ func (r WorldAPISpaceRequest) Execute() (*WorldSpaceResult, *http.Response, erro
 }
 
 /*
-Space Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+Space Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
 
-Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return WorldAPISpaceRequest
@@ -1258,9 +1258,9 @@ func (r WorldAPITimeRangeRequest) Execute() (*TimeRangeResult, *http.Response, e
 }
 
 /*
-TimeRange Return the keyframed time span across a world's scenes, cameras and timelines.
+TimeRange Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
 
-Return the keyframed time span across a world's scenes, cameras and timelines.
+Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
 
 	@param ctx context.Context - for authentication, logging, cancellation, deadlines, tracing, etc. Passed from http.Request or context.Background().
 	@return WorldAPITimeRangeRequest

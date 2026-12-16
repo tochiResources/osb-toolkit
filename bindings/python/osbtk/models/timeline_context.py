@@ -26,18 +26,17 @@ from pydantic_core import to_jsonable_python
 
 class TimelineContext(BaseModel):
     """
-    A timeline context: a timeline hosted by a world or scene that can contain cameras and scenes and owns switchable mapsets/difficulties for generator context queries.
+    A timeline context: a timeline hosted by a world or scene that can contain scenes and owns switchable mapsets/difficulties for generator context queries.
     """ # noqa: E501
     active_difficulty: Optional[StrictStr] = Field(default=None, description="The selected difficulty name (`.osu` `version`) in the active mapset.", alias="activeDifficulty")
     active_mapset: Optional[StrictStr] = Field(default=None, description="The selected mapset name.", alias="activeMapset")
-    cameras: Optional[List[SceneCameraValue]] = Field(default=None, description="Cameras hosted by the timeline.")
     end_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The timeline's end time in milliseconds.", alias="endTime")
     index: Optional[StrictInt] = Field(default=None, description="The timeline's selection index (largest active index wins).")
     mapsets: Optional[List[Mapset]] = Field(default=None, description="Mapsets assigned to the timeline.")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
     scenes: Optional[List[Scene]] = Field(default=None, description="Scenes hosted by the timeline.")
     start_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The timeline's start time in milliseconds.", alias="startTime")
-    __properties: ClassVar[List[str]] = ["activeDifficulty", "activeMapset", "cameras", "endTime", "index", "mapsets", "name", "scenes", "startTime"]
+    __properties: ClassVar[List[str]] = ["activeDifficulty", "activeMapset", "endTime", "index", "mapsets", "name", "scenes", "startTime"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,12 +77,6 @@ class TimelineContext(BaseModel):
             exclude=excluded_fields,
             exclude_none=True,
         )
-        # override the default output from pydantic by calling `to_dict()` of each item in cameras (list)
-        _items = []
-        if self.cameras:
-            for _item_cameras in self.cameras:
-                _items.append(_item_cameras.to_dict() if _item_cameras is not None else None)
-            _dict['cameras'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in mapsets (list)
         _items = []
         if self.mapsets:
@@ -140,7 +133,6 @@ class TimelineContext(BaseModel):
         _obj = cls.model_validate({
             "activeDifficulty": obj.get("activeDifficulty"),
             "activeMapset": obj.get("activeMapset"),
-            "cameras": [SceneCameraValue.from_dict(_item) for _item in obj["cameras"]] if obj.get("cameras") is not None else None,
             "endTime": obj.get("endTime"),
             "index": obj.get("index"),
             "mapsets": [Mapset.from_dict(_item) for _item in obj["mapsets"]] if obj.get("mapsets") is not None else None,
@@ -151,7 +143,6 @@ class TimelineContext(BaseModel):
         return _obj
 
 from osbtk.models.scene import Scene
-from osbtk.models.scene_camera_value import SceneCameraValue
 # TODO: Rewrite to not use raise_errors
 TimelineContext.model_rebuild(raise_errors=False)
 

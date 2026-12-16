@@ -11,15 +11,9 @@
 use crate::models;
 use serde::{Deserialize, Serialize};
 
-/// Scene3d : A plain 3D scene: nodes, ordered cameras, timelines and bake options.
+/// Scene3d : A plain 3D scene: nodes, timelines and bake options. Cameras and their clip planes belong to worlds, never scenes.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct Scene3d {
-    /// The legacy/single camera (used when `cameras` is empty).
-    #[serde(rename = "camera", skip_serializing_if = "Option::is_none")]
-    pub camera: Option<Box<models::Camera3d>>,
-    /// The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
-    #[serde(rename = "cameras", skip_serializing_if = "Option::is_none")]
-    pub cameras: Option<Vec<models::Camera3d>>,
     /// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
     #[serde(
         rename = "index",
@@ -48,11 +42,9 @@ pub struct Scene3d {
 }
 
 impl Scene3d {
-    /// A plain 3D scene: nodes, ordered cameras, timelines and bake options.
+    /// A plain 3D scene: nodes, timelines and bake options. Cameras and their clip planes belong to worlds, never scenes.
     pub fn new(nodes: Vec<models::Node3d>) -> Scene3d {
         Scene3d {
-            camera: None,
-            cameras: None,
             index: None,
             name: None,
             nodes,

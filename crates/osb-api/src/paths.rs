@@ -129,10 +129,8 @@ use crate::world::{
     ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,
     GeneratorSelectDifficultyRequest, GeneratorSelectMapsetRequest, GeneratorTimelineCreateRequest,
     GeneratorTimelineInfoRequest, GeneratorTimelineSelectRequest, LodSampleResult,
-    OptionalBeatmapResult, OptionalWorldResult, Scene2dActiveCameraRequest,
-    Scene2dAddCameraRequest, Scene2dAddTimelineRequest, Scene3dActiveCameraRequest,
-    Scene3dAddCameraRequest, Scene3dAddTimelineRequest, SceneListResult, TimelineContext,
-    TimelineContextAddCameraRequest, TimelineContextAddSceneRequest,
+    OptionalBeatmapResult, OptionalWorldResult, Scene2dAddTimelineRequest,
+    Scene3dAddTimelineRequest, SceneListResult, TimelineContext, TimelineContextAddSceneRequest,
     TimelineContextAssignDifficultyRequest, TimelineContextAssignMapsetRequest,
     TimelineContextCreateRequest, TimelineContextInfo, TimelineContextRequest,
     TimelineContextSelectDifficultyRequest, TimelineContextSelectMapsetRequest,
@@ -254,7 +252,7 @@ pub(crate) fn scene2d_time_range() {}
     path = "/bridge/Scene3d.generate",
     tag = "Scene3d",
     operation_id = "Scene3d.generate",
-    description = "Bake a 3D scene into a storyboard model with resolved command spans.",
+    description = "Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.",
     request_body = Scene3dGenerateRequest,
     responses((status = 200, description = "Baked command spans", body = BakedStoryboard))
 )]
@@ -302,7 +300,7 @@ pub(crate) fn add_scene3d_child() {}
     path = "/bridge/Scene3d.timeRange",
     tag = "Scene3d",
     operation_id = "Scene3d.timeRange",
-    description = "Return the 3D scene's keyframed time span.",
+    description = "Return the 3D scene's node and timeline keyframed time span.",
     request_body = Scene3dTimeRangeRequest,
     responses((status = 200, description = "The scene's keyframed span", body = Scene3dTimeRangeResult))
 )]
@@ -1988,7 +1986,7 @@ pub(crate) fn generator_get_scene() {}
     path = "/runtime/Generator.getCamera",
     tag = "Generator",
     operation_id = "Generator.getCamera",
-    description = "Find a generator or scene camera by index or name.",
+    description = "Find a generator or world camera by index or name.",
     request_body = GeneratorObjectRequest,
     responses((status = 200, description = "The matching camera value", body = SceneCameraValue))
 )]
@@ -2000,7 +1998,7 @@ pub(crate) fn generator_get_camera() {}
     path = "/runtime/Generator.getCamera2d",
     tag = "Generator",
     operation_id = "Generator.getCamera2d",
-    description = "Find a 2D generator or scene camera by index or name.",
+    description = "Find a 2D generator or world camera by index or name.",
     request_body = GeneratorObjectRequest,
     responses((status = 200, description = "The matching 2D camera value", body = Camera2d))
 )]
@@ -2012,7 +2010,7 @@ pub(crate) fn generator_get_camera2d() {}
     path = "/runtime/Generator.getCamera3d",
     tag = "Generator",
     operation_id = "Generator.getCamera3d",
-    description = "Find a 3D generator or scene camera by index or name.",
+    description = "Find a 3D generator or world camera by index or name.",
     request_body = GeneratorObjectRequest,
     responses((status = 200, description = "The matching 3D camera value", body = Camera3d))
 )]
@@ -2108,7 +2106,7 @@ pub(crate) fn generator_create_node3d() {}
     path = "/runtime/Generator.createCamera2d",
     tag = "Generator",
     operation_id = "Generator.createCamera2d",
-    description = "Create an empty 2D camera value for use in a scene.",
+    description = "Create an empty 2D camera value for use in a world.",
     request_body = GeneratorCamera2dCreateRequest,
     responses((status = 200, description = "A new 2D camera value", body = Camera2d))
 )]
@@ -2120,7 +2118,7 @@ pub(crate) fn generator_create_camera2d() {}
     path = "/runtime/Generator.createCamera3d",
     tag = "Generator",
     operation_id = "Generator.createCamera3d",
-    description = "Create an empty 3D camera value for use in a scene.",
+    description = "Create an empty 3D camera value for use in a world.",
     request_body = GeneratorCamera3dCreateRequest,
     responses((status = 200, description = "A new 3D camera value", body = Camera3d))
 )]
@@ -2504,18 +2502,6 @@ pub(crate) fn scene3d_create_mesh() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Scene3d.createCamera",
-    tag = "Scene3d",
-    operation_id = "Scene3d.createCamera",
-    description = "Create an empty 3D camera value of the requested kind.",
-    request_body = Camera3dCreateRequest,
-    responses((status = 200, description = "A new 3D camera value", body = Camera3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn scene3d_create_camera() {}
-
-#[utoipa::path(
-    post,
     path = "/bridge/Object2d.addChild",
     tag = "Object2d",
     operation_id = "Object2d.addChild",
@@ -2567,22 +2553,11 @@ pub(crate) fn node2d_time_range() {}
     path = "/bridge/Camera2d.create",
     tag = "Camera2d",
     operation_id = "Camera2d.create",
-    description = "Create an empty 2D camera value to keyframe in a scene.",
+    description = "Create an empty 2D camera value to add to a world.",
     responses((status = 200, description = "A new 2D camera value", body = Camera2d))
 )]
 #[allow(dead_code)]
 pub(crate) fn camera2d_create() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene2d.createCamera",
-    tag = "Scene2d",
-    operation_id = "Scene2d.createCamera",
-    description = "Create an empty 2D camera value for a 2D scene.",
-    responses((status = 200, description = "A new 2D camera value", body = Camera2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn scene2d_create_camera() {}
 
 #[utoipa::path(
     post,
@@ -4333,7 +4308,7 @@ pub(crate) fn camera3d_opacity_at() {}
     path = "/bridge/World.create",
     tag = "World",
     operation_id = "World.create",
-    description = "Create an empty world value with its default 10x-50x scene-space configuration.",
+    description = "Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.",
     request_body = WorldCreateRequest,
     responses((status = 200, description = "The new world value", body = World))
 )]
@@ -4357,7 +4332,7 @@ pub(crate) fn world_add_scene() {}
     path = "/bridge/World.addCamera",
     tag = "World",
     operation_id = "World.addCamera",
-    description = "Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.",
+    description = "Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.",
     request_body = WorldAddCameraRequest,
     responses((status = 200, description = "The world with the camera added", body = World))
 )]
@@ -4417,7 +4392,7 @@ pub(crate) fn world_active_timeline() {}
     path = "/bridge/World.space",
     tag = "World",
     operation_id = "World.space",
-    description = "Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.",
+    description = "Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.",
     request_body = WorldRequest,
     responses((status = 200, description = "The resolved world space", body = WorldSpaceResult))
 )]
@@ -4453,7 +4428,7 @@ pub(crate) fn world_dof_at() {}
     path = "/bridge/World.timeRange",
     tag = "World",
     operation_id = "World.timeRange",
-    description = "Return the keyframed time span across a world's scenes, cameras and timelines.",
+    description = "Return the keyframed time span across a world's scenes, cameras, timelines and world elements.",
     request_body = WorldRequest,
     responses((status = 200, description = "The world's keyframed span", body = TimeRangeResult))
 )]
@@ -4465,24 +4440,12 @@ pub(crate) fn world_time_range() {}
     path = "/bridge/World.generate",
     tag = "World",
     operation_id = "World.generate",
-    description = "Bake a world's active scenes and cameras through its world space into a storyboard model.",
+    description = "Bake a world's active scene or world elements through its active camera and world space into a storyboard model.",
     request_body = WorldGenerateRequest,
     responses((status = 200, description = "The baked storyboard model", body = Storyboard))
 )]
 #[allow(dead_code)]
 pub(crate) fn world_generate() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene2d.addCamera",
-    tag = "Scene2d",
-    operation_id = "Scene2d.addCamera",
-    description = "Add a 2D camera node to a scene and return the updated scene.",
-    request_body = Scene2dAddCameraRequest,
-    responses((status = 200, description = "The scene with the camera added", body = Scene2d))
-)]
-#[allow(dead_code)]
-pub(crate) fn scene2d_add_camera() {}
 
 #[utoipa::path(
     post,
@@ -4498,30 +4461,6 @@ pub(crate) fn scene2d_add_timeline() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Scene2d.activeCamera",
-    tag = "Scene2d",
-    operation_id = "Scene2d.activeCamera",
-    description = "Select a 2D scene's active camera: the active-command camera with the largest index.",
-    request_body = Scene2dActiveCameraRequest,
-    responses((status = 200, description = "The active 2D scene camera selection", body = ActiveItemResult))
-)]
-#[allow(dead_code)]
-pub(crate) fn scene2d_active_camera() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/Scene3d.addCamera",
-    tag = "Scene3d",
-    operation_id = "Scene3d.addCamera",
-    description = "Add a 3D camera node to a scene and return the updated scene.",
-    request_body = Scene3dAddCameraRequest,
-    responses((status = 200, description = "The scene with the camera added", body = Scene3d))
-)]
-#[allow(dead_code)]
-pub(crate) fn scene3d_add_camera() {}
-
-#[utoipa::path(
-    post,
     path = "/bridge/Scene3d.addTimeline",
     tag = "Scene3d",
     operation_id = "Scene3d.addTimeline",
@@ -4534,39 +4473,15 @@ pub(crate) fn scene3d_add_timeline() {}
 
 #[utoipa::path(
     post,
-    path = "/bridge/Scene3d.activeCamera",
-    tag = "Scene3d",
-    operation_id = "Scene3d.activeCamera",
-    description = "Select a 3D scene's active camera: the active-command camera with the largest index.",
-    request_body = Scene3dActiveCameraRequest,
-    responses((status = 200, description = "The active 3D scene camera selection", body = ActiveItemResult))
-)]
-#[allow(dead_code)]
-pub(crate) fn scene3d_active_camera() {}
-
-#[utoipa::path(
-    post,
     path = "/bridge/TimelineContext.create",
     tag = "TimelineContext",
     operation_id = "TimelineContext.create",
-    description = "Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.",
+    description = "Create an empty timeline context that can host scenes, mapsets and difficulties.",
     request_body = TimelineContextCreateRequest,
     responses((status = 200, description = "The new timeline context", body = TimelineContext))
 )]
 #[allow(dead_code)]
 pub(crate) fn timeline_context_create() {}
-
-#[utoipa::path(
-    post,
-    path = "/bridge/TimelineContext.addCamera",
-    tag = "TimelineContext",
-    operation_id = "TimelineContext.addCamera",
-    description = "Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.",
-    request_body = TimelineContextAddCameraRequest,
-    responses((status = 200, description = "The timeline with the camera added", body = TimelineContext))
-)]
-#[allow(dead_code)]
-pub(crate) fn timeline_context_add_camera() {}
 
 #[utoipa::path(
     post,

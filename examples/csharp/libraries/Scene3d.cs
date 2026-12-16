@@ -1,4 +1,4 @@
-// 3D scene value library: nodes, sprites, lines, triangles, meshes, cameras and baking.
+// 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.
 
 using tochiRes.osbTK;
 using tochiRes.osbTK.Client;
@@ -23,10 +23,6 @@ public static class Scene3d
         Node3d line = tochiRes.osbTK.Client.Runtime.Scene3d.CreateLine("sb/line3d.png");
         Node3d triangle = tochiRes.osbTK.Client.Runtime.Scene3d.CreateTriangle("sb/tri3d.png");
         Node3d mesh = tochiRes.osbTK.Client.Runtime.Scene3d.CreateMesh("mesh3d");
-        Camera3d camera = tochiRes.osbTK.Client.Runtime.Scene3d.CreateCamera();
-        camera.Position = [new Keyframe3(time: 0, value: [0, 0, 5])];
-        camera.NearClip = [new Keyframe1(time: 0, value: 1)];
-        camera.FarClip = [new Keyframe1(time: 0, value: 100)];
 
         Scene3dModel scene = tochiRes.osbTK.Client.Runtime.Scene3d.AddChild(
             new Scene3dAddChildOptions
@@ -34,7 +30,6 @@ public static class Scene3d
                 Child = sprite,
                 Scene = new Scene3dModel(
                     nodes: [node],
-                    camera: camera,
                     options: new BakeOptions(endTime: 100)
                 ),
             }

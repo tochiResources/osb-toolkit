@@ -27,13 +27,6 @@ import {
     Node3dToJSON,
     Node3dToJSONTyped,
 } from './Node3d';
-import type { Camera3d } from './Camera3d';
-import {
-    Camera3dFromJSON,
-    Camera3dFromJSONTyped,
-    Camera3dToJSON,
-    Camera3dToJSONTyped,
-} from './Camera3d';
 import type { BakeOptions } from './BakeOptions';
 import {
     BakeOptionsFromJSON,
@@ -43,20 +36,12 @@ import {
 } from './BakeOptions';
 
 /**
- * A plain 3D scene: nodes, ordered cameras, timelines and bake options.
+ * A plain 3D scene: nodes, timelines and bake options. Cameras and their clip
+ * planes belong to worlds, never scenes.
  * @export
  * @interface Scene3d
  */
 export interface Scene3d {
-    /**
-     * The legacy/single camera (used when `cameras` is empty).
-     */
-    camera?: Camera3d;
-    /**
-     * The scene's cameras, ordered by insertion. The active camera is the one
-     * with active commands and the largest index.
-     */
-    cameras?: Array<Camera3d>;
     /**
      * The scene's selection index. The active scene is the active scene with
      * the largest index (the list position is used when omitted).
@@ -104,8 +89,6 @@ export function Scene3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): S
     }
     return {
         
-        'camera': json['camera'] == null ? undefined : Camera3dFromJSON(json['camera']),
-        'cameras': json['cameras'] == null ? undefined : ((json['cameras'] as Array<any>).map(Camera3dFromJSON)),
         'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'nodes': ((json['nodes'] as Array<any>).map(Node3dFromJSON)),
@@ -131,8 +114,6 @@ export function Scene3dToJSONTyped(value?: Scene3d | null, ignoreDiscriminator: 
 
     return {
         
-        'camera': Camera3dToJSON(value['camera']),
-        'cameras': value['cameras'] == null ? undefined : ((value['cameras'] as Array<any>).map(Camera3dToJSON)),
         'index': value['index'],
         'name': value['name'],
         'nodes': ((value['nodes'] as Array<any>).map(Node3dToJSON)),

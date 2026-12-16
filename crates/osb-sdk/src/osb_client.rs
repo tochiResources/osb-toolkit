@@ -6137,73 +6137,6 @@ impl SampleWriteOsbOptions {
     }
 }
 
-/// Wire request for `Scene2d.activeCamera` with its payload fields.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene2dActiveCameraOptions {
-    /// The scene to inspect.
-    pub scene: models::Scene2d,
-    /// The query time in milliseconds (any time when omitted).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub time: Option<f64>,
-}
-
-impl Scene2dActiveCameraOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(scene: models::Scene2d) -> Self {
-        Self {
-            scene,
-            ..Self::default()
-        }
-    }
-}
-
-impl From<models::Scene2d> for Scene2dActiveCameraOptions {
-    fn from(value: models::Scene2d) -> Self {
-        Self {
-            scene: value,
-            ..Self::default()
-        }
-    }
-}
-
-impl From<(models::Scene2d,)> for Scene2dActiveCameraOptions {
-    fn from(value: (models::Scene2d,)) -> Self {
-        Self {
-            scene: value.0,
-            ..Self::default()
-        }
-    }
-}
-
-/// Wire request for `Scene2d.addCamera` with its payload fields.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene2dAddCameraOptions {
-    /// The camera to add.
-    pub camera: models::Camera2d,
-    /// The scene to update.
-    pub scene: models::Scene2d,
-}
-
-impl Scene2dAddCameraOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(camera: models::Camera2d, scene: models::Scene2d) -> Self {
-        Self { camera, scene }
-    }
-}
-
-impl From<(models::Camera2d, models::Scene2d)> for Scene2dAddCameraOptions {
-    fn from(value: (models::Camera2d, models::Scene2d)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            camera: value0,
-            scene: value1,
-        }
-    }
-}
-
 /// A `Scene2d.addChild` request: append a node to a scene's root.
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
@@ -6330,73 +6263,6 @@ impl From<models::Scene2d> for Scene2dTimeRangeOptions {
 impl From<(models::Scene2d,)> for Scene2dTimeRangeOptions {
     fn from(value: (models::Scene2d,)) -> Self {
         Self { scene: value.0 }
-    }
-}
-
-/// Wire request for `Scene3d.activeCamera` with its payload fields.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene3dActiveCameraOptions {
-    /// The scene to inspect.
-    pub scene: models::Scene3d,
-    /// The query time in milliseconds (any time when omitted).
-    #[serde(skip_serializing_if = "Option::is_none")]
-    pub time: Option<f64>,
-}
-
-impl Scene3dActiveCameraOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(scene: models::Scene3d) -> Self {
-        Self {
-            scene,
-            ..Self::default()
-        }
-    }
-}
-
-impl From<models::Scene3d> for Scene3dActiveCameraOptions {
-    fn from(value: models::Scene3d) -> Self {
-        Self {
-            scene: value,
-            ..Self::default()
-        }
-    }
-}
-
-impl From<(models::Scene3d,)> for Scene3dActiveCameraOptions {
-    fn from(value: (models::Scene3d,)) -> Self {
-        Self {
-            scene: value.0,
-            ..Self::default()
-        }
-    }
-}
-
-/// Wire request for `Scene3d.addCamera` with its payload fields.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct Scene3dAddCameraOptions {
-    /// The camera to add.
-    pub camera: models::Camera3d,
-    /// The scene to update.
-    pub scene: models::Scene3d,
-}
-
-impl Scene3dAddCameraOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(camera: models::Camera3d, scene: models::Scene3d) -> Self {
-        Self { camera, scene }
-    }
-}
-
-impl From<(models::Camera3d, models::Scene3d)> for Scene3dAddCameraOptions {
-    fn from(value: (models::Camera3d, models::Scene3d)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            camera: value0,
-            scene: value1,
-        }
     }
 }
 
@@ -7151,34 +7017,6 @@ impl From<models::TimelineTree> for TimelineClipCountOptions {
 impl From<(models::TimelineTree,)> for TimelineClipCountOptions {
     fn from(value: (models::TimelineTree,)) -> Self {
         Self { timeline: value.0 }
-    }
-}
-
-/// Wire request for `TimelineContext.addCamera` with its payload fields.
-#[derive(Clone, Debug, Default, Serialize)]
-#[serde(rename_all = "camelCase")]
-pub struct TimelineContextAddCameraOptions {
-    /// The camera to add.
-    pub camera: models::SceneCameraValue,
-    /// The timeline to update.
-    pub timeline: models::TimelineContext,
-}
-
-impl TimelineContextAddCameraOptions {
-    /// Creates options with its required fields populated.
-    pub fn new(camera: models::SceneCameraValue, timeline: models::TimelineContext) -> Self {
-        Self { camera, timeline }
-    }
-}
-
-impl From<(models::SceneCameraValue, models::TimelineContext)> for TimelineContextAddCameraOptions {
-    fn from(value: (models::SceneCameraValue, models::TimelineContext)) -> Self {
-        let value0 = value.0;
-        let value1 = value.1;
-        Self {
-            camera: value0,
-            timeline: value1,
-        }
     }
 }
 
@@ -8051,15 +7889,54 @@ impl From<(models::TimelineContext, models::World)> for WorldAddTimelineOptions 
 #[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WorldCreateOptions {
+    /// Top-level nodes hosted by the world; they inherit the world node transform.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub children: Option<Vec<models::Node3d>>,
+    /// World-root tint keyframes applied to elements in the world.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub color: Option<Vec<models::Keyframe4>>,
     /// Optionally create an initial empty scene of this dimension in the world.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub kind: Option<models::DimensionKind>,
     /// An optional label for the world.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub name: Option<String>,
+    /// World-root opacity keyframes applied to elements in the world.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub opacity: Option<Vec<models::Keyframe1>>,
+    /// World-root pivot keyframes applied to elements in the world.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub pivot: Option<Vec<models::Keyframe3>>,
+    /// World-root position keyframes applied to elements in the world.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub position: Option<Vec<models::Keyframe3>>,
+    /// World-root Euler rotation keyframes in radians applied to elements in the world.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation: Option<Vec<models::Keyframe3>>,
+    /// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_quaternion: Option<Vec<models::Keyframe4>>,
+    /// World-root X-axis rotation keyframes applied to elements in the world.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_x: Option<Vec<models::Keyframe1>>,
+    /// World-root Y-axis rotation keyframes applied to elements in the world.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_y: Option<Vec<models::Keyframe1>>,
+    /// World-root Z-axis rotation keyframes applied to elements in the world.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub rotation_z: Option<Vec<models::Keyframe1>>,
+    /// World-root scale keyframes applied to elements in the world.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub scale: Option<Vec<models::Keyframe3>>,
     /// The world space configuration.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub space: Option<models::WorldSpace>,
+    /// The world node's per-field transform timeline applied to elements in the world.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub timeline: Option<models::TransformTimeline3d>,
+    /// World-root depth-offset keyframes applied to elements in the world.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub z_depth: Option<Vec<models::Keyframe1>>,
 }
 
 impl WorldCreateOptions {
@@ -8395,7 +8272,7 @@ impl Beatmap {
 pub struct Camera2d;
 
 impl Camera2d {
-    /// Create an empty 2D camera value to keyframe in a scene.
+    /// Create an empty 2D camera value to add to a world.
     pub fn create() -> Result<models::Camera2d, Error> {
         let request = json!({ "op": "Camera2d.create" });
         crate::client::call::<models::Camera2d>(request)
@@ -10993,30 +10870,6 @@ impl Procedural {
 pub struct Scene2d;
 
 impl Scene2d {
-    /// Select a 2D scene's active camera: the active-command camera with the largest index.
-    pub fn active_camera(
-        options: impl Into<Scene2dActiveCameraOptions>,
-    ) -> Result<models::ActiveItemResult, Error> {
-        let options: Scene2dActiveCameraOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene2d.activeCamera"));
-        }
-        crate::client::call::<models::ActiveItemResult>(request)
-    }
-
-    /// Add a 2D camera node to a scene and return the updated scene.
-    pub fn add_camera(
-        options: impl Into<Scene2dAddCameraOptions>,
-    ) -> Result<models::Scene2d, Error> {
-        let options: Scene2dAddCameraOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene2d.addCamera"));
-        }
-        crate::client::call::<models::Scene2d>(request)
-    }
-
     /// Append a child node to a 2D scene and return the updated scene.
     pub fn add_child(options: impl Into<Scene2dAddChildOptions>) -> Result<models::Scene2d, Error> {
         let options: Scene2dAddChildOptions = options.into();
@@ -11036,12 +10889,6 @@ impl Scene2d {
             map.insert("op".to_string(), json!("Scene2d.addTimeline"));
         }
         crate::client::call::<models::Scene2d>(request)
-    }
-
-    /// Create an empty 2D camera value for a 2D scene.
-    pub fn create_camera() -> Result<models::Camera2d, Error> {
-        let request = json!({ "op": "Scene2d.createCamera" });
-        crate::client::call::<models::Camera2d>(request)
     }
 
     /// Create a 2D line node value referencing a line texture.
@@ -11123,30 +10970,6 @@ impl Scene2d {
 pub struct Scene3d;
 
 impl Scene3d {
-    /// Select a 3D scene's active camera: the active-command camera with the largest index.
-    pub fn active_camera(
-        options: impl Into<Scene3dActiveCameraOptions>,
-    ) -> Result<models::ActiveItemResult, Error> {
-        let options: Scene3dActiveCameraOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene3d.activeCamera"));
-        }
-        crate::client::call::<models::ActiveItemResult>(request)
-    }
-
-    /// Add a 3D camera node to a scene and return the updated scene.
-    pub fn add_camera(
-        options: impl Into<Scene3dAddCameraOptions>,
-    ) -> Result<models::Scene3d, Error> {
-        let options: Scene3dAddCameraOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene3d.addCamera"));
-        }
-        crate::client::call::<models::Scene3d>(request)
-    }
-
     /// Append a child node to a 3D scene and return the updated scene.
     pub fn add_child(options: impl Into<Scene3dAddChildOptions>) -> Result<models::Scene3d, Error> {
         let options: Scene3dAddChildOptions = options.into();
@@ -11166,18 +10989,6 @@ impl Scene3d {
             map.insert("op".to_string(), json!("Scene3d.addTimeline"));
         }
         crate::client::call::<models::Scene3d>(request)
-    }
-
-    /// Create an empty 3D camera value of the requested kind.
-    pub fn create_camera(
-        options: impl Into<Camera3dCreateOptions>,
-    ) -> Result<models::Camera3d, Error> {
-        let options: Camera3dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Scene3d.createCamera"));
-        }
-        crate::client::call::<models::Camera3d>(request)
     }
 
     /// Create a 3D line node for a scene with optional thickness and bitmap size.
@@ -11234,7 +11045,7 @@ impl Scene3d {
         crate::client::call::<models::Node3d>(request)
     }
 
-    /// Bake a 3D scene into a storyboard model with resolved command spans.
+    /// Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
     pub fn generate(
         options: impl Into<Scene3dGenerateOptions>,
     ) -> Result<models::BakedStoryboard, Error> {
@@ -11242,7 +11053,7 @@ impl Scene3d {
         crate::Client::generate_scene3d(options.input)
     }
 
-    /// Return the 3D scene's keyframed time span.
+    /// Return the 3D scene's node and timeline keyframed time span.
     pub fn time_range(
         options: impl Into<Scene3dTimeRangeOptions>,
     ) -> Result<models::Scene3dTimeRangeResult, Error> {
@@ -11584,18 +11395,6 @@ impl TimelineContext {
         crate::client::call::<models::OptionalBeatmapResult>(request)
     }
 
-    /// Add a camera node to a timeline context; cameras may belong to worlds, scenes and timelines.
-    pub fn add_camera(
-        options: impl Into<TimelineContextAddCameraOptions>,
-    ) -> Result<models::TimelineContext, Error> {
-        let options: TimelineContextAddCameraOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("TimelineContext.addCamera"));
-        }
-        crate::client::call::<models::TimelineContext>(request)
-    }
-
     /// Add a scene to a timeline context; scenes may belong to worlds and timelines.
     pub fn add_scene(
         options: impl Into<TimelineContextAddSceneOptions>,
@@ -11644,7 +11443,7 @@ impl TimelineContext {
         crate::client::call::<models::TimelineContextInfo>(request)
     }
 
-    /// Create an empty timeline context that can host cameras, scenes, mapsets and difficulties.
+    /// Create an empty timeline context that can host scenes, mapsets and difficulties.
     pub fn create(
         options: impl Into<TimelineContextCreateOptions>,
     ) -> Result<models::TimelineContext, Error> {
@@ -11752,7 +11551,7 @@ impl World {
         crate::client::call::<models::ActiveItemResult>(request)
     }
 
-    /// Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+    /// Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
     pub fn add_camera(options: impl Into<WorldAddCameraOptions>) -> Result<models::World, Error> {
         let options: WorldAddCameraOptions = options.into();
         let mut request = serde_json::to_value(options)?;
@@ -11784,7 +11583,7 @@ impl World {
         crate::client::call::<models::World>(request)
     }
 
-    /// Create an empty world value with its default 10x-50x scene-space configuration.
+    /// Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
     pub fn create(options: impl Into<WorldCreateOptions>) -> Result<models::World, Error> {
         let options: WorldCreateOptions = options.into();
         let mut request = serde_json::to_value(options)?;
@@ -11806,7 +11605,7 @@ impl World {
         crate::client::call::<models::WorldDofResult>(request)
     }
 
-    /// Bake a world's active scenes and cameras through its world space into a storyboard model.
+    /// Bake a world's active scene or world elements through its active camera and world space into a storyboard model.
     pub fn generate(options: impl Into<WorldGenerateOptions>) -> Result<models::Storyboard, Error> {
         let options: WorldGenerateOptions = options.into();
         let mut request = serde_json::to_value(options)?;
@@ -11828,7 +11627,7 @@ impl World {
         crate::client::call::<models::LodSampleResult>(request)
     }
 
-    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds.
+    /// Resolve the world's initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world's hosted camera clips.
     pub fn space(options: impl Into<WorldOptions>) -> Result<models::WorldSpaceResult, Error> {
         let options: WorldOptions = options.into();
         let mut request = serde_json::to_value(options)?;
@@ -11838,7 +11637,7 @@ impl World {
         crate::client::call::<models::WorldSpaceResult>(request)
     }
 
-    /// Return the keyframed time span across a world's scenes, cameras and timelines.
+    /// Return the keyframed time span across a world's scenes, cameras, timelines and world elements.
     pub fn time_range(options: impl Into<WorldOptions>) -> Result<models::TimeRangeResult, Error> {
         let options: WorldOptions = options.into();
         let mut request = serde_json::to_value(options)?;
@@ -12025,7 +11824,7 @@ impl Generator {
         })
     }
 
-    /// Find a generator or scene camera by index or name.
+    /// Find a generator or world camera by index or name.
     pub fn get_camera(
         &mut self,
         key: impl crate::IntoObjectLookup,
@@ -12039,7 +11838,7 @@ impl Generator {
         self.sb.exec(request)
     }
 
-    /// Find a 2D generator or scene camera by index or name.
+    /// Find a 2D generator or world camera by index or name.
     pub fn get_camera2d(
         &mut self,
         key: impl crate::IntoObjectLookup,
@@ -12053,7 +11852,7 @@ impl Generator {
         self.sb.exec(request)
     }
 
-    /// Find a 3D generator or scene camera by index or name.
+    /// Find a 3D generator or world camera by index or name.
     pub fn get_camera3d(
         &mut self,
         key: impl crate::IntoObjectLookup,

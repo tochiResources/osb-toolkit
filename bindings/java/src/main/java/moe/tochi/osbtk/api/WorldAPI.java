@@ -537,8 +537,8 @@ public class WorldAPI {
     }
 
     /**
-     * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
-     * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
      * @param worldAddCameraRequest  (required)
      * @return World
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -555,8 +555,8 @@ public class WorldAPI {
     }
 
     /**
-     * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
-     * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
      * @param worldAddCameraRequest  (required)
      * @return ApiResponse&lt;World&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -574,8 +574,8 @@ public class WorldAPI {
     }
 
     /**
-     * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines. (asynchronously)
-     * Add a 2D or 3D camera node to a world; cameras may only belong to worlds, scenes and timelines.
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space. (asynchronously)
+     * Add a 2D or 3D camera node to a world; cameras belong only to worlds and their clip ranges are covered by world space.
      * @param worldAddCameraRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -918,8 +918,8 @@ public class WorldAPI {
     }
 
     /**
-     * Create an empty world value with its default 10x-50x scene-space configuration.
-     * Create an empty world value with its default 10x-50x scene-space configuration.
+     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
      * @param worldCreateRequest  (required)
      * @return World
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -936,8 +936,8 @@ public class WorldAPI {
     }
 
     /**
-     * Create an empty world value with its default 10x-50x scene-space configuration.
-     * Create an empty world value with its default 10x-50x scene-space configuration.
+     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
+     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
      * @param worldCreateRequest  (required)
      * @return ApiResponse&lt;World&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -955,8 +955,8 @@ public class WorldAPI {
     }
 
     /**
-     * Create an empty world value with its default 10x-50x scene-space configuration. (asynchronously)
-     * Create an empty world value with its default 10x-50x scene-space configuration.
+     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world. (asynchronously)
+     * Create an empty world value with its default 20x scene-space configuration (configurable 10x-50x), unbounded explicit world size and a node transform for elements in the world.
      * @param worldCreateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1172,8 +1172,8 @@ public class WorldAPI {
     }
 
     /**
-     * Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
-     * Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+     * Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
+     * Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
      * @param worldGenerateRequest  (required)
      * @return Storyboard
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1190,8 +1190,8 @@ public class WorldAPI {
     }
 
     /**
-     * Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
-     * Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+     * Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
+     * Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
      * @param worldGenerateRequest  (required)
      * @return ApiResponse&lt;Storyboard&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1209,8 +1209,8 @@ public class WorldAPI {
     }
 
     /**
-     * Bake a world&#39;s active scenes and cameras through its world space into a storyboard model. (asynchronously)
-     * Bake a world&#39;s active scenes and cameras through its world space into a storyboard model.
+     * Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model. (asynchronously)
+     * Bake a world&#39;s active scene or world elements through its active camera and world space into a storyboard model.
      * @param worldGenerateRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1426,8 +1426,8 @@ public class WorldAPI {
     }
 
     /**
-     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
-     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
      * @param worldRequest  (required)
      * @return WorldSpaceResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1444,8 +1444,8 @@ public class WorldAPI {
     }
 
     /**
-     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
-     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
+     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
      * @param worldRequest  (required)
      * @return ApiResponse&lt;WorldSpaceResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1463,8 +1463,8 @@ public class WorldAPI {
     }
 
     /**
-     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds. (asynchronously)
-     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds.
+     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips. (asynchronously)
+     * Resolve the world&#39;s initial space, camera clip defaults, DOF defaults and LOD thresholds; the world clip range always covers the world&#39;s hosted camera clips.
      * @param worldRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call
@@ -1553,8 +1553,8 @@ public class WorldAPI {
     }
 
     /**
-     * Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
-     * Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+     * Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
+     * Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
      * @param worldRequest  (required)
      * @return TimeRangeResult
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1571,8 +1571,8 @@ public class WorldAPI {
     }
 
     /**
-     * Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
-     * Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+     * Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
+     * Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
      * @param worldRequest  (required)
      * @return ApiResponse&lt;TimeRangeResult&gt;
      * @throws ApiException If fail to call the API, e.g. server error or cannot deserialize the response body
@@ -1590,8 +1590,8 @@ public class WorldAPI {
     }
 
     /**
-     * Return the keyframed time span across a world&#39;s scenes, cameras and timelines. (asynchronously)
-     * Return the keyframed time span across a world&#39;s scenes, cameras and timelines.
+     * Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements. (asynchronously)
+     * Return the keyframed time span across a world&#39;s scenes, cameras, timelines and world elements.
      * @param worldRequest  (required)
      * @param _callback The callback to be executed when the API call finishes
      * @return The request call

@@ -307,7 +307,7 @@ func (c *generatorBase) CreateAudio(ctx context.Context) (*Audio, *http.Response
 	return newAudioFromSession(c.session, false), resp, nil
 }
 
-// CreateCamera2d: Create an empty 2D camera value for use in a scene.
+// CreateCamera2d: Create an empty 2D camera value for use in a world.
 //
 // ctx: The request context.
 // options: Create a 2D camera value for a generator runtime.
@@ -324,7 +324,7 @@ func (c *generatorBase) CreateCamera2d(ctx context.Context, options osbClient.Ge
 	return c.api.CreateCamera2d(ctx).GeneratorCamera2dCreateRequest(*body).Execute()
 }
 
-// CreateCamera3d: Create an empty 3D camera value for use in a scene.
+// CreateCamera3d: Create an empty 3D camera value for use in a world.
 //
 // ctx: The request context.
 // options: Create a 3D camera value for a generator runtime.
@@ -461,14 +461,53 @@ func (c *generatorBase) CreateTimeline(ctx context.Context, options osbClient.Ge
 // returns: The created world value
 func (c *generatorBase) CreateWorld(ctx context.Context, options osbClient.WorldCreateOptions) (*osbtk.World, *http.Response, error) {
 	body := osbtk.NewWorldCreateRequest()
+	if options.Children != nil {
+		body.SetChildren(options.Children)
+	}
+	if options.Color != nil {
+		body.SetColor(options.Color)
+	}
 	if options.Kind != nil {
 		body.SetKind(*options.Kind)
 	}
 	if options.Name != nil {
 		body.SetName(*options.Name)
 	}
+	if options.Opacity != nil {
+		body.SetOpacity(options.Opacity)
+	}
+	if options.Pivot != nil {
+		body.SetPivot(options.Pivot)
+	}
+	if options.Position != nil {
+		body.SetPosition(options.Position)
+	}
+	if options.Rotation != nil {
+		body.SetRotation(options.Rotation)
+	}
+	if options.RotationQuaternion != nil {
+		body.SetRotationQuaternion(options.RotationQuaternion)
+	}
+	if options.RotationX != nil {
+		body.SetRotationX(options.RotationX)
+	}
+	if options.RotationY != nil {
+		body.SetRotationY(options.RotationY)
+	}
+	if options.RotationZ != nil {
+		body.SetRotationZ(options.RotationZ)
+	}
+	if options.Scale != nil {
+		body.SetScale(options.Scale)
+	}
 	if options.Space != nil {
 		body.SetSpace(*options.Space)
+	}
+	if options.Timeline != nil {
+		body.SetTimeline(*options.Timeline)
+	}
+	if options.ZDepth != nil {
+		body.SetZDepth(options.ZDepth)
 	}
 	return c.api.CreateWorld(ctx).WorldCreateRequest(*body).Execute()
 }
@@ -515,7 +554,7 @@ func (c *generatorBase) GetBitmap(ctx context.Context, options osbClient.PathOpt
 	return c.api.GetBitmap(ctx).PathRequest(*body).Execute()
 }
 
-// GetCamera: Find a generator or scene camera by index or name.
+// GetCamera: Find a generator or world camera by index or name.
 //
 // ctx: The request context.
 // lookup: The Camera name to look up (string) or Camera index (int or int32).
@@ -536,7 +575,7 @@ func (c *generatorBase) GetCamera(ctx context.Context, lookup any) (*osbtk.Scene
 	return c.api.GetCamera(ctx).GeneratorObjectRequest(*body).Execute()
 }
 
-// GetCamera2d: Find a 2D generator or scene camera by index or name.
+// GetCamera2d: Find a 2D generator or world camera by index or name.
 //
 // ctx: The request context.
 // lookup: The Camera2d name to look up (string) or Camera2d index (int or int32).
@@ -557,7 +596,7 @@ func (c *generatorBase) GetCamera2d(ctx context.Context, lookup any) (*osbtk.Cam
 	return c.api.GetCamera2d(ctx).GeneratorObjectRequest(*body).Execute()
 }
 
-// GetCamera3d: Find a 3D generator or scene camera by index or name.
+// GetCamera3d: Find a 3D generator or world camera by index or name.
 //
 // ctx: The request context.
 // lookup: The Camera3d name to look up (string) or Camera3d index (int or int32).

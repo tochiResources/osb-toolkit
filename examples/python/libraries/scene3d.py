@@ -1,4 +1,4 @@
-"""3D scene value library: nodes, sprites, lines, triangles, meshes, cameras and baking.
+"""3D scene value library: nodes, sprites, lines, triangles, meshes and baking.
 
 Run from the repository root:
     python examples/python/libraries/scene3d.py
@@ -23,7 +23,7 @@ from osbtk.client.options import (
     Scene3dTimeRangeOptions,
     Triangle3dCreateOptions,
 )
-from osbtk.models import Keyframe3, OsbLayer, Scene3d
+from osbtk.models import OsbLayer, Scene3d
 
 
 def main() -> None:
@@ -44,11 +44,7 @@ def main() -> None:
         Triangle3dCreateOptions(texturePath="sb/tri3d.png")
     )
     mesh = client.scene3d.create_mesh(Mesh3dCreateOptions(name="mesh3d"))
-    camera = client.scene3d.create_camera()
-    # Give the camera a position so the bake produces a concrete projected depth.
-    camera.position = [Keyframe3(time=0.0, value=[0.0, 0.0, 5.0])]
-
-    scene = Scene3d(nodes=[node], camera=camera)
+    scene = Scene3d(nodes=[node])
     for child in (sprite, line, triangle, mesh):
         scene = client.scene3d.add_child(
             Scene3dAddChildOptions(child=child, scene=scene)

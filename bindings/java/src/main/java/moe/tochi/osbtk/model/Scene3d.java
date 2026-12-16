@@ -24,7 +24,6 @@ import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 import moe.tochi.osbtk.model.BakeOptions;
-import moe.tochi.osbtk.model.Camera3d;
 import moe.tochi.osbtk.model.Node3d;
 import moe.tochi.osbtk.model.TimelineContext;
 import org.openapitools.jackson.nullable.JsonNullable;
@@ -54,20 +53,10 @@ import java.util.Set;
 import moe.tochi.osbtk.JSON;
 
 /**
- * A plain 3D scene: nodes, ordered cameras, timelines and bake options.
+ * A plain 3D scene: nodes, timelines and bake options. Cameras and their clip planes belong to worlds, never scenes.
  */
 @javax.annotation.Generated(value = "org.openapitools.codegen.languages.JavaClientCodegen", comments = "Generator version: 7.26.0")
 public class Scene3d {
-  public static final String SERIALIZED_NAME_CAMERA = "camera";
-  @SerializedName(SERIALIZED_NAME_CAMERA)
-  @javax.annotation.Nullable
-  private Camera3d camera;
-
-  public static final String SERIALIZED_NAME_CAMERAS = "cameras";
-  @SerializedName(SERIALIZED_NAME_CAMERAS)
-  @javax.annotation.Nullable
-  private List<Camera3d> cameras = new ArrayList<>();
-
   public static final String SERIALIZED_NAME_INDEX = "index";
   @SerializedName(SERIALIZED_NAME_INDEX)
   @javax.annotation.Nullable
@@ -104,52 +93,6 @@ public class Scene3d {
   public Scene3d(List<Node3d> nodes) {
     this.nodes = java.util.Objects.requireNonNull(nodes, "nodes");
   }
-
-  public Scene3d camera(@javax.annotation.Nullable Camera3d camera) {
-    this.camera = camera;
-    return this;
-  }
-
-  /**
-   * The legacy/single camera (used when &#x60;cameras&#x60; is empty).
-   * @return camera
-   */
-  @javax.annotation.Nullable
-  public Camera3d getCamera() {
-    return camera;
-  }
-
-  public void setCamera(@javax.annotation.Nullable Camera3d camera) {
-    this.camera = camera;
-  }
-
-
-  public Scene3d cameras(@javax.annotation.Nullable List<Camera3d> cameras) {
-    this.cameras = cameras;
-    return this;
-  }
-
-  public Scene3d addCamerasItem(Camera3d camerasItem) {
-    if (this.cameras == null) {
-      this.cameras = new ArrayList<>();
-    }
-    this.cameras.add(camerasItem);
-    return this;
-  }
-
-  /**
-   * The scene&#39;s cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
-   * @return cameras
-   */
-  @javax.annotation.Nullable
-  public List<Camera3d> getCameras() {
-    return cameras;
-  }
-
-  public void setCameras(@javax.annotation.Nullable List<Camera3d> cameras) {
-    this.cameras = cameras;
-  }
-
 
   public Scene3d index(@javax.annotation.Nullable Long index) {
     this.index = index;
@@ -272,9 +215,7 @@ public class Scene3d {
       return false;
     }
     Scene3d scene3d = (Scene3d) o;
-    return Objects.equals(this.camera, scene3d.camera) &&
-        Objects.equals(this.cameras, scene3d.cameras) &&
-        Objects.equals(this.index, scene3d.index) &&
+    return Objects.equals(this.index, scene3d.index) &&
         Objects.equals(this.name, scene3d.name) &&
         Objects.equals(this.nodes, scene3d.nodes) &&
         Objects.equals(this.options, scene3d.options) &&
@@ -287,7 +228,7 @@ public class Scene3d {
 
   @Override
   public int hashCode() {
-    return Objects.hash(camera, cameras, index, name, nodes, options, timelines);
+    return Objects.hash(index, name, nodes, options, timelines);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -301,8 +242,6 @@ public class Scene3d {
   public String toString() {
     StringBuilder sb = new StringBuilder();
     sb.append("class Scene3d {\n");
-    sb.append("    camera: ").append(toIndentedString(camera)).append("\n");
-    sb.append("    cameras: ").append(toIndentedString(cameras)).append("\n");
     sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    nodes: ").append(toIndentedString(nodes)).append("\n");
@@ -326,7 +265,7 @@ public class Scene3d {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("camera", "cameras", "index", "name", "nodes", "options", "timelines"));
+    openapiFields = new HashSet<String>(Arrays.asList("index", "name", "nodes", "options", "timelines"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(Arrays.asList("nodes"));
@@ -360,24 +299,6 @@ public class Scene3d {
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();
-      // validate the optional field `camera`
-      if (jsonObj.get("camera") != null && !jsonObj.get("camera").isJsonNull()) {
-        Camera3d.validateJsonElement(jsonObj.get("camera"));
-      }
-      if (jsonObj.get("cameras") != null && !jsonObj.get("cameras").isJsonNull()) {
-        JsonArray jsonArraycameras = jsonObj.getAsJsonArray("cameras");
-        if (jsonArraycameras != null) {
-          // ensure the json data is an array
-          if (!jsonObj.get("cameras").isJsonArray()) {
-            throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `cameras` to be an array in the JSON string but got `%s`", jsonObj.get("cameras").toString()));
-          }
-
-          // validate the optional field `cameras` (array)
-          for (int i = 0; i < jsonArraycameras.size(); i++) {
-            Camera3d.validateJsonElement(jsonArraycameras.get(i));
-          };
-        }
-      }
       if ((jsonObj.get("name") != null && !jsonObj.get("name").isJsonNull()) && !jsonObj.get("name").isJsonPrimitive()) {
         throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "Expected the field `name` to be a primitive type in the JSON string but got `%s`", jsonObj.get("name").toString()));
       }

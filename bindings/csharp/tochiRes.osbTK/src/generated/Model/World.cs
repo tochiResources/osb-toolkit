@@ -29,7 +29,7 @@ using OpenAPIDateConverter = tochiRes.osbTK.Client.OpenAPIDateConverter;
 namespace tochiRes.osbTK.Model
 {
     /// <summary>
-    /// A world container: the single root space hosting scenes, cameras and timelines.
+    /// A world container: the single root space hosting scenes, cameras and timelines. It inherits node transform fields so it can transform the elements in the world; those fields never transform world space or the world&#39;s bounds.
     /// </summary>
     [DataContract(Name = "World")]
     public partial class World : IValidatableObject
@@ -38,21 +38,47 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="World" /> class.
         /// </summary>
         /// <param name="cameras">Cameras hosted by the world..</param>
+        /// <param name="children">Top-level nodes hosted by the world; they inherit the world node transform..</param>
+        /// <param name="color">World-root tint keyframes applied to elements in the world..</param>
         /// <param name="endTime">The world&#39;s end time in milliseconds..</param>
         /// <param name="name">A label for debugging..</param>
+        /// <param name="opacity">World-root opacity keyframes applied to elements in the world..</param>
+        /// <param name="pivot">World-root pivot keyframes applied to elements in the world..</param>
+        /// <param name="position">World-root position keyframes applied to elements in the world..</param>
+        /// <param name="rotation">World-root Euler rotation keyframes in radians applied to elements in the world..</param>
+        /// <param name="rotationQuaternion">World-root quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; applied to elements in the world..</param>
+        /// <param name="rotationX">World-root X-axis rotation keyframes applied to elements in the world..</param>
+        /// <param name="rotationY">World-root Y-axis rotation keyframes applied to elements in the world..</param>
+        /// <param name="rotationZ">World-root Z-axis rotation keyframes applied to elements in the world..</param>
+        /// <param name="scale">World-root scale keyframes applied to elements in the world..</param>
         /// <param name="scenes">Scenes hosted by the world..</param>
         /// <param name="space">The world space configuration..</param>
         /// <param name="startTime">The world&#39;s start time in milliseconds..</param>
+        /// <param name="timeline">The world node&#39;s per-field transform timeline applied to elements in the world..</param>
         /// <param name="timelines">Timelines hosted by the world..</param>
-        public World(List<SceneCameraValue> cameras = default, double? endTime = default, string name = default, List<Scene> scenes = default, WorldSpace space = default, double? startTime = default, List<TimelineContext> timelines = default)
+        /// <param name="zDepth">World-root depth-offset keyframes applied to elements in the world..</param>
+        public World(List<SceneCameraValue> cameras = default, List<Node3d> children = default, List<Keyframe4> color = default, double? endTime = default, string name = default, List<Keyframe1> opacity = default, List<Keyframe3> pivot = default, List<Keyframe3> position = default, List<Keyframe3> rotation = default, List<Keyframe4> rotationQuaternion = default, List<Keyframe1> rotationX = default, List<Keyframe1> rotationY = default, List<Keyframe1> rotationZ = default, List<Keyframe3> scale = default, List<Scene> scenes = default, WorldSpace space = default, double? startTime = default, TransformTimeline3d timeline = default, List<TimelineContext> timelines = default, List<Keyframe1> zDepth = default)
         {
             this.Cameras = cameras;
+            this.Children = children;
+            this.Color = color;
             this.EndTime = endTime;
             this.Name = name;
+            this.Opacity = opacity;
+            this.Pivot = pivot;
+            this.Position = position;
+            this.Rotation = rotation;
+            this.RotationQuaternion = rotationQuaternion;
+            this.RotationX = rotationX;
+            this.RotationY = rotationY;
+            this.RotationZ = rotationZ;
+            this.Scale = scale;
             this.Scenes = scenes;
             this.Space = space;
             this.StartTime = startTime;
+            this.Timeline = timeline;
             this.Timelines = timelines;
+            this.ZDepth = zDepth;
         }
 
         /// <summary>
@@ -61,6 +87,20 @@ namespace tochiRes.osbTK.Model
         /// <value>Cameras hosted by the world.</value>
         [DataMember(Name = "cameras", EmitDefaultValue = false)]
         public List<SceneCameraValue> Cameras { get; set; }
+
+        /// <summary>
+        /// Top-level nodes hosted by the world; they inherit the world node transform.
+        /// </summary>
+        /// <value>Top-level nodes hosted by the world; they inherit the world node transform.</value>
+        [DataMember(Name = "children", EmitDefaultValue = false)]
+        public List<Node3d> Children { get; set; }
+
+        /// <summary>
+        /// World-root tint keyframes applied to elements in the world.
+        /// </summary>
+        /// <value>World-root tint keyframes applied to elements in the world.</value>
+        [DataMember(Name = "color", EmitDefaultValue = false)]
+        public List<Keyframe4> Color { get; set; }
 
         /// <summary>
         /// The world&#39;s end time in milliseconds.
@@ -75,6 +115,69 @@ namespace tochiRes.osbTK.Model
         /// <value>A label for debugging.</value>
         [DataMember(Name = "name", EmitDefaultValue = true)]
         public string Name { get; set; }
+
+        /// <summary>
+        /// World-root opacity keyframes applied to elements in the world.
+        /// </summary>
+        /// <value>World-root opacity keyframes applied to elements in the world.</value>
+        [DataMember(Name = "opacity", EmitDefaultValue = false)]
+        public List<Keyframe1> Opacity { get; set; }
+
+        /// <summary>
+        /// World-root pivot keyframes applied to elements in the world.
+        /// </summary>
+        /// <value>World-root pivot keyframes applied to elements in the world.</value>
+        [DataMember(Name = "pivot", EmitDefaultValue = false)]
+        public List<Keyframe3> Pivot { get; set; }
+
+        /// <summary>
+        /// World-root position keyframes applied to elements in the world.
+        /// </summary>
+        /// <value>World-root position keyframes applied to elements in the world.</value>
+        [DataMember(Name = "position", EmitDefaultValue = false)]
+        public List<Keyframe3> Position { get; set; }
+
+        /// <summary>
+        /// World-root Euler rotation keyframes in radians applied to elements in the world.
+        /// </summary>
+        /// <value>World-root Euler rotation keyframes in radians applied to elements in the world.</value>
+        [DataMember(Name = "rotation", EmitDefaultValue = false)]
+        public List<Keyframe3> Rotation { get; set; }
+
+        /// <summary>
+        /// World-root quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; applied to elements in the world.
+        /// </summary>
+        /// <value>World-root quaternion rotation keyframes &#x60;[x, y, z, w]&#x60; applied to elements in the world.</value>
+        [DataMember(Name = "rotationQuaternion", EmitDefaultValue = false)]
+        public List<Keyframe4> RotationQuaternion { get; set; }
+
+        /// <summary>
+        /// World-root X-axis rotation keyframes applied to elements in the world.
+        /// </summary>
+        /// <value>World-root X-axis rotation keyframes applied to elements in the world.</value>
+        [DataMember(Name = "rotationX", EmitDefaultValue = false)]
+        public List<Keyframe1> RotationX { get; set; }
+
+        /// <summary>
+        /// World-root Y-axis rotation keyframes applied to elements in the world.
+        /// </summary>
+        /// <value>World-root Y-axis rotation keyframes applied to elements in the world.</value>
+        [DataMember(Name = "rotationY", EmitDefaultValue = false)]
+        public List<Keyframe1> RotationY { get; set; }
+
+        /// <summary>
+        /// World-root Z-axis rotation keyframes applied to elements in the world.
+        /// </summary>
+        /// <value>World-root Z-axis rotation keyframes applied to elements in the world.</value>
+        [DataMember(Name = "rotationZ", EmitDefaultValue = false)]
+        public List<Keyframe1> RotationZ { get; set; }
+
+        /// <summary>
+        /// World-root scale keyframes applied to elements in the world.
+        /// </summary>
+        /// <value>World-root scale keyframes applied to elements in the world.</value>
+        [DataMember(Name = "scale", EmitDefaultValue = false)]
+        public List<Keyframe3> Scale { get; set; }
 
         /// <summary>
         /// Scenes hosted by the world.
@@ -98,11 +201,25 @@ namespace tochiRes.osbTK.Model
         public double? StartTime { get; set; }
 
         /// <summary>
+        /// The world node&#39;s per-field transform timeline applied to elements in the world.
+        /// </summary>
+        /// <value>The world node&#39;s per-field transform timeline applied to elements in the world.</value>
+        [DataMember(Name = "timeline", EmitDefaultValue = true)]
+        public TransformTimeline3d Timeline { get; set; }
+
+        /// <summary>
         /// Timelines hosted by the world.
         /// </summary>
         /// <value>Timelines hosted by the world.</value>
         [DataMember(Name = "timelines", EmitDefaultValue = false)]
         public List<TimelineContext> Timelines { get; set; }
+
+        /// <summary>
+        /// World-root depth-offset keyframes applied to elements in the world.
+        /// </summary>
+        /// <value>World-root depth-offset keyframes applied to elements in the world.</value>
+        [DataMember(Name = "zDepth", EmitDefaultValue = false)]
+        public List<Keyframe1> ZDepth { get; set; }
 
         /// <summary>
         /// Returns the string presentation of the object
@@ -113,12 +230,25 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class World {\n");
             sb.Append("  Cameras: ").Append(Cameras).Append("\n");
+            sb.Append("  Children: ").Append(Children).Append("\n");
+            sb.Append("  Color: ").Append(Color).Append("\n");
             sb.Append("  EndTime: ").Append(EndTime).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
+            sb.Append("  Opacity: ").Append(Opacity).Append("\n");
+            sb.Append("  Pivot: ").Append(Pivot).Append("\n");
+            sb.Append("  Position: ").Append(Position).Append("\n");
+            sb.Append("  Rotation: ").Append(Rotation).Append("\n");
+            sb.Append("  RotationQuaternion: ").Append(RotationQuaternion).Append("\n");
+            sb.Append("  RotationX: ").Append(RotationX).Append("\n");
+            sb.Append("  RotationY: ").Append(RotationY).Append("\n");
+            sb.Append("  RotationZ: ").Append(RotationZ).Append("\n");
+            sb.Append("  Scale: ").Append(Scale).Append("\n");
             sb.Append("  Scenes: ").Append(Scenes).Append("\n");
             sb.Append("  Space: ").Append(Space).Append("\n");
             sb.Append("  StartTime: ").Append(StartTime).Append("\n");
+            sb.Append("  Timeline: ").Append(Timeline).Append("\n");
             sb.Append("  Timelines: ").Append(Timelines).Append("\n");
+            sb.Append("  ZDepth: ").Append(ZDepth).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

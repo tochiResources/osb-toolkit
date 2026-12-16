@@ -19,9 +19,14 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from osbtk.models.keyframe1 import Keyframe1
+from osbtk.models.keyframe3 import Keyframe3
+from osbtk.models.keyframe4 import Keyframe4
+from osbtk.models.node3d import Node3d
 from osbtk.models.scene import Scene
 from osbtk.models.scene_camera_value import SceneCameraValue
 from osbtk.models.timeline_context import TimelineContext
+from osbtk.models.transform_timeline3d import TransformTimeline3d
 from osbtk.models.world_space import WorldSpace
 from typing import Optional, Set
 from typing_extensions import Self
@@ -29,16 +34,29 @@ from pydantic_core import to_jsonable_python
 
 class World(BaseModel):
     """
-    A world container: the single root space hosting scenes, cameras and timelines.
+    A world container: the single root space hosting scenes, cameras and timelines. It inherits node transform fields so it can transform the elements in the world; those fields never transform world space or the world's bounds.
     """ # noqa: E501
     cameras: Optional[List[SceneCameraValue]] = Field(default=None, description="Cameras hosted by the world.")
+    children: Optional[List[Node3d]] = Field(default=None, description="Top-level nodes hosted by the world; they inherit the world node transform.")
+    color: Optional[List[Keyframe4]] = Field(default=None, description="World-root tint keyframes applied to elements in the world.")
     end_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The world's end time in milliseconds.", alias="endTime")
     name: Optional[StrictStr] = Field(default=None, description="A label for debugging.")
+    opacity: Optional[List[Keyframe1]] = Field(default=None, description="World-root opacity keyframes applied to elements in the world.")
+    pivot: Optional[List[Keyframe3]] = Field(default=None, description="World-root pivot keyframes applied to elements in the world.")
+    position: Optional[List[Keyframe3]] = Field(default=None, description="World-root position keyframes applied to elements in the world.")
+    rotation: Optional[List[Keyframe3]] = Field(default=None, description="World-root Euler rotation keyframes in radians applied to elements in the world.")
+    rotation_quaternion: Optional[List[Keyframe4]] = Field(default=None, description="World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.", alias="rotationQuaternion")
+    rotation_x: Optional[List[Keyframe1]] = Field(default=None, description="World-root X-axis rotation keyframes applied to elements in the world.", alias="rotationX")
+    rotation_y: Optional[List[Keyframe1]] = Field(default=None, description="World-root Y-axis rotation keyframes applied to elements in the world.", alias="rotationY")
+    rotation_z: Optional[List[Keyframe1]] = Field(default=None, description="World-root Z-axis rotation keyframes applied to elements in the world.", alias="rotationZ")
+    scale: Optional[List[Keyframe3]] = Field(default=None, description="World-root scale keyframes applied to elements in the world.")
     scenes: Optional[List[Scene]] = Field(default=None, description="Scenes hosted by the world.")
     space: Optional[WorldSpace] = Field(default=None, description="The world space configuration.")
     start_time: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The world's start time in milliseconds.", alias="startTime")
+    timeline: Optional[TransformTimeline3d] = Field(default=None, description="The world node's per-field transform timeline applied to elements in the world.")
     timelines: Optional[List[TimelineContext]] = Field(default=None, description="Timelines hosted by the world.")
-    __properties: ClassVar[List[str]] = ["cameras", "endTime", "name", "scenes", "space", "startTime", "timelines"]
+    z_depth: Optional[List[Keyframe1]] = Field(default=None, description="World-root depth-offset keyframes applied to elements in the world.", alias="zDepth")
+    __properties: ClassVar[List[str]] = ["cameras", "children", "color", "endTime", "name", "opacity", "pivot", "position", "rotation", "rotationQuaternion", "rotationX", "rotationY", "rotationZ", "scale", "scenes", "space", "startTime", "timeline", "timelines", "zDepth"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -85,6 +103,72 @@ class World(BaseModel):
             for _item_cameras in self.cameras:
                 _items.append(_item_cameras.to_dict() if _item_cameras is not None else None)
             _dict['cameras'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in children (list)
+        _items = []
+        if self.children:
+            for _item_children in self.children:
+                _items.append(_item_children.to_dict() if _item_children is not None else None)
+            _dict['children'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in color (list)
+        _items = []
+        if self.color:
+            for _item_color in self.color:
+                _items.append(_item_color.to_dict() if _item_color is not None else None)
+            _dict['color'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in opacity (list)
+        _items = []
+        if self.opacity:
+            for _item_opacity in self.opacity:
+                _items.append(_item_opacity.to_dict() if _item_opacity is not None else None)
+            _dict['opacity'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in pivot (list)
+        _items = []
+        if self.pivot:
+            for _item_pivot in self.pivot:
+                _items.append(_item_pivot.to_dict() if _item_pivot is not None else None)
+            _dict['pivot'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in position (list)
+        _items = []
+        if self.position:
+            for _item_position in self.position:
+                _items.append(_item_position.to_dict() if _item_position is not None else None)
+            _dict['position'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in rotation (list)
+        _items = []
+        if self.rotation:
+            for _item_rotation in self.rotation:
+                _items.append(_item_rotation.to_dict() if _item_rotation is not None else None)
+            _dict['rotation'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in rotation_quaternion (list)
+        _items = []
+        if self.rotation_quaternion:
+            for _item_rotation_quaternion in self.rotation_quaternion:
+                _items.append(_item_rotation_quaternion.to_dict() if _item_rotation_quaternion is not None else None)
+            _dict['rotationQuaternion'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in rotation_x (list)
+        _items = []
+        if self.rotation_x:
+            for _item_rotation_x in self.rotation_x:
+                _items.append(_item_rotation_x.to_dict() if _item_rotation_x is not None else None)
+            _dict['rotationX'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in rotation_y (list)
+        _items = []
+        if self.rotation_y:
+            for _item_rotation_y in self.rotation_y:
+                _items.append(_item_rotation_y.to_dict() if _item_rotation_y is not None else None)
+            _dict['rotationY'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in rotation_z (list)
+        _items = []
+        if self.rotation_z:
+            for _item_rotation_z in self.rotation_z:
+                _items.append(_item_rotation_z.to_dict() if _item_rotation_z is not None else None)
+            _dict['rotationZ'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in scale (list)
+        _items = []
+        if self.scale:
+            for _item_scale in self.scale:
+                _items.append(_item_scale.to_dict() if _item_scale is not None else None)
+            _dict['scale'] = _items
         # override the default output from pydantic by calling `to_dict()` of each item in scenes (list)
         _items = []
         if self.scenes:
@@ -94,12 +178,21 @@ class World(BaseModel):
         # override the default output from pydantic by calling `to_dict()` of space
         if self.space:
             _dict['space'] = self.space.to_dict()
+        # override the default output from pydantic by calling `to_dict()` of timeline
+        if self.timeline:
+            _dict['timeline'] = self.timeline.to_dict()
         # override the default output from pydantic by calling `to_dict()` of each item in timelines (list)
         _items = []
         if self.timelines:
             for _item_timelines in self.timelines:
                 _items.append(_item_timelines.to_dict() if _item_timelines is not None else None)
             _dict['timelines'] = _items
+        # override the default output from pydantic by calling `to_dict()` of each item in z_depth (list)
+        _items = []
+        if self.z_depth:
+            for _item_z_depth in self.z_depth:
+                _items.append(_item_z_depth.to_dict() if _item_z_depth is not None else None)
+            _dict['zDepth'] = _items
         # set to None if end_time (nullable) is None
         # and model_fields_set contains the field
         if self.end_time is None and "end_time" in self.model_fields_set:
@@ -120,6 +213,11 @@ class World(BaseModel):
         if self.start_time is None and "start_time" in self.model_fields_set:
             _dict['startTime'] = None
 
+        # set to None if timeline (nullable) is None
+        # and model_fields_set contains the field
+        if self.timeline is None and "timeline" in self.model_fields_set:
+            _dict['timeline'] = None
+
         return _dict
 
     @classmethod
@@ -133,12 +231,25 @@ class World(BaseModel):
 
         _obj = cls.model_validate({
             "cameras": [SceneCameraValue.from_dict(_item) for _item in obj["cameras"]] if obj.get("cameras") is not None else None,
+            "children": [Node3d.from_dict(_item) for _item in obj["children"]] if obj.get("children") is not None else None,
+            "color": [Keyframe4.from_dict(_item) for _item in obj["color"]] if obj.get("color") is not None else None,
             "endTime": obj.get("endTime"),
             "name": obj.get("name"),
+            "opacity": [Keyframe1.from_dict(_item) for _item in obj["opacity"]] if obj.get("opacity") is not None else None,
+            "pivot": [Keyframe3.from_dict(_item) for _item in obj["pivot"]] if obj.get("pivot") is not None else None,
+            "position": [Keyframe3.from_dict(_item) for _item in obj["position"]] if obj.get("position") is not None else None,
+            "rotation": [Keyframe3.from_dict(_item) for _item in obj["rotation"]] if obj.get("rotation") is not None else None,
+            "rotationQuaternion": [Keyframe4.from_dict(_item) for _item in obj["rotationQuaternion"]] if obj.get("rotationQuaternion") is not None else None,
+            "rotationX": [Keyframe1.from_dict(_item) for _item in obj["rotationX"]] if obj.get("rotationX") is not None else None,
+            "rotationY": [Keyframe1.from_dict(_item) for _item in obj["rotationY"]] if obj.get("rotationY") is not None else None,
+            "rotationZ": [Keyframe1.from_dict(_item) for _item in obj["rotationZ"]] if obj.get("rotationZ") is not None else None,
+            "scale": [Keyframe3.from_dict(_item) for _item in obj["scale"]] if obj.get("scale") is not None else None,
             "scenes": [Scene.from_dict(_item) for _item in obj["scenes"]] if obj.get("scenes") is not None else None,
             "space": WorldSpace.from_dict(obj["space"]) if obj.get("space") is not None else None,
             "startTime": obj.get("startTime"),
-            "timelines": [TimelineContext.from_dict(_item) for _item in obj["timelines"]] if obj.get("timelines") is not None else None
+            "timeline": TransformTimeline3d.from_dict(obj["timeline"]) if obj.get("timeline") is not None else None,
+            "timelines": [TimelineContext.from_dict(_item) for _item in obj["timelines"]] if obj.get("timelines") is not None else None,
+            "zDepth": [Keyframe1.from_dict(_item) for _item in obj["zDepth"]] if obj.get("zDepth") is not None else None
         })
         return _obj
 

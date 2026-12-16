@@ -1,4 +1,4 @@
-// 3D scene value library: nodes, sprites, lines, triangles, meshes, cameras and baking.
+// 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.
 #include "../shared/helpers.hpp"
 
 int main() {
@@ -34,13 +34,9 @@ int main() {
                 mesh_options.name = "mesh3d";
                 const osbtk::sdk::Json mesh = osbtk::osb_client::Scene3d::create_mesh(mesh_options);
 
-                const osbtk::sdk::Json camera =
-                    examples::raw_call(lib, "Scene3d.createCamera", "{}");
-
                 osbtk::osb_client::Scene3dAddChildOptions add_sprite;
                 add_sprite.scene_json =
-                    "{\"nodes\":[" + examples::json_text(node) + "],\"camera\":" +
-                    examples::json_text(camera) + "}";
+                    "{\"nodes\":[" + examples::json_text(node) + "]}";
                 add_sprite.child_json = examples::json_text(sprite);
                 osbtk::sdk::Json scene = osbtk::osb_client::Scene3d::add_child(add_sprite);
 

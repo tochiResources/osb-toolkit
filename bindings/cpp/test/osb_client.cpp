@@ -238,7 +238,7 @@ int main() {
     }
 
     osbtk::sdk::Json baked = osbtk::osb_client::Scene3d::generate(
-        {"{\"nodes\":[{\"sprite\":\"sb/dot.png\"}],\"camera\":{\"position\":[{\"time\":0,\"value\":[0,0,5]}]}}"});
+        {"{\"nodes\":[{\"sprite\":\"sb/dot.png\"}],\"options\":{\"endTime\":0}}"});
     if (baked.find("sprites") == nullptr || baked.at("sprites").array().size() != 1) {
         return fail("client scene3d generate");
     }
@@ -278,7 +278,7 @@ int main() {
     }
 
     osbtk::sdk::Json embedded = osbtk::osb_client::Scene3d::generate(
-        {R"({"nodes":[{"sprite":"sb/3d.png","scene2d":{"root":{"children":[{"sprite":{"texturePath":"sb/2d.png","origin":"Centre"}}]}}}],"camera":{"position":[{"time":0,"value":[0,0,5]}]},"options":{"endTime":0}})"});
+        {R"({"nodes":[{"sprite":"sb/3d.png","scene2d":{"root":{"children":[{"sprite":{"texturePath":"sb/2d.png","origin":"Centre"}}]}}}],"options":{"endTime":0}})"});
     const std::vector<osbtk::sdk::Json>& sprites = embedded.at("sprites").array();
     bool saw3d = false;
     bool saw2d = false;

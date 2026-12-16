@@ -8,43 +8,6 @@ unwrapped into ordinary values.
 
 ## Methods
 
-### `activeCamera`
-
-Select a 2D scene's active camera: the active-command camera with the largest index.
-
-```ts
-static activeCamera(scene: Scene2d): ActiveItemResult
-static activeCamera(scene: Scene2d, time: number | null): ActiveItemResult
-static activeCamera(options: Scene2dActiveCameraOptions): ActiveItemResult
-```
-
-**Options — `Scene2dActiveCameraOptions`**
-
-Wire request for `Scene2d.activeCamera` with its payload fields.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `scene` | `Scene2d` | yes | The scene to inspect. |
-| `time` | `number | null` | no | The query time in milliseconds (any time when omitted). |
-
-### `addCamera`
-
-Add a 2D camera node to a scene and return the updated scene.
-
-```ts
-static addCamera(camera: Camera2d, scene: Scene2d): Scene2dModel
-static addCamera(options: Scene2dAddCameraOptions): Scene2dModel
-```
-
-**Options — `Scene2dAddCameraOptions`**
-
-Wire request for `Scene2d.addCamera` with its payload fields.
-
-| Property | Type | Required | Description |
-| --- | --- | --- | --- |
-| `camera` | `Camera2d` | yes | The camera to add. |
-| `scene` | `Scene2d` | yes | The scene to update. |
-
 ### `addChild`
 
 Append a child node to a 2D scene and return the updated scene.
@@ -80,14 +43,6 @@ Wire request for `Scene2d.addTimeline` with its payload fields.
 | --- | --- | --- | --- |
 | `scene` | `Scene2d` | yes | The scene to update. |
 | `timeline` | `TimelineContext` | yes | The timeline to add. |
-
-### `createCamera`
-
-Create an empty 2D camera value for a 2D scene.
-
-```ts
-static createCamera(): Camera2d
-```
 
 ### `createLine`
 

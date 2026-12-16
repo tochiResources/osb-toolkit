@@ -197,7 +197,7 @@ public class WorldSpaceResult {
   }
 
   /**
-   * Default camera far clip plane.
+   * Resolved far clip plane; always covers every hosted camera&#39;s far clip range.
    * @return farClip
    */
   @javax.annotation.Nonnull
@@ -263,7 +263,7 @@ public class WorldSpaceResult {
   }
 
   /**
-   * Default camera near clip plane.
+   * Resolved near clip plane; always covers every hosted camera&#39;s near clip range.
    * @return nearClip
    */
   @javax.annotation.Nonnull

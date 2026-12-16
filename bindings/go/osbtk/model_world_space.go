@@ -25,15 +25,15 @@ type WorldSpace struct {
 	DofMaxBlur NullableFloat64 `json:"dofMaxBlur,omitempty"`
 	// Default depth-of-field sharp-band half-width in world units.
 	DofRange NullableFloat64 `json:"dofRange,omitempty"`
-	// Default camera far clip plane in world units.
+	// Default camera far clip plane in world units. A resolved world space always covers every hosted camera's far clip range, so it is never narrower than a camera's far clip.
 	FarClip NullableFloat64 `json:"farClip,omitempty"`
 	// Explicit LOD distance thresholds in world units (ascending).
 	LodDistances []float64 `json:"lodDistances,omitempty"`
-	// Default camera near clip plane in world units.
+	// Default camera near clip plane in world units. A resolved world space always covers every hosted camera's near clip range, so it is never narrower than a camera's near clip.
 	NearClip NullableFloat64 `json:"nearClip,omitempty"`
-	// The uniform world/scene scale factor (default `20`, expected `10..=50`).
+	// The uniform world/scene scale factor (default `20`; clamped to `10..=50`).
 	Scale NullableFloat64 `json:"scale,omitempty"`
-	// An explicit world extent `[x, y, z]`; overrides `scale` when present.
+	// An explicit world extent `[x, y, z]`; overrides `scale` when present and has no upper bound (the derived default scale is the only clamped value).
 	Size NullableVector3 `json:"size,omitempty"`
 }
 

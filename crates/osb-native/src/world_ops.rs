@@ -9,10 +9,8 @@ use osb_api::world::{
     ActiveItemResult, GeneratorAssignDifficultyRequest, GeneratorAssignMapsetRequest,
     GeneratorSelectDifficultyRequest, GeneratorSelectMapsetRequest, GeneratorTimelineCreateRequest,
     GeneratorTimelineInfoRequest, LodSampleResult, Mapset, OptionalBeatmapResult,
-    OptionalWorldResult, Scene2dActiveCameraRequest, Scene2dAddCameraRequest,
-    Scene2dAddTimelineRequest, Scene3dActiveCameraRequest, Scene3dAddCameraRequest,
-    Scene3dAddTimelineRequest, SceneListResult, TimelineContext, TimelineContextAddCameraRequest,
-    TimelineContextAddSceneRequest, TimelineContextAssignDifficultyRequest,
+    OptionalWorldResult, Scene2dAddTimelineRequest, Scene3dAddTimelineRequest, SceneListResult,
+    TimelineContext, TimelineContextAddSceneRequest, TimelineContextAssignDifficultyRequest,
     TimelineContextAssignMapsetRequest, TimelineContextCreateRequest, TimelineContextInfo,
     TimelineContextRequest, TimelineContextSelectDifficultyRequest,
     TimelineContextSelectMapsetRequest, TimelineContextTimeRequest, World, WorldAddCameraRequest,
@@ -22,11 +20,12 @@ use osb_api::world::{
 };
 use osb_runtime::context::{MapsetContext, TimelineContext as RuntimeTimelineContext};
 use osb_runtime::math::Vec3;
-use osb_runtime::storyboarding::{Scene2dOptions, Storyboard as RuntimeStoryboard};
+use osb_runtime::storyboarding::{Node2d, Scene2dOptions, Storyboard as RuntimeStoryboard};
+use osb_runtime::storyboarding3d::input::{build_node_base, NodeInput};
 use osb_runtime::storyboarding3d::{build_scene_with_camera, Bake3dInput, World3d};
 use osb_runtime::world::{WorldSpace, WorldSpaceConfig};
 use serde::de::DeserializeOwned;
-use serde_json::Value;
+use serde_json::{json, Value};
 
 use crate::{error_json, to_json};
 
@@ -233,6 +232,44 @@ pub(crate) fn runtime_world_space(space: Option<&ApiWorldSpace>) -> WorldSpace {
     })
 }
 
+/// The explicit near/far clip bounds of a 3D camera's keyframes.
+fn camera_clip_bounds(camera: &Camera3d) -> (Option<f64>, Option<f64>) {
+    let near = camera
+        .near_clip
+        .iter()
+        .map(|key| key.value)
+        .filter(|value| value.is_finite())
+        .reduce(f64::min);
+    let far = camera
+        .far_clip
+        .iter()
+        .map(|key| key.value)
+        .filter(|value| value.is_finite())
+        .reduce(f64::max);
+    (near, far)
+}
+
+/// Resolves a world's space and widens its clip range to cover every camera
+/// hosted by the world. World space never clips inside a hosted camera's near
+/// or far clip range.
+pub(crate) fn runtime_world_space_for_world(world: &World) -> WorldSpace {
+    let mut near: Option<f64> = None;
+    let mut far: Option<f64> = None;
+    for camera in &world.cameras {
+        let Some(camera3d) = &camera.camera3d else {
+            continue;
+        };
+        let (camera_near, camera_far) = camera_clip_bounds(camera3d);
+        if let Some(value) = camera_near {
+            near = Some(near.map_or(value, |current| current.min(value)));
+        }
+        if let Some(value) = camera_far {
+            far = Some(far.map_or(value, |current| current.max(value)));
+        }
+    }
+    runtime_world_space(world.space.as_ref()).cover_camera_clips(near, far)
+}
+
 fn vector3_json(value: Vec3) -> Vector3 {
     Vector3 {
         x: value.x,
@@ -260,12 +297,31 @@ fn default_world_input() -> World {
     World {
         name: None,
         space: Some(ApiWorldSpace::default()),
-        scenes: Vec::new(),
-        cameras: Vec::new(),
-        timelines: Vec::new(),
-        start_time: None,
-        end_time: None,
+        ..World::default()
     }
+}
+
+fn world_from_create(request: WorldCreateRequest) -> World {
+    let mut world = default_world_input();
+    world.name = request.name;
+    world.space = Some(request.space.unwrap_or_default());
+    world.position = request.position;
+    world.scale = request.scale;
+    world.rotation = request.rotation;
+    world.rotation_x = request.rotation_x;
+    world.rotation_y = request.rotation_y;
+    world.rotation_z = request.rotation_z;
+    world.rotation_quaternion = request.rotation_quaternion;
+    world.pivot = request.pivot;
+    world.z_depth = request.z_depth;
+    world.color = request.color;
+    world.opacity = request.opacity;
+    world.timeline = request.timeline;
+    world.children = request.children;
+    if let Some(kind) = request.kind {
+        world.scenes.push(empty_scene(kind));
+    }
+    world
 }
 
 fn empty_scene(kind: DimensionKind) -> Scene {
@@ -481,10 +537,7 @@ fn validate_node3d(node: &osb_api::storyboarding3d::Node3d) -> Result<(), String
         );
     }
     if node.is_camera.unwrap_or(false) {
-        return Err(
-            "a camera node may only be added to a world, scene or timeline; use addCamera on the host"
-                .to_string(),
-        );
+        return Err("a camera node may only be added to a world; use World.addCamera".to_string());
     }
     for child in &node.children {
         validate_node3d(child)?;
@@ -510,9 +563,6 @@ fn validate_scene(scene: &Scene) -> Result<(), String> {
         for node in &scene3d.nodes {
             validate_node3d(node)?;
         }
-        for camera in std::iter::once(&scene3d.camera).chain(scene3d.cameras.iter()) {
-            validate_camera3d(camera)?;
-        }
         for timeline in &scene3d.timelines {
             validate_timeline(timeline)?;
         }
@@ -522,11 +572,6 @@ fn validate_scene(scene: &Scene) -> Result<(), String> {
 }
 
 fn validate_timeline(timeline: &TimelineContext) -> Result<(), String> {
-    for camera in &timeline.cameras {
-        if let Some(camera3d) = &camera.camera3d {
-            validate_camera3d(camera3d)?;
-        }
-    }
     for scene in &timeline.scenes {
         validate_scene(scene)?;
     }
@@ -544,6 +589,9 @@ fn validate_world(world: &World) -> Result<(), String> {
     }
     for timeline in &world.timelines {
         validate_timeline(timeline)?;
+    }
+    for child in &world.children {
+        validate_node3d(child)?;
     }
     Ok(())
 }
@@ -602,64 +650,12 @@ fn active_world_timeline(world: &World, time: Option<f64>) -> ActiveItemResult {
     pick_active("timeline", time, entries)
 }
 
-fn active_scene_camera(
-    cameras: &[SceneCameraValue],
-    legacy: Option<SceneCameraValue>,
-    time: Option<f64>,
-) -> ActiveItemResult {
-    let mut entries = Vec::new();
-    if cameras.is_empty() {
-        if let Some(camera) = legacy {
-            let (index, name, active) = camera_info_at(&camera, time);
-            entries.push(ActiveEntry {
-                index,
-                name,
-                active,
-                position: Some(0),
-                dimension: camera_dimension(&camera),
-            });
-        }
-    } else {
-        for (position, camera) in cameras.iter().enumerate() {
-            let (index, name, active) = camera_info_at(camera, time);
-            entries.push(ActiveEntry {
-                index,
-                name,
-                active,
-                position: Some(position),
-                dimension: camera_dimension(camera),
-            });
-        }
-    }
-    pick_active("camera", time, entries)
-}
-
-fn scene2d_camera_value(camera: &Camera2d) -> SceneCameraValue {
-    SceneCameraValue {
-        camera2d: Some(camera.clone()),
-        camera3d: None,
-    }
-}
-
-fn scene3d_camera_value(camera: &Camera3d) -> SceneCameraValue {
-    SceneCameraValue {
-        camera2d: None,
-        camera3d: Some(camera.clone()),
-    }
-}
-
 pub fn world_create(value: &Value) -> String {
     let request: WorldCreateRequest = match parse(value) {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let mut world = default_world_input();
-    world.name = request.name;
-    world.space = Some(request.space.unwrap_or_default());
-    if let Some(kind) = request.kind {
-        world.scenes.push(empty_scene(kind));
-    }
-    to_json(&world)
+    to_json(&world_from_create(request))
 }
 
 pub fn world_add_scene(value: &Value) -> String {
@@ -730,7 +726,7 @@ pub fn world_space(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let space = runtime_world_space(request.world.space.as_ref());
+    let space = runtime_world_space_for_world(&request.world);
     to_json(&world_space_result(&space))
 }
 
@@ -739,7 +735,7 @@ pub fn world_lod_at(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let space = runtime_world_space(request.world.space.as_ref());
+    let space = runtime_world_space_for_world(&request.world);
     let sample = space.lod_at(request.distance);
     to_json(&LodSampleResult {
         level: sample.level,
@@ -755,7 +751,7 @@ pub fn world_dof_at(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let space = runtime_world_space(request.world.space.as_ref());
+    let space = runtime_world_space_for_world(&request.world);
     let sample = space.dof_at(request.distance);
     to_json(&WorldDofResult {
         opacity: sample.opacity,
@@ -843,50 +839,150 @@ fn apply_space_to_camera(camera: &Camera3d, space: &WorldSpace, explicit_space: 
     camera
 }
 
-fn active_camera_input_3d(scene: &Scene3d, time: Option<f64>) -> Camera3d {
-    if scene.cameras.is_empty() {
-        return scene.camera.clone();
-    }
-    let mut best: Option<(i64, usize, &Camera3d)> = None;
-    for (position, camera) in scene.cameras.iter().enumerate() {
-        let active =
-            value_has_active_commands(&serde_json::to_value(camera).unwrap_or(Value::Null), time);
+fn active_world_camera_value(
+    world: &World,
+    time: Option<f64>,
+    dimension: DimensionKind,
+) -> Option<&SceneCameraValue> {
+    let mut best: Option<(i64, usize, &SceneCameraValue)> = None;
+    for (position, camera) in world.cameras.iter().enumerate() {
+        if camera_dimension(camera) != Some(dimension) {
+            continue;
+        }
+        let (index, _, active) = camera_info_at(camera, time);
         if !active {
             continue;
         }
-        let index = camera.index.unwrap_or(position as i64);
-        if best
-            .as_ref()
-            .is_none_or(|(best_index, best_pos, _)| (index, position) >= (*best_index, *best_pos))
-        {
-            best = Some((index, position, camera));
+        let sort_index = index.unwrap_or(position as i64);
+        if best.as_ref().is_none_or(|(best_index, best_pos, _)| {
+            (sort_index, position) >= (*best_index, *best_pos)
+        }) {
+            best = Some((sort_index, position, camera));
         }
     }
-    best.map(|(_, _, camera)| camera.clone())
-        .unwrap_or_else(|| scene.cameras[0].clone())
+    best.map(|(_, _, camera)| camera).or_else(|| {
+        world
+            .cameras
+            .iter()
+            .find(|camera| camera_dimension(camera) == Some(dimension))
+    })
 }
 
-fn active_camera_input_2d(scene: &Scene2d, time: Option<f64>) -> Camera2d {
-    if scene.cameras.is_empty() {
-        return scene.camera.clone().unwrap_or_default();
+/// The default 3D camera used when a scene is baked without a world camera.
+pub(crate) fn fallback_camera3d() -> Camera3d {
+    Camera3d {
+        position: vec![osb_api::storyboarding3d::Keyframe3 {
+            time: 0.0,
+            value: [0.0, 0.0, 5.0],
+        }],
+        ..Default::default()
     }
-    let mut best: Option<(i64, usize, &Camera2d)> = None;
-    for (position, camera) in scene.cameras.iter().enumerate() {
-        let active =
-            value_has_active_commands(&serde_json::to_value(camera).unwrap_or(Value::Null), time);
-        if !active {
-            continue;
-        }
-        let index = camera.index.unwrap_or(position as i64);
-        if best
-            .as_ref()
-            .is_none_or(|(best_index, best_pos, _)| (index, position) >= (*best_index, *best_pos))
-        {
-            best = Some((index, position, camera));
+}
+
+fn world_node_input(world: &World) -> Result<NodeInput, String> {
+    let value = serde_json::to_value(world).map_err(|error| error.to_string())?;
+    let mut input = serde_json::Map::new();
+    if let Some(object) = value.as_object() {
+        for key in [
+            "name",
+            "position",
+            "scale",
+            "rotation",
+            "rotationX",
+            "rotationY",
+            "rotationZ",
+            "rotationQuaternion",
+            "pivot",
+            "zDepth",
+            "color",
+            "opacity",
+            "timeline",
+        ] {
+            if let Some(value) = object.get(key) {
+                input.insert(key.to_string(), value.clone());
+            }
         }
     }
-    best.map(|(_, _, camera)| camera.clone())
-        .unwrap_or_else(|| scene.cameras[0].clone())
+    serde_json::from_value(Value::Object(input)).map_err(|error| error.to_string())
+}
+
+fn wrap_world_root_3d(
+    world: &World,
+    root: osb_runtime::storyboarding3d::node::Node3d,
+) -> Result<osb_runtime::storyboarding3d::node::Node3d, String> {
+    let input = world_node_input(world)?;
+    let mut node = build_node_base(&input);
+    node.children.push(Box::new(root));
+    Ok(node)
+}
+
+fn keyframe3_2d_channel(keys: &[osb_api::storyboarding3d::Keyframe3]) -> Value {
+    json!({
+        "keys": keys.iter().map(|key| json!({
+            "time": key.time,
+            "value": [key.value[0], key.value[1]],
+        })).collect::<Vec<Value>>()
+    })
+}
+
+fn keyframe3_z_channel(keys: &[osb_api::storyboarding3d::Keyframe3]) -> Value {
+    json!({
+        "keys": keys.iter().map(|key| json!({
+            "time": key.time,
+            "value": [key.value[2]],
+        })).collect::<Vec<Value>>()
+    })
+}
+
+fn keyframe1_channel(keys: &[osb_api::storyboarding3d::Keyframe1]) -> Value {
+    json!({
+        "keys": keys.iter().map(|key| json!({
+            "time": key.time,
+            "value": [key.value],
+        })).collect::<Vec<Value>>()
+    })
+}
+
+fn keyframe4_channel(keys: &[osb_api::storyboarding3d::Keyframe4]) -> Value {
+    json!({
+        "keys": keys.iter().map(|key| json!({
+            "time": key.time,
+            "value": key.value,
+        })).collect::<Vec<Value>>()
+    })
+}
+
+fn wrap_world_root_2d(world: &World, root: Node2d) -> Result<Node2d, String> {
+    let mut transform = serde_json::Map::new();
+    if !world.position.is_empty() {
+        transform.insert(
+            "position".to_string(),
+            keyframe3_2d_channel(&world.position),
+        );
+    }
+    if !world.scale.is_empty() {
+        transform.insert("scale".to_string(), keyframe3_2d_channel(&world.scale));
+    }
+    if !world.rotation_z.is_empty() {
+        transform.insert("rotation".to_string(), keyframe1_channel(&world.rotation_z));
+    } else if !world.rotation.is_empty() {
+        transform.insert("rotation".to_string(), keyframe3_z_channel(&world.rotation));
+    }
+    if !world.opacity.is_empty() {
+        transform.insert("opacity".to_string(), keyframe1_channel(&world.opacity));
+    }
+    if !world.color.is_empty() {
+        transform.insert("color".to_string(), keyframe4_channel(&world.color));
+    }
+    let value = json!({
+        "root": {
+            "name": world.name,
+            "transform": Value::Object(transform),
+        }
+    });
+    let mut wrapper = crate::helpers::parse_scene2d(&value)?.root;
+    wrapper.children.push(Box::new(root));
+    Ok(wrapper)
 }
 
 fn options2d(options: &BakeOptions) -> Scene2dOptions {
@@ -900,47 +996,52 @@ fn options2d(options: &BakeOptions) -> Scene2dOptions {
     }
 }
 
+#[allow(clippy::too_many_arguments)]
 pub(crate) fn bake_scene_input(
     scene: &Scene,
     options: &BakeOptions,
     space: &WorldSpace,
     explicit_space: bool,
+    world: &World,
+    camera2d: Option<&Camera2d>,
+    camera3d: Option<&Camera3d>,
     storyboard: &mut RuntimeStoryboard,
 ) -> Result<(), String> {
     if let Some(scene2d) = &scene.scene2d {
-        let start = options.start_time.or_else(|| {
-            (scene2d.end_time.unwrap_or(0.0) > scene2d.start_time.unwrap_or(0.0))
-                .then_some(scene2d.start_time.unwrap_or(0.0))
-        });
-        let mut selected = scene2d.clone();
-        selected.camera = Some(active_camera_input_2d(scene2d, start));
-        selected.cameras = Vec::new();
-        let value = serde_json::to_value(&selected).map_err(|error| error.to_string())?;
-        let runtime_scene = crate::helpers::parse_scene2d(&value)?;
-        runtime_scene.bake_into(storyboard, &options2d(options));
+        let value = serde_json::to_value(scene2d).map_err(|error| error.to_string())?;
+        let mut runtime_scene = crate::helpers::parse_scene2d(&value)?;
+        runtime_scene.root = wrap_world_root_2d(world, std::mem::take(&mut runtime_scene.root))?;
+        let camera = match camera2d {
+            Some(camera) => {
+                let value = serde_json::to_value(camera).map_err(|error| error.to_string())?;
+                crate::helpers::parse_camera2d(Some(&value))?
+            }
+            None => osb_runtime::storyboarding::Camera2d::identity(),
+        };
+        runtime_scene.bake_into_with_camera(storyboard, &camera, &options2d(options));
         return Ok(());
     }
     let Some(scene3d) = &scene.scene3d else {
         return Err("scene input needs scene2d or scene3d".to_string());
     };
-    let start = options.start_time.or(scene3d.options.start_time);
-    let mut selected = scene3d.clone();
-    selected.camera = apply_space_to_camera(
-        &active_camera_input_3d(scene3d, start),
-        space,
-        explicit_space,
-    );
-    selected.cameras = Vec::new();
-    let value = serde_json::to_value(&selected).map_err(|error| error.to_string())?;
-    let input: Bake3dInput = parse(&value)?;
-    let (mut root, camera, bake_options) = build_scene_with_camera(&input);
-    crate::scene3d::attach_scene2d(&mut root, &input.nodes)?;
-    let world = World3d {
+    let selected_camera = camera3d.cloned().unwrap_or_else(fallback_camera3d);
+    let camera = apply_space_to_camera(&selected_camera, space, explicit_space);
+    let mut input_value = serde_json::to_value(scene3d).map_err(|error| error.to_string())?;
+    if let Some(object) = input_value.as_object_mut() {
+        object.insert(
+            "camera".to_string(),
+            serde_json::to_value(&camera).map_err(|error| error.to_string())?,
+        );
+    }
+    let input: Bake3dInput = parse(&input_value)?;
+    let (root, camera, bake_options) = build_scene_with_camera(&input);
+    let root = wrap_world_root_3d(world, root)?;
+    let world3d = World3d {
         root,
         camera,
         ..Default::default()
     };
-    world.bake_into(storyboard, &bake_options, &options2d(options));
+    world3d.bake_into(storyboard, &bake_options, &options2d(options));
     Ok(())
 }
 
@@ -949,50 +1050,70 @@ pub fn world_generate(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let space = runtime_world_space(request.world.space.as_ref());
-    let explicit_space = request.world.space.is_some();
+    let world = &request.world;
+    let space = runtime_world_space_for_world(world);
+    let explicit_space = world.space.is_some();
     let mut storyboard = RuntimeStoryboard::new();
     let time = request.options.start_time;
-    let active_scene = active_world_scene(&request.world, time);
+    let active_scene = active_world_scene(world, time);
     let mut scenes: Vec<Scene> = Vec::new();
     if active_scene.found {
         if let Some(scene) = active_scene
             .position
-            .and_then(|position| request.world.scenes.get(position))
+            .and_then(|position| world.scenes.get(position))
         {
             scenes.push(scene.clone());
         }
     } else {
-        scenes.extend(request.world.scenes.iter().cloned());
+        scenes.extend(world.scenes.iter().cloned());
     }
-    let active_timeline = active_world_timeline(&request.world, time);
+    let active_timeline = active_world_timeline(world, time);
     if let Some(position) = active_timeline.position {
-        if let Some(timeline) = request.world.timelines.get(position) {
+        if let Some(timeline) = world.timelines.get(position) {
             scenes.extend(timeline.scenes.iter().cloned());
         }
     }
+    let camera3d = active_world_camera_value(world, time, DimensionKind::ThreeD)
+        .and_then(|camera| camera.camera3d.clone());
+    let camera2d = active_world_camera_value(world, time, DimensionKind::TwoD)
+        .and_then(|camera| camera.camera2d.clone());
     for scene in &scenes {
         if let Err(error) = bake_scene_input(
             scene,
             &request.options,
             &space,
             explicit_space,
+            world,
+            camera2d.as_ref(),
+            camera3d.as_ref(),
+            &mut storyboard,
+        ) {
+            return error_json(&error);
+        }
+    }
+    if !world.children.is_empty() {
+        let elements = Scene {
+            scene2d: None,
+            scene3d: Some(Scene3d {
+                nodes: world.children.clone(),
+                options: request.options,
+                ..Default::default()
+            }),
+        };
+        if let Err(error) = bake_scene_input(
+            &elements,
+            &request.options,
+            &space,
+            explicit_space,
+            world,
+            camera2d.as_ref(),
+            camera3d.as_ref(),
             &mut storyboard,
         ) {
             return error_json(&error);
         }
     }
     to_json(&osb_api::storyboard::Storyboard::from(&storyboard))
-}
-
-pub fn scene2d_add_camera(value: &Value) -> String {
-    let request: Scene2dAddCameraRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    let mut scene = request.scene;
-    scene.cameras.push(request.camera);
-    to_json(&scene)
 }
 
 pub fn scene2d_add_timeline(value: &Value) -> String {
@@ -1005,34 +1126,6 @@ pub fn scene2d_add_timeline(value: &Value) -> String {
     }
     let mut scene = request.scene;
     scene.timelines.push(request.timeline);
-    to_json(&scene)
-}
-
-pub fn scene2d_active_camera(value: &Value) -> String {
-    let request: Scene2dActiveCameraRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    let cameras: Vec<SceneCameraValue> = request
-        .scene
-        .cameras
-        .iter()
-        .map(scene2d_camera_value)
-        .collect();
-    let legacy = request.scene.camera.as_ref().map(scene2d_camera_value);
-    to_json(&active_scene_camera(&cameras, legacy, request.time))
-}
-
-pub fn scene3d_add_camera(value: &Value) -> String {
-    let request: Scene3dAddCameraRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    if let Err(error) = validate_camera3d(&request.camera) {
-        return error_json(&error);
-    }
-    let mut scene = request.scene;
-    scene.cameras.push(request.camera);
     to_json(&scene)
 }
 
@@ -1049,22 +1142,6 @@ pub fn scene3d_add_timeline(value: &Value) -> String {
     to_json(&scene)
 }
 
-pub fn scene3d_active_camera(value: &Value) -> String {
-    let request: Scene3dActiveCameraRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    let cameras: Vec<SceneCameraValue> = request
-        .scene
-        .cameras
-        .iter()
-        .map(scene3d_camera_value)
-        .collect();
-    let legacy = (request.scene.camera != Camera3d::default())
-        .then(|| scene3d_camera_value(&request.scene.camera));
-    to_json(&active_scene_camera(&cameras, legacy, request.time))
-}
-
 pub fn timeline_create(value: &Value) -> String {
     let request: TimelineContextCreateRequest = match parse(value) {
         Ok(request) => request,
@@ -1077,21 +1154,6 @@ pub fn timeline_create(value: &Value) -> String {
         end_time: request.end_time,
         ..TimelineContext::default()
     })
-}
-
-pub fn timeline_add_camera(value: &Value) -> String {
-    let request: TimelineContextAddCameraRequest = match parse(value) {
-        Ok(request) => request,
-        Err(error) => return error_json(&error),
-    };
-    if let Some(camera3d) = &request.camera.camera3d {
-        if let Err(error) = validate_camera3d(camera3d) {
-            return error_json(&error);
-        }
-    }
-    let mut timeline = request.timeline;
-    timeline.cameras.push(request.camera);
-    to_json(&timeline)
 }
 
 pub fn timeline_add_scene(value: &Value) -> String {
@@ -1181,13 +1243,7 @@ pub fn timeline_context_info_op(value: &Value) -> String {
 // -- generator runtime helpers (stateless value side) ------------------------
 
 pub(crate) fn runtime_world_create(request: WorldCreateRequest) -> World {
-    let mut world = default_world_input();
-    world.name = request.name;
-    world.space = Some(request.space.unwrap_or_default());
-    if let Some(kind) = request.kind {
-        world.scenes.push(empty_scene(kind));
-    }
-    world
+    world_from_create(request)
 }
 
 pub(crate) fn assign_mapset_value(timeline: &mut TimelineContext, mapset: Mapset, select: bool) {
@@ -1221,10 +1277,6 @@ pub(crate) fn timeline_commands_active_at(timeline: &TimelineContext, time: Opti
 
 pub(crate) fn active_timeline_result(world: &World, time: Option<f64>) -> ActiveItemResult {
     active_world_timeline(world, time)
-}
-
-pub(crate) fn select_active_camera3d(scene: &Scene3d, time: Option<f64>) -> Camera3d {
-    active_camera_input_3d(scene, time)
 }
 
 // Stateless generator ops kept in the bridge for compatibility with value
@@ -1456,21 +1508,14 @@ mod tests {
     }
 
     #[test]
-    fn timeline_hosts_cameras_and_scenes_and_world_hosts_timelines() {
+    fn timeline_hosts_scenes_and_world_hosts_timelines() {
         let timeline = run(timeline_create, json!({ "name": "tl" }));
         let timeline = run(
             timeline_add_scene,
             json!({ "timeline": timeline, "scene": { "scene2d": { "name": "hosted" } } }),
         );
-        let timeline = run(
-            timeline_add_camera,
-            json!({
-                "timeline": timeline,
-                "camera": { "camera2d": { "name": "cam", "index": 1 } }
-            }),
-        );
         assert_eq!(timeline["scenes"].as_array().unwrap().len(), 1);
-        assert_eq!(timeline["cameras"].as_array().unwrap().len(), 1);
+        assert!(timeline.get("cameras").is_none());
         let world = run(
             world_add_timeline,
             json!({ "world": { "space": {} }, "timeline": timeline }),
@@ -1486,13 +1531,13 @@ mod tests {
                 "scene2d": {
                     "name": "main",
                     "index": 1,
-                    "root": { "children": [{ "sprite": { "texturePath": "sb/dot.png", "origin": "Centre" } }] },
-                    "cameras": [
-                        { "name": "low", "index": 1, "position": { "keys": [{ "time": 0, "value": [0, 0] }, { "time": 100, "value": [0, 0] }] }, "zoom": { "keys": [{ "time": 0, "value": [1, 1] }, { "time": 100, "value": [1, 1] }] } },
-                        { "name": "high", "index": 5, "position": { "keys": [{ "time": 0, "value": [0, 0] }, { "time": 100, "value": [100, 0] }] }, "zoom": { "keys": [{ "time": 0, "value": [2, 2] }, { "time": 100, "value": [2, 2] }] } }
-                    ]
+                    "root": { "children": [{ "sprite": { "texturePath": "sb/dot.png", "origin": "Centre" } }] }
                 }
             }],
+            "cameras": [
+                { "camera2d": { "name": "low", "index": 1, "position": { "keys": [{ "time": 0, "value": [0, 0] }, { "time": 100, "value": [0, 0] }] }, "zoom": { "keys": [{ "time": 0, "value": [1, 1] }, { "time": 100, "value": [1, 1] }] } } },
+                { "camera2d": { "name": "high", "index": 5, "position": { "keys": [{ "time": 0, "value": [0, 0] }, { "time": 100, "value": [100, 0] }] }, "zoom": { "keys": [{ "time": 0, "value": [2, 2] }, { "time": 100, "value": [2, 2] }] } } }
+            ],
             "options": { "startTime": 0, "endTime": 100 }
         });
         let baked = run(
@@ -1502,5 +1547,125 @@ mod tests {
         assert!(baked["layers"].is_array(), "baked = {baked}");
         let output = baked.to_string();
         assert!(output.contains("sb/dot.png"), "output = {output}");
+    }
+
+    #[test]
+    fn world_space_explicit_size_is_unbounded_and_scale_is_clamped() {
+        let huge = run(
+            world_create,
+            json!({
+                "space": { "size": { "x": 1_000_000.0, "y": 2_000_000.0, "z": 3_000_000.0 } }
+            }),
+        );
+        let space = run(world_space, json!({ "world": huge }));
+        assert_eq!(space["size"]["x"].as_f64(), Some(1_000_000.0));
+        assert_eq!(space["size"]["y"].as_f64(), Some(2_000_000.0));
+        assert_eq!(space["size"]["z"].as_f64(), Some(3_000_000.0));
+        assert_eq!(space["scale"].as_f64(), Some(20.0));
+
+        let clamped = run(world_create, json!({ "space": { "scale": 500.0 } }));
+        let clamped_space = run(world_space, json!({ "world": clamped }));
+        assert_eq!(clamped_space["scale"].as_f64(), Some(50.0));
+    }
+
+    #[test]
+    fn world_space_clip_range_never_clips_inside_hosted_camera_clips() {
+        let world = json!({
+            "space": { "nearClip": 50.0, "farClip": 100.0 },
+            "cameras": [{
+                "camera3d": {
+                    "position": [{ "time": 0, "value": [0, 0, 5] }],
+                    "nearClip": [{ "time": 0, "value": 0.1 }],
+                    "farClip": [{ "time": 0, "value": 1_000_000.0 }]
+                }
+            }]
+        });
+        let space = run(world_space, json!({ "world": world }));
+        let near = space["nearClip"].as_f64().unwrap();
+        let far = space["farClip"].as_f64().unwrap();
+        assert!(near <= 0.1, "near = {near}");
+        assert!(far >= 1_000_000.0, "far = {far}");
+        assert!(far > near);
+    }
+
+    #[test]
+    fn world_node_transform_transforms_elements_but_not_world_space() {
+        let sprite_world = |x: f64| {
+            json!({
+                "position": [{ "time": 0.0, "value": [x, 0.0, 0.0] }],
+                "scenes": [{
+                    "scene2d": {
+                        "root": { "children": [{ "sprite": { "texturePath": "sb/dot.png", "origin": "Centre" } }] }
+                    }
+                }],
+                "options": { "startTime": 0, "endTime": 0 }
+            })
+        };
+        let at_origin = run(
+            world_generate,
+            json!({ "world": sprite_world(0.0), "options": { "startTime": 0, "endTime": 0 } }),
+        );
+        let translated = run(
+            world_generate,
+            json!({ "world": sprite_world(100.0), "options": { "startTime": 0, "endTime": 0 } }),
+        );
+        let x = |baked: &Value| {
+            baked["layers"][0]["sprites"][0]["commands"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .find(|command| command["kind"] == "move")
+                .unwrap()["start"]["value"]["x"]
+                .as_f64()
+                .unwrap()
+        };
+        assert!((x(&translated) - x(&at_origin) - 100.0).abs() < 1e-6);
+
+        let world = sprite_world(100.0);
+        let space = run(world_space, json!({ "world": world }));
+        assert_eq!(space["size"]["x"].as_f64().unwrap(), 854.0 * 20.0);
+        assert_eq!(space["scale"].as_f64().unwrap(), 20.0);
+
+        // World children are elements in the world too and inherit the world
+        // node transform; a hosted camera is supplied only by the world.
+        let child_world = |x: f64| {
+            json!({
+                "position": [{ "time": 0.0, "value": [x, 0.0, 0.0] }],
+                "cameras": [{
+                    "camera3d": { "position": [{ "time": 0.0, "value": [0.0, 0.0, 5.0] }] }
+                }],
+                "children": [{ "sprite": "sb/3d.png", "origin": 4 }]
+            })
+        };
+        let child_origin = run(
+            world_generate,
+            json!({ "world": child_world(0.0), "options": { "startTime": 0, "endTime": 0 } }),
+        );
+        let child_translated = run(
+            world_generate,
+            json!({ "world": child_world(100.0), "options": { "startTime": 0, "endTime": 0 } }),
+        );
+        assert_eq!(
+            child_origin["layers"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .map(|layer| layer["sprites"].as_array().unwrap().len())
+                .sum::<usize>(),
+            1
+        );
+        let move_x = |baked: &Value| {
+            baked["layers"]
+                .as_array()
+                .unwrap()
+                .iter()
+                .flat_map(|layer| layer["sprites"].as_array().unwrap())
+                .flat_map(|sprite| sprite["commands"].as_array().unwrap())
+                .find(|command| command["kind"] == "move")
+                .unwrap()["start"]["value"]["x"]
+                .as_f64()
+                .unwrap()
+        };
+        assert!((move_x(&child_translated) - move_x(&child_origin)).abs() > 1.0);
     }
 }

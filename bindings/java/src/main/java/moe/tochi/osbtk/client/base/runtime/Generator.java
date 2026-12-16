@@ -34,6 +34,9 @@ import moe.tochi.osbtk.model.GeneratorTimelineSelectRequest;
 import moe.tochi.osbtk.model.GetFftRequest;
 import moe.tochi.osbtk.model.HitObjectsResult;
 import moe.tochi.osbtk.model.IntResult;
+import moe.tochi.osbtk.model.Keyframe1;
+import moe.tochi.osbtk.model.Keyframe3;
+import moe.tochi.osbtk.model.Keyframe4;
 import moe.tochi.osbtk.model.LayerHandle;
 import moe.tochi.osbtk.model.LayerHandleRequest;
 import moe.tochi.osbtk.model.LoadBeatmapResult;
@@ -64,6 +67,7 @@ import moe.tochi.osbtk.model.TimelineContextInfo;
 import moe.tochi.osbtk.model.TimingPointsResult;
 import moe.tochi.osbtk.model.TimingTickSpanRequest;
 import moe.tochi.osbtk.model.TimingTicksResult;
+import moe.tochi.osbtk.model.TransformTimeline3d;
 import moe.tochi.osbtk.model.World;
 import moe.tochi.osbtk.model.WorldCreateRequest;
 import moe.tochi.osbtk.model.WorldSpace;
@@ -742,7 +746,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Create an empty 2D camera value for use in a scene.
+     * Create an empty 2D camera value for use in a world.
      *
      * @return A new 2D camera value
      */
@@ -751,7 +755,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Create an empty 2D camera value for use in a scene.
+     * Create an empty 2D camera value for use in a world.
      *
      * @param index An optional camera selection index.
      *
@@ -762,7 +766,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Create an empty 2D camera value for use in a scene.
+     * Create an empty 2D camera value for use in a world.
      *
      * @param index An optional camera selection index.
      * @param name An optional camera name for generator lookups.
@@ -774,7 +778,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Create an empty 2D camera value for use in a scene.
+     * Create an empty 2D camera value for use in a world.
      *
      * @param options Create a 2D camera value for a generator runtime.
      *
@@ -787,7 +791,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
      *
      * @return A new 3D camera value
      */
@@ -796,7 +800,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
      *
      * @param index An optional camera selection index.
      *
@@ -807,7 +811,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
      *
      * @param index An optional camera selection index.
      * @param kind The 3D projection kind (default perspective).
@@ -819,7 +823,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
      *
      * @param index An optional camera selection index.
      * @param kind The 3D projection kind (default perspective).
@@ -832,7 +836,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Create an empty 3D camera value for use in a scene.
+     * Create an empty 3D camera value for use in a world.
      *
      * @param options Create a 3D camera value for a generator runtime.
      *
@@ -1157,37 +1161,297 @@ public abstract class Generator implements AutoCloseable {
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(DimensionKind kind) throws ApiException {
-        return createWorld(WorldCreateOptions.builder().kind(kind).build());
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).build());
     }
 
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
-     * @param kind Optionally create an initial empty scene of this dimension in the world.
-     * @param name An optional label for the world.
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(DimensionKind kind, String name) throws ApiException {
-        return createWorld(WorldCreateOptions.builder().kind(kind).name(name).build());
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).build());
     }
 
     /**
      * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
      *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
      * @param kind Optionally create an initial empty scene of this dimension in the world.
      * @param name An optional label for the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion, List<Keyframe1> rotationX) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).rotationX(rotationX).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
+     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion, List<Keyframe1> rotationX, List<Keyframe1> rotationY) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).rotationX(rotationX).rotationY(rotationY).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
+     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
+     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
+     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
+     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
+     * @param scale World-root scale keyframes applied to elements in the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).scale(scale).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
+     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
+     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
+     * @param scale World-root scale keyframes applied to elements in the world.
      * @param space The world space configuration.
      *
      * @return The created world value
      */
-    public moe.tochi.osbtk.model.World createWorld(DimensionKind kind, String name, WorldSpace space) throws ApiException {
-        return createWorld(WorldCreateOptions.builder().kind(kind).name(name).space(space).build());
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).scale(scale).space(space).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
+     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
+     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
+     * @param scale World-root scale keyframes applied to elements in the world.
+     * @param space The world space configuration.
+     * @param timeline The world node's per-field transform timeline applied to elements in the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space, TransformTimeline3d timeline) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).scale(scale).space(space).timeline(timeline).build());
+    }
+
+    /**
+     * Create the runtime's single world (fails in a live runtime when a world already exists) with its initial world space and an optional initial scene.
+     *
+     * @param children Top-level nodes hosted by the world; they inherit the world node transform.
+     * @param color World-root tint keyframes applied to elements in the world.
+     * @param kind Optionally create an initial empty scene of this dimension in the world.
+     * @param name An optional label for the world.
+     * @param opacity World-root opacity keyframes applied to elements in the world.
+     * @param pivot World-root pivot keyframes applied to elements in the world.
+     * @param position World-root position keyframes applied to elements in the world.
+     * @param rotation World-root Euler rotation keyframes in radians applied to elements in the world.
+     * @param rotationQuaternion World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+     * @param rotationX World-root X-axis rotation keyframes applied to elements in the world.
+     * @param rotationY World-root Y-axis rotation keyframes applied to elements in the world.
+     * @param rotationZ World-root Z-axis rotation keyframes applied to elements in the world.
+     * @param scale World-root scale keyframes applied to elements in the world.
+     * @param space The world space configuration.
+     * @param timeline The world node's per-field transform timeline applied to elements in the world.
+     * @param zDepth World-root depth-offset keyframes applied to elements in the world.
+     *
+     * @return The created world value
+     */
+    public moe.tochi.osbtk.model.World createWorld(List<Node3d> children, List<Keyframe4> color, DimensionKind kind, String name, List<Keyframe1> opacity, List<Keyframe3> pivot, List<Keyframe3> position, List<Keyframe3> rotation, List<Keyframe4> rotationQuaternion, List<Keyframe1> rotationX, List<Keyframe1> rotationY, List<Keyframe1> rotationZ, List<Keyframe3> scale, WorldSpace space, TransformTimeline3d timeline, List<Keyframe1> zDepth) throws ApiException {
+        return createWorld(WorldCreateOptions.builder().children(children).color(color).kind(kind).name(name).opacity(opacity).pivot(pivot).position(position).rotation(rotation).rotationQuaternion(rotationQuaternion).rotationX(rotationX).rotationY(rotationY).rotationZ(rotationZ).scale(scale).space(space).timeline(timeline).zDepth(zDepth).build());
     }
 
     /**
@@ -1199,9 +1463,22 @@ public abstract class Generator implements AutoCloseable {
      */
     public moe.tochi.osbtk.model.World createWorld(WorldCreateOptions options) throws ApiException {
         return api.createWorld(new WorldCreateRequest()
+            .children(options.children)
+            .color(options.color)
             .kind(options.kind)
             .name(options.name)
-            .space(options.space));
+            .opacity(options.opacity)
+            .pivot(options.pivot)
+            .position(options.position)
+            .rotation(options.rotation)
+            .rotationQuaternion(options.rotationQuaternion)
+            .rotationX(options.rotationX)
+            .rotationY(options.rotationY)
+            .rotationZ(options.rotationZ)
+            .scale(options.scale)
+            .space(options.space)
+            .timeline(options.timeline)
+            .zDepth(options.zDepth));
     }
 
     /**
@@ -1283,7 +1560,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Find a generator or scene camera by index or name.
+     * Find a generator or world camera by index or name.
      *
      * @param index The Camera index to look up.
      *
@@ -1294,7 +1571,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Find a generator or scene camera by index or name.
+     * Find a generator or world camera by index or name.
      *
      * @param name The Camera name to look up.
      *
@@ -1305,7 +1582,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Find a 2D generator or scene camera by index or name.
+     * Find a 2D generator or world camera by index or name.
      *
      * @param index The Camera2d index to look up.
      *
@@ -1316,7 +1593,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Find a 2D generator or scene camera by index or name.
+     * Find a 2D generator or world camera by index or name.
      *
      * @param name The Camera2d name to look up.
      *
@@ -1327,7 +1604,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Find a 3D generator or scene camera by index or name.
+     * Find a 3D generator or world camera by index or name.
      *
      * @param index The Camera3d index to look up.
      *
@@ -1338,7 +1615,7 @@ public abstract class Generator implements AutoCloseable {
     }
 
     /**
-     * Find a 3D generator or scene camera by index or name.
+     * Find a 3D generator or world camera by index or name.
      *
      * @param name The Camera3d name to look up.
      *

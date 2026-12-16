@@ -125,7 +125,6 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
     expect(range).toBeDefined();
     const baked = await client.scene3d.generate({
       ...scene,
-      camera: { position: [{ time: 0, value: [0, 0, 5] }] },
       options: { endTime: 0 },
     });
     expect(baked.sprites).toHaveLength(1);
@@ -139,7 +138,6 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
     const scene2d = await client.scene2d.addChild(leaf, { root: { name: 'root' } });
     const baked = await client.scene3d.generate({
       nodes: [{ sprite: 'sb/3d.png', scene2d }],
-      camera: { position: [{ time: 0, value: [0, 0, 5] }] },
       options: { endTime: 0 },
     });
     const paths = baked.sprites.map(sprite => sprite.spritePath);

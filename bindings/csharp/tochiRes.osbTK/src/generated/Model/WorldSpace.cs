@@ -40,11 +40,11 @@ namespace tochiRes.osbTK.Model
         /// <param name="dofFocus">Default depth-of-field focus distance in world units..</param>
         /// <param name="dofMaxBlur">Default depth-of-field maximum blur radius in pixels..</param>
         /// <param name="dofRange">Default depth-of-field sharp-band half-width in world units..</param>
-        /// <param name="farClip">Default camera far clip plane in world units..</param>
+        /// <param name="farClip">Default camera far clip plane in world units. A resolved world space always covers every hosted camera&#39;s far clip range, so it is never narrower than a camera&#39;s far clip..</param>
         /// <param name="lodDistances">Explicit LOD distance thresholds in world units (ascending)..</param>
-        /// <param name="nearClip">Default camera near clip plane in world units..</param>
-        /// <param name="scale">The uniform world/scene scale factor (default &#x60;20&#x60;, expected &#x60;10..&#x3D;50&#x60;)..</param>
-        /// <param name="size">An explicit world extent &#x60;[x, y, z]&#x60;; overrides &#x60;scale&#x60; when present..</param>
+        /// <param name="nearClip">Default camera near clip plane in world units. A resolved world space always covers every hosted camera&#39;s near clip range, so it is never narrower than a camera&#39;s near clip..</param>
+        /// <param name="scale">The uniform world/scene scale factor (default &#x60;20&#x60;; clamped to &#x60;10..&#x3D;50&#x60;)..</param>
+        /// <param name="size">An explicit world extent &#x60;[x, y, z]&#x60;; overrides &#x60;scale&#x60; when present and has no upper bound (the derived default scale is the only clamped value)..</param>
         public WorldSpace(double? dofFocus = default, double? dofMaxBlur = default, double? dofRange = default, double? farClip = default, List<double> lodDistances = default, double? nearClip = default, double? scale = default, Vector3 size = default)
         {
             this.DofFocus = dofFocus;
@@ -79,9 +79,9 @@ namespace tochiRes.osbTK.Model
         public double? DofRange { get; set; }
 
         /// <summary>
-        /// Default camera far clip plane in world units.
+        /// Default camera far clip plane in world units. A resolved world space always covers every hosted camera&#39;s far clip range, so it is never narrower than a camera&#39;s far clip.
         /// </summary>
-        /// <value>Default camera far clip plane in world units.</value>
+        /// <value>Default camera far clip plane in world units. A resolved world space always covers every hosted camera&#39;s far clip range, so it is never narrower than a camera&#39;s far clip.</value>
         [DataMember(Name = "farClip", EmitDefaultValue = true)]
         public double? FarClip { get; set; }
 
@@ -93,23 +93,23 @@ namespace tochiRes.osbTK.Model
         public List<double> LodDistances { get; set; }
 
         /// <summary>
-        /// Default camera near clip plane in world units.
+        /// Default camera near clip plane in world units. A resolved world space always covers every hosted camera&#39;s near clip range, so it is never narrower than a camera&#39;s near clip.
         /// </summary>
-        /// <value>Default camera near clip plane in world units.</value>
+        /// <value>Default camera near clip plane in world units. A resolved world space always covers every hosted camera&#39;s near clip range, so it is never narrower than a camera&#39;s near clip.</value>
         [DataMember(Name = "nearClip", EmitDefaultValue = true)]
         public double? NearClip { get; set; }
 
         /// <summary>
-        /// The uniform world/scene scale factor (default &#x60;20&#x60;, expected &#x60;10..&#x3D;50&#x60;).
+        /// The uniform world/scene scale factor (default &#x60;20&#x60;; clamped to &#x60;10..&#x3D;50&#x60;).
         /// </summary>
-        /// <value>The uniform world/scene scale factor (default &#x60;20&#x60;, expected &#x60;10..&#x3D;50&#x60;).</value>
+        /// <value>The uniform world/scene scale factor (default &#x60;20&#x60;; clamped to &#x60;10..&#x3D;50&#x60;).</value>
         [DataMember(Name = "scale", EmitDefaultValue = true)]
         public double? Scale { get; set; }
 
         /// <summary>
-        /// An explicit world extent &#x60;[x, y, z]&#x60;; overrides &#x60;scale&#x60; when present.
+        /// An explicit world extent &#x60;[x, y, z]&#x60;; overrides &#x60;scale&#x60; when present and has no upper bound (the derived default scale is the only clamped value).
         /// </summary>
-        /// <value>An explicit world extent &#x60;[x, y, z]&#x60;; overrides &#x60;scale&#x60; when present.</value>
+        /// <value>An explicit world extent &#x60;[x, y, z]&#x60;; overrides &#x60;scale&#x60; when present and has no upper bound (the derived default scale is the only clamped value).</value>
         [DataMember(Name = "size", EmitDefaultValue = true)]
         public Vector3 Size { get; set; }
 

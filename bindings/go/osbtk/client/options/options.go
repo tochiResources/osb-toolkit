@@ -2694,32 +2694,6 @@ type SampleWriteOsbOptions struct {
 	ExportSettings *osbtk.ExportSettings
 }
 
-// Wire request for `Scene2d.activeCamera` with its payload fields.
-type Scene2dActiveCameraOptions struct {
-	// The scene to inspect.
-	Scene osbtk.Scene2d
-	// The query time in milliseconds (any time when omitted).
-	Time *float64
-}
-
-// NewScene2dActiveCameraOptions creates Scene2dActiveCameraOptions with its required fields populated.
-func NewScene2dActiveCameraOptions(scene osbtk.Scene2d) Scene2dActiveCameraOptions {
-	return Scene2dActiveCameraOptions{Scene: scene}
-}
-
-// Wire request for `Scene2d.addCamera` with its payload fields.
-type Scene2dAddCameraOptions struct {
-	// The camera to add.
-	Camera osbtk.Camera2d
-	// The scene to update.
-	Scene osbtk.Scene2d
-}
-
-// NewScene2dAddCameraOptions creates Scene2dAddCameraOptions with its required fields populated.
-func NewScene2dAddCameraOptions(camera osbtk.Camera2d, scene osbtk.Scene2d) Scene2dAddCameraOptions {
-	return Scene2dAddCameraOptions{Camera: camera, Scene: scene}
-}
-
 // A `Scene2d.addChild` request: append a node to a scene's root.
 type Scene2dAddChildOptions struct {
 	// The node to append.
@@ -2774,32 +2748,6 @@ type Scene2dTimeRangeOptions struct {
 // NewScene2dTimeRangeOptions creates Scene2dTimeRangeOptions with its required fields populated.
 func NewScene2dTimeRangeOptions(scene osbtk.Scene2d) Scene2dTimeRangeOptions {
 	return Scene2dTimeRangeOptions{Scene: scene}
-}
-
-// Wire request for `Scene3d.activeCamera` with its payload fields.
-type Scene3dActiveCameraOptions struct {
-	// The scene to inspect.
-	Scene osbtk.Scene3d
-	// The query time in milliseconds (any time when omitted).
-	Time *float64
-}
-
-// NewScene3dActiveCameraOptions creates Scene3dActiveCameraOptions with its required fields populated.
-func NewScene3dActiveCameraOptions(scene osbtk.Scene3d) Scene3dActiveCameraOptions {
-	return Scene3dActiveCameraOptions{Scene: scene}
-}
-
-// Wire request for `Scene3d.addCamera` with its payload fields.
-type Scene3dAddCameraOptions struct {
-	// The camera to add.
-	Camera osbtk.Camera3d
-	// The scene to update.
-	Scene osbtk.Scene3d
-}
-
-// NewScene3dAddCameraOptions creates Scene3dAddCameraOptions with its required fields populated.
-func NewScene3dAddCameraOptions(camera osbtk.Camera3d, scene osbtk.Scene3d) Scene3dAddCameraOptions {
-	return Scene3dAddCameraOptions{Camera: camera, Scene: scene}
 }
 
 // A `Scene3d.addChild` request: append a node to a scene's root list.
@@ -3232,19 +3180,6 @@ func NewTimelineClipCountOptions(timeline osbtk.TimelineTree) TimelineClipCountO
 	return TimelineClipCountOptions{Timeline: timeline}
 }
 
-// Wire request for `TimelineContext.addCamera` with its payload fields.
-type TimelineContextAddCameraOptions struct {
-	// The camera to add.
-	Camera osbtk.SceneCameraValue
-	// The timeline to update.
-	Timeline osbtk.TimelineContext
-}
-
-// NewTimelineContextAddCameraOptions creates TimelineContextAddCameraOptions with its required fields populated.
-func NewTimelineContextAddCameraOptions(camera osbtk.SceneCameraValue, timeline osbtk.TimelineContext) TimelineContextAddCameraOptions {
-	return TimelineContextAddCameraOptions{Camera: camera, Timeline: timeline}
-}
-
 // Wire request for `TimelineContext.addScene` with its payload fields.
 type TimelineContextAddSceneOptions struct {
 	// The scene to add.
@@ -3606,12 +3541,38 @@ func NewWorldAddTimelineOptions(timeline osbtk.TimelineContext, world osbtk.Worl
 
 // Wire request for `World.create` / `Generator.createWorld` with its payload fields.
 type WorldCreateOptions struct {
+	// Top-level nodes hosted by the world; they inherit the world node transform.
+	Children []osbtk.Node3d
+	// World-root tint keyframes applied to elements in the world.
+	Color []osbtk.Keyframe4
 	// Optionally create an initial empty scene of this dimension in the world.
 	Kind *osbtk.DimensionKind
 	// An optional label for the world.
 	Name *string
+	// World-root opacity keyframes applied to elements in the world.
+	Opacity []osbtk.Keyframe1
+	// World-root pivot keyframes applied to elements in the world.
+	Pivot []osbtk.Keyframe3
+	// World-root position keyframes applied to elements in the world.
+	Position []osbtk.Keyframe3
+	// World-root Euler rotation keyframes in radians applied to elements in the world.
+	Rotation []osbtk.Keyframe3
+	// World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world.
+	RotationQuaternion []osbtk.Keyframe4
+	// World-root X-axis rotation keyframes applied to elements in the world.
+	RotationX []osbtk.Keyframe1
+	// World-root Y-axis rotation keyframes applied to elements in the world.
+	RotationY []osbtk.Keyframe1
+	// World-root Z-axis rotation keyframes applied to elements in the world.
+	RotationZ []osbtk.Keyframe1
+	// World-root scale keyframes applied to elements in the world.
+	Scale []osbtk.Keyframe3
 	// The world space configuration.
 	Space *osbtk.WorldSpace
+	// The world node's per-field transform timeline applied to elements in the world.
+	Timeline *osbtk.TransformTimeline3d
+	// World-root depth-offset keyframes applied to elements in the world.
+	ZDepth []osbtk.Keyframe1
 }
 
 // A world distance query (LOD/DOF).

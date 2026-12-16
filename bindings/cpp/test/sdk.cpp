@@ -117,7 +117,7 @@ int main() {
         return fail("scene3d beatmap audio: " + reused.audio_filename);
     }
     osbtk::sdk::Json baked = scene3d.generate(
-        "{\"nodes\":[{\"sprite\":\"sb/dot.png\"}],\"camera\":{\"position\":[{\"time\":0,\"value\":[0,0,5]}]}}");
+        "{\"nodes\":[{\"sprite\":\"sb/dot.png\"}],\"options\":{\"endTime\":0}}");
     if (baked.find("sprites") == nullptr || baked.at("sprites").array().size() != 1) {
         return fail("scene3d generate sprites");
     }

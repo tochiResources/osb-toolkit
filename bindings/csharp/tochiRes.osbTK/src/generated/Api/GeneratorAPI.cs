@@ -372,10 +372,10 @@ namespace tochiRes.osbTK.Api
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <returns>ApiResponse of OkResult</returns>
         /// <summary>
-        /// Create an empty 2D camera value for use in a scene.
+        /// Create an empty 2D camera value for use in a world.
         /// </summary>
         /// <remarks>
-        /// Create an empty 2D camera value for use in a scene.
+        /// Create an empty 2D camera value for use in a world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera2dCreateRequest"></param>
@@ -383,19 +383,19 @@ namespace tochiRes.osbTK.Api
         Camera2d CreateCamera2d(GeneratorCamera2dCreateRequest generatorCamera2dCreateRequest);
 
         /// <summary>
-        /// Create an empty 2D camera value for use in a scene.
+        /// Create an empty 2D camera value for use in a world.
         /// </summary>
         /// <remarks>
-        /// Create an empty 2D camera value for use in a scene.
+        /// Create an empty 2D camera value for use in a world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera2dCreateRequest"></param>
         /// <returns>ApiResponse of Camera2d</returns>
         /// <summary>
-        /// Create an empty 3D camera value for use in a scene.
+        /// Create an empty 3D camera value for use in a world.
         /// </summary>
         /// <remarks>
-        /// Create an empty 3D camera value for use in a scene.
+        /// Create an empty 3D camera value for use in a world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera3dCreateRequest"></param>
@@ -403,10 +403,10 @@ namespace tochiRes.osbTK.Api
         Camera3d CreateCamera3d(GeneratorCamera3dCreateRequest generatorCamera3dCreateRequest);
 
         /// <summary>
-        /// Create an empty 3D camera value for use in a scene.
+        /// Create an empty 3D camera value for use in a world.
         /// </summary>
         /// <remarks>
-        /// Create an empty 3D camera value for use in a scene.
+        /// Create an empty 3D camera value for use in a world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera3dCreateRequest"></param>
@@ -630,10 +630,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="pathRequest"></param>
         /// <returns>ApiResponse of BitmapInfo</returns>
         /// <summary>
-        /// Find a generator or scene camera by index or name.
+        /// Find a generator or world camera by index or name.
         /// </summary>
         /// <remarks>
-        /// Find a generator or scene camera by index or name.
+        /// Find a generator or world camera by index or name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -641,19 +641,19 @@ namespace tochiRes.osbTK.Api
         SceneCameraValue GetCamera(GeneratorObjectRequest generatorObjectRequest);
 
         /// <summary>
-        /// Find a generator or scene camera by index or name.
+        /// Find a generator or world camera by index or name.
         /// </summary>
         /// <remarks>
-        /// Find a generator or scene camera by index or name.
+        /// Find a generator or world camera by index or name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <returns>ApiResponse of SceneCameraValue</returns>
         /// <summary>
-        /// Find a 2D generator or scene camera by index or name.
+        /// Find a 2D generator or world camera by index or name.
         /// </summary>
         /// <remarks>
-        /// Find a 2D generator or scene camera by index or name.
+        /// Find a 2D generator or world camera by index or name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -661,19 +661,19 @@ namespace tochiRes.osbTK.Api
         Camera2d GetCamera2d(GeneratorObjectRequest generatorObjectRequest);
 
         /// <summary>
-        /// Find a 2D generator or scene camera by index or name.
+        /// Find a 2D generator or world camera by index or name.
         /// </summary>
         /// <remarks>
-        /// Find a 2D generator or scene camera by index or name.
+        /// Find a 2D generator or world camera by index or name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <returns>ApiResponse of Camera2d</returns>
         /// <summary>
-        /// Find a 3D generator or scene camera by index or name.
+        /// Find a 3D generator or world camera by index or name.
         /// </summary>
         /// <remarks>
-        /// Find a 3D generator or scene camera by index or name.
+        /// Find a 3D generator or world camera by index or name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -681,10 +681,10 @@ namespace tochiRes.osbTK.Api
         Camera3d GetCamera3d(GeneratorObjectRequest generatorObjectRequest);
 
         /// <summary>
-        /// Find a 3D generator or scene camera by index or name.
+        /// Find a 3D generator or world camera by index or name.
         /// </summary>
         /// <remarks>
-        /// Find a 3D generator or scene camera by index or name.
+        /// Find a 3D generator or world camera by index or name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -1839,10 +1839,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (OkResult)</returns>
         /// <summary>
-        /// Create an empty 2D camera value for use in a scene.
+        /// Create an empty 2D camera value for use in a world.
         /// </summary>
         /// <remarks>
-        /// Create an empty 2D camera value for use in a scene.
+        /// Create an empty 2D camera value for use in a world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera2dCreateRequest"></param>
@@ -1851,20 +1851,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Camera2d> CreateCamera2dAsync(GeneratorCamera2dCreateRequest generatorCamera2dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Create an empty 2D camera value for use in a scene.
+        /// Create an empty 2D camera value for use in a world.
         /// </summary>
         /// <remarks>
-        /// Create an empty 2D camera value for use in a scene.
+        /// Create an empty 2D camera value for use in a world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera2dCreateRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Camera2d)</returns>
         /// <summary>
-        /// Create an empty 3D camera value for use in a scene.
+        /// Create an empty 3D camera value for use in a world.
         /// </summary>
         /// <remarks>
-        /// Create an empty 3D camera value for use in a scene.
+        /// Create an empty 3D camera value for use in a world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera3dCreateRequest"></param>
@@ -1873,10 +1873,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Camera3d> CreateCamera3dAsync(GeneratorCamera3dCreateRequest generatorCamera3dCreateRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Create an empty 3D camera value for use in a scene.
+        /// Create an empty 3D camera value for use in a world.
         /// </summary>
         /// <remarks>
-        /// Create an empty 3D camera value for use in a scene.
+        /// Create an empty 3D camera value for use in a world.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera3dCreateRequest"></param>
@@ -2123,10 +2123,10 @@ namespace tochiRes.osbTK.Api
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (BitmapInfo)</returns>
         /// <summary>
-        /// Find a generator or scene camera by index or name.
+        /// Find a generator or world camera by index or name.
         /// </summary>
         /// <remarks>
-        /// Find a generator or scene camera by index or name.
+        /// Find a generator or world camera by index or name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -2135,20 +2135,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<SceneCameraValue> GetCameraAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Find a generator or scene camera by index or name.
+        /// Find a generator or world camera by index or name.
         /// </summary>
         /// <remarks>
-        /// Find a generator or scene camera by index or name.
+        /// Find a generator or world camera by index or name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (SceneCameraValue)</returns>
         /// <summary>
-        /// Find a 2D generator or scene camera by index or name.
+        /// Find a 2D generator or world camera by index or name.
         /// </summary>
         /// <remarks>
-        /// Find a 2D generator or scene camera by index or name.
+        /// Find a 2D generator or world camera by index or name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -2157,20 +2157,20 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Camera2d> GetCamera2dAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Find a 2D generator or scene camera by index or name.
+        /// Find a 2D generator or world camera by index or name.
         /// </summary>
         /// <remarks>
-        /// Find a 2D generator or scene camera by index or name.
+        /// Find a 2D generator or world camera by index or name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
         /// <param name="cancellationToken">Cancellation Token to cancel the request.</param>
         /// <returns>Task of ApiResponse (Camera2d)</returns>
         /// <summary>
-        /// Find a 3D generator or scene camera by index or name.
+        /// Find a 3D generator or world camera by index or name.
         /// </summary>
         /// <remarks>
-        /// Find a 3D generator or scene camera by index or name.
+        /// Find a 3D generator or world camera by index or name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -2179,10 +2179,10 @@ namespace tochiRes.osbTK.Api
         System.Threading.Tasks.Task<Camera3d> GetCamera3dAsync(GeneratorObjectRequest generatorObjectRequest, System.Threading.CancellationToken cancellationToken = default);
 
         /// <summary>
-        /// Find a 3D generator or scene camera by index or name.
+        /// Find a 3D generator or world camera by index or name.
         /// </summary>
         /// <remarks>
-        /// Find a 3D generator or scene camera by index or name.
+        /// Find a 3D generator or world camera by index or name.
         /// </remarks>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -5204,7 +5204,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 2D camera value for use in a scene. Create an empty 2D camera value for use in a scene.
+        /// Create an empty 2D camera value for use in a world. Create an empty 2D camera value for use in a world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera2dCreateRequest"></param>
@@ -5216,7 +5216,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 2D camera value for use in a scene. Create an empty 2D camera value for use in a scene.
+        /// Create an empty 2D camera value for use in a world. Create an empty 2D camera value for use in a world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera2dCreateRequest"></param>
@@ -5260,7 +5260,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 2D camera value for use in a scene. Create an empty 2D camera value for use in a scene.
+        /// Create an empty 2D camera value for use in a world. Create an empty 2D camera value for use in a world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera2dCreateRequest"></param>
@@ -5273,7 +5273,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 2D camera value for use in a scene. Create an empty 2D camera value for use in a scene.
+        /// Create an empty 2D camera value for use in a world. Create an empty 2D camera value for use in a world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera2dCreateRequest"></param>
@@ -5321,7 +5321,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 3D camera value for use in a scene. Create an empty 3D camera value for use in a scene.
+        /// Create an empty 3D camera value for use in a world. Create an empty 3D camera value for use in a world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera3dCreateRequest"></param>
@@ -5333,7 +5333,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 3D camera value for use in a scene. Create an empty 3D camera value for use in a scene.
+        /// Create an empty 3D camera value for use in a world. Create an empty 3D camera value for use in a world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera3dCreateRequest"></param>
@@ -5377,7 +5377,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 3D camera value for use in a scene. Create an empty 3D camera value for use in a scene.
+        /// Create an empty 3D camera value for use in a world. Create an empty 3D camera value for use in a world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera3dCreateRequest"></param>
@@ -5390,7 +5390,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Create an empty 3D camera value for use in a scene. Create an empty 3D camera value for use in a scene.
+        /// Create an empty 3D camera value for use in a world. Create an empty 3D camera value for use in a world.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorCamera3dCreateRequest"></param>
@@ -6709,7 +6709,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Find a generator or scene camera by index or name. Find a generator or scene camera by index or name.
+        /// Find a generator or world camera by index or name. Find a generator or world camera by index or name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -6721,7 +6721,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Find a generator or scene camera by index or name. Find a generator or scene camera by index or name.
+        /// Find a generator or world camera by index or name. Find a generator or world camera by index or name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -6765,7 +6765,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Find a generator or scene camera by index or name. Find a generator or scene camera by index or name.
+        /// Find a generator or world camera by index or name. Find a generator or world camera by index or name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -6778,7 +6778,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Find a generator or scene camera by index or name. Find a generator or scene camera by index or name.
+        /// Find a generator or world camera by index or name. Find a generator or world camera by index or name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -6826,7 +6826,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Find a 2D generator or scene camera by index or name. Find a 2D generator or scene camera by index or name.
+        /// Find a 2D generator or world camera by index or name. Find a 2D generator or world camera by index or name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -6838,7 +6838,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Find a 2D generator or scene camera by index or name. Find a 2D generator or scene camera by index or name.
+        /// Find a 2D generator or world camera by index or name. Find a 2D generator or world camera by index or name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -6882,7 +6882,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Find a 2D generator or scene camera by index or name. Find a 2D generator or scene camera by index or name.
+        /// Find a 2D generator or world camera by index or name. Find a 2D generator or world camera by index or name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -6895,7 +6895,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Find a 2D generator or scene camera by index or name. Find a 2D generator or scene camera by index or name.
+        /// Find a 2D generator or world camera by index or name. Find a 2D generator or world camera by index or name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -6943,7 +6943,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Find a 3D generator or scene camera by index or name. Find a 3D generator or scene camera by index or name.
+        /// Find a 3D generator or world camera by index or name. Find a 3D generator or world camera by index or name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -6955,7 +6955,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Find a 3D generator or scene camera by index or name. Find a 3D generator or scene camera by index or name.
+        /// Find a 3D generator or world camera by index or name. Find a 3D generator or world camera by index or name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -6999,7 +6999,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Find a 3D generator or scene camera by index or name. Find a 3D generator or scene camera by index or name.
+        /// Find a 3D generator or world camera by index or name. Find a 3D generator or world camera by index or name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>
@@ -7012,7 +7012,7 @@ namespace tochiRes.osbTK.Api
         }
 
         /// <summary>
-        /// Find a 3D generator or scene camera by index or name. Find a 3D generator or scene camera by index or name.
+        /// Find a 3D generator or world camera by index or name. Find a 3D generator or world camera by index or name.
         /// </summary>
         /// <exception cref="tochiRes.osbTK.Client.ApiException">Thrown when fails to make API call</exception>
         /// <param name="generatorObjectRequest"></param>

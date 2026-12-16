@@ -40,7 +40,7 @@ export interface WorldSpaceResult {
      */
     dofRange: number;
     /**
-     * Default camera far clip plane.
+     * Resolved far clip plane; always covers every hosted camera's far clip range.
      */
     farClip: number;
     /**
@@ -52,7 +52,7 @@ export interface WorldSpaceResult {
      */
     lodLevels: number;
     /**
-     * Default camera near clip plane.
+     * Resolved near clip plane; always covers every hosted camera's near clip range.
      */
     nearClip: number;
     /**

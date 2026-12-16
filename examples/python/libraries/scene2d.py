@@ -37,7 +37,6 @@ def main() -> None:
         texturePath="sb/dot.png",
         origin=OsbOrigin.CENTRE,
     )
-    camera = client.scene2d.create_camera()
     line = client.line2d.create(
         Line2dCreateOptions(
             texturePath="sb/line.png",
@@ -76,7 +75,6 @@ def main() -> None:
     print(
         {
             "created": {
-                "camera": camera is not None,
                 "triangle": triangle.triangle is not None,
                 "mesh": mesh.mesh is not None,
             },

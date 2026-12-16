@@ -8,20 +8,6 @@ import { invoke } from '../wasm.js';
  */
 export class Scene3d {
   /**
-   * Select a 3D scene's active camera: the active-command camera with the largest index.
-   */
-  static activeCamera(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Scene3d.activeCamera' });
-  }
-
-  /**
-   * Add a 3D camera node to a scene and return the updated scene.
-   */
-  static addCamera(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Scene3d.addCamera' });
-  }
-
-  /**
    * Append a child node to a 3D scene and return the updated scene.
    */
   static addChild(request: StatelessRequest = {}): Json {
@@ -33,13 +19,6 @@ export class Scene3d {
    */
   static addTimeline(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'Scene3d.addTimeline' });
-  }
-
-  /**
-   * Create an empty 3D camera value of the requested kind.
-   */
-  static createCamera(request: StatelessRequest = {}): Json {
-    return invoke({ ...request, op: 'Scene3d.createCamera' });
   }
 
   /**
@@ -78,14 +57,14 @@ export class Scene3d {
   }
 
   /**
-   * Bake a 3D scene into a storyboard model with resolved command spans.
+   * Bake a 3D scene into a storyboard model through a default 3D camera with resolved command spans; use World.generate to render through a hosted world camera.
    */
   static generate(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'Scene3d.generate' });
   }
 
   /**
-   * Return the 3D scene's keyframed time span.
+   * Return the 3D scene's node and timeline keyframed time span.
    */
   static timeRange(request: StatelessRequest = {}): Json {
     return invoke({ ...request, op: 'Scene3d.timeRange' });

@@ -19,12 +19,8 @@ import (
 // checks if the Scene3d type satisfies the MappedNullable interface at compile time
 var _ MappedNullable = &Scene3d{}
 
-// Scene3d A plain 3D scene: nodes, ordered cameras, timelines and bake options.
+// Scene3d A plain 3D scene: nodes, timelines and bake options. Cameras and their clip planes belong to worlds, never scenes.
 type Scene3d struct {
-	// The legacy/single camera (used when `cameras` is empty).
-	Camera *Camera3d `json:"camera,omitempty"`
-	// The scene's cameras, ordered by insertion. The active camera is the one with active commands and the largest index.
-	Cameras []Camera3d `json:"cameras,omitempty"`
 	// The scene's selection index. The active scene is the active scene with the largest index (the list position is used when omitted).
 	Index NullableInt64 `json:"index,omitempty"`
 	// A label for debugging.
@@ -55,70 +51,6 @@ func NewScene3d(nodes []Node3d) *Scene3d {
 func NewScene3dWithDefaults() *Scene3d {
 	this := Scene3d{}
 	return &this
-}
-
-// GetCamera returns the Camera field value if set, zero value otherwise.
-func (o *Scene3d) GetCamera() Camera3d {
-	if o == nil || IsNil(o.Camera) {
-		var ret Camera3d
-		return ret
-	}
-	return *o.Camera
-}
-
-// GetCameraOk returns a tuple with the Camera field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *Scene3d) GetCameraOk() (*Camera3d, bool) {
-	if o == nil || IsNil(o.Camera) {
-		return nil, false
-	}
-	return o.Camera, true
-}
-
-// HasCamera returns a boolean if a field has been set.
-func (o *Scene3d) HasCamera() bool {
-	if o != nil && !IsNil(o.Camera) {
-		return true
-	}
-
-	return false
-}
-
-// SetCamera gets a reference to the given Camera3d and assigns it to the Camera field.
-func (o *Scene3d) SetCamera(v Camera3d) {
-	o.Camera = &v
-}
-
-// GetCameras returns the Cameras field value if set, zero value otherwise.
-func (o *Scene3d) GetCameras() []Camera3d {
-	if o == nil || IsNil(o.Cameras) {
-		var ret []Camera3d
-		return ret
-	}
-	return o.Cameras
-}
-
-// GetCamerasOk returns a tuple with the Cameras field value if set, nil otherwise
-// and a boolean to check if the value has been set.
-func (o *Scene3d) GetCamerasOk() ([]Camera3d, bool) {
-	if o == nil || IsNil(o.Cameras) {
-		return nil, false
-	}
-	return o.Cameras, true
-}
-
-// HasCameras returns a boolean if a field has been set.
-func (o *Scene3d) HasCameras() bool {
-	if o != nil && !IsNil(o.Cameras) {
-		return true
-	}
-
-	return false
-}
-
-// SetCameras gets a reference to the given []Camera3d and assigns it to the Cameras field.
-func (o *Scene3d) SetCameras(v []Camera3d) {
-	o.Cameras = v
 }
 
 // GetIndex returns the Index field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -305,12 +237,6 @@ func (o Scene3d) MarshalJSON() ([]byte, error) {
 
 func (o Scene3d) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
-	if !IsNil(o.Camera) {
-		toSerialize["camera"] = o.Camera
-	}
-	if !IsNil(o.Cameras) {
-		toSerialize["cameras"] = o.Cameras
-	}
 	if o.Index.IsSet() {
 		toSerialize["index"] = o.Index.Get()
 	}

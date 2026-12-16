@@ -77,14 +77,7 @@ class SdkTestsLibraries(unittest.TestCase):
         node.scene2d = subtree
         scene = client.scene3d.add_child(node, Scene3d(nodes=[]))
         self.assertIsNotNone(client.scene3d.time_range(scene))
-        baked = client.scene3d.generate(
-            Scene3d(
-                nodes=scene.nodes,
-                camera=Camera3d(
-                    position=[Keyframe3(time=0.0, value=[0.0, 0.0, 5.0])]
-                ),
-            )
-        )
+        baked = client.scene3d.generate(Scene3d(nodes=scene.nodes))
         paths = {sprite.sprite_path for sprite in baked.sprites}
         self.assertIn("sb/3d.png", paths)
         self.assertIn("sb/2d.png", paths)

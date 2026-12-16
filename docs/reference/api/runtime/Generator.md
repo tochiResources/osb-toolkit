@@ -321,7 +321,7 @@ createAudio(): Audio
 
 ### `createCamera2d`
 
-Create an empty 2D camera value for use in a scene.
+Create an empty 2D camera value for use in a world.
 
 ```ts
 createCamera2d(): Camera2d
@@ -341,7 +341,7 @@ Create a 2D camera value for a generator runtime.
 
 ### `createCamera3d`
 
-Create an empty 3D camera value for use in a scene.
+Create an empty 3D camera value for use in a world.
 
 ```ts
 createCamera3d(): Camera3d
@@ -494,9 +494,22 @@ Create the runtime's single world (fails in a live runtime when a world already 
 
 ```ts
 createWorld(): World
-createWorld(kind: DimensionKind | null): World
-createWorld(kind: DimensionKind | null, name: string | null): World
-createWorld(kind: DimensionKind | null, name: string | null, space: WorldSpace | null): World
+createWorld(children: Node3d[]): World
+createWorld(children: Node3d[], color: Keyframe4[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[]): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null, timeline: TransformTimeline3d | null): World
+createWorld(children: Node3d[], color: Keyframe4[], kind: DimensionKind | null, name: string | null, opacity: Keyframe1[], pivot: Keyframe3[], position: Keyframe3[], rotation: Keyframe3[], rotationQuaternion: Keyframe4[], rotationX: Keyframe1[], rotationY: Keyframe1[], rotationZ: Keyframe1[], scale: Keyframe3[], space: WorldSpace | null, timeline: TransformTimeline3d | null, zDepth: Keyframe1[]): World
 createWorld(options: WorldCreateOptions): World
 ```
 
@@ -506,9 +519,22 @@ Wire request for `World.create` / `Generator.createWorld` with its payload field
 
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
+| `children` | `Node3d[]` | no | Top-level nodes hosted by the world; they inherit the world node transform. |
+| `color` | `Keyframe4[]` | no | World-root tint keyframes applied to elements in the world. |
 | `kind` | `DimensionKind | null` | no | Optionally create an initial empty scene of this dimension in the world. |
 | `name` | `string | null` | no | An optional label for the world. |
+| `opacity` | `Keyframe1[]` | no | World-root opacity keyframes applied to elements in the world. |
+| `pivot` | `Keyframe3[]` | no | World-root pivot keyframes applied to elements in the world. |
+| `position` | `Keyframe3[]` | no | World-root position keyframes applied to elements in the world. |
+| `rotation` | `Keyframe3[]` | no | World-root Euler rotation keyframes in radians applied to elements in the world. |
+| `rotationQuaternion` | `Keyframe4[]` | no | World-root quaternion rotation keyframes `[x, y, z, w]` applied to elements in the world. |
+| `rotationX` | `Keyframe1[]` | no | World-root X-axis rotation keyframes applied to elements in the world. |
+| `rotationY` | `Keyframe1[]` | no | World-root Y-axis rotation keyframes applied to elements in the world. |
+| `rotationZ` | `Keyframe1[]` | no | World-root Z-axis rotation keyframes applied to elements in the world. |
+| `scale` | `Keyframe3[]` | no | World-root scale keyframes applied to elements in the world. |
 | `space` | `WorldSpace | null` | no | The world space configuration. |
+| `timeline` | `TransformTimeline3d | null` | no | The world node's per-field transform timeline applied to elements in the world. |
+| `zDepth` | `Keyframe1[]` | no | World-root depth-offset keyframes applied to elements in the world. |
 
 ### `generate`
 
@@ -571,7 +597,7 @@ A request carrying a single file path.
 
 ### `getCamera`
 
-Find a generator or scene camera by index or name.
+Find a generator or world camera by index or name.
 
 ```ts
 getCamera(index: number): SceneCameraValue
@@ -580,7 +606,7 @@ getCamera(name: string): SceneCameraValue
 
 ### `getCamera2d`
 
-Find a 2D generator or scene camera by index or name.
+Find a 2D generator or world camera by index or name.
 
 ```ts
 getCamera2d(index: number): Camera2d
@@ -589,7 +615,7 @@ getCamera2d(name: string): Camera2d
 
 ### `getCamera3d`
 
-Find a 3D generator or scene camera by index or name.
+Find a 3D generator or world camera by index or name.
 
 ```ts
 getCamera3d(index: number): Camera3d
