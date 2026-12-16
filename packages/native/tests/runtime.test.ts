@@ -2,15 +2,16 @@ import { createRequire } from 'node:module';
 
 import { describe, expect, it } from 'vitest';
 
-import { Runtime, exec } from '../src/runtime/index.js';
+import { Runtime } from '../src/runtime/index.js';
 const require = createRequire(import.meta.url);
 
 describe('@tochii/osb-toolkit-native runtime', () => {
   it('defines the wasm exec entry point', () => {
-    const wasm = require('../wasm/osb_wasm.js') as { exec?: unknown };
+    const wasm = require('../wasm/osb_wasm.js') as { exec?: (request: string) => string };
     expect(typeof wasm.exec).toBe('function');
-    expect(typeof exec).toBe('function');
-    expect(exec({ op: 'Core.version' })).toMatchObject({ version: expect.any(String) });
+    expect(JSON.parse(wasm.exec!(JSON.stringify({ op: 'Core.version' })))).toMatchObject({
+      version: expect.any(String),
+    });
   });
 
   it('drives the storyboard runtime', () => {

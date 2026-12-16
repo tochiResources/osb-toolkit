@@ -1,5 +1,5 @@
 import { setGlobalIOHost, StatelessIO, type IO, type IOFileHost } from '../io/index.js';
-import * as stateless from '../runtime/stateless.js';
+import { Stateless } from '../runtime/stateless.js';
 
 function normalizePath(path: string): string {
   const parts: string[] = [];
@@ -168,7 +168,7 @@ export function createBrowserHost(): IOFileHost {
  */
 export function installBrowserIOHost(): string {
   setGlobalIOHost(createBrowserHost(), 'browser');
-  return (stateless.ioInstallGlobalHost() as { value: string }).value;
+  return (Stateless.IO.installGlobalHost() as { value: string }).value;
 }
 
 /** The stateless IO implementation backed by the browser in-memory host. */

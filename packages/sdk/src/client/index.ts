@@ -149,7 +149,7 @@ export interface Client {
 export function createClient(configuration: Configuration = nativeConfiguration()): Client {
   const generator = new Generator(configuration);
   return {
-    version: (): string => native.version(),
+    version: (): string => (native.Stateless.Core.version() as { version: string }).version,
     helpers: createHelpers(new HelpersAPI(configuration)),
     generator,
     dispose: (): void => {

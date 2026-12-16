@@ -1,4 +1,3 @@
-import * as stateless from './stateless.js';
 /**
  * `@tochii/osb-toolkit-native/runtime` - the host-agnostic WASM runtime.
  *
@@ -6,44 +5,11 @@ import * as stateless from './stateless.js';
  * generated stateless bridge API plus the live `Runtime` class. Context-specific
  * filesystem hosts live in the `node/io` and `browser/io` subpaths.
  */
-import { createNativeRuntime, invoke, rawBake3d, type Json } from './wasm.js';
+import { createNativeRuntime, type Json } from './wasm.js';
 
+export { invoke } from './wasm.js';
 export type { Json } from './wasm.js';
 export * from './stateless.js';
-
-/** The runtime version string. */
-export function version(): string {
-  return (stateless.coreVersion() as { version: string }).version;
-}
-
-/** Bakes a plain 3D input (`Bake3dInput`) into baked command-span JSON. */
-export function bake3d(input: Json): Json {
-  return rawBake3d(input);
-}
-
-/** Runs a JSON request (`{"op": "..."}`) against the whole runtime. */
-export function exec(request: Json): Json {
-  return invoke(request);
-}
-
-/** Parses a `.osu` beatmap into a summary. */
-export function parseOsu(text: string): Json {
-  return stateless.parsingParseOsu({ text });
-}
-
-/** Parses a `.osb` storyboard into a summary. */
-export function parseOsb(text: string): Json {
-  return stateless.parsingParseOsb({ text });
-}
-
-/** FFT magnitudes for a WAV file at `time` (ms). */
-export function fft(path: string, time = 0, magnitudes = 64): number[] {
-  return (
-    stateless.audioFft({ path, time, magnitudes }) as {
-      magnitudes: number[];
-    }
-  ).magnitudes;
-}
 
 export interface Disposable {
   dispose(): void;

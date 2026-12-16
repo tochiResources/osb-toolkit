@@ -1,5 +1,5 @@
 import { setGlobalIOHost, StatelessIO, type IO, type IOFileHost } from '../io/index.js';
-import * as stateless from '../runtime/stateless.js';
+import { Stateless } from '../runtime/stateless.js';
 
 type NodeFs = typeof import('node:fs');
 
@@ -62,7 +62,7 @@ function createNodeHost(): IOFileHost {
  */
 export function installNodeIOHost(): string {
   setGlobalIOHost(createNodeHost(), 'node');
-  return (stateless.ioInstallGlobalHost() as { value: string }).value;
+  return (Stateless.IO.installGlobalHost() as { value: string }).value;
 }
 
 /** The stateless IO implementation backed by the Node filesystem host. */

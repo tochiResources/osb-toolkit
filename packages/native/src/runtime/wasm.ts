@@ -41,11 +41,6 @@ export function invoke(request: Json): Json {
   return JSON.parse(wasm.exec(JSON.stringify(request))) as Json;
 }
 
-/** Bakes a plain 3D input (`Bake3dInput`) into baked command-span JSON. */
-export function rawBake3d(input: Json): Json {
-  return JSON.parse(wasm.bake3d(JSON.stringify(input))) as Json;
-}
-
 /** Creates a new live WASM runtime handle. */
 export function createNativeRuntime(width: number, height: number): NativeRuntimeHandle {
   return new wasm.Runtime(width, height) as NativeRuntimeHandle;

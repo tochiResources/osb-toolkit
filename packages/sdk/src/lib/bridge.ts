@@ -55,7 +55,7 @@ export function bridgeFetch(exec: BridgeExec): FetchAPI {
  * helpers and the 3D bake.
  */
 export function nativeFetch(): FetchAPI {
-  return bridgeFetch(request => native.exec(request));
+  return bridgeFetch(request => native.invoke(request));
 }
 
 /**

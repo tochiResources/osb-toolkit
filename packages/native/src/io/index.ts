@@ -1,4 +1,4 @@
-import * as stateless from '../runtime/stateless.js';
+import { Stateless } from '../runtime/stateless.js';
 
 /** The result of writing raw bytes to a file. */
 export interface BytesWriteResult {
@@ -74,24 +74,24 @@ export abstract class StatelessIO implements IO {
   protected abstract installHost(): void;
 
   environment(): string {
-    return stringValue(stateless.ioEnvironment());
+    return stringValue(Stateless.IO.environment());
   }
 
   installGlobalHost(): string {
-    return stringValue(stateless.ioInstallGlobalHost());
+    return stringValue(Stateless.IO.installGlobalHost());
   }
 
   read(path: string): Uint8Array {
-    const result = stateless.ioRead({ path }) as { content: number[] };
+    const result = Stateless.IO.read({ path }) as { content: number[] };
     return Uint8Array.from(result.content);
   }
 
   readText(path: string): string {
-    return stringValue(stateless.ioReadString({ path }));
+    return stringValue(Stateless.IO.readString({ path }));
   }
 
   write(path: string, bytes: Uint8Array): BytesWriteResult {
-    const result = stateless.ioWrite({
+    const result = Stateless.IO.write({
       path,
       content: Array.from(bytes),
     }) as { content: number[]; filepath: string };
@@ -99,50 +99,50 @@ export abstract class StatelessIO implements IO {
   }
 
   writeText(path: string, contents: string): TextWriteResult {
-    return stateless.ioWriteString({
+    return Stateless.IO.writeString({
       path,
       content: contents,
     }) as TextWriteResult;
   }
 
   exists(path: string): boolean {
-    return (stateless.ioExists({ path }) as { value: boolean }).value;
+    return (Stateless.IO.exists({ path }) as { value: boolean }).value;
   }
 
   isFile(path: string): boolean {
-    return (stateless.ioIsFile({ path }) as { value: boolean }).value;
+    return (Stateless.IO.isFile({ path }) as { value: boolean }).value;
   }
 
   isDir(path: string): boolean {
-    return (stateless.ioIsDir({ path }) as { value: boolean }).value;
+    return (Stateless.IO.isDir({ path }) as { value: boolean }).value;
   }
 
   fileSize(path: string): number {
-    return (stateless.ioFileSize({ path }) as { value: number }).value;
+    return (Stateless.IO.fileSize({ path }) as { value: number }).value;
   }
 
   list(path: string): string[] {
-    return (stateless.ioList({ path }) as { entries: string[] }).entries;
+    return (Stateless.IO.list({ path }) as { entries: string[] }).entries;
   }
 
   createDirAll(path: string): void {
-    stateless.ioCreateDirAll({ path });
+    Stateless.IO.createDirAll({ path });
   }
 
   copy(from: string, to: string): void {
-    stateless.ioCopy({ from, to });
+    Stateless.IO.copy({ from, to });
   }
 
   rename(from: string, to: string): void {
-    stateless.ioRename({ from, to });
+    Stateless.IO.rename({ from, to });
   }
 
   removeFile(path: string): void {
-    stateless.ioRemoveFile({ path });
+    Stateless.IO.removeFile({ path });
   }
 
   removeDirAll(path: string): void {
-    stateless.ioRemoveDirAll({ path });
+    Stateless.IO.removeDirAll({ path });
   }
 }
 
