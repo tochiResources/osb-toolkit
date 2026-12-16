@@ -2,8 +2,10 @@
 // Header-only RAII wrapper over the osbTK C ABI (crates/osb-native, section
 // 5.13). The shared library is loaded at runtime, so consumers need no import
 // library or link step - just compile with the header and point `Library` at the
-// `osb_native` shared object (or set `OSBTK_NATIVE_LIB`).
+// `osb_native` shared object (or construct it without a path to use
+// `OSBTK_NATIVE_LIB` / the platform loader search path).
 
+#include <cstdlib>
 #include <stdexcept>
 #include <string>
 
@@ -40,6 +42,10 @@ inline std::string with_filesystem_context(const std::string& request) {
 
 class Library {
 public:
+    /// Loads the platform library from `OSBTK_NATIVE_LIB`, or lets the platform
+    /// loader search its default library paths.
+    Library() : Library(default_library_path()) {}
+
     explicit Library(const std::string& path) {
 #if defined(_WIN32)
         handle_ = ::LoadLibraryA(path.c_str());
@@ -96,6 +102,21 @@ private:
     RuntimeNewFn runtime_new_ = nullptr;
     RuntimeFreeFn runtime_free_ = nullptr;
     RuntimeExecFn runtime_exec_ = nullptr;
+
+    static std::string default_library_path() {
+        if (const char* configured = std::getenv("OSBTK_NATIVE_LIB")) {
+            if (configured[0] != '\0') {
+                return configured;
+            }
+        }
+#if defined(_WIN32)
+        return "osb_native.dll";
+#elif defined(__APPLE__)
+        return "libosb_native.dylib";
+#else
+        return "libosb_native.so";
+#endif
+    }
 
     void* symbol(const char* name) const {
 #if defined(_WIN32)

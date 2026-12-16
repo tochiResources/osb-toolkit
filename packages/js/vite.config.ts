@@ -37,7 +37,7 @@ export default defineConfig({
         cache: { input: [{ auto: true }, '!dist/**'], output: ['dist/**'] },
       },
       test: {
-        command: 'yarn workspace @tochii/osb-sdk-wasm build:wasm && vp test run',
+        command: 'yarn workspace @tochii/osb-sdk-wasm build:pkg && vp test run',
         cache: { input: [{ auto: true }], output: [] },
       },
       typecheck: {

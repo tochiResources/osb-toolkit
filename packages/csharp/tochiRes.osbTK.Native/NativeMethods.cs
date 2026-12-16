@@ -102,11 +102,51 @@ internal static class NativeMethods
             return IntPtr.Zero;
         }
 
+        string? configured = Environment.GetEnvironmentVariable("OSBTK_NATIVE_LIB");
+        if (!string.IsNullOrEmpty(configured)
+            && File.Exists(configured)
+            && NativeLibrary.TryLoad(configured, out IntPtr configuredHandle))
+        {
+            return configuredHandle;
+        }
+
         foreach (string fileName in FileNames)
         {
             if (NativeLibrary.TryLoad(fileName, assembly, searchPath, out IntPtr handle))
             {
                 return handle;
+            }
+        }
+
+        var roots = new List<string>();
+        if (!string.IsNullOrEmpty(AppContext.BaseDirectory))
+        {
+            roots.Add(AppContext.BaseDirectory);
+        }
+
+        string? assemblyDirectory = Path.GetDirectoryName(assembly.Location);
+        if (!string.IsNullOrEmpty(assemblyDirectory) && !roots.Contains(assemblyDirectory))
+        {
+            roots.Add(assemblyDirectory);
+        }
+
+        foreach (string root in roots)
+        {
+            string ridDirectory = Path.Combine(
+                root,
+                "runtimes",
+                System.Runtime.InteropServices.RuntimeInformation.RuntimeIdentifier,
+                "native"
+            );
+            foreach (string fileName in FileNames)
+            {
+                foreach (string candidate in new[] { Path.Combine(root, fileName), Path.Combine(ridDirectory, fileName) })
+                {
+                    if (File.Exists(candidate) && NativeLibrary.TryLoad(candidate, out IntPtr localHandle))
+                    {
+                        return localHandle;
+                    }
+                }
             }
         }
 

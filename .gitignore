@@ -43,6 +43,8 @@ packages/wasm/wasm/
 **/.dbx/toolchain/*
 !**/.dbx/toolchain/manifest.json
 
-# Python bytecode
+# Python bytecode and build metadata
 __pycache__/
 *.pyc
+*.egg-info/
+.pytest_cache/

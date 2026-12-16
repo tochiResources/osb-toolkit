@@ -1,9 +1,10 @@
 """osb native bindings: a thin `ctypes` facade over the `crates/osb-native`
 C ABI ().
 
-The shared library is located from ``OSBTK_NATIVE_LIB`` or by walking up to the
-cargo ``target/{release,debug}`` directory, so no install step is required in a
-checkout.
+The shared library is located from ``OSBTK_NATIVE_LIB``, in a wheel-installed
+``osbtk/native/`` directory, or by walking up to the cargo
+``target/{release,debug}`` directory. When none of those match, the platform
+loader search path is tried so system-installed libraries work as well.
 """
 
 from __future__ import annotations
@@ -11,6 +12,7 @@ from __future__ import annotations
 import ctypes
 import json
 import os
+import platform
 import sys
 from pathlib import Path
 from typing import Any
@@ -26,24 +28,50 @@ def _library_names() -> list[str]:
     return ["libosb_native.so"]
 
 
-def _find_library() -> str:
+def _platform_tag() -> str:
+    system = "windows" if sys.platform == "win32" else "macos" if sys.platform == "darwin" else "linux"
+    machine = platform.machine().lower()
+    machine = {"amd64": "x64", "x86_64": "x64", "arm64": "arm64", "aarch64": "arm64"}.get(
+        machine, machine
+    )
+    return f"{system}-{machine}"
+
+
+def _candidate_libraries() -> list[Path]:
     override = os.environ.get("OSBTK_NATIVE_LIB")
     if override and Path(override).is_file():
-        return override
-    directory = Path(__file__).resolve().parent
+        return [Path(override)]
+    names = _library_names()
+    package_directory = Path(__file__).resolve().parent
+    candidates: list[Path] = []
+    for name in names:
+        candidates.append(package_directory / "native" / _platform_tag() / name)
+        candidates.append(package_directory / "native" / name)
+    directory = package_directory
     while True:
-        for name in _library_names():
+        for name in names:
             for profile in ("release", "debug"):
-                candidate = directory / "target" / profile / name
-                if candidate.is_file():
-                    return str(candidate)
+                candidates.append(directory / "target" / profile / name)
         if directory.parent == directory:
             break
         directory = directory.parent
-    raise FileNotFoundError("osb_native shared library not found; build with `cargo build -p osb-native`")
+    return candidates
 
 
-_lib = ctypes.CDLL(_find_library())
+def _load_library() -> ctypes.CDLL:
+    for candidate in _candidate_libraries():
+        if candidate.is_file():
+            return ctypes.CDLL(str(candidate))
+    try:
+        return ctypes.CDLL(_library_names()[0])
+    except OSError as error:
+        raise FileNotFoundError(
+            "osb_native shared library not found; build with `cargo build -p osb-native`, "
+            "install a wheel with bundled native libraries, or set `OSBTK_NATIVE_LIB`"
+        ) from error
+
+
+_lib = _load_library()
 _lib.osbtk_version.restype = ctypes.c_void_p
 _lib.osbtk_bake3d.argtypes = [ctypes.c_char_p]
 _lib.osbtk_bake3d.restype = ctypes.c_void_p

@@ -2208,6 +2208,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@tochii/osb-sdk-js@workspace:packages/js"
   dependencies:
+    "@deltabox/toolchain": "catalog:"
     "@tochii/errors": "npm:^0.1.14"
     "@tochii/osb-sdk-wasm": "workspace:*"
     "@types/node": "catalog:"
@@ -2220,6 +2221,7 @@ __metadata:
   version: 0.0.0-use.local
   resolution: "@tochii/osb-sdk-wasm@workspace:packages/wasm"
   dependencies:
+    "@deltabox/toolchain": "catalog:"
     "@types/node": "catalog:"
     typescript: "catalog:"
   languageName: unknown
@@ -2242,7 +2244,7 @@ __metadata:
   dependencies:
     "@commitlint/cli": "npm:^21.2.2"
     "@commitlint/config-conventional": "npm:^21.2.2"
-    "@deltabox/toolchain": "npm:^3.1.7"
+    "@deltabox/toolchain": "catalog:"
     "@mermaid-js/mermaid-cli": "npm:^12.0.0"
     "@openapitools/openapi-generator-cli": "npm:^2.44.1"
     "@types/node": "catalog:"

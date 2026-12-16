@@ -41,6 +41,38 @@ describe('generated SDK package and category layout', () => {
     expect(jsPackage.dependencies['@tochii/osb-sdk-wasm']).toBe('workspace:*');
   });
 
+  it('publishes js and wasm with READMEs, catalogued toolchain and no private flags', () => {
+    const catalog = readFileSync(join(root, '.yarnrc.yml'), 'utf8');
+    expect(catalog).toContain('"@deltabox/toolchain": ^3.1.7');
+
+    const rootPackage = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
+      devDependencies: Record<string, string>;
+    };
+    expect(rootPackage.devDependencies['@deltabox/toolchain']).toBe('catalog:');
+
+    for (const [name, packageName] of [
+      ['js', '@tochii/osb-sdk-js'],
+      ['wasm', '@tochii/osb-sdk-wasm'],
+    ] as const) {
+      const directory = join(bindings, name);
+      const manifest = JSON.parse(readFileSync(join(directory, 'package.json'), 'utf8')) as {
+        private?: boolean;
+        devDependencies: Record<string, string>;
+      };
+      expect(manifest.private, name).toBeUndefined();
+      expect(manifest.devDependencies['@deltabox/toolchain'], name).toBe('catalog:');
+
+      const readme = readFileSync(join(directory, 'README.md'), 'utf8');
+      expect(readme).toContain(`# ${packageName}`);
+      expect(readme).toContain(
+        'docs: [osb-toolkit.tochi.moe](https://osb-toolkit.tochi.moe)'
+      );
+      expect(readme).toContain(
+        'github: [tochiResources/osb-toolkit](https://github.com/tochiResources/osb-toolkit)'
+      );
+    }
+  });
+
   it('splits generated models and APIs into category folders without changing namespaces', () => {
     for (const [name, category] of [
       ['Node2d', 'scene'],

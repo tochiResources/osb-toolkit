@@ -8,7 +8,7 @@ repository = "https://github.com/tochiResources/osb-toolkit"
 authors = ["T0chi"]
 
 [dependencies]
-osb-core = { path = "../osb-core" }
+osb-core = { version = "0.1.0", path = "../osb-core" }
 thiserror = "2"
 rustfft = "6"
 rayon = "1"

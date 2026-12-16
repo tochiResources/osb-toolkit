@@ -5,7 +5,22 @@
 // on its own at `@tochii/osb-sdk-js/core`). The generated client lives in
 // `generated/` and the one hand-written transport seam in `interceptor.ts`.
 export * from './client';
-export * from './core';
+// Re-export the stateless surface explicitly: `client` already re-exports the
+// generated models/options, and star-exporting `core` as well would make shared
+// names (such as `Beatmap` or `Scene2d`) ambiguous in both JS and `.d.ts` output.
+export {
+  Core,
+  CoreColor,
+  CoreCommand,
+  CoreEasing,
+  CoreKeyframe,
+  CoreOrigin,
+  CoreOsuPlayfield,
+  CoreStoryboardField,
+  CoreTimeline,
+  Curve,
+  Parsing,
+} from './core';
 export { FetchError, RequiredError, ResponseError } from './generated/runtime';
 export type { BridgeExec } from './interceptor';
 export {

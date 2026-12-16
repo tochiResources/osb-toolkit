@@ -40,34 +40,49 @@ func libraryNames() []string {
 	}
 }
 
-// findLibrary locates the cdylib from OSBTK_NATIVE_LIB or by walking up to the
-// cargo target/{release,debug} directory, so no install step is required.
+// findLibrary locates the cdylib from OSBTK_NATIVE_LIB, next to the executable
+// or working directory, or by walking up to a cargo target/{release,debug}
+// directory. As a final fallback it returns the platform library name so the
+// OS loader can resolve a system-installed library from its search path.
 func findLibrary() (string, error) {
 	if override := os.Getenv("OSBTK_NATIVE_LIB"); override != "" {
 		if _, err := os.Stat(override); err == nil {
 			return override, nil
 		}
 	}
-	directory, err := os.Getwd()
-	if err != nil {
-		return "", err
+	names := libraryNames()
+	var roots []string
+	if executable, err := os.Executable(); err == nil {
+		roots = append(roots, filepath.Dir(executable))
 	}
-	for depth := 0; depth < 8; depth++ {
-		for _, name := range libraryNames() {
-			for _, profile := range []string{"release", "debug"} {
-				candidate := filepath.Join(directory, "target", profile, name)
-				if _, err := os.Stat(candidate); err == nil {
-					return candidate, nil
-				}
+	if directory, err := os.Getwd(); err == nil {
+		roots = append(roots, directory)
+	}
+	for _, root := range roots {
+		for _, name := range names {
+			candidate := filepath.Join(root, name)
+			if _, err := os.Stat(candidate); err == nil {
+				return candidate, nil
 			}
 		}
-		parent := filepath.Dir(directory)
-		if parent == directory {
-			break
+		directory := root
+		for depth := 0; depth < 8; depth++ {
+			for _, name := range names {
+				for _, profile := range []string{"release", "debug"} {
+					candidate := filepath.Join(directory, "target", profile, name)
+					if _, err := os.Stat(candidate); err == nil {
+						return candidate, nil
+					}
+				}
+			}
+			parent := filepath.Dir(directory)
+			if parent == directory {
+				break
+			}
+			directory = parent
 		}
-		directory = parent
 	}
-	return "", fmt.Errorf("osb: osb_native shared library not found; build with `cargo build -p osb-native`")
+	return names[0], nil
 }
 
 func loadNative() (*nativeLibrary, error) {

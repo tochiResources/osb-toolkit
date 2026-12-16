@@ -11,8 +11,8 @@ authors = ["T0chi"]
 crate-type = ["cdylib", "rlib"]
 
 [dependencies]
-osb-core = { path = "../osb-core" }
-osb-native = { path = "../osb-native" }
+osb-core = { version = "0.1.0", path = "../osb-core" }
+osb-native = { version = "0.1.0", path = "../osb-native" }
 wasm-bindgen = "=0.2.129"
 
 [lints]

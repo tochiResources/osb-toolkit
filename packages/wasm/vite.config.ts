@@ -43,8 +43,11 @@ export default defineConfig({
   run: {
     tasks: {
       build: {
-        command: 'yarn build:wasm',
-        cache: { input: [{ auto: true }], output: [] },
+        command: 'yarn build:pkg',
+        cache: {
+          input: [{ auto: true }, '!dist/**', '!wasm/**'],
+          output: ['dist/**', 'wasm/**'],
+        },
       },
       test: {
         command: 'yarn build:wasm && vp test run',

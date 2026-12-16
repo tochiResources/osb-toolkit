@@ -30,7 +30,22 @@ function loadWasm(): typeof Wasm {
       'The WASM runtime requires a Node-compatible host with process.getBuiltinModule.'
     );
   }
-  return require('../../wasm/osb_wasm.js') as typeof Wasm;
+  // Source execution (`src/runtime/wasm.ts`) and the bundled output
+  // (`dist/*.js`) sit at different depths relative to the generated `wasm/`
+  // directory, so probe the package-relative locations instead of relying on
+  // the bundler preserving a single source-relative path.
+  const candidates = ['../../wasm/osb_wasm.js', '../wasm/osb_wasm.js', './wasm/osb_wasm.js'];
+  let lastError: unknown;
+  for (const candidate of candidates) {
+    try {
+      return require(candidate) as typeof Wasm;
+    } catch (error) {
+      lastError = error;
+    }
+  }
+  throw new Error(
+    `Unable to load the osbTK WASM runtime from ${candidates.join(', ')}: ${String(lastError)}`
+  );
 }
 
 const wasm = loadWasm();

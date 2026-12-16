@@ -1,5 +1,7 @@
 package moe.tochi.osbtk.bridge;
 
+import java.io.IOException;
+import java.io.InputStream;
 import java.lang.foreign.Arena;
 import java.lang.foreign.FunctionDescriptor;
 import java.lang.foreign.Linker;
@@ -9,7 +11,9 @@ import java.lang.foreign.ValueLayout;
 import java.lang.invoke.MethodHandle;
 import java.nio.file.Files;
 import java.nio.file.Path;
+import java.nio.file.StandardCopyOption;
 import java.util.List;
+import java.util.Locale;
 
 /**
  * The native bridge: loads the {@code osb-native} cdylib and calls the C ABI
@@ -27,7 +31,19 @@ public final class NativeBridge {
     private static final MethodHandle RUNTIME_EXEC;
 
     static {
-        System.load(findLibrary());
+        String library = findLibrary();
+        if (library != null) {
+            System.load(library);
+        } else {
+            try {
+                System.loadLibrary("osb_native");
+            } catch (UnsatisfiedLinkError error) {
+                throw new IllegalStateException(
+                        "osbtk: osb_native shared library not found; build with `cargo build -p osb-native`, "
+                                + "bundle it under moe/tochi/osbtk/native/<platform>/ in the JAR, or set OSBTK_NATIVE_LIB",
+                        error);
+            }
+        }
         LOOKUP = SymbolLookup.loaderLookup();
         VERSION = downcall("osbtk_version", FunctionDescriptor.of(ValueLayout.ADDRESS));
         EXEC = downcall("osbtk_exec", FunctionDescriptor.of(ValueLayout.ADDRESS, ValueLayout.ADDRESS));
@@ -110,11 +126,14 @@ public final class NativeBridge {
 
     private static String findLibrary() {
         String override = System.getenv("OSBTK_NATIVE_LIB");
-        if (override != null && Files.isRegularFile(Path.of(override))) {
+        if (override == null || override.isBlank()) {
+            override = System.getProperty("osbtk.native.lib");
+        }
+        if (override != null && !override.isBlank() && Files.isRegularFile(Path.of(override))) {
             return override;
         }
         List<String> names =
-                System.getProperty("os.name", "").toLowerCase().contains("win")
+                System.getProperty("os.name", "").toLowerCase(Locale.ROOT).contains("win")
                         ? List.of("osb_native.dll")
                         : List.of("libosb_native.dylib", "libosb_native.so");
         Path directory = Path.of("").toAbsolutePath();
@@ -129,7 +148,48 @@ public final class NativeBridge {
             }
             directory = directory.getParent();
         }
-        throw new IllegalStateException(
-                "osbtk: osb_native shared library not found; build with `cargo build -p osb-native`");
+        String platformTag = platformTag();
+        for (String name : names) {
+            for (String resource :
+                    new String[] {
+                        "/moe/tochi/osbtk/native/" + platformTag + "/" + name,
+                        "/moe/tochi/osbtk/native/" + name
+                    }) {
+                String extracted = extractResource(resource, name);
+                if (extracted != null) {
+                    return extracted;
+                }
+            }
+        }
+        return null;
+    }
+
+    private static String platformTag() {
+        String os = System.getProperty("os.name", "").toLowerCase(Locale.ROOT);
+        String osTag = os.contains("win") ? "windows" : os.contains("mac") ? "macos" : "linux";
+        String arch = System.getProperty("os.arch", "").toLowerCase(Locale.ROOT);
+        String archTag =
+                switch (arch) {
+                    case "amd64", "x86_64" -> "x64";
+                    case "aarch64", "arm64" -> "arm64";
+                    default -> arch;
+                };
+        return osTag + "-" + archTag;
+    }
+
+    private static String extractResource(String resource, String name) {
+        try (InputStream stream = NativeBridge.class.getResourceAsStream(resource)) {
+            if (stream == null) {
+                return null;
+            }
+            Path directory = Files.createTempDirectory("osbtk-native-");
+            Path target = directory.resolve(name);
+            Files.copy(stream, target, StandardCopyOption.REPLACE_EXISTING);
+            target.toFile().deleteOnExit();
+            directory.toFile().deleteOnExit();
+            return target.toAbsolutePath().toString();
+        } catch (IOException error) {
+            throw new IllegalStateException("osbtk: failed to extract " + resource, error);
+        }
     }
 }
