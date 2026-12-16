@@ -43,6 +43,44 @@ pub fn exec(request: &str) -> String {
         "Core.version" => to_json(&VersionResult {
             version: env!("CARGO_PKG_VERSION").to_string(),
         }),
+        "StoryboardField.getSizeCompact" => {
+            to_json(&osb_runtime::common::StoryboardField::SIZE_COMPACT)
+        }
+        "StoryboardField.getSizeWidescreen" => {
+            to_json(&osb_runtime::common::StoryboardField::SIZE_WIDESCREEN)
+        }
+        "StoryboardField.getBoundsCompact" => {
+            to_json(&osb_runtime::common::StoryboardField::BOUNDS_COMPACT)
+        }
+        "StoryboardField.getBoundsWidescreen" => {
+            to_json(&osb_runtime::common::StoryboardField::BOUNDS_WIDESCREEN)
+        }
+        "OsuPlayfield.getSize" => to_json(&osb_runtime::common::OsuPlayfield::SIZE),
+        "OsuPlayfield.getCentre" => to_json(&osb_runtime::common::OsuPlayfield::CENTRE),
+        "OsuPlayfield.getPlayfieldCentre" => {
+            to_json(&osb_runtime::common::OsuPlayfield::PLAYFIELD_CENTRE)
+        }
+        "OsuPlayfield.getObjectRadius" => to_json(&ScalarResult {
+            value: osb_runtime::common::OsuPlayfield::OBJECT_RADIUS,
+        }),
+        "OsuPlayfield.getStoryboardSize" => {
+            to_json(&osb_runtime::common::OsuPlayfield::STORYBOARD_SIZE)
+        }
+        "OsuPlayfield.getStoryboardWidescreenSize" => {
+            to_json(&osb_runtime::common::OsuPlayfield::STORYBOARD_WIDESCREEN_SIZE)
+        }
+        "OsuPlayfield.getStoryboardOffset" => {
+            to_json(&osb_runtime::common::OsuPlayfield::STORYBOARD_OFFSET)
+        }
+        "OsuPlayfield.getStoryboardBounds" => {
+            to_json(&osb_runtime::common::OsuPlayfield::STORYBOARD_BOUNDS)
+        }
+        "OsuPlayfield.getStoryboardWidescreenBounds" => {
+            to_json(&osb_runtime::common::OsuPlayfield::STORYBOARD_WIDESCREEN_BOUNDS)
+        }
+        "OsuPlayfield.getHitobjectStackingOffset" => to_json(&ScalarResult {
+            value: osb_runtime::common::OsuPlayfield::HITOBJECT_STACKING_OFFSET,
+        }),
         "Scene2d.generate" => crate::scene2d::generate_scene2d(&value),
         "Scene2d.createNode" => crate::scene2d::create_node(&value),
         "Scene2d.createSprite" => crate::scene_ops::scene2d_create_sprite(&value),
@@ -1255,6 +1293,43 @@ mod tests {
     fn reports_the_version() {
         let value: Value = serde_json::from_str(&exec(r#"{"op":"Core.version"}"#)).unwrap();
         assert_eq!(value["version"], env!("CARGO_PKG_VERSION"));
+    }
+
+    #[test]
+    fn exposes_storyboard_field_and_playfield_conventions() {
+        let call = |op: &str| -> Value {
+            serde_json::from_str(&exec(&serde_json::json!({ "op": op }).to_string())).unwrap()
+        };
+        let compact = call("StoryboardField.getSizeCompact");
+        assert_eq!(compact["x"], 640.0);
+        assert_eq!(compact["y"], 480.0);
+        let widescreen = call("StoryboardField.getSizeWidescreen");
+        assert_eq!(widescreen["x"], 854.0);
+        assert_eq!(widescreen["y"], 480.0);
+        let bounds = call("StoryboardField.getBoundsWidescreen");
+        assert_eq!(bounds["min"]["x"], -107.0);
+        assert_eq!(bounds["max"]["x"], 747.0);
+
+        let playfield = call("OsuPlayfield.getSize");
+        assert_eq!(playfield["x"], 512.0);
+        assert_eq!(playfield["y"], 384.0);
+        let storyboard = call("OsuPlayfield.getStoryboardSize");
+        assert_eq!(storyboard["x"], 640.0);
+        assert_eq!(storyboard["y"], 480.0);
+        let storyboard_widescreen = call("OsuPlayfield.getStoryboardWidescreenSize");
+        assert_eq!(storyboard_widescreen["x"], 854.0);
+        assert_eq!(storyboard_widescreen["y"], 480.0);
+        let offset = call("OsuPlayfield.getStoryboardOffset");
+        assert_eq!(offset["x"], 64.0);
+        assert_eq!(offset["y"], 56.0);
+        assert_eq!(
+            call("OsuPlayfield.getHitobjectStackingOffset")["value"],
+            6.4
+        );
+        assert_eq!(call("OsuPlayfield.getObjectRadius")["value"], 64.0);
+        let bounds = call("OsuPlayfield.getStoryboardWidescreenBounds");
+        assert_eq!(bounds["min"]["x"], -107.0);
+        assert_eq!(bounds["max"]["x"], 747.0);
     }
 
     #[test]

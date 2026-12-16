@@ -13,7 +13,11 @@ use crate::math::{Vec2, Vec3};
 use crate::storyboarding3d::DofSample;
 
 /// The reference scene extent `(width, height, depth)` in scene units.
-pub const SCENE_SPACE_SIZE: (f64, f64, f64) = (854.0, 480.0, 480.0);
+pub const SCENE_SPACE_SIZE: (f64, f64, f64) = (
+    crate::common::StoryboardField::SIZE_WIDESCREEN.x,
+    crate::common::StoryboardField::SIZE_WIDESCREEN.y,
+    crate::common::StoryboardField::HEIGHT,
+);
 /// The default world/scene scale factor.
 pub const DEFAULT_WORLD_SCALE: f64 = 20.0;
 /// The minimum world/scene scale factor.

@@ -59,7 +59,9 @@ without transforming world space itself.
 - [Easing](./core/Easing.md)
 - [Keyframe](./core/Keyframe.md)
 - [Origin](./core/Origin.md)
+- [OsuPlayfield](./core/OsuPlayfield.md)
 - [Parsing](./core/Parsing.md)
+- [StoryboardField](./core/StoryboardField.md)
 - [Timeline](./core/Timeline.md)
 
 ## Libraries

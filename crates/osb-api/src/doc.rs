@@ -4,7 +4,7 @@
 
 use utoipa::OpenApi;
 
-use crate::{curve, enums, mapset, math, model, request, response, storyboard};
+use crate::{conventions, curve, enums, mapset, math, model, request, response, storyboard};
 
 /// The OpenAPI 3.1 document describing the osbTK native bridge.
 #[derive(OpenApi)]
@@ -19,6 +19,20 @@ use crate::{curve, enums, mapset, math, model, request, response, storyboard};
     ),
     paths(
         crate::paths::version,
+        crate::paths::storyboard_field_get_size_compact,
+        crate::paths::storyboard_field_get_size_widescreen,
+        crate::paths::storyboard_field_get_bounds_compact,
+        crate::paths::storyboard_field_get_bounds_widescreen,
+        crate::paths::osu_playfield_get_size,
+        crate::paths::osu_playfield_get_centre,
+        crate::paths::osu_playfield_get_playfield_centre,
+        crate::paths::osu_playfield_get_object_radius,
+        crate::paths::osu_playfield_get_storyboard_size,
+        crate::paths::osu_playfield_get_storyboard_widescreen_size,
+        crate::paths::osu_playfield_get_storyboard_offset,
+        crate::paths::osu_playfield_get_storyboard_bounds,
+        crate::paths::osu_playfield_get_storyboard_widescreen_bounds,
+        crate::paths::osu_playfield_get_hitobject_stacking_offset,
         crate::paths::generate_scene2d,
         crate::paths::create_scene2d_node,
         crate::paths::create_scene2d_sprite,
@@ -895,6 +909,12 @@ pub fn openapi() -> utoipa::openapi::OpenApi {
 pub fn openapi_json() -> String {
     let mut value = serde_json::to_value(openapi()).unwrap_or(serde_json::Value::Null);
     mark_runtime_operations(&mut value);
+    if let Some(object) = value.as_object_mut() {
+        object.insert(
+            "x-osbtk-constants".to_string(),
+            conventions::constants_document(),
+        );
+    }
     serde_json::to_string_pretty(&value).unwrap_or_else(|_| "{}".to_string())
 }
 

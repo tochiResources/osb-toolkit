@@ -30,8 +30,10 @@ import {
   Optimize,
   Orientation,
   Origin,
+  OsuPlayfield,
   Loop,
   Parsing,
+  StoryboardField,
   Procedural,
   Scene2d,
   Scene3d,
@@ -72,9 +74,11 @@ export {
   Object3d,
   Optimize,
   Orientation,
+  OsuPlayfield,
   Loop,
   Procedural,
   Scene2d,
+  StoryboardField,
   Scene3d,
   Subdivision,
   Text,
@@ -178,6 +182,10 @@ export interface Client {
   parsing: typeof Parsing;
   /** The origin resolution library. */
   origin: typeof Origin;
+  /** The osu! storyboard field constants and stateless convention operations. */
+  storyboardField: typeof StoryboardField;
+  /** The osu! playfield constants and stateless convention operations. */
+  osuPlayfield: typeof OsuPlayfield;
   /** The 2D object-value library. */
   object2d: typeof Object2d;
   /** The 3D object-value library (including the parser). */
@@ -243,6 +251,8 @@ export function createClient(configuration?: Configuration, context?: IOContext)
     timeline: Timeline,
     parsing: Parsing,
     origin: Origin,
+    storyboardField: StoryboardField,
+    osuPlayfield: OsuPlayfield,
     object2d: Object2d,
     object3d: Object3d,
     subdivision: Subdivision,

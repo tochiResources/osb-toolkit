@@ -254,8 +254,9 @@ impl OsbSprite {
             max.x = max.x.max(point.x);
             max.y = max.y.max(point.y);
         }
-        let bounds_min = Vec2::new(-107.0, 0.0);
-        let bounds_max = Vec2::new(747.0, 480.0);
+        let bounds = crate::common::OsuPlayfield::STORYBOARD_WIDESCREEN_BOUNDS;
+        let bounds_min = Vec2::new(bounds.min.x, bounds.min.y);
+        let bounds_max = Vec2::new(bounds.max.x, bounds.max.y);
         min.x <= bounds_max.x
             && max.x >= bounds_min.x
             && min.y <= bounds_max.y
@@ -1011,7 +1012,10 @@ impl OsbSprite {
                 Vec2::new(bounds.min.x, bounds.min.y),
                 Vec2::new(bounds.max.x, bounds.max.y),
             ),
-            None => (Vec2::new(-107.0, 0.0), Vec2::new(747.0, 480.0)),
+            None => {
+                let bounds = crate::common::OsuPlayfield::STORYBOARD_WIDESCREEN_BOUNDS;
+                (bounds.min, bounds.max)
+            }
         };
         min.x <= bounds_max.x
             && max.x >= bounds_min.x

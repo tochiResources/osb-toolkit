@@ -63,6 +63,77 @@ runtime client that can be initialized explicitly; remember to dispose it after
 use. The public `Generator` owns the runtime bridge and its factory-created
 clients share it.
 
+## osu! storyboard and playfield conventions
+
+The shared osu! geometry constants are available in every SDK as
+`StoryboardField` and `OsuPlayfield`, both as static constants and as stateless
+bridge operations (`StoryboardField.getSizeCompact` etc.) documented in the
+[reference](./reference/api/core/StoryboardField.md). The values are defined once
+in Rust and used by the runtime, preview builder, diagnostics and native bridge:
+
+| Constant                                | Value                   | Meaning                                                                                                            |
+| --------------------------------------- | ----------------------- | ------------------------------------------------------------------------------------------------------------------ |
+| `StoryboardField.SizeCompact`           | `(640, 480)`            | Compact 4:3 storyboard canvas (default generator resolution).                                                      |
+| `StoryboardField.SizeWidescreen`        | `(854, 480)`            | Widescreen 16:9 storyboard canvas.                                                                                 |
+| `StoryboardField.BoundsCompact`         | `(0, 0)..(640, 480)`    | Compact storyboard bounds.                                                                                         |
+| `StoryboardField.BoundsWidescreen`      | `(-107, 0)..(747, 480)` | Widescreen storyboard bounds.                                                                                      |
+| `OsuPlayfield.Size`                     | `(512, 384)`            | Playfield / editor grid size used by hit-object coordinates.                                                       |
+| `OsuPlayfield.Centre`                   | `(320, 240)`            | Storyboard centre.                                                                                                 |
+| `OsuPlayfield.PlayfieldCentre`          | `(256, 192)`            | Playfield centre in playfield coordinates.                                                                         |
+| `OsuPlayfield.StoryboardSize`           | `(640, 480)`            | Compact storyboard size used for playfield conversion.                                                             |
+| `OsuPlayfield.StoryboardWidescreenSize` | `(854, 480)`            | Widescreen storyboard size.                                                                                        |
+| `OsuPlayfield.StoryboardOffset`         | `(64, 56)`              | Add this to playfield coordinates to get storyboard coordinates.                                                   |
+| `OsuPlayfield.HitobjectStackingOffset`  | `6.4`                   | Base stacking offset per stack step at object scale 1 (applied negatively on both axes and scaled by circle size). |
+| `OsuPlayfield.ObjectRadius`             | `64`                    | Base hit-object radius before circle-size scaling.                                                                 |
+
+`OsuPlayfield` also exposes the nine compact storyboard origins (`TopLeft`,
+`TopCentre`, `TopRight`, `CentreLeft`, `Centre`, `CentreRight`, `BottomLeft`,
+`Bottom`/`BottomCentre`, `BottomRight`) and their widescreen equivalents.
+
+```ts
+import { OsuPlayfield, StoryboardField } from '@tochii/osb-sdk-js';
+
+const field = StoryboardField.SizeWidescreen; // { x: 854, y: 480 }
+const offset = OsuPlayfield.StoryboardOffset; // { x: 64, y: 56 }
+```
+
+```csharp
+using tochiRes.osbTK.Client.Core;
+
+Vector2 field = StoryboardField.SizeWidescreen;
+Vector2 offset = OsuPlayfield.StoryboardOffset;
+```
+
+```java
+Vector2 field = moe.tochi.osbtk.client.core.StoryboardField.SizeWidescreen;
+Vector2 offset = moe.tochi.osbtk.client.core.OsuPlayfield.StoryboardOffset;
+```
+
+```python
+from osbtk import OsuPlayfield, StoryboardField
+
+field = StoryboardField.SizeWidescreen
+offset = OsuPlayfield.StoryboardOffset
+```
+
+```go
+client, _ := clientkit.New()
+field := client.StoryboardField.SizeWidescreen()
+offset := client.OsuPlayfield.StoryboardOffset()
+```
+
+```rust
+use osb_sdk::osb_client::{OsuPlayfield, StoryboardField};
+
+let field = StoryboardField::SIZE_WIDESCREEN;
+let offset = OsuPlayfield::STORYBOARD_OFFSET;
+```
+
+```cpp
+auto field = osbtk::osb_client::StoryboardField::SizeWidescreen;
+auto offset = osbtk::osb_client::OsuPlayfield::StoryboardOffset;
+```
+
 ## `.osb` parsing and export
 
 ```ts

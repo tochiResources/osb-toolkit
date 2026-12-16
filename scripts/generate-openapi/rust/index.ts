@@ -1,5 +1,5 @@
 import { execSync } from 'node:child_process';
-import { cpSync, mkdtempSync, rmSync } from 'node:fs';
+import { cpSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
@@ -21,6 +21,17 @@ export function generateRust(): void {
     // are hand-written and live beside them.
     rmSync(targets.rust, { recursive: true, force: true });
     cpSync(join(out, 'src', 'models'), targets.rust, { recursive: true });
+    // `Box2` only wraps two `Vector2` values; keep them inline so the public
+    // convention bounds can be `const`s without heap allocation.
+    const box2Path = join(targets.rust, 'box2.rs');
+    const box2 = readFileSync(box2Path, 'utf8')
+      .replaceAll('pub max: Box<models::Vector2>,', 'pub max: models::Vector2,')
+      .replaceAll('pub min: Box<models::Vector2>,', 'pub min: models::Vector2,')
+      .replace(
+        '        Box2 {\n            max: Box::new(max),\n            min: Box::new(min),\n        }',
+        '        Box2 { max, min }'
+      );
+    writeFileSync(box2Path, box2, 'utf8');
     emitRustOsbClient();
     execSync('cargo fmt -p osb-sdk', { cwd: root, stdio: 'inherit', shell: true });
     console.log(`openapi: generated Rust SDK models into ${targets.rust}`);

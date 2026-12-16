@@ -16,18 +16,15 @@ use serde::{Deserialize, Serialize};
 pub struct Box2 {
     /// The maximum corner.
     #[serde(rename = "max")]
-    pub max: Box<models::Vector2>,
+    pub max: models::Vector2,
     /// The minimum corner.
     #[serde(rename = "min")]
-    pub min: Box<models::Vector2>,
+    pub min: models::Vector2,
 }
 
 impl Box2 {
     /// An axis-aligned 2D bounding box.
     pub fn new(max: models::Vector2, min: models::Vector2) -> Box2 {
-        Box2 {
-            max: Box::new(max),
-            min: Box::new(min),
-        }
+        Box2 { max, min }
     }
 }

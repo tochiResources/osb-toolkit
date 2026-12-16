@@ -94,6 +94,38 @@ int main() {
         return fail("client origin");
     }
 
+    if (osbtk::osb_client::StoryboardField::SizeCompact.x != 640.0 ||
+        osbtk::osb_client::StoryboardField::SizeCompact.y != 480.0 ||
+        osbtk::osb_client::StoryboardField::SizeWidescreen.x != 854.0 ||
+        osbtk::osb_client::OsuPlayfield::Size.x != 512.0 ||
+        osbtk::osb_client::OsuPlayfield::StoryboardSize.x != 640.0 ||
+        osbtk::osb_client::OsuPlayfield::StoryboardWidescreenSize.x != 854.0 ||
+        osbtk::osb_client::OsuPlayfield::StoryboardOffset.x != 64.0 ||
+        osbtk::osb_client::OsuPlayfield::StoryboardOffset.y != 56.0 ||
+        osbtk::osb_client::OsuPlayfield::HitobjectStackingOffset != 6.4) {
+        return fail("client storyboard conventions");
+    }
+    osbtk::sdk::Vector2 offset = osbtk::osb_client::OsuPlayfield::get_storyboard_offset();
+    if (std::abs(offset.x - 64.0) > 1e-6 || std::abs(offset.y - 56.0) > 1e-6) {
+        return fail("client storyboard offset operation");
+    }
+    if (std::abs(osbtk::osb_client::OsuPlayfield::get_hitobject_stacking_offset() - 6.4) > 1e-6) {
+        return fail("client stacking offset operation");
+    }
+    osbtk::sdk::Box2 widescreen_bounds =
+        osbtk::osb_client::OsuPlayfield::get_storyboard_widescreen_bounds();
+    if (widescreen_bounds.min.x != -107.0 || widescreen_bounds.max.x != 747.0) {
+        return fail("client widescreen bounds operation");
+    }
+    if (osbtk::sdk::StoryboardField::SizeCompact.x != 640.0 ||
+        osbtk::sdk::StoryboardField::SizeWidescreen.x != 854.0 ||
+        osbtk::sdk::OsuPlayfield::Size.y != 384.0 ||
+        osbtk::sdk::OsuPlayfield::StoryboardOffset.x != 64.0 ||
+        osbtk::sdk::OsuPlayfield::StoryboardOffset.y != 56.0 ||
+        osbtk::sdk::OsuPlayfield::HitobjectStackingOffset != 6.4) {
+        return fail("sdk storyboard conventions");
+    }
+
     osbtk::osb_client::Generator generator(lib);
     if (generator.sprite_count() != 0) {
         return fail("client runtime initial sprite count");

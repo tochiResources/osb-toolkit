@@ -28,6 +28,7 @@ pub use libraries::{
     animations, audio, curve, diagnostics, image, image_gen, media, optimize, storyboarding,
     storyboarding3d,
 };
+pub use osb_client::{OsuPlayfield, StoryboardField};
 pub use runtime::{
     create_storyboard, create_storyboard_with, Disposable, Group, IntoLayerLookup, LayerLookup,
     Runtime, StoryboardOptions, Transaction,

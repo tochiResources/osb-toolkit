@@ -36,8 +36,12 @@ type Client struct {
 	Keyframe *core.Keyframe
 	// Origin is the Origin OsbClient.
 	Origin *core.Origin
+	// OsuPlayfield is the OsuPlayfield OsbClient.
+	OsuPlayfield *core.OsuPlayfield
 	// Parsing is the Parsing OsbClient.
 	Parsing *core.Parsing
+	// StoryboardField is the StoryboardField OsbClient.
+	StoryboardField *core.StoryboardField
 	// Timeline is the Timeline OsbClient.
 	Timeline *core.Timeline
 
@@ -116,7 +120,9 @@ func New() (*Client, error) {
 		Easing:          new(core.Easing),
 		Keyframe:        new(core.Keyframe),
 		Origin:          new(core.Origin),
+		OsuPlayfield:    new(core.OsuPlayfield),
 		Parsing:         new(core.Parsing),
+		StoryboardField: new(core.StoryboardField),
 		Timeline:        new(core.Timeline),
 		Beatmap:         new(osbClientRuntime.Beatmap),
 		Camera2d:        new(osbClientRuntime.Camera2d),

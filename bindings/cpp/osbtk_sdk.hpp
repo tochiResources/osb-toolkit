@@ -1276,6 +1276,48 @@ struct PointList {
     std::vector<Vector2> points;
 };
 
+/// osu! storyboard field conventions.
+struct StoryboardField {
+    /// The compact 4:3 storyboard canvas size (640x480).
+    static inline const Vector2 SizeCompact{640.0, 480.0};
+    /// The widescreen 16:9 storyboard canvas size (854x480).
+    static inline const Vector2 SizeWidescreen{854.0, 480.0};
+    /// The compact storyboard bounds (0, 0) to (640, 480).
+    static inline const Box2 BoundsCompact{Vector2{0.0, 0.0}, Vector2{640.0, 480.0}};
+    /// The widescreen storyboard bounds (-107, 0) to (747, 480).
+    static inline const Box2 BoundsWidescreen{Vector2{-107.0, 0.0}, Vector2{747.0, 480.0}};
+    /// The storyboard canvas centre (320, 240).
+    static inline const Vector2 Centre{320.0, 240.0};
+    /// The storyboard height in pixels (480).
+    static constexpr double Height = 480.0;
+    /// The horizontal widescreen margin on each side of the compact canvas (107).
+    static constexpr double OffsetWidescreen = 107.0;
+};
+
+/// osu! playfield conventions.
+struct OsuPlayfield {
+    /// The osu! playfield (editor grid) size (512x384).
+    static inline const Vector2 Size{512.0, 384.0};
+    /// The compact storyboard size (640x480).
+    static inline const Vector2 StoryboardSize{640.0, 480.0};
+    /// The widescreen storyboard size (854x480).
+    static inline const Vector2 StoryboardWidescreenSize{854.0, 480.0};
+    /// The playfield-to-storyboard offset (64, 56).
+    static inline const Vector2 StoryboardOffset{64.0, 56.0};
+    /// The base stacking offset per stack step at object scale 1 (6.4).
+    static constexpr double HitobjectStackingOffset = 6.4;
+    /// The base hit-object radius before circle-size scaling (64).
+    static constexpr double ObjectRadius = 64.0;
+    /// The storyboard centre (320, 240).
+    static inline const Vector2 Centre{320.0, 240.0};
+    /// The playfield centre in playfield coordinates (256, 192).
+    static inline const Vector2 PlayfieldCentre{256.0, 192.0};
+    /// The compact storyboard bounds (0, 0) to (640, 480).
+    static inline const Box2 StoryboardBounds{Vector2{0.0, 0.0}, Vector2{640.0, 480.0}};
+    /// The widescreen storyboard bounds (-107, 0) to (747, 480).
+    static inline const Box2 StoryboardWidescreenBounds{Vector2{-107.0, 0.0}, Vector2{747.0, 480.0}};
+};
+
 /// The curve library: Bezier/Catmull-Rom curves, sampling, arc length, tangents,
 /// bounding boxes and Douglas-Peucker simplification.
 class Curve {

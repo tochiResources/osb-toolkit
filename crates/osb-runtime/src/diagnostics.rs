@@ -171,8 +171,8 @@ const HIGH_COMMAND_COST: usize = 500;
 const SPLIT_RECOMMENDED_MS: f64 = 10_000.0;
 
 /// The osu! playfield bounds (the standard 512x384 play area).
-const PLAYFIELD_WIDTH: f64 = 512.0;
-const PLAYFIELD_HEIGHT: f64 = 384.0;
+const PLAYFIELD_WIDTH: f64 = crate::common::OsuPlayfield::SIZE.x;
+const PLAYFIELD_HEIGHT: f64 = crate::common::OsuPlayfield::SIZE.y;
 
 /// A stacking offset above this magnitude is suspicious.
 const MAX_STACK_HEIGHT: i32 = 10;

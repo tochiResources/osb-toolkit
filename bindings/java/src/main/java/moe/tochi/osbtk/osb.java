@@ -103,6 +103,68 @@ public final class osb {
         return NativeBridge.version();
     }
 
+    /** osu! storyboard field conventions. */
+    public static final class StoryboardField {
+        private StoryboardField() {}
+
+        /** The compact 4:3 storyboard canvas size (640x480). */
+        public static final moe.tochi.osbtk.model.Vector2 SizeCompact =
+                moe.tochi.osbtk.client.core.StoryboardField.SizeCompact;
+
+        /** The widescreen 16:9 storyboard canvas size (854x480). */
+        public static final moe.tochi.osbtk.model.Vector2 SizeWidescreen =
+                moe.tochi.osbtk.client.core.StoryboardField.SizeWidescreen;
+
+        /** The compact storyboard bounds (0, 0) to (640, 480). */
+        public static final moe.tochi.osbtk.model.Box2 BoundsCompact =
+                moe.tochi.osbtk.client.core.StoryboardField.BoundsCompact;
+
+        /** The widescreen storyboard bounds (-107, 0) to (747, 480). */
+        public static final moe.tochi.osbtk.model.Box2 BoundsWidescreen =
+                moe.tochi.osbtk.client.core.StoryboardField.BoundsWidescreen;
+    }
+
+    /** osu! playfield conventions. */
+    public static final class OsuPlayfield {
+        private OsuPlayfield() {}
+
+        /** The osu! playfield (editor grid) size (512x384). */
+        public static final moe.tochi.osbtk.model.Vector2 Size =
+                moe.tochi.osbtk.client.core.OsuPlayfield.Size;
+
+        /** The compact storyboard size (640x480). */
+        public static final moe.tochi.osbtk.model.Vector2 StoryboardSize =
+                moe.tochi.osbtk.client.core.OsuPlayfield.StoryboardSize;
+
+        /** The widescreen storyboard size (854x480). */
+        public static final moe.tochi.osbtk.model.Vector2 StoryboardWidescreenSize =
+                moe.tochi.osbtk.client.core.OsuPlayfield.StoryboardWidescreenSize;
+
+        /** The playfield-to-storyboard offset (64, 56). */
+        public static final moe.tochi.osbtk.model.Vector2 StoryboardOffset =
+                moe.tochi.osbtk.client.core.OsuPlayfield.StoryboardOffset;
+
+        /** The base stacking offset per stack step at object scale 1 (6.4). */
+        public static final double HitobjectStackingOffset =
+                moe.tochi.osbtk.client.core.OsuPlayfield.HitobjectStackingOffset;
+
+        /** The base hit-object radius before circle-size scaling (64). */
+        public static final double ObjectRadius =
+                moe.tochi.osbtk.client.core.OsuPlayfield.ObjectRadius;
+
+        /** The storyboard centre (320, 240). */
+        public static final moe.tochi.osbtk.model.Vector2 Centre =
+                moe.tochi.osbtk.client.core.OsuPlayfield.Centre;
+
+        /** The compact storyboard bounds (0, 0) to (640, 480). */
+        public static final moe.tochi.osbtk.model.Box2 StoryboardBounds =
+                moe.tochi.osbtk.client.core.OsuPlayfield.StoryboardBounds;
+
+        /** The widescreen storyboard bounds (-107, 0) to (747, 480). */
+        public static final moe.tochi.osbtk.model.Box2 StoryboardWidescreenBounds =
+                moe.tochi.osbtk.client.core.OsuPlayfield.StoryboardWidescreenBounds;
+    }
+
     private static ApiClient statelessClient() {
         OkHttpClient httpClient =
                 new OkHttpClient.Builder()

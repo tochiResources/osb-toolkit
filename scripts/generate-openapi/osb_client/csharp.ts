@@ -19,8 +19,9 @@ import {
   requestModelGenerated,
   runtimeTags,
   sectionOf,
+  tagConstants,
 } from './shared';
-import type { Contract, Operation, OptionModel } from './shared';
+import type { Contract, Operation, OptionModel, TagConstant } from './shared';
 
 function csharpType(
   property: { name: string; property: any; required: boolean },
@@ -473,6 +474,34 @@ ${resultBody}
     lookup('Name', 'string', 'Name', `The ${noun} name to look up.`),
   ].join('\n\n');
 }
+function csharpConstantLiteral(constant: TagConstant): string {
+  if (constant.kind === 'vector2') {
+    return `new Model.Vector2(${constant.value.x}, ${constant.value.y})`;
+  }
+  if (constant.kind === 'box2') {
+    const min = constant.value.min;
+    const max = constant.value.max;
+    return `new Model.Box2(new Model.Vector2(${max.x}, ${max.y}), new Model.Vector2(${min.x}, ${min.y}))`;
+  }
+  return String(constant.value);
+}
+
+function csharpConstants(constants: TagConstant[]): string {
+  return constants
+    .map(constant => {
+      const type =
+        constant.kind === 'vector2'
+          ? 'Model.Vector2'
+          : constant.kind === 'box2'
+            ? 'Model.Box2'
+            : 'double';
+      const summary =
+        constant.description ?? `The ${constant.name} osu! storyboard convention value.`;
+      return `${xml(summary, '    ')}    public static readonly ${type} ${constant.name} = ${csharpConstantLiteral(constant)};`;
+    })
+    .join('\n\n');
+}
+
 function emitCSharp(contract: Contract): void {
   const dir = join(targets.csharp, '..', 'Client');
   clear(dir);
@@ -644,7 +673,8 @@ function emitCSharp(contract: Contract): void {
           .replace(/\bthis\./g, '')
           .replace(/\bapi\./g, 'Api.');
     const baseCtorDoc = xml(`Creates a new abstract \`${className}\` base client.`, '    ');
-    const statelessBaseMember = `    /// <summary>The shared stateless native bridge configuration.</summary>\n    protected static Configuration Configuration => ClientSessions.StatelessConfiguration;\n\n    /// <summary>The generated \`${tag}\` API client bound to the stateless native bridge.</summary>\n    protected static ${tag}API Api =>\n        new ${tag}API(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);`;
+    const constantsText = csharpConstants(tagConstants(contract, tag));
+    const statelessBaseMember = `    /// <summary>The shared stateless native bridge configuration.</summary>\n    protected static Configuration Configuration => ClientSessions.StatelessConfiguration;\n\n    /// <summary>The generated \`${tag}\` API client bound to the stateless native bridge.</summary>\n    protected static ${tag}API Api =>\n        new ${tag}API(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);${constantsText ? `\n\n${constantsText}` : ''}`;
     const baseMember = isLayer
       ? `    private readonly ${tag}API api;\n    private readonly int handle;\n\n${baseCtorDoc}    protected ${tag}(${tag}API api, int handle)\n    {\n        this.api = api;\n        this.handle = handle;\n    }`
       : isAnimation

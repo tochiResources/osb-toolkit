@@ -47,8 +47,10 @@ from osbtk.client import (
     Optimize,
     Orientation,
     Origin,
+    OsuPlayfield,
     Parsing,
     Procedural,
+    StoryboardField,
     Sample,
     Scene2d,
     Scene3d,
@@ -94,6 +96,8 @@ __all__ = [
     "parse_osb",
     "fft",
     "models",
+    "StoryboardField",
+    "OsuPlayfield",
 ]
 
 
@@ -137,6 +141,8 @@ class _Client:
     timeline = Timeline
     parsing = Parsing
     origin = Origin
+    storyboard_field = StoryboardField
+    osu_playfield = OsuPlayfield
     object2d = Object2d
     object3d = Object3d
     subdivision = Subdivision

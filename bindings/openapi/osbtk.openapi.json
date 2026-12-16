@@ -21705,6 +21705,226 @@
         "summary": "Resolve a 3D anchor point relative to an image size and origin."
       }
     },
+    "/bridge/OsuPlayfield.getCentre": {
+      "post": {
+        "description": "Return the storyboard centre (320, 240).",
+        "operationId": "OsuPlayfield.getCentre",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2"
+                }
+              }
+            },
+            "description": "The storyboard centre (320, 240)"
+          }
+        },
+        "tags": [
+          "OsuPlayfield"
+        ],
+        "summary": "Return the storyboard centre (320, 240)."
+      }
+    },
+    "/bridge/OsuPlayfield.getHitobjectStackingOffset": {
+      "post": {
+        "description": "Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).",
+        "operationId": "OsuPlayfield.getHitobjectStackingOffset",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The base hit-object stacking offset (6.4)"
+          }
+        },
+        "tags": [
+          "OsuPlayfield"
+        ],
+        "summary": "Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size)."
+      }
+    },
+    "/bridge/OsuPlayfield.getObjectRadius": {
+      "post": {
+        "description": "Return the base osu! hit-object radius before circle-size scaling (64).",
+        "operationId": "OsuPlayfield.getObjectRadius",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ScalarResult"
+                }
+              }
+            },
+            "description": "The base hit-object radius (64)"
+          }
+        },
+        "tags": [
+          "OsuPlayfield"
+        ],
+        "summary": "Return the base osu! hit-object radius before circle-size scaling (64)."
+      }
+    },
+    "/bridge/OsuPlayfield.getPlayfieldCentre": {
+      "post": {
+        "description": "Return the osu! playfield (editor grid) centre in playfield coordinates (256, 192).",
+        "operationId": "OsuPlayfield.getPlayfieldCentre",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2"
+                }
+              }
+            },
+            "description": "The osu! playfield centre in playfield coordinates (256, 192)"
+          }
+        },
+        "tags": [
+          "OsuPlayfield"
+        ],
+        "summary": "Return the osu! playfield (editor grid) centre in playfield coordinates (256, 192)."
+      }
+    },
+    "/bridge/OsuPlayfield.getSize": {
+      "post": {
+        "description": "Return the osu! playfield (editor grid) size in osu! pixels (512x384).",
+        "operationId": "OsuPlayfield.getSize",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2"
+                }
+              }
+            },
+            "description": "The osu! playfield size (512x384)"
+          }
+        },
+        "tags": [
+          "OsuPlayfield"
+        ],
+        "summary": "Return the osu! playfield (editor grid) size in osu! pixels (512x384)."
+      }
+    },
+    "/bridge/OsuPlayfield.getStoryboardBounds": {
+      "post": {
+        "description": "Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 480).",
+        "operationId": "OsuPlayfield.getStoryboardBounds",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Box2"
+                }
+              }
+            },
+            "description": "The compact storyboard bounds"
+          }
+        },
+        "tags": [
+          "OsuPlayfield"
+        ],
+        "summary": "Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 480)."
+      }
+    },
+    "/bridge/OsuPlayfield.getStoryboardOffset": {
+      "post": {
+        "description": "Return the offset added to playfield coordinates to produce storyboard coordinates: (64, 56).",
+        "operationId": "OsuPlayfield.getStoryboardOffset",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2"
+                }
+              }
+            },
+            "description": "The playfield-to-storyboard offset (64, 56)"
+          }
+        },
+        "tags": [
+          "OsuPlayfield"
+        ],
+        "summary": "Return the offset added to playfield coordinates to produce storyboard coordinates: (64, 56)."
+      }
+    },
+    "/bridge/OsuPlayfield.getStoryboardSize": {
+      "post": {
+        "description": "Return the compact storyboard canvas size used for playfield conversion (640x480).",
+        "operationId": "OsuPlayfield.getStoryboardSize",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2"
+                }
+              }
+            },
+            "description": "The compact storyboard size (640x480)"
+          }
+        },
+        "tags": [
+          "OsuPlayfield"
+        ],
+        "summary": "Return the compact storyboard canvas size used for playfield conversion (640x480)."
+      }
+    },
+    "/bridge/OsuPlayfield.getStoryboardWidescreenBounds": {
+      "post": {
+        "description": "Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to (747, 480).",
+        "operationId": "OsuPlayfield.getStoryboardWidescreenBounds",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Box2"
+                }
+              }
+            },
+            "description": "The widescreen storyboard bounds"
+          }
+        },
+        "tags": [
+          "OsuPlayfield"
+        ],
+        "summary": "Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to (747, 480)."
+      }
+    },
+    "/bridge/OsuPlayfield.getStoryboardWidescreenSize": {
+      "post": {
+        "description": "Return the widescreen storyboard canvas size (854x480).",
+        "operationId": "OsuPlayfield.getStoryboardWidescreenSize",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2"
+                }
+              }
+            },
+            "description": "The widescreen storyboard size (854x480)"
+          }
+        },
+        "tags": [
+          "OsuPlayfield"
+        ],
+        "summary": "Return the widescreen storyboard canvas size (854x480)."
+      }
+    },
     "/bridge/Parsing.exportOsu": {
       "post": {
         "description": "Serialize a beatmap model back to .osu text.",
@@ -22535,6 +22755,94 @@
           "Scene3d"
         ],
         "summary": "Return the 3D scene's node and timeline keyframed time span."
+      }
+    },
+    "/bridge/StoryboardField.getBoundsCompact": {
+      "post": {
+        "description": "Return the compact storyboard bounds (0, 0) to (640, 480).",
+        "operationId": "StoryboardField.getBoundsCompact",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Box2"
+                }
+              }
+            },
+            "description": "The compact storyboard bounds"
+          }
+        },
+        "tags": [
+          "StoryboardField"
+        ],
+        "summary": "Return the compact storyboard bounds (0, 0) to (640, 480)."
+      }
+    },
+    "/bridge/StoryboardField.getBoundsWidescreen": {
+      "post": {
+        "description": "Return the widescreen storyboard bounds (-107, 0) to (747, 480).",
+        "operationId": "StoryboardField.getBoundsWidescreen",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Box2"
+                }
+              }
+            },
+            "description": "The widescreen storyboard bounds"
+          }
+        },
+        "tags": [
+          "StoryboardField"
+        ],
+        "summary": "Return the widescreen storyboard bounds (-107, 0) to (747, 480)."
+      }
+    },
+    "/bridge/StoryboardField.getSizeCompact": {
+      "post": {
+        "description": "Return the compact 4:3 storyboard canvas size (640x480).",
+        "operationId": "StoryboardField.getSizeCompact",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2"
+                }
+              }
+            },
+            "description": "The compact storyboard size (640x480)"
+          }
+        },
+        "tags": [
+          "StoryboardField"
+        ],
+        "summary": "Return the compact 4:3 storyboard canvas size (640x480)."
+      }
+    },
+    "/bridge/StoryboardField.getSizeWidescreen": {
+      "post": {
+        "description": "Return the widescreen 16:9 storyboard canvas size (854x480).",
+        "operationId": "StoryboardField.getSizeWidescreen",
+        "responses": {
+          "200": {
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Vector2"
+                }
+              }
+            },
+            "description": "The widescreen storyboard size (854x480)"
+          }
+        },
+        "tags": [
+          "StoryboardField"
+        ],
+        "summary": "Return the widescreen 16:9 storyboard canvas size (854x480)."
       }
     },
     "/bridge/Subdivision.sprite": {
@@ -28309,6 +28617,332 @@
         ],
         "x-osbtk-runtime": true,
         "summary": "Write the sprite as .osb text using optional writer settings."
+      }
+    }
+  },
+  "x-osbtk-constants": {
+    "OsuPlayfield": {
+      "Bottom": {
+        "description": "The compact playfield bottom-centre origin in storyboard pixels (320, 480).",
+        "kind": "vector2",
+        "value": {
+          "x": 320,
+          "y": 480
+        }
+      },
+      "BottomCentre": {
+        "description": "The compact playfield bottom-centre origin in storyboard pixels (320, 480).",
+        "kind": "vector2",
+        "value": {
+          "x": 320,
+          "y": 480
+        }
+      },
+      "BottomCentreWidescreen": {
+        "description": "The widescreen playfield bottom-centre origin in storyboard pixels (320, 480).",
+        "kind": "vector2",
+        "value": {
+          "x": 320,
+          "y": 480
+        }
+      },
+      "BottomLeft": {
+        "description": "The compact playfield bottom-left origin in storyboard pixels (0, 480).",
+        "kind": "vector2",
+        "value": {
+          "x": 0,
+          "y": 480
+        }
+      },
+      "BottomLeftWidescreen": {
+        "description": "The widescreen playfield bottom-left origin in storyboard pixels (-107, 480).",
+        "kind": "vector2",
+        "value": {
+          "x": -107,
+          "y": 480
+        }
+      },
+      "BottomRight": {
+        "description": "The compact playfield bottom-right origin in storyboard pixels (640, 480).",
+        "kind": "vector2",
+        "value": {
+          "x": 640,
+          "y": 480
+        }
+      },
+      "BottomRightWidescreen": {
+        "description": "The widescreen playfield bottom-right origin in storyboard pixels (747, 480).",
+        "kind": "vector2",
+        "value": {
+          "x": 747,
+          "y": 480
+        }
+      },
+      "BottomWidescreen": {
+        "description": "The widescreen playfield bottom-centre origin in storyboard pixels (320, 480).",
+        "kind": "vector2",
+        "value": {
+          "x": 320,
+          "y": 480
+        }
+      },
+      "Centre": {
+        "description": "The storyboard centre origin (320, 240).",
+        "kind": "vector2",
+        "value": {
+          "x": 320,
+          "y": 240
+        }
+      },
+      "CentreLeft": {
+        "description": "The compact playfield centre-left origin in storyboard pixels (0, 240).",
+        "kind": "vector2",
+        "value": {
+          "x": 0,
+          "y": 240
+        }
+      },
+      "CentreLeftWidescreen": {
+        "description": "The widescreen playfield centre-left origin in storyboard pixels (-107, 240).",
+        "kind": "vector2",
+        "value": {
+          "x": -107,
+          "y": 240
+        }
+      },
+      "CentreRight": {
+        "description": "The compact playfield centre-right origin in storyboard pixels (640, 240).",
+        "kind": "vector2",
+        "value": {
+          "x": 640,
+          "y": 240
+        }
+      },
+      "CentreRightWidescreen": {
+        "description": "The widescreen playfield centre-right origin in storyboard pixels (747, 240).",
+        "kind": "vector2",
+        "value": {
+          "x": 747,
+          "y": 240
+        }
+      },
+      "CentreWidescreen": {
+        "description": "The widescreen storyboard centre origin (320, 240).",
+        "kind": "vector2",
+        "value": {
+          "x": 320,
+          "y": 240
+        }
+      },
+      "Height": {
+        "description": "The osu! playfield height in osu! pixels (384).",
+        "kind": "number",
+        "value": 384
+      },
+      "HitobjectStackingOffset": {
+        "description": "The stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).",
+        "kind": "number",
+        "value": 6.4
+      },
+      "ObjectRadius": {
+        "description": "The base hit-object radius before circle-size scaling (64).",
+        "kind": "number",
+        "value": 64
+      },
+      "PlayfieldCentre": {
+        "description": "The osu! playfield (editor grid) centre in playfield coordinates (256, 192).",
+        "kind": "vector2",
+        "value": {
+          "x": 256,
+          "y": 192
+        }
+      },
+      "Size": {
+        "description": "The osu! playfield (editor grid) size in osu! pixels (512x384).",
+        "kind": "vector2",
+        "value": {
+          "x": 512,
+          "y": 384
+        }
+      },
+      "StoryboardBounds": {
+        "description": "The compact storyboard bounds (0, 0) to (640, 480).",
+        "kind": "box2",
+        "value": {
+          "max": {
+            "x": 640,
+            "y": 480
+          },
+          "min": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "StoryboardOffset": {
+        "description": "The offset added to playfield coordinates to produce storyboard coordinates: (64, 56).",
+        "kind": "vector2",
+        "value": {
+          "x": 64,
+          "y": 56
+        }
+      },
+      "StoryboardSize": {
+        "description": "The compact storyboard canvas size (640x480).",
+        "kind": "vector2",
+        "value": {
+          "x": 640,
+          "y": 480
+        }
+      },
+      "StoryboardWidescreenBounds": {
+        "description": "The widescreen storyboard bounds (-107, 0) to (747, 480).",
+        "kind": "box2",
+        "value": {
+          "max": {
+            "x": 747,
+            "y": 480
+          },
+          "min": {
+            "x": -107,
+            "y": 0
+          }
+        }
+      },
+      "StoryboardWidescreenSize": {
+        "description": "The widescreen storyboard canvas size (854x480).",
+        "kind": "vector2",
+        "value": {
+          "x": 854,
+          "y": 480
+        }
+      },
+      "TopCentre": {
+        "description": "The compact playfield top-centre origin in storyboard pixels (320, 0).",
+        "kind": "vector2",
+        "value": {
+          "x": 320,
+          "y": 0
+        }
+      },
+      "TopCentreWidescreen": {
+        "description": "The widescreen playfield top-centre origin in storyboard pixels (320, 0).",
+        "kind": "vector2",
+        "value": {
+          "x": 320,
+          "y": 0
+        }
+      },
+      "TopLeft": {
+        "description": "The compact playfield top-left origin in storyboard pixels (0, 0).",
+        "kind": "vector2",
+        "value": {
+          "x": 0,
+          "y": 0
+        }
+      },
+      "TopLeftWidescreen": {
+        "description": "The widescreen playfield top-left origin in storyboard pixels (-107, 0).",
+        "kind": "vector2",
+        "value": {
+          "x": -107,
+          "y": 0
+        }
+      },
+      "TopRight": {
+        "description": "The compact playfield top-right origin in storyboard pixels (640, 0).",
+        "kind": "vector2",
+        "value": {
+          "x": 640,
+          "y": 0
+        }
+      },
+      "TopRightWidescreen": {
+        "description": "The widescreen playfield top-right origin in storyboard pixels (747, 0).",
+        "kind": "vector2",
+        "value": {
+          "x": 747,
+          "y": 0
+        }
+      },
+      "Width": {
+        "description": "The osu! playfield width in osu! pixels (512).",
+        "kind": "number",
+        "value": 512
+      }
+    },
+    "StoryboardField": {
+      "BoundsCompact": {
+        "description": "The compact storyboard bounds (0, 0) to (640, 480).",
+        "kind": "box2",
+        "value": {
+          "max": {
+            "x": 640,
+            "y": 480
+          },
+          "min": {
+            "x": 0,
+            "y": 0
+          }
+        }
+      },
+      "BoundsWidescreen": {
+        "description": "The widescreen storyboard bounds (-107, 0) to (747, 480).",
+        "kind": "box2",
+        "value": {
+          "max": {
+            "x": 747,
+            "y": 480
+          },
+          "min": {
+            "x": -107,
+            "y": 0
+          }
+        }
+      },
+      "Centre": {
+        "description": "The storyboard canvas centre (320, 240).",
+        "kind": "vector2",
+        "value": {
+          "x": 320,
+          "y": 240
+        }
+      },
+      "Height": {
+        "description": "The storyboard height in pixels (480) for both aspect ratios.",
+        "kind": "number",
+        "value": 480
+      },
+      "OffsetWidescreen": {
+        "description": "The horizontal widescreen margin on each side of the compact canvas (107).",
+        "kind": "number",
+        "value": 107
+      },
+      "SizeCompact": {
+        "description": "The compact 4:3 storyboard canvas size (640x480), the default generator resolution.",
+        "kind": "vector2",
+        "value": {
+          "x": 640,
+          "y": 480
+        }
+      },
+      "SizeWidescreen": {
+        "description": "The widescreen 16:9 storyboard canvas size (854x480).",
+        "kind": "vector2",
+        "value": {
+          "x": 854,
+          "y": 480
+        }
+      },
+      "WidthCompact": {
+        "description": "The compact 4:3 storyboard width in pixels (640).",
+        "kind": "number",
+        "value": 640
+      },
+      "WidthWidescreen": {
+        "description": "The widescreen 16:9 storyboard width in pixels (854).",
+        "kind": "number",
+        "value": 854
       }
     }
   }

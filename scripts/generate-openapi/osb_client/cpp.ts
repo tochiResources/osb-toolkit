@@ -11,8 +11,9 @@ import {
   readContract,
   refName,
   snake,
+  tagConstants,
 } from './shared';
-import type { Contract, Operation, OptionModel, OptionProperty } from './shared';
+import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from './shared';
 
 /** The stateless tags that get an osb_client C++ client. */
 const cppOsbClientTags = [
@@ -26,6 +27,8 @@ const cppOsbClientTags = [
   'Command',
   'Origin',
   'Easing',
+  'StoryboardField',
+  'OsuPlayfield',
   'Beatmap',
   'Camera2d',
   'Camera3d',
@@ -1739,6 +1742,36 @@ function isCppGeneratorLookup(tag: string, op: Operation): boolean {
   return tag === 'Generator' && cppGeneratorLookupNames.has(op.name);
 }
 
+function cppConstantValue(constant: TagConstant): { type: string; value: string } {
+  if (constant.kind === 'vector2') {
+    return {
+      type: 'sdk::Vector2',
+      value: `sdk::Vector2{${constant.value.x}, ${constant.value.y}}`,
+    };
+  }
+  if (constant.kind === 'box2') {
+    const min = constant.value.min;
+    const max = constant.value.max;
+    return {
+      type: 'sdk::Box2',
+      value: `sdk::Box2{sdk::Vector2{${min.x}, ${min.y}}, sdk::Vector2{${max.x}, ${max.y}}}`,
+    };
+  }
+  return { type: 'double', value: String(constant.value) };
+}
+
+function cppConstants(constants: TagConstant[]): string {
+  return constants
+    .map(constant => {
+      const { type, value } = cppConstantValue(constant);
+      const description =
+        constant.description ?? `The ${constant.name} osu! storyboard convention value.`;
+      const storage = type === 'double' ? 'static constexpr' : 'static inline const';
+      return `    /// ${oneLine(description)}\n    ${storage} ${type} ${constant.name} = ${value};`;
+    })
+    .join('\n\n');
+}
+
 function emitBaseClass(
   tag: string,
   operations: Operation[],
@@ -1835,10 +1868,11 @@ function emitBaseClass(
           : '';
   if (!runtime) {
     const helper = cppStatelessImpl(tag);
+    const constants = cppConstants(tagConstants(contract, tag));
     return `/// The stateless osb_client \`${tag}\` base client.
 class ${tag}Base {
 public:
-${methods}
+${constants ? `${constants}\n\n` : ''}${methods}
 
 protected:
     /// The shared stateless native bridge configuration.

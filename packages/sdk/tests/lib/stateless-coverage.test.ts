@@ -57,6 +57,8 @@ const coreTags = new Set([
   'Command',
   'Origin',
   'Easing',
+  'StoryboardField',
+  'OsuPlayfield',
 ]);
 const runtimeSectionTags = new Set([
   'Audio',

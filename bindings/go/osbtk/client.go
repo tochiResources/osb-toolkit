@@ -114,6 +114,8 @@ type ClientAPI struct {
 
 	OriginAPI *OriginService
 
+	OsuPlayfieldAPI *OsuPlayfieldService
+
 	ParsingAPI *ParsingService
 
 	ProceduralAPI *ProceduralService
@@ -125,6 +127,8 @@ type ClientAPI struct {
 	Scene3dAPI *Scene3dService
 
 	SpriteAPI *SpriteService
+
+	StoryboardFieldAPI *StoryboardFieldService
 
 	SubdivisionAPI *SubdivisionService
 
@@ -190,12 +194,14 @@ func NewClientAPI(cfg *Configuration) *ClientAPI {
 	c.OptimizeAPI = (*OptimizeService)(&c.common)
 	c.OrientationAPI = (*OrientationService)(&c.common)
 	c.OriginAPI = (*OriginService)(&c.common)
+	c.OsuPlayfieldAPI = (*OsuPlayfieldService)(&c.common)
 	c.ParsingAPI = (*ParsingService)(&c.common)
 	c.ProceduralAPI = (*ProceduralService)(&c.common)
 	c.SampleAPI = (*SampleService)(&c.common)
 	c.Scene2dAPI = (*Scene2dService)(&c.common)
 	c.Scene3dAPI = (*Scene3dService)(&c.common)
 	c.SpriteAPI = (*SpriteService)(&c.common)
+	c.StoryboardFieldAPI = (*StoryboardFieldService)(&c.common)
 	c.SubdivisionAPI = (*SubdivisionService)(&c.common)
 	c.TextAPI = (*TextService)(&c.common)
 	c.TimelineAPI = (*TimelineService)(&c.common)

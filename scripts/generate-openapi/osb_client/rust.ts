@@ -9,8 +9,9 @@ import {
   readContract,
   refName,
   snake,
+  tagConstants,
 } from './shared';
-import type { Contract, Operation, OptionModel, OptionProperty } from './shared';
+import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from './shared';
 
 /** The handle-bound runtime tags; their clients borrow a `Runtime`. */
 const rustRuntimeTags = ['Generator', 'Layer', 'Group', 'Sprite', 'Animation', 'Sample'] as const;
@@ -900,6 +901,40 @@ impl crate::Disposable for ${tag}<'_> {
 }`;
 }
 
+function rustNumber(value: number): string {
+  return Number.isInteger(value) ? `${value}.0` : String(value);
+}
+
+function rustConstantValue(constant: TagConstant): { type: string; value: string } {
+  if (constant.kind === 'vector2') {
+    return {
+      type: 'models::Vector2',
+      value: `models::Vector2 { x: ${rustNumber(constant.value.x)}, y: ${rustNumber(constant.value.y)} }`,
+    };
+  }
+  if (constant.kind === 'box2') {
+    const min = constant.value.min;
+    const max = constant.value.max;
+    return {
+      type: 'models::Box2',
+      value: `models::Box2 {\n        max: models::Vector2 { x: ${rustNumber(max.x)}, y: ${rustNumber(max.y)} },\n        min: models::Vector2 { x: ${rustNumber(min.x)}, y: ${rustNumber(min.y)} },\n    }`,
+    };
+  }
+  return { type: 'f64', value: rustNumber(constant.value) };
+}
+
+function rustConstants(constants: TagConstant[]): string {
+  return constants
+    .map(constant => {
+      const { type, value } = rustConstantValue(constant);
+      const description =
+        constant.description ?? `The ${constant.name} osu! storyboard convention value.`;
+      const identifier = snake(constant.name).toUpperCase();
+      return `    /// ${description}\n    pub const ${identifier}: ${type} = ${value};`;
+    })
+    .join('\n\n');
+}
+
 /** Writes the generated osb_client Rust clients and `<X>Options` types. */
 export function emitRustOsbClient(): void {
   const contract = readContract();
@@ -1002,7 +1037,8 @@ export function emitRustOsbClient(): void {
       const methods = (contract.operations.get(tag) ?? [])
         .map(op => rustMethod(tag, op, optionFor(contract, op)))
         .join('\n\n');
-      return `/// The stateless osb_client \`${tag}\` client. Call its associated functions directly; it has no instance state and does not need disposal.\npub struct ${tag};\n\nimpl ${tag} {\n${methods}\n}`;
+      const constants = rustConstants(tagConstants(contract, tag));
+      return `/// The stateless osb_client \`${tag}\` client. Call its associated functions directly; it has no instance state and does not need disposal.\npub struct ${tag};\n\nimpl ${tag} {\n${constants ? `${constants}\n\n` : ''}${methods}\n}`;
     })
     .join('\n\n');
 

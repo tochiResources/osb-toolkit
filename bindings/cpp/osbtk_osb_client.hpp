@@ -10544,6 +10544,184 @@ protected:
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
 
+/// The stateless osb_client `StoryboardField` base client.
+class StoryboardFieldBase {
+public:
+    /// The compact storyboard bounds (0, 0) to (640, 480).
+    static inline const sdk::Box2 BoundsCompact = sdk::Box2{sdk::Vector2{0, 0}, sdk::Vector2{640, 480}};
+
+    /// The widescreen storyboard bounds (-107, 0) to (747, 480).
+    static inline const sdk::Box2 BoundsWidescreen = sdk::Box2{sdk::Vector2{-107, 0}, sdk::Vector2{747, 480}};
+
+    /// The storyboard canvas centre (320, 240).
+    static inline const sdk::Vector2 Centre = sdk::Vector2{320, 240};
+
+    /// The storyboard height in pixels (480) for both aspect ratios.
+    static constexpr double Height = 480;
+
+    /// The horizontal widescreen margin on each side of the compact canvas (107).
+    static constexpr double OffsetWidescreen = 107;
+
+    /// The compact 4:3 storyboard canvas size (640x480), the default generator resolution.
+    static inline const sdk::Vector2 SizeCompact = sdk::Vector2{640, 480};
+
+    /// The widescreen 16:9 storyboard canvas size (854x480).
+    static inline const sdk::Vector2 SizeWidescreen = sdk::Vector2{854, 480};
+
+    /// The compact 4:3 storyboard width in pixels (640).
+    static constexpr double WidthCompact = 640;
+
+    /// The widescreen 16:9 storyboard width in pixels (854).
+    static constexpr double WidthWidescreen = 854;
+
+    /// Return the compact storyboard bounds (0, 0) to (640, 480).
+    static sdk::Box2 get_bounds_compact();
+
+    /// Return the widescreen storyboard bounds (-107, 0) to (747, 480).
+    static sdk::Box2 get_bounds_widescreen();
+
+    /// Return the compact 4:3 storyboard canvas size (640x480).
+    static sdk::Vector2 get_size_compact();
+
+    /// Return the widescreen 16:9 storyboard canvas size (854x480).
+    static sdk::Vector2 get_size_widescreen();
+
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+
+/// The stateless osb_client `OsuPlayfield` base client.
+class OsuPlayfieldBase {
+public:
+    /// The compact playfield bottom-centre origin in storyboard pixels (320, 480).
+    static inline const sdk::Vector2 Bottom = sdk::Vector2{320, 480};
+
+    /// The compact playfield bottom-centre origin in storyboard pixels (320, 480).
+    static inline const sdk::Vector2 BottomCentre = sdk::Vector2{320, 480};
+
+    /// The widescreen playfield bottom-centre origin in storyboard pixels (320, 480).
+    static inline const sdk::Vector2 BottomCentreWidescreen = sdk::Vector2{320, 480};
+
+    /// The compact playfield bottom-left origin in storyboard pixels (0, 480).
+    static inline const sdk::Vector2 BottomLeft = sdk::Vector2{0, 480};
+
+    /// The widescreen playfield bottom-left origin in storyboard pixels (-107, 480).
+    static inline const sdk::Vector2 BottomLeftWidescreen = sdk::Vector2{-107, 480};
+
+    /// The compact playfield bottom-right origin in storyboard pixels (640, 480).
+    static inline const sdk::Vector2 BottomRight = sdk::Vector2{640, 480};
+
+    /// The widescreen playfield bottom-right origin in storyboard pixels (747, 480).
+    static inline const sdk::Vector2 BottomRightWidescreen = sdk::Vector2{747, 480};
+
+    /// The widescreen playfield bottom-centre origin in storyboard pixels (320, 480).
+    static inline const sdk::Vector2 BottomWidescreen = sdk::Vector2{320, 480};
+
+    /// The storyboard centre origin (320, 240).
+    static inline const sdk::Vector2 Centre = sdk::Vector2{320, 240};
+
+    /// The compact playfield centre-left origin in storyboard pixels (0, 240).
+    static inline const sdk::Vector2 CentreLeft = sdk::Vector2{0, 240};
+
+    /// The widescreen playfield centre-left origin in storyboard pixels (-107, 240).
+    static inline const sdk::Vector2 CentreLeftWidescreen = sdk::Vector2{-107, 240};
+
+    /// The compact playfield centre-right origin in storyboard pixels (640, 240).
+    static inline const sdk::Vector2 CentreRight = sdk::Vector2{640, 240};
+
+    /// The widescreen playfield centre-right origin in storyboard pixels (747, 240).
+    static inline const sdk::Vector2 CentreRightWidescreen = sdk::Vector2{747, 240};
+
+    /// The widescreen storyboard centre origin (320, 240).
+    static inline const sdk::Vector2 CentreWidescreen = sdk::Vector2{320, 240};
+
+    /// The osu! playfield height in osu! pixels (384).
+    static constexpr double Height = 384;
+
+    /// The stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).
+    static constexpr double HitobjectStackingOffset = 6.4;
+
+    /// The base hit-object radius before circle-size scaling (64).
+    static constexpr double ObjectRadius = 64;
+
+    /// The osu! playfield (editor grid) centre in playfield coordinates (256, 192).
+    static inline const sdk::Vector2 PlayfieldCentre = sdk::Vector2{256, 192};
+
+    /// The osu! playfield (editor grid) size in osu! pixels (512x384).
+    static inline const sdk::Vector2 Size = sdk::Vector2{512, 384};
+
+    /// The compact storyboard bounds (0, 0) to (640, 480).
+    static inline const sdk::Box2 StoryboardBounds = sdk::Box2{sdk::Vector2{0, 0}, sdk::Vector2{640, 480}};
+
+    /// The offset added to playfield coordinates to produce storyboard coordinates: (64, 56).
+    static inline const sdk::Vector2 StoryboardOffset = sdk::Vector2{64, 56};
+
+    /// The compact storyboard canvas size (640x480).
+    static inline const sdk::Vector2 StoryboardSize = sdk::Vector2{640, 480};
+
+    /// The widescreen storyboard bounds (-107, 0) to (747, 480).
+    static inline const sdk::Box2 StoryboardWidescreenBounds = sdk::Box2{sdk::Vector2{-107, 0}, sdk::Vector2{747, 480}};
+
+    /// The widescreen storyboard canvas size (854x480).
+    static inline const sdk::Vector2 StoryboardWidescreenSize = sdk::Vector2{854, 480};
+
+    /// The compact playfield top-centre origin in storyboard pixels (320, 0).
+    static inline const sdk::Vector2 TopCentre = sdk::Vector2{320, 0};
+
+    /// The widescreen playfield top-centre origin in storyboard pixels (320, 0).
+    static inline const sdk::Vector2 TopCentreWidescreen = sdk::Vector2{320, 0};
+
+    /// The compact playfield top-left origin in storyboard pixels (0, 0).
+    static inline const sdk::Vector2 TopLeft = sdk::Vector2{0, 0};
+
+    /// The widescreen playfield top-left origin in storyboard pixels (-107, 0).
+    static inline const sdk::Vector2 TopLeftWidescreen = sdk::Vector2{-107, 0};
+
+    /// The compact playfield top-right origin in storyboard pixels (640, 0).
+    static inline const sdk::Vector2 TopRight = sdk::Vector2{640, 0};
+
+    /// The widescreen playfield top-right origin in storyboard pixels (747, 0).
+    static inline const sdk::Vector2 TopRightWidescreen = sdk::Vector2{747, 0};
+
+    /// The osu! playfield width in osu! pixels (512).
+    static constexpr double Width = 512;
+
+    /// Return the storyboard centre (320, 240).
+    static sdk::Vector2 get_centre();
+
+    /// Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).
+    static double get_hitobject_stacking_offset();
+
+    /// Return the base osu! hit-object radius before circle-size scaling (64).
+    static double get_object_radius();
+
+    /// Return the osu! playfield (editor grid) centre in playfield coordinates (256, 192).
+    static sdk::Vector2 get_playfield_centre();
+
+    /// Return the osu! playfield (editor grid) size in osu! pixels (512x384).
+    static sdk::Vector2 get_size();
+
+    /// Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 480).
+    static sdk::Box2 get_storyboard_bounds();
+
+    /// Return the offset added to playfield coordinates to produce storyboard coordinates: (64, 56).
+    static sdk::Vector2 get_storyboard_offset();
+
+    /// Return the compact storyboard canvas size used for playfield conversion (640x480).
+    static sdk::Vector2 get_storyboard_size();
+
+    /// Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to (747, 480).
+    static sdk::Box2 get_storyboard_widescreen_bounds();
+
+    /// Return the widescreen storyboard canvas size (854x480).
+    static sdk::Vector2 get_storyboard_widescreen_size();
+
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+
 /// The stateless osb_client `Beatmap` base client.
 class BeatmapBase {
 public:
@@ -13218,6 +13396,28 @@ protected:
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
 inline Easing::~Easing() = default;
+
+/// The abstract stateless osb_client `StoryboardField` client. Call its static methods directly; it cannot be initialized explicitly.
+class StoryboardField : public detail::StoryboardFieldBase {
+public:
+    /// Pure virtual destructor so the stateless client cannot be instantiated.
+    virtual ~StoryboardField() = 0;
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline StoryboardField::~StoryboardField() = default;
+
+/// The abstract stateless osb_client `OsuPlayfield` client. Call its static methods directly; it cannot be initialized explicitly.
+class OsuPlayfield : public detail::OsuPlayfieldBase {
+public:
+    /// Pure virtual destructor so the stateless client cannot be instantiated.
+    virtual ~OsuPlayfield() = 0;
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline OsuPlayfield::~OsuPlayfield() = default;
 
 /// The abstract stateless osb_client `Beatmap` client. Call its static methods directly; it cannot be initialized explicitly.
 class Beatmap : public detail::BeatmapBase {
@@ -16982,6 +17182,62 @@ inline double EasingBase::stretch_easing(std::string easing, double from, double
     positional_options.t = t;
     positional_options.to = to;
     return stretch_easing(positional_options);
+}
+
+inline sdk::Box2 StoryboardFieldBase::get_bounds_compact() {
+    return detail::parse_box2(detail::call(configuration(), "StoryboardField.getBoundsCompact", "{}"));
+}
+
+inline sdk::Box2 StoryboardFieldBase::get_bounds_widescreen() {
+    return detail::parse_box2(detail::call(configuration(), "StoryboardField.getBoundsWidescreen", "{}"));
+}
+
+inline sdk::Vector2 StoryboardFieldBase::get_size_compact() {
+    return sdk::parse_vec2(detail::call(configuration(), "StoryboardField.getSizeCompact", "{}"));
+}
+
+inline sdk::Vector2 StoryboardFieldBase::get_size_widescreen() {
+    return sdk::parse_vec2(detail::call(configuration(), "StoryboardField.getSizeWidescreen", "{}"));
+}
+
+inline sdk::Vector2 OsuPlayfieldBase::get_centre() {
+    return sdk::parse_vec2(detail::call(configuration(), "OsuPlayfield.getCentre", "{}"));
+}
+
+inline double OsuPlayfieldBase::get_hitobject_stacking_offset() {
+    return detail::call(configuration(), "OsuPlayfield.getHitobjectStackingOffset", "{}").at("value").number();
+}
+
+inline double OsuPlayfieldBase::get_object_radius() {
+    return detail::call(configuration(), "OsuPlayfield.getObjectRadius", "{}").at("value").number();
+}
+
+inline sdk::Vector2 OsuPlayfieldBase::get_playfield_centre() {
+    return sdk::parse_vec2(detail::call(configuration(), "OsuPlayfield.getPlayfieldCentre", "{}"));
+}
+
+inline sdk::Vector2 OsuPlayfieldBase::get_size() {
+    return sdk::parse_vec2(detail::call(configuration(), "OsuPlayfield.getSize", "{}"));
+}
+
+inline sdk::Box2 OsuPlayfieldBase::get_storyboard_bounds() {
+    return detail::parse_box2(detail::call(configuration(), "OsuPlayfield.getStoryboardBounds", "{}"));
+}
+
+inline sdk::Vector2 OsuPlayfieldBase::get_storyboard_offset() {
+    return sdk::parse_vec2(detail::call(configuration(), "OsuPlayfield.getStoryboardOffset", "{}"));
+}
+
+inline sdk::Vector2 OsuPlayfieldBase::get_storyboard_size() {
+    return sdk::parse_vec2(detail::call(configuration(), "OsuPlayfield.getStoryboardSize", "{}"));
+}
+
+inline sdk::Box2 OsuPlayfieldBase::get_storyboard_widescreen_bounds() {
+    return detail::parse_box2(detail::call(configuration(), "OsuPlayfield.getStoryboardWidescreenBounds", "{}"));
+}
+
+inline sdk::Vector2 OsuPlayfieldBase::get_storyboard_widescreen_size() {
+    return sdk::parse_vec2(detail::call(configuration(), "OsuPlayfield.getStoryboardWidescreenSize", "{}"));
 }
 
 inline double BeatmapBase::beat_duration_at(const BeatmapTimeOptions& options) {

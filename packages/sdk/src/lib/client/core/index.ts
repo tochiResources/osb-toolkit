@@ -5,5 +5,7 @@ export { Curve } from './Curve';
 export { Easing } from './Easing';
 export { Keyframe } from './Keyframe';
 export { Origin } from './Origin';
+export { OsuPlayfield } from './OsuPlayfield';
 export { Parsing } from './Parsing';
+export { StoryboardField } from './StoryboardField';
 export { Timeline } from './Timeline';

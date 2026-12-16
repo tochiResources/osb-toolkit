@@ -9,6 +9,7 @@ import {
   orderedProperties,
   readContract,
   sectionOf,
+  tagConstants,
 } from './shared';
 import { tsPropertyType, tsResultType } from './typescript';
 
@@ -335,6 +336,23 @@ export function emitOsbClientDocs(): void {
             '',
           ]
         : [];
+    const constants = tagConstants(contract, tag);
+    const constantType = (kind: string) =>
+      kind === 'vector2' ? '`Vector2`' : kind === 'box2' ? '`Box2`' : '`number`';
+    const constantSection = constants.length
+      ? [
+          '## Constants',
+          '',
+          '| Constant | Type | Value | Description |',
+          '| --- | --- | --- | --- |',
+          ...constants.map(constant => {
+            const description = (constant.description ?? '').replaceAll('|', '\\|');
+            const value = JSON.stringify(constant.value).replaceAll('|', '\\|');
+            return `| \`${constant.name}\` | ${constantType(constant.kind)} | \`${value}\` | ${description} |`;
+          }),
+          '',
+        ]
+      : [];
     const lines = [
       `# ${name}`,
       '',
@@ -355,6 +373,7 @@ export function emitOsbClientDocs(): void {
       'unwrapped into ordinary values.',
       '',
       ...generatorConstruction,
+      ...constantSection,
       '## Methods',
       '',
     ];

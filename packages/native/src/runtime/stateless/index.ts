@@ -28,10 +28,12 @@ import { Object3d } from './Object3d.js';
 import { Optimize } from './Optimize.js';
 import { Orientation } from './Orientation.js';
 import { Origin } from './Origin.js';
+import { OsuPlayfield } from './OsuPlayfield.js';
 import { Parsing } from './Parsing.js';
 import { Procedural } from './Procedural.js';
 import { Scene2d } from './Scene2d.js';
 import { Scene3d } from './Scene3d.js';
+import { StoryboardField } from './StoryboardField.js';
 import { Subdivision } from './Subdivision.js';
 import { Text } from './Text.js';
 import { Timeline } from './Timeline.js';
@@ -70,10 +72,12 @@ export {
   Optimize,
   Orientation,
   Origin,
+  OsuPlayfield,
   Parsing,
   Procedural,
   Scene2d,
   Scene3d,
+  StoryboardField,
   Subdivision,
   Text,
   Timeline,
@@ -116,10 +120,12 @@ export class Stateless {
   static readonly Optimize = Optimize;
   static readonly Orientation = Orientation;
   static readonly Origin = Origin;
+  static readonly OsuPlayfield = OsuPlayfield;
   static readonly Parsing = Parsing;
   static readonly Procedural = Procedural;
   static readonly Scene2d = Scene2d;
   static readonly Scene3d = Scene3d;
+  static readonly StoryboardField = StoryboardField;
   static readonly Subdivision = Subdivision;
   static readonly Text = Text;
   static readonly Timeline = Timeline;

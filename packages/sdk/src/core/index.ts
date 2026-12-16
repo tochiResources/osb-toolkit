@@ -6,7 +6,9 @@ import {
   Easing,
   Keyframe,
   Origin,
+  OsuPlayfield,
   Parsing,
+  StoryboardField,
   Timeline,
 } from '../lib/client';
 
@@ -14,7 +16,7 @@ import {
 // the stateless parsers/converters and the pure helper class namespaces. It
 // mirrors the runtime `client` entry and stays disjoint from the runtime by
 // construction (no handles, no storyboard state).
-export { Core, Curve, Parsing };
+export { Core, Curve, Parsing, StoryboardField, OsuPlayfield };
 export * from '../lib/client/options';
 export * from '../lib/models';
 export type { FetchAPI } from '../lib/runtime';
@@ -26,3 +28,5 @@ export const CoreColor = Color;
 export const CoreCommand = Command;
 export const CoreOrigin = Origin;
 export const CoreEasing = Easing;
+export const CoreStoryboardField = StoryboardField;
+export const CoreOsuPlayfield = OsuPlayfield;

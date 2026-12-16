@@ -34,12 +34,14 @@ from osbtk.api.object3d_api import Object3dAPI
 from osbtk.api.optimize_api import OptimizeAPI
 from osbtk.api.orientation_api import OrientationAPI
 from osbtk.api.origin_api import OriginAPI
+from osbtk.api.osu_playfield_api import OsuPlayfieldAPI
 from osbtk.api.parsing_api import ParsingAPI
 from osbtk.api.procedural_api import ProceduralAPI
 from osbtk.api.sample_api import SampleAPI
 from osbtk.api.scene2d_api import Scene2dAPI
 from osbtk.api.scene3d_api import Scene3dAPI
 from osbtk.api.sprite_api import SpriteAPI
+from osbtk.api.storyboard_field_api import StoryboardFieldAPI
 from osbtk.api.subdivision_api import SubdivisionAPI
 from osbtk.api.text_api import TextAPI
 from osbtk.api.timeline_api import TimelineAPI

@@ -32,10 +32,18 @@ export interface OptionModel {
   properties: OptionProperty[];
 }
 
+export interface TagConstant {
+  name: string;
+  kind: 'vector2' | 'box2' | 'number';
+  value: any;
+  description?: string;
+}
+
 export interface Contract {
   operations: Map<string, Operation[]>;
   options: Map<string, OptionModel>;
   schemas: Record<string, any>;
+  constants: Map<string, TagConstant[]>;
 }
 
 const core = new Set([
@@ -48,6 +56,8 @@ const core = new Set([
   'Command',
   'Origin',
   'Easing',
+  'StoryboardField',
+  'OsuPlayfield',
 ]);
 const runtime = new Set([
   'Audio',
@@ -223,7 +233,24 @@ export function readContract(): Contract {
       properties,
     });
   }
-  return { operations: readOperations(spec), options, schemas: spec.components.schemas };
+  const constants = new Map<string, TagConstant[]>();
+  for (const [tag, entries] of Object.entries<any>(spec['x-osbtk-constants'] ?? {})) {
+    constants.set(
+      tag,
+      Object.entries<any>(entries ?? {}).map(([name, entry]) => ({
+        name,
+        kind: entry.kind,
+        value: entry.value,
+        description: entry.description,
+      }))
+    );
+  }
+  return { operations: readOperations(spec), options, schemas: spec.components.schemas, constants };
+}
+
+/** The published static constants for a contract tag. */
+export function tagConstants(contract: Contract, tag: string): TagConstant[] {
+  return contract.constants.get(tag) ?? [];
 }
 
 export function snake(name: string): string {

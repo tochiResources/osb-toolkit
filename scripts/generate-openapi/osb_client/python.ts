@@ -17,8 +17,9 @@ import {
   runtimeTags,
   sectionOf,
   snake,
+  tagConstants,
 } from './shared';
-import type { Contract, Operation, OptionModel } from './shared';
+import type { Contract, Operation, OptionModel, TagConstant } from './shared';
 
 /** The generated `api/<module>.py` module name for a tag. */
 function pythonApiModule(tag: string): string {
@@ -248,6 +249,30 @@ def normalize_command_easing(easing: Any, cubic_bezier: Any = None) -> tuple[Any
       ''
     )}\n\n${classes}\n\n${customClasses}\n\n\n${mapping}def to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert an osb_client options dataclass to request model keyword arguments."""\n    return {${keyExpression}: value for key, value in asdict(options).items() if value is not None}\n${normalizeHelpers}`;
   writeFileSync(join(dir, 'options.py'), text, 'utf8');
+}
+
+function pythonConstantValue(constant: TagConstant): string {
+  if (constant.kind === 'vector2') {
+    return `Vector2(x=${constant.value.x}, y=${constant.value.y})`;
+  }
+  if (constant.kind === 'box2') {
+    const min = constant.value.min;
+    const max = constant.value.max;
+    return `Box2(max=Vector2(x=${max.x}, y=${max.y}), min=Vector2(x=${min.x}, y=${min.y}))`;
+  }
+  return String(constant.value);
+}
+
+function pythonConstants(constants: TagConstant[]): string {
+  return constants
+    .map(constant => {
+      const type =
+        constant.kind === 'vector2' ? 'Vector2' : constant.kind === 'box2' ? 'Box2' : 'float';
+      const description =
+        constant.description ?? `The ${constant.name} osu! storyboard convention value.`;
+      return `${pythonDoc(description, '    ')}\n    ${constant.name}: ClassVar[${type}] = ${pythonConstantValue(constant)}`;
+    })
+    .join('\n\n');
 }
 
 function pythonResult(
@@ -584,6 +609,10 @@ function emitPython(contract: Contract): void {
         }
       }
     }
+    const constants = tagConstants(contract, tag);
+    if (constants.some(constant => constant.kind === 'vector2')) models.add('Vector2');
+    if (constants.some(constant => constant.kind === 'box2')) models.add('Box2');
+    const constantsText = constants.length > 0 ? pythonConstants(constants) : '';
     const hasCommand = operations.some(op => op.name === 'command');
     const clientType = (name: string) => (name === className ? `${name}Runtime` : name);
     const baseImports = [
@@ -601,7 +630,9 @@ function emitPython(contract: Contract): void {
             `from ...options import ${(hasCommand ? [...optionNames, 'normalize_command_easing'] : [...optionNames]).filter(Boolean).sort().join(', ')}, to_kwargs`,
           ]
         : []),
-      'from typing import Any, Dict, List, Optional',
+      constantsText
+        ? 'from typing import Any, ClassVar, Dict, List, Optional'
+        : 'from typing import Any, Dict, List, Optional',
       ...(hasOverload ? ['from typing import overload'] : []),
       ...(baseClientRefs.size
         ? [
@@ -765,7 +796,7 @@ function emitPython(contract: Contract): void {
     const baseInheritance = isAnimation ? '(Sprite)' : isRuntime ? '(Disposable, ABC)' : '';
     let baseText: string;
     if (!isRuntime) {
-      baseText = `${baseImports.join('\n')}\n\n\nclass ${className}:\n    """The stateless osb_client \`${className}\` base client."""\n\n${baseConstructor}\n\n${baseMethodsText}\n`;
+      baseText = `${baseImports.join('\n')}\n\n\nclass ${className}:\n    """The stateless osb_client \`${className}\` base client."""${constantsText ? `\n\n${constantsText}` : ''}\n\n${baseConstructor}\n\n${baseMethodsText}\n`;
     } else {
       baseText = `${baseImports.join('\n')}\n\n\nclass ${className}${baseInheritance}:\n    """The osb_client \`${className}\` abstract base client."""\n\n${baseConstructor}${propertyAccessors}\n\n    def close(self) -> None:\n        """Releases this client's native bridge, if it owns one."""\n        if self._client_closed:\n            return\n        self._client_closed = True\n        lease = getattr(self, "_client_lease", None)\n        if lease is not None:\n            lease.close()\n\n    def dispose(self) -> None:\n        """Disposes this client. Alias for :meth:\`close\`."""\n        self.close()\n\n    @property\n    def closed(self) -> bool:\n        """Whether this client has been closed."""\n        return self._client_closed\n\n    def __enter__(self) -> "${className}":\n        """Enters the client context."""\n        return self\n\n    def __exit__(self, *_: object) -> None:\n        """Closes the client on context exit."""\n        self.close()\n\n    @abstractmethod\n    def _client_kind(self) -> str:\n        """The concrete superset client kind."""\n${baseHooks.length ? `\n${baseHooks.join('\n\n')}\n` : ''}\n${baseMethodsText}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : tag === 'Group' ? `\n\n${pythonGroupExtras()}` : ''}\n`;
     }

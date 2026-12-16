@@ -10794,6 +10794,186 @@ impl Origin {
     }
 }
 
+/// The stateless osb_client `OsuPlayfield` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct OsuPlayfield;
+
+impl OsuPlayfield {
+    /// The compact playfield bottom-centre origin in storyboard pixels (320, 480).
+    pub const BOTTOM: models::Vector2 = models::Vector2 { x: 320.0, y: 480.0 };
+
+    /// The compact playfield bottom-centre origin in storyboard pixels (320, 480).
+    pub const BOTTOM_CENTRE: models::Vector2 = models::Vector2 { x: 320.0, y: 480.0 };
+
+    /// The widescreen playfield bottom-centre origin in storyboard pixels (320, 480).
+    pub const BOTTOM_CENTRE_WIDESCREEN: models::Vector2 = models::Vector2 { x: 320.0, y: 480.0 };
+
+    /// The compact playfield bottom-left origin in storyboard pixels (0, 480).
+    pub const BOTTOM_LEFT: models::Vector2 = models::Vector2 { x: 0.0, y: 480.0 };
+
+    /// The widescreen playfield bottom-left origin in storyboard pixels (-107, 480).
+    pub const BOTTOM_LEFT_WIDESCREEN: models::Vector2 = models::Vector2 {
+        x: -107.0,
+        y: 480.0,
+    };
+
+    /// The compact playfield bottom-right origin in storyboard pixels (640, 480).
+    pub const BOTTOM_RIGHT: models::Vector2 = models::Vector2 { x: 640.0, y: 480.0 };
+
+    /// The widescreen playfield bottom-right origin in storyboard pixels (747, 480).
+    pub const BOTTOM_RIGHT_WIDESCREEN: models::Vector2 = models::Vector2 { x: 747.0, y: 480.0 };
+
+    /// The widescreen playfield bottom-centre origin in storyboard pixels (320, 480).
+    pub const BOTTOM_WIDESCREEN: models::Vector2 = models::Vector2 { x: 320.0, y: 480.0 };
+
+    /// The storyboard centre origin (320, 240).
+    pub const CENTRE: models::Vector2 = models::Vector2 { x: 320.0, y: 240.0 };
+
+    /// The compact playfield centre-left origin in storyboard pixels (0, 240).
+    pub const CENTRE_LEFT: models::Vector2 = models::Vector2 { x: 0.0, y: 240.0 };
+
+    /// The widescreen playfield centre-left origin in storyboard pixels (-107, 240).
+    pub const CENTRE_LEFT_WIDESCREEN: models::Vector2 = models::Vector2 {
+        x: -107.0,
+        y: 240.0,
+    };
+
+    /// The compact playfield centre-right origin in storyboard pixels (640, 240).
+    pub const CENTRE_RIGHT: models::Vector2 = models::Vector2 { x: 640.0, y: 240.0 };
+
+    /// The widescreen playfield centre-right origin in storyboard pixels (747, 240).
+    pub const CENTRE_RIGHT_WIDESCREEN: models::Vector2 = models::Vector2 { x: 747.0, y: 240.0 };
+
+    /// The widescreen storyboard centre origin (320, 240).
+    pub const CENTRE_WIDESCREEN: models::Vector2 = models::Vector2 { x: 320.0, y: 240.0 };
+
+    /// The osu! playfield height in osu! pixels (384).
+    pub const HEIGHT: f64 = 384.0;
+
+    /// The stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).
+    pub const HITOBJECT_STACKING_OFFSET: f64 = 6.4;
+
+    /// The base hit-object radius before circle-size scaling (64).
+    pub const OBJECT_RADIUS: f64 = 64.0;
+
+    /// The osu! playfield (editor grid) centre in playfield coordinates (256, 192).
+    pub const PLAYFIELD_CENTRE: models::Vector2 = models::Vector2 { x: 256.0, y: 192.0 };
+
+    /// The osu! playfield (editor grid) size in osu! pixels (512x384).
+    pub const SIZE: models::Vector2 = models::Vector2 { x: 512.0, y: 384.0 };
+
+    /// The compact storyboard bounds (0, 0) to (640, 480).
+    pub const STORYBOARD_BOUNDS: models::Box2 = models::Box2 {
+        max: models::Vector2 { x: 640.0, y: 480.0 },
+        min: models::Vector2 { x: 0.0, y: 0.0 },
+    };
+
+    /// The offset added to playfield coordinates to produce storyboard coordinates: (64, 56).
+    pub const STORYBOARD_OFFSET: models::Vector2 = models::Vector2 { x: 64.0, y: 56.0 };
+
+    /// The compact storyboard canvas size (640x480).
+    pub const STORYBOARD_SIZE: models::Vector2 = models::Vector2 { x: 640.0, y: 480.0 };
+
+    /// The widescreen storyboard bounds (-107, 0) to (747, 480).
+    pub const STORYBOARD_WIDESCREEN_BOUNDS: models::Box2 = models::Box2 {
+        max: models::Vector2 { x: 747.0, y: 480.0 },
+        min: models::Vector2 { x: -107.0, y: 0.0 },
+    };
+
+    /// The widescreen storyboard canvas size (854x480).
+    pub const STORYBOARD_WIDESCREEN_SIZE: models::Vector2 = models::Vector2 { x: 854.0, y: 480.0 };
+
+    /// The compact playfield top-centre origin in storyboard pixels (320, 0).
+    pub const TOP_CENTRE: models::Vector2 = models::Vector2 { x: 320.0, y: 0.0 };
+
+    /// The widescreen playfield top-centre origin in storyboard pixels (320, 0).
+    pub const TOP_CENTRE_WIDESCREEN: models::Vector2 = models::Vector2 { x: 320.0, y: 0.0 };
+
+    /// The compact playfield top-left origin in storyboard pixels (0, 0).
+    pub const TOP_LEFT: models::Vector2 = models::Vector2 { x: 0.0, y: 0.0 };
+
+    /// The widescreen playfield top-left origin in storyboard pixels (-107, 0).
+    pub const TOP_LEFT_WIDESCREEN: models::Vector2 = models::Vector2 { x: -107.0, y: 0.0 };
+
+    /// The compact playfield top-right origin in storyboard pixels (640, 0).
+    pub const TOP_RIGHT: models::Vector2 = models::Vector2 { x: 640.0, y: 0.0 };
+
+    /// The widescreen playfield top-right origin in storyboard pixels (747, 0).
+    pub const TOP_RIGHT_WIDESCREEN: models::Vector2 = models::Vector2 { x: 747.0, y: 0.0 };
+
+    /// The osu! playfield width in osu! pixels (512).
+    pub const WIDTH: f64 = 512.0;
+
+    /// Return the storyboard centre (320, 240).
+    pub fn get_centre() -> Result<models::Vector2, Error> {
+        let request = json!({ "op": "OsuPlayfield.getCentre" });
+        crate::client::call::<models::Vector2>(request)
+    }
+
+    /// Return the stacking offset per stack step at object scale 1 (6.4 osu! pixels on both axes, applied negatively and scaled by circle size).
+    pub fn get_hitobject_stacking_offset() -> Result<f64, Error> {
+        let request = json!({ "op": "OsuPlayfield.getHitobjectStackingOffset" });
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the base osu! hit-object radius before circle-size scaling (64).
+    pub fn get_object_radius() -> Result<f64, Error> {
+        let request = json!({ "op": "OsuPlayfield.getObjectRadius" });
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value
+            .get("value")
+            .cloned()
+            .unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<f64>(value)?)
+    }
+
+    /// Return the osu! playfield (editor grid) centre in playfield coordinates (256, 192).
+    pub fn get_playfield_centre() -> Result<models::Vector2, Error> {
+        let request = json!({ "op": "OsuPlayfield.getPlayfieldCentre" });
+        crate::client::call::<models::Vector2>(request)
+    }
+
+    /// Return the osu! playfield (editor grid) size in osu! pixels (512x384).
+    pub fn get_size() -> Result<models::Vector2, Error> {
+        let request = json!({ "op": "OsuPlayfield.getSize" });
+        crate::client::call::<models::Vector2>(request)
+    }
+
+    /// Return the compact storyboard bounds in storyboard coordinates: (0, 0) to (640, 480).
+    pub fn get_storyboard_bounds() -> Result<models::Box2, Error> {
+        let request = json!({ "op": "OsuPlayfield.getStoryboardBounds" });
+        crate::client::call::<models::Box2>(request)
+    }
+
+    /// Return the offset added to playfield coordinates to produce storyboard coordinates: (64, 56).
+    pub fn get_storyboard_offset() -> Result<models::Vector2, Error> {
+        let request = json!({ "op": "OsuPlayfield.getStoryboardOffset" });
+        crate::client::call::<models::Vector2>(request)
+    }
+
+    /// Return the compact storyboard canvas size used for playfield conversion (640x480).
+    pub fn get_storyboard_size() -> Result<models::Vector2, Error> {
+        let request = json!({ "op": "OsuPlayfield.getStoryboardSize" });
+        crate::client::call::<models::Vector2>(request)
+    }
+
+    /// Return the widescreen storyboard bounds in storyboard coordinates: (-107, 0) to (747, 480).
+    pub fn get_storyboard_widescreen_bounds() -> Result<models::Box2, Error> {
+        let request = json!({ "op": "OsuPlayfield.getStoryboardWidescreenBounds" });
+        crate::client::call::<models::Box2>(request)
+    }
+
+    /// Return the widescreen storyboard canvas size (854x480).
+    pub fn get_storyboard_widescreen_size() -> Result<models::Vector2, Error> {
+        let request = json!({ "op": "OsuPlayfield.getStoryboardWidescreenSize" });
+        crate::client::call::<models::Vector2>(request)
+    }
+}
+
 /// The stateless osb_client `Parsing` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Parsing;
 
@@ -11061,6 +11241,68 @@ impl Scene3d {
         crate::Client::scene3d_time_range(models::Scene3dTimeRangeRequest {
             scene: Box::new(options.scene),
         })
+    }
+}
+
+/// The stateless osb_client `StoryboardField` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct StoryboardField;
+
+impl StoryboardField {
+    /// The compact storyboard bounds (0, 0) to (640, 480).
+    pub const BOUNDS_COMPACT: models::Box2 = models::Box2 {
+        max: models::Vector2 { x: 640.0, y: 480.0 },
+        min: models::Vector2 { x: 0.0, y: 0.0 },
+    };
+
+    /// The widescreen storyboard bounds (-107, 0) to (747, 480).
+    pub const BOUNDS_WIDESCREEN: models::Box2 = models::Box2 {
+        max: models::Vector2 { x: 747.0, y: 480.0 },
+        min: models::Vector2 { x: -107.0, y: 0.0 },
+    };
+
+    /// The storyboard canvas centre (320, 240).
+    pub const CENTRE: models::Vector2 = models::Vector2 { x: 320.0, y: 240.0 };
+
+    /// The storyboard height in pixels (480) for both aspect ratios.
+    pub const HEIGHT: f64 = 480.0;
+
+    /// The horizontal widescreen margin on each side of the compact canvas (107).
+    pub const OFFSET_WIDESCREEN: f64 = 107.0;
+
+    /// The compact 4:3 storyboard canvas size (640x480), the default generator resolution.
+    pub const SIZE_COMPACT: models::Vector2 = models::Vector2 { x: 640.0, y: 480.0 };
+
+    /// The widescreen 16:9 storyboard canvas size (854x480).
+    pub const SIZE_WIDESCREEN: models::Vector2 = models::Vector2 { x: 854.0, y: 480.0 };
+
+    /// The compact 4:3 storyboard width in pixels (640).
+    pub const WIDTH_COMPACT: f64 = 640.0;
+
+    /// The widescreen 16:9 storyboard width in pixels (854).
+    pub const WIDTH_WIDESCREEN: f64 = 854.0;
+
+    /// Return the compact storyboard bounds (0, 0) to (640, 480).
+    pub fn get_bounds_compact() -> Result<models::Box2, Error> {
+        let request = json!({ "op": "StoryboardField.getBoundsCompact" });
+        crate::client::call::<models::Box2>(request)
+    }
+
+    /// Return the widescreen storyboard bounds (-107, 0) to (747, 480).
+    pub fn get_bounds_widescreen() -> Result<models::Box2, Error> {
+        let request = json!({ "op": "StoryboardField.getBoundsWidescreen" });
+        crate::client::call::<models::Box2>(request)
+    }
+
+    /// Return the compact 4:3 storyboard canvas size (640x480).
+    pub fn get_size_compact() -> Result<models::Vector2, Error> {
+        let request = json!({ "op": "StoryboardField.getSizeCompact" });
+        crate::client::call::<models::Vector2>(request)
+    }
+
+    /// Return the widescreen 16:9 storyboard canvas size (854x480).
+    pub fn get_size_widescreen() -> Result<models::Vector2, Error> {
+        let request = json!({ "op": "StoryboardField.getSizeWidescreen" });
+        crate::client::call::<models::Vector2>(request)
     }
 }
 
@@ -12870,10 +13112,12 @@ pub struct Client {
     pub optimize: Optimize,
     pub orientation: Orientation,
     pub origin: Origin,
+    pub osu_playfield: OsuPlayfield,
     pub parsing: Parsing,
     pub procedural: Procedural,
     pub scene2d: Scene2d,
     pub scene3d: Scene3d,
+    pub storyboard_field: StoryboardField,
     pub subdivision: Subdivision,
     pub text: Text,
     pub timeline: Timeline,
@@ -12920,10 +13164,12 @@ impl Client {
             optimize: Optimize,
             orientation: Orientation,
             origin: Origin,
+            osu_playfield: OsuPlayfield,
             parsing: Parsing,
             procedural: Procedural,
             scene2d: Scene2d,
             scene3d: Scene3d,
+            storyboard_field: StoryboardField,
             subdivision: Subdivision,
             text: Text,
             timeline: Timeline,

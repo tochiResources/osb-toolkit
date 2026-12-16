@@ -5,6 +5,7 @@
 //! and carry the doc comments that become OpenAPI `description`s, which the
 //! per-language SDK models (C#, C++, Python, TypeScript) are generated from.
 
+pub mod conventions;
 pub mod curve;
 pub mod diagnostics;
 pub mod enums;

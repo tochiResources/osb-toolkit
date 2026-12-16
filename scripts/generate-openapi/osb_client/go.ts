@@ -19,8 +19,9 @@ import {
   runtimeTags,
   sectionOf,
   snake,
+  tagConstants,
 } from './shared';
-import type { Contract, Operation, ResultKind } from './shared';
+import type { Contract, Operation, ResultKind, TagConstant } from './shared';
 
 function goType(property: { name: string; property: any; required: boolean }): {
   type: string;
@@ -441,6 +442,25 @@ const goGeneratorLookupNames = new Set([
   'getCamera3d',
 ]);
 
+function goConstants(constants: TagConstant[], receiver: string): string {
+  return constants
+    .map(constant => {
+      const description =
+        constant.description ?? `The ${constant.name} osu! storyboard convention value.`;
+      const doc = goDoc(`${constant.name}: ${description}`);
+      if (constant.kind === 'vector2') {
+        return `${doc}func (c ${receiver}) ${constant.name}() *osbtk.Vector2 {\n\tvalue := osbtk.Vector2{X: ${constant.value.x}, Y: ${constant.value.y}}\n\treturn &value\n}`;
+      }
+      if (constant.kind === 'box2') {
+        const min = constant.value.min;
+        const max = constant.value.max;
+        return `${doc}func (c ${receiver}) ${constant.name}() *osbtk.Box2 {\n\tvalue := osbtk.Box2{Max: osbtk.Vector2{X: ${max.x}, Y: ${max.y}}, Min: osbtk.Vector2{X: ${min.x}, Y: ${min.y}}}\n\treturn &value\n}`;
+      }
+      return `${doc}func (c ${receiver}) ${constant.name}() float64 {\n\treturn ${constant.value}\n}`;
+    })
+    .join('\n\n');
+}
+
 function emitGo(contract: Contract): void {
   const dir = join(targets.go, 'client');
   clear(dir);
@@ -617,9 +637,13 @@ function emitGo(contract: Contract): void {
       : isBound
         ? `// Layer returns the bound layer handle.\nfunc (c *${baseName}) Layer() int32 {\n\treturn c.layer\n}\n\n// ${isSample ? 'Sample' : 'Sprite'} returns the bound ${isSample ? 'sample' : 'sprite'} handle.\nfunc (c *${baseName}) ${isSample ? 'Sample' : 'Sprite'}() int32 {\n\treturn c.${isSample ? 'sample' : 'sprite'}\n}\n\n`
         : '';
+    const constantsText =
+      !isRuntime && tagConstants(contract, tag).length > 0
+        ? goConstants(tagConstants(contract, tag), baseName)
+        : '';
     let baseText: string;
     if (!isRuntime) {
-      baseText = `package ${section}\n\nimport (\n\t"context"\n\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n' : ''}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n// ${baseName} is the stateless generated base client for ${className}.\ntype ${baseName} struct{}\n\n// api returns the generated ${tag} service bound to the shared stateless native bridge.\nfunc (c ${baseName}) api() *osbtk.${tag}Service {\n\treturn osbtk.StatelessAPI().${tag}API\n}\n\n${methods}\n`;
+      baseText = `package ${section}\n\nimport (\n\t"context"\n\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n' : ''}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n// ${baseName} is the stateless generated base client for ${className}.\ntype ${baseName} struct{}\n\n// api returns the generated ${tag} service bound to the shared stateless native bridge.\nfunc (c ${baseName}) api() *osbtk.${tag}Service {\n\treturn osbtk.StatelessAPI().${tag}API\n}${constantsText ? `\n\n${constantsText}` : ''}\n\n${methods}\n`;
     } else {
       baseText = `package ${section}\n\nimport (\n\t"context"\n${tag === 'Generator' ? '\t"fmt"\n' : ''}\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n' : ''}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n// ${baseName} is the abstract generated base client for ${className}.\ntype ${baseName} struct {\n${baseFields}\n\tsession     *osbtk.ClientSession\n\townsSession bool\n\tclosed      bool\n}\n\nfunc new${className}Base(${baseCtorParams}) *${baseName} {\n\treturn &${baseName}{${baseInit}}\n}\n\n// Close releases this client's native bridge if it owns one.\nfunc (c *${baseName}) Close() {\n\tif c.closed {\n\t\treturn\n\t}\n\tc.closed = true\n\tif c.ownsSession && c.session != nil {\n\t\tc.session.Close()\n\t}\n}\n\n// Closed reports whether this client has been closed.\nfunc (c *${baseName}) Closed() bool {\n\tif c.closed {\n\t\treturn true\n\t}\n\treturn c.session != nil && c.session.Closed()\n}\n\n${tag === 'Generator' ? `// Sprite creates a Sprite client bound to a layer/sprite handle pair on this runtime.\nfunc (c *${baseName}) Sprite(layer, sprite int32) *Sprite {\n\treturn newSpriteFromSession(c.session, layer, sprite, false)\n}\n\n` : ''}${accessors}${methods}\n`;
     }
@@ -756,6 +780,8 @@ const clientkitCore = new Set([
   'Command',
   'Origin',
   'Easing',
+  'StoryboardField',
+  'OsuPlayfield',
 ]);
 
 /** Writes the composed OsbClient `clientkit` facade over the generated clients. */

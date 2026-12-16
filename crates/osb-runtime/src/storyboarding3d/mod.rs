@@ -79,4 +79,7 @@ pub use text::{layout_text, text_plane, Glyph, GlyphAtlas, PlacedGlyph, TextOpti
 pub use world::{bake_to_storyboard, StoryboardScene, World3d};
 
 /// The osu! storyboard canvas size (`OsuHitObject.StoryboardSize`).
-pub const STORYBOARD_SIZE: (f64, f64) = (854.0, 480.0);
+pub const STORYBOARD_SIZE: (f64, f64) = (
+    crate::common::StoryboardField::SIZE_WIDESCREEN.x,
+    crate::common::StoryboardField::SIZE_WIDESCREEN.y,
+);

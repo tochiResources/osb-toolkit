@@ -19,8 +19,9 @@ import {
   requestModelGenerated,
   runtimeTags,
   sectionOf,
+  tagConstants,
 } from './shared';
-import type { Contract, Operation, OptionModel } from './shared';
+import type { Contract, Operation, OptionModel, TagConstant } from './shared';
 
 /** Java keywords that cannot be method names. */
 const JAVA_RESERVED = new Set([
@@ -635,6 +636,34 @@ function javaGeneratorGetterMethod(
     lookup('name', 'String', 'name', `The ${noun} name to look up.`),
   ].join('\n\n');
 }
+function javaNumber(value: number): string {
+  return Number.isInteger(value) ? `${value}.0` : String(value);
+}
+
+function javaConstantValue(constant: TagConstant): string {
+  if (constant.kind === 'vector2') {
+    return `new Vector2(${javaNumber(constant.value.x)}, ${javaNumber(constant.value.y)})`;
+  }
+  if (constant.kind === 'box2') {
+    const min = constant.value.min;
+    const max = constant.value.max;
+    return `new Box2(new Vector2(${javaNumber(max.x)}, ${javaNumber(max.y)}), new Vector2(${javaNumber(min.x)}, ${javaNumber(min.y)}))`;
+  }
+  return javaNumber(constant.value);
+}
+
+function javaConstants(constants: TagConstant[]): string {
+  return constants
+    .map(constant => {
+      const type =
+        constant.kind === 'vector2' ? 'Vector2' : constant.kind === 'box2' ? 'Box2' : 'double';
+      const description =
+        constant.description ?? `The ${constant.name} osu! storyboard convention value.`;
+      return `${javaDoc(description, '    ')}    public static final ${type} ${constant.name} = ${javaConstantValue(constant)};`;
+    })
+    .join('\n\n');
+}
+
 function emitJava(contract: Contract): void {
   const dir = join(targets.java, 'moe', 'tochi', 'osbtk', 'client');
   clear(dir);
@@ -683,6 +712,10 @@ function emitJava(contract: Contract): void {
         }
       }
     }
+    const constants = tagConstants(contract, tag);
+    if (constants.some(constant => constant.kind === 'vector2')) models.add('Vector2');
+    if (constants.some(constant => constant.kind === 'box2')) models.add('Box2');
+    const constantsText = constants.length > 0 ? javaConstants(constants) : '';
     const baseClientType = (name: string) => `moe.tochi.osbtk.client.${sectionOf(name)}.${name}`;
     const baseMethodCalls = operations
       .map(op => {
@@ -851,7 +884,7 @@ function emitJava(contract: Contract): void {
       .join('\n')}\nimport java.util.List;\n\n`;
     let baseText: string;
     if (!isRuntime) {
-      baseText = `${baseImports}/**\n * The stateless OsbClient \`${className}\` base client.\n */\npublic class ${className} {\n${baseCtor}\n\n${baseMethodCallsText}\n}\n`;
+      baseText = `${baseImports}/**\n * The stateless OsbClient \`${className}\` base client.\n */\npublic class ${className} {\n${baseCtor}${constantsText ? `\n\n${constantsText}` : ''}\n\n${baseMethodCallsText}\n}\n`;
     } else {
       baseText = `${baseImports}/**\n * The abstract OsbClient \`${className}\` base client.\n */\npublic abstract class ${className} implements AutoCloseable {\n${baseCtor}\n\n    private ClientLease clientLease;\n    private boolean clientClosed;\n\n    /**\n     * The API client used to construct child clients.\n     */\n    protected ApiClient clientConfiguration;\n\n    /**\n     * Registers the bridge session owned by this client.\n     *\n     * @param lease the client lease\n     */\n    protected void initializeClient(ClientLease lease) {\n        this.clientLease = lease;\n        this.clientConfiguration = lease.apiClient();\n    }\n\n    /**\n     * Whether this client has been closed.\n     *\n     * @return true when closed\n     */\n    public boolean isClosed() {\n        return clientClosed;\n    }\n\n    /**\n     * Releases the native bridge session owned by this client.\n     */\n    @Override\n    public void close() {\n        if (clientClosed) {\n            return;\n        }\n        clientClosed = true;\n        if (clientLease != null) {\n            clientLease.close();\n        }\n    }${baseAccessors}\n${baseHooks.length ? `\n${baseHooks.join('\n\n')}\n` : ''}\n${baseMethodCallsText}${tag === 'Sprite' ? `\n\n${javaSpriteExtras()}` : tag === 'Group' ? `\n\n${javaGroupExtras()}` : ''}\n}\n`;
     }

@@ -134,7 +134,7 @@ pub fn circle_radius(circle_size: f64) -> f64 {
 }
 
 const FADE_OUT: f64 = 150.0;
-const CENTRE: Vec2 = Vec2 { x: 256.0, y: 192.0 };
+const CENTRE: Vec2 = crate::common::StoryboardField::CENTRE;
 
 /// Builds hit-object sprites for the current beatmap into `runtime`'s storyboard.
 pub fn build_preview(sb: &mut Runtime, options: &OsuPreviewOptions) -> PreviewStats {
@@ -173,7 +173,8 @@ fn build_object(
     let offset = options.audio_offset;
     let start = object.start_time + offset;
     let end = object.end_time + offset;
-    let position = object.position + object.stack_offset;
+    let position =
+        crate::common::OsuPlayfield::playfield_to_storyboard(object.position + object.stack_offset);
 
     if matches!(object.kind, HitObjectKind::Spinner) {
         build_spinner(storyboard, object, options, start, end, stats);
@@ -248,7 +249,15 @@ fn build_object(
 
     if let HitObjectKind::Slider(path) = &object.kind {
         if options.elements.slider_body {
-            let sampled = path.sampled().to_vec();
+            let sampled: Vec<Vec2> = path
+                .sampled()
+                .iter()
+                .map(|point| {
+                    crate::common::OsuPlayfield::playfield_to_storyboard(
+                        *point + object.stack_offset,
+                    )
+                })
+                .collect();
             let duration = (end - start).max(0.0);
             for pair in sampled.windows(2) {
                 // A body segment per sampled subpath span, so the polyline is
@@ -275,7 +284,15 @@ fn build_object(
             );
             let sprite = storyboard.sprite_mut(handle);
             sprite.fade(start, end, 1.0, 1.0, crate::animations::Easing::None);
-            let sampled = path.sampled().to_vec();
+            let sampled: Vec<Vec2> = path
+                .sampled()
+                .iter()
+                .map(|point| {
+                    crate::common::OsuPlayfield::playfield_to_storyboard(
+                        *point + object.stack_offset,
+                    )
+                })
+                .collect();
             let duration = (end - start).max(1.0);
             let total = sampled.len().max(1) as f64;
             let mut time = start;

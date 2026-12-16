@@ -16,8 +16,9 @@ import {
   readContract,
   runtimeTags,
   sectionOf,
+  tagConstants,
 } from './shared';
-import type { Contract, Operation, OptionModel, OptionProperty } from './shared';
+import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from './shared';
 
 export type TsTypeMapper = (type: string) => string;
 
@@ -110,6 +111,32 @@ export function normalizeCommandEasing(
     };
 }
 `;
+
+function tsConstantLiteral(constant: TagConstant): string {
+  if (constant.kind === 'vector2') {
+    return `{ x: ${constant.value.x}, y: ${constant.value.y} }`;
+  }
+  if (constant.kind === 'box2') {
+    const min = constant.value.min;
+    const max = constant.value.max;
+    return `{ min: { x: ${min.x}, y: ${min.y} }, max: { x: ${max.x}, y: ${max.y} } }`;
+  }
+  return String(constant.value);
+}
+
+function tsConstants(constants: TagConstant[]): string {
+  return constants
+    .map(constant => {
+      const type =
+        constant.kind === 'vector2' ? 'Vector2' : constant.kind === 'box2' ? 'Box2' : 'number';
+      const doc = jsdoc(
+        constant.description ?? `The ${constant.name} osu! storyboard convention value.`,
+        '    '
+      );
+      return `${doc}    static readonly ${constant.name}: ${type} = ${tsConstantLiteral(constant)};`;
+    })
+    .join('\n\n');
+}
 
 function tsGuardName(option: OptionModel): string {
   return `is${option.name}`;
@@ -973,6 +1000,10 @@ function emitTypeScript(contract: Contract): void {
         }
       }
     }
+    const constants = tagConstants(contract, tag);
+    if (constants.some(constant => constant.kind === 'vector2')) results.add('Vector2');
+    if (constants.some(constant => constant.kind === 'box2')) results.add('Box2');
+    const constantsText = constants.length > 0 ? tsConstants(constants) : '';
     const usesLayerType = operations.some(op => {
       const option = optionFor(contract, op);
       return Boolean(
@@ -1101,7 +1132,7 @@ function emitTypeScript(contract: Contract): void {
     let baseText: string;
     if (!isRuntime) {
       const baseDoc = jsdoc(`The stateless osbClient \`${className}\` base client.`);
-      baseText = `${baseImports.join('\n')}\n\n${baseDoc}export class ${className} {\n    /** The stateless native bridge configuration resolved by the \`${className}\` superset. */\n    protected static get configuration(): Configuration {\n        throw new Error('osbClient \`${className}\` must be bound to a stateless native bridge.');\n    }\n\n    /** The generated \`${tag}\` API client bound to the stateless native bridge. */\n    protected static get api(): ${tag}API {\n        throw new Error('osbClient \`${className}\` must be bound to a stateless native bridge.');\n    }\n\n${methods}${extras}\n}\n`;
+      baseText = `${baseImports.join('\n')}\n\n${baseDoc}export class ${className} {\n    /** The stateless native bridge configuration resolved by the \`${className}\` superset. */\n    protected static get configuration(): Configuration {\n        throw new Error('osbClient \`${className}\` must be bound to a stateless native bridge.');\n    }\n\n    /** The generated \`${tag}\` API client bound to the stateless native bridge. */\n    protected static get api(): ${tag}API {\n        throw new Error('osbClient \`${className}\` must be bound to a stateless native bridge.');\n    }${constantsText ? `\n\n${constantsText}` : ''}\n\n${methods}${extras}\n}\n`;
     } else {
       const baseDoc = jsdoc(`The abstract osbClient \`${className}\` base client.`);
       baseText = `${baseImports.join('\n')}\n\n${baseDoc}export abstract class ${className}${baseInheritance} implements Disposable {\n    /** Creates a new \`${className}\` base client. */\n${constructor}\n\n    /** Releases this client's native bridge, if it owns one. */\n    dispose(): void {\n        disposeClient(this);\n    }\n\n    /** Whether this client has been disposed. */\n    get isDisposed(): boolean {\n        return isClientDisposed(this);\n    }\n${baseHooks.length ? `\n${baseHooks.join('\n\n')}\n` : ''}\n${methods}${extras}\n}\n`;

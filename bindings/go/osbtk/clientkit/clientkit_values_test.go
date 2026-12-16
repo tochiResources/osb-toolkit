@@ -11,6 +11,43 @@ import (
 	"testing"
 )
 
+func TestStoryboardFieldAndPlayfieldConventions(t *testing.T) {
+	client := newClient(t)
+	ctx := context.Background()
+	if got := client.StoryboardField.SizeCompact(); got.X != 640 || got.Y != 480 {
+		t.Fatalf("compact size: %+v", got)
+	}
+	if got := client.StoryboardField.SizeWidescreen(); got.X != 854 || got.Y != 480 {
+		t.Fatalf("widescreen size: %+v", got)
+	}
+	if got := client.OsuPlayfield.Size(); got.X != 512 || got.Y != 384 {
+		t.Fatalf("playfield size: %+v", got)
+	}
+	if got := client.OsuPlayfield.StoryboardSize(); got.X != 640 || got.Y != 480 {
+		t.Fatalf("storyboard size: %+v", got)
+	}
+	if got := client.OsuPlayfield.StoryboardWidescreenSize(); got.X != 854 || got.Y != 480 {
+		t.Fatalf("widescreen storyboard size: %+v", got)
+	}
+	if got := client.OsuPlayfield.StoryboardOffset(); got.X != 64 || got.Y != 56 {
+		t.Fatalf("storyboard offset: %+v", got)
+	}
+	if got := client.OsuPlayfield.HitobjectStackingOffset(); got != 6.4 {
+		t.Fatalf("stacking offset: %v", got)
+	}
+	if got := client.OsuPlayfield.StoryboardWidescreenBounds(); got.Min.X != -107 || got.Max.X != 747 {
+		t.Fatalf("widescreen bounds: %+v", got)
+	}
+	offset, _, err := client.OsuPlayfield.GetStoryboardOffset(ctx)
+	if err != nil || offset.X != 64 || offset.Y != 56 {
+		t.Fatalf("storyboard offset op: %+v, %v", offset, err)
+	}
+	stacking, _, err := client.OsuPlayfield.GetHitobjectStackingOffset(ctx)
+	if err != nil || stacking != 6.4 {
+		t.Fatalf("stacking offset op: %v, %v", stacking, err)
+	}
+}
+
 func TestGoldenEasingAndTimeline(t *testing.T) {
 	data, err := os.ReadFile("../../../../crates/osb-runtime/tests/golden/helpers/easing_timeline.json")
 	if err != nil {
