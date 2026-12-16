@@ -14,6 +14,7 @@ discovery and host helpers live in
 | File                                                          | What it shows                                                                                                                                                                                 |
 | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`simple_storyboard.cpp`](./storyboard/simple_storyboard.cpp) | A runnable minimal storyboard: generator subclass, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and file output. |
+| [`full_pipeline.cpp`](./storyboard/full_pipeline.cpp)         | End-to-end storyboard pipeline: beatmap parsing, timeline context, 2D scene graph, world bake, diagnostics, optimized `.osb` export, parser round-trip and file output.                       |
 
 ## Runtime
 
@@ -25,10 +26,11 @@ discovery and host helpers live in
 | [`animations_and_samples.cpp`](./runtime/animations_and_samples.cpp)       | Typed Animation and Sample handles, helpers, metadata and class relationships.  |
 | [`layers_and_groups.cpp`](./runtime/layers_and_groups.cpp)                 | Layer listings, depth/index controls, flush/discard and nested groups.          |
 | [`transactions.cpp`](./runtime/transactions.cpp)                           | Runtime and generator transaction rollback/commit behavior.                     |
-| [`value_clients_2d.cpp`](./runtime/value_clients_2d.cpp)                   | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
-| [`value_clients_3d.cpp`](./runtime/value_clients_3d.cpp)                   | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |
+| [`sprites2d.cpp`](./runtime/sprites2d.cpp)                                 | 2D sprites and scene leaves: sprite, triangle, line, mesh, node and object.     |
+| [`sprites3d.cpp`](./runtime/sprites3d.cpp)                                 | 3D sprites and scene leaves: sprite, triangle, line, mesh, node and object.     |
 | [`cameras.cpp`](./runtime/cameras.cpp)                                     | 2D and 3D camera value clients: creation, sampling and projections.             |
 | [`scene_values.cpp`](./runtime/scene_values.cpp)                           | Generator scene-value factories, world space and timeline context.              |
+| [`timeline_context.cpp`](./runtime/timeline_context.cpp)                   | Timeline context mapsets/difficulties, timeline-hosted scenes and world baking. |
 | [`generator_scene_and_files.cpp`](./runtime/generator_scene_and_files.cpp) | Live generator scene operations and file-backed mapset/project queries.         |
 
 ## Libraries

@@ -23,8 +23,8 @@ import moe.tochi.osbtk.model.TimeRangeResult;
 import shared.Examples;
 
 /** 2D scene value clients: sprite, triangle, line, mesh, node and object. */
-public final class ValueClients2d {
-    private ValueClients2d() {}
+public final class Sprites2d {
+    private Sprites2d() {}
 
     public static void main(String[] args) throws Exception {
         ApiClient client = Examples.statelessClient();

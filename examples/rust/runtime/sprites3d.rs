@@ -1,7 +1,7 @@
-// 3D scene value clients: group node, sprite node, camera context and baking.
+// 3D sprites and scene leaves: group node, sprite node, camera context and baking.
 //
 // Run from the repository root:
-//   cargo run --manifest-path examples/rust/Cargo.toml --example value_clients_3d
+//   cargo run --manifest-path examples/rust/Cargo.toml --example sprites3d
 
 use osb_sdk::models::{BakeOptions, Node3d, Node3dKind, OsbLayer, Scene3d};
 use osb_sdk::osb_client::{

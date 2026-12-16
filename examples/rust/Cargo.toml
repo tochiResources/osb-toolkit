@@ -39,16 +39,24 @@ name = "transactions"
 path = "runtime/transactions.rs"
 
 [[example]]
-name = "value_clients_2d"
-path = "runtime/value_clients_2d.rs"
+name = "sprites2d"
+path = "runtime/sprites2d.rs"
 
 [[example]]
-name = "value_clients_3d"
-path = "runtime/value_clients_3d.rs"
+name = "sprites3d"
+path = "runtime/sprites3d.rs"
 
 [[example]]
 name = "scene_values"
 path = "runtime/scene_values.rs"
+
+[[example]]
+name = "timeline_context"
+path = "runtime/timeline_context.rs"
+
+[[example]]
+name = "full_pipeline"
+path = "storyboard/full_pipeline.rs"
 
 [[example]]
 name = "generator_scene_and_files"

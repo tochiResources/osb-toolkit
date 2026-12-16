@@ -1,4 +1,4 @@
-// 3D scene value clients: sprite, triangle, line, mesh, node and object.
+// 3D sprites and scene leaves: sprite, triangle, line, mesh, node and object.
 #include "../shared/helpers.hpp"
 
 int main() {

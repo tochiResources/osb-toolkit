@@ -12,6 +12,7 @@ file. Shared fixtures and host helpers live in
 | File                                                        | What it shows                                                                                                                                                                       |
 | ----------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`simple_storyboard.rs`](./storyboard/simple_storyboard.rs) | A runnable minimal storyboard: `Generate` effect, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO. |
+| [`full_pipeline.rs`](./storyboard/full_pipeline.rs)         | End-to-end storyboard pipeline: beatmap parsing, timeline context, 2D scene graph, world bake, diagnostics, optimized `.osb` export, parser round-trip and file output.             |
 
 ## Runtime
 
@@ -23,9 +24,10 @@ file. Shared fixtures and host helpers live in
 | [`animations_and_samples.rs`](./runtime/animations_and_samples.rs)       | Animation and sample handles, frame queries, metadata and OSB line export.      |
 | [`layers_and_groups.rs`](./runtime/layers_and_groups.rs)                 | Layer listings, depth/index controls, flush/discard and nested groups.          |
 | [`transactions.rs`](./runtime/transactions.rs)                           | Runtime transaction rollback/commit behavior and the `Transaction` guard.       |
-| [`value_clients_2d.rs`](./runtime/value_clients_2d.rs)                   | 2D scene value clients: sprite, triangle, line, mesh, node and baking.          |
-| [`value_clients_3d.rs`](./runtime/value_clients_3d.rs)                   | 3D scene value clients: group/sprite nodes, camera context and baking.          |
+| [`sprites2d.rs`](./runtime/sprites2d.rs)                                 | 2D sprites and scene leaves: sprite, triangle, line, mesh, node and baking.     |
+| [`sprites3d.rs`](./runtime/sprites3d.rs)                                 | 3D sprites and scene leaves: group/sprite nodes, camera context and baking.     |
 | [`scene_values.rs`](./runtime/scene_values.rs)                           | Scene node/sprite factories, world space and 2D/3D scene baking.                |
+| [`timeline_context.rs`](./runtime/timeline_context.rs)                   | Timeline context mapsets/difficulties, timeline-hosted scenes and world baking. |
 | [`generator_scene_and_files.rs`](./runtime/generator_scene_and_files.rs) | Live generator scene operations and file-backed mapset/project queries.         |
 
 ## Libraries
@@ -63,6 +65,7 @@ Run any example from the repository root with Cargo's `--manifest-path` option:
 
 ```bash
 cargo run --manifest-path examples/rust/Cargo.toml --example simple_storyboard
+cargo run --manifest-path examples/rust/Cargo.toml --example full_pipeline
 ```
 
 Every example follows the same command shape:
@@ -75,6 +78,7 @@ Exact commands:
 
 ```bash
 cargo run --manifest-path examples/rust/Cargo.toml --example simple_storyboard
+cargo run --manifest-path examples/rust/Cargo.toml --example full_pipeline
 
 cargo run --manifest-path examples/rust/Cargo.toml --example generator_context
 cargo run --manifest-path examples/rust/Cargo.toml --example beatmaps
@@ -82,9 +86,10 @@ cargo run --manifest-path examples/rust/Cargo.toml --example sprites
 cargo run --manifest-path examples/rust/Cargo.toml --example animations_and_samples
 cargo run --manifest-path examples/rust/Cargo.toml --example layers_and_groups
 cargo run --manifest-path examples/rust/Cargo.toml --example transactions
-cargo run --manifest-path examples/rust/Cargo.toml --example value_clients_2d
-cargo run --manifest-path examples/rust/Cargo.toml --example value_clients_3d
+cargo run --manifest-path examples/rust/Cargo.toml --example sprites2d
+cargo run --manifest-path examples/rust/Cargo.toml --example sprites3d
 cargo run --manifest-path examples/rust/Cargo.toml --example scene_values
+cargo run --manifest-path examples/rust/Cargo.toml --example timeline_context
 cargo run --manifest-path examples/rust/Cargo.toml --example generator_scene_and_files
 
 cargo run --manifest-path examples/rust/Cargo.toml --example core

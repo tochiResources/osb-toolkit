@@ -10,6 +10,7 @@ live in [`shared/Examples.java`](./shared/Examples.java).
 | File                                                          | What it shows                                                                                                                                                                                       |
 | ------------------------------------------------------------- | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`SimpleStoryboard.java`](./storyboard/SimpleStoryboard.java) | A runnable minimal storyboard: `createStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and file output. |
+| [`FullPipeline.java`](./storyboard/FullPipeline.java)         | End-to-end storyboard pipeline: beatmap parsing, timeline context, 2D scene graph, world bake, diagnostics, optimized `.osb` export, parser round-trip and file output.                             |
 
 ## Runtime
 
@@ -21,10 +22,11 @@ live in [`shared/Examples.java`](./shared/Examples.java).
 | [`AnimationsAndSamples.java`](./runtime/AnimationsAndSamples.java)     | Typed Animation and Sample handles, helpers, metadata and class guards.         |
 | [`LayersAndGroups.java`](./runtime/LayersAndGroups.java)               | Layer listings, depth/index controls, flush/discard and nested groups.          |
 | [`Transactions.java`](./runtime/Transactions.java)                     | Runtime and generator transaction rollback/commit behavior.                     |
-| [`ValueClients2d.java`](./runtime/ValueClients2d.java)                 | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
-| [`ValueClients3d.java`](./runtime/ValueClients3d.java)                 | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |
+| [`Sprites2d.java`](./runtime/Sprites2d.java)                           | 2D sprites and scene leaves: sprite, triangle, line, mesh, node and object.     |
+| [`Sprites3d.java`](./runtime/Sprites3d.java)                           | 3D sprites and scene leaves: sprite, triangle, line, mesh, node and object.     |
 | [`Cameras.java`](./runtime/Cameras.java)                               | 2D and 3D camera value clients: creation, sampling and projections.             |
 | [`SceneValues.java`](./runtime/SceneValues.java)                       | Generator scene-value factories, world space and timeline context.              |
+| [`TimelineContext.java`](./runtime/TimelineContext.java)               | Timeline context mapsets/difficulties, timeline-hosted scenes and world baking. |
 | [`GeneratorSceneAndFiles.java`](./runtime/GeneratorSceneAndFiles.java) | Live generator scene operations and file-backed mapset/project queries.         |
 
 ## Libraries

@@ -1,7 +1,7 @@
-"""2D scene value clients: sprite, triangle, line, mesh, node and object.
+"""2D sprites and scene leaves: sprite, triangle, line, mesh, node and object.
 
 Run from the repository root:
-    python examples/python/runtime/value_clients_2d.py
+    python examples/python/runtime/sprites2d.py
 """
 
 from __future__ import annotations

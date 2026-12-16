@@ -1,7 +1,7 @@
-// 2D scene value clients: sprite, triangle, line, mesh and group node.
+// 2D sprites and scene leaves: sprite, triangle, line, mesh and group node.
 //
 // Run from the repository root:
-//   cargo run --manifest-path examples/rust/Cargo.toml --example value_clients_2d
+//   cargo run --manifest-path examples/rust/Cargo.toml --example sprites2d
 
 use osb_sdk::models::{Node2d, OsbLayer, OsbOrigin, Sprite2d};
 use osb_sdk::osb_client::{

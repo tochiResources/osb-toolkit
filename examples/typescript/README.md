@@ -10,6 +10,7 @@ its own runnable file. Shared fixtures and host helpers live in
 | File                                                        | What it shows                                                                                                                                                                              |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [`simple-storyboard.ts`](./storyboard/simple-storyboard.ts) | A runnable minimal storyboard: `createStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO. |
+| [`full-pipeline.ts`](./storyboard/full-pipeline.ts)         | End-to-end storyboard pipeline: beatmap parsing, timeline context, 2D scene graph, world bake, diagnostics, optimized `.osb` export, parser round-trip and file output.                    |
 
 ## Runtime
 
@@ -21,10 +22,11 @@ its own runnable file. Shared fixtures and host helpers live in
 | [`animations-and-samples.ts`](./runtime/animations-and-samples.ts)       | Typed Animation and Sample handles, helpers, metadata and class guards.         |
 | [`layers-and-groups.ts`](./runtime/layers-and-groups.ts)                 | Layer listings, depth/index controls, flush/discard and nested groups.          |
 | [`transactions.ts`](./runtime/transactions.ts)                           | Runtime and generator transaction rollback/commit behavior.                     |
-| [`value-clients-2d.ts`](./runtime/value-clients-2d.ts)                   | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
-| [`value-clients-3d.ts`](./runtime/value-clients-3d.ts)                   | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |
+| [`sprites2d.ts`](./runtime/sprites2d.ts)                                 | 2D sprites and scene leaves: sprite, triangle, line, mesh, node and object.     |
+| [`sprites3d.ts`](./runtime/sprites3d.ts)                                 | 3D sprites and scene leaves: sprite, triangle, line, mesh, node and object.     |
 | [`cameras.ts`](./runtime/cameras.ts)                                     | 2D and 3D camera value clients: creation, sampling and projections.             |
 | [`scene-values.ts`](./runtime/scene-values.ts)                           | Generator scene-value factories, world space and timeline context.              |
+| [`timeline-context.ts`](./runtime/timeline-context.ts)                   | Timeline context mapsets/difficulties, timeline-hosted scenes and world baking. |
 | [`worlds-and-timelines.ts`](./runtime/worlds-and-timelines.ts)           | World space, camera selection and timeline mapsets/difficulties.                |
 | [`generator-scene-and-files.ts`](./runtime/generator-scene-and-files.ts) | Live generator scene operations and file-backed mapset/project queries.         |
 

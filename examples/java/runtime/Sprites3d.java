@@ -24,8 +24,8 @@ import moe.tochi.osbtk.model.Scene3dTimeRangeResult;
 import shared.Examples;
 
 /** 3D scene value clients: sprite, triangle, line, mesh, node and object. */
-public final class ValueClients3d {
-    private ValueClients3d() {}
+public final class Sprites3d {
+    private Sprites3d() {}
 
     private static String kindOf(Object result) {
         if (result instanceof Node3d node) {

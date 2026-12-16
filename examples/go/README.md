@@ -17,6 +17,7 @@ Build the native library first (`cargo build -p osb-native --release` or
 | File                                                        | Run command                                | What it shows                                                                                                                                                                              |
 | ----------------------------------------------------------- | ------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [`simple_storyboard.go`](./storyboard/simple_storyboard.go) | `go run ./storyboard/simple_storyboard.go` | A runnable minimal storyboard: `CreateStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and IO. |
+| [`full_pipeline.go`](./storyboard/full_pipeline.go)         | `go run ./storyboard/full_pipeline.go`     | End-to-end storyboard pipeline: beatmap parsing, timeline context, 2D scene graph, world bake, diagnostics, optimized `.osb` export, parser round-trip and file output.                    |
 
 ## Runtime
 
@@ -28,10 +29,11 @@ Build the native library first (`cargo build -p osb-native --release` or
 | [`animations_and_samples.go`](./runtime/animations_and_samples.go)       | `go run ./runtime/animations_and_samples.go`    | Typed Animation and Sample handles, helpers, metadata and class guards.         |
 | [`layers_and_groups.go`](./runtime/layers_and_groups.go)                 | `go run ./runtime/layers_and_groups.go`         | Layer listings, depth/index controls, flush/discard and nested groups.          |
 | [`transactions.go`](./runtime/transactions.go)                           | `go run ./runtime/transactions.go`              | Runtime and generator transaction rollback/commit behavior.                     |
-| [`value_clients_2d.go`](./runtime/value_clients_2d.go)                   | `go run ./runtime/value_clients_2d.go`          | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
-| [`value_clients_3d.go`](./runtime/value_clients_3d.go)                   | `go run ./runtime/value_clients_3d.go`          | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |
+| [`sprites2d.go`](./runtime/sprites2d.go)                                 | `go run ./runtime/sprites2d.go`                 | 2D sprites and scene leaves: sprite, triangle, line, mesh, node and object.     |
+| [`sprites3d.go`](./runtime/sprites3d.go)                                 | `go run ./runtime/sprites3d.go`                 | 3D sprites and scene leaves: sprite, triangle, line, mesh, node and object.     |
 | [`cameras.go`](./runtime/cameras.go)                                     | `go run ./runtime/cameras.go`                   | 2D and 3D camera value clients: creation, sampling and projections.             |
 | [`scene_values.go`](./runtime/scene_values.go)                           | `go run ./runtime/scene_values.go`              | Generator scene-value factories, world space and timeline context.              |
+| [`timeline_context.go`](./runtime/timeline_context.go)                   | `go run ./runtime/timeline_context.go`          | Timeline context mapsets/difficulties, timeline-hosted scenes and world baking. |
 | [`generator_scene_and_files.go`](./runtime/generator_scene_and_files.go) | `go run ./runtime/generator_scene_and_files.go` | Live generator scene operations and file-backed mapset/project queries.         |
 
 ## Libraries

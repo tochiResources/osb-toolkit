@@ -19,6 +19,7 @@ point. A small build target stamps the selected entry point so incremental
 | File                                                      | What it shows                                                                                                                                                                                   |
 | --------------------------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | [`SimpleStoryboard.cs`](./storyboard/SimpleStoryboard.cs) | A runnable minimal storyboard: `CreateStoryboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and host IO. |
+| [`FullPipeline.cs`](./storyboard/FullPipeline.cs)         | End-to-end storyboard pipeline: beatmap parsing, timeline context, 2D scene graph, world bake, diagnostics, optimized `.osb` export, parser round-trip and file output.                         |
 
 ## Runtime
 
@@ -30,10 +31,11 @@ point. A small build target stamps the selected entry point so incremental
 | [`AnimationsAndSamples.cs`](./runtime/AnimationsAndSamples.cs)     | Typed Animation and Sample handles, helpers, metadata and class guards.         |
 | [`LayersAndGroups.cs`](./runtime/LayersAndGroups.cs)               | Layer listings, depth/index controls, flush/discard and nested groups.          |
 | [`Transactions.cs`](./runtime/Transactions.cs)                     | Runtime and generator transaction rollback/commit behavior.                     |
-| [`ValueClients2d.cs`](./runtime/ValueClients2d.cs)                 | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
-| [`ValueClients3d.cs`](./runtime/ValueClients3d.cs)                 | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |
+| [`Sprites2d.cs`](./runtime/Sprites2d.cs)                           | 2D sprites and scene leaves: sprite, triangle, line, mesh, node and object.     |
+| [`Sprites3d.cs`](./runtime/Sprites3d.cs)                           | 3D sprites and scene leaves: sprite, triangle, line, mesh, node and object.     |
 | [`Cameras.cs`](./runtime/Cameras.cs)                               | 2D and 3D camera value clients: creation, sampling and projections.             |
 | [`SceneValues.cs`](./runtime/SceneValues.cs)                       | Generator scene-value factories, world space and timeline context.              |
+| [`TimelineContext.cs`](./runtime/TimelineContext.cs)               | Timeline context mapsets/difficulties, timeline-hosted scenes and world baking. |
 | [`GeneratorSceneAndFiles.cs`](./runtime/GeneratorSceneAndFiles.cs) | Live generator scene operations and file-backed mapset/project queries.         |
 
 ## Libraries
@@ -72,6 +74,7 @@ The examples require the .NET 10 SDK and a built native library
 
 ```bash
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Storyboard.SimpleStoryboard
+dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Storyboard.FullPipeline
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.GeneratorContext
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Libraries.Core
 ```
@@ -88,16 +91,18 @@ Exact commands for every example:
 
 ```bash
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Storyboard.SimpleStoryboard
+dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Storyboard.FullPipeline
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.GeneratorContext
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.Beatmaps
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.Sprites
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.AnimationsAndSamples
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.LayersAndGroups
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.Transactions
-dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.ValueClients2d
-dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.ValueClients3d
+dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.Sprites2d
+dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.Sprites3d
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.Cameras
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.SceneValues
+dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.TimelineContext
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Runtime.GeneratorSceneAndFiles
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Libraries.Core
 dotnet run --project examples/csharp/Examples.csproj -p:ExampleStartup=OsbExamples.Libraries.Curve

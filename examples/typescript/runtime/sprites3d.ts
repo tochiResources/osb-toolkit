@@ -1,7 +1,7 @@
-// 3D scene value clients: sprite, triangle, line, mesh, node and object.
+// 3D sprites and scene leaves: sprite, triangle, line, mesh, node and object.
 //
 // Run from the repository root:
-//   yarn tsx examples/typescript/runtime/value-clients-3d.ts
+//   yarn tsx examples/typescript/runtime/sprites3d.ts
 
 import { client, Line3d, Mesh3d, Node3d, Object3d, OsbLayer, Triangle3d } from '@tochii/osb-sdk-js';
 

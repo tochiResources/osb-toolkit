@@ -12,6 +12,7 @@ file staging and host helpers live in
 | File                                                        | What it shows                                                                                                                                                                                    |
 | ----------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ |
 | [`simple_storyboard.py`](./storyboard/simple_storyboard.py) | A runnable minimal storyboard: `create_storyboard` scope, layers, sprites, typed animation/sample handles, commands, loop/trigger groups, nested groups, diagnostics, `.osb` export and parsing. |
+| [`full_pipeline.py`](./storyboard/full_pipeline.py)         | End-to-end storyboard pipeline: beatmap parsing, timeline context, 2D scene graph, world bake, diagnostics, optimized `.osb` export, parser round-trip and file output.                          |
 
 ## Runtime
 
@@ -23,10 +24,11 @@ file staging and host helpers live in
 | [`animations_and_samples.py`](./runtime/animations_and_samples.py)       | Typed Animation and Sample handles, helpers, metadata and class guards.         |
 | [`layers_and_groups.py`](./runtime/layers_and_groups.py)                 | Layer listings, depth/index controls, flush/discard and nested groups.          |
 | [`transactions.py`](./runtime/transactions.py)                           | Runtime and generator transaction rollback/commit behavior.                     |
-| [`value_clients_2d.py`](./runtime/value_clients_2d.py)                   | 2D scene value clients: sprite, triangle, line, mesh, node and object.          |
-| [`value_clients_3d.py`](./runtime/value_clients_3d.py)                   | 3D scene value clients: sprite, triangle, line, mesh, node and object.          |
+| [`sprites2d.py`](./runtime/sprites2d.py)                                 | 2D sprites and scene leaves: sprite, triangle, line, mesh, node and object.     |
+| [`sprites3d.py`](./runtime/sprites3d.py)                                 | 3D sprites and scene leaves: sprite, triangle, line, mesh, node and object.     |
 | [`cameras.py`](./runtime/cameras.py)                                     | 2D and 3D camera value clients: creation, sampling and projections.             |
 | [`scene_values.py`](./runtime/scene_values.py)                           | Generator scene-value factories, world space and timeline context.              |
+| [`timeline_context.py`](./runtime/timeline_context.py)                   | Timeline context mapsets/difficulties, timeline-hosted scenes and world baking. |
 | [`generator_scene_and_files.py`](./runtime/generator_scene_and_files.py) | Live generator scene operations and file-backed mapset/project queries.         |
 
 ## Libraries

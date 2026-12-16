@@ -1,4 +1,4 @@
-// 3D scene value clients: sprite, triangle, line, mesh, node and object.
+// 3D sprites and scene leaves: sprite, triangle, line, mesh, node and object.
 
 using System.Text;
 
@@ -14,7 +14,7 @@ using OsbExamples.Shared;
 
 namespace OsbExamples.Runtime;
 
-public static class ValueClients3d
+public static class Sprites3d
 {
     public static void Main()
     {

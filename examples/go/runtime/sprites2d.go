@@ -1,9 +1,9 @@
 //go:build ignore
 
-// 2D scene value clients: sprite, triangle, line, mesh, node and object.
+// 2D sprites and scene leaves: sprite, triangle, line, mesh, node and object.
 //
 // Run from examples/go:
-//   go run ./runtime/value_clients_2d.go
+//   go run ./runtime/sprites2d.go
 
 package main
 

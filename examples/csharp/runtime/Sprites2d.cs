@@ -1,4 +1,4 @@
-// 2D scene value clients: sprite, triangle, line, mesh, node and object.
+// 2D sprites and scene leaves: sprite, triangle, line, mesh, node and object.
 
 using tochiRes.osbTK;
 using tochiRes.osbTK.Client;
@@ -13,7 +13,7 @@ using OsbExamples.Shared;
 
 namespace OsbExamples.Runtime;
 
-public static class ValueClients2d
+public static class Sprites2d
 {
     public static void Main()
     {

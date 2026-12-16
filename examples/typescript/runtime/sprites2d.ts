@@ -1,7 +1,7 @@
-// 2D scene value clients: sprite, triangle, line, mesh, node and object.
+// 2D sprites and scene leaves: sprite, triangle, line, mesh, node and object.
 //
 // Run from the repository root:
-//   yarn tsx examples/typescript/runtime/value-clients-2d.ts
+//   yarn tsx examples/typescript/runtime/sprites2d.ts
 
 import {
   client,
