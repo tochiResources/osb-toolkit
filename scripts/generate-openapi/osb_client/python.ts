@@ -696,7 +696,7 @@ function emitPython(contract: Contract): void {
     } else if (isAnimation) {
       baseConstructor = `    def __init__(self, api: AnimationAPI, sprites: SpriteAPI, layer: int, sprite: int) -> None:\n        """Binds this client to an animation handle."""\n        super().__init__(sprites, layer, sprite)\n        self._animation_api = api`;
     } else if (isSample) {
-      baseConstructor = `    def __init__(self, api: SampleAPI, layer: int = 0, sample: int = 0) -> None:\n        """Binds this client to a sample handle."""\n        self._api = api\n        self._layer = layer\n        self._sample = sample\n        self._client_closed = False\n        self._client_lease = None`;
+      baseConstructor = `    def __init__(self, api: SampleAPI, layer: int, sample: int) -> None:\n        """Binds this client to a sample handle."""\n        self._api = api\n        self._layer = layer\n        self._sample = sample\n        self._client_closed = False\n        self._client_lease = None`;
     } else if (isSprite) {
       baseConstructor = `    def __init__(self, api: SpriteAPI, layer: int, sprite: int) -> None:\n        """Binds this client to a layer/sprite handle pair."""\n        self._api = api\n        self._layer = layer\n        self._sprite = sprite\n        self._client_closed = False\n        self._client_lease = None`;
     } else if (isRuntime) {
@@ -811,11 +811,11 @@ function emitPython(contract: Contract): void {
       )}\n\n${publicConstructor}\n\n    def _client_kind(self) -> str:\n        """The concrete superset client kind."""\n        return "${tag}"\n\n    @staticmethod\n    def instance_of(value: object) -> bool:\n        """Whether \`value\` is a \`${className}\` client."""\n        return isinstance(value, ${className})\n\n${publicHooks.join('\n\n')}\n`;
     } else {
       const params = isLayer
-        ? 'api_client: Optional[ApiClient] = None, handle: int = 0'
+        ? 'api_client: ApiClient, handle: int'
         : isAnimation || isSprite
-          ? 'api_client: Optional[ApiClient] = None, layer: int = 0, sprite: int = 0'
+          ? 'api_client: ApiClient, layer: int, sprite: int'
           : isSample
-            ? 'api_client: Optional[ApiClient] = None, layer: int = 0, sample: int = 0'
+            ? 'api_client: ApiClient, layer: int, sample: int'
             : 'api_client: Optional[ApiClient] = None';
       const initCall = isAnimation
         ? `AnimationBase.__init__(self, AnimationAPI(lease.api_client), SpriteAPI(lease.api_client), layer, sprite)`

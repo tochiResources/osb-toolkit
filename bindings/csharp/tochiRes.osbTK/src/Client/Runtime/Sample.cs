@@ -19,7 +19,7 @@ public abstract class Sample : SampleBase, IDisposable
         InitializeClient(lease.Configuration, lease);
     }
 
-    internal static Sample CreateClient(Configuration configuration = null, int layer = 0, int sample = 0) =>
+    internal static Sample CreateClient(Configuration configuration, int layer, int sample) =>
         new SampleImpl(ClientSessions.Runtime(configuration), layer, sample);
 
     /// <summary>

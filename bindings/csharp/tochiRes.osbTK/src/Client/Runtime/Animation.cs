@@ -19,7 +19,7 @@ public abstract class Animation : AnimationBase, IDisposable
         InitializeClient(lease.Configuration, lease);
     }
 
-    internal static Animation CreateClient(Configuration configuration = null, int layer = 0, int sprite = 0) =>
+    internal static Animation CreateClient(Configuration configuration, int layer, int sprite) =>
         new AnimationImpl(ClientSessions.Runtime(configuration), layer, sprite);
 
     /// <summary>

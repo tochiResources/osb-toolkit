@@ -3411,7 +3411,7 @@
             "type": "integer"
           },
           "layer": {
-            "description": "The target layer name (omitted when `layerHandle` is set).",
+            "description": "The target layer name.",
             "type": [
               "string",
               "null"
@@ -3456,7 +3456,7 @@
         "description": "Create a sound sample on a layer.",
         "properties": {
           "layer": {
-            "description": "The target layer name (omitted when `layerHandle` is set).",
+            "description": "The target layer name.",
             "type": [
               "string",
               "null"
@@ -3498,7 +3498,7 @@
         "description": "Create a sprite.",
         "properties": {
           "layer": {
-            "description": "The target layer name (omitted when `layerHandle` is set).",
+            "description": "The target layer name.",
             "type": [
               "string",
               "null"

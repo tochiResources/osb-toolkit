@@ -136,7 +136,7 @@ public abstract class Layer : IDisposable
     /// <param name="LoopType">How the animation loops.</param>
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="Position">The initial position.</param>
-    /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
+    /// <param name="Layer">The target layer name.</param>
     /// <returns>The new animation handle on the layer or group</returns>
     public AnimationClient CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
         this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position, Layer = Layer });
@@ -187,7 +187,7 @@ public abstract class Layer : IDisposable
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
-    /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
+    /// <param name="Layer">The target layer name.</param>
     /// <returns>The new sample handle on the layer or group</returns>
     public SampleClient CreateSample(string Path, double Time, double? Volume, string Layer) =>
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
@@ -228,7 +228,7 @@ public abstract class Layer : IDisposable
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="Position">The initial position; omitted means the sprite's default.</param>
-    /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
+    /// <param name="Layer">The target layer name.</param>
     /// <returns>The new sprite handle on the layer or group</returns>
     public SpriteClient CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position, Layer = Layer });

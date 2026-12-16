@@ -873,7 +873,7 @@ pub struct CreateAnimationOptions {
     pub origin: models::OsbOrigin,
     /// The initial position.
     pub position: models::Vector2,
-    /// The target layer name (omitted when `layerHandle` is set).
+    /// The target layer name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<String>,
 }
@@ -889,7 +889,7 @@ pub struct CreateSampleOptions {
     /// The sample volume (`0..=100`).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub volume: Option<f64>,
-    /// The target layer name (omitted when `layerHandle` is set).
+    /// The target layer name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<String>,
 }
@@ -905,7 +905,7 @@ pub struct CreateSpriteOptions {
     /// The initial position; omitted means the sprite's default.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub position: Option<models::Vector2>,
-    /// The target layer name (omitted when `layerHandle` is set).
+    /// The target layer name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<String>,
 }

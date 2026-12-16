@@ -21,7 +21,7 @@ var _ MappedNullable = &CreateSampleRequest{}
 
 // CreateSampleRequest Create a sound sample on a layer.
 type CreateSampleRequest struct {
-	// The target layer name (omitted when `layerHandle` is set).
+	// The target layer name.
 	Layer NullableString `json:"layer,omitempty"`
 	// The target group handle (takes precedence over `layer`).
 	LayerHandle NullableInt32 `json:"layerHandle,omitempty"`

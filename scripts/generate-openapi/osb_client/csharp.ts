@@ -566,7 +566,7 @@ function emitCSharp(contract: Contract): void {
       : isAnimation
         ? `    private readonly AnimationAPI animationApi;\n\n${baseCtorDoc}    protected Animation(AnimationAPI animationApi, SpriteAPI sprites, int layer, int sprite) : base(sprites, layer, sprite)\n    {\n        this.animationApi = animationApi;\n    }`
         : isSample
-          ? `    private readonly SampleAPI api;\n    private readonly int layer;\n    private readonly int sample;\n\n${baseCtorDoc}    protected Sample(SampleAPI api, int layer = 0, int sample = 0)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
+          ? `    private readonly SampleAPI api;\n    private readonly int layer;\n    private readonly int sample;\n\n${baseCtorDoc}    protected Sample(SampleAPI api, int layer, int sample)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sample = sample;\n    }`
           : bound
             ? `    private readonly ${tag}API api;\n    /// <summary>\n    /// The bound layer handle.\n    /// </summary>\n    protected readonly int layer;\n    /// <summary>\n    /// The bound sprite handle.\n    /// </summary>\n    protected readonly int sprite;\n\n${baseCtorDoc}    protected ${tag}(${tag}API api, int layer, int sprite)\n    {\n        this.api = api;\n        this.layer = layer;\n        this.sprite = sprite;\n    }`
             : `    private readonly ${tag}API api;\n\n${baseCtorDoc}    protected ${className}(${tag}API api)\n    {\n        this.api = api;\n    }`;
@@ -687,11 +687,11 @@ ${ctorDocs('Creates a new `Generator` client with the given storyboard resolutio
               ? `new SampleAPI(lease.Transport, lease.Transport, lease.Configuration), layer, sample`
               : `new ${tag}API(lease.Transport, lease.Transport, lease.Configuration)`;
       const factoryParams = isLayer
-        ? 'Configuration configuration = null, int handle = 0'
+        ? 'Configuration configuration, int handle'
         : isAnimation || isSprite
-          ? 'Configuration configuration = null, int layer = 0, int sprite = 0'
+          ? 'Configuration configuration, int layer, int sprite'
           : isSample
-            ? 'Configuration configuration = null, int layer = 0, int sample = 0'
+            ? 'Configuration configuration, int layer, int sample'
             : 'Configuration configuration = null';
       const extraCall = isLayer
         ? ', handle'

@@ -11,7 +11,7 @@ from .._base.runtime.sample import Sample as SampleBase
 class Sample(SampleBase):
     """The abstract osb_client `Sample` client. Obtain an instance from the Generator or another runtime factory; it cannot be initialized explicitly."""
 
-    def __init__(self, api_client: Optional[ApiClient] = None, layer: int = 0, sample: int = 0) -> None:
+    def __init__(self, api_client: ApiClient, layer: int, sample: int) -> None:
         """Creates a new `Sample` client."""
         lease = ClientSessions.runtime(api_client)
         super().__init__(SampleAPI(lease.api_client), layer, sample)

@@ -20,7 +20,7 @@ pub struct CreateAnimationRequest {
     /// The number of frames.
     #[serde(rename = "frames")]
     pub frames: i32,
-    /// The target layer name (omitted when `layerHandle` is set).
+    /// The target layer name.
     #[serde(
         rename = "layer",
         default,

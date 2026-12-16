@@ -136,7 +136,7 @@ public abstract class Sample implements AutoCloseable {
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
      * @param volume The sample volume (`0..=100`).
-     * @param layer The target layer name (omitted when `layerHandle` is set).
+     * @param layer The target layer name.
      *
      * @return The created sample handle
      */

@@ -28,7 +28,7 @@ Create a sound sample on a layer.
 | `path` | `string` | yes | The sample path (relative to the mapset). |
 | `time` | `number` | yes | The sample time in milliseconds. |
 | `volume` | `number | null` | no | The sample volume (`0..=100`). |
-| `layer` | `string | null` | no | The target layer name (omitted when `layerHandle` is set). |
+| `layer` | `string | null` | no | The target layer name. |
 
 ### `info`
 

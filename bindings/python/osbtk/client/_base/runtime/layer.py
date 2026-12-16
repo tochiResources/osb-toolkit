@@ -185,7 +185,7 @@ class Layer(Disposable, ABC):
             loopType: How the animation loops.
             origin: The sprite anchor origin.
             position: The initial position.
-            layer: The target layer name (omitted when `layerHandle` is set).
+            layer: The target layer name.
 
         Returns:
             The new animation handle on the layer or group
@@ -258,7 +258,7 @@ class Layer(Disposable, ABC):
             path: The sample path (relative to the mapset).
             time: The sample time in milliseconds.
             volume: The sample volume (`0..=100`).
-            layer: The target layer name (omitted when `layerHandle` is set).
+            layer: The target layer name.
 
         Returns:
             The new sample handle on the layer or group
@@ -322,7 +322,7 @@ class Layer(Disposable, ABC):
             path: The texture path (relative to the mapset).
             origin: The sprite anchor origin.
             position: The initial position; omitted means the sprite's default.
-            layer: The target layer name (omitted when `layerHandle` is set).
+            layer: The target layer name.
 
         Returns:
             The new sprite handle on the layer or group

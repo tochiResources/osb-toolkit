@@ -21,7 +21,7 @@ var _ MappedNullable = &CreateSpriteRequest{}
 
 // CreateSpriteRequest Create a sprite.
 type CreateSpriteRequest struct {
-	// The target layer name (omitted when `layerHandle` is set).
+	// The target layer name.
 	Layer NullableString `json:"layer,omitempty"`
 	// The target group handle (takes precedence over `layer`).
 	LayerHandle NullableInt32 `json:"layerHandle,omitempty"`

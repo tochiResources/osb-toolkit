@@ -12,7 +12,7 @@ import { Sample as SampleBase } from '../base/runtime/Sample';
  * Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
  */
 export abstract class Sample extends SampleBase implements Disposable {
-    protected constructor(configuration: Configuration, layer = 0, sample = 0) {
+    protected constructor(configuration: Configuration, layer: number, sample: number) {
         super(configuration, new SampleAPI(configuration), layer, sample);
         registerClientLifecycle(this, () => {});
     }
@@ -32,7 +32,7 @@ export abstract class Sample extends SampleBase implements Disposable {
 /** Internal concrete `Sample` implementation returned by the superset factories. */
 export class SampleImpl extends Sample {
     /** Creates the concrete `Sample` implementation sharing the parent runtime configuration. */
-    constructor(configuration: Configuration, layer = 0, sample = 0) {
+    constructor(configuration: Configuration, layer: number, sample: number) {
         super(configuration, layer, sample);
     }
 }

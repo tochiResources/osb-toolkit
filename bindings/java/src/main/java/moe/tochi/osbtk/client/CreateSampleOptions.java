@@ -7,7 +7,7 @@ import java.util.List;
  */
 public final class CreateSampleOptions {
     /**
-     * The target layer name (omitted when `layerHandle` is set).
+     * The target layer name.
      */
     public final String layer;
     /**
@@ -49,7 +49,7 @@ public final class CreateSampleOptions {
         private Double volume;
 
         /**
-         * The target layer name (omitted when `layerHandle` is set).
+         * The target layer name.
          */
         public Builder layer(String value) {
             this.layer = value;

@@ -19,7 +19,7 @@ public abstract class Group : GroupBase, IDisposable
         InitializeClient(lease.Configuration, lease);
     }
 
-    internal static Group CreateClient(Configuration configuration = null, int handle = 0) =>
+    internal static Group CreateClient(Configuration configuration, int handle) =>
         new GroupImpl(ClientSessions.Runtime(configuration), handle);
 
     /// <summary>

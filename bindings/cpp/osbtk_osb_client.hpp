@@ -2072,7 +2072,7 @@ struct CreateAnimationOptions {
     sdk::OsbOrigin origin = sdk::OsbOrigin::Centre;
     /// The initial position.
     sdk::Vector2 position;
-    /// The target layer name (ignored when the layer handle is bound).
+    /// The target layer name.
     std::string layer = "";
 };
 
@@ -2084,7 +2084,7 @@ struct CreateSampleOptions {
     double time = 0.0;
     /// The sample volume.
     double volume = 100.0;
-    /// The target layer name (ignored when the layer handle is bound).
+    /// The target layer name.
     std::string layer = "";
 };
 
@@ -2096,7 +2096,7 @@ struct CreateSpriteOptions {
     sdk::OsbOrigin origin = sdk::OsbOrigin::Centre;
     /// The initial position; omitted means the sprite default.
     std::optional<sdk::Vector2> position;
-    /// The target layer name (ignored when the layer handle is bound).
+    /// The target layer name.
     std::string layer = "";
 };
 
@@ -11241,7 +11241,7 @@ private:
     friend class detail::AnimationBase;
     friend class detail::AudioBase;
     /// Creates a sprite client bound to a live native runtime.
-    explicit Sprite(const Library& library, int layer = 0, int sprite = 0, double width = 640.0, double height = 480.0)
+    explicit Sprite(const Library& library, int layer, int sprite, double width = 640.0, double height = 480.0)
         : detail::SpriteBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height), layer, sprite) {}
     /// Creates a sprite client sharing a live runtime bridge.
     Sprite(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int layer, int sprite)
@@ -11270,7 +11270,7 @@ private:
     friend class detail::AnimationBase;
     friend class detail::AudioBase;
     /// Creates a animation client bound to a live native runtime.
-    explicit Animation(const Library& library, int layer = 0, int sprite = 0, double width = 640.0, double height = 480.0)
+    explicit Animation(const Library& library, int layer, int sprite, double width = 640.0, double height = 480.0)
         : detail::AnimationBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height), layer, sprite) {}
     /// Creates a animation client sharing a live runtime bridge.
     Animation(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int layer, int sprite)
@@ -11301,7 +11301,7 @@ private:
     friend class detail::AnimationBase;
     friend class detail::AudioBase;
     /// Creates a sample client bound to a live native runtime.
-    explicit Sample(const Library& library, int layer = 0, int sample = 0, double width = 640.0, double height = 480.0)
+    explicit Sample(const Library& library, int layer, int sample, double width = 640.0, double height = 480.0)
         : detail::SampleBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height), layer, sample) {}
     /// Creates a sample client sharing a live runtime bridge.
     Sample(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int layer, int sample)
@@ -11338,7 +11338,7 @@ private:
     friend class detail::AnimationBase;
     friend class detail::AudioBase;
     /// Creates a group client bound to a live native runtime.
-    explicit Group(const Library& library, int handle = 0, double width = 640.0, double height = 480.0)
+    explicit Group(const Library& library, int handle, double width = 640.0, double height = 480.0)
         : detail::GroupBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height), handle) {}
     /// Creates a group client sharing a live runtime bridge.
     Group(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int handle)
@@ -11375,7 +11375,7 @@ private:
     friend class detail::AnimationBase;
     friend class detail::AudioBase;
     /// Creates a layer client bound to a live native runtime.
-    explicit Layer(const Library& library, int handle = 0, double width = 640.0, double height = 480.0)
+    explicit Layer(const Library& library, int handle, double width = 640.0, double height = 480.0)
         : detail::LayerBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height), handle) {}
     /// Creates a layer client sharing a live runtime bridge.
     Layer(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int handle)

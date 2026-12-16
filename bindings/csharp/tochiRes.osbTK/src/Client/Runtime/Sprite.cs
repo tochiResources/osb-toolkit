@@ -19,7 +19,7 @@ public abstract class Sprite : SpriteBase, IDisposable
         InitializeClient(lease.Configuration, lease);
     }
 
-    internal static Sprite CreateClient(Configuration configuration = null, int layer = 0, int sprite = 0) =>
+    internal static Sprite CreateClient(Configuration configuration, int layer, int sprite) =>
         new SpriteImpl(ClientSessions.Runtime(configuration), layer, sprite);
 
     /// <summary>

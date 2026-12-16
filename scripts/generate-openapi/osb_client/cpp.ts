@@ -280,7 +280,7 @@ const fieldOverrides: Record<string, CppField[]> = {
       name: 'layer',
       type: 'std::string',
       default: '""',
-      doc: 'The target layer name (ignored when the layer handle is bound).',
+      doc: 'The target layer name.',
     },
   ],
   CreateAnimationRequest: [
@@ -309,7 +309,7 @@ const fieldOverrides: Record<string, CppField[]> = {
       name: 'layer',
       type: 'std::string',
       default: '""',
-      doc: 'The target layer name (ignored when the layer handle is bound).',
+      doc: 'The target layer name.',
     },
   ],
   CreateSampleRequest: [
@@ -320,7 +320,7 @@ const fieldOverrides: Record<string, CppField[]> = {
       name: 'layer',
       type: 'std::string',
       default: '""',
-      doc: 'The target layer name (ignored when the layer handle is bound).',
+      doc: 'The target layer name.',
     },
   ],
   GroupAddIndexRequest: [
@@ -1793,7 +1793,7 @@ inline ${tag}::~${tag}() = default;`;
     case 'Sprite':
     case 'Animation':
       ctor = `    /// Creates a ${tag.toLowerCase()} client bound to a live native runtime.
-    explicit ${tag}(const Library& library, int layer = 0, int sprite = 0, double width = 640.0, double height = 480.0)
+    explicit ${tag}(const Library& library, int layer, int sprite, double width = 640.0, double height = 480.0)
         : detail::${tag}Base(library, std::make_shared<detail::RuntimeBridge>(library, width, height), layer, sprite) {}
     /// Creates a ${tag.toLowerCase()} client sharing a live runtime bridge.
     ${tag}(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int layer, int sprite)
@@ -1801,7 +1801,7 @@ inline ${tag}::~${tag}() = default;`;
       break;
     case 'Sample':
       ctor = `    /// Creates a sample client bound to a live native runtime.
-    explicit Sample(const Library& library, int layer = 0, int sample = 0, double width = 640.0, double height = 480.0)
+    explicit Sample(const Library& library, int layer, int sample, double width = 640.0, double height = 480.0)
         : detail::SampleBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height), layer, sample) {}
     /// Creates a sample client sharing a live runtime bridge.
     Sample(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int layer, int sample)
@@ -1809,7 +1809,7 @@ inline ${tag}::~${tag}() = default;`;
       break;
     default:
       ctor = `    /// Creates a ${tag.toLowerCase()} client bound to a live native runtime.
-    explicit ${tag}(const Library& library, int handle = 0, double width = 640.0, double height = 480.0)
+    explicit ${tag}(const Library& library, int handle, double width = 640.0, double height = 480.0)
         : detail::${tag}Base(library, std::make_shared<detail::RuntimeBridge>(library, width, height), handle) {}
     /// Creates a ${tag.toLowerCase()} client sharing a live runtime bridge.
     ${tag}(const Library& library, std::shared_ptr<detail::RuntimeBridge> bridge, int handle)

@@ -25,7 +25,7 @@ type CreateAnimationRequest struct {
 	FrameDelay float64 `json:"frameDelay"`
 	// The number of frames.
 	Frames int32 `json:"frames"`
-	// The target layer name (omitted when `layerHandle` is set).
+	// The target layer name.
 	Layer NullableString `json:"layer,omitempty"`
 	// The target group handle (takes precedence over `layer`).
 	LayerHandle NullableInt32 `json:"layerHandle,omitempty"`

@@ -142,7 +142,7 @@ public class CreateAnimationRequest {
   }
 
   /**
-   * The target layer name (omitted when &#x60;layerHandle&#x60; is set).
+   * The target layer name.
    * @return layer
    */
   @javax.annotation.Nullable

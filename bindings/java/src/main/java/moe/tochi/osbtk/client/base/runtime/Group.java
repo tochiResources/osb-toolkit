@@ -492,7 +492,7 @@ public abstract class Group implements AutoCloseable {
      * @param loopType How the animation loops.
      * @param origin The sprite anchor origin.
      * @param position The initial position.
-     * @param layer The target layer name (omitted when `layerHandle` is set).
+     * @param layer The target layer name.
      *
      * @return The new animation handle inside the group
      */
@@ -562,7 +562,7 @@ public abstract class Group implements AutoCloseable {
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
      * @param volume The sample volume (`0..=100`).
-     * @param layer The target layer name (omitted when `layerHandle` is set).
+     * @param layer The target layer name.
      *
      * @return The new sample handle inside the group
      */
@@ -618,7 +618,7 @@ public abstract class Group implements AutoCloseable {
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
      * @param position The initial position; omitted means the sprite's default.
-     * @param layer The target layer name (omitted when `layerHandle` is set).
+     * @param layer The target layer name.
      *
      * @return The new sprite handle inside the group
      */

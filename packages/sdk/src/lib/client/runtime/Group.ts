@@ -15,7 +15,7 @@ import { Sprite, SpriteImpl } from './Sprite';
  * Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
  */
 export abstract class Group extends GroupBase implements Disposable {
-    protected constructor(configuration: Configuration, handle = 0) {
+    protected constructor(configuration: Configuration, handle: number) {
         super(configuration, new GroupAPI(configuration), handle);
         registerClientLifecycle(this, () => {});
     }
@@ -47,7 +47,7 @@ export abstract class Group extends GroupBase implements Disposable {
 /** Internal concrete `Group` implementation returned by the superset factories. */
 export class GroupImpl extends Group {
     /** Creates the concrete `Group` implementation sharing the parent runtime configuration. */
-    constructor(configuration: Configuration, handle = 0) {
+    constructor(configuration: Configuration, handle: number) {
         super(configuration, handle);
     }
 }

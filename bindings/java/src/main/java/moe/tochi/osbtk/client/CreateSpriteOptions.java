@@ -9,7 +9,7 @@ import java.util.List;
  */
 public final class CreateSpriteOptions {
     /**
-     * The target layer name (omitted when `layerHandle` is set).
+     * The target layer name.
      */
     public final String layer;
     /**
@@ -51,7 +51,7 @@ public final class CreateSpriteOptions {
         private Vector2 position;
 
         /**
-         * The target layer name (omitted when `layerHandle` is set).
+         * The target layer name.
          */
         public Builder layer(String value) {
             this.layer = value;

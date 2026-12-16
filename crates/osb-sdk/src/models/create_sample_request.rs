@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// CreateSampleRequest : Create a sound sample on a layer.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CreateSampleRequest {
-    /// The target layer name (omitted when `layerHandle` is set).
+    /// The target layer name.
     #[serde(
         rename = "layer",
         default,

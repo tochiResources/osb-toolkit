@@ -721,7 +721,7 @@ class CreateAnimationOptions:
     origin: OsbOrigin
     # The initial position.
     position: Vector2
-    # The target layer name (omitted when `layerHandle` is set).
+    # The target layer name.
     layer: Optional[str] = None
 
 @dataclass
@@ -733,7 +733,7 @@ class CreateSampleOptions:
     time: float
     # The sample volume (`0..=100`).
     volume: Optional[float] = None
-    # The target layer name (omitted when `layerHandle` is set).
+    # The target layer name.
     layer: Optional[str] = None
 
 @dataclass
@@ -745,7 +745,7 @@ class CreateSpriteOptions:
     origin: OsbOrigin
     # The initial position; omitted means the sprite's default.
     position: Optional[Vector2] = None
-    # The target layer name (omitted when `layerHandle` is set).
+    # The target layer name.
     layer: Optional[str] = None
 
 @dataclass

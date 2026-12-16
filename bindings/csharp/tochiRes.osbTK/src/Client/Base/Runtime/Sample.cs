@@ -20,7 +20,7 @@ public abstract class Sample : IDisposable
     /// <summary>
     /// Creates a new abstract `Sample` base client.
     /// </summary>
-    protected Sample(SampleAPI api, int layer = 0, int sample = 0)
+    protected Sample(SampleAPI api, int layer, int sample)
     {
         this.api = api;
         this.layer = layer;
@@ -99,7 +99,7 @@ public abstract class Sample : IDisposable
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
-    /// <param name="Layer">The target layer name (omitted when `layerHandle` is set).</param>
+    /// <param name="Layer">The target layer name.</param>
     /// <returns>The created sample handle</returns>
     public SampleClient Create(string Path, double Time, double? Volume, string Layer) =>
         this.Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });

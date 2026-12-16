@@ -13,7 +13,7 @@ from .sprite import Sprite
 class Animation(Sprite, AnimationBase):
     """The abstract osb_client `Animation` client. Obtain an instance from the Generator or another runtime factory; it cannot be initialized explicitly."""
 
-    def __init__(self, api_client: Optional[ApiClient] = None, layer: int = 0, sprite: int = 0) -> None:
+    def __init__(self, api_client: ApiClient, layer: int, sprite: int) -> None:
         """Creates a new `Animation` client."""
         lease = ClientSessions.runtime(api_client)
         AnimationBase.__init__(self, AnimationAPI(lease.api_client), SpriteAPI(lease.api_client), layer, sprite)

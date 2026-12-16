@@ -11,7 +11,7 @@ from .._base.runtime.sprite import Sprite as SpriteBase
 class Sprite(SpriteBase):
     """The abstract osb_client `Sprite` client. Obtain an instance from the Generator or another runtime factory; it cannot be initialized explicitly."""
 
-    def __init__(self, api_client: Optional[ApiClient] = None, layer: int = 0, sprite: int = 0) -> None:
+    def __init__(self, api_client: ApiClient, layer: int, sprite: int) -> None:
         """Creates a new `Sprite` client."""
         lease = ClientSessions.runtime(api_client)
         super().__init__(SpriteAPI(lease.api_client), layer, sprite)

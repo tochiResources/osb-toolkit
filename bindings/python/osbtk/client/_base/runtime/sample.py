@@ -22,7 +22,7 @@ if TYPE_CHECKING:
 class Sample(Disposable, ABC):
     """The osb_client `Sample` abstract base client."""
 
-    def __init__(self, api: SampleAPI, layer: int = 0, sample: int = 0) -> None:
+    def __init__(self, api: SampleAPI, layer: int, sample: int) -> None:
         """Binds this client to a sample handle."""
         self._api = api
         self._layer = layer
@@ -108,7 +108,7 @@ class Sample(Disposable, ABC):
             path: The sample path (relative to the mapset).
             time: The sample time in milliseconds.
             volume: The sample volume (`0..=100`).
-            layer: The target layer name (omitted when `layerHandle` is set).
+            layer: The target layer name.
 
         Returns:
             The created sample handle

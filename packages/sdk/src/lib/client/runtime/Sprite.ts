@@ -12,7 +12,7 @@ import { Sprite as SpriteBase } from '../base/runtime/Sprite';
  * Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
  */
 export abstract class Sprite extends SpriteBase implements Disposable {
-    protected constructor(configuration: Configuration, layer = 0, sprite = 0) {
+    protected constructor(configuration: Configuration, layer: number, sprite: number) {
         super(configuration, new SpriteAPI(configuration), layer, sprite);
         registerClientLifecycle(this, () => {});
     }
@@ -33,7 +33,7 @@ export abstract class Sprite extends SpriteBase implements Disposable {
 /** Internal concrete `Sprite` implementation returned by the superset factories. */
 export class SpriteImpl extends Sprite {
     /** Creates the concrete `Sprite` implementation sharing the parent runtime configuration. */
-    constructor(configuration: Configuration, layer = 0, sprite = 0) {
+    constructor(configuration: Configuration, layer: number, sprite: number) {
         super(configuration, layer, sprite);
     }
 }

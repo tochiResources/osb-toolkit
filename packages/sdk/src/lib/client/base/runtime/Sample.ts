@@ -15,8 +15,8 @@ export abstract class Sample implements Disposable {
     constructor(
         protected readonly configuration: Configuration,
         protected readonly api: SampleAPI,
-        readonly layer = 0,
-        readonly sample = 0
+        readonly layer: number,
+        readonly sample: number
     ) {}
 
     /** Releases this client's native bridge, if it owns one. */
@@ -57,7 +57,7 @@ export abstract class Sample implements Disposable {
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
      * @param volume The sample volume (`0..=100`).
-     * @param layer The target layer name (omitted when `layerHandle` is set).
+     * @param layer The target layer name.
      *
      * @returns The created sample handle
      */

@@ -659,7 +659,7 @@ type CreateAnimationOptions struct {
 	FrameDelay float64
 	// The number of frames.
 	Frames int32
-	// The target layer name (omitted when `layerHandle` is set).
+	// The target layer name.
 	Layer *string
 	// How the animation loops.
 	LoopType osbtk.OsbLoopType
@@ -673,7 +673,7 @@ type CreateAnimationOptions struct {
 
 // Create a sound sample on a layer.
 type CreateSampleOptions struct {
-	// The target layer name (omitted when `layerHandle` is set).
+	// The target layer name.
 	Layer *string
 	// The sample path (relative to the mapset).
 	Path string
@@ -685,7 +685,7 @@ type CreateSampleOptions struct {
 
 // Create a sprite.
 type CreateSpriteOptions struct {
-	// The target layer name (omitted when `layerHandle` is set).
+	// The target layer name.
 	Layer *string
 	// The sprite anchor origin.
 	Origin osbtk.OsbOrigin

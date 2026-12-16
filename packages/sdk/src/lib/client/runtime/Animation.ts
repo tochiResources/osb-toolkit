@@ -13,7 +13,7 @@ import { Animation as AnimationBase } from '../base/runtime/Animation';
  * Obtain an instance from the `Generator` or another runtime factory; it cannot be initialized explicitly.
  */
 export abstract class Animation extends AnimationBase implements Disposable {
-    protected constructor(configuration: Configuration, layer = 0, sprite = 0) {
+    protected constructor(configuration: Configuration, layer: number, sprite: number) {
         super(configuration, new AnimationAPI(configuration), new SpriteAPI(configuration), layer, sprite);
         registerClientLifecycle(this, () => {});
     }
@@ -29,7 +29,7 @@ export abstract class Animation extends AnimationBase implements Disposable {
 /** Internal concrete `Animation` implementation returned by the superset factories. */
 export class AnimationImpl extends Animation {
     /** Creates the concrete `Animation` implementation sharing the parent runtime configuration. */
-    constructor(configuration: Configuration, layer = 0, sprite = 0) {
+    constructor(configuration: Configuration, layer: number, sprite: number) {
         super(configuration, layer, sprite);
     }
 }

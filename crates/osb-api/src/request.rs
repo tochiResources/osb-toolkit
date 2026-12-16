@@ -95,7 +95,7 @@ pub struct GeneratorObjectRequest {
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CreateSpriteRequest {
-    /// The target layer name (omitted when `layerHandle` is set).
+    /// The target layer name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<String>,
     /// The target group handle (takes precedence over `layer`).
@@ -114,7 +114,7 @@ pub struct CreateSpriteRequest {
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct CreateAnimationRequest {
-    /// The target layer name (omitted when `layerHandle` is set).
+    /// The target layer name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<String>,
     /// The target group handle (takes precedence over `layer`).
@@ -505,7 +505,7 @@ pub struct SampleExcludeRequest {
 /// Create a sound sample on a layer.
 #[derive(Debug, Clone, Serialize, Deserialize, ToSchema)]
 pub struct CreateSampleRequest {
-    /// The target layer name (omitted when `layerHandle` is set).
+    /// The target layer name.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub layer: Option<String>,
     /// The target group handle (takes precedence over `layer`).

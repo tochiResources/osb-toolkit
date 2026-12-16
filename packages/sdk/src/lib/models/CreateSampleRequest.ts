@@ -20,7 +20,7 @@ import { mapValues } from '../runtime';
  */
 export interface CreateSampleRequest {
     /**
-     * The target layer name (omitted when `layerHandle` is set).
+     * The target layer name.
      */
     layer?: string | null;
     /**

@@ -786,7 +786,7 @@ function emitTypeScript(contract: Contract): void {
     } else if (isAnimation) {
       constructor = `    private readonly animationApi: AnimationAPI;\n\n    /** Creates a new \`${className}\` base client. */\n    constructor(\n        configuration: Configuration,\n        animationApi: AnimationAPI,\n        sprites: SpriteAPI,\n        layer: number,\n        sprite: number\n    ) {\n        super(configuration, sprites, layer, sprite);\n        this.animationApi = animationApi;\n    }`;
     } else if (isSample) {
-      constructor = `    constructor(\n        protected readonly configuration: Configuration,\n        protected readonly api: SampleAPI,\n        readonly layer = 0,\n        readonly sample = 0\n    ) {}`;
+      constructor = `    constructor(\n        protected readonly configuration: Configuration,\n        protected readonly api: SampleAPI,\n        readonly layer: number,\n        readonly sample: number\n    ) {}`;
     } else if (isSprite) {
       constructor = `    constructor(\n        protected readonly configuration: Configuration,\n        protected readonly api: SpriteAPI,\n        readonly layer: number,\n        readonly sprite: number\n    ) {}`;
     } else {
@@ -920,11 +920,11 @@ function emitTypeScript(contract: Contract): void {
         `The abstract osbClient \`${className}\` client.\n\nObtain an instance from the \`Generator\` or another runtime factory; it cannot be initialized explicitly.`
       );
       const params = isLayer
-        ? 'configuration: Configuration, handle = 0'
+        ? 'configuration: Configuration, handle: number'
         : isAnimation || isSprite
-          ? 'configuration: Configuration, layer = 0, sprite = 0'
+          ? 'configuration: Configuration, layer: number, sprite: number'
           : isSample
-            ? 'configuration: Configuration, layer = 0, sample = 0'
+            ? 'configuration: Configuration, layer: number, sample: number'
             : 'configuration: Configuration';
       const superArgs = isLayer
         ? `configuration, new ${tag}API(configuration), handle`
@@ -936,11 +936,11 @@ function emitTypeScript(contract: Contract): void {
               ? 'configuration, new SampleAPI(configuration), layer, sample'
               : `configuration, new ${tag}API(configuration)`;
       const handleParams = isLayer
-        ? 'handle = 0'
+        ? 'handle: number'
         : isAnimation || isSprite
-          ? 'layer = 0, sprite = 0'
+          ? 'layer: number, sprite: number'
           : isSample
-            ? 'layer = 0, sample = 0'
+            ? 'layer: number, sample: number'
             : '';
       const handleArgs = isLayer
         ? 'handle'

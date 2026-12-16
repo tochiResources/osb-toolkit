@@ -50,7 +50,7 @@ export interface CreateAnimationRequest {
      */
     frames: number;
     /**
-     * The target layer name (omitted when `layerHandle` is set).
+     * The target layer name.
      */
     layer?: string | null;
     /**

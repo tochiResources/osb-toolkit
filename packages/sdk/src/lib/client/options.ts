@@ -1549,7 +1549,7 @@ export interface CreateAnimationOptions {
      */
     frames: number;
     /**
-     * The target layer name (omitted when `layerHandle` is set).
+     * The target layer name.
      */
     layer?: string | null;
     /**
@@ -1580,7 +1580,7 @@ export function isCreateAnimationOptions(value: unknown): value is CreateAnimati
  */
 export interface CreateSampleOptions {
     /**
-     * The target layer name (omitted when `layerHandle` is set).
+     * The target layer name.
      */
     layer?: string | null;
     /**
@@ -1607,7 +1607,7 @@ export function isCreateSampleOptions(value: unknown): value is CreateSampleOpti
  */
 export interface CreateSpriteOptions {
     /**
-     * The target layer name (omitted when `layerHandle` is set).
+     * The target layer name.
      */
     layer?: string | null;
     /**

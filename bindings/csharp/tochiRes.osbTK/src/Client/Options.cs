@@ -1386,7 +1386,7 @@ public sealed class CreateAnimationOptions
     public int Frames { get; set; }
 
     /// <summary>
-    /// The target layer name (omitted when `layerHandle` is set).
+    /// The target layer name.
     /// </summary>
     public string Layer { get; set; }
 
@@ -1417,7 +1417,7 @@ public sealed class CreateAnimationOptions
 public sealed class CreateSampleOptions
 {
     /// <summary>
-    /// The target layer name (omitted when `layerHandle` is set).
+    /// The target layer name.
     /// </summary>
     public string Layer { get; set; }
 
@@ -1443,7 +1443,7 @@ public sealed class CreateSampleOptions
 public sealed class CreateSpriteOptions
 {
     /// <summary>
-    /// The target layer name (omitted when `layerHandle` is set).
+    /// The target layer name.
     /// </summary>
     public string Layer { get; set; }
 

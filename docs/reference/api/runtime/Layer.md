@@ -64,7 +64,7 @@ Create an animation sprite.
 | `loopType` | `OsbLoopType` | yes | How the animation loops. |
 | `origin` | `OsbOrigin` | yes | The sprite anchor origin. |
 | `position` | `Vector2` | yes | The initial position. |
-| `layer` | `string | null` | no | The target layer name (omitted when `layerHandle` is set). |
+| `layer` | `string | null` | no | The target layer name. |
 
 ### `createGroup`
 
@@ -94,7 +94,7 @@ Create a sound sample on a layer.
 | `path` | `string` | yes | The sample path (relative to the mapset). |
 | `time` | `number` | yes | The sample time in milliseconds. |
 | `volume` | `number | null` | no | The sample volume (`0..=100`). |
-| `layer` | `string | null` | no | The target layer name (omitted when `layerHandle` is set). |
+| `layer` | `string | null` | no | The target layer name. |
 
 ### `createSprite`
 
@@ -116,7 +116,7 @@ Create a sprite.
 | `path` | `string` | yes | The texture path (relative to the mapset). |
 | `origin` | `OsbOrigin` | yes | The sprite anchor origin. |
 | `position` | `Vector2 | null` | no | The initial position; omitted means the sprite's default. |
-| `layer` | `string | null` | no | The target layer name (omitted when `layerHandle` is set). |
+| `layer` | `string | null` | no | The target layer name. |
 
 ### `discard`
 

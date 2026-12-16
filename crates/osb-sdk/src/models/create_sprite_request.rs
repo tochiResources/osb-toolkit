@@ -14,7 +14,7 @@ use serde::{Deserialize, Serialize};
 /// CreateSpriteRequest : Create a sprite.
 #[derive(Clone, Default, Debug, PartialEq, Serialize, Deserialize)]
 pub struct CreateSpriteRequest {
-    /// The target layer name (omitted when `layerHandle` is set).
+    /// The target layer name.
     #[serde(
         rename = "layer",
         default,

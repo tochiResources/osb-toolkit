@@ -15,7 +15,7 @@ from .sprite import Sprite, SpriteImpl
 class Layer(LayerBase):
     """The abstract osb_client `Layer` client. Obtain an instance from the Generator or another runtime factory; it cannot be initialized explicitly."""
 
-    def __init__(self, api_client: Optional[ApiClient] = None, handle: int = 0) -> None:
+    def __init__(self, api_client: ApiClient, handle: int) -> None:
         """Creates a new `Layer` client."""
         lease = ClientSessions.runtime(api_client)
         super().__init__(LayerAPI(lease.api_client), handle)

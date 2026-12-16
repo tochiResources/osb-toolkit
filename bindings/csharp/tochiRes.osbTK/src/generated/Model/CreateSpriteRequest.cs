@@ -49,7 +49,7 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="CreateSpriteRequest" /> class.
         /// </summary>
-        /// <param name="layer">The target layer name (omitted when &#x60;layerHandle&#x60; is set)..</param>
+        /// <param name="layer">The target layer name..</param>
         /// <param name="layerHandle">The target group handle (takes precedence over &#x60;layer&#x60;)..</param>
         /// <param name="origin">The sprite anchor origin. (required).</param>
         /// <param name="path">The texture path (relative to the mapset). (required).</param>
@@ -69,9 +69,9 @@ namespace tochiRes.osbTK.Model
         }
 
         /// <summary>
-        /// The target layer name (omitted when &#x60;layerHandle&#x60; is set).
+        /// The target layer name.
         /// </summary>
-        /// <value>The target layer name (omitted when &#x60;layerHandle&#x60; is set).</value>
+        /// <value>The target layer name.</value>
         [DataMember(Name = "layer", EmitDefaultValue = true)]
         public string Layer { get; set; }
 

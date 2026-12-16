@@ -19,7 +19,7 @@ public abstract class Layer : LayerBase, IDisposable
         InitializeClient(lease.Configuration, lease);
     }
 
-    internal static Layer CreateClient(Configuration configuration = null, int handle = 0) =>
+    internal static Layer CreateClient(Configuration configuration, int handle) =>
         new LayerImpl(ClientSessions.Runtime(configuration), handle);
 
     /// <summary>

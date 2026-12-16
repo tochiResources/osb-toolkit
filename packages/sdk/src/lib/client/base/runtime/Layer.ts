@@ -130,7 +130,7 @@ export abstract class Layer implements Disposable {
      * @param loopType How the animation loops.
      * @param origin The sprite anchor origin.
      * @param position The initial position.
-     * @param layer The target layer name (omitted when `layerHandle` is set).
+     * @param layer The target layer name.
      *
      * @returns The new animation handle on the layer or group
      */
@@ -193,7 +193,7 @@ export abstract class Layer implements Disposable {
      * @param path The sample path (relative to the mapset).
      * @param time The sample time in milliseconds.
      * @param volume The sample volume (`0..=100`).
-     * @param layer The target layer name (omitted when `layerHandle` is set).
+     * @param layer The target layer name.
      *
      * @returns The new sample handle on the layer or group
      */
@@ -246,7 +246,7 @@ export abstract class Layer implements Disposable {
      * @param path The texture path (relative to the mapset).
      * @param origin The sprite anchor origin.
      * @param position The initial position; omitted means the sprite's default.
-     * @param layer The target layer name (omitted when `layerHandle` is set).
+     * @param layer The target layer name.
      *
      * @returns The new sprite handle on the layer or group
      */
