@@ -17,8 +17,11 @@
     <IsPackable>true</IsPackable>
     <OsbtkNativeDir Condition="'$(OsbtkNativeDir)' == ''">$(MSBuildThisFileDirectory)..\..\..\target\release</OsbtkNativeDir>
     <OsbtkNativeWinX64 Condition="'$(OsbtkNativeWinX64)' == ''">$(OsbtkNativeDir)\osb_native.dll</OsbtkNativeWinX64>
+    <OsbtkNativeWinArm64 Condition="'$(OsbtkNativeWinArm64)' == ''">$(OsbtkNativeDir)\osb_native.dll</OsbtkNativeWinArm64>
     <OsbtkNativeLinuxX64 Condition="'$(OsbtkNativeLinuxX64)' == ''">$(OsbtkNativeDir)\libosb_native.so</OsbtkNativeLinuxX64>
+    <OsbtkNativeLinuxArm64 Condition="'$(OsbtkNativeLinuxArm64)' == ''">$(OsbtkNativeDir)\libosb_native.so</OsbtkNativeLinuxArm64>
     <OsbtkNativeMacosX64 Condition="'$(OsbtkNativeMacosX64)' == ''">$(OsbtkNativeDir)\libosb_native.dylib</OsbtkNativeMacosX64>
+    <OsbtkNativeMacosArm64 Condition="'$(OsbtkNativeMacosArm64)' == ''">$(OsbtkNativeDir)\libosb_native.dylib</OsbtkNativeMacosArm64>
     <TargetsForTfmSpecificBuildOutput>$(TargetsForTfmSpecificBuildOutput);IncludeNativeManagedAssembly</TargetsForTfmSpecificBuildOutput>
   </PropertyGroup>
 
@@ -38,8 +41,11 @@
     <None Include="CHANGELOG.md" Condition="Exists('CHANGELOG.md')" Pack="true" PackagePath="/" />
     <None Include="$(OsbtkNativeLibrary)" Condition="'$(OsbtkNativeLibrary)' != '' And Exists('$(OsbtkNativeLibrary)')" Pack="true" PackagePath="runtimes/$(OsbtkNativeRid)/native/" Visible="false" />
     <None Include="$(OsbtkNativeWinX64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeWinX64)')" Pack="true" PackagePath="runtimes/win-x64/native/" Visible="false" />
+    <None Include="$(OsbtkNativeWinArm64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeWinArm64)')" Pack="true" PackagePath="runtimes/win-arm64/native/" Visible="false" />
     <None Include="$(OsbtkNativeLinuxX64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeLinuxX64)')" Pack="true" PackagePath="runtimes/linux-x64/native/" Visible="false" />
+    <None Include="$(OsbtkNativeLinuxArm64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeLinuxArm64)')" Pack="true" PackagePath="runtimes/linux-arm64/native/" Visible="false" />
     <None Include="$(OsbtkNativeMacosX64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeMacosX64)')" Pack="true" PackagePath="runtimes/osx-x64/native/" Visible="false" />
+    <None Include="$(OsbtkNativeMacosArm64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeMacosArm64)')" Pack="true" PackagePath="runtimes/osx-arm64/native/" Visible="false" />
   </ItemGroup>
 
   <Target Name="IncludeNativeManagedAssembly">

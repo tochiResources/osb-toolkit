@@ -70,6 +70,7 @@ yarn sdk:build --target windows-x64
 yarn sdk:build --help  # target, profile and component flags
 yarn sdk:test --target windows-x64  # run examples against the staged built SDKs
 yarn sdk:changelog --dry-run  # preview syncing root version/changelog to SDKs
+yarn sdk:publish --dry-run    # preview publishing changed SDK versions
 
 yarn w:docs dev        # run the documentation site
 ```
