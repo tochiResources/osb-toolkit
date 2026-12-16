@@ -12,7 +12,7 @@
         "@types/node": "catalog:",
         "tsx": "catalog:",
         "typescript": "catalog:",
-        "vitepress": "^1.6.3"
+        "vitepress": "^1.6.4"
     },
     "packageManager": "yarn@4.17.1",
     "engines": {

@@ -683,6 +683,14 @@ export default defineConfig({
               ],
             },
           },
+          dependabot: {
+            ecosystems: ['github-actions', 'npm', 'cargo'],
+            security: {
+              vulnerabilities: { severity: 'all' },
+              pr: { strategy: 'grouped' },
+              workflow: true,
+            },
+          },
           sync: { pushBranches: ['dev'] },
           custom: {
             sdk: {
