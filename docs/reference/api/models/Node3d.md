@@ -21,7 +21,7 @@
 | **frameDelay** | **Double** | Delay between animation frames, in milliseconds. | [optional] [default to null] |
 | **frames** | **List** | Animation frame paths (empty &#x3D; a still sprite). | [optional] [default to null] |
 | **has3d** | **Boolean** | Whether this node carries 3D content. | [optional] [default to null] |
-| **index** | **Double** | The node&#39;s sort key used by index sorters. | [optional] [default to null] |
+| **index** | **Integer** | The node&#39;s zero-based index among its parent&#39;s children (&#x60;0&#x60; for a root node). | [readonly] [default to 0] |
 | **inheritsColor** | **Boolean** | Whether the node inherits its parent&#39;s tint. | [optional] [default to null] |
 | **inheritsOpacity** | **Boolean** | Whether the node inherits its parent&#39;s opacity. | [optional] [default to null] |
 | **inheritsRotation** | **Boolean** | Whether the node inherits its parent&#39;s rotation. | [optional] [default to null] |
@@ -46,6 +46,7 @@
 | **rotationZ** | [**List**](Keyframe1.md) | Independent Z-axis rotation keyframes in radians (overrides &#x60;rotation.z&#x60;). | [optional] [default to null] |
 | **scale** | [**List**](Keyframe3.md) | World scale keyframes. | [optional] [default to null] |
 | **scene2d** | [**Scene2d**](Scene2d.md) | A 2D scene drawn in this node&#39;s local space. | [optional] [default to null] |
+| **sortIndex** | **Double** | The node&#39;s sort key used by index sorters. | [optional] [default to null] |
 | **sorter** | [**SorterType**](SorterType.md) | The child ordering strategy used during traversal. | [optional] [default to null] |
 | **sprite** | **String** | The sprite texture path (required for a sprite, optional otherwise). | [optional] [default to null] |
 | **spriteRotation** | [**List**](Keyframe1.md) | Per-sprite rotation keyframes (radians). | [optional] [default to null] |

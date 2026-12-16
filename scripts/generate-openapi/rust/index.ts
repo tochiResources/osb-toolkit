@@ -21,6 +21,81 @@ export function generateRust(): void {
     // are hand-written and live beside them.
     rmSync(targets.rust, { recursive: true, force: true });
     cpSync(join(out, 'src', 'models'), targets.rust, { recursive: true });
+    // Read-only model fields are always populated by the runtime. Keep them
+    // deserializable when absent from user-authored request values.
+    const spec = JSON.parse(
+      readFileSync(join(root, 'bindings', 'openapi', 'osbtk.openapi.json'), 'utf8')
+    ) as {
+      components: {
+        schemas: Record<string, { properties?: Record<string, { readOnly?: boolean }> }>;
+      };
+    };
+    for (const [schemaName, schema] of Object.entries(spec.components.schemas)) {
+      const readOnly = Object.entries(schema.properties ?? {})
+        .filter(([, property]) => property.readOnly)
+        .map(([name]) => name);
+      if (readOnly.length === 0) continue;
+      const snakeName = schemaName
+        .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+        .replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
+        .toLowerCase();
+      const path = join(targets.rust, `${snakeName}.rs`);
+      let text = readFileSync(path, 'utf8');
+      for (const property of readOnly) {
+        const definition = schema.properties?.[property] as { default?: unknown } | undefined;
+        const rawDefault = definition?.default;
+        const fallback =
+          rawDefault === undefined
+            ? 'Default::default()'
+            : typeof rawDefault === 'string'
+              ? `${JSON.stringify(rawDefault)}.to_string()`
+              : String(rawDefault);
+        const field = property
+          .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+          .replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
+          .toLowerCase();
+        // Read-only fields are omitted from serialized request models but
+        // remain deserializable (and defaulted) for runtime responses.
+        text = text.replace(
+          new RegExp(`#\\[serde\\(rename = "${property}"(?:, default)?\\)\\]`),
+          `#[serde(rename = "${property}", default, skip_serializing)]`
+        );
+        // Constructors only take authorable required fields; read-only fields
+        // use their schema default.
+        const newStart = text.indexOf('    pub fn new(');
+        if (newStart >= 0) {
+          const open = text.indexOf('(', newStart);
+          const close = text.indexOf(')', open);
+          if (open >= 0 && close > open) {
+            const source = text.slice(open + 1, close);
+            const parts: string[] = [];
+            let depth = 0;
+            let start = 0;
+            for (let index = 0; index < source.length; index++) {
+              const char = source[index]!;
+              if (char === '<' || char === '(' || char === '[') depth++;
+              else if (char === '>' || char === ')' || char === ']') depth--;
+              else if (char === ',' && depth === 0) {
+                parts.push(source.slice(start, index));
+                start = index + 1;
+              }
+            }
+            parts.push(source.slice(start));
+            const kept = parts.filter(param => !new RegExp(`^\\s*${field}\\s*:`).test(param));
+            text = `${text.slice(0, open + 1)}${kept
+              .map(param => param.trim())
+              .filter(Boolean)
+              .join(', ')}${text.slice(close)}`;
+          }
+        }
+        text = text.replace(
+          new RegExp(`^(\\s*)${field},\\r?\\n`, 'm'),
+          `$1${field}: ${fallback},\n`
+        );
+      }
+      writeFileSync(path, text, 'utf8');
+    }
+
     // `Box2` only wraps two `Vector2` values; keep them inline so the public
     // convention bounds can be `const`s without heap allocation.
     const box2Path = join(targets.rust, 'box2.rs');

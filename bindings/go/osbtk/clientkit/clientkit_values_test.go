@@ -8,8 +8,87 @@ import (
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"math"
 	"os"
+	"strings"
 	"testing"
 )
+
+func TestReadOnlyCollectionIndexesAndSortIndex(t *testing.T) {
+	ctx := context.Background()
+	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer sb.Close()
+	name := "Foreground"
+	layer, _, err := sb.GetLayer(ctx, osbClient.LayerHandleOptions{Name: &name})
+	if err != nil {
+		t.Fatal(err)
+	}
+	if _, _, err := layer.CreateSprite(ctx, osbClient.CreateSpriteOptions{Path: "sb/first.png", Origin: osbtk.OSBORIGIN_CENTRE}); err != nil {
+		t.Fatal(err)
+	}
+	second, _, err := layer.CreateSprite(ctx, osbClient.CreateSpriteOptions{Path: "sb/second.png", Origin: osbtk.OSBORIGIN_CENTRE})
+	if err != nil {
+		t.Fatal(err)
+	}
+	info, _, err := second.Info(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if info.Index != 1 || info.Sprite != 1 {
+		t.Fatalf("sprite info indexes: %+v", info)
+	}
+	listed, _, err := layer.Sprites(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if listed.Sprites[0].Index != 0 || listed.Sprites[1].Index != 1 {
+		t.Fatalf("layer sprites indexes: %+v", listed.Sprites)
+	}
+	storyboard, _, err := sb.Storyboard(ctx)
+	if err != nil {
+		t.Fatal(err)
+	}
+	for layerIndex, storyboardLayer := range storyboard.Layers {
+		if int(storyboardLayer.Index) != layerIndex {
+			t.Fatalf("layer %d index: %d", layerIndex, storyboardLayer.Index)
+		}
+		for spriteIndex, sprite := range storyboardLayer.Sprites {
+			if int(sprite.Index) != spriteIndex {
+				t.Fatalf("layer %d sprite %d index: %d", layerIndex, spriteIndex, sprite.Index)
+			}
+		}
+	}
+
+	node := osbtk.NewNode2d()
+	node.SetName("root")
+	if node.Index != 0 {
+		t.Fatalf("node index: %d", node.Index)
+	}
+	encoded, err := json.Marshal(node)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if strings.Contains(string(encoded), "\"index\"") {
+		t.Fatalf("readonly index was serialized: %s", encoded)
+	}
+	parsed := osbtk.Node2d{}
+	if err := json.Unmarshal([]byte(`{"index":3}`), &parsed); err != nil {
+		t.Fatal(err)
+	}
+	if parsed.Index != 3 {
+		t.Fatalf("parsed node index: %d", parsed.Index)
+	}
+	node3d := osbtk.NewNode3d()
+	node3d.SetSortIndex(7)
+	encoded, err = json.Marshal(node3d)
+	if err != nil {
+		t.Fatal(err)
+	}
+	if !strings.Contains(string(encoded), `"sortIndex":7`) {
+		t.Fatalf("sortIndex was not serialized: %s", encoded)
+	}
+}
 
 func TestStoryboardFieldAndPlayfieldConventions(t *testing.T) {
 	client := newClient(t)

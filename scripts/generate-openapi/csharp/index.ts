@@ -9,6 +9,7 @@ import {
   emitCSharpClient,
   extendCSharpErrors,
   protectCSharpTransport,
+  relaxCSharpReadOnlyFields,
 } from './post-process';
 
 /** Generates the C# SDK (models + one API class per tag + the client). */
@@ -42,6 +43,7 @@ export function generateCSharp(): void {
     protectCSharpTransport(join(targets.csharp, 'Api'));
     extendCSharpErrors(join(targets.csharp, 'Client'));
     addCubicBezierConstructor(join(targets.csharp, 'Model'));
+    relaxCSharpReadOnlyFields(join(targets.csharp, 'Model'));
     addRequiredModelConstructors(join(targets.csharp, 'Model'));
     emitCSharpClient();
     console.log(`openapi: generated C# SDK into ${targets.csharp}`);

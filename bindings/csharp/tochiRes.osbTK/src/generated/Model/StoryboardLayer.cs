@@ -86,6 +86,21 @@ namespace tochiRes.osbTK.Model
         public string Identifier { get; set; }
 
         /// <summary>
+        /// The layer&#39;s zero-based index in the storyboard draw order.
+        /// </summary>
+        /// <value>The layer&#39;s zero-based index in the storyboard draw order.</value>
+        [DataMember(Name = "index", EmitDefaultValue = true)]
+        public int Index { get; private set; }
+
+        /// <summary>
+        /// Returns false as Index should not be serialized given that it's read-only.
+        /// </summary>
+        /// <returns>false (boolean)</returns>
+        public bool ShouldSerializeIndex()
+        {
+            return false;
+        }
+        /// <summary>
         /// Whether the group&#39;s children are emitted in reverse order.
         /// </summary>
         /// <value>Whether the group&#39;s children are emitted in reverse order.</value>
@@ -115,6 +130,7 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class StoryboardLayer {\n");
             sb.Append("  Identifier: ").Append(Identifier).Append("\n");
+            sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  OsbLayer: ").Append(OsbLayer).Append("\n");
             sb.Append("  ReverseDepth: ").Append(ReverseDepth).Append("\n");
             sb.Append("  Samples: ").Append(Samples).Append("\n");
@@ -139,6 +155,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Index (int) minimum
+            if (this.Index < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for Index, must be a value greater than or equal to 0.", new [] { "Index" });
+            }
+
             yield break;
         }
     }

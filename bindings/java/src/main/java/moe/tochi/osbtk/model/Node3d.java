@@ -159,8 +159,8 @@ public class Node3d {
 
   public static final String SERIALIZED_NAME_INDEX = "index";
   @SerializedName(SERIALIZED_NAME_INDEX)
-  @javax.annotation.Nullable
-  private Double index;
+  @javax.annotation.Nonnull
+  private Integer index = 0;
 
   public static final String SERIALIZED_NAME_INHERITS_COLOR = "inheritsColor";
   @SerializedName(SERIALIZED_NAME_INHERITS_COLOR)
@@ -281,6 +281,11 @@ public class Node3d {
   @SerializedName(SERIALIZED_NAME_SCENE2D)
   @javax.annotation.Nullable
   private Scene2d scene2d;
+
+  public static final String SERIALIZED_NAME_SORT_INDEX = "sortIndex";
+  @SerializedName(SERIALIZED_NAME_SORT_INDEX)
+  @javax.annotation.Nullable
+  private Double sortIndex;
 
   public static final String SERIALIZED_NAME_SORTER = "sorter";
   @SerializedName(SERIALIZED_NAME_SORTER)
@@ -748,23 +753,16 @@ public class Node3d {
   }
 
 
-  public Node3d index(@javax.annotation.Nullable Double index) {
-    this.index = index;
-    return this;
-  }
-
   /**
-   * The node&#39;s sort key used by index sorters.
+   * The node&#39;s zero-based index among its parent&#39;s children (&#x60;0&#x60; for a root node).
+   * minimum: 0
    * @return index
    */
-  @javax.annotation.Nullable
-  public Double getIndex() {
+  @javax.annotation.Nonnull
+  public Integer getIndex() {
     return index;
   }
 
-  public void setIndex(@javax.annotation.Nullable Double index) {
-    this.index = index;
-  }
 
 
   public Node3d inheritsColor(@javax.annotation.Nullable Boolean inheritsColor) {
@@ -1312,6 +1310,25 @@ public class Node3d {
   }
 
 
+  public Node3d sortIndex(@javax.annotation.Nullable Double sortIndex) {
+    this.sortIndex = sortIndex;
+    return this;
+  }
+
+  /**
+   * The node&#39;s sort key used by index sorters.
+   * @return sortIndex
+   */
+  @javax.annotation.Nullable
+  public Double getSortIndex() {
+    return sortIndex;
+  }
+
+  public void setSortIndex(@javax.annotation.Nullable Double sortIndex) {
+    this.sortIndex = sortIndex;
+  }
+
+
   public Node3d sorter(@javax.annotation.Nullable SorterType sorter) {
     this.sorter = sorter;
     return this;
@@ -1668,6 +1685,7 @@ public class Node3d {
         Objects.equals(this.rotationZ, node3d.rotationZ) &&
         Objects.equals(this.scale, node3d.scale) &&
         Objects.equals(this.scene2d, node3d.scene2d) &&
+        Objects.equals(this.sortIndex, node3d.sortIndex) &&
         Objects.equals(this.sorter, node3d.sorter) &&
         Objects.equals(this.sprite, node3d.sprite) &&
         Objects.equals(this.spriteRotation, node3d.spriteRotation) &&
@@ -1689,7 +1707,7 @@ public class Node3d {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, bitmapSize, capOverlap, capSprite, children, childrenInheritLayer, color, drawBelowParent, edgeOverlap, edgeSprite, enableEndCap, enableStartCap, end, endThickness, faces, frameDelay, frames, has3d, index, inheritsColor, inheritsOpacity, inheritsRotation, inheritsZDepth, isCamera, isScene, kind, layer, materials, name, opacity, orientedCaps, origin, pivot, points, position, rotation, rotationMode, rotationQuaternion, rotationX, rotationY, rotationZ, scale, scene2d, sorter, sprite, spriteRotation, spriteScale, start, startThickness, thickness, timeline, useDistanceFade, vertices, was3d, withinComposition, zDepth);
+    return Objects.hash(additive, bitmapSize, capOverlap, capSprite, children, childrenInheritLayer, color, drawBelowParent, edgeOverlap, edgeSprite, enableEndCap, enableStartCap, end, endThickness, faces, frameDelay, frames, has3d, index, inheritsColor, inheritsOpacity, inheritsRotation, inheritsZDepth, isCamera, isScene, kind, layer, materials, name, opacity, orientedCaps, origin, pivot, points, position, rotation, rotationMode, rotationQuaternion, rotationX, rotationY, rotationZ, scale, scene2d, sortIndex, sorter, sprite, spriteRotation, spriteScale, start, startThickness, thickness, timeline, useDistanceFade, vertices, was3d, withinComposition, zDepth);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -1746,6 +1764,7 @@ public class Node3d {
     sb.append("    rotationZ: ").append(toIndentedString(rotationZ)).append("\n");
     sb.append("    scale: ").append(toIndentedString(scale)).append("\n");
     sb.append("    scene2d: ").append(toIndentedString(scene2d)).append("\n");
+    sb.append("    sortIndex: ").append(toIndentedString(sortIndex)).append("\n");
     sb.append("    sorter: ").append(toIndentedString(sorter)).append("\n");
     sb.append("    sprite: ").append(toIndentedString(sprite)).append("\n");
     sb.append("    spriteRotation: ").append(toIndentedString(spriteRotation)).append("\n");
@@ -1777,10 +1796,10 @@ public class Node3d {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationQuaternion", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationQuaternion", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(0);
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("index"));
   }
 
   /**
@@ -1801,6 +1820,13 @@ public class Node3d {
       for (Map.Entry<String, JsonElement> entry : entries) {
         if (!Node3d.openapiFields.contains(entry.getKey())) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `Node3d` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+        }
+      }
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : Node3d.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();

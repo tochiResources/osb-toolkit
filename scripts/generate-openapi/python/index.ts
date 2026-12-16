@@ -8,6 +8,7 @@ import {
   addRequiredModelConstructors,
   emitPythonClient,
   protectPythonTransport,
+  defaultReadOnlyFields,
   relaxCommandValues,
 } from './post-process';
 
@@ -42,6 +43,7 @@ export function generatePython(): void {
     }
     protectPythonTransport(join(targets.python, 'api'));
     relaxCommandValues(join(targets.python, 'models'));
+    defaultReadOnlyFields(join(targets.python, 'models'));
     addCubicBezierConstructor(join(targets.python, 'models'));
     addRequiredModelConstructors(join(targets.python, 'models'));
     emitPythonClient();

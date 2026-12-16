@@ -106,6 +106,10 @@ export interface StoryboardSprite {
      */
     flipV: boolean;
     /**
+     * The sprite's zero-based index within its layer.
+     */
+    readonly index: number;
+    /**
      * The sprite's loop groups.
      */
     loops: Array<StoryboardLoop>;
@@ -157,6 +161,7 @@ export function instanceOfStoryboardSprite(value: object): value is StoryboardSp
     if (!('exclude' in value) || value['exclude'] === undefined) return false;
     if (!('flipH' in value) || value['flipH'] === undefined) return false;
     if (!('flipV' in value) || value['flipV'] === undefined) return false;
+    if (!('index' in value) || value['index'] === undefined) return false;
     if (!('loops' in value) || value['loops'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
     if (!('opacity' in value) || value['opacity'] === undefined) return false;
@@ -194,6 +199,7 @@ export function StoryboardSpriteFromJSONTyped(json: any, ignoreDiscriminator: bo
         'exclude': json['exclude'],
         'flipH': json['flipH'],
         'flipV': json['flipV'],
+        'index': json['index'],
         'loops': ((json['loops'] as Array<any>).map(StoryboardLoopFromJSON)),
         'name': json['name'],
         'opacity': json['opacity'],
@@ -216,7 +222,7 @@ export function StoryboardSpriteToJSON(json: any): StoryboardSprite {
 /**
  * Encodes `StoryboardSprite` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StoryboardSpriteToJSONTyped(value?: StoryboardSprite | null, ignoreDiscriminator: boolean = false): any {
+export function StoryboardSpriteToJSONTyped(value?: Omit<StoryboardSprite, 'index'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

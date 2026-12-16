@@ -39,6 +39,8 @@ type StoryboardSprite struct {
 	FlipH bool `json:"flipH"`
 	// Whether the sprite starts vertically flipped.
 	FlipV bool `json:"flipV"`
+	// The sprite's zero-based index within its layer.
+	Index int32 `json:"index"`
 	// The sprite's loop groups.
 	Loops []StoryboardLoop `json:"loops"`
 	// The sprite's name (authoring metadata; empty by default).
@@ -75,6 +77,7 @@ func NewStoryboardSprite(additive bool, anchor Vector2, color Color4, commandSpl
 	this.Exclude = exclude
 	this.FlipH = flipH
 	this.FlipV = flipV
+
 	this.Loops = loops
 	this.Name = name
 	this.Opacity = opacity
@@ -328,6 +331,25 @@ func (o *StoryboardSprite) GetFlipVOk() (*bool, bool) {
 // SetFlipV sets field value
 func (o *StoryboardSprite) SetFlipV(v bool) {
 	o.FlipV = v
+}
+
+// GetIndex returns the Index field value
+func (o *StoryboardSprite) GetIndex() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Index
+}
+
+// GetIndexOk returns a tuple with the Index field value
+// and a boolean to check if the value has been set.
+func (o *StoryboardSprite) GetIndexOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Index, true
 }
 
 // GetLoops returns the Loops field value
@@ -592,6 +614,7 @@ func (o *StoryboardSprite) UnmarshalJSON(data []byte) (err error) {
 		"exclude",
 		"flipH",
 		"flipV",
+
 		"loops",
 		"name",
 		"opacity",

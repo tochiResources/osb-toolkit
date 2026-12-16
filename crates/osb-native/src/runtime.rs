@@ -343,15 +343,21 @@ fn generator_create_world(runtime: &mut OsbTKRuntime, value: &Value) -> String {
 }
 
 fn generator_world(runtime: &OsbTKRuntime) -> String {
-    to_json(&OptionalWorldResult {
-        world: runtime.world.clone(),
-    })
+    let mut world = runtime.world.clone();
+    if let Some(world) = world.as_mut() {
+        world.reindex_nodes();
+    }
+    to_json(&OptionalWorldResult { world })
 }
 
 fn generator_scenes(runtime: &OsbTKRuntime) -> String {
+    let mut scenes = runtime.scenes().to_vec();
+    for scene in &mut scenes {
+        scene.reindex_nodes();
+    }
     to_json(&SceneListResult {
-        scenes: runtime.scenes().to_vec(),
-        count: runtime.scenes().len(),
+        count: scenes.len(),
+        scenes,
     })
 }
 
@@ -360,11 +366,12 @@ fn generator_create_scene2d(runtime: &mut OsbTKRuntime, value: &Value) -> String
         Ok(request) => request,
         Err(error) => return error_response(error),
     };
-    let scene = osb_api::Scene2d {
+    let mut scene = osb_api::Scene2d {
         name: request.name,
         index: request.index,
         ..Default::default()
     };
+    scene.reindex_nodes();
     let wrapped = Scene {
         scene2d: Some(scene.clone()),
         scene3d: None,
@@ -382,11 +389,12 @@ fn generator_create_scene3d(runtime: &mut OsbTKRuntime, value: &Value) -> String
         Ok(request) => request,
         Err(error) => return error_response(error),
     };
-    let scene = osb_api::Scene3d {
+    let mut scene = osb_api::Scene3d {
         name: request.name,
         index: request.index,
         ..Default::default()
     };
+    scene.reindex_nodes();
     let wrapped = Scene {
         scene2d: None,
         scene3d: Some(scene.clone()),
@@ -448,7 +456,9 @@ fn with_resolved_node_layer(runtime: &mut OsbTKRuntime, value: &Value) -> Value 
 fn generator_create_node2d(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let normalized = with_resolved_node_layer(runtime, value);
     match crate::scene_ops::generator_node2d_value(&normalized) {
-        Ok(node) => {
+        Ok(mut node) => {
+            let index = runtime.generator_nodes2d.len();
+            node.reindex(index);
             runtime.generator_nodes2d.push(node.clone());
             to_json(&node)
         }
@@ -459,7 +469,9 @@ fn generator_create_node2d(runtime: &mut OsbTKRuntime, value: &Value) -> String 
 fn generator_create_node3d(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let normalized = with_resolved_node_layer(runtime, value);
     match crate::scene_ops::generator_node3d_value(&normalized) {
-        Ok(node) => {
+        Ok(mut node) => {
+            let index = runtime.generator_nodes3d.len();
+            node.reindex(index);
             runtime.generator_nodes3d.push(node.clone());
             to_json(&node)
         }
@@ -1195,7 +1207,11 @@ fn generator_get_node2d(runtime: &OsbTKRuntime, value: &Value) -> String {
         None
     };
     match found {
-        Some(node) => to_json(node),
+        Some(node) => {
+            let mut node = node.clone();
+            node.reindex_children();
+            to_json(&node)
+        }
         None => error_response("Generator.getNode2d: no node matches the requested index or name"),
     }
 }
@@ -1223,12 +1239,7 @@ fn generator_get_node3d(runtime: &OsbTKRuntime, value: &Value) -> String {
     }
     nodes.extend(scene_nodes);
     let found = if let Some(index) = request.index {
-        nodes.get(index).copied().or_else(|| {
-            nodes
-                .iter()
-                .copied()
-                .find(|node| node.index.is_some_and(|v| v as i64 == index as i64))
-        })
+        nodes.get(index).copied()
     } else if let Some(name) = request.name.as_deref() {
         nodes
             .iter()
@@ -1238,7 +1249,11 @@ fn generator_get_node3d(runtime: &OsbTKRuntime, value: &Value) -> String {
         None
     };
     match found {
-        Some(node) => to_json(node),
+        Some(node) => {
+            let mut node = node.clone();
+            node.reindex_children();
+            to_json(&node)
+        }
         None => error_response("Generator.getNode3d: no node matches the requested index or name"),
     }
 }
@@ -1277,7 +1292,11 @@ fn generator_get_scene(runtime: &OsbTKRuntime, value: &Value) -> String {
         None
     };
     match found {
-        Some(scene) => to_json(scene),
+        Some(scene) => {
+            let mut scene = scene.clone();
+            scene.reindex_nodes();
+            to_json(&scene)
+        }
         None => error_response("Generator.getScene: no scene matches the requested index or name"),
     }
 }
@@ -1326,7 +1345,11 @@ fn generator_get_camera(runtime: &OsbTKRuntime, value: &Value) -> String {
     };
     let cameras = all_cameras(runtime);
     match match_camera(&cameras, &request) {
-        Some(camera) => to_json(camera),
+        Some(camera) => {
+            let mut camera = camera.clone();
+            camera.reindex_nodes();
+            to_json(&camera)
+        }
         None => {
             error_response("Generator.getCamera: no camera matches the requested index or name")
         }
@@ -1343,7 +1366,10 @@ fn generator_get_camera2d(runtime: &OsbTKRuntime, value: &Value) -> String {
         .filter(|camera| camera.camera2d.is_some())
         .collect();
     match match_camera(&cameras, &request).and_then(|camera| camera.camera2d.clone()) {
-        Some(camera) => to_json(&camera),
+        Some(mut camera) => {
+            camera.reindex_nodes();
+            to_json(&camera)
+        }
         None => error_response(
             "Generator.getCamera2d: no 2D camera matches the requested index or name",
         ),
@@ -1360,7 +1386,10 @@ fn generator_get_camera3d(runtime: &OsbTKRuntime, value: &Value) -> String {
         .filter(|camera| camera.camera3d.is_some())
         .collect();
     match match_camera(&cameras, &request).and_then(|camera| camera.camera3d.clone()) {
-        Some(camera) => to_json(&camera),
+        Some(mut camera) => {
+            camera.reindex_nodes();
+            to_json(&camera)
+        }
         None => error_response(
             "Generator.getCamera3d: no 3D camera matches the requested index or name",
         ),
@@ -2184,6 +2213,7 @@ fn sprite_info_value(
     let (start_time, end_time) = sprite.command_time_span().unwrap_or((0.0, 0.0));
     SpriteInfo {
         layer,
+        index: sprite_index,
         sprite: sprite_index,
         name: sprite.name.clone(),
         texture_path: sprite.texture_path.clone(),
@@ -2712,6 +2742,56 @@ mod tests {
 
     fn run(runtime: &mut OsbTKRuntime, request: Value) -> Value {
         serde_json::from_str(&runtime_exec(runtime, &request.to_string())).unwrap()
+    }
+
+    #[test]
+    fn exposes_storyboard_layer_sprite_and_info_indexes() {
+        let mut runtime = OsbTKRuntime::new(640.0, 480.0);
+        let mut foreground = 0;
+        for (path_index, path) in ["sb/a.png", "sb/b.png"].into_iter().enumerate() {
+            let handle = run(
+                &mut runtime,
+                serde_json::json!({
+                    "op": "Layer.createSprite",
+                    "layer": "Foreground",
+                    "path": path
+                }),
+            );
+            assert_eq!(handle["sprite"], path_index as u64);
+            foreground = handle["layer"].as_u64().unwrap();
+        }
+        run(
+            &mut runtime,
+            serde_json::json!({
+                "op": "Layer.createSprite",
+                "layer": "Background",
+                "path": "sb/bg.png"
+            }),
+        );
+        let storyboard = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Generator.storyboard" }),
+        );
+        let layers = storyboard["layers"].as_array().unwrap();
+        for (layer_index, layer) in layers.iter().enumerate() {
+            assert_eq!(layer["index"], layer_index as u64);
+            for (sprite_index, sprite) in layer["sprites"].as_array().unwrap().iter().enumerate() {
+                assert_eq!(sprite["index"], sprite_index as u64);
+            }
+        }
+        let listed = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Layer.sprites", "layer": foreground }),
+        );
+        assert_eq!(listed["sprites"][0]["index"], 0);
+        assert_eq!(listed["sprites"][1]["index"], 1);
+        assert_eq!(listed["sprites"][1]["sprite"], 1);
+        let info = run(
+            &mut runtime,
+            serde_json::json!({ "op": "Sprite.info", "layer": foreground, "sprite": 1 }),
+        );
+        assert_eq!(info["index"], 1);
+        assert_eq!(info["sprite"], 1);
     }
 
     #[test]

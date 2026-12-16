@@ -23,6 +23,8 @@ var _ MappedNullable = &StoryboardLayer{}
 type StoryboardLayer struct {
 	// The layer/group identifier (`\"\"` for an anonymous group).
 	Identifier string `json:"identifier"`
+	// The layer's zero-based index in the storyboard draw order.
+	Index int32 `json:"index"`
 	// The osu! layer this layer or group belongs to.
 	OsbLayer OsbLayer `json:"osbLayer"`
 	// Whether the group's children are emitted in reverse order.
@@ -42,6 +44,7 @@ type _StoryboardLayer StoryboardLayer
 func NewStoryboardLayer(identifier string, osbLayer OsbLayer, reverseDepth bool, samples []StoryboardSample, sprites []StoryboardSprite) *StoryboardLayer {
 	this := StoryboardLayer{}
 	this.Identifier = identifier
+
 	this.OsbLayer = osbLayer
 	this.ReverseDepth = reverseDepth
 	this.Samples = samples
@@ -79,6 +82,25 @@ func (o *StoryboardLayer) GetIdentifierOk() (*string, bool) {
 // SetIdentifier sets field value
 func (o *StoryboardLayer) SetIdentifier(v string) {
 	o.Identifier = v
+}
+
+// GetIndex returns the Index field value
+func (o *StoryboardLayer) GetIndex() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Index
+}
+
+// GetIndexOk returns a tuple with the Index field value
+// and a boolean to check if the value has been set.
+func (o *StoryboardLayer) GetIndexOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Index, true
 }
 
 // GetOsbLayer returns the OsbLayer field value
@@ -201,6 +223,7 @@ func (o *StoryboardLayer) UnmarshalJSON(data []byte) (err error) {
 	// that every required field exists as a key in the generic map.
 	requiredProperties := []string{
 		"identifier",
+
 		"osbLayer",
 		"reverseDepth",
 		"samples",

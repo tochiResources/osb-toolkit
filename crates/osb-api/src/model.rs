@@ -61,6 +61,10 @@ impl From<RuntimeAnimationMeta> for AnimationMeta {
 pub struct SpriteInfo {
     /// The layer index the sprite lives on.
     pub layer: usize,
+    /// The sprite's zero-based index within its layer.
+    #[serde(default)]
+    #[schema(read_only, required = true, default = 0)]
+    pub index: usize,
     /// The sprite index within its layer.
     pub sprite: usize,
     /// The sprite's name (authoring metadata; empty by default).

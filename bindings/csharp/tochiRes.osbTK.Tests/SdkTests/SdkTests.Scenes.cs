@@ -320,4 +320,52 @@ public partial class SdkTests
         Assert.Equal(-0.5, flipped.RotationXyz.X, 6);
     }
 
+    [Fact]
+    public void ExposesReadOnlyIndexesAndSortIndex()
+    {
+        using Client.Runtime.Generator sb = new();
+        Layer layer = sb.GetLayer("Foreground");
+        Sprite first = layer.CreateSprite("sb/first.png", OsbOrigin.Centre);
+        Sprite second = layer.CreateSprite("sb/second.png", OsbOrigin.Centre);
+        Assert.Equal(0, first.Info().Index);
+        Assert.Equal(1, second.Info().Index);
+        SpritesResult listed = layer.Sprites();
+        Assert.Equal(new[] { 0, 1 }, listed.Sprites.Select(sprite => sprite.Index).ToArray());
+        Storyboard storyboard = sb.Storyboard();
+        for (int layerIndex = 0; layerIndex < storyboard.Layers.Count; layerIndex++)
+        {
+            StoryboardLayer storyboardLayer = storyboard.Layers[layerIndex];
+            Assert.Equal(layerIndex, storyboardLayer.Index);
+            for (int spriteIndex = 0; spriteIndex < storyboardLayer.Sprites.Count; spriteIndex++)
+            {
+                Assert.Equal(spriteIndex, storyboardLayer.Sprites[spriteIndex].Index);
+            }
+        }
+
+        Node2d node = new Node2d(name: "root");
+        Assert.Equal(0, node.Index);
+        Assert.Null(JObject.FromObject(node)["index"]);
+        Node2d parsed = Newtonsoft.Json.JsonConvert.DeserializeObject<Node2d>(
+            "{\"index\":3,\"name\":\"n\"}"
+        )!;
+        Assert.Equal(3, parsed.Index);
+
+        Node3d group = new Node3d(
+            kind: Node3dKind.Group,
+            sorter: SorterType.ByIndex,
+            children:
+            [
+                new Node3d(sprite: "sb/low.png", sortIndex: 1),
+                new Node3d(sprite: "sb/high.png", sortIndex: 5),
+            ]
+        );
+        BakedStoryboard baked = tochiRes.osbTK.Client.Runtime.Scene3d.Generate(
+            new Scene3d(nodes: [group], options: new BakeOptions(endTime: 0))
+        );
+        Assert.Equal(
+            new[] { "sb/high.png", "sb/low.png" },
+            baked.Sprites.Select(sprite => sprite.SpritePath).ToArray()
+        );
+    }
+
 }

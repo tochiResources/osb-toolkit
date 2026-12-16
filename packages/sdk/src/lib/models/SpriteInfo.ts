@@ -81,6 +81,10 @@ export interface SpriteInfo {
      */
     flipV: boolean;
     /**
+     * The sprite's zero-based index within its layer.
+     */
+    readonly index: number;
+    /**
      * The layer index the sprite lives on.
      */
     layer: number;
@@ -143,6 +147,7 @@ export function instanceOfSpriteInfo(value: object): value is SpriteInfo {
     if (!('exclude' in value) || value['exclude'] === undefined) return false;
     if (!('flipH' in value) || value['flipH'] === undefined) return false;
     if (!('flipV' in value) || value['flipV'] === undefined) return false;
+    if (!('index' in value) || value['index'] === undefined) return false;
     if (!('layer' in value) || value['layer'] === undefined) return false;
     if (!('loopCount' in value) || value['loopCount'] === undefined) return false;
     if (!('name' in value) || value['name'] === undefined) return false;
@@ -182,6 +187,7 @@ export function SpriteInfoFromJSONTyped(json: any, ignoreDiscriminator: boolean)
         'exclude': json['exclude'],
         'flipH': json['flipH'],
         'flipV': json['flipV'],
+        'index': json['index'],
         'layer': json['layer'],
         'loopCount': json['loopCount'],
         'name': json['name'],
@@ -207,7 +213,7 @@ export function SpriteInfoToJSON(json: any): SpriteInfo {
 /**
  * Encodes `SpriteInfo` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function SpriteInfoToJSONTyped(value?: SpriteInfo | null, ignoreDiscriminator: boolean = false): any {
+export function SpriteInfoToJSONTyped(value?: Omit<SpriteInfo, 'index'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

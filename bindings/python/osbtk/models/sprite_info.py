@@ -43,6 +43,7 @@ class SpriteInfo(BaseModel):
     exclude: StrictBool = Field(description="Whether the sprite is excluded from output.")
     flip_h: StrictBool = Field(description="Whether the sprite starts horizontally flipped.", alias="flipH")
     flip_v: StrictBool = Field(description="Whether the sprite starts vertically flipped.", alias="flipV")
+    index: Annotated[int, Field(strict=True, ge=0)] = Field(default=0, description="The sprite's zero-based index within its layer.")
     layer: Annotated[int, Field(strict=True, ge=0)] = Field(description="The layer index the sprite lives on.")
     loop_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of loop groups on the sprite.", alias="loopCount")
     name: StrictStr = Field(description="The sprite's name (authoring metadata; empty by default).")
@@ -55,7 +56,7 @@ class SpriteInfo(BaseModel):
     start_time: Union[StrictFloat, StrictInt] = Field(description="The earliest command/group time, or `0` when the sprite has none.", alias="startTime")
     texture_path: StrictStr = Field(description="The sprite's texture path (relative to the mapset).", alias="texturePath")
     trigger_count: Annotated[int, Field(strict=True, ge=0)] = Field(description="The number of trigger groups on the sprite.", alias="triggerCount")
-    __properties: ClassVar[List[str]] = ["additive", "animation", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "layer", "loopCount", "name", "opacity", "origin", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"]
+    __properties: ClassVar[List[str]] = ["additive", "animation", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "index", "layer", "loopCount", "name", "opacity", "origin", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -151,8 +152,10 @@ class SpriteInfo(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "index",
         ])
 
         _dict = self.model_dump(
@@ -197,6 +200,7 @@ class SpriteInfo(BaseModel):
             "exclude": obj.get("exclude"),
             "flipH": obj.get("flipH"),
             "flipV": obj.get("flipV"),
+            "index": obj.get("index") if obj.get("index") is not None else 0,
             "layer": obj.get("layer"),
             "loopCount": obj.get("loopCount"),
             "name": obj.get("name"),

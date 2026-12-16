@@ -70,21 +70,88 @@ export function addRequiredModelConstructors(modelDir: string): void {
   ]);
   for (const file of readdirSync(modelDir).filter(file => file.endsWith('.java'))) {
     const name = file.slice(0, -5);
-    const required = [...(spec.components.schemas[name]?.required ?? [])].sort();
-    if (required.length === 0) continue;
+    const schema = spec.components.schemas[name];
+    const required = [...(schema?.required ?? [])]
+      .filter(property => !schema?.properties?.[property]?.readOnly)
+      .sort();
     const path = join(modelDir, file);
-    const lines = readFileSync(path, 'utf8').split('\n');
+    let source = readFileSync(path, 'utf8');
+    const readOnly = Object.entries(schema?.properties ?? {})
+      .filter(([, property]) => property.readOnly)
+      .map(([property]) => property);
+    if (readOnly.length > 0) {
+      const lines = source.split('\n');
+      for (let index = 0; index < lines.length;) {
+        if (!lines[index]!.startsWith(`  public ${name}(`)) {
+          index++;
+          continue;
+        }
+        let end = index;
+        while (end < lines.length && !lines[end]!.includes(') {')) end++;
+        if (end >= lines.length) break;
+        const signature = lines.slice(index, end + 1).join('\n');
+        const open = signature.indexOf('(');
+        const close = signature.lastIndexOf(')');
+        const params = signature
+          .slice(open + 1, close)
+          .split(',')
+          .map(part => part.trim())
+          .filter(Boolean)
+          .map(part => /(\w+)$/.exec(part)?.[1] ?? '');
+        if (!params.some(param => readOnly.includes(param))) {
+          index = end + 1;
+          continue;
+        }
+        let bodyEnd = end;
+        while (bodyEnd < lines.length && lines[bodyEnd] !== '  }') bodyEnd++;
+        let start = index;
+        while (start > 0) {
+          const previous = lines[start - 1]!.trim();
+          if (
+            previous === '' ||
+            previous.startsWith('/**') ||
+            previous.startsWith('*') ||
+            previous === '*/' ||
+            previous.startsWith('*/')
+          ) {
+            start--;
+            if (previous.startsWith('/**')) break;
+          } else {
+            break;
+          }
+        }
+        lines.splice(start, bodyEnd - start + 1);
+        index = start;
+      }
+      source = lines.join('\n');
+    }
+    if (required.length === 0) {
+      writeFileSync(path, source, 'utf8');
+      continue;
+    }
+    const lines = source.split('\n');
     const types = new Map<string, string>();
     for (const line of lines) {
       const match = /^\s*private\s+(?!static)(.+?)\s+(\w+)(?:\s*=\s*[^;]+)?;\s*$/.exec(line);
       if (match) types.set(match[2]!, match[1]!.trim());
     }
     if (required.some(property => !types.has(property))) continue;
-    const hasParameterizedConstructor = lines.some(line => {
-      const match = new RegExp(`^  public ${name}\\((.+)\\)\\s*\\{$`).exec(line);
-      return match !== null && match[1]!.trim().length > 0;
-    });
-    if (hasParameterizedConstructor) continue;
+    const existingConstructors = [
+      ...source.matchAll(new RegExp(`public ${name}\\(([\\s\\S]*?)\\)\\s*\\{`, 'g')),
+    ].map(match =>
+      match[1]!
+        .split(',')
+        .map(part => part.trim())
+        .filter(Boolean)
+        .map(part => part.replace(/\s+\w+$/, '').trim())
+    );
+    const requiredTypes = required.map(property => types.get(property)!);
+    const hasMatchingConstructor = existingConstructors.some(
+      params =>
+        params.length === requiredTypes.length &&
+        params.every((type, index) => type === requiredTypes[index])
+    );
+    if (hasMatchingConstructor) continue;
     const markerIndex = lines.findIndex(line => line === `  public ${name}() {`);
     if (markerIndex < 0) continue;
     let endIndex = markerIndex + 1;

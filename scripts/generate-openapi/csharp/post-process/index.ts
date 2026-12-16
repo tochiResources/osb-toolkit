@@ -64,14 +64,53 @@ export function addCubicBezierConstructor(modelDir: string): void {
   writeFileSync(path, text, 'utf8');
 }
 
+/** Relaxes read-only required fields so responses without them use their default. */
+export function relaxCSharpReadOnlyFields(modelDir: string): void {
+  const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {
+    components: {
+      schemas: Record<string, { properties?: Record<string, { readOnly?: boolean }> }>;
+    };
+  };
+  for (const [schemaName, schema] of Object.entries(spec.components.schemas)) {
+    const readOnly = Object.entries(schema.properties ?? {})
+      .filter(([, property]) => property.readOnly)
+      .map(([name]) => name);
+    if (readOnly.length === 0) continue;
+    const path = join(modelDir, `${schemaName}.cs`);
+    let text: string;
+    try {
+      text = readFileSync(path, 'utf8');
+    } catch {
+      continue;
+    }
+    for (const property of readOnly) {
+      text = text.replace(
+        new RegExp(
+          `\\[DataMember\\(Name = "${property}", IsRequired = true, EmitDefaultValue = true\\)\\]`
+        ),
+        `[DataMember(Name = "${property}", EmitDefaultValue = true)]`
+      );
+    }
+    writeFileSync(path, text, 'utf8');
+  }
+}
+
 /** Adds required-field positional constructor overloads to generated C# model classes. */
 export function addRequiredModelConstructors(modelDir: string): void {
   const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {
-    components: { schemas: Record<string, { required?: string[] }> };
+    components: {
+      schemas: Record<
+        string,
+        { required?: string[]; properties?: Record<string, { readOnly?: boolean }> }
+      >;
+    };
   };
   for (const file of readdirSync(modelDir).filter(file => file.endsWith('.cs'))) {
     const name = file.slice(0, -3);
-    const required = [...(spec.components.schemas[name]?.required ?? [])].sort();
+    const schema = spec.components.schemas[name];
+    const required = [...(schema?.required ?? [])]
+      .filter(property => !schema?.properties?.[property]?.readOnly)
+      .sort();
     if (required.length === 0) continue;
     const path = join(modelDir, file);
     const lines = readFileSync(path, 'utf8').split('\n');

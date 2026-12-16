@@ -4,6 +4,7 @@
 | Name | Type | Description | Notes |
 |------------ | ------------- | ------------- | -------------|
 | **children** | [**List**](Node2d.md) | Child nodes. | [optional] [default to null] |
+| **index** | **Integer** | The node&#39;s zero-based index among its parent&#39;s children (&#x60;0&#x60; for a root node). | [readonly] [default to 0] |
 | **inheritsColor** | **Boolean** | Whether children inherit this node&#39;s tint. | [optional] [default to null] |
 | **inheritsOpacity** | **Boolean** | Whether children inherit this node&#39;s opacity. | [optional] [default to null] |
 | **inheritsTransform** | **Boolean** | Whether children inherit this node&#39;s transform. | [optional] [default to null] |

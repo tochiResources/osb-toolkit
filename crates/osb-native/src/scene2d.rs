@@ -24,6 +24,7 @@ pub fn generate_scene2d(value: &Value) -> String {
 /// `Scene2d.createNode`: an empty group node.
 pub fn create_node(value: &Value) -> String {
     let mut node = serde_json::Map::new();
+    node.insert("index".to_string(), json!(0));
     if let Some(name) = value.get("name").filter(|name| !name.is_null()) {
         node.insert("name".to_string(), name.clone());
     }
@@ -57,29 +58,16 @@ pub fn create_node(value: &Value) -> String {
 
 /// `Scene2d.addChild`: append a child to the scene's root node.
 pub fn add_child(value: &Value) -> String {
-    let Some(scene) = value.get("scene") else {
-        return error_json("Scene2d.addChild requires `scene`");
-    };
-    let Some(child) = value.get("child") else {
-        return error_json("Scene2d.addChild requires `child`");
-    };
-    let mut scene = scene.clone();
-    let Some(scene_object) = scene.as_object_mut() else {
-        return error_json("Scene2d.addChild requires an object `scene`");
-    };
-    let root = scene_object
-        .entry("root".to_string())
-        .or_insert_with(|| json!({}));
-    let Some(root_object) = root.as_object_mut() else {
-        return error_json("Scene2d.addChild requires an object `root`");
-    };
-    let children = root_object
-        .entry("children".to_string())
-        .or_insert_with(|| json!([]));
-    let Some(children) = children.as_array_mut() else {
-        return error_json("Scene2d.addChild requires an array `children`");
-    };
-    children.push(child.clone());
+    let request: osb_api::storyboarding2d::Scene2dAddChildRequest =
+        match serde_json::from_value(value.clone()) {
+            Ok(request) => request,
+            Err(error) => return error_json(&error.to_string()),
+        };
+    let mut scene = request.scene;
+    let mut child = request.child;
+    child.reindex(scene.root.children.len());
+    scene.root.children.push(child);
+    scene.reindex_nodes();
     to_json(&scene)
 }
 
@@ -102,6 +90,30 @@ pub fn time_range(value: &Value) -> String {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn add_child_populates_node_indexes() {
+        let value = serde_json::json!({
+            "scene": { "root": {} },
+            "child": {
+                "name": "first",
+                "children": [{ "name": "nested" }]
+            }
+        });
+        let scene: Value = serde_json::from_str(&add_child(&value)).unwrap();
+        assert_eq!(scene["root"]["index"], 0);
+        assert_eq!(scene["root"]["children"][0]["index"], 0);
+        assert_eq!(scene["root"]["children"][0]["children"][0]["index"], 0);
+
+        let next = serde_json::json!({
+            "scene": scene,
+            "child": { "name": "second" }
+        });
+        let scene: Value = serde_json::from_str(&add_child(&next)).unwrap();
+        let children = scene["root"]["children"].as_array().unwrap();
+        assert_eq!(children[0]["index"], 0);
+        assert_eq!(children[1]["index"], 1);
+    }
 
     #[test]
     fn generates_a_2d_sprite() {

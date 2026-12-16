@@ -19,10 +19,18 @@ async function main(): Promise<void> {
     const scene2d = await generator.createScene2d();
     const world = await generator.createWorld();
     const generatedScene = await generator.generateScene({
-      scene2d: {
-        root: {
-          name: 'root',
-          children: [{ sprite: { texturePath: 'sb/dot.png', origin: OsbOrigin.Centre } }],
+      scene: {
+        scene2d: {
+          root: {
+            index: 0,
+            name: 'root',
+            children: [
+              {
+                index: 0,
+                sprite: { texturePath: 'sb/dot.png', origin: OsbOrigin.Centre },
+              },
+            ],
+          },
         },
       },
     });

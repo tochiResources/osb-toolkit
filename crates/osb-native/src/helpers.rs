@@ -1327,13 +1327,14 @@ pub(crate) fn parse_node2d(value: &Value) -> Result<Box<dyn Object2d>, String> {
     }
 }
 
-fn node2d_json(object: &dyn Object2d) -> Value {
+fn node2d_json_at(object: &dyn Object2d, index: usize) -> Value {
     let node = object.node();
     let transform = node.map(transform_json).unwrap_or(Value::Null);
     let timeline = node
         .and_then(|node| node.timeline.as_ref())
         .map(transform_timeline2d_json);
     json!({
+        "index": index,
         "name": object.name(),
         "layer": object.layer(),
         "transform": transform,
@@ -1342,11 +1343,15 @@ fn node2d_json(object: &dyn Object2d) -> Value {
         "line": object.line().map(line2d_json),
         "triangle": object.triangle().map(triangle2d_json),
         "mesh": object.mesh().map(mesh2d_json),
-        "children": object.children().iter().map(|child| node2d_json(child.as_ref())).collect::<Vec<Value>>(),
+        "children": object.children().iter().enumerate().map(|(index, child)| node2d_json_at(child.as_ref(), index)).collect::<Vec<Value>>(),
         "inheritsOpacity": node.map(|node| node.inherits_opacity).unwrap_or(true),
         "inheritsColor": node.map(|node| node.inherits_color).unwrap_or(true),
         "inheritsTransform": node.map(|node| node.inherits_transform).unwrap_or(true),
     })
+}
+
+fn node2d_json(object: &dyn Object2d) -> Value {
+    node2d_json_at(object, 0)
 }
 
 pub(crate) fn parse_camera2d(value: Option<&Value>) -> Result<Camera2d, String> {

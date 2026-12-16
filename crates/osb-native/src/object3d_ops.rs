@@ -58,6 +58,7 @@ fn mesh_json(mesh: &osb_runtime::storyboarding3d::MeshData, sprite_path: &str) -
         .map(|face| json!({ "indices": face.indices, "material": face.material }))
         .collect();
     to_json(&json!({
+        "index": 0,
         "kind": "mesh",
         "sprite": sprite_path,
         "origin": 4,
@@ -375,8 +376,10 @@ pub fn text_plane(value: &Value) -> String {
     let origin = options.origin.unwrap_or(OsbOrigin::TopLeft);
     let children: Vec<Value> = layout_text(&request.text, &atlas, &options)
         .into_iter()
-        .map(|glyph| {
+        .enumerate()
+        .map(|(index, glyph)| {
             json!({
+                "index": index,
                 "kind": "sprite",
                 "sprite": glyph.sprite,
                 "origin": origin.osb_id(),
@@ -386,6 +389,7 @@ pub fn text_plane(value: &Value) -> String {
         })
         .collect();
     to_json(&json!({
+        "index": 0,
         "kind": "group",
         "name": "text",
         "children": children,

@@ -8937,6 +8937,13 @@
             },
             "type": "array"
           },
+          "index": {
+            "default": 0,
+            "description": "The node's zero-based index among its parent's children (`0` for a root node).",
+            "minimum": 0,
+            "readOnly": true,
+            "type": "integer"
+          },
           "inheritsColor": {
             "description": "Whether children inherit this node's tint.",
             "type": [
@@ -9050,6 +9057,9 @@
             "description": "A triangle leaf; absent for other node kinds."
           }
         },
+        "required": [
+          "index"
+        ],
         "type": "object"
       },
       "Node2dAddChildRequest": {
@@ -9253,12 +9263,11 @@
             ]
           },
           "index": {
-            "description": "The node's sort key used by index sorters.",
-            "format": "double",
-            "type": [
-              "number",
-              "null"
-            ]
+            "default": 0,
+            "description": "The node's zero-based index among its parent's children (`0` for a root node).",
+            "minimum": 0,
+            "readOnly": true,
+            "type": "integer"
           },
           "inheritsColor": {
             "description": "Whether the node inherits its parent's tint.",
@@ -9451,6 +9460,14 @@
             ],
             "description": "A 2D scene drawn in this node's local space."
           },
+          "sortIndex": {
+            "description": "The node's sort key used by index sorters.",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "sorter": {
             "oneOf": [
               {
@@ -9550,6 +9567,9 @@
             "type": "array"
           }
         },
+        "required": [
+          "index"
+        ],
         "type": "object"
       },
       "Node3dAddChildRequest": {
@@ -12293,6 +12313,13 @@
             "description": "Whether the sprite starts vertically flipped.",
             "type": "boolean"
           },
+          "index": {
+            "default": 0,
+            "description": "The sprite's zero-based index within its layer.",
+            "minimum": 0,
+            "readOnly": true,
+            "type": "integer"
+          },
           "layer": {
             "description": "The layer index the sprite lives on.",
             "minimum": 0,
@@ -12351,6 +12378,7 @@
         },
         "required": [
           "layer",
+          "index",
           "sprite",
           "name",
           "texturePath",
@@ -13084,6 +13112,13 @@
             "description": "The layer/group identifier (`\"\"` for an anonymous group).",
             "type": "string"
           },
+          "index": {
+            "default": 0,
+            "description": "The layer's zero-based index in the storyboard draw order.",
+            "minimum": 0,
+            "readOnly": true,
+            "type": "integer"
+          },
           "osbLayer": {
             "$ref": "#/components/schemas/OsbLayer",
             "description": "The osu! layer this layer or group belongs to."
@@ -13108,6 +13143,7 @@
           }
         },
         "required": [
+          "index",
           "identifier",
           "osbLayer",
           "reverseDepth",
@@ -13236,6 +13272,13 @@
             "description": "Whether the sprite starts vertically flipped.",
             "type": "boolean"
           },
+          "index": {
+            "default": 0,
+            "description": "The sprite's zero-based index within its layer.",
+            "minimum": 0,
+            "readOnly": true,
+            "type": "integer"
+          },
           "loops": {
             "description": "The sprite's loop groups.",
             "items": {
@@ -13282,6 +13325,7 @@
           }
         },
         "required": [
+          "index",
           "name",
           "texturePath",
           "origin",

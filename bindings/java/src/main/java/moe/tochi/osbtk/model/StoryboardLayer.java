@@ -61,6 +61,11 @@ public class StoryboardLayer {
   @javax.annotation.Nonnull
   private String identifier;
 
+  public static final String SERIALIZED_NAME_INDEX = "index";
+  @SerializedName(SERIALIZED_NAME_INDEX)
+  @javax.annotation.Nonnull
+  private Integer index = 0;
+
   public static final String SERIALIZED_NAME_OSB_LAYER = "osbLayer";
   @SerializedName(SERIALIZED_NAME_OSB_LAYER)
   @javax.annotation.Nonnull
@@ -118,6 +123,18 @@ public class StoryboardLayer {
   public void setIdentifier(@javax.annotation.Nonnull String identifier) {
     this.identifier = identifier;
   }
+
+
+  /**
+   * The layer&#39;s zero-based index in the storyboard draw order.
+   * minimum: 0
+   * @return index
+   */
+  @javax.annotation.Nonnull
+  public Integer getIndex() {
+    return index;
+  }
+
 
 
   public StoryboardLayer osbLayer(@javax.annotation.Nonnull OsbLayer osbLayer) {
@@ -223,6 +240,7 @@ public class StoryboardLayer {
     }
     StoryboardLayer storyboardLayer = (StoryboardLayer) o;
     return Objects.equals(this.identifier, storyboardLayer.identifier) &&
+        Objects.equals(this.index, storyboardLayer.index) &&
         Objects.equals(this.osbLayer, storyboardLayer.osbLayer) &&
         Objects.equals(this.reverseDepth, storyboardLayer.reverseDepth) &&
         Objects.equals(this.samples, storyboardLayer.samples) &&
@@ -231,7 +249,7 @@ public class StoryboardLayer {
 
   @Override
   public int hashCode() {
-    return Objects.hash(identifier, osbLayer, reverseDepth, samples, sprites);
+    return Objects.hash(identifier, index, osbLayer, reverseDepth, samples, sprites);
   }
 
   @Override
@@ -239,6 +257,7 @@ public class StoryboardLayer {
     StringBuilder sb = new StringBuilder();
     sb.append("class StoryboardLayer {\n");
     sb.append("    identifier: ").append(toIndentedString(identifier)).append("\n");
+    sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    osbLayer: ").append(toIndentedString(osbLayer)).append("\n");
     sb.append("    reverseDepth: ").append(toIndentedString(reverseDepth)).append("\n");
     sb.append("    samples: ").append(toIndentedString(samples)).append("\n");
@@ -261,10 +280,10 @@ public class StoryboardLayer {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("identifier", "osbLayer", "reverseDepth", "samples", "sprites"));
+    openapiFields = new HashSet<String>(Arrays.asList("identifier", "index", "osbLayer", "reverseDepth", "samples", "sprites"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("identifier", "osbLayer", "reverseDepth", "samples", "sprites"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("identifier", "index", "osbLayer", "reverseDepth", "samples", "sprites"));
   }
 
   /**

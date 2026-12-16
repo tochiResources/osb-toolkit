@@ -107,11 +107,19 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
     const withLine = await client.scene2d.addChild(line, { root: withSprite.root });
     const withTriangle = await client.scene2d.addChild(triangle, { root: withLine.root });
     const scene = await client.scene2d.addChild(mesh, { root: withTriangle.root });
+    expect(scene.root?.index).toBe(0);
+    expect(scene.root?.children?.map(child => child.index)).toEqual([0, 1, 2, 3]);
     const range = await client.scene2d.timeRange(scene);
     expect(range).toBeDefined();
     const storyboard = await client.scene2d.generate(scene);
     const total = storyboard.layers.reduce((sum, layer) => sum + layer.sprites.length, 0);
     expect(total).toBe(6);
+    for (const [layerIndex, layer] of storyboard.layers.entries()) {
+      expect(layer.index).toBe(layerIndex);
+      expect(layer.sprites.map(sprite => sprite.index)).toEqual(
+        layer.sprites.map((_, spriteIndex) => spriteIndex)
+      );
+    }
   });
 
   it('builds and bakes a 3D scene through Scene3d value ops', async () => {
@@ -135,9 +143,11 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
       texturePath: 'sb/2d.png',
       origin: OsbOrigin.Centre,
     });
-    const scene2d = await client.scene2d.addChild(leaf, { root: { name: 'root' } });
+    const root = await client.scene2d.createNode({ name: 'root' });
+    const scene2d = await client.scene2d.addChild(leaf, { root });
+    expect(scene2d.root?.children?.[0]?.index).toBe(0);
     const baked = await client.scene3d.generate({
-      nodes: [{ sprite: 'sb/3d.png', scene2d }],
+      nodes: [{ index: 0, sprite: 'sb/3d.png', scene2d }],
       options: { endTime: 0 },
     });
     const paths = baked.sprites.map(sprite => sprite.spritePath);

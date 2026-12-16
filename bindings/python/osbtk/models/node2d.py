@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional
+from typing_extensions import Annotated
 from osbtk.models.line2d import Line2d
 from osbtk.models.mesh2d import Mesh2d
 from osbtk.models.osb_layer import OsbLayer
@@ -35,6 +36,7 @@ class Node2d(BaseModel):
     A node in a plain 2D scene tree.
     """ # noqa: E501
     children: Optional[List[Node2d]] = Field(default=None, description="Child nodes.")
+    index: Annotated[int, Field(strict=True, ge=0)] = Field(default=0, description="The node's zero-based index among its parent's children (`0` for a root node).")
     inherits_color: Optional[StrictBool] = Field(default=None, description="Whether children inherit this node's tint.", alias="inheritsColor")
     inherits_opacity: Optional[StrictBool] = Field(default=None, description="Whether children inherit this node's opacity.", alias="inheritsOpacity")
     inherits_transform: Optional[StrictBool] = Field(default=None, description="Whether children inherit this node's transform.", alias="inheritsTransform")
@@ -46,7 +48,7 @@ class Node2d(BaseModel):
     timeline: Optional[TransformTimeline2d] = Field(default=None, description="The node's per-field transform timeline.")
     transform: Optional[Transform2d] = Field(default=None, description="The node's static transform channels.")
     triangle: Optional[Triangle2d] = Field(default=None, description="A triangle leaf; absent for other node kinds.")
-    __properties: ClassVar[List[str]] = ["children", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "mesh", "name", "sprite", "timeline", "transform", "triangle"]
+    __properties: ClassVar[List[str]] = ["children", "index", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "mesh", "name", "sprite", "timeline", "transform", "triangle"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -78,8 +80,10 @@ class Node2d(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "index",
         ])
 
         _dict = self.model_dump(
@@ -179,6 +183,7 @@ class Node2d(BaseModel):
 
         _obj = cls.model_validate({
             "children": [Node2d.from_dict(_item) for _item in obj["children"]] if obj.get("children") is not None else None,
+            "index": obj.get("index") if obj.get("index") is not None else 0,
             "inheritsColor": obj.get("inheritsColor"),
             "inheritsOpacity": obj.get("inheritsOpacity"),
             "inheritsTransform": obj.get("inheritsTransform"),

@@ -37,6 +37,8 @@ type SpriteInfo struct {
 	FlipH bool `json:"flipH"`
 	// Whether the sprite starts vertically flipped.
 	FlipV bool `json:"flipV"`
+	// The sprite's zero-based index within its layer.
+	Index int32 `json:"index"`
 	// The layer index the sprite lives on.
 	Layer int32 `json:"layer"`
 	// The number of loop groups on the sprite.
@@ -78,6 +80,7 @@ func NewSpriteInfo(additive bool, color Color4, commandSplitThreshold float64, e
 	this.Exclude = exclude
 	this.FlipH = flipH
 	this.FlipV = flipV
+
 	this.Layer = layer
 	this.LoopCount = loopCount
 	this.Name = name
@@ -310,6 +313,25 @@ func (o *SpriteInfo) GetFlipVOk() (*bool, bool) {
 // SetFlipV sets field value
 func (o *SpriteInfo) SetFlipV(v bool) {
 	o.FlipV = v
+}
+
+// GetIndex returns the Index field value
+func (o *SpriteInfo) GetIndex() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Index
+}
+
+// GetIndexOk returns a tuple with the Index field value
+// and a boolean to check if the value has been set.
+func (o *SpriteInfo) GetIndexOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Index, true
 }
 
 // GetLayer returns the Layer field value
@@ -647,6 +669,7 @@ func (o *SpriteInfo) UnmarshalJSON(data []byte) (err error) {
 		"exclude",
 		"flipH",
 		"flipV",
+
 		"layer",
 		"loopCount",
 		"name",

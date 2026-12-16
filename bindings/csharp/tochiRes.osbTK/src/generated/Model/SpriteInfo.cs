@@ -220,6 +220,21 @@ namespace tochiRes.osbTK.Model
         public bool FlipV { get; set; }
 
         /// <summary>
+        /// The sprite&#39;s zero-based index within its layer.
+        /// </summary>
+        /// <value>The sprite&#39;s zero-based index within its layer.</value>
+        [DataMember(Name = "index", EmitDefaultValue = true)]
+        public int Index { get; private set; }
+
+        /// <summary>
+        /// Returns false as Index should not be serialized given that it's read-only.
+        /// </summary>
+        /// <returns>false (boolean)</returns>
+        public bool ShouldSerializeIndex()
+        {
+            return false;
+        }
+        /// <summary>
         /// The layer index the sprite lives on.
         /// </summary>
         /// <value>The layer index the sprite lives on.</value>
@@ -312,6 +327,7 @@ namespace tochiRes.osbTK.Model
             sb.Append("  Exclude: ").Append(Exclude).Append("\n");
             sb.Append("  FlipH: ").Append(FlipH).Append("\n");
             sb.Append("  FlipV: ").Append(FlipV).Append("\n");
+            sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  Layer: ").Append(Layer).Append("\n");
             sb.Append("  LoopCount: ").Append(LoopCount).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
@@ -344,6 +360,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Index (int) minimum
+            if (this.Index < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for Index, must be a value greater than or equal to 0.", new [] { "Index" });
+            }
+
             // Layer (int) minimum
             if (this.Layer < (int)0)
             {

@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictStr
 from typing import Any, ClassVar, Dict, List
+from typing_extensions import Annotated
 from osbtk.models.osb_layer import OsbLayer
 from osbtk.models.storyboard_sample import StoryboardSample
 from osbtk.models.storyboard_sprite import StoryboardSprite
@@ -34,11 +35,12 @@ class StoryboardLayer(BaseModel):
     A layer or group with its sprites and samples.
     """ # noqa: E501
     identifier: StrictStr = Field(description="The layer/group identifier (`\"\"` for an anonymous group).")
+    index: Annotated[int, Field(strict=True, ge=0)] = Field(default=0, description="The layer's zero-based index in the storyboard draw order.")
     osb_layer: OsbLayer = Field(description="The osu! layer this layer or group belongs to.", alias="osbLayer")
     reverse_depth: StrictBool = Field(description="Whether the group's children are emitted in reverse order.", alias="reverseDepth")
     samples: List[StoryboardSample] = Field(description="The layer's sound samples.")
     sprites: List[StoryboardSprite] = Field(description="The layer's sprites, in creation order.")
-    __properties: ClassVar[List[str]] = ["identifier", "osbLayer", "reverseDepth", "samples", "sprites"]
+    __properties: ClassVar[List[str]] = ["identifier", "index", "osbLayer", "reverseDepth", "samples", "sprites"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -92,8 +94,10 @@ class StoryboardLayer(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "index",
         ])
 
         _dict = self.model_dump(
@@ -126,6 +130,7 @@ class StoryboardLayer(BaseModel):
 
         _obj = cls.model_validate({
             "identifier": obj.get("identifier"),
+            "index": obj.get("index") if obj.get("index") is not None else 0,
             "osbLayer": obj.get("osbLayer"),
             "reverseDepth": obj.get("reverseDepth"),
             "samples": [StoryboardSample.from_dict(_item) for _item in obj["samples"]] if obj.get("samples") is not None else None,

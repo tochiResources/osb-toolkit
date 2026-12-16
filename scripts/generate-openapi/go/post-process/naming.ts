@@ -1,6 +1,8 @@
 import { readdirSync, readFileSync, renameSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 
+import { specPath } from '../../shared';
+
 /**
  * Renames the generated transport `APIClient` to `ClientAPI`, keeping the
  * plain `Client` name free for the hand-written bridge constructor.
@@ -106,4 +108,66 @@ func NewCubicBezierEasingWithAmplify(x1 float64, y1 float64, x2 float64, y2 floa
   if (!text.includes(old)) return;
   text = text.replace(old, fixed, 1);
   writeFileSync(path, text, 'utf8');
+}
+
+function pascal(name: string): string {
+  return name.charAt(0).toUpperCase() + name.slice(1);
+}
+
+function snake(name: string): string {
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+    .replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
+    .toLowerCase();
+}
+
+/** Removes generated mutators/serialization/constructor requirements for read-only model fields. */
+export function makeGoReadOnlyFieldsReadOnly(dir: string): void {
+  const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {
+    components: {
+      schemas: Record<string, { properties?: Record<string, { readOnly?: boolean }> }>;
+    };
+  };
+  for (const [schemaName, schema] of Object.entries(spec.components.schemas)) {
+    const readOnly = Object.entries(schema.properties ?? {})
+      .filter(([, property]) => property.readOnly)
+      .map(([name]) => name);
+    if (readOnly.length === 0) continue;
+    const path = join(dir, `model_${snake(schemaName)}.go`);
+    let text: string;
+    try {
+      text = readFileSync(path, 'utf8');
+    } catch {
+      continue;
+    }
+    for (const property of readOnly) {
+      const field = pascal(property);
+      // Remove the constructor parameter and assignment.
+      text = text.replace(
+        new RegExp(`(func New${schemaName}\\()([^)]*)(\\) \\*${schemaName} \\{)`),
+        (_match, head: string, params: string, tail: string) => {
+          const kept = params
+            .split(',')
+            .map(param => param.trim())
+            .filter(Boolean)
+            .filter(param => param.split(/\s+/)[0] !== property);
+          return `${head}${kept.join(', ')}${tail}`;
+        }
+      );
+      text = text.replace(new RegExp(`^\\s*this\\.${field} = ${property}\\s*$`, 'gm'), '');
+      // Remove the setter method and its comment block.
+      text = text.replace(
+        new RegExp(
+          `\\n(//[^\\n]*\\n)*// Set${field}[^\\n]*\\nfunc \\(o \\*${schemaName}\\) Set${field}\\(v [^)]*\\) \\{\\n[\\s\\S]*?\\n\\}\\n`,
+          'g'
+        ),
+        '\n'
+      );
+      // Remove the field from required-property validation and request serialization.
+      text = text.replace(new RegExp(`^\\s*"${property}",\\s*$`, 'gm'), '');
+      text = text.replace(new RegExp(`^\\s*toSerialize\\["${property}"\\] = [^\\n]+\\n`, 'gm'), '');
+      text = text.replace(new RegExp(`^\\s*case "${property}", "${property}":\\s*$`, 'gm'), '');
+    }
+    writeFileSync(path, text, 'utf8');
+  }
 }

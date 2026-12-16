@@ -345,8 +345,12 @@ describe('@tochii/osb-sdk-js (core)', () => {
       expect(await animation.texturePathAt(100)).toBe('generator/frame2.png');
       expect(await animation.endTime()).toBe(0);
       await animation.fade(0, 100, 0, 1);
+      const second = await layer.createSprite('generator/second.png', OsbOrigin.Centre);
+      expect((await second.info()).index).toBe(1);
       const listed = await layer.sprites();
       expect(listed.sprites[0]?.sprite).toBe(0);
+      expect(listed.sprites[0]?.index).toBe(0);
+      expect(listed.sprites[1]?.index).toBe(1);
       expect(listed.sprites[0]?.animation?.frames).toBe(4);
 
       const sample = await layer.createSample('audio/hit.wav', 100, 80);

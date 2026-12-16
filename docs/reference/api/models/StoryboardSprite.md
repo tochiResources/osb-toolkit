@@ -12,6 +12,7 @@
 | **exclude** | **Boolean** | Whether the sprite is excluded from output (&#x60;DiscardSprite&#x60;). | [default to null] |
 | **flipH** | **Boolean** | Whether the sprite starts horizontally flipped. | [default to null] |
 | **flipV** | **Boolean** | Whether the sprite starts vertically flipped. | [default to null] |
+| **index** | **Integer** | The sprite&#39;s zero-based index within its layer. | [readonly] [default to 0] |
 | **loops** | [**List**](StoryboardLoop.md) | The sprite&#39;s loop groups. | [default to null] |
 | **name** | **String** | The sprite&#39;s name (authoring metadata; empty by default). | [default to null] |
 | **opacity** | **Double** | The initial opacity. | [default to null] |

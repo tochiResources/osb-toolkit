@@ -1958,6 +1958,7 @@ mod tests {
         );
         let line: Value = serde_json::from_str(&line).unwrap();
         assert_eq!(line["kind"], "lineEx");
+        assert_eq!(line["index"], 0);
         assert_eq!(line["edgeSprite"], "sb/edge.png");
         assert_eq!(line["capSprite"], "sb/cap.png");
         assert_eq!(line["startThickness"][0]["value"], 1.0);

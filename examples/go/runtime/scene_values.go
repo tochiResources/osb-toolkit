@@ -94,7 +94,7 @@ func main() {
 		"line":           line.Line.IsSet(),
 		"triangle":       triangle.Triangle.IsSet(),
 		"mesh":           mesh.Mesh.IsSet(),
-		"node":           node.Name != nil,
+		"node":           node.Name.IsSet(),
 		"camera":         camera != nil,
 		"scene2d":        scene2d.Root != nil,
 		"world":          world.HasSpace(),

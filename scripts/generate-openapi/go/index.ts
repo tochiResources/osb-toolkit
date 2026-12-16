@@ -6,6 +6,7 @@ import { join } from 'node:path';
 import { runGenerator, targets } from '../shared';
 import {
   fixGoCubicBezierConstructor,
+  makeGoReadOnlyFieldsReadOnly,
   normalizeGoNames,
   emitGoClient,
   renameGoTransport,
@@ -48,6 +49,7 @@ export function generateGo(): void {
     }
     renameGoTransport(targets.go);
     normalizeGoNames(targets.go);
+    makeGoReadOnlyFieldsReadOnly(targets.go);
     fixGoCubicBezierConstructor(targets.go);
     emitGoClient();
     // Format the whole package tree, including the root models/APIs, the

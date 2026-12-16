@@ -73,6 +73,12 @@ fn create_storyboard_scopes_the_runtime() {
         sb.storyboard()
     })
     .unwrap();
+    for (layer_index, layer) in storyboard.layers.iter().enumerate() {
+        assert_eq!(layer.index, layer_index as i32);
+        for (sprite_index, sprite) in layer.sprites.iter().enumerate() {
+            assert_eq!(sprite.index, sprite_index as i32);
+        }
+    }
     let foreground = storyboard
         .layers
         .iter()
@@ -80,6 +86,22 @@ fn create_storyboard_scopes_the_runtime() {
         .expect("foreground layer");
     assert_eq!(foreground.sprites.len(), 1);
     assert!(!foreground.sprites[0].commands.is_empty());
+
+    // Generated models expose read-only indexes with defaults and keep
+    // sortIndex distinct from index in wire serialization.
+    use osb_sdk::models::{Node2d, Node3d};
+    let node = Node2d::new();
+    assert_eq!(node.index, 0);
+    assert!(serde_json::to_value(&node).unwrap().get("index").is_none());
+    let parsed: Node2d = serde_json::from_value(serde_json::json!({ "index": 4 })).unwrap();
+    assert_eq!(parsed.index, 4);
+    let node3d = Node3d {
+        sort_index: Some(Some(7.0)),
+        ..Default::default()
+    };
+    let value = serde_json::to_value(&node3d).unwrap();
+    assert_eq!(value["sortIndex"], 7.0);
+    assert!(value.get("index").is_none());
 
     let custom = osb_sdk::create_storyboard_with(
         osb_sdk::StoryboardOptions {

@@ -132,6 +132,10 @@ pub struct StoryboardTrigger {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct StoryboardSprite {
+    /// The sprite's zero-based index within its layer.
+    #[serde(default)]
+    #[schema(read_only, required = true, default = 0)]
+    pub index: usize,
     /// The sprite's name (authoring metadata; empty by default).
     pub name: String,
     /// The sprite's texture path (relative to the mapset).
@@ -188,6 +192,10 @@ pub struct StoryboardSample {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct StoryboardLayer {
+    /// The layer's zero-based index in the storyboard draw order.
+    #[serde(default)]
+    #[schema(read_only, required = true, default = 0)]
+    pub index: usize,
     /// The layer/group identifier (`""` for an anonymous group).
     pub identifier: String,
     /// The osu! layer this layer or group belongs to.
@@ -395,6 +403,7 @@ impl From<&RuntimeTrigger> for StoryboardTrigger {
 impl From<&RuntimeSprite> for StoryboardSprite {
     fn from(sprite: &RuntimeSprite) -> Self {
         StoryboardSprite {
+            index: 0,
             name: sprite.name.clone(),
             texture_path: sprite.texture_path.clone(),
             origin: sprite.origin,
@@ -424,10 +433,20 @@ impl From<&RuntimeSprite> for StoryboardSprite {
 impl From<&RuntimeLayer> for StoryboardLayer {
     fn from(layer: &RuntimeLayer) -> Self {
         StoryboardLayer {
+            index: 0,
             identifier: layer.identifier().to_string(),
             osb_layer: layer.osb_layer(),
             reverse_depth: layer.reverse_depth(),
-            sprites: layer.sprites().iter().map(StoryboardSprite::from).collect(),
+            sprites: layer
+                .sprites()
+                .iter()
+                .enumerate()
+                .map(|(index, sprite)| {
+                    let mut model = StoryboardSprite::from(sprite);
+                    model.index = index;
+                    model
+                })
+                .collect(),
             samples: layer
                 .samples()
                 .iter()
@@ -445,7 +464,15 @@ impl From<&RuntimeLayer> for StoryboardLayer {
 impl From<&RuntimeStoryboard> for Storyboard {
     fn from(storyboard: &RuntimeStoryboard) -> Self {
         Storyboard {
-            layers: storyboard.layers().map(StoryboardLayer::from).collect(),
+            layers: storyboard
+                .layers()
+                .enumerate()
+                .map(|(index, layer)| {
+                    let mut model = StoryboardLayer::from(layer);
+                    model.index = index;
+                    model
+                })
+                .collect(),
         }
     }
 }

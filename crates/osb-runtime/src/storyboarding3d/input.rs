@@ -150,7 +150,7 @@ pub struct NodeInput {
     pub sorter: Option<SorterType>,
     /// The node's sort key used by index sorters.
     #[serde(default)]
-    pub index: Option<f64>,
+    pub sort_index: Option<f64>,
     /// Whether this object draws below its parent sprite.
     #[serde(default)]
     pub draw_below_parent: Option<bool>,
@@ -1325,7 +1325,7 @@ pub fn build_node_base(input: &NodeInput) -> Node3d {
     node.inherits_rotation = input.inherits_rotation.unwrap_or(true);
     node.inherits_z_depth = input.inherits_z_depth.unwrap_or(true);
     node.sorter_type = input.sorter.unwrap_or_default();
-    node.index = input.index.unwrap_or(0.0);
+    node.sort_index = input.sort_index.unwrap_or(0.0);
     node.draw_below_parent = input.draw_below_parent.unwrap_or(false);
     node.children_inherit_layer = input.children_inherit_layer.unwrap_or(false);
     node.within_composition = input.within_composition.unwrap_or(false);
@@ -1704,8 +1704,8 @@ mod tests {
             r#"{
                 "nodes": [{
                     "kind": "group", "sorter": "byIndex", "children": [
-                        { "sprite": "sb/low.png", "index": 1 },
-                        { "sprite": "sb/high.png", "index": 5 }
+                        { "sprite": "sb/low.png", "sortIndex": 1 },
+                        { "sprite": "sb/high.png", "sortIndex": 5 }
                     ]
                 }],
                 "camera": { "position": [{ "time": 0, "value": [0, 0, 5] }] },

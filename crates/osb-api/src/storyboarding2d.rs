@@ -200,6 +200,10 @@ pub struct TransformTimeline2d {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
 pub struct Node2d {
+    /// The node's zero-based index among its parent's children (`0` for a root node).
+    #[serde(default)]
+    #[schema(read_only, required = true, default = 0)]
+    pub index: usize,
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
@@ -237,6 +241,21 @@ pub struct Node2d {
     /// Whether children inherit this node's tint.
     #[serde(default)]
     pub inherits_color: Option<bool>,
+}
+
+impl Node2d {
+    /// Reassigns this node's index and recursively reindexes its children.
+    pub fn reindex(&mut self, index: usize) {
+        self.index = index;
+        self.reindex_children();
+    }
+
+    /// Reassigns child indices from `0` without changing this node's own index.
+    pub fn reindex_children(&mut self) {
+        for (index, child) in self.children.iter_mut().enumerate() {
+            child.reindex(index);
+        }
+    }
 }
 
 /// A 2D camera node: pan, zoom, roll and anchor channels plus node-level
@@ -279,6 +298,15 @@ pub struct Camera2d {
     pub children: Vec<Node2d>,
 }
 
+impl Camera2d {
+    /// Reassigns child node indices from `0`.
+    pub fn reindex_nodes(&mut self) {
+        for (index, child) in self.children.iter_mut().enumerate() {
+            child.reindex(index);
+        }
+    }
+}
+
 /// A plain 2D scene: a node tree, timelines and a time range. Cameras belong to
 /// worlds, never scenes.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
@@ -305,6 +333,13 @@ pub struct Scene2d {
     /// The bake end time in milliseconds.
     #[serde(default)]
     pub end_time: Option<f64>,
+}
+
+impl Scene2d {
+    /// Reassigns the root node to index `0` and recursively reindexes every child.
+    pub fn reindex_nodes(&mut self) {
+        self.root.reindex(0);
+    }
 }
 
 /// A `Scene2d.generate` request: a plain 2D scene.

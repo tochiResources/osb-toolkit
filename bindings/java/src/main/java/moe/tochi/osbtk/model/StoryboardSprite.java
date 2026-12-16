@@ -106,6 +106,11 @@ public class StoryboardSprite {
   @javax.annotation.Nonnull
   private Boolean flipV;
 
+  public static final String SERIALIZED_NAME_INDEX = "index";
+  @SerializedName(SERIALIZED_NAME_INDEX)
+  @javax.annotation.Nonnull
+  private Integer index = 0;
+
   public static final String SERIALIZED_NAME_LOOPS = "loops";
   @SerializedName(SERIALIZED_NAME_LOOPS)
   @javax.annotation.Nonnull
@@ -374,6 +379,18 @@ public class StoryboardSprite {
   }
 
 
+  /**
+   * The sprite&#39;s zero-based index within its layer.
+   * minimum: 0
+   * @return index
+   */
+  @javax.annotation.Nonnull
+  public Integer getIndex() {
+    return index;
+  }
+
+
+
   public StoryboardSprite loops(@javax.annotation.Nonnull List<StoryboardLoop> loops) {
     this.loops = loops;
     return this;
@@ -580,6 +597,7 @@ public class StoryboardSprite {
         Objects.equals(this.exclude, storyboardSprite.exclude) &&
         Objects.equals(this.flipH, storyboardSprite.flipH) &&
         Objects.equals(this.flipV, storyboardSprite.flipV) &&
+        Objects.equals(this.index, storyboardSprite.index) &&
         Objects.equals(this.loops, storyboardSprite.loops) &&
         Objects.equals(this.name, storyboardSprite.name) &&
         Objects.equals(this.opacity, storyboardSprite.opacity) &&
@@ -597,7 +615,7 @@ public class StoryboardSprite {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, anchor, animation, color, commandSplitThreshold, commands, exclude, flipH, flipV, loops, name, opacity, origin, position, rotation, scale, texturePath, triggers);
+    return Objects.hash(additive, anchor, animation, color, commandSplitThreshold, commands, exclude, flipH, flipV, index, loops, name, opacity, origin, position, rotation, scale, texturePath, triggers);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -620,6 +638,7 @@ public class StoryboardSprite {
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
     sb.append("    flipH: ").append(toIndentedString(flipH)).append("\n");
     sb.append("    flipV: ").append(toIndentedString(flipV)).append("\n");
+    sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    loops: ").append(toIndentedString(loops)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    opacity: ").append(toIndentedString(opacity)).append("\n");
@@ -647,10 +666,10 @@ public class StoryboardSprite {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "anchor", "animation", "color", "commandSplitThreshold", "commands", "exclude", "flipH", "flipV", "loops", "name", "opacity", "origin", "position", "rotation", "scale", "texturePath", "triggers"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "anchor", "animation", "color", "commandSplitThreshold", "commands", "exclude", "flipH", "flipV", "index", "loops", "name", "opacity", "origin", "position", "rotation", "scale", "texturePath", "triggers"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "anchor", "color", "commandSplitThreshold", "commands", "exclude", "flipH", "flipV", "loops", "name", "opacity", "origin", "position", "rotation", "scale", "texturePath", "triggers"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "anchor", "color", "commandSplitThreshold", "commands", "exclude", "flipH", "flipV", "index", "loops", "name", "opacity", "origin", "position", "rotation", "scale", "texturePath", "triggers"));
   }
 
   /**

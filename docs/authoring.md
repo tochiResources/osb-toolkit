@@ -134,6 +134,27 @@ auto field = osbtk::osb_client::StoryboardField::SizeWidescreen;
 auto offset = osbtk::osb_client::OsuPlayfield::StoryboardOffset;
 ```
 
+## Model collection indexes and sorter keys
+
+Nodes, sprites and storyboard layers returned by runtime operations expose a
+read-only integer `index` field that is populated from collection position:
+
+| Model                            | `index` meaning                                                                      |
+| -------------------------------- | ------------------------------------------------------------------------------------ |
+| `Node2d`, `Node3d`               | Zero-based position among its parent's children (`0` for a root or standalone node). |
+| `StoryboardSprite`, `SpriteInfo` | Zero-based index within its layer (`SpriteInfo.index` equals `SpriteInfo.sprite`).   |
+| `StoryboardLayer`                | Zero-based index in the storyboard draw order.                                       |
+
+Read-only indexes do not need to be supplied by callers: generated constructors
+default them to `0`, and SDK request serialization omits read-only fields while
+runtime responses still populate them. In languages that can enforce
+read-only access (such as TypeScript `readonly` and C#/Java private setters),
+attempting to assign the field after construction is rejected.
+
+`Node3d` keeps the index-sorter key separate in `sortIndex` (`sort_index` in
+Rust). The `byIndex` and `byIndexReversed` sorters compare `sortIndex`, while
+`index` always reports the node's position among its siblings.
+
 ## `.osb` parsing and export
 
 ```ts

@@ -105,6 +105,12 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
     try {
       await effect.generate();
       const storyboard = await effect.storyboard();
+      for (const [layerIndex, layer] of storyboard.layers.entries()) {
+        expect(layer.index).toBe(layerIndex);
+        expect(layer.sprites.map(sprite => sprite.index)).toEqual(
+          layer.sprites.map((_, spriteIndex) => spriteIndex)
+        );
+      }
       const result = await client.optimize.optimizeStoryboard({}, storyboard);
       expect(result.osb).toContain('"sb/hello.png"');
       expect(result.osb).toContain('L,');

@@ -199,8 +199,33 @@ int main() {
         layer.samples().at("samples").array()[0].at("exclude").boolean() != true) {
         return fail("client runtime sample helpers");
     }
-    if (layer.sprites().at("sprites").array().size() != 2) {
-        return fail("client runtime layer listings");
+    if (layer.sprites().at("sprites").array().size() != 2 ||
+        layer.sprites().at("sprites").array()[0].at("index").number() != 0 ||
+        layer.sprites().at("sprites").array()[1].at("index").number() != 1 ||
+        animation.info().at("index").number() != 1) {
+        return fail("client runtime layer listings indexes");
+    }
+    const std::vector<osbtk::sdk::Json>& layers = generator.storyboard().at("layers").array();
+    for (std::size_t index = 0; index < layers.size(); index++) {
+        if (layers[index].at("index").number() != static_cast<double>(index)) {
+            return fail("client runtime storyboard layer index");
+        }
+        const std::vector<osbtk::sdk::Json>& layer_sprites =
+            layers[index].at("sprites").array();
+        for (std::size_t sprite_index = 0; sprite_index < layer_sprites.size(); sprite_index++) {
+            if (layer_sprites[sprite_index].at("index").number() !=
+                static_cast<double>(sprite_index)) {
+                return fail("client runtime storyboard sprite index");
+            }
+        }
+    }
+    osbtk::osb_client::Node2dModel node_model;
+    node_model.index = 5;
+    node_model.name = "node";
+    const std::string node_json = osbtk::osb_client::json(node_model);
+    if (node_json.find("\"index\"") != std::string::npos ||
+        node_json.find("\"name\":\"node\"") == std::string::npos) {
+        return fail("client readonly node model serialization");
     }
 
     osbtk::sdk::Json commands = sprite.commands();

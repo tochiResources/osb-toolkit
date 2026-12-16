@@ -345,4 +345,29 @@ class OsbTKSdkCoreTest {
         }
     }
 
+    @Test
+    void exposesReadOnlyCollectionIndexes() throws Exception {
+        try (Generator sb = new Generator()) {
+            Layer layer = sb.getLayer("Foreground");
+            layer.createSprite("sb/first.png", OsbOrigin.CENTRE);
+            Sprite second = layer.createSprite("sb/second.png", OsbOrigin.CENTRE);
+            assertEquals(0, layer.sprites().getSprites().get(0).getIndex().intValue());
+            assertEquals(1, second.info().getIndex().intValue());
+            Storyboard storyboard = sb.storyboard();
+            for (int layerIndex = 0; layerIndex < storyboard.getLayers().size(); layerIndex++) {
+                StoryboardLayer storyboardLayer = storyboard.getLayers().get(layerIndex);
+                assertEquals(layerIndex, storyboardLayer.getIndex().intValue());
+                for (int spriteIndex = 0; spriteIndex < storyboardLayer.getSprites().size(); spriteIndex++) {
+                    assertEquals(
+                            spriteIndex,
+                            storyboardLayer.getSprites().get(spriteIndex).getIndex().intValue());
+                }
+            }
+        }
+        Node2d node = new Node2d().name("root");
+        assertEquals(0, node.getIndex().intValue());
+        Node2d parsed = Node2d.fromJson("{\"index\":3,\"name\":\"n\"}");
+        assertEquals(3, parsed.getIndex().intValue());
+    }
+
 }

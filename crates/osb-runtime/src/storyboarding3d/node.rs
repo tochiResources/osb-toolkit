@@ -26,9 +26,9 @@ pub enum SorterType {
     /// Keep insertion order.
     #[default]
     Default,
-    /// Sort by descending `index`.
+    /// Sort by descending `sortIndex`.
     ByIndex,
-    /// Sort by ascending `index`.
+    /// Sort by ascending `sortIndex`.
     ByIndexReversed,
     /// Draw 2D children before 3D children.
     First2dThen3d,
@@ -282,8 +282,8 @@ pub struct Node3d {
     pub opacity: KeyframedValue<f64>,
     /// Child ordering strategy (`Default` keeps insertion order).
     pub sorter_type: SorterType,
-    /// A child's sort key/style index.
-    pub index: f64,
+    /// The node's sort key used by index sorters.
+    pub sort_index: f64,
     /// Draw this object below its parent sprite.
     pub draw_below_parent: bool,
     /// Whether children inherit this object's osu! layer.
@@ -324,7 +324,7 @@ impl Default for Node3d {
             color: KeyframedValue::new(),
             opacity: KeyframedValue::new(),
             sorter_type: SorterType::Default,
-            index: 0.0,
+            sort_index: 0.0,
             draw_below_parent: false,
             children_inherit_layer: false,
             within_composition: false,
@@ -482,7 +482,7 @@ impl Object3d for Node3d {
     }
 
     fn sort_index(&self) -> f64 {
-        self.index
+        self.sort_index
     }
 
     fn draws_below_parent(&self) -> bool {
@@ -710,7 +710,7 @@ impl Object3d for Sprite3d {
     }
 
     fn sort_index(&self) -> f64 {
-        self.node.index
+        self.node.sort_index
     }
 
     fn draws_below_parent(&self) -> bool {
@@ -864,7 +864,7 @@ impl Object3d for Line3d {
     }
 
     fn sort_index(&self) -> f64 {
-        self.node.index
+        self.node.sort_index
     }
 
     fn draws_below_parent(&self) -> bool {
@@ -1059,7 +1059,7 @@ impl Object3d for Line3dEx {
         self.node.sorter_type
     }
     fn sort_index(&self) -> f64 {
-        self.node.index
+        self.node.sort_index
     }
     fn draws_below_parent(&self) -> bool {
         self.node.draw_below_parent
@@ -1307,7 +1307,7 @@ impl Object3d for Triangle3d {
     }
 
     fn sort_index(&self) -> f64 {
-        self.node.index
+        self.node.sort_index
     }
 
     fn draws_below_parent(&self) -> bool {
@@ -1471,7 +1471,7 @@ impl Object3d for Mesh3d {
     }
 
     fn sort_index(&self) -> f64 {
-        self.node.index
+        self.node.sort_index
     }
 
     fn draws_below_parent(&self) -> bool {

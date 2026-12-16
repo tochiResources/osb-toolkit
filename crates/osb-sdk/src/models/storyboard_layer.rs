@@ -17,6 +17,9 @@ pub struct StoryboardLayer {
     /// The layer/group identifier (`\"\"` for an anonymous group).
     #[serde(rename = "identifier")]
     pub identifier: String,
+    /// The layer's zero-based index in the storyboard draw order.
+    #[serde(rename = "index", default, skip_serializing)]
+    pub index: i32,
     /// The osu! layer this layer or group belongs to.
     #[serde(rename = "osbLayer")]
     pub osb_layer: models::OsbLayer,
@@ -42,6 +45,7 @@ impl StoryboardLayer {
     ) -> StoryboardLayer {
         StoryboardLayer {
             identifier,
+            index: 0,
             osb_layer,
             reverse_depth,
             samples,

@@ -753,7 +753,12 @@ function encodeValue(value: TypedType, expression: string): string {
   }
 }
 
-function emitSerializer(name: string, fields: TypedField[], fn = 'json'): string {
+function emitSerializer(
+  name: string,
+  fields: TypedField[],
+  fn = 'json',
+  omit?: Set<string>
+): string {
   const lines = [
     `inline std::string ${fn}(const ${name}& value) {`,
     '    std::string body = "{";',
@@ -765,6 +770,7 @@ function emitSerializer(name: string, fields: TypedField[], fn = 'json'): string
     '    };',
   ];
   for (const field of fields) {
+    if (omit?.has(field.name)) continue;
     const name = cppIdentifier(field.name);
     const expression = field.optional
       ? encodeValue(field.value, `*value.${name}`)
@@ -2206,6 +2212,16 @@ export function emitCppOsbClient(): void {
   );
   const modelNames = collectModels(contract, typedOptions);
   const modelFields = new Map(modelNames.map(name => [name, schemaFields(name, contract)]));
+  const readOnlyModelFields = new Map(
+    modelNames.map(name => [
+      name,
+      new Set(
+        Object.entries<any>(contract.schemas[name]?.properties ?? {})
+          .filter(([, property]) => property.readOnly)
+          .map(([key]) => snake(key))
+      ),
+    ])
+  );
 
   const vectorItems = new Map<string, TypedType>();
   for (const fields of [
@@ -2233,7 +2249,14 @@ export function emitCppOsbClient(): void {
     'inline std::string json(const sdk::Color4& value) {\n        return "{\\"r\\":" + sdk::detail::number(value.r) + ",\\"g\\":" + sdk::detail::number(value.g) + ",\\"b\\":" + sdk::detail::number(value.b) + ",\\"a\\":" + sdk::detail::number(value.a) + "}";\n    }',
     'inline std::string json(const sdk::Vector3& value) {\n        return "{\\"x\\":" + sdk::detail::number(value.x) + ",\\"y\\":" + sdk::detail::number(value.y) + ",\\"z\\":" + sdk::detail::number(value.z) + "}";\n    }',
     'inline std::string json(const sdk::Vector4& value) {\n        return "{\\"x\\":" + sdk::detail::number(value.x) + ",\\"y\\":" + sdk::detail::number(value.y) + ",\\"z\\":" + sdk::detail::number(value.z) + ",\\"w\\":" + sdk::detail::number(value.w) + "}";\n    }',
-    ...modelNames.map(name => emitSerializer(cppModelName(name), modelFields.get(name)!)),
+    ...modelNames.map(name =>
+      emitSerializer(
+        cppModelName(name),
+        modelFields.get(name)!,
+        'json',
+        readOnlyModelFields.get(name)
+      )
+    ),
     ...[...vectorItems.values()].map(item => emitVectorSerializer(item)),
     ...typedOptions.map(option =>
       emitSerializer(option.name, typedFields(option, contract), 'request_json')

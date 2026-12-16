@@ -506,6 +506,8 @@ struct Triangle2dModel {
 struct Node2dModel {
     /// Child nodes.
     std::optional<std::vector<Node2dModel>> children;
+    /// The node's zero-based index among its parent's children (`0` for a root node).
+    int index = 0;
     /// Whether children inherit this node's tint.
     std::optional<bool> inherits_color;
     /// Whether children inherit this node's opacity.
@@ -698,8 +700,8 @@ struct Node3dModel {
     std::optional<std::vector<std::string>> frames;
     /// Whether this node carries 3D content.
     std::optional<bool> has3d;
-    /// The node's sort key used by index sorters.
-    std::optional<double> index;
+    /// The node's zero-based index among its parent's children (`0` for a root node).
+    int index = 0;
     /// Whether the node inherits its parent's tint.
     std::optional<bool> inherits_color;
     /// Whether the node inherits its parent's opacity.
@@ -748,6 +750,8 @@ struct Node3dModel {
     std::optional<std::vector<Keyframe3>> scale;
     /// A 2D scene drawn in this node's local space.
     std::optional<Scene2dModel> scene2d;
+    /// The node's sort key used by index sorters.
+    std::optional<double> sort_index;
     /// The child ordering strategy used during traversal.
     std::optional<std::string> sorter;
     /// The sprite texture path (required for a sprite, optional otherwise).
@@ -906,6 +910,8 @@ struct StoryboardSprite {
     bool flip_h = false;
     /// Whether the sprite starts vertically flipped.
     bool flip_v = false;
+    /// The sprite's zero-based index within its layer.
+    int index = 0;
     /// The sprite's loop groups.
     std::vector<StoryboardLoop> loops = {};
     /// The sprite's name (authoring metadata; empty by default).
@@ -930,6 +936,8 @@ struct StoryboardSprite {
 struct StoryboardLayer {
     /// The layer/group identifier (`""` for an anonymous group).
     std::string identifier = "";
+    /// The layer's zero-based index in the storyboard draw order.
+    int index = 0;
     /// The osu! layer this layer or group belongs to.
     sdk::OsbLayer osb_layer = {};
     /// Whether the group's children are emitted in reverse order.
@@ -4691,7 +4699,6 @@ inline std::string json(const Node3dModel& value) {
     if (value.frame_delay) add("frameDelay", sdk::detail::number(*value.frame_delay));
     if (value.frames) add("frames", json(*value.frames));
     if (value.has3d) add("has3d", (*value.has3d ? "true" : "false"));
-    if (value.index) add("index", sdk::detail::number(*value.index));
     if (value.inherits_color) add("inheritsColor", (*value.inherits_color ? "true" : "false"));
     if (value.inherits_opacity) add("inheritsOpacity", (*value.inherits_opacity ? "true" : "false"));
     if (value.inherits_rotation) add("inheritsRotation", (*value.inherits_rotation ? "true" : "false"));
@@ -4716,6 +4723,7 @@ inline std::string json(const Node3dModel& value) {
     if (value.rotation_z) add("rotationZ", json(*value.rotation_z));
     if (value.scale) add("scale", json(*value.scale));
     if (value.scene2d) add("scene2d", json(*value.scene2d));
+    if (value.sort_index) add("sortIndex", sdk::detail::number(*value.sort_index));
     if (value.sorter) add("sorter", sdk::detail::quote(*value.sorter));
     if (value.sprite) add("sprite", sdk::detail::quote(*value.sprite));
     if (value.sprite_rotation) add("spriteRotation", json(*value.sprite_rotation));

@@ -1,2 +1,7 @@
 export { emitGoClient } from '../../osb_client';
-export { fixGoCubicBezierConstructor, normalizeGoNames, renameGoTransport } from './naming';
+export {
+  fixGoCubicBezierConstructor,
+  makeGoReadOnlyFieldsReadOnly,
+  normalizeGoNames,
+  renameGoTransport,
+} from './naming';

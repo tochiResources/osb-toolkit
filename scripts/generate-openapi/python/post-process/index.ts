@@ -53,17 +53,73 @@ export function addCubicBezierConstructor(modelsDir: string): void {
   writeFileSync(path, text, 'utf8');
 }
 
+function snake(name: string): string {
+  return name
+    .replace(/([a-z0-9])([A-Z])/g, '$1_$2')
+    .replace(/([A-Z])([A-Z][a-z])/g, '$1_$2')
+    .toLowerCase();
+}
+
+/** Gives read-only fields a default so request models can be constructed without them. */
+export function defaultReadOnlyFields(modelsDir: string): void {
+  const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {
+    components: {
+      schemas: Record<
+        string,
+        {
+          properties?: Record<string, { readOnly?: boolean; default?: unknown }>;
+        }
+      >;
+    };
+  };
+  for (const file of readdirSync(modelsDir).filter(file => file.endsWith('.py'))) {
+    const path = join(modelsDir, file);
+    let text = readFileSync(path, 'utf8');
+    const classMatch = /^class (\w+)\(BaseModel\):/m.exec(text);
+    if (!classMatch) continue;
+    const properties = spec.components.schemas[classMatch[1]!]?.properties ?? {};
+    let changed = false;
+    for (const [property, definition] of Object.entries(properties)) {
+      if (!definition.readOnly) continue;
+      const field = snake(property);
+      const fallback =
+        definition.default === undefined
+          ? 'None'
+          : typeof definition.default === 'string'
+            ? JSON.stringify(definition.default)
+            : String(definition.default);
+      const pattern = new RegExp(`^(    ${field}: .+? = Field\\()(.+)(\\)\\s*)$`, 'm');
+      const next = text.replace(pattern, (match, head, args, tail) =>
+        args.includes('default=') ? match : `${head}default=${fallback}, ${args}${tail}`
+      );
+      if (next !== text) {
+        text = next;
+        changed = true;
+      }
+    }
+    if (changed) writeFileSync(path, text, 'utf8');
+  }
+}
+
 /** Adds positional required-field constructors to generated Python pydantic models. */
 export function addRequiredModelConstructors(modelsDir: string): void {
   const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {
-    components: { schemas: Record<string, { required?: string[] }> };
+    components: {
+      schemas: Record<
+        string,
+        { required?: string[]; properties?: Record<string, { readOnly?: boolean }> }
+      >;
+    };
   };
   for (const file of readdirSync(modelsDir).filter(file => file.endsWith('.py'))) {
     let text = readFileSync(join(modelsDir, file), 'utf8');
     const classMatch = /^class (\w+)\(BaseModel\):/m.exec(text);
     if (!classMatch) continue;
     const name = classMatch[1]!;
-    const required = [...(spec.components.schemas[name]?.required ?? [])].sort();
+    const schema = spec.components.schemas[name];
+    const required = [...(schema?.required ?? [])]
+      .filter(property => !schema?.properties?.[property]?.readOnly)
+      .sort();
     if (required.length === 0 || text.includes('    def __init__(')) continue;
     const fields = new Map<string, { name: string; type: string }>();
     for (const match of text.matchAll(/^    ([A-Za-z_]\w*): (.+?) = Field\((.+)\)\s*$/gm)) {

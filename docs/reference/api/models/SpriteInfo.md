@@ -11,6 +11,7 @@
 | **exclude** | **Boolean** | Whether the sprite is excluded from output. | [default to null] |
 | **flipH** | **Boolean** | Whether the sprite starts horizontally flipped. | [default to null] |
 | **flipV** | **Boolean** | Whether the sprite starts vertically flipped. | [default to null] |
+| **index** | **Integer** | The sprite&#39;s zero-based index within its layer. | [readonly] [default to 0] |
 | **layer** | **Integer** | The layer index the sprite lives on. | [default to null] |
 | **loopCount** | **Integer** | The number of loop groups on the sprite. | [default to null] |
 | **name** | **String** | The sprite&#39;s name (authoring metadata; empty by default). | [default to null] |

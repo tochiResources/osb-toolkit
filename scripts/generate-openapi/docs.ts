@@ -32,11 +32,26 @@ export function generateDocs(): void {
     // generated pages before writing the fresh set.
     rmSync(join(output, 'models'), { recursive: true, force: true });
     mkdirSync(join(output, 'models'), { recursive: true });
+    const spec = JSON.parse(readFileSync(specPath, 'utf8')) as {
+      components: {
+        schemas: Record<string, { properties?: Record<string, { readOnly?: boolean }> }>;
+      };
+    };
     const modelFiles = readdirSync(join(out, 'Models')).filter(file => file.endsWith('.md'));
     for (const file of modelFiles) {
-      const text = readFileSync(join(out, 'Models', file), 'utf8')
+      let text = readFileSync(join(out, 'Models', file), 'utf8')
         .replaceAll('../Models/', './')
         .replace(/\[\[Back to Model list\].*$/m, '');
+      const schemaName = file.replace(/\.md$/, '');
+      const properties = spec.components.schemas[schemaName]?.properties ?? {};
+      for (const [property, definition] of Object.entries(properties)) {
+        if (!definition.readOnly) continue;
+        const row = new RegExp(
+          `^(\\| \\*\\*${property}\\*\\* \\|[^\\n]*?)(\\[default to [^\\]]+\\] \\|)$`,
+          'm'
+        );
+        text = text.replace(row, '$1[readonly] $2');
+      }
       writeFileSync(join(output, 'models', file), text, 'utf8');
     }
     writeFileSync(

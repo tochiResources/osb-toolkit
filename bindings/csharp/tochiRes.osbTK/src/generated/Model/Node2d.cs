@@ -44,6 +44,11 @@ namespace tochiRes.osbTK.Model
         /// <summary>
         /// Initializes a new instance of the <see cref="Node2d" /> class.
         /// </summary>
+        [JsonConstructorAttribute]
+        protected Node2d() { }
+        /// <summary>
+        /// Initializes a new instance of the <see cref="Node2d" /> class.
+        /// </summary>
         /// <param name="children">Child nodes..</param>
         /// <param name="inheritsColor">Whether children inherit this node&#39;s tint..</param>
         /// <param name="inheritsOpacity">Whether children inherit this node&#39;s opacity..</param>
@@ -79,6 +84,21 @@ namespace tochiRes.osbTK.Model
         [DataMember(Name = "children", EmitDefaultValue = false)]
         public List<Node2d> Children { get; set; }
 
+        /// <summary>
+        /// The node&#39;s zero-based index among its parent&#39;s children (&#x60;0&#x60; for a root node).
+        /// </summary>
+        /// <value>The node&#39;s zero-based index among its parent&#39;s children (&#x60;0&#x60; for a root node).</value>
+        [DataMember(Name = "index", EmitDefaultValue = true)]
+        public int Index { get; private set; }
+
+        /// <summary>
+        /// Returns false as Index should not be serialized given that it's read-only.
+        /// </summary>
+        /// <returns>false (boolean)</returns>
+        public bool ShouldSerializeIndex()
+        {
+            return false;
+        }
         /// <summary>
         /// Whether children inherit this node&#39;s tint.
         /// </summary>
@@ -158,6 +178,7 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class Node2d {\n");
             sb.Append("  Children: ").Append(Children).Append("\n");
+            sb.Append("  Index: ").Append(Index).Append("\n");
             sb.Append("  InheritsColor: ").Append(InheritsColor).Append("\n");
             sb.Append("  InheritsOpacity: ").Append(InheritsOpacity).Append("\n");
             sb.Append("  InheritsTransform: ").Append(InheritsTransform).Append("\n");
@@ -189,6 +210,12 @@ namespace tochiRes.osbTK.Model
         /// <returns>Validation Result</returns>
         IEnumerable<ValidationResult> IValidatableObject.Validate(ValidationContext validationContext)
         {
+            // Index (int) minimum
+            if (this.Index < (int)0)
+            {
+                yield return new ValidationResult("Invalid value for Index, must be a value greater than or equal to 0.", new [] { "Index" });
+            }
+
             yield break;
         }
     }

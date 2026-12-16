@@ -105,6 +105,7 @@ pub fn node3d_create(value: &Value) -> String {
         Err(error) => return error_json(&error),
     };
     let mut object = serde_json::Map::new();
+    object.insert("index".to_string(), json!(0));
     object.insert("kind".to_string(), json!("group"));
     if let Some(name) = request.name {
         object.insert("name".to_string(), json!(name));
@@ -125,17 +126,11 @@ pub fn node3d_add_child(value: &Value) -> String {
             "a camera or scene may only be added to a world, scene or timeline, not to another node",
         );
     }
-    let mut node = serde_json::to_value(request.node).unwrap_or_default();
-    let Some(object) = node.as_object_mut() else {
-        return error_json("Node3d.addChild requires an object node");
-    };
-    let children = object
-        .entry("children".to_string())
-        .or_insert_with(|| json!([]));
-    let Some(children) = children.as_array_mut() else {
-        return error_json("Node3d.addChild requires an array `children`");
-    };
-    children.push(serde_json::to_value(request.child).unwrap_or_default());
+    let mut node = request.node;
+    node.reindex_children();
+    let mut child = request.child;
+    child.reindex(node.children.len());
+    node.children.push(child);
     to_json(&node)
 }
 
@@ -268,7 +263,10 @@ pub fn line3d_ex_create(value: &Value) -> String {
     if let Some(value) = request.end_thickness {
         extra["endThickness"] = json!([{ "time": 0.0, "value": value }]);
     }
-    to_json(&node_json("lineEx", extra))
+    match parse::<Node3d>(&node_json("lineEx", extra)) {
+        Ok(node) => to_json(&node),
+        Err(error) => error_json(&error),
+    }
 }
 
 pub fn triangle3d_value(value: &Value) -> Result<Node3d, String> {
@@ -466,6 +464,7 @@ pub fn node2d_create(value: &Value) -> String {
         Err(error) => return error_json(&error),
     };
     let mut object = serde_json::Map::new();
+    object.insert("index".to_string(), json!(0));
     if let Some(name) = request.name {
         object.insert("name".to_string(), json!(name));
     }
@@ -480,17 +479,11 @@ pub fn node2d_add_child(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    let mut node = serde_json::to_value(request.node).unwrap_or_default();
-    let Some(object) = node.as_object_mut() else {
-        return error_json("Node2d.addChild requires an object node");
-    };
-    let children = object
-        .entry("children".to_string())
-        .or_insert_with(|| json!([]));
-    let Some(children) = children.as_array_mut() else {
-        return error_json("Node2d.addChild requires an array `children`");
-    };
-    children.push(serde_json::to_value(request.child).unwrap_or_default());
+    let mut node = request.node;
+    node.reindex_children();
+    let mut child = request.child;
+    child.reindex(node.children.len());
+    node.children.push(child);
     to_json(&node)
 }
 
@@ -619,11 +612,13 @@ pub fn generator_create_scene2d(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    to_json(&osb_api::storyboarding2d::Scene2d {
+    let mut scene = osb_api::storyboarding2d::Scene2d {
         name: request.name,
         index: request.index,
         ..Default::default()
-    })
+    };
+    scene.reindex_nodes();
+    to_json(&scene)
 }
 
 pub fn generator_create_scene3d(value: &Value) -> String {
@@ -631,11 +626,13 @@ pub fn generator_create_scene3d(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    to_json(&Scene3d {
+    let mut scene = Scene3d {
         name: request.name,
         index: request.index,
         ..Default::default()
-    })
+    };
+    scene.reindex_nodes();
+    to_json(&scene)
 }
 
 pub fn generator_generate_scene(value: &Value) -> String {
@@ -723,6 +720,7 @@ pub fn generator_create_node3d(value: &Value) -> String {
 
 fn empty_node3d() -> Node3d {
     Node3d {
+        index: 0,
         name: None,
         layer: None,
         kind: None,
@@ -747,7 +745,7 @@ fn empty_node3d() -> Node3d {
         inherits_z_depth: None,
         use_distance_fade: None,
         sorter: None,
-        index: None,
+        sort_index: None,
         draw_below_parent: None,
         children_inherit_layer: None,
         within_composition: None,

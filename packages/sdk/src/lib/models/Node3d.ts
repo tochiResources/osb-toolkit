@@ -174,9 +174,9 @@ export interface Node3d {
      */
     has3d?: boolean | null;
     /**
-     * The node's sort key used by index sorters.
+     * The node's zero-based index among its parent's children (`0` for a root node).
      */
-    index?: number | null;
+    readonly index: number;
     /**
      * Whether the node inherits its parent's tint.
      */
@@ -274,6 +274,10 @@ export interface Node3d {
      */
     scene2d?: Scene2d | null;
     /**
+     * The node's sort key used by index sorters.
+     */
+    sortIndex?: number | null;
+    /**
      * The child ordering strategy used during traversal.
      */
     sorter?: SorterType | null;
@@ -333,6 +337,7 @@ export interface Node3d {
  * Check if a given object implements the Node3d interface.
  */
 export function instanceOfNode3d(value: object): value is Node3d {
+    if (!('index' in value) || value['index'] === undefined) return false;
     return true;
 }
 
@@ -370,7 +375,7 @@ export function Node3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): No
         'frameDelay': json['frameDelay'] === undefined ? undefined : json['frameDelay'] === null ? null : json['frameDelay'],
         'frames': json['frames'] == null ? undefined : json['frames'],
         'has3d': json['has3d'] === undefined ? undefined : json['has3d'] === null ? null : json['has3d'],
-        'index': json['index'] === undefined ? undefined : json['index'] === null ? null : json['index'],
+        'index': json['index'],
         'inheritsColor': json['inheritsColor'] === undefined ? undefined : json['inheritsColor'] === null ? null : json['inheritsColor'],
         'inheritsOpacity': json['inheritsOpacity'] === undefined ? undefined : json['inheritsOpacity'] === null ? null : json['inheritsOpacity'],
         'inheritsRotation': json['inheritsRotation'] === undefined ? undefined : json['inheritsRotation'] === null ? null : json['inheritsRotation'],
@@ -395,6 +400,7 @@ export function Node3dFromJSONTyped(json: any, ignoreDiscriminator: boolean): No
         'rotationZ': json['rotationZ'] == null ? undefined : ((json['rotationZ'] as Array<any>).map(Keyframe1FromJSON)),
         'scale': json['scale'] == null ? undefined : ((json['scale'] as Array<any>).map(Keyframe3FromJSON)),
         'scene2d': json['scene2d'] === undefined ? undefined : json['scene2d'] === null ? null : Scene2dFromJSON(json['scene2d']),
+        'sortIndex': json['sortIndex'] === undefined ? undefined : json['sortIndex'] === null ? null : json['sortIndex'],
         'sorter': json['sorter'] === undefined ? undefined : json['sorter'] === null ? null : SorterTypeFromJSON(json['sorter']),
         'sprite': json['sprite'] == null ? undefined : json['sprite'],
         'spriteRotation': json['spriteRotation'] == null ? undefined : ((json['spriteRotation'] as Array<any>).map(Keyframe1FromJSON)),
@@ -421,7 +427,7 @@ export function Node3dToJSON(json: any): Node3d {
 /**
  * Encodes `Node3d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node3dToJSONTyped(value?: Node3d | null, ignoreDiscriminator: boolean = false): any {
+export function Node3dToJSONTyped(value?: Omit<Node3d, 'index'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }
@@ -446,7 +452,6 @@ export function Node3dToJSONTyped(value?: Node3d | null, ignoreDiscriminator: bo
         'frameDelay': value['frameDelay'],
         'frames': value['frames'],
         'has3d': value['has3d'],
-        'index': value['index'],
         'inheritsColor': value['inheritsColor'],
         'inheritsOpacity': value['inheritsOpacity'],
         'inheritsRotation': value['inheritsRotation'],
@@ -471,6 +476,7 @@ export function Node3dToJSONTyped(value?: Node3d | null, ignoreDiscriminator: bo
         'rotationZ': value['rotationZ'] == null ? undefined : ((value['rotationZ'] as Array<any>).map(Keyframe1ToJSON)),
         'scale': value['scale'] == null ? undefined : ((value['scale'] as Array<any>).map(Keyframe3ToJSON)),
         'scene2d': Scene2dToJSON(value['scene2d']),
+        'sortIndex': value['sortIndex'],
         'sorter': SorterTypeToJSON(value['sorter']),
         'sprite': value['sprite'],
         'spriteRotation': value['spriteRotation'] == null ? undefined : ((value['spriteRotation'] as Array<any>).map(Keyframe1ToJSON)),

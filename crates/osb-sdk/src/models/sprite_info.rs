@@ -43,6 +43,9 @@ pub struct SpriteInfo {
     /// Whether the sprite starts vertically flipped.
     #[serde(rename = "flipV")]
     pub flip_v: bool,
+    /// The sprite's zero-based index within its layer.
+    #[serde(rename = "index", default, skip_serializing)]
+    pub index: i32,
     /// The layer index the sprite lives on.
     #[serde(rename = "layer")]
     pub layer: i32,
@@ -113,6 +116,7 @@ impl SpriteInfo {
             exclude,
             flip_h,
             flip_v,
+            index: 0,
             layer,
             loop_count,
             name,

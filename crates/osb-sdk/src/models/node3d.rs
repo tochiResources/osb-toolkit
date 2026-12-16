@@ -128,14 +128,9 @@ pub struct Node3d {
         skip_serializing_if = "Option::is_none"
     )]
     pub has3d: Option<Option<bool>>,
-    /// The node's sort key used by index sorters.
-    #[serde(
-        rename = "index",
-        default,
-        with = "::serde_with::rust::double_option",
-        skip_serializing_if = "Option::is_none"
-    )]
-    pub index: Option<Option<f64>>,
+    /// The node's zero-based index among its parent's children (`0` for a root node).
+    #[serde(rename = "index", default, skip_serializing)]
+    pub index: i32,
     /// Whether the node inherits its parent's tint.
     #[serde(
         rename = "inheritsColor",
@@ -273,6 +268,14 @@ pub struct Node3d {
         skip_serializing_if = "Option::is_none"
     )]
     pub scene2d: Option<Option<Box<models::Scene2d>>>,
+    /// The node's sort key used by index sorters.
+    #[serde(
+        rename = "sortIndex",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub sort_index: Option<Option<f64>>,
     /// The child ordering strategy used during traversal.
     #[serde(
         rename = "sorter",
@@ -361,7 +364,7 @@ impl Node3d {
             frame_delay: None,
             frames: None,
             has3d: None,
-            index: None,
+            index: 0,
             inherits_color: None,
             inherits_opacity: None,
             inherits_rotation: None,
@@ -386,6 +389,7 @@ impl Node3d {
             rotation_z: None,
             scale: None,
             scene2d: None,
+            sort_index: None,
             sorter: None,
             sprite: None,
             sprite_rotation: None,

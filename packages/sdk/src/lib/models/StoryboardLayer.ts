@@ -46,6 +46,10 @@ export interface StoryboardLayer {
      */
     identifier: string;
     /**
+     * The layer's zero-based index in the storyboard draw order.
+     */
+    readonly index: number;
+    /**
      * The osu! layer this layer or group belongs to.
      */
     osbLayer: OsbLayer;
@@ -70,6 +74,7 @@ export interface StoryboardLayer {
  */
 export function instanceOfStoryboardLayer(value: object): value is StoryboardLayer {
     if (!('identifier' in value) || value['identifier'] === undefined) return false;
+    if (!('index' in value) || value['index'] === undefined) return false;
     if (!('osbLayer' in value) || value['osbLayer'] === undefined) return false;
     if (!('reverseDepth' in value) || value['reverseDepth'] === undefined) return false;
     if (!('samples' in value) || value['samples'] === undefined) return false;
@@ -94,6 +99,7 @@ export function StoryboardLayerFromJSONTyped(json: any, ignoreDiscriminator: boo
     return {
         
         'identifier': json['identifier'],
+        'index': json['index'],
         'osbLayer': OsbLayerFromJSON(json['osbLayer']),
         'reverseDepth': json['reverseDepth'],
         'samples': ((json['samples'] as Array<any>).map(StoryboardSampleFromJSON)),
@@ -111,7 +117,7 @@ export function StoryboardLayerToJSON(json: any): StoryboardLayer {
 /**
  * Encodes `StoryboardLayer` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function StoryboardLayerToJSONTyped(value?: StoryboardLayer | null, ignoreDiscriminator: boolean = false): any {
+export function StoryboardLayerToJSONTyped(value?: Omit<StoryboardLayer, 'index'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

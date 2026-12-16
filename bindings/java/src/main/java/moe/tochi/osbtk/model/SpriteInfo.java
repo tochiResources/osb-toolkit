@@ -96,6 +96,11 @@ public class SpriteInfo {
   @javax.annotation.Nonnull
   private Boolean flipV;
 
+  public static final String SERIALIZED_NAME_INDEX = "index";
+  @SerializedName(SERIALIZED_NAME_INDEX)
+  @javax.annotation.Nonnull
+  private Integer index = 0;
+
   public static final String SERIALIZED_NAME_LAYER = "layer";
   @SerializedName(SERIALIZED_NAME_LAYER)
   @javax.annotation.Nonnull
@@ -356,6 +361,18 @@ public class SpriteInfo {
   }
 
 
+  /**
+   * The sprite&#39;s zero-based index within its layer.
+   * minimum: 0
+   * @return index
+   */
+  @javax.annotation.Nonnull
+  public Integer getIndex() {
+    return index;
+  }
+
+
+
   public SpriteInfo layer(@javax.annotation.Nonnull Integer layer) {
     this.layer = layer;
     return this;
@@ -606,6 +623,7 @@ public class SpriteInfo {
         Objects.equals(this.exclude, spriteInfo.exclude) &&
         Objects.equals(this.flipH, spriteInfo.flipH) &&
         Objects.equals(this.flipV, spriteInfo.flipV) &&
+        Objects.equals(this.index, spriteInfo.index) &&
         Objects.equals(this.layer, spriteInfo.layer) &&
         Objects.equals(this.loopCount, spriteInfo.loopCount) &&
         Objects.equals(this.name, spriteInfo.name) &&
@@ -626,7 +644,7 @@ public class SpriteInfo {
 
   @Override
   public int hashCode() {
-    return Objects.hash(additive, animation, color, commandSplitThreshold, endTime, exclude, flipH, flipV, layer, loopCount, name, opacity, origin, position, rotation, scale, sprite, startTime, texturePath, triggerCount);
+    return Objects.hash(additive, animation, color, commandSplitThreshold, endTime, exclude, flipH, flipV, index, layer, loopCount, name, opacity, origin, position, rotation, scale, sprite, startTime, texturePath, triggerCount);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -648,6 +666,7 @@ public class SpriteInfo {
     sb.append("    exclude: ").append(toIndentedString(exclude)).append("\n");
     sb.append("    flipH: ").append(toIndentedString(flipH)).append("\n");
     sb.append("    flipV: ").append(toIndentedString(flipV)).append("\n");
+    sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    layer: ").append(toIndentedString(layer)).append("\n");
     sb.append("    loopCount: ").append(toIndentedString(loopCount)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
@@ -678,10 +697,10 @@ public class SpriteInfo {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("additive", "animation", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "layer", "loopCount", "name", "opacity", "origin", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"));
+    openapiFields = new HashSet<String>(Arrays.asList("additive", "animation", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "index", "layer", "loopCount", "name", "opacity", "origin", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "layer", "loopCount", "name", "opacity", "origin", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"));
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("additive", "color", "commandSplitThreshold", "endTime", "exclude", "flipH", "flipV", "index", "layer", "loopCount", "name", "opacity", "origin", "position", "rotation", "scale", "sprite", "startTime", "texturePath", "triggerCount"));
   }
 
   /**

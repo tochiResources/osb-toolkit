@@ -74,6 +74,10 @@ export interface Node2d {
      */
     children?: Array<Node2d>;
     /**
+     * The node's zero-based index among its parent's children (`0` for a root node).
+     */
+    readonly index: number;
+    /**
      * Whether children inherit this node's tint.
      */
     inheritsColor?: boolean | null;
@@ -125,6 +129,7 @@ export interface Node2d {
  * Check if a given object implements the Node2d interface.
  */
 export function instanceOfNode2d(value: object): value is Node2d {
+    if (!('index' in value) || value['index'] === undefined) return false;
     return true;
 }
 
@@ -145,6 +150,7 @@ export function Node2dFromJSONTyped(json: any, ignoreDiscriminator: boolean): No
     return {
         
         'children': json['children'] == null ? undefined : ((json['children'] as Array<any>).map(Node2dFromJSON)),
+        'index': json['index'],
         'inheritsColor': json['inheritsColor'] === undefined ? undefined : json['inheritsColor'] === null ? null : json['inheritsColor'],
         'inheritsOpacity': json['inheritsOpacity'] === undefined ? undefined : json['inheritsOpacity'] === null ? null : json['inheritsOpacity'],
         'inheritsTransform': json['inheritsTransform'] === undefined ? undefined : json['inheritsTransform'] === null ? null : json['inheritsTransform'],
@@ -169,7 +175,7 @@ export function Node2dToJSON(json: any): Node2d {
 /**
  * Encodes `Node2d` as JSON-compatible data, optionally ignoring discriminators.
  */
-export function Node2dToJSONTyped(value?: Node2d | null, ignoreDiscriminator: boolean = false): any {
+export function Node2dToJSONTyped(value?: Omit<Node2d, 'index'> | null, ignoreDiscriminator: boolean = false): any {
     if (value == null) {
         return value;
     }

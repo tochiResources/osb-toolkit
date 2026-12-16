@@ -56,7 +56,7 @@ class Node3d(BaseModel):
     frame_delay: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="Delay between animation frames, in milliseconds.", alias="frameDelay")
     frames: Optional[List[StrictStr]] = Field(default=None, description="Animation frame paths (empty = a still sprite).")
     has3d: Optional[StrictBool] = Field(default=None, description="Whether this node carries 3D content.")
-    index: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The node's sort key used by index sorters.")
+    index: Annotated[int, Field(strict=True, ge=0)] = Field(default=0, description="The node's zero-based index among its parent's children (`0` for a root node).")
     inherits_color: Optional[StrictBool] = Field(default=None, description="Whether the node inherits its parent's tint.", alias="inheritsColor")
     inherits_opacity: Optional[StrictBool] = Field(default=None, description="Whether the node inherits its parent's opacity.", alias="inheritsOpacity")
     inherits_rotation: Optional[StrictBool] = Field(default=None, description="Whether the node inherits its parent's rotation.", alias="inheritsRotation")
@@ -81,6 +81,7 @@ class Node3d(BaseModel):
     rotation_z: Optional[List[Keyframe1]] = Field(default=None, description="Independent Z-axis rotation keyframes in radians (overrides `rotation.z`).", alias="rotationZ")
     scale: Optional[List[Keyframe3]] = Field(default=None, description="World scale keyframes.")
     scene2d: Optional[Scene2d] = Field(default=None, description="A 2D scene drawn in this node's local space.")
+    sort_index: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The node's sort key used by index sorters.", alias="sortIndex")
     sorter: Optional[SorterType] = Field(default=None, description="The child ordering strategy used during traversal.")
     sprite: Optional[StrictStr] = Field(default=None, description="The sprite texture path (required for a sprite, optional otherwise).")
     sprite_rotation: Optional[List[Keyframe1]] = Field(default=None, description="Per-sprite rotation keyframes (radians).", alias="spriteRotation")
@@ -94,7 +95,7 @@ class Node3d(BaseModel):
     was3d: Optional[StrictBool] = Field(default=None, description="Whether this node was authored as 3D (used by sorter strategies).")
     within_composition: Optional[StrictBool] = Field(default=None, description="Whether this object belongs to a composition group.", alias="withinComposition")
     z_depth: Optional[List[Keyframe1]] = Field(default=None, description="Painter's-algorithm depth keyframes.", alias="zDepth")
-    __properties: ClassVar[List[str]] = ["additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationQuaternion", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"]
+    __properties: ClassVar[List[str]] = ["additive", "bitmapSize", "capOverlap", "capSprite", "children", "childrenInheritLayer", "color", "drawBelowParent", "edgeOverlap", "edgeSprite", "enableEndCap", "enableStartCap", "end", "endThickness", "faces", "frameDelay", "frames", "has3d", "index", "inheritsColor", "inheritsOpacity", "inheritsRotation", "inheritsZDepth", "isCamera", "isScene", "kind", "layer", "materials", "name", "opacity", "orientedCaps", "origin", "pivot", "points", "position", "rotation", "rotationMode", "rotationQuaternion", "rotationX", "rotationY", "rotationZ", "scale", "scene2d", "sortIndex", "sorter", "sprite", "spriteRotation", "spriteScale", "start", "startThickness", "thickness", "timeline", "useDistanceFade", "vertices", "was3d", "withinComposition", "zDepth"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -126,8 +127,10 @@ class Node3d(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "index",
         ])
 
         _dict = self.model_dump(
@@ -335,11 +338,6 @@ class Node3d(BaseModel):
         if self.has3d is None and "has3d" in self.model_fields_set:
             _dict['has3d'] = None
 
-        # set to None if index (nullable) is None
-        # and model_fields_set contains the field
-        if self.index is None and "index" in self.model_fields_set:
-            _dict['index'] = None
-
         # set to None if inherits_color (nullable) is None
         # and model_fields_set contains the field
         if self.inherits_color is None and "inherits_color" in self.model_fields_set:
@@ -405,6 +403,11 @@ class Node3d(BaseModel):
         if self.scene2d is None and "scene2d" in self.model_fields_set:
             _dict['scene2d'] = None
 
+        # set to None if sort_index (nullable) is None
+        # and model_fields_set contains the field
+        if self.sort_index is None and "sort_index" in self.model_fields_set:
+            _dict['sortIndex'] = None
+
         # set to None if sorter (nullable) is None
         # and model_fields_set contains the field
         if self.sorter is None and "sorter" in self.model_fields_set:
@@ -460,7 +463,7 @@ class Node3d(BaseModel):
             "frameDelay": obj.get("frameDelay"),
             "frames": obj.get("frames"),
             "has3d": obj.get("has3d"),
-            "index": obj.get("index"),
+            "index": obj.get("index") if obj.get("index") is not None else 0,
             "inheritsColor": obj.get("inheritsColor"),
             "inheritsOpacity": obj.get("inheritsOpacity"),
             "inheritsRotation": obj.get("inheritsRotation"),
@@ -488,6 +491,7 @@ class Node3d(BaseModel):
             "rotationZ": [Keyframe1.from_dict(_item) for _item in obj["rotationZ"]] if obj.get("rotationZ") is not None else None,
             "scale": [Keyframe3.from_dict(_item) for _item in obj["scale"]] if obj.get("scale") is not None else None,
             "scene2d": Scene2d.from_dict(obj["scene2d"]) if obj.get("scene2d") is not None else None,
+            "sortIndex": obj.get("sortIndex"),
             "sorter": obj.get("sorter"),
             "sprite": obj.get("sprite"),
             "spriteRotation": [Keyframe1.from_dict(_item) for _item in obj["spriteRotation"]] if obj.get("spriteRotation") is not None else None,

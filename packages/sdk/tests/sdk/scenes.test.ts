@@ -43,12 +43,14 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
       orientedCaps: true,
     });
     expect(extended.kind).toBe('lineEx');
+    expect(extended.index).toBe(0);
     expect(extended.edgeSprite).toBe('sb/edge.png');
     expect(extended.endThickness?.[0]?.value).toBe(3);
 
     const object3d = Object3d;
     const objectState = await object3d.stateAt({
       node: {
+        index: 0,
         sprite: 'sb/dot.png',
         rotationX: [
           { time: 0, value: 0 },
@@ -65,6 +67,24 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
     expect(objectState.rotationBefore.x).toBeCloseTo(0.4667, 3);
     const flipped = await object3d.rotationFlip({ state: objectState, flip: true });
     expect(flipped.rotationXyz.x).toBeCloseTo(-0.5, 6);
+
+    // Read-only collection indexes are populated from collection position,
+    // while sortIndex is the separate sorter key.
+    const sorted = await client.scene3d.generate({
+      nodes: [
+        {
+          index: 0,
+          kind: 'group',
+          sorter: 'byIndex',
+          children: [
+            { index: 0, sprite: 'sb/low.png', sortIndex: 1 },
+            { index: 1, sprite: 'sb/high.png', sortIndex: 5 },
+          ],
+        },
+      ],
+      options: { endTime: 0 },
+    });
+    expect(sorted.sprites.map(sprite => sprite.spritePath)).toEqual(['sb/high.png', 'sb/low.png']);
   });
 
   it('supports writer/export settings, command-count splitting and writeOsb', async () => {

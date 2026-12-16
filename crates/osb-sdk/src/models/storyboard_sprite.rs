@@ -46,6 +46,9 @@ pub struct StoryboardSprite {
     /// Whether the sprite starts vertically flipped.
     #[serde(rename = "flipV")]
     pub flip_v: bool,
+    /// The sprite's zero-based index within its layer.
+    #[serde(rename = "index", default, skip_serializing)]
+    pub index: i32,
     /// The sprite's loop groups.
     #[serde(rename = "loops")]
     pub loops: Vec<models::StoryboardLoop>,
@@ -106,6 +109,7 @@ impl StoryboardSprite {
             exclude,
             flip_h,
             flip_v,
+            index: 0,
             loops,
             name,
             opacity,

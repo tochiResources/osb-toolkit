@@ -42,9 +42,9 @@ pub enum SorterType {
     /// Keep insertion order.
     #[default]
     Default,
-    /// Sort by descending `index`.
+    /// Sort by descending `sortIndex`.
     ByIndex,
-    /// Sort by ascending `index`.
+    /// Sort by ascending `sortIndex`.
     ByIndexReversed,
     /// Draw 2D children before 3D children.
     First2dThen3d,
@@ -147,6 +147,10 @@ pub struct TransformTimeline3d {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
 pub struct Node3d {
+    /// The node's zero-based index among its parent's children (`0` for a root node).
+    #[serde(default)]
+    #[schema(read_only, required = true, default = 0)]
+    pub index: usize,
     /// A label for debugging.
     #[serde(default)]
     pub name: Option<String>,
@@ -233,7 +237,7 @@ pub struct Node3d {
     pub sorter: Option<SorterType>,
     /// The node's sort key used by index sorters.
     #[serde(default)]
-    pub index: Option<f64>,
+    pub sort_index: Option<f64>,
     /// Whether this object draws below its parent sprite.
     #[serde(default)]
     pub draw_below_parent: Option<bool>,
@@ -320,6 +324,24 @@ pub struct Node3d {
     pub scene2d: Option<Box<Scene2d>>,
 }
 
+impl Node3d {
+    /// Reassigns this node's index and recursively reindexes its descendants.
+    pub fn reindex(&mut self, index: usize) {
+        self.index = index;
+        self.reindex_children();
+    }
+
+    /// Reassigns child node indices from `0` without changing this node's own index.
+    pub fn reindex_children(&mut self) {
+        for (index, child) in self.children.iter_mut().enumerate() {
+            child.reindex(index);
+        }
+        if let Some(scene2d) = self.scene2d.as_mut() {
+            scene2d.reindex_nodes();
+        }
+    }
+}
+
 /// A keyframed 3D camera node (perspective or orthographic). Cameras extend
 /// nodes so they can carry a transform timeline, opacities and child nodes.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
@@ -401,6 +423,15 @@ pub struct Camera3d {
     pub children: Vec<Node3d>,
 }
 
+impl Camera3d {
+    /// Reassigns child node indices from `0`.
+    pub fn reindex_nodes(&mut self) {
+        for (index, child) in self.children.iter_mut().enumerate() {
+            child.reindex(index);
+        }
+    }
+}
+
 /// Bake options.
 #[derive(Debug, Clone, Copy, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
@@ -461,6 +492,15 @@ pub struct Scene3d {
     /// The bake options.
     #[serde(default)]
     pub options: BakeOptions,
+}
+
+impl Scene3d {
+    /// Reassigns top-level node indices from `0` and recursively reindexes children.
+    pub fn reindex_nodes(&mut self) {
+        for (index, node) in self.nodes.iter_mut().enumerate() {
+            node.reindex(index);
+        }
+    }
 }
 
 /// A `Scene3d.addChild` request: append a node to a scene's root list.

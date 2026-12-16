@@ -321,6 +321,7 @@ fn world_from_create(request: WorldCreateRequest) -> World {
     if let Some(kind) = request.kind {
         world.scenes.push(empty_scene(kind));
     }
+    world.reindex_nodes();
     world
 }
 
@@ -667,7 +668,10 @@ pub fn world_add_scene(value: &Value) -> String {
         return error_json(&error);
     }
     let mut world = request.world;
-    world.scenes.push(request.scene);
+    let mut scene = request.scene;
+    scene.reindex_nodes();
+    world.scenes.push(scene);
+    world.reindex_nodes();
     to_json(&world)
 }
 
@@ -677,10 +681,13 @@ pub fn world_add_camera(value: &Value) -> String {
         Err(error) => return error_json(&error),
     };
     let mut world = request.world;
-    world.cameras.push(request.camera);
+    let mut camera = request.camera;
+    camera.reindex_nodes();
+    world.cameras.push(camera);
     if let Err(error) = validate_world(&world) {
         return error_json(&error);
     }
+    world.reindex_nodes();
     to_json(&world)
 }
 
@@ -694,6 +701,7 @@ pub fn world_add_timeline(value: &Value) -> String {
     }
     let mut world = request.world;
     world.timelines.push(request.timeline);
+    world.reindex_nodes();
     to_json(&world)
 }
 
@@ -1126,6 +1134,7 @@ pub fn scene2d_add_timeline(value: &Value) -> String {
     }
     let mut scene = request.scene;
     scene.timelines.push(request.timeline);
+    scene.reindex_nodes();
     to_json(&scene)
 }
 
@@ -1139,6 +1148,7 @@ pub fn scene3d_add_timeline(value: &Value) -> String {
     }
     let mut scene = request.scene;
     scene.timelines.push(request.timeline);
+    scene.reindex_nodes();
     to_json(&scene)
 }
 
@@ -1147,13 +1157,15 @@ pub fn timeline_create(value: &Value) -> String {
         Ok(request) => request,
         Err(error) => return error_json(&error),
     };
-    to_json(&TimelineContext {
+    let mut timeline = TimelineContext {
         name: request.name,
         index: request.index,
         start_time: request.start_time,
         end_time: request.end_time,
         ..TimelineContext::default()
-    })
+    };
+    timeline.reindex_nodes();
+    to_json(&timeline)
 }
 
 pub fn timeline_add_scene(value: &Value) -> String {
@@ -1165,7 +1177,10 @@ pub fn timeline_add_scene(value: &Value) -> String {
         return error_json(&error);
     }
     let mut timeline = request.timeline;
-    timeline.scenes.push(request.scene);
+    let mut scene = request.scene;
+    scene.reindex_nodes();
+    timeline.scenes.push(scene);
+    timeline.reindex_nodes();
     to_json(&timeline)
 }
 
@@ -1371,6 +1386,40 @@ mod tests {
         );
         let beatmap = osb_runtime::mapset::parse_osu(&text).unwrap();
         ApiBeatmap::from(&beatmap)
+    }
+
+    #[test]
+    fn world_normalizes_hosted_node_and_camera_child_indexes() {
+        let created = run(
+            world_create,
+            json!({
+                "children": [
+                    { "index": 9, "name": "a", "children": [{ "index": 9, "name": "nested" }] },
+                    { "index": 4, "name": "b" }
+                ],
+                "kind": "2d"
+            }),
+        );
+        assert_eq!(created["children"][0]["index"], 0);
+        assert_eq!(created["children"][0]["children"][0]["index"], 0);
+        assert_eq!(created["children"][1]["index"], 1);
+        assert_eq!(created["scenes"][0]["scene2d"]["root"]["index"], 0);
+
+        let with_camera = run(
+            world_add_camera,
+            json!({
+                "world": created,
+                "camera": {
+                    "camera2d": {
+                        "children": [{ "index": 5, "name": "cam-child" }]
+                    }
+                }
+            }),
+        );
+        assert_eq!(
+            with_camera["cameras"][0]["camera2d"]["children"][0]["index"],
+            0
+        );
     }
 
     #[test]

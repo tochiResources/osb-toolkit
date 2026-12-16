@@ -71,32 +71,21 @@ use crate::{error_json, to_json};
 
 /// `Scene3d.addChild`: append a node to the scene's root list.
 pub fn add_child(value: &Value) -> String {
-    let Some(scene) = value.get("scene") else {
-        return error_json("Scene3d.addChild requires `scene`");
-    };
-    let Some(child) = value.get("child") else {
-        return error_json("Scene3d.addChild requires `child`");
-    };
-    let child_node: NodeInput = match serde_json::from_value(child.clone()) {
-        Ok(node) => node,
-        Err(error) => return error_json(&error.to_string()),
-    };
-    if child_node.is_scene.unwrap_or(false) || child_node.is_camera.unwrap_or(false) {
+    let request: osb_api::storyboarding3d::Scene3dAddChildRequest =
+        match serde_json::from_value(value.clone()) {
+            Ok(request) => request,
+            Err(error) => return error_json(&error.to_string()),
+        };
+    if request.child.is_scene.unwrap_or(false) || request.child.is_camera.unwrap_or(false) {
         return error_json(
             "a camera or scene may only be added to a world or timeline; use World.addCamera/addScene or TimelineContext.addScene",
         );
     }
-    let mut scene = scene.clone();
-    let Some(scene_object) = scene.as_object_mut() else {
-        return error_json("Scene3d.addChild requires an object `scene`");
-    };
-    let nodes = scene_object
-        .entry("nodes".to_string())
-        .or_insert_with(|| json!([]));
-    let Some(nodes) = nodes.as_array_mut() else {
-        return error_json("Scene3d.addChild requires an array `nodes`");
-    };
-    nodes.push(child.clone());
+    let mut scene = request.scene;
+    let mut child = request.child;
+    child.reindex(scene.nodes.len());
+    scene.nodes.push(child);
+    scene.reindex_nodes();
     to_json(&scene)
 }
 
@@ -139,6 +128,53 @@ fn collect_times(value: &Value, times: &mut Vec<f64>) {
 #[cfg(test)]
 mod tests {
     use super::*;
+
+    #[test]
+    fn add_child_populates_indexes_without_touching_sort_index() {
+        let value = json!({
+            "scene": { "nodes": [] },
+            "child": {
+                "name": "first",
+                "sortIndex": 7,
+                "children": [{ "name": "nested", "sortIndex": 9 }]
+            }
+        });
+        let scene: Value = serde_json::from_str(&add_child(&value)).unwrap();
+        assert_eq!(scene["nodes"][0]["index"], 0);
+        assert_eq!(scene["nodes"][0]["sortIndex"], 7.0);
+        assert_eq!(scene["nodes"][0]["children"][0]["index"], 0);
+        assert_eq!(scene["nodes"][0]["children"][0]["sortIndex"], 9.0);
+
+        let next = json!({
+            "scene": scene,
+            "child": { "name": "second" }
+        });
+        let scene: Value = serde_json::from_str(&add_child(&next)).unwrap();
+        assert_eq!(scene["nodes"][0]["index"], 0);
+        assert_eq!(scene["nodes"][1]["index"], 1);
+    }
+
+    #[test]
+    fn sort_index_drives_the_by_index_sorter() {
+        let value = json!({
+            "input": {
+                "nodes": [{
+                    "index": 0,
+                    "kind": "group",
+                    "sorter": "byIndex",
+                    "children": [
+                        { "index": 0, "sprite": "sb/low.png", "sortIndex": 1 },
+                        { "index": 1, "sprite": "sb/high.png", "sortIndex": 5 }
+                    ]
+                }],
+                "camera": { "position": [{ "time": 0, "value": [0, 0, 5] }] },
+                "options": { "endTime": 0 }
+            }
+        });
+        let output: Value = serde_json::from_str(&generate_scene3d(&value)).unwrap();
+        assert_eq!(output["sprites"][0]["spritePath"], "sb/high.png");
+        assert_eq!(output["sprites"][1]["spritePath"], "sb/low.png");
+    }
 
     #[test]
     fn embeds_a_2d_scene_in_a_3d_node() {

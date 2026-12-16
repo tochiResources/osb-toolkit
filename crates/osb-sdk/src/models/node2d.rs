@@ -17,6 +17,9 @@ pub struct Node2d {
     /// Child nodes.
     #[serde(rename = "children", skip_serializing_if = "Option::is_none")]
     pub children: Option<Vec<models::Node2d>>,
+    /// The node's zero-based index among its parent's children (`0` for a root node).
+    #[serde(rename = "index", default, skip_serializing)]
+    pub index: i32,
     /// Whether children inherit this node's tint.
     #[serde(
         rename = "inheritsColor",
@@ -112,6 +115,7 @@ impl Node2d {
     pub fn new() -> Node2d {
         Node2d {
             children: None,
+            index: 0,
             inherits_color: None,
             inherits_opacity: None,
             inherits_transform: None,

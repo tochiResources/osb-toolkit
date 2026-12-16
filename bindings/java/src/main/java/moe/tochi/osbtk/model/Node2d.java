@@ -66,6 +66,11 @@ public class Node2d {
   @javax.annotation.Nullable
   private List<Node2d> children = new ArrayList<>();
 
+  public static final String SERIALIZED_NAME_INDEX = "index";
+  @SerializedName(SERIALIZED_NAME_INDEX)
+  @javax.annotation.Nonnull
+  private Integer index = 0;
+
   public static final String SERIALIZED_NAME_INHERITS_COLOR = "inheritsColor";
   @SerializedName(SERIALIZED_NAME_INHERITS_COLOR)
   @javax.annotation.Nullable
@@ -149,6 +154,18 @@ public class Node2d {
   public void setChildren(@javax.annotation.Nullable List<Node2d> children) {
     this.children = children;
   }
+
+
+  /**
+   * The node&#39;s zero-based index among its parent&#39;s children (&#x60;0&#x60; for a root node).
+   * minimum: 0
+   * @return index
+   */
+  @javax.annotation.Nonnull
+  public Integer getIndex() {
+    return index;
+  }
+
 
 
   public Node2d inheritsColor(@javax.annotation.Nullable Boolean inheritsColor) {
@@ -371,6 +388,7 @@ public class Node2d {
     }
     Node2d node2d = (Node2d) o;
     return Objects.equals(this.children, node2d.children) &&
+        Objects.equals(this.index, node2d.index) &&
         Objects.equals(this.inheritsColor, node2d.inheritsColor) &&
         Objects.equals(this.inheritsOpacity, node2d.inheritsOpacity) &&
         Objects.equals(this.inheritsTransform, node2d.inheritsTransform) &&
@@ -390,7 +408,7 @@ public class Node2d {
 
   @Override
   public int hashCode() {
-    return Objects.hash(children, inheritsColor, inheritsOpacity, inheritsTransform, layer, line, mesh, name, sprite, timeline, transform, triangle);
+    return Objects.hash(children, index, inheritsColor, inheritsOpacity, inheritsTransform, layer, line, mesh, name, sprite, timeline, transform, triangle);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -405,6 +423,7 @@ public class Node2d {
     StringBuilder sb = new StringBuilder();
     sb.append("class Node2d {\n");
     sb.append("    children: ").append(toIndentedString(children)).append("\n");
+    sb.append("    index: ").append(toIndentedString(index)).append("\n");
     sb.append("    inheritsColor: ").append(toIndentedString(inheritsColor)).append("\n");
     sb.append("    inheritsOpacity: ").append(toIndentedString(inheritsOpacity)).append("\n");
     sb.append("    inheritsTransform: ").append(toIndentedString(inheritsTransform)).append("\n");
@@ -434,10 +453,10 @@ public class Node2d {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("children", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "mesh", "name", "sprite", "timeline", "transform", "triangle"));
+    openapiFields = new HashSet<String>(Arrays.asList("children", "index", "inheritsColor", "inheritsOpacity", "inheritsTransform", "layer", "line", "mesh", "name", "sprite", "timeline", "transform", "triangle"));
 
     // a set of required properties/fields (JSON key names)
-    openapiRequiredFields = new HashSet<String>(0);
+    openapiRequiredFields = new HashSet<String>(Arrays.asList("index"));
   }
 
   /**
@@ -458,6 +477,13 @@ public class Node2d {
       for (Map.Entry<String, JsonElement> entry : entries) {
         if (!Node2d.openapiFields.contains(entry.getKey())) {
           throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The field `%s` in the JSON string is not defined in the `Node2d` properties. JSON: %s", entry.getKey(), jsonElement.toString()));
+        }
+      }
+
+      // check to make sure all required properties/fields are present in the JSON string
+      for (String requiredField : Node2d.openapiRequiredFields) {
+        if (jsonElement.getAsJsonObject().get(requiredField) == null) {
+          throw new IllegalArgumentException(String.format(java.util.Locale.ROOT, "The required field `%s` is not found in the JSON string: %s", requiredField, jsonElement.toString()));
         }
       }
         JsonObject jsonObj = jsonElement.getAsJsonObject();

@@ -34,6 +34,18 @@ pub struct Scene {
     pub scene3d: Option<Scene3d>,
 }
 
+impl Scene {
+    /// Reassigns indices inside any hosted 2D/3D scene.
+    pub fn reindex_nodes(&mut self) {
+        if let Some(scene2d) = self.scene2d.as_mut() {
+            scene2d.reindex_nodes();
+        }
+        if let Some(scene3d) = self.scene3d.as_mut() {
+            scene3d.reindex_nodes();
+        }
+    }
+}
+
 /// A `Generator.createScene2d` / `createScene3d` request: optional scene metadata.
 #[derive(Debug, Clone, PartialEq, Eq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]
@@ -63,6 +75,18 @@ pub struct SceneCameraValue {
     /// A 3D camera.
     #[serde(default, skip_serializing_if = "Option::is_none")]
     pub camera3d: Option<Camera3d>,
+}
+
+impl SceneCameraValue {
+    /// Reassigns child node indices inside any hosted 2D/3D camera.
+    pub fn reindex_nodes(&mut self) {
+        if let Some(camera2d) = self.camera2d.as_mut() {
+            camera2d.reindex_nodes();
+        }
+        if let Some(camera3d) = self.camera3d.as_mut() {
+            camera3d.reindex_nodes();
+        }
+    }
 }
 
 /// Create a 3D sprite node value.

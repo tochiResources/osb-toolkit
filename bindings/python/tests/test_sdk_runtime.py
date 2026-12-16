@@ -178,6 +178,28 @@ class SdkTestsRuntime(unittest.TestCase):
         finally:
             sb.close()
 
+    def test_exposes_readonly_collection_indexes(self) -> None:
+        sb = Generator()
+        try:
+            layer = sb.get_layer("Foreground")
+            layer.create_sprite("sb/first.png", "Centre")
+            second = layer.create_sprite("sb/second.png", "Centre")
+            self.assertEqual(1, second.info().index)
+            listed = layer.sprites().sprites
+            self.assertEqual([0, 1], [sprite.index for sprite in listed])
+            storyboard = sb.storyboard()
+            for layer_index, storyboard_layer in enumerate(storyboard.layers):
+                self.assertEqual(layer_index, storyboard_layer.index)
+                for sprite_index, sprite in enumerate(storyboard_layer.sprites):
+                    self.assertEqual(sprite_index, sprite.index)
+        finally:
+            sb.close()
+        node = Node2d(name="root")
+        self.assertEqual(0, node.index)
+        self.assertNotIn("index", node.to_dict())
+        parsed = Node2d.from_dict({"index": 3, "name": "n"})
+        self.assertEqual(3, parsed.index)
+
     def test_maps_reserved_option_names_to_wire_fields(self) -> None:
         options = EasingStretchEasingOptions(
             easing=Easing.INQUAD, t=25.0, from_=0.0, to=100.0

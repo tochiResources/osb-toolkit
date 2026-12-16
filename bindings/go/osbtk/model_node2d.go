@@ -11,7 +11,9 @@ API version: 0.1.0
 package osbtk
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the Node2d type satisfies the MappedNullable interface at compile time
@@ -21,6 +23,8 @@ var _ MappedNullable = &Node2d{}
 type Node2d struct {
 	// Child nodes.
 	Children []Node2d `json:"children,omitempty"`
+	// The node's zero-based index among its parent's children (`0` for a root node).
+	Index int32 `json:"index"`
 	// Whether children inherit this node's tint.
 	InheritsColor NullableBool `json:"inheritsColor,omitempty"`
 	// Whether children inherit this node's opacity.
@@ -45,12 +49,15 @@ type Node2d struct {
 	Triangle NullableTriangle2d `json:"triangle,omitempty"`
 }
 
+type _Node2d Node2d
+
 // NewNode2d instantiates a new Node2d object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
 func NewNode2d() *Node2d {
 	this := Node2d{}
+
 	return &this
 }
 
@@ -92,6 +99,25 @@ func (o *Node2d) HasChildren() bool {
 // SetChildren gets a reference to the given []Node2d and assigns it to the Children field.
 func (o *Node2d) SetChildren(v []Node2d) {
 	o.Children = v
+}
+
+// GetIndex returns the Index field value
+func (o *Node2d) GetIndex() int32 {
+	if o == nil {
+		var ret int32
+		return ret
+	}
+
+	return o.Index
+}
+
+// GetIndexOk returns a tuple with the Index field value
+// and a boolean to check if the value has been set.
+func (o *Node2d) GetIndexOk() (*int32, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return &o.Index, true
 }
 
 // GetInheritsColor returns the InheritsColor field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -614,6 +640,41 @@ func (o Node2d) ToMap() (map[string]interface{}, error) {
 		toSerialize["triangle"] = o.Triangle.Get()
 	}
 	return toSerialize, nil
+}
+
+func (o *Node2d) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err
+	}
+
+	for _, requiredProperty := range requiredProperties {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varNode2d := _Node2d{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varNode2d)
+
+	if err != nil {
+		return err
+	}
+
+	*o = Node2d(varNode2d)
+
+	return err
 }
 
 type NullableNode2d struct {

@@ -219,6 +219,33 @@ pub struct World {
     pub children: Vec<Node3d>,
 }
 
+impl TimelineContext {
+    /// Reassigns node indices inside every hosted scene.
+    pub fn reindex_nodes(&mut self) {
+        for scene in &mut self.scenes {
+            scene.reindex_nodes();
+        }
+    }
+}
+
+impl World {
+    /// Reassigns top-level node indices and normalizes every hosted scene/camera tree.
+    pub fn reindex_nodes(&mut self) {
+        for (index, child) in self.children.iter_mut().enumerate() {
+            child.reindex(index);
+        }
+        for scene in &mut self.scenes {
+            scene.reindex_nodes();
+        }
+        for camera in &mut self.cameras {
+            camera.reindex_nodes();
+        }
+        for timeline in &mut self.timelines {
+            timeline.reindex_nodes();
+        }
+    }
+}
+
 /// The active item and selection metadata for cameras, scenes or timelines.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema, Default)]
 #[serde(rename_all = "camelCase")]

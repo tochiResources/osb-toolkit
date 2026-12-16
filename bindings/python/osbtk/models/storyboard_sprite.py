@@ -19,6 +19,7 @@ import json
 
 from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
 from typing import Any, ClassVar, Dict, List, Optional, Union
+from typing_extensions import Annotated
 from osbtk.models.animation_meta import AnimationMeta
 from osbtk.models.color4 import Color4
 from osbtk.models.osb_origin import OsbOrigin
@@ -46,6 +47,7 @@ class StoryboardSprite(BaseModel):
     exclude: StrictBool = Field(description="Whether the sprite is excluded from output (`DiscardSprite`).")
     flip_h: StrictBool = Field(description="Whether the sprite starts horizontally flipped.", alias="flipH")
     flip_v: StrictBool = Field(description="Whether the sprite starts vertically flipped.", alias="flipV")
+    index: Annotated[int, Field(strict=True, ge=0)] = Field(default=0, description="The sprite's zero-based index within its layer.")
     loops: List[StoryboardLoop] = Field(description="The sprite's loop groups.")
     name: StrictStr = Field(description="The sprite's name (authoring metadata; empty by default).")
     opacity: Union[StrictFloat, StrictInt] = Field(description="The initial opacity.")
@@ -55,7 +57,7 @@ class StoryboardSprite(BaseModel):
     scale: Vector2 = Field(description="The initial scale.")
     texture_path: StrictStr = Field(description="The sprite's texture path (relative to the mapset).", alias="texturePath")
     triggers: List[StoryboardTrigger] = Field(description="The sprite's trigger groups.")
-    __properties: ClassVar[List[str]] = ["additive", "anchor", "animation", "color", "commandSplitThreshold", "commands", "exclude", "flipH", "flipV", "loops", "name", "opacity", "origin", "position", "rotation", "scale", "texturePath", "triggers"]
+    __properties: ClassVar[List[str]] = ["additive", "anchor", "animation", "color", "commandSplitThreshold", "commands", "exclude", "flipH", "flipV", "index", "loops", "name", "opacity", "origin", "position", "rotation", "scale", "texturePath", "triggers"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -145,8 +147,10 @@ class StoryboardSprite(BaseModel):
         * `None` is only added to the output dict for nullable fields that
           were set at model initialization. Other fields with value `None`
           are ignored.
+        * OpenAPI `readOnly` fields are excluded.
         """
         excluded_fields: Set[str] = set([
+            "index",
         ])
 
         _dict = self.model_dump(
@@ -213,6 +217,7 @@ class StoryboardSprite(BaseModel):
             "exclude": obj.get("exclude"),
             "flipH": obj.get("flipH"),
             "flipV": obj.get("flipV"),
+            "index": obj.get("index") if obj.get("index") is not None else 0,
             "loops": [StoryboardLoop.from_dict(_item) for _item in obj["loops"]] if obj.get("loops") is not None else None,
             "name": obj.get("name"),
             "opacity": obj.get("opacity"),

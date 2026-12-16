@@ -11,7 +11,9 @@ API version: 0.1.0
 package osbtk
 
 import (
+	"bytes"
 	"encoding/json"
+	"fmt"
 )
 
 // checks if the Node3d type satisfies the MappedNullable interface at compile time
@@ -55,8 +57,8 @@ type Node3d struct {
 	Frames []string `json:"frames,omitempty"`
 	// Whether this node carries 3D content.
 	Has3d NullableBool `json:"has3d,omitempty"`
-	// The node's sort key used by index sorters.
-	Index NullableFloat64 `json:"index,omitempty"`
+	// The node's zero-based index among its parent's children (`0` for a root node).
+	Index int32 `json:"index"`
 	// Whether the node inherits its parent's tint.
 	InheritsColor NullableBool `json:"inheritsColor,omitempty"`
 	// Whether the node inherits its parent's opacity.
@@ -105,6 +107,8 @@ type Node3d struct {
 	Scale []Keyframe3 `json:"scale,omitempty"`
 	// A 2D scene drawn in this node's local space.
 	Scene2d NullableScene2d `json:"scene2d,omitempty"`
+	// The node's sort key used by index sorters.
+	SortIndex NullableFloat64 `json:"sortIndex,omitempty"`
 	// The child ordering strategy used during traversal.
 	Sorter NullableSorterType `json:"sorter,omitempty"`
 	// The sprite texture path (required for a sprite, optional otherwise).
@@ -133,12 +137,15 @@ type Node3d struct {
 	ZDepth []Keyframe1 `json:"zDepth,omitempty"`
 }
 
+type _Node3d Node3d
+
 // NewNode3d instantiates a new Node3d object
 // This constructor will assign default values to properties that have it defined,
 // and makes sure properties required by API are set, but the set of arguments
 // will change when the set of required properties is changed
 func NewNode3d() *Node3d {
 	this := Node3d{}
+
 	return &this
 }
 
@@ -848,47 +855,23 @@ func (o *Node3d) UnsetHas3d() {
 	o.Has3d.Unset()
 }
 
-// GetIndex returns the Index field value if set, zero value otherwise (both if not set or set to explicit null).
-func (o *Node3d) GetIndex() float64 {
-	if o == nil || IsNil(o.Index.Get()) {
-		var ret float64
+// GetIndex returns the Index field value
+func (o *Node3d) GetIndex() int32 {
+	if o == nil {
+		var ret int32
 		return ret
 	}
-	return *o.Index.Get()
+
+	return o.Index
 }
 
-// GetIndexOk returns a tuple with the Index field value if set, nil otherwise
+// GetIndexOk returns a tuple with the Index field value
 // and a boolean to check if the value has been set.
-// NOTE: If the value is an explicit nil, `nil, true` will be returned
-func (o *Node3d) GetIndexOk() (*float64, bool) {
+func (o *Node3d) GetIndexOk() (*int32, bool) {
 	if o == nil {
 		return nil, false
 	}
-	return o.Index.Get(), o.Index.IsSet()
-}
-
-// HasIndex returns a boolean if a field has been set.
-func (o *Node3d) HasIndex() bool {
-	if o != nil && o.Index.IsSet() {
-		return true
-	}
-
-	return false
-}
-
-// SetIndex gets a reference to the given NullableFloat64 and assigns it to the Index field.
-func (o *Node3d) SetIndex(v float64) {
-	o.Index.Set(&v)
-}
-
-// SetIndexNil sets the value for Index to be an explicit nil
-func (o *Node3d) SetIndexNil() {
-	o.Index.Set(nil)
-}
-
-// UnsetIndex ensures that no value is present for Index, not even an explicit nil
-func (o *Node3d) UnsetIndex() {
-	o.Index.Unset()
+	return &o.Index, true
 }
 
 // GetInheritsColor returns the InheritsColor field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -1802,6 +1785,49 @@ func (o *Node3d) UnsetScene2d() {
 	o.Scene2d.Unset()
 }
 
+// GetSortIndex returns the SortIndex field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *Node3d) GetSortIndex() float64 {
+	if o == nil || IsNil(o.SortIndex.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.SortIndex.Get()
+}
+
+// GetSortIndexOk returns a tuple with the SortIndex field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *Node3d) GetSortIndexOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.SortIndex.Get(), o.SortIndex.IsSet()
+}
+
+// HasSortIndex returns a boolean if a field has been set.
+func (o *Node3d) HasSortIndex() bool {
+	if o != nil && o.SortIndex.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetSortIndex gets a reference to the given NullableFloat64 and assigns it to the SortIndex field.
+func (o *Node3d) SetSortIndex(v float64) {
+	o.SortIndex.Set(&v)
+}
+
+// SetSortIndexNil sets the value for SortIndex to be an explicit nil
+func (o *Node3d) SetSortIndexNil() {
+	o.SortIndex.Set(nil)
+}
+
+// UnsetSortIndex ensures that no value is present for SortIndex, not even an explicit nil
+func (o *Node3d) UnsetSortIndex() {
+	o.SortIndex.Unset()
+}
+
 // GetSorter returns the Sorter field value if set, zero value otherwise (both if not set or set to explicit null).
 func (o *Node3d) GetSorter() SorterType {
 	if o == nil || IsNil(o.Sorter.Get()) {
@@ -2337,9 +2363,6 @@ func (o Node3d) ToMap() (map[string]interface{}, error) {
 	if o.Has3d.IsSet() {
 		toSerialize["has3d"] = o.Has3d.Get()
 	}
-	if o.Index.IsSet() {
-		toSerialize["index"] = o.Index.Get()
-	}
 	if o.InheritsColor.IsSet() {
 		toSerialize["inheritsColor"] = o.InheritsColor.Get()
 	}
@@ -2412,6 +2435,9 @@ func (o Node3d) ToMap() (map[string]interface{}, error) {
 	if o.Scene2d.IsSet() {
 		toSerialize["scene2d"] = o.Scene2d.Get()
 	}
+	if o.SortIndex.IsSet() {
+		toSerialize["sortIndex"] = o.SortIndex.Get()
+	}
 	if o.Sorter.IsSet() {
 		toSerialize["sorter"] = o.Sorter.Get()
 	}
@@ -2452,6 +2478,41 @@ func (o Node3d) ToMap() (map[string]interface{}, error) {
 		toSerialize["zDepth"] = o.ZDepth
 	}
 	return toSerialize, nil
+}
+
+func (o *Node3d) UnmarshalJSON(data []byte) (err error) {
+	// This validates that all required properties are included in the JSON object
+	// by unmarshalling the object into a generic map with string keys and checking
+	// that every required field exists as a key in the generic map.
+	requiredProperties := []string{}
+
+	allProperties := make(map[string]interface{})
+
+	err = json.Unmarshal(data, &allProperties)
+
+	if err != nil {
+		return err
+	}
+
+	for _, requiredProperty := range requiredProperties {
+		if _, exists := allProperties[requiredProperty]; !exists {
+			return fmt.Errorf("no value given for required property %v", requiredProperty)
+		}
+	}
+
+	varNode3d := _Node3d{}
+
+	decoder := json.NewDecoder(bytes.NewReader(data))
+	decoder.DisallowUnknownFields()
+	err = decoder.Decode(&varNode3d)
+
+	if err != nil {
+		return err
+	}
+
+	*o = Node3d(varNode3d)
+
+	return err
 }
 
 type NullableNode3d struct {
