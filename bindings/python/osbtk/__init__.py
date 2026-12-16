@@ -16,25 +16,49 @@ from osbtk import models  # noqa: F401  (re-export the generated models)
 from osbtk._native import bake3d, exec, fft, parse_osb, parse_osu, version
 from osbtk.client import (
     Animation,
+    Beatmap,
+    Camera2d,
+    Camera3d,
+    Color,
+    Command,
+    ControlPoint,
     Core,
     Curve,
     Diagnostics,
+    Easing,
     Generator,
     Group,
+    IO,
     Image,
     ImageGen,
+    Keyframe,
     Layer,
     Line2d,
+    Line3d,
+    Loop,
     Media,
     Mesh2d,
+    Mesh3d,
+    Node2d,
+    Node3d,
+    Object2d,
+    Object3d,
     Optimize,
+    Orientation,
+    Origin,
     Parsing,
+    Procedural,
     Sample,
     Scene2d,
     Scene3d,
     Sprite,
+    Subdivision,
+    Text,
+    Timeline,
     TimelineContext,
     Triangle2d,
+    Triangle3d,
+    World,
 )
 from osbtk.client.options import GeneratorGroupOptions
 from osbtk.client_support import Disposable
@@ -71,19 +95,44 @@ class _Client:
     storyboarding3d = Storyboarding3d
     helpers = Helpers
 
+    beatmap = Beatmap
+    camera2d = Camera2d
+    camera3d = Camera3d
+    color = Color
+    command = Command
+    control_point = ControlPoint
     core = Core
     curve = Curve
-    parsing = Parsing
     diagnostics = Diagnostics
+    easing = Easing
+    io = IO
+    keyframe = Keyframe
     optimize = Optimize
+    orientation = Orientation
+    loop = Loop
     image = Image
     image_gen = ImageGen
     media = Media
     scene2d = Scene2d
     line2d = Line2d
+    line3d = Line3d
     triangle2d = Triangle2d
+    triangle3d = Triangle3d
     mesh2d = Mesh2d
+    mesh3d = Mesh3d
+    node2d = Node2d
+    node3d = Node3d
     scene3d = Scene3d
+    world = World
+    timeline_context = TimelineContext
+    timeline = Timeline
+    parsing = Parsing
+    origin = Origin
+    object2d = Object2d
+    object3d = Object3d
+    subdivision = Subdivision
+    procedural = Procedural
+    text = Text
     generator = Generator(api_client=STATELESS)
 
     def version(self) -> str:

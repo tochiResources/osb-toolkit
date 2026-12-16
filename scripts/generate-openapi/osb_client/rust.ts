@@ -10,29 +10,18 @@ import {
   refName,
   snake,
 } from './shared';
-import type { Operation, OptionModel, OptionProperty } from './shared';
-
-/** The stateless tags that get an osb_client Rust client. */
-const rustOsbClientTags = [
-  'Audio',
-  'Core',
-  'Curve',
-  'Parsing',
-  'Diagnostics',
-  'Helpers',
-  'Image',
-  'ImageGen',
-  'Media',
-  'Optimize',
-  'Scene2d',
-  'Scene3d',
-  'Line2d',
-  'Triangle2d',
-  'Mesh2d',
-] as const;
+import type { Contract, Operation, OptionModel, OptionProperty } from './shared';
 
 /** The handle-bound runtime tags; their clients borrow a `Runtime`. */
 const rustRuntimeTags = ['Generator', 'Layer', 'Group', 'Sprite', 'Animation', 'Sample'] as const;
+
+/** Every tag whose operations are all stateless, derived from the contract. */
+function rustStatelessTags(contract: Contract): string[] {
+  return [...contract.operations]
+    .filter(([, operations]) => operations.length > 0 && operations.every(op => !op.runtime))
+    .map(([tag]) => tag)
+    .sort();
+}
 
 function rustTypeName(property: OptionProperty): string {
   const inner =
@@ -113,7 +102,9 @@ function rustResultType(tag: string, op: Operation): string {
     case 'modelArray':
       return `Vec<models::${info.raw}>`;
     default:
-      return info.array ? `Vec<models::${info.raw}>` : `models::${info.raw ?? 'serde_json::Value'}`;
+      if (info.kind === 'model' && info.nullable) return `Option<models::${info.raw}>`;
+      if (!info.raw) return 'serde_json::Value';
+      return info.array ? `Vec<models::${info.raw}>` : `models::${info.raw}`;
   }
 }
 
@@ -660,18 +651,57 @@ function isRustOsbClientOp(tag: string, op: Operation): boolean {
 }
 
 function rustFieldName(tag: string): string {
-  if (tag === 'ImageGen') return 'image_gen';
-  return tag.toLowerCase();
+  return tag === 'Loop' ? 'r#loop' : snake(tag);
+}
+
+function rustStatelessBody(tag: string, op: Operation, option: OptionModel | undefined): string {
+  try {
+    return rustBody(tag, op);
+  } catch {
+    // Fall back to the generic JSON bridge for operations without a bespoke body.
+  }
+  const hasOptions = (option?.properties.length ?? 0) > 0;
+  const id = `${tag}.${op.name}`;
+  const request = hasOptions
+    ? `let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("${id}"));
+        }`
+    : `let request = json!({ "op": "${id}" });`;
+  const info = osbClientResultInfo(tag, op);
+  const resultType = rustResultType(tag, op);
+  if (info.kind === 'void') {
+    return `${request}
+        let _ = crate::client::call::<serde_json::Value>(request)?;
+        Ok(())`;
+  }
+  if (
+    info.kind === 'raw' ||
+    info.kind === 'point' ||
+    info.kind === 'spriteClient' ||
+    info.kind === 'layerClient' ||
+    info.kind === 'groupClient' ||
+    info.kind === 'audioClient'
+  ) {
+    return `${request}
+        crate::client::call::<${resultType}>(request)`;
+  }
+  const property = info.property ?? 'value';
+  return `${request}
+        let value = crate::client::call::<serde_json::Value>(request)?;
+        let value = value.get("${property}").cloned().unwrap_or(serde_json::Value::Null);
+        Ok(serde_json::from_value::<${resultType}>(value)?)`;
 }
 
 function rustMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const args = hasOptions ? `, options: ${option!.name}` : '';
   const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
-  return `${doc}    pub fn ${snake(op.name)}(${args ? args.slice(2) : ''}) -> Result<${rustResultType(
+  const allow = op.name === 'new' ? '    #[allow(clippy::new_ret_no_self)]\n' : '';
+  return `${doc}${allow}    pub fn ${snake(op.name)}(${args ? args.slice(2) : ''}) -> Result<${rustResultType(
     tag,
     op
-  )}, Error> {\n        ${rustBody(tag, op)}\n    }`;
+  )}, Error> {\n        ${rustStatelessBody(tag, op, option)}\n    }`;
 }
 
 function rustRuntimeMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
@@ -876,10 +906,17 @@ impl crate::Disposable for ${tag}<'_> {
 /** Writes the generated osb_client Rust clients and `<X>Options` types. */
 export function emitRustOsbClient(): void {
   const contract = readContract();
+  const statelessTags = rustStatelessTags(contract);
   const options = new Map<string, OptionModel>();
-  for (const tag of [...rustOsbClientTags, ...rustRuntimeTags]) {
+  for (const tag of [...statelessTags, 'Audio', ...rustRuntimeTags]) {
     for (const op of contract.operations.get(tag) ?? []) {
-      if (!isRustOsbClientOp(tag, op)) continue;
+      if (
+        !(statelessTags as readonly string[]).includes(tag) &&
+        tag !== 'Audio' &&
+        !isRustOsbClientOp(tag, op)
+      ) {
+        continue;
+      }
       const option = optionFor(contract, op);
       if (option && option.properties.length > 0) options.set(option.name, option);
     }
@@ -893,21 +930,23 @@ export function emitRustOsbClient(): void {
           const doc = property.description
             ? `    /// ${property.description.replace(/\s+/g, ' ').trim()}\n`
             : '';
-          return `${doc}    pub ${snake(property.name)}: ${rustTypeName(property)},`;
+          const type = rustTypeName(property);
+          const skip = type.startsWith('Option<')
+            ? '    #[serde(skip_serializing_if = "Option::is_none")]\n'
+            : '';
+          return `${doc}${skip}    pub ${snake(property.name)}: ${type},`;
         })
         .join('\n');
       const doc = option.description
         ? `/// ${option.description.replace(/\s+/g, ' ').trim()}\n`
         : '';
-      return `${doc}#[derive(Clone, Debug)]\npub struct ${option.name} {\n${fields}\n}`;
+      return `${doc}#[derive(Clone, Debug, Serialize)]\n#[serde(rename_all = "camelCase")]\npub struct ${option.name} {\n${fields}\n}`;
     })
     .join('\n\n');
 
-  const statelessClasses = rustOsbClientTags
-    .filter(tag => tag !== 'Audio')
+  const statelessClasses = statelessTags
     .map(tag => {
       const methods = (contract.operations.get(tag) ?? [])
-        .filter(op => isRustOsbClientOp(tag, op))
         .map(op => rustMethod(tag, op, optionFor(contract, op)))
         .join('\n\n');
       return `/// The stateless osb_client \`${tag}\` client. Call its associated functions directly; it has no instance state and does not need disposal.\npub struct ${tag};\n\nimpl ${tag} {\n${methods}\n}`;
@@ -919,7 +958,7 @@ export function emitRustOsbClient(): void {
     .map(tag => emitRuntimeClass(tag, contract.operations.get(tag) ?? [], contract))
     .join('\n\n');
 
-  const clientTags = rustOsbClientTags.filter(tag => tag !== 'Audio');
+  const clientTags = statelessTags;
   const composition = clientTags.map(tag => `    pub ${rustFieldName(tag)}: ${tag},`).join('\n');
   const initializers = clientTags
     .map(tag => `            ${rustFieldName(tag)}: ${tag},`)
@@ -932,6 +971,7 @@ export function emitRustOsbClient(): void {
 //! live runtime and exposes the handle-bound \`Layer\`, \`Group\`, \`Sprite\`,
 //! \`Animation\` and \`Sample\` clients.
 
+use serde::Serialize;
 use serde_json::{json, Value};
 
 use crate::error::Error;

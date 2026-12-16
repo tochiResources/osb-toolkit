@@ -3,25 +3,43 @@ import * as native from '@tochii/osb-toolkit-native/runtime';
 import { nativeConfiguration } from '../interceptor';
 import { Configuration, HelpersAPI } from '../lib';
 import {
+  Beatmap,
+  Camera2d,
+  Camera3d,
+  Color,
+  Command,
+  ControlPoint,
+  Core,
+  Curve,
   Diagnostics,
+  Easing,
   Generator,
   Image,
   ImageGen,
+  Keyframe,
   Line2d,
+  Line3d,
   Media,
   Mesh2d,
+  Mesh3d,
+  Node2d,
+  Node3d,
   Object2d,
   Object3d,
   Optimize,
   Orientation,
+  Origin,
   Loop,
+  Parsing,
   Procedural,
   Scene2d,
   Scene3d,
   Subdivision,
   Text,
+  Timeline,
   TimelineContext,
   Triangle2d,
+  Triangle3d,
   World,
 } from '../lib/client';
 import { createHelpers, type Helpers } from './helpers';
@@ -99,8 +117,28 @@ export interface Client {
   generator: Generator;
   /** Releases the runtime resources owned by this client. */
   dispose(): void;
+  /** The beatmap query library: inspect metadata, timing and hit objects. */
+  beatmap: typeof Beatmap;
+  /** The 2D camera value library. */
+  camera2d: typeof Camera2d;
+  /** The 3D camera value library. */
+  camera3d: typeof Camera3d;
+  /** The color library: conversions, transforms and gradients. */
+  color: typeof Color;
+  /** The command library: select, transform and quantize commands. */
+  command: typeof Command;
+  /** The control-point query library. */
+  controlPoint: typeof ControlPoint;
+  /** The core math, easing and origin helpers. */
+  core: typeof Core;
+  /** The curve sampling and geometry library. */
+  curve: typeof Curve;
   /** The diagnostics library: storyboard and mapset analysis. */
   diagnostics: typeof Diagnostics;
+  /** The easing helper library. */
+  easing: typeof Easing;
+  /** The keyframe transform library. */
+  keyframe: typeof Keyframe;
   /** The optimization library: storyboard optimization and `.osb` round-trip. */
   optimize: typeof Optimize;
   /** The 3D sprite orientation resolver. */
@@ -117,16 +155,32 @@ export interface Client {
   scene2d: typeof Scene2d;
   /** The 2D line value library. */
   line2d: typeof Line2d;
+  /** The 3D line value library. */
+  line3d: typeof Line3d;
   /** The 2D triangle value library. */
   triangle2d: typeof Triangle2d;
+  /** The 3D triangle value library. */
+  triangle3d: typeof Triangle3d;
   /** The 2D mesh value library. */
   mesh2d: typeof Mesh2d;
+  /** The 3D mesh value library. */
+  mesh3d: typeof Mesh3d;
+  /** The 2D node value library. */
+  node2d: typeof Node2d;
+  /** The 3D node value library. */
+  node3d: typeof Node3d;
   /** The 3D scene library: generate 2D command spans from a `Scene3d`. */
   scene3d: typeof Scene3d;
   /** The world container library: host scenes, cameras and timelines. */
   world: typeof World;
   /** The timeline context library: switchable mapsets and difficulties. */
   timelineContext: typeof TimelineContext;
+  /** The timeline helper library. */
+  timeline: typeof Timeline;
+  /** The parser and serializer library for `.osu`/`.osb` input and archives. */
+  parsing: typeof Parsing;
+  /** The origin resolution library. */
+  origin: typeof Origin;
   /** The 2D object-value library. */
   object2d: typeof Object2d;
   /** The 3D object-value library (including the parser). */
@@ -155,7 +209,17 @@ export function createClient(configuration: Configuration = nativeConfiguration(
     dispose: (): void => {
       generator.dispose();
     },
+    beatmap: Beatmap,
+    camera2d: Camera2d,
+    camera3d: Camera3d,
+    color: Color,
+    command: Command,
+    controlPoint: ControlPoint,
+    core: Core,
+    curve: Curve,
     diagnostics: Diagnostics,
+    easing: Easing,
+    keyframe: Keyframe,
     optimize: Optimize,
     orientation: Orientation,
     loop: Loop,
@@ -164,11 +228,19 @@ export function createClient(configuration: Configuration = nativeConfiguration(
     media: Media,
     scene2d: Scene2d,
     line2d: Line2d,
+    line3d: Line3d,
     triangle2d: Triangle2d,
+    triangle3d: Triangle3d,
     mesh2d: Mesh2d,
+    mesh3d: Mesh3d,
+    node2d: Node2d,
+    node3d: Node3d,
     scene3d: Scene3d,
     world: World,
     timelineContext: TimelineContext,
+    timeline: Timeline,
+    parsing: Parsing,
+    origin: Origin,
     object2d: Object2d,
     object3d: Object3d,
     subdivision: Subdivision,

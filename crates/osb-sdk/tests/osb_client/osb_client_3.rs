@@ -49,6 +49,43 @@ fn drives_curve_fit_stroke_and_boolean() {
 }
 
 #[test]
+fn exposes_generated_stateless_clients_and_generic_operations() {
+    let client = Client::new();
+    let _ = (&client.core, &client.io, &client.color, &client.timeline);
+    assert!(!Core::version().unwrap().is_empty());
+    assert_eq!(IO::environment().unwrap(), "native");
+
+    let base = models::Color4 {
+        a: 1.0,
+        b: 0.5,
+        g: 0.5,
+        r: 0.5,
+    };
+    let lightened = Color::lighten(ColorLightenOptions {
+        amount: 0.25,
+        color: base,
+    })
+    .unwrap();
+    assert!(lightened.r > 0.7);
+
+    let curve = models::CurveSpec {
+        kind: models::CurveKind::Linear,
+        points: vec![
+            models::Vector2 { x: 0.0, y: 0.0 },
+            models::Vector2 { x: 100.0, y: 0.0 },
+        ],
+        weights: None,
+        degree: None,
+    };
+    let flattened = Curve::flatten(CurveOptions { curve }).unwrap();
+    assert!(!flattened.points.is_empty());
+
+    let timeline = Timeline::new().unwrap();
+    assert!(timeline.clips.unwrap_or_default().is_empty());
+    assert!(Camera2d::create().is_ok());
+}
+
+#[test]
 fn bakes_typed_node_timelines() {
     let _client = Client::new();
     let timeline = models::TransformTimeline2d {
