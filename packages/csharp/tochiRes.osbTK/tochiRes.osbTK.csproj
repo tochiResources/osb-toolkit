@@ -8,7 +8,7 @@
     <Version>0.1.0</Version>
     <Description>Typed SDK over the osbTK native engine (section 5.13, M21/M22). Models and clients are generated from the OpenAPI contract in crates/osb-api; the transport calls the native bridge.</Description>
     <Authors>T0chi</Authors>
-    <PackageLicenseExpression>MIT</PackageLicenseExpression>
+    <PackageLicenseFile>LICENSE</PackageLicenseFile>
     <PackageProjectUrl>https://osb-toolkit.tochi.moe</PackageProjectUrl>
     <RepositoryUrl>https://github.com/tochiResources/osb-toolkit</RepositoryUrl>
     <RepositoryType>git</RepositoryType>
@@ -38,6 +38,7 @@
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="..\..\..\LICENSE" Pack="true" PackagePath="/" />
     <None Include="CHANGELOG.md" Condition="Exists('CHANGELOG.md')" Pack="true" PackagePath="/" />
     <None Include="$(OsbtkNativeLibrary)" Condition="'$(OsbtkNativeLibrary)' != '' And Exists('$(OsbtkNativeLibrary)')" Pack="true" PackagePath="runtimes/$(OsbtkNativeRid)/native/" Visible="false" />
     <None Include="$(OsbtkNativeWinX64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeWinX64)')" Pack="true" PackagePath="runtimes/win-x64/native/" Visible="false" />

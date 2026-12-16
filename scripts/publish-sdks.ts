@@ -274,8 +274,19 @@ function publishNpm(
     return false;
   }
   const tarball = findNpmTarball(packageName, fallbackTarball);
-  console.log(`==> npm: publish ${packageName}@${version} via OIDC trusted publishing`);
-  run('npm', ['publish', tarball, '--access', 'public']);
+  const npmTag = version.includes('-')
+    ? version.slice(version.indexOf('-') + 1).split(/[.+]/, 1)[0]!
+    : 'latest';
+  console.log(
+    `==> npm: publish ${packageName}@${version} (tag ${npmTag}) via OIDC trusted publishing`
+  );
+  const directStatus = run('npm', ['publish', tarball, '--access', 'public', '--tag', npmTag], {
+    allowFailure: true,
+  });
+  if (directStatus !== 0) {
+    console.log('Direct npm publish failed; falling back to staged publishing.');
+    run('npm', ['stage', 'publish', tarball, '--access', 'public', '--tag', npmTag]);
+  }
   createTag(tag);
   return true;
 }
@@ -367,6 +378,8 @@ function publishJava(version: string, targets: NativeTarget[]): boolean {
       mkdirSync(dirname(destination), { recursive: true });
       cpSync(join(root, 'dist', 'sdk', target.id, 'native', target.library), destination);
     }
+    mkdirSync(join(resources, 'META-INF'), { recursive: true });
+    cpSync(join(root, 'LICENSE'), join(resources, 'META-INF', 'LICENSE'));
   }
   console.log(`==> java: deploy ${version} (${targets.map(target => target.id).join(', ')})`);
   const args = [
@@ -407,6 +420,7 @@ function preparePython(version: string, targets: NativeTarget[]): boolean {
     cpSync(join(root, 'packages', 'python', 'osbtk'), join(stage, 'osbtk'), { recursive: true });
     cpSync(join(root, 'packages', 'python', 'pyproject.toml'), join(stage, 'pyproject.toml'));
     cpSync(join(root, 'packages', 'python', 'README.md'), join(stage, 'README.md'));
+    cpSync(join(root, 'LICENSE'), join(stage, 'LICENSE'));
     for (const target of targets) {
       const destination = join(stage, 'osbtk', 'native', target.id, target.library);
       mkdirSync(dirname(destination), { recursive: true });
@@ -445,20 +459,30 @@ function publishRust(version: string): boolean {
     }
     console.log(`==> rust: publish ${crate} ${version}`);
     const registryToken = token();
-    let attempts = 0;
-    while (true) {
-      attempts += 1;
-      const status = run('cargo', ['publish', '-p', crate, '--locked'], {
-        env: { CARGO_REGISTRY_TOKEN: registryToken },
-        allowFailure: true,
-        redact: redaction(registryToken),
-      });
-      if (status === 0) break;
-      if (attempts >= 4) {
-        throw new Error(`cargo publish failed for ${crate} ${version} after ${attempts} attempts`);
+    const crateDir = join(root, 'crates', crate);
+    const licensePath = join(crateDir, 'LICENSE');
+    const addedLicense = !existsSync(licensePath);
+    if (addedLicense && !dryRun) cpSync(join(root, 'LICENSE'), licensePath);
+    try {
+      let attempts = 0;
+      while (true) {
+        attempts += 1;
+        const status = run('cargo', ['publish', '-p', crate, '--locked'], {
+          env: { CARGO_REGISTRY_TOKEN: registryToken },
+          allowFailure: true,
+          redact: redaction(registryToken),
+        });
+        if (status === 0) break;
+        if (attempts >= 4) {
+          throw new Error(
+            `cargo publish failed for ${crate} ${version} after ${attempts} attempts`
+          );
+        }
+        console.log(`cargo publish for ${crate} failed; waiting for registry propagation...`);
+        sleep(15_000);
       }
-      console.log(`cargo publish for ${crate} failed; waiting for registry propagation...`);
-      sleep(15_000);
+    } finally {
+      if (addedLicense && !dryRun) rmSync(licensePath, { force: true });
     }
     createTag(tag);
     publishedAny = true;

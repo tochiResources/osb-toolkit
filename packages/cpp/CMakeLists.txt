@@ -15,6 +15,13 @@ target_include_directories(osbtk INTERFACE
 install(FILES osbtk.hpp osbtk_sdk.hpp osbtk_osb_client.hpp
     DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 install(DIRECTORY osbtk DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+if(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE")
+    install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/LICENSE"
+        DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/doc/osbtk)
+elseif(EXISTS "${CMAKE_CURRENT_SOURCE_DIR}/../../LICENSE")
+    install(FILES "${CMAKE_CURRENT_SOURCE_DIR}/../../LICENSE"
+        DESTINATION ${CMAKE_INSTALL_DATAROOTDIR}/doc/osbtk)
+endif()
 install(TARGETS osbtk EXPORT osbtkTargets)
 install(EXPORT osbtkTargets
     FILE osbtkTargets.cmake

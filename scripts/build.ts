@@ -204,6 +204,12 @@ function runCargo(args: string[], dryRun: boolean): void {
   run('cargo', args);
 }
 
+function copyLicense(destinationDir: string, dryRun: boolean): void {
+  if (dryRun) return;
+  ensureDir(destinationDir);
+  cpSync(join(root, 'LICENSE'), join(destinationDir, 'LICENSE'), { force: true });
+}
+
 function buildNative(
   target: SdkTarget,
   targetDir: string,
@@ -226,6 +232,7 @@ function buildNative(
   }
   ensureDir(dirname(destination));
   cpSync(source, destination, { force: true });
+  copyLicense(join(targetDir, 'native'), dryRun);
   return `native/${target.nativeLibrary}`;
 }
 
@@ -257,6 +264,7 @@ function buildWasm(
     wasmSource,
   ]);
   writeFileSync(join(wasmDir, 'package.json'), JSON.stringify({ type: 'commonjs' }), 'utf8');
+  copyLicense(wasmDir, dryRun);
   // Keep the workspace package's local `wasm/` directory in sync for local builds.
   const workspaceWasm = join(root, 'packages', 'wasm', 'wasm');
   resetDir(workspaceWasm);
@@ -277,18 +285,28 @@ function packNpmPackages(targetDir: string, dryRun: boolean): SdkManifest['artif
   run(localBin('vp'), ['pack'], { cwd: join(root, 'packages', 'wasm') });
   run(localBin('vp'), ['pack'], { cwd: join(root, 'packages', 'js') });
   resetDir(join(nodeModulesDir, '@tochii'));
+  const rootLicense = join(root, 'LICENSE');
   for (const [packageDir, packageName] of [
     ['wasm', '@tochii/osb-sdk-wasm'],
     ['js', '@tochii/osb-sdk-js'],
   ] as const) {
+    const packageRoot = join(root, 'packages', packageDir);
+    const rootLicenseCopy = join(packageRoot, 'LICENSE');
+    const distLicenseCopy = join(packageRoot, 'dist', 'LICENSE');
+    ensureDir(join(packageRoot, 'dist'));
+    cpSync(rootLicense, rootLicenseCopy, { force: true });
+    cpSync(rootLicense, distLicenseCopy, { force: true });
     const tarball = join(npmDir, `${packageName.replace(/^@/, '').replace('/', '-')}.tgz`);
-    run('yarn', ['pack', '--out', tarball], {
-      cwd: join(root, 'packages', packageDir),
-    });
+    try {
+      run('yarn', ['pack', '--out', tarball], { cwd: packageRoot });
+    } finally {
+      rmSync(rootLicenseCopy, { force: true });
+    }
     const extractDir = join(nodeModulesDir, ...packageName.split('/'));
     ensureDir(extractDir);
     run('tar', ['-xzf', tarball, '-C', extractDir, '--strip-components=1']);
   }
+  copyLicense(npmDir, dryRun);
   return {
     nodeModulesDir: 'npm/node_modules',
     packages: ['@tochii/osb-sdk-wasm', '@tochii/osb-sdk-js'],
@@ -323,6 +341,7 @@ function buildDotnet(
   if (!dryRun && !existsSync(packagePath)) {
     throw new Error(`Expected NuGet package was not produced: ${packagePath}`);
   }
+  copyLicense(outDir, dryRun);
   return {
     packagePath: `csharp/tochiRes.osbTK.${version}.nupkg`,
     packageId: 'tochiRes.osbTK',
@@ -344,6 +363,7 @@ function buildJava(
   if (!dryRun) {
     ensureDir(resourceDir);
     cpSync(nativePath, join(resourceDir, target.nativeLibrary!), { force: true });
+    copyLicense(join(resources, 'META-INF'), dryRun);
   }
   run(
     'mvn',
@@ -389,6 +409,7 @@ function buildJava(
   const deps = readText(classpathFile).trim();
   writeFileSync(classpathFile, `${jarDestination}${deps ? `${separator}${deps}` : ''}\n`, 'utf8');
   rmSync(resources, { recursive: true, force: true });
+  copyLicense(javaDir, dryRun);
   return {
     jarPath: `java/osbtk-sdk-${version}.jar`,
     classpathFile: 'java/classpath.txt',
@@ -410,6 +431,7 @@ function buildPython(
     copyPath(join(root, 'packages', 'python', 'osbtk'), join(stage, 'osbtk'));
     cpSync(join(root, 'packages', 'python', 'pyproject.toml'), join(stage, 'pyproject.toml'));
     cpSync(join(root, 'packages', 'python', 'README.md'), join(stage, 'README.md'));
+    cpSync(join(root, 'LICENSE'), join(stage, 'LICENSE'));
     const nativeDestination = join(
       stage,
       'osbtk',
@@ -434,6 +456,7 @@ function buildPython(
     .filter(file => file.endsWith('.whl'))
     .sort();
   if (wheels.length === 0) throw new Error(`No Python wheel produced in ${pythonDir}`);
+  copyLicense(pythonDir, dryRun);
   return {
     wheels: wheels.map(file => `python/${file}`),
     version,
@@ -452,6 +475,7 @@ function buildGo(
   }
   resetDir(goDir);
   cpSync(join(root, 'packages', 'go'), goDir, { recursive: true, force: true });
+  copyLicense(goDir, dryRun);
   const goos = target.os === 'macos' ? 'darwin' : target.os;
   const goarch = target.arch === 'x64' ? 'amd64' : 'arm64';
   run('go', ['build', './...'], {
@@ -479,6 +503,10 @@ function buildRust(
   cpSync(join(root, 'crates'), join(rustDir, 'crates'), { recursive: true, force: true });
   cpSync(join(root, 'Cargo.toml'), join(rustDir, 'Cargo.toml'));
   cpSync(join(root, 'Cargo.lock'), join(rustDir, 'Cargo.lock'));
+  copyLicense(rustDir, dryRun);
+  for (const entry of readdirSync(join(rustDir, 'crates'), { withFileTypes: true })) {
+    if (entry.isDirectory()) copyLicense(join(rustDir, 'crates', entry.name), dryRun);
+  }
   return { sourceDir: 'rust' };
 }
 
@@ -505,6 +533,7 @@ function buildCpp(
       force: true,
     });
   }
+  copyLicense(cppDir, dryRun);
   return { includeDir: 'cpp' };
 }
 
@@ -515,6 +544,7 @@ function buildTarget(target: SdkTarget, options: BuildOptions): void {
     else rmSync(targetDir, { recursive: true, force: true });
   }
   if (!options.dryRun) mkdirSync(targetDir, { recursive: true });
+  copyLicense(targetDir, options.dryRun);
 
   const requested = options.components ?? new Set(defaultComponents(target));
   const components = new Set(

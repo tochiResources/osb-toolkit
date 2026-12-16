@@ -62,5 +62,5 @@
     "[html]": {
         "editor.defaultFormatter": "oxc.oxc-vscode"
     },
-    "cmake.sourceDirectory": "C:/Users/user/coding/projects/tochi/@tochii/osb-toolkit/packages/cpp"
+    "cmake.sourceDirectory": "packages/cpp"
 }
