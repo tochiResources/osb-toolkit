@@ -37,7 +37,7 @@ int main() {
         examples::print_field("blend", osbtk::osb_client::Easing::blend_easing(blend));
 
         osbtk::osb_client::HelperOptions call;
-        call.name = "osbtk::osb_client::Easing::reverseEasing";
+        call.name = "easing.reverseEasing";
         call.input_json = R"({"easing":"InQuad","t":0.5})";
         examples::print_field("call", osbtk::osb_client::Easing::call(call));
 

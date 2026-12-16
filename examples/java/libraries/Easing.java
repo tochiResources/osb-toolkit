@@ -68,7 +68,7 @@ public final class Easing {
                                                 .build()),
                         "call",
                                 moe.tochi.osbtk.client.core.Easing.call(
-                                        "moe.tochi.osbtk.client.core.Easing.reverseEasing",
+                                        "easing.reverseEasing",
                                         Map.of("easing", "InQuad", "t", 0.5)),
                         "compose",
                                 moe.tochi.osbtk.client.core.Easing.composeEasing(

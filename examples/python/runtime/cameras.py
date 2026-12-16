@@ -16,7 +16,7 @@ from shared.helpers import attempt
 from osbtk.libraries._client import STATELESS
 from osbtk.api import Camera2dAPI
 from osbtk.api import Camera3dAPI
-from osbtk.client import Camera2d, Camera3d
+from osbtk.client import Camera2d as Camera2dClient, Camera3d as Camera3dClient
 from osbtk.client.options import (
     Camera2dStateOptions,
     Camera3dLinearizeZOptions,
@@ -28,7 +28,7 @@ from osbtk.models import Camera2d, Vector3
 
 
 def main() -> None:
-    camera2d = Camera2d
+    camera2d = Camera2dClient
     camera2d_value = camera2d.create()
     camera2d_state = camera2d.state_at(
         Camera2dStateOptions(
@@ -42,7 +42,7 @@ def main() -> None:
         )
     )
 
-    camera3d = Camera3d
+    camera3d = Camera3dClient
     camera3d_value = camera3d.create()
     camera3d_state = camera3d.state_at(
         Camera3dStateOptions(camera=camera3d_value, time=0)

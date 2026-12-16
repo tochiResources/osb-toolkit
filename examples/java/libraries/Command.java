@@ -73,7 +73,7 @@ public final class Command {
                                                 .build()),
                         "call",
                                 moe.tochi.osbtk.client.core.Command.call(
-                                        "moe.tochi.osbtk.client.core.Command.shiftCommands",
+                                        "command.shiftCommands",
                                         Map.of("commands", commands, "delta", 50.0)),
                         "duplicate",
                                 moe.tochi.osbtk.client.core.Command.duplicateCommands(

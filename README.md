@@ -65,6 +65,11 @@ yarn build             # all TypeScript packages
 yarn build:native      # the osb-native C ABI
 yarn openapi           # regenerate the contract and every SDK
 
+yarn sdk:build         # build staged native/SDK artifacts for the host target
+yarn sdk:build --target windows-x64
+yarn sdk:build --help  # target, profile and component flags
+yarn sdk:test --target windows-x64  # run examples against the staged built SDKs
+
 yarn w:docs dev        # run the documentation site
 ```
 

@@ -3,6 +3,7 @@
 from __future__ import annotations
 
 import math
+import os
 import shutil
 import struct
 import sys
@@ -12,7 +13,7 @@ from typing import Callable, TypeVar
 
 _ROOT = Path(__file__).resolve().parents[3]
 _BINDINGS_PYTHON = _ROOT / "packages" / "python"
-if str(_BINDINGS_PYTHON) not in sys.path:
+if os.environ.get("OSBTK_USE_BUILT_SDK") != "1" and str(_BINDINGS_PYTHON) not in sys.path:
     sys.path.insert(0, str(_BINDINGS_PYTHON))
 
 from osbtk import Generator

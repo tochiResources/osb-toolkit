@@ -132,6 +132,20 @@ export function rustModelFile(name: string): string {
     `${snakeCase(name)}.rs`
   );
 }
+
+export const cppClientRoot = join(root, 'packages/cpp/osbtk/osb_client');
+
+export function cppClientFiles(): string[] {
+  return filesUnder(cppClientRoot)
+    .filter(file => file.endsWith('.hpp'))
+    .sort();
+}
+
+export function cppClientSource(): string {
+  return [join(root, 'packages/cpp/osbtk_osb_client.hpp'), ...cppClientFiles()]
+    .map(file => readFileSync(file, 'utf8'))
+    .join('\n');
+}
 const skipped = new Set(['node_modules', 'target', 'build', 'dist', '.git']);
 const text = new Set(['.ts', '.cs', '.java', '.py', '.go', '.rs', '.hpp', '.h', '.cpp', '.json']);
 

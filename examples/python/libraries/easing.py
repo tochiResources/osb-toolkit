@@ -14,13 +14,13 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from shared.helpers import STATELESS
 
 from osbtk.api import EasingAPI
-from osbtk.client import Easing
+from osbtk.client import Easing as EasingClient
 from osbtk.client.options import EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, HelperOptions
 from osbtk.models import Easing, EasingSegment
 
 
 def main() -> None:
-    easing = Easing
+    easing = EasingClient
     segments = [
         EasingSegment(
             **{

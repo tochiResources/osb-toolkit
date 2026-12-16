@@ -4,6 +4,8 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
+  cppClientFiles,
+  cppClientSource,
   csClientFile,
   csModelFile,
   goClientFile,
@@ -50,7 +52,7 @@ describe('stateless and runtime contract classification', () => {
       javaClientFile('Generator', true),
       pyClientFile('Generator', true),
       goClientFile('Generator'),
-      'packages/cpp/osbtk_osb_client.hpp',
+      ...cppClientFiles(),
       'crates/osb-sdk/src/osb_client.rs',
     ];
     for (const file of files) {
@@ -68,9 +70,9 @@ describe('stateless and runtime contract classification', () => {
     const python = readFileSync(files[3], 'utf8');
     const csharp = readFileSync(files[1], 'utf8');
     const java = readFileSync(files[2], 'utf8');
-    const cpp = readFileSync(join(root, files[5]), 'utf8');
+    const cpp = cppClientSource();
     const go = readFileSync(files[4], 'utf8');
-    const rust = readFileSync(join(root, files[6]), 'utf8');
+    const rust = readFileSync(join(root, 'crates/osb-sdk/src/osb_client.rs'), 'utf8');
     const manifest = readFileSync(
       join(root, 'examples/typescript/operations/all-operations.ts'),
       'utf8'
@@ -174,11 +176,14 @@ describe('stateless and runtime contract classification', () => {
       /func \(c \*generatorBase\) CommitTransaction\(/,
       /func \(c \*generatorBase\) RollbackTransaction\(/,
     ]);
-    expectMethods('packages/cpp/osbtk_osb_client.hpp', [
+    const cpp = cppClientSource();
+    for (const pattern of [
       /void begin_transaction\(\);/,
       /bool commit_transaction\(\);/,
       /bool rollback_transaction\(\);/,
-    ]);
+    ]) {
+      expect(cpp).toMatch(pattern);
+    }
     expectMethods('crates/osb-sdk/src/osb_client.rs', [
       /pub fn begin_transaction\(&mut self\)/,
       /pub fn commit_transaction\(&mut self\)/,
@@ -253,7 +258,7 @@ describe('stateless and runtime contract classification', () => {
     );
     expect(tsScene2d).toContain('static async addChild(child: Node2dChild, scene: Scene2dModel)');
     expect(tsScene2d).toContain('static async generate(input: Scene2dModel)');
-    const cpp = readFileSync(join(root, 'packages/cpp/osbtk_osb_client.hpp'), 'utf8');
+    const cpp = cppClientSource();
     for (const name of [
       'Camera2d',
       'Camera3d',
@@ -369,7 +374,7 @@ describe('stateless and runtime contract classification', () => {
     );
     expect(readFileSync(goClientFile('Animation'), 'utf8')).toContain('*spriteBase');
 
-    const cpp = readFileSync(join(root, 'packages/cpp/osbtk_osb_client.hpp'), 'utf8');
+    const cpp = cppClientSource();
     expect(cpp).toContain('class Node2dBase : public Object2dBase {');
     expect(cpp).toContain('class Line2dBase : public Sprite2dBase {');
     expect(cpp).toContain('virtual ~Object2dBase() = 0;');

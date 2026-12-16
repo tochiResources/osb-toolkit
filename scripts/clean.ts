@@ -160,6 +160,7 @@ if (!rustOnly && !incrementalOnly) {
   // JS/TS build outputs and caches.
   removeNestedChildren('packages', new Set(['dist']));
   removeNestedChildren('apps', new Set(['dist']));
+  remove('dist/sdk');
   remove('docs/dist');
   remove('docs/.vitepress/dist');
   remove('docs/.vitepress/cache');

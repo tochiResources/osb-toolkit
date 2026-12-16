@@ -7,7 +7,7 @@ int main() {
         osbtk::osb_client::Client client(lib);
 
         osbtk::osb_client::HelperOptions call;
-        call.name = "osbtk::osb_client::Origin::resolveAnchor";
+        call.name = "origin.resolveAnchor";
         call.input_json =
             R"({"origin":"Centre","anchorOffset":{"x":10,"y":-5},"width":100,"height":100})";
         const auto called = examples::attempt("Origin.call", [&] { return osbtk::osb_client::Origin::call(call); });

@@ -48,7 +48,7 @@ int main() {
         }
 
         osbtk::osb_client::HelperOptions helper;
-        helper.name = "osbtk::osb_client::Color::grayscale";
+        helper.name = "color.grayscale";
         helper.input_json = "{\"color\":" + osbtk::osb_client::json(base) + "}";
         examples::print_field("call", osbtk::osb_client::Color::call(helper));
 

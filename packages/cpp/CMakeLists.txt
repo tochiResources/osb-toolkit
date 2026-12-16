@@ -9,11 +9,12 @@ add_library(osbtk::osbtk ALIAS osbtk)
 target_compile_features(osbtk INTERFACE cxx_std_17)
 target_include_directories(osbtk INTERFACE
     $<BUILD_INTERFACE:${CMAKE_CURRENT_SOURCE_DIR}>
-    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}/osbtk>
+    $<INSTALL_INTERFACE:${CMAKE_INSTALL_INCLUDEDIR}>
 )
 
 install(FILES osbtk.hpp osbtk_sdk.hpp osbtk_osb_client.hpp
-    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR}/osbtk)
+    DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
+install(DIRECTORY osbtk DESTINATION ${CMAKE_INSTALL_INCLUDEDIR})
 install(TARGETS osbtk EXPORT osbtkTargets)
 install(EXPORT osbtkTargets
     FILE osbtkTargets.cmake

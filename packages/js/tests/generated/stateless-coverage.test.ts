@@ -4,6 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
+  cppClientSource,
   csClientFile,
   goClientFile,
   javaClientFile,
@@ -63,11 +64,14 @@ const read = (path: string): string => {
 };
 
 function cppClass(tag: string): string {
-  const source = read('packages/cpp/osbtk_osb_client.hpp');
-  const start = source.indexOf(`class ${tag}Base`);
-  if (start < 0) return '';
-  const end = source.indexOf('\n};', start);
-  return source.slice(start, end + 3);
+  const source = cppClientSource();
+  for (const name of [`${tag}Base`, tag]) {
+    const start = source.indexOf(`class ${name}`);
+    if (start < 0) continue;
+    const end = source.indexOf('\n};', start);
+    if (end >= 0) return source.slice(start, end + 3);
+  }
+  return '';
 }
 
 function rustImpl(tag: string): string {

@@ -4,6 +4,7 @@ using System.Threading.Tasks;
 
 using Newtonsoft.Json;
 using Newtonsoft.Json.Linq;
+using Newtonsoft.Json.Serialization;
 
 using tochiRes.osbTK.Client;
 
@@ -124,10 +125,27 @@ internal sealed class osbTKTransport : ISynchronousClient, IAsynchronousClient
     private static NotSupportedException Unsupported(string method) =>
         new($"the osb bridge only supports POST (got {method})");
 
+    private static readonly JsonSerializer RequestSerializer = JsonSerializer.Create(
+        new JsonSerializerSettings
+        {
+            NullValueHandling = NullValueHandling.Ignore,
+            ContractResolver = new DefaultContractResolver
+            {
+                NamingStrategy = new CamelCaseNamingStrategy
+                {
+                    OverrideSpecifiedNames = false,
+                },
+            },
+        }
+    );
+
     private ApiResponse<T> Execute<T>(string path, RequestOptions options)
     {
         string op = path.TrimEnd('/').Split('/')[^1];
-        JObject request = options?.Data is null ? new JObject() : JObject.FromObject(options.Data);
+        JObject request =
+            options?.Data is null
+                ? new JObject()
+                : JObject.FromObject(options.Data, RequestSerializer);
         request["op"] = op;
         if (request["filesystem"] is null)
         {

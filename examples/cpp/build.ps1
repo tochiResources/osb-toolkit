@@ -17,7 +17,7 @@ param(
 
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
-$out = Join-Path $PSScriptRoot "build"
+$out = if ($env:OSBTK_CPP_OUT) { $env:OSBTK_CPP_OUT } else { Join-Path $PSScriptRoot "build" }
 $categories = @("storyboard", "runtime", "libraries")
 
 if ($Clean) {
@@ -71,7 +71,7 @@ New-Item -ItemType Directory -Force $out | Out-Null
 $dll = Join-Path $root "target\release\osb_native.dll"
 $so = Join-Path $root "target\release\libosb_native.so"
 $dylib = Join-Path $root "target\release\libosb_native.dylib"
-$hasLibrary = (Test-Path $dll) -or (Test-Path (Join-Path $root "target\debug\osb_native.dll")) -or
+$hasLibrary = [bool]$env:OSBTK_NATIVE_LIB -or (Test-Path $dll) -or (Test-Path (Join-Path $root "target\debug\osb_native.dll")) -or
     (Test-Path $so) -or (Test-Path $dylib) -or
     (Test-Path (Join-Path $root "target\debug\libosb_native.so")) -or
     (Test-Path (Join-Path $root "target\debug\libosb_native.dylib"))
@@ -88,7 +88,7 @@ if ($onWindows) {
     $devcmd = Join-Path $vs "Common7\Tools\VsDevCmd.bat"
 }
 
-$includeBinding = Join-Path $root "packages\cpp"
+$includeBinding = if ($env:OSBTK_CPP_INCLUDE) { $env:OSBTK_CPP_INCLUDE } else { Join-Path $root "packages\cpp" }
 $includeExamples = Join-Path $PSScriptRoot "shared"
 $failed = 0
 
@@ -97,13 +97,16 @@ foreach ($item in $selected) {
     $exe = if ($onWindows) { Join-Path $out "$exeName.exe" } else { Join-Path $out $exeName }
     $obj = Join-Path $out "$exeName.obj"
     Write-Host "==> building $($item.Relative)"
+    $compileCode = 0
     if ($onWindows) {
         $command = "call `"$devcmd`" -arch=x64 -no_logo >nul && cl /nologo /std:c++17 /EHsc /I `"$includeBinding`" /I `"$includeExamples`" `"$($item.Source)`" /Fo:`"$obj`" /Fe:`"$exe`""
         cmd /c $command
+        $compileCode = $LASTEXITCODE
     } else {
         c++ -std=c++17 -I "$includeBinding" -I "$includeExamples" "$($item.Source)" -o "$exe"
+        $compileCode = $LASTEXITCODE
     }
-    if ($LASTEXITCODE -ne 0) {
+    if ($compileCode -ne 0) {
         Write-Host "FAILED to build $($item.Relative)"
         $failed += 1
         continue

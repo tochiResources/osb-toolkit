@@ -83,13 +83,26 @@ categories (`audio`, `beatmap`, `color`, `command`, `core`, `curve`,
 `optimize`, `orientation`, `parsing`, `procedural`, `scene`, `storyboard`,
 `subdivision`, `text`, `timeline`) as described by
 `scripts/generate-openapi/layout.ts`. Languages that support folder-based
-code splitting (`TypeScript`, `C#`, `Python`, `Rust`) place raw models/APIs
-under category folders while preserving their public namespaces or package
-re-exports (for example, C# keeps `tochiRes.osbTK.Model` and
-`tochiRes.osbTK.Api` unchanged regardless of the category folder, and Rust
-re-exports every model from `osb_sdk::models`). Namespace-coupled SDK layouts
-(`Java` packages, `Go` packages and the single-header C++ SDK) keep their
-section package layout.
+code splitting (`TypeScript`, `C#`, `Python`, `Rust`, `C++`) place raw
+models/APIs/clients under category folders while preserving their public
+namespaces or package re-exports (for example, C# keeps
+`tochiRes.osbTK.Model` and `tochiRes.osbTK.Api` unchanged regardless of the
+category folder, Rust re-exports every model from `osb_sdk::models`, and C++
+keeps the root umbrella headers while splitting implementation under
+`packages/cpp/osbtk/sdk/` and `packages/cpp/osbtk/osb_client/` with
+`options/<category>`, `serializers/<category>`, `base/<category>`,
+`clients/{stateless,runtime}/<category>` and
+`impl/<section>/<category>/<Tag>.hpp`). Namespace-coupled SDK layouts (`Java`
+packages and `Go` packages) keep their section package layout.
+
+The cross-platform build pipeline is driven by `yarn sdk:build` (see
+`scripts/build.ts`) and `yarn sdk:test` (see `scripts/test-sdk.ts`). It stages
+native runtime libraries and built SDK packages for each target under
+`dist/sdk/<target>/` with a manifest, and `yarn sdk:test --target <target>` runs
+the examples in `examples/` against those staged packages (switching imports
+from workspace sources to the built artifacts). The dbx-managed
+`.github/workflows/sdk.yml` matrix runs the same build/test flow on Windows,
+Linux, macOS and WASM runners.
 
 Clean client classes are split by runtime-ness and category:
 

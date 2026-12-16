@@ -86,7 +86,7 @@ public final class Color {
                                                                 .build())),
                         "call",
                                 moe.tochi.osbtk.client.core.Color.call(
-                                        "moe.tochi.osbtk.client.core.Color.grayscale", Map.of("color", rgb)),
+                                        "color.grayscale", Map.of("color", rgb)),
                         "complement", moe.tochi.osbtk.client.core.Color.complement(ColorComplementOptions.builder().color(rgb).build()),
                         "darken",
                                 moe.tochi.osbtk.client.core.Color.darken(ColorDarkenOptions.builder().color(rgb).amount(0.2).build()),

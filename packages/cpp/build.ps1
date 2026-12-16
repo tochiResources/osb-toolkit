@@ -29,6 +29,9 @@ foreach ($name in @("main", "sdk", "osb_client")) {
     } else {
         c++ -std=c++17 -I "$PSScriptRoot" "$source" -o "$exe"
     }
+    if ($LASTEXITCODE -ne 0) {
+        throw "C++ test '$name' failed to compile with exit code $LASTEXITCODE"
+    }
     Push-Location $root
     try {
         & $exe

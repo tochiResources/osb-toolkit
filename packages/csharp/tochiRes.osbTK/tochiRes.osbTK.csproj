@@ -35,9 +35,10 @@
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="/" />
-    <None Include="$(OsbtkNativeWinX64)" Condition="Exists('$(OsbtkNativeWinX64)')" Pack="true" PackagePath="runtimes/win-x64/native/" Visible="false" />
-    <None Include="$(OsbtkNativeLinuxX64)" Condition="Exists('$(OsbtkNativeLinuxX64)')" Pack="true" PackagePath="runtimes/linux-x64/native/" Visible="false" />
-    <None Include="$(OsbtkNativeMacosX64)" Condition="Exists('$(OsbtkNativeMacosX64)')" Pack="true" PackagePath="runtimes/osx-x64/native/" Visible="false" />
+    <None Include="$(OsbtkNativeLibrary)" Condition="'$(OsbtkNativeLibrary)' != '' And Exists('$(OsbtkNativeLibrary)')" Pack="true" PackagePath="runtimes/$(OsbtkNativeRid)/native/" Visible="false" />
+    <None Include="$(OsbtkNativeWinX64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeWinX64)')" Pack="true" PackagePath="runtimes/win-x64/native/" Visible="false" />
+    <None Include="$(OsbtkNativeLinuxX64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeLinuxX64)')" Pack="true" PackagePath="runtimes/linux-x64/native/" Visible="false" />
+    <None Include="$(OsbtkNativeMacosX64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeMacosX64)')" Pack="true" PackagePath="runtimes/osx-x64/native/" Visible="false" />
   </ItemGroup>
 
   <Target Name="IncludeNativeManagedAssembly">

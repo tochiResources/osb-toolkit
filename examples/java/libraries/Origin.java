@@ -26,7 +26,7 @@ public final class Origin {
                                         "Origin.call",
                                         () ->
                                                 moe.tochi.osbtk.client.core.Origin.call(
-                                                        "moe.tochi.osbtk.client.core.Origin.resolveAnchor",
+                                                        "origin.resolveAnchor",
                                                         Map.of(
                                                                 "origin",
                                                                 "Centre",

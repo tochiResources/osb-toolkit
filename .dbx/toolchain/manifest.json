@@ -6,6 +6,7 @@
     "files": [
         ".github/workflows/changelog.yml",
         ".github/workflows/ci.yml",
+        ".github/workflows/sdk.yml",
         ".github/workflows/sync.yml",
         ".vite-hooks/commit-msg",
         "commitlint.config.mjs",
@@ -16,6 +17,7 @@
     "origins": {
         ".github/workflows/changelog.yml": "created",
         ".github/workflows/ci.yml": "created",
+        ".github/workflows/sdk.yml": "created",
         ".github/workflows/sync.yml": "created",
         ".vite-hooks/commit-msg": "created",
         "commitlint.config.mjs": "created",

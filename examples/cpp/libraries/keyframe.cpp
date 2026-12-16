@@ -97,7 +97,7 @@ int main() {
         examples::print_field("stagger", osbtk::osb_client::Keyframe::stagger(stagger));
 
         osbtk::osb_client::HelperOptions call;
-        call.name = "osbtk::osb_client::Keyframe::scaleKeyframes";
+        call.name = "keyframe.scaleKeyframes";
         call.input_json =
             "{\"channel\":" + osbtk::osb_client::json(channel) + ",\"factor\":2}";
         examples::print_field("call", osbtk::osb_client::Keyframe::call(call));

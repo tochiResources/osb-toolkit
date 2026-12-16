@@ -132,7 +132,7 @@ public final class Keyframe {
                                         KeyframeStaggerOptions.builder().index(3).step(100.0).build()),
                         "call",
                                 moe.tochi.osbtk.client.core.Keyframe.call(
-                                        "moe.tochi.osbtk.client.core.Keyframe.scaleKeyframes",
+                                        "keyframe.scaleKeyframes",
                                         Map.of("channel", channel, "factor", 2.0)));
 
         System.out.println(results);

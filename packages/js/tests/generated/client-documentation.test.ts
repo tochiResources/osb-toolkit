@@ -210,64 +210,71 @@ describe('generated osbClient TS/C# documentation', () => {
   });
 
   it('documents every public osbClient C++ client, option and model member', () => {
-    const file = join(bindings, 'cpp/osbtk_osb_client.hpp');
-    const lines = readFileSync(file, 'utf8').split('\n');
     const missing: string[] = [];
-    let inStruct = false;
-    let inClass = false;
-    let access: 'public' | 'protected' | 'private' = 'private';
-    lines.forEach((line, index) => {
-      const trimmed = line.trim();
-      if (/^(struct|class)\s+\w+/.test(line)) {
-        if (!hasTripleSlashDocAbove(lines, index)) {
-          missing.push(`${relative(root, file)}:${index + 1}: ${line.trim()}`);
-        }
-        if (line.startsWith('struct ')) inStruct = true;
-        else {
-          inClass = true;
-          access = 'private';
-        }
-        return;
-      }
-      if (inStruct) {
-        if (line === '};') {
-          inStruct = false;
-          return;
-        }
-        if (
-          (/^\s{4}[A-Z]\w*\s*\(/.test(line) || /^\s{4}[A-Za-z_][^();]*;/.test(line)) &&
-          !trimmed.startsWith('///') &&
-          !hasTripleSlashDocAbove(lines, index)
-        ) {
-          missing.push(`${relative(root, file)}:${index + 1}: ${line.trim()}`);
-        }
-        return;
-      }
-      if (inClass) {
-        if (line === '};') {
-          inClass = false;
-          return;
-        }
-        if (trimmed === 'public:') {
-          access = 'public';
-          return;
-        }
-        if (trimmed === 'protected:') {
-          access = 'protected';
-          return;
-        }
-        if (trimmed === 'private:') {
-          access = 'private';
-          return;
-        }
-        if (access === 'public' && /^\s{4}\S/.test(line) && trimmed !== '}') {
-          if (trimmed.startsWith('///')) return;
+    const files = [
+      join(bindings, 'cpp/osbtk_osb_client.hpp'),
+      ...filesUnder(join(bindings, 'cpp/osbtk/osb_client'))
+        .filter(file => file.endsWith('.hpp'))
+        .sort(),
+    ];
+    for (const file of files) {
+      const lines = readFileSync(file, 'utf8').split('\n');
+      let inStruct = false;
+      let inClass = false;
+      let access: 'public' | 'protected' | 'private' = 'private';
+      lines.forEach((line, index) => {
+        const trimmed = line.trim();
+        if (/^(struct|class)\s+\w+/.test(line)) {
           if (!hasTripleSlashDocAbove(lines, index)) {
             missing.push(`${relative(root, file)}:${index + 1}: ${line.trim()}`);
           }
+          if (line.startsWith('struct ')) inStruct = true;
+          else {
+            inClass = true;
+            access = 'private';
+          }
+          return;
         }
-      }
-    });
+        if (inStruct) {
+          if (line === '};') {
+            inStruct = false;
+            return;
+          }
+          if (
+            (/^\s{4}[A-Z]\w*\s*\(/.test(line) || /^\s{4}[A-Za-z_][^();]*;/.test(line)) &&
+            !trimmed.startsWith('///') &&
+            !hasTripleSlashDocAbove(lines, index)
+          ) {
+            missing.push(`${relative(root, file)}:${index + 1}: ${line.trim()}`);
+          }
+          return;
+        }
+        if (inClass) {
+          if (line === '};') {
+            inClass = false;
+            return;
+          }
+          if (trimmed === 'public:') {
+            access = 'public';
+            return;
+          }
+          if (trimmed === 'protected:') {
+            access = 'protected';
+            return;
+          }
+          if (trimmed === 'private:') {
+            access = 'private';
+            return;
+          }
+          if (access === 'public' && /^\s{4}\S/.test(line) && trimmed !== '}') {
+            if (trimmed.startsWith('///')) return;
+            if (!hasTripleSlashDocAbove(lines, index)) {
+              missing.push(`${relative(root, file)}:${index + 1}: ${line.trim()}`);
+            }
+          }
+        }
+      });
+    }
     expect(missing).toEqual([]);
   });
 });

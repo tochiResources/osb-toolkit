@@ -68,6 +68,8 @@ function dependencyClasspath() {
 }
 
 function compileClasspath() {
+  const built = process.env.OSBTK_JAVA_SDK_CLASSPATH;
+  if (built) return built;
   return [bindingClasses, dependencyClasspath()].filter(Boolean).join(pathSeparator);
 }
 
@@ -116,7 +118,9 @@ function runClass(className) {
 
 function main() {
   const arg = process.argv[2];
-  ensureBinding();
+  if (!process.env.OSBTK_JAVA_SDK_CLASSPATH) {
+    ensureBinding();
+  }
 
   if (!arg || arg === '--help' || arg === '-h') {
     console.log(

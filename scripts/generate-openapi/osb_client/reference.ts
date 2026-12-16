@@ -209,11 +209,17 @@ let storyboard = osb_sdk::osb_client::create_storyboard(|sb| {
 \`\`\`
 `;
 
-const cppDoc = `# C++ osb_client header
+const cppDoc = `# C++ osb_client headers
 
-\`packages/cpp/osbtk_osb_client.hpp\` is generated from the contract alongside
-\`osbtk_sdk.hpp\`. It contains the \`<X>Options\` structs, static stateless
-\`detail::<X>Base\` implementations and the public \`<X>\` classes.
+\`packages/cpp/osbtk_osb_client.hpp\` is the generated umbrella for the
+high-level clients. The implementation is code-split under
+\`packages/cpp/osbtk/osb_client/\`: \`models.hpp\`, \`options/<category>.hpp\`,
+\`serializers/\`, \`base/<category>.hpp\`, \`clients/{stateless,runtime}/\` and
+\`impl/<section>/<category>/<Tag>.hpp\`. It contains the \`<X>Options\` structs,
+static stateless \`detail::<X>Base\` implementations and the public \`<X>\`
+classes, mirroring the category folder layout of the other SDKs. The
+hand-written legacy SDK is likewise split under \`packages/cpp/osbtk/sdk/\` and
+included by \`osbtk_sdk.hpp\`.
 
 - Constructing \`osbtk::osb_client::Client client(library)\` configures the shared
   stateless native bridge. Stateless classes are abstract and resolve the

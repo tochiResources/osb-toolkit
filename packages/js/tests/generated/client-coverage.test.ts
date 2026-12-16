@@ -117,7 +117,10 @@ describe('generated osbClient client coverage', () => {
       true
     );
     const cppByTag = new Map<string, string>();
-    const cppLines = readFileSync(join(bindings, 'cpp/osbtk_osb_client.hpp'), 'utf8').split('\n');
+    const cppLines = filesUnder(join(bindings, 'cpp/osbtk/osb_client'))
+      .filter(file => file.endsWith('.hpp'))
+      .sort()
+      .flatMap(file => readFileSync(file, 'utf8').split('\n'));
     let cppTag: string | null = null;
     let cppBuffer: string[] = [];
     for (const line of cppLines) {
