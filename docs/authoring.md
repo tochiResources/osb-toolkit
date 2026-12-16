@@ -127,18 +127,18 @@ per-SDK release notes under `packages/csharp/tochiRes.osbTK/`,
 changelogs, and `yarn sdk:changelog --format-only` applies the same formatter to
 the C#, Java, Python, Go, Rust and C++ SDK changelogs.
 
-The dbx-managed changelog workflow runs on `dev`, bumps versions, and opens or
-updates a release PR from `dev` into `main` with the aggregated root release
-notes. The dbx-managed `.github/workflows/release.yml` workflow runs only on
-pushes to `main`; merging that release PR builds and tests the staged SDK
-artifacts across Windows, Linux, macOS and WASM, then runs `yarn sdk:publish`
-(`scripts/publish-sdks.ts`). Publishing is gated by per-SDK version tags, so
-unchanged SDKs are skipped; use `yarn sdk:publish --dry-run` to preview the
-planned publishes locally. The publish job uses GitHub OIDC trusted publishing
-for npm, NuGet, PyPI and crates.io (plus the built-in `GITHUB_TOKEN` for Go tags
-and the GitHub Release); Maven Central currently still requires Central Portal
-and GPG signing credentials as repository secrets. Setup details are in
-`osbTK-PUBLISHING.md`.
+The dbx-managed changelog workflow runs on `dev` and commits changelog/version
+updates back to `dev`; it does not open release PRs automatically. The
+dbx-managed `.github/workflows/release.yml` workflow runs only on pushes to
+`main`: it creates the `v<version>` git tag and GitHub Release with the grouped
+root release notes, builds and tests the staged SDK artifacts across Windows,
+Linux, macOS and WASM, then runs `yarn sdk:publish` (`scripts/publish-sdks.ts`).
+Publishing is gated by per-SDK version tags, so unchanged SDKs are skipped; use
+`yarn sdk:publish --dry-run` to preview the planned publishes locally. The
+publish job uses GitHub OIDC trusted publishing for npm, NuGet, PyPI and
+crates.io (plus the built-in `GITHUB_TOKEN` for Go tags and the GitHub
+Release); Maven Central currently still requires Central Portal and GPG signing
+credentials as repository secrets. Setup details are in `osbTK-PUBLISHING.md`.
 
 The build staging pipeline copies the root `LICENSE` into each SDK distribution
 folder and package output (NuGet, Maven JAR, Python wheel, Go module, staged

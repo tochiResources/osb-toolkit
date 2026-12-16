@@ -234,49 +234,6 @@ git push origin dev`,
                     },
                 ],
             },
-            'open-release-pr': {
-                name: 'Open release PR',
-                needs: ['generate-changelog'],
-                'runs-on': 'ubuntu-latest',
-                permissions: { contents: 'read', 'pull-requests': 'write' },
-                env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' },
-                steps: [
-                    {
-                        name: 'Checkout',
-                        uses: 'actions/checkout@v5',
-                        with: {
-                            ref: 'dev',
-                            'fetch-depth': 0,
-                            token: '${{ secrets.GITHUB_TOKEN }}',
-                        },
-                    },
-                    {
-                        name: 'Setup Vite+',
-                        uses: 'voidzero-dev/setup-vp@v1.22.0',
-                        with: { 'node-version': '22', cache: true },
-                    },
-                    {
-                        name: 'Open or update release PR',
-                        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' },
-                        run: `set -euo pipefail
-git fetch origin main
-if [ "$(git rev-list --count origin/main..HEAD)" = "0" ]; then
-  echo "No commits to release."
-  exit 0
-fi
-version="$(node -p "require('./package.json').version")"
-notes="$(yarn dbx changelog --release-body "$version")"
-[ -n "$notes" ] || notes="Release $version"
-title="release: $version"
-pr="$(gh pr list --base main --head dev --state open --json number --jq '.[0].number // empty')"
-if [ -n "$pr" ]; then
-  gh pr edit "$pr" --title "$title" --body "$notes"
-else
-  gh pr create --base main --head dev --title "$title" --body "$notes"
-fi`,
-                    },
-                ],
-            },
         },
     };
 }
@@ -495,6 +452,35 @@ function releaseWorkflow(): GitHubWorkflowSetting {
                                 path: 'dist/sdk',
                                 'merge-multiple': true,
                             },
+                        },
+                        {
+                            name: 'Extract release notes',
+                            env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' },
+                            run: `set -euo pipefail
+version="$(node -p "require('./package.json').version")"
+notes="$(yarn dbx changelog --release-body "$version")"
+[ -n "$notes" ] || notes="Release v$version"
+printf '%s\\n' "$notes" > RELEASE_NOTES.md`,
+                        },
+                        {
+                            name: 'Create GitHub tag and release',
+                            env: { GH_TOKEN: '${{ secrets.GITHUB_TOKEN }}' },
+                            run: `set -euo pipefail
+version="$(node -p "require('./package.json').version")"
+tag="v$version"
+if gh release view "$tag" >/dev/null 2>&1; then
+  echo "GitHub Release $tag already exists; skipping tag/release creation."
+  exit 0
+fi
+args=(--title "$tag" --notes-file RELEASE_NOTES.md)
+if [[ "$version" == *-* ]]; then
+  args+=(--prerelease)
+fi
+if ! git rev-parse "$tag" >/dev/null 2>&1; then
+  git tag "$tag"
+fi
+git push origin "$tag" || true
+gh release create "$tag" "\${args[@]}"`,
                         },
                         {
                             name: 'Configure Maven Central credentials',
