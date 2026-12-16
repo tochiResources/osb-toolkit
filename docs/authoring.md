@@ -82,13 +82,20 @@ categories (`audio`, `beatmap`, `color`, `command`, `core`, `curve`,
 `diagnostics`, `easing`, `image`, `io`, `keyframe`, `loops`, `media`,
 `optimize`, `orientation`, `parsing`, `procedural`, `scene`, `storyboard`,
 `subdivision`, `text`, `timeline`) as described by
-`scripts/generate-openapi/layout.ts`. Languages that support folder-based
-code splitting (`TypeScript`, `C#`, `Python`, `Rust`, `C++`) place raw
-models/APIs/clients under category folders while preserving their public
-namespaces or package re-exports (for example, C# keeps
-`tochiRes.osbTK.Model` and `tochiRes.osbTK.Api` unchanged regardless of the
-category folder, Rust re-exports every model from `osb_sdk::models`, and C++
-keeps the root umbrella headers while splitting implementation under
+`scripts/generate-openapi/layout.ts`. API request and result models (names
+ending in `Request` or `Result`) are grouped under an additional
+`models/api/<category>` subfolder in the folder-based SDKs (for example
+`packages/js/src/generated/models/api/scene/WorldCreateRequest.ts`,
+`packages/python/osbtk/models/api/scene/world_create_request.py`,
+`packages/csharp/tochiRes.osbTK/src/Generated/Model/Api/Scene/WorldCreateRequest.cs`
+and `crates/osb-sdk/src/models/api/scene/world_create_request.rs`). Languages
+that support folder-based code splitting (`TypeScript`, `C#`, `Python`,
+`Rust`, `C++`) place raw models/APIs/clients under category folders while
+preserving their public namespaces or package re-exports (for example, C#
+keeps `tochiRes.osbTK.Model` and `tochiRes.osbTK.Api` unchanged regardless of
+the category folder and uses PascalCase `Generated/{Api,Client,Model}`
+folders, Rust re-exports every model from `osb_sdk::models`, and C++ keeps the
+root umbrella headers while splitting implementation under
 `packages/cpp/osbtk/sdk/` and `packages/cpp/osbtk/osb_client/` with
 `options/<category>`, `serializers/<category>`, `base/<category>`,
 `clients/{stateless,runtime}/<category>` and
@@ -116,6 +123,9 @@ per-SDK release notes under `packages/csharp/tochiRes.osbTK/`,
 `crates/osb-sdk/`. SDKs with no related commits are skipped. The hook payload
 (`cwd`, `version`, `changelog`) is passed as JSON via `--hook-info`; run
 `yarn sdk:changelog --dry-run` to preview changes without writing.
+`yarn dbx changelog --format-only` reformats the root and Yarn workspace
+changelogs, and `yarn sdk:changelog --format-only` applies the same formatter to
+the C#, Java, Python, Go, Rust and C++ SDK changelogs.
 
 The dbx-managed changelog workflow runs on `dev`, bumps versions, and opens or
 updates a release PR from `dev` into `main` with the aggregated root release

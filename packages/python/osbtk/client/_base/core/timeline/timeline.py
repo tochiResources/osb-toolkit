@@ -4,24 +4,24 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.timeline.timeline_api import TimelineAPI
 from osbtk.models.keyframe.channel2d import Channel2d
-from osbtk.models.core.helper_request import HelperRequest
-from osbtk.models.timeline.time_range_result import TimeRangeResult
-from osbtk.models.timeline.timeline_add_request import TimelineAddRequest
-from osbtk.models.timeline.timeline_all_clips_request import TimelineAllClipsRequest
-from osbtk.models.timeline.timeline_child_count_request import TimelineChildCountRequest
-from osbtk.models.timeline.timeline_clip_count_request import TimelineClipCountRequest
+from osbtk.models.api.core.helper_request import HelperRequest
+from osbtk.models.api.timeline.time_range_result import TimeRangeResult
+from osbtk.models.api.timeline.timeline_add_request import TimelineAddRequest
+from osbtk.models.api.timeline.timeline_all_clips_request import TimelineAllClipsRequest
+from osbtk.models.api.timeline.timeline_child_count_request import TimelineChildCountRequest
+from osbtk.models.api.timeline.timeline_clip_count_request import TimelineClipCountRequest
 from osbtk.models.timeline.timeline_clip_item import TimelineClipItem
-from osbtk.models.timeline.timeline_duration_request import TimelineDurationRequest
-from osbtk.models.timeline.timeline_flush_request import TimelineFlushRequest
-from osbtk.models.timeline.timeline_group_request import TimelineGroupRequest
-from osbtk.models.timeline.timeline_merge_request import TimelineMergeRequest
-from osbtk.models.timeline.timeline_repeat_request import TimelineRepeatRequest
-from osbtk.models.timeline.timeline_reverse_request import TimelineReverseRequest
-from osbtk.models.timeline.timeline_scale_request import TimelineScaleRequest
-from osbtk.models.timeline.timeline_shift_request import TimelineShiftRequest
-from osbtk.models.timeline.timeline_slice_request import TimelineSliceRequest
-from osbtk.models.timeline.timeline_stagger_request import TimelineStaggerRequest
-from osbtk.models.timeline.timeline_time_range_request import TimelineTimeRangeRequest
+from osbtk.models.api.timeline.timeline_duration_request import TimelineDurationRequest
+from osbtk.models.api.timeline.timeline_flush_request import TimelineFlushRequest
+from osbtk.models.api.timeline.timeline_group_request import TimelineGroupRequest
+from osbtk.models.api.timeline.timeline_merge_request import TimelineMergeRequest
+from osbtk.models.api.timeline.timeline_repeat_request import TimelineRepeatRequest
+from osbtk.models.api.timeline.timeline_reverse_request import TimelineReverseRequest
+from osbtk.models.api.timeline.timeline_scale_request import TimelineScaleRequest
+from osbtk.models.api.timeline.timeline_shift_request import TimelineShiftRequest
+from osbtk.models.api.timeline.timeline_slice_request import TimelineSliceRequest
+from osbtk.models.api.timeline.timeline_stagger_request import TimelineStaggerRequest
+from osbtk.models.api.timeline.timeline_time_range_request import TimelineTimeRangeRequest
 from osbtk.models.timeline.timeline_tree import TimelineTree
 from osbtk.client.options import HelperOptions, TimelineAddOptions, TimelineAllClipsOptions, TimelineChildCountOptions, TimelineClipCountOptions, TimelineDurationOptions, TimelineFlushOptions, TimelineGroupOptions, TimelineMergeOptions, TimelineRepeatOptions, TimelineReverseOptions, TimelineScaleOptions, TimelineShiftOptions, TimelineSliceOptions, TimelineStaggerOptions, TimelineTimeRangeOptions, to_kwargs
 from typing import Any, Dict, List, Optional

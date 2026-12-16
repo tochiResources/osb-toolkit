@@ -1,12 +1,12 @@
 import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import type { LayerAPI } from '../../../../api/storyboard/LayerAPI';
-import type { GroupIndexesResult } from '../../../../models/storyboard/GroupIndexesResult';
+import type { GroupIndexesResult } from '../../../../models/api/storyboard/GroupIndexesResult';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { OsbLoopType } from '../../../../models/core/OsbLoopType';
 import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
-import type { SamplesResult } from '../../../../models/storyboard/SamplesResult';
-import type { SpritesResult } from '../../../../models/storyboard/SpritesResult';
+import type { SamplesResult } from '../../../../models/api/storyboard/SamplesResult';
+import type { SpritesResult } from '../../../../models/api/storyboard/SpritesResult';
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { Animation } from '../../../runtime/storyboard/Animation';
 import type { Group } from '../../../runtime/storyboard/Group';

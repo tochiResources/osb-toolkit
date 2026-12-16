@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 from osbtk.api.scene.camera2d_api import Camera2dAPI
 from osbtk.models.scene.camera2d import Camera2d
 from osbtk.models.scene.camera2d_state import Camera2dState
-from osbtk.models.scene.camera2d_state_request import Camera2dStateRequest
+from osbtk.models.api.scene.camera2d_state_request import Camera2dStateRequest
 from osbtk.client.options import Camera2dStateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

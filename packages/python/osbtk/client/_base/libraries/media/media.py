@@ -3,13 +3,13 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.media.media_api import MediaAPI
-from osbtk.models.media.encode_video_request import EncodeVideoRequest
-from osbtk.models.media.extract_audio_request import ExtractAudioRequest
-from osbtk.models.media.extract_frames_request import ExtractFramesRequest
-from osbtk.models.media.frame_result import FrameResult
+from osbtk.models.api.media.encode_video_request import EncodeVideoRequest
+from osbtk.models.api.media.extract_audio_request import ExtractAudioRequest
+from osbtk.models.api.media.extract_frames_request import ExtractFramesRequest
+from osbtk.models.api.media.frame_result import FrameResult
 from osbtk.models.media.media_info import MediaInfo
-from osbtk.models.curve.path_request import PathRequest
-from osbtk.models.media.storyboard_video_request import StoryboardVideoRequest
+from osbtk.models.api.curve.path_request import PathRequest
+from osbtk.models.api.media.storyboard_video_request import StoryboardVideoRequest
 from osbtk.client.options import EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, PathOptions, StoryboardVideoOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

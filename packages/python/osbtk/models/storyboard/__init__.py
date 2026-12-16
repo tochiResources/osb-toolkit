@@ -1,64 +1,29 @@
 # coding: utf-8
 
 # flake8: noqa
-from osbtk.models.storyboard.animation_meta import AnimationMeta
-from osbtk.models.storyboard.create_animation_request import CreateAnimationRequest
-from osbtk.models.storyboard.create_sample_request import CreateSampleRequest
-from osbtk.models.storyboard.create_sprite_request import CreateSpriteRequest
-from osbtk.models.storyboard.generator_assign_difficulty_request import GeneratorAssignDifficultyRequest
-from osbtk.models.storyboard.generator_assign_mapset_request import GeneratorAssignMapsetRequest
-from osbtk.models.storyboard.generator_camera2d_create_request import GeneratorCamera2dCreateRequest
-from osbtk.models.storyboard.generator_camera3d_create_request import GeneratorCamera3dCreateRequest
-from osbtk.models.storyboard.generator_context_info import GeneratorContextInfo
-from osbtk.models.storyboard.generator_context_request import GeneratorContextRequest
-from osbtk.models.storyboard.generator_object_request import GeneratorObjectRequest
-from osbtk.models.storyboard.generator_select_difficulty_request import GeneratorSelectDifficultyRequest
-from osbtk.models.storyboard.generator_select_mapset_request import GeneratorSelectMapsetRequest
-from osbtk.models.storyboard.generator_timeline_create_request import GeneratorTimelineCreateRequest
-from osbtk.models.storyboard.generator_timeline_info_request import GeneratorTimelineInfoRequest
-from osbtk.models.storyboard.generator_timeline_select_request import GeneratorTimelineSelectRequest
-from osbtk.models.storyboard.group_add_index_request import GroupAddIndexRequest
-from osbtk.models.storyboard.group_bounds_request import GroupBoundsRequest
-from osbtk.models.storyboard.group_change_position_request import GroupChangePositionRequest
-from osbtk.models.storyboard.group_clear_commands_request import GroupClearCommandsRequest
-from osbtk.models.storyboard.group_clear_request import GroupClearRequest
-from osbtk.models.storyboard.group_command_request import GroupCommandRequest
-from osbtk.models.storyboard.group_discard_result import GroupDiscardResult
-from osbtk.models.storyboard.group_flush_result import GroupFlushResult
-from osbtk.models.storyboard.group_indexes_result import GroupIndexesResult
-from osbtk.models.storyboard.group_initial_state_request import GroupInitialStateRequest
-from osbtk.models.storyboard.group_request import GroupRequest
-from osbtk.models.storyboard.group_reverse_depth_request import GroupReverseDepthRequest
-from osbtk.models.storyboard.group_time_request import GroupTimeRequest
-from osbtk.models.storyboard.handle import Handle
-from osbtk.models.storyboard.handle_request import HandleRequest
-from osbtk.models.storyboard.layer_handle import LayerHandle
-from osbtk.models.storyboard.layer_handle_request import LayerHandleRequest
-from osbtk.models.storyboard.sample_exclude_request import SampleExcludeRequest
-from osbtk.models.storyboard.sample_handle import SampleHandle
-from osbtk.models.storyboard.sample_handle_request import SampleHandleRequest
-from osbtk.models.storyboard.sample_info import SampleInfo
-from osbtk.models.storyboard.sample_write_osb_request import SampleWriteOsbRequest
-from osbtk.models.storyboard.samples_result import SamplesResult
-from osbtk.models.storyboard.sprite_bounds_request import SpriteBoundsRequest
-from osbtk.models.storyboard.sprite_clear_commands_request import SpriteClearCommandsRequest
-from osbtk.models.storyboard.sprite_clear_request import SpriteClearRequest
-from osbtk.models.storyboard.sprite_command_stats import SpriteCommandStats
-from osbtk.models.storyboard.sprite_commands_result import SpriteCommandsResult
-from osbtk.models.storyboard.sprite_count_result import SpriteCountResult
-from osbtk.models.storyboard.sprite_exclude_request import SpriteExcludeRequest
-from osbtk.models.storyboard.sprite_info import SpriteInfo
-from osbtk.models.storyboard.sprite_initial_state_request import SpriteInitialStateRequest
-from osbtk.models.storyboard.sprite_name_request import SpriteNameRequest
-from osbtk.models.storyboard.sprite_state import SpriteState
-from osbtk.models.storyboard.sprite_time_request import SpriteTimeRequest
-from osbtk.models.storyboard.sprite_write_osb_request import SpriteWriteOsbRequest
-from osbtk.models.storyboard.sprites_result import SpritesResult
-from osbtk.models.storyboard.start_loop_group_request import StartLoopGroupRequest
-from osbtk.models.storyboard.start_trigger_group_request import StartTriggerGroupRequest
-from osbtk.models.storyboard.storyboard import Storyboard
-from osbtk.models.storyboard.storyboard_layer import StoryboardLayer
-from osbtk.models.storyboard.storyboard_loop import StoryboardLoop
-from osbtk.models.storyboard.storyboard_sample import StoryboardSample
-from osbtk.models.storyboard.storyboard_sprite import StoryboardSprite
-from osbtk.models.storyboard.storyboard_trigger import StoryboardTrigger
+from importlib import import_module
+
+_EXPORTS = {
+    "AnimationMeta": "animation_meta",
+    "GeneratorContextInfo": "generator_context_info",
+    "Handle": "handle",
+    "LayerHandle": "layer_handle",
+    "SampleHandle": "sample_handle",
+    "SampleInfo": "sample_info",
+    "SpriteCommandStats": "sprite_command_stats",
+    "SpriteInfo": "sprite_info",
+    "SpriteState": "sprite_state",
+    "Storyboard": "storyboard",
+    "StoryboardLayer": "storyboard_layer",
+    "StoryboardLoop": "storyboard_loop",
+    "StoryboardSample": "storyboard_sample",
+    "StoryboardSprite": "storyboard_sprite",
+    "StoryboardTrigger": "storyboard_trigger",
+}
+
+
+def __getattr__(name: str):
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(f".{module}", __name__), name)

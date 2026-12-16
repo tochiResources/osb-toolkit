@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import {
   clientBaseSegments,
   clientSegments,
-  modelCategory,
+  modelSegments,
   tagCategory,
   tagSection,
 } from '../layout';
@@ -298,7 +298,10 @@ def normalize_command_easing(easing: Any, cubic_bezier: Any = None) -> tuple[Any
     ...refs,
   ]
     .sort()
-    .map(type => `\nfrom osbtk.models.${modelCategory(type)}.${snake(type)} import ${type}`)
+    .map(
+      type =>
+        `\nfrom osbtk.models.${modelSegments(type).slice(1).join('.')}.${snake(type)} import ${type}`
+    )
     .join(
       ''
     )}\n\n${classes}\n\n${customClasses}\n\n\n${mapping}def to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert an osb_client options dataclass to request model keyword arguments."""\n    return {${keyExpression}: value for key, value in asdict(options).items() if value is not None}\n${normalizeHelpers}`;
@@ -607,7 +610,8 @@ function emitPython(contract: Contract): void {
     `osbtk.client._base.${clientBaseSegments(name, contract).slice(1).join('.')}.${snake(name)}`;
   const apiModulePath = (name: string) =>
     `osbtk.api.${tagCategory(name.endsWith('API') ? name.slice(0, -'API'.length) : name)}.${pythonApiModule(name.endsWith('API') ? name.slice(0, -'API'.length) : name)}`;
-  const modelModulePath = (type: string) => `osbtk.models.${modelCategory(type)}.${snake(type)}`;
+  const modelModulePath = (type: string) =>
+    `osbtk.models.${modelSegments(type).slice(1).join('.')}.${snake(type)}`;
   for (const tag of allTags) {
     const allOperations = contract.operations.get(tag) ?? [];
     const synthetic = (syntheticClientTags as readonly string[]).includes(tag);

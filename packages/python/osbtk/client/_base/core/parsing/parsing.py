@@ -4,16 +4,16 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.parsing.parsing_api import ParsingAPI
 from osbtk.models.beatmap.beatmap import Beatmap
-from osbtk.models.parsing.export_osu_request import ExportOsuRequest
-from osbtk.models.parsing.export_osu_result import ExportOsuResult
-from osbtk.models.parsing.osz_export_request import OszExportRequest
-from osbtk.models.parsing.osz_import_request import OszImportRequest
+from osbtk.models.api.parsing.export_osu_request import ExportOsuRequest
+from osbtk.models.api.parsing.export_osu_result import ExportOsuResult
+from osbtk.models.api.parsing.osz_export_request import OszExportRequest
+from osbtk.models.api.parsing.osz_import_request import OszImportRequest
 from osbtk.models.beatmap.osz_manifest import OszManifest
-from osbtk.models.parsing.parse_osb_result import ParseOsbResult
-from osbtk.models.curve.path_request import PathRequest
-from osbtk.models.curve.point_list_result import PointListResult
-from osbtk.models.curve.simplify_request import SimplifyRequest
-from osbtk.models.text.text_request import TextRequest
+from osbtk.models.api.parsing.parse_osb_result import ParseOsbResult
+from osbtk.models.api.curve.path_request import PathRequest
+from osbtk.models.api.curve.point_list_result import PointListResult
+from osbtk.models.api.curve.simplify_request import SimplifyRequest
+from osbtk.models.api.text.text_request import TextRequest
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client.options import ExportOsuOptions, OszExportOptions, OszImportOptions, PathOptions, SimplifyOptions, TextRequestOptions, to_kwargs
 from typing import Any, Dict, List, Optional

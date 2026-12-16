@@ -4,8 +4,6 @@ mod billboard_kind;
 pub use self::billboard_kind::BillboardKind;
 mod legacy_axis;
 pub use self::legacy_axis::LegacyAxis;
-mod orientation_resolve_request;
-pub use self::orientation_resolve_request::OrientationResolveRequest;
 mod projection_context;
 pub use self::projection_context::ProjectionContext;
 mod sprite_orientation;

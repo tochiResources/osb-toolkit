@@ -98,15 +98,15 @@ func main() {
 		panic(err)
 	}
 	backdropTransform := osb.Transform2d{
-		Position: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.Keyframe2d{
+		Position: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.ChannelKeyframe{
 			{Time: 0, Value: []float64{427, 240}},
 			{Time: 1000, Value: []float64{427, 230}},
 		}}),
-		Scale: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.Keyframe2d{
+		Scale: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.ChannelKeyframe{
 			{Time: 0, Value: []float64{1.05, 1.05}},
 			{Time: 1000, Value: []float64{1, 1}},
 		}}),
-		Opacity: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.Keyframe2d{
+		Opacity: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.ChannelKeyframe{
 			{Time: 0, Value: []float64{1}},
 		}}),
 	}
@@ -121,10 +121,10 @@ func main() {
 		panic(err)
 	}
 	title.SetTransform(osb.Transform2d{
-		Position: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.Keyframe2d{
+		Position: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.ChannelKeyframe{
 			{Time: 0, Value: []float64{427, 220}},
 		}}),
-		Opacity: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.Keyframe2d{
+		Opacity: *osb.NewNullableChannel2d(&osb.Channel2d{Keys: []osb.ChannelKeyframe{
 			{Time: 0, Value: []float64{0}},
 			{Time: 500, Value: []float64{1}},
 		}}),

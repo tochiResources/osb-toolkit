@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.scene.mesh3d_api import Mesh3dAPI
 from osbtk.client._base.libraries.scene.sprite3d import Sprite3d as Sprite3dBase
-from osbtk.models.scene.mesh3d_create_request import Mesh3dCreateRequest
+from osbtk.models.api.scene.mesh3d_create_request import Mesh3dCreateRequest
 from osbtk.models.scene.node3d import Node3d
 from osbtk.client.options import Mesh3dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional

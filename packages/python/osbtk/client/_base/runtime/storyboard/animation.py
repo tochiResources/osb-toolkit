@@ -5,10 +5,10 @@ from abc import ABC, abstractmethod
 from osbtk.api.storyboard.animation_api import AnimationAPI
 from osbtk.api.storyboard.sprite_api import SpriteAPI
 from osbtk.client._base.runtime.storyboard.sprite import Sprite
-from osbtk.models.media.frame_index_result import FrameIndexResult
-from osbtk.models.storyboard.handle_request import HandleRequest
+from osbtk.models.api.media.frame_index_result import FrameIndexResult
+from osbtk.models.api.storyboard.handle_request import HandleRequest
 from osbtk.models.storyboard.sprite_info import SpriteInfo
-from osbtk.models.storyboard.sprite_time_request import SpriteTimeRequest
+from osbtk.models.api.storyboard.sprite_time_request import SpriteTimeRequest
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
 from osbtk.client.options import SpriteTimeOptions, to_kwargs

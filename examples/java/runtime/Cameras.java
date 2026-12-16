@@ -10,7 +10,7 @@ import moe.tochi.osbtk.model.Camera2dState;
 import moe.tochi.osbtk.model.Camera3d;
 import moe.tochi.osbtk.model.Camera3dState;
 import moe.tochi.osbtk.model.Channel2d;
-import moe.tochi.osbtk.model.Keyframe2d;
+import moe.tochi.osbtk.model.ChannelKeyframe;
 import moe.tochi.osbtk.model.Vector3;
 import moe.tochi.osbtk.model.Vector4;
 import shared.Examples;
@@ -30,28 +30,28 @@ public final class Cameras {
                                 new Channel2d()
                                         .keys(
                                                 List.of(
-                                                        new Keyframe2d()
+                                                        new ChannelKeyframe()
                                                                 .time(0.0)
                                                                 .value(List.of(0.0, 0.0)))))
                         .zoom(
                                 new Channel2d()
                                         .keys(
                                                 List.of(
-                                                        new Keyframe2d()
+                                                        new ChannelKeyframe()
                                                                 .time(0.0)
                                                                 .value(List.of(1.0, 1.0)))))
                         .rotation(
                                 new Channel2d()
                                         .keys(
                                                 List.of(
-                                                        new Keyframe2d()
+                                                        new ChannelKeyframe()
                                                                 .time(0.0)
                                                                 .value(List.of(0.0)))))
                         .anchor(
                                 new Channel2d()
                                         .keys(
                                                 List.of(
-                                                        new Keyframe2d()
+                                                        new ChannelKeyframe()
                                                                 .time(0.0)
                                                                 .value(List.of(0.0, 0.0)))));
         Camera2dState camera2dState = moe.tochi.osbtk.client.libraries.Camera2d.stateAt(cameraInput, 0.0);

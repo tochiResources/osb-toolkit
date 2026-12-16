@@ -66,6 +66,12 @@ point. A small build target stamps the selected entry point so incremental
 | [`Scene3d.cs`](./libraries/Scene3d.cs)         | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 | [`Io.cs`](./libraries/Io.cs)                   | Host filesystem IO with .NET `System.IO` (the C# SDK has no separate `IO` client).       |
 
+## Operations
+
+| File                                                | What it shows                                                                                                                                    |
+| --------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------ |
+| [`AllOperations.cs`](./operations/AllOperations.cs) | A compile-checked operation coverage manifest listing **every** osbClient operation with its tag, client expression, method name and call shape. |
+
 ## Running
 
 The examples require the .NET 10 SDK and a built native library

@@ -4,8 +4,8 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.procedural.procedural_api import ProceduralAPI
 from osbtk.models.orientation.projection_context import ProjectionContext
-from osbtk.models.procedural.sprite_generate_request import SpriteGenerateRequest
-from osbtk.models.procedural.sprite_manifest_result import SpriteManifestResult
+from osbtk.models.api.procedural.sprite_generate_request import SpriteGenerateRequest
+from osbtk.models.api.procedural.sprite_manifest_result import SpriteManifestResult
 from osbtk.models.orientation.sprite_projection import SpriteProjection
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client.options import SpriteGenerateOptions, to_kwargs

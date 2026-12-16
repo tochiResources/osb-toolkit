@@ -4,8 +4,8 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.scene.line3d_api import Line3dAPI
 from osbtk.client._base.libraries.scene.sprite3d import Sprite3d as Sprite3dBase
-from osbtk.models.scene.line3d_create_request import Line3dCreateRequest
-from osbtk.models.scene.line3d_ex_create_request import Line3dExCreateRequest
+from osbtk.models.api.scene.line3d_create_request import Line3dCreateRequest
+from osbtk.models.api.scene.line3d_ex_create_request import Line3dExCreateRequest
 from osbtk.models.scene.node3d import Node3d
 from osbtk.client.options import Line3dCreateOptions, Line3dExCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional

@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import {
   clientSegments,
-  modelCategory,
+  modelSegments,
   relativeSpecifier,
   tagCategory,
   tagSection,
@@ -182,7 +182,7 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
   const sortedModels = [...models].sort();
   const imports = sortedModels.map(type => {
     const alias = aliases.get(type);
-    const specifier = relativeSpecifier(['client'], ['models', modelCategory(type), type]);
+    const specifier = relativeSpecifier(['client'], [...modelSegments(type), type]);
     return `import type { ${type}${alias ? ` as ${alias}` : ''} } from '${specifier}';`;
   });
   const interfaces = [...contract.options.values()]
@@ -993,7 +993,7 @@ function emitTypeScript(contract: Contract): void {
       tagCategory(name.endsWith('API') ? name.slice(0, -'API'.length) : name),
       `${name.endsWith('API') ? name : `${name}API`}`,
     ];
-    const modelImportPath = (type: string) => ['models', modelCategory(type), type];
+    const modelImportPath = (type: string) => [...modelSegments(type), type];
     mkdirSync(outDir, { recursive: true });
     mkdirSync(baseOutDir, { recursive: true });
     const isLayer = tag === 'Layer' || tag === 'Group';

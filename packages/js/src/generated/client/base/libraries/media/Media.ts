@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../../runtime';
 import { MediaAPI } from '../../../../api/media/MediaAPI';
-import type { FrameResult } from '../../../../models/media/FrameResult';
+import type { FrameResult } from '../../../../models/api/media/FrameResult';
 import type { MediaInfo } from '../../../../models/media/MediaInfo';
 import type { EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, PathOptions, StoryboardVideoOptions } from '../../../options';
 import { isEncodeVideoOptions, isExtractAudioOptions, isExtractFramesOptions, isPathOptions, isStoryboardVideoOptions } from '../../../options';

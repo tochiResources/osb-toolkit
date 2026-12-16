@@ -1,7 +1,7 @@
 import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import type { AnimationAPI } from '../../../../api/storyboard/AnimationAPI';
-import type { FrameIndexResult } from '../../../../models/media/FrameIndexResult';
+import type { FrameIndexResult } from '../../../../models/api/media/FrameIndexResult';
 import type { SpriteInfo } from '../../../../models/storyboard/SpriteInfo';
 import type { SpriteAPI } from '../../../../api/storyboard/SpriteAPI';
 import { Sprite } from './Sprite';

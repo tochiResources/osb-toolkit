@@ -1428,13 +1428,48 @@
           "keys": {
             "description": "The keyframes, ordered by time.",
             "items": {
-              "$ref": "#/components/schemas/Keyframe2d"
+              "$ref": "#/components/schemas/ChannelKeyframe"
             },
             "type": "array"
           }
         },
         "required": [
           "keys"
+        ],
+        "type": "object"
+      },
+      "ChannelKeyframe": {
+        "description": "A keyframe with a scalar, vector or color value.",
+        "properties": {
+          "easing": {
+            "oneOf": [
+              {
+                "$ref": "#/components/schemas/Easing",
+                "description": "The easing applied from this keyframe to the next."
+              },
+              {
+                "type": "null"
+              }
+            ],
+            "description": "The easing applied from this keyframe to the next."
+          },
+          "time": {
+            "description": "The keyframe time in milliseconds.",
+            "format": "double",
+            "type": "number"
+          },
+          "value": {
+            "description": "The value components (`[x, y]`, `[x, y, z]`, a color, ...).",
+            "items": {
+              "format": "double",
+              "type": "number"
+            },
+            "type": "array"
+          }
+        },
+        "required": [
+          "time",
+          "value"
         ],
         "type": "object"
       },
@@ -7054,41 +7089,6 @@
           },
           "value": {
             "description": "The value `[x, y]`.",
-            "items": {
-              "format": "double",
-              "type": "number"
-            },
-            "type": "array"
-          }
-        },
-        "required": [
-          "time",
-          "value"
-        ],
-        "type": "object"
-      },
-      "Keyframe2d": {
-        "description": "A keyframe with a scalar, vector or color value.",
-        "properties": {
-          "easing": {
-            "oneOf": [
-              {
-                "$ref": "#/components/schemas/Easing",
-                "description": "The easing applied from this keyframe to the next."
-              },
-              {
-                "type": "null"
-              }
-            ],
-            "description": "The easing applied from this keyframe to the next."
-          },
-          "time": {
-            "description": "The keyframe time in milliseconds.",
-            "format": "double",
-            "type": "number"
-          },
-          "value": {
-            "description": "The value components (`[x, y]`, `[x, y, z]`, a color, ...).",
             "items": {
               "format": "double",
               "type": "number"
@@ -15799,7 +15799,7 @@
       "name": "MIT"
     },
     "title": "osbTK Native Bridge",
-    "version": "0.1.0"
+    "version": "0.11.0"
   },
   "openapi": "3.1.0",
   "paths": {

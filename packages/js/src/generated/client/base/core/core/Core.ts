@@ -2,7 +2,7 @@ import type { Configuration } from '../../../../runtime';
 import { CoreAPI } from '../../../../api/core/CoreAPI';
 import type { CubicBezierEasing } from '../../../../models/easing/CubicBezierEasing';
 import type { Easing } from '../../../../models/easing/Easing';
-import type { MathResult } from '../../../../models/core/MathResult';
+import type { MathResult } from '../../../../models/api/core/MathResult';
 import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { ApplyEasingOptions, EasingValueOptions, GetOriginVectorOptions, InScreenBoundsOptions, MathOptions } from '../../../options';

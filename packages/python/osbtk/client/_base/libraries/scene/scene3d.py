@@ -4,22 +4,22 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.scene.scene3d_api import Scene3dAPI
 from osbtk.models.scene.baked_storyboard import BakedStoryboard
-from osbtk.models.scene.line3d_create_request import Line3dCreateRequest
-from osbtk.models.scene.mesh3d_create_request import Mesh3dCreateRequest
+from osbtk.models.api.scene.line3d_create_request import Line3dCreateRequest
+from osbtk.models.api.scene.mesh3d_create_request import Mesh3dCreateRequest
 from osbtk.models.scene.node3d import Node3d
 from osbtk.models.scene.node3d_child import Node3dChild
-from osbtk.models.scene.node3d_create_request import Node3dCreateRequest
+from osbtk.models.api.scene.node3d_create_request import Node3dCreateRequest
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.scene.scene3d import Scene3d
-from osbtk.models.scene.scene3d_add_child_request import Scene3dAddChildRequest
-from osbtk.models.scene.scene3d_add_children_request import Scene3dAddChildrenRequest
-from osbtk.models.scene.scene3d_add_timeline_request import Scene3dAddTimelineRequest
-from osbtk.models.scene.scene3d_generate_request import Scene3dGenerateRequest
-from osbtk.models.scene.scene3d_time_range_request import Scene3dTimeRangeRequest
-from osbtk.models.scene.scene3d_time_range_result import Scene3dTimeRangeResult
-from osbtk.models.scene.sprite3d_create_request import Sprite3dCreateRequest
+from osbtk.models.api.scene.scene3d_add_child_request import Scene3dAddChildRequest
+from osbtk.models.api.scene.scene3d_add_children_request import Scene3dAddChildrenRequest
+from osbtk.models.api.scene.scene3d_add_timeline_request import Scene3dAddTimelineRequest
+from osbtk.models.api.scene.scene3d_generate_request import Scene3dGenerateRequest
+from osbtk.models.api.scene.scene3d_time_range_request import Scene3dTimeRangeRequest
+from osbtk.models.api.scene.scene3d_time_range_result import Scene3dTimeRangeResult
+from osbtk.models.api.scene.sprite3d_create_request import Sprite3dCreateRequest
 from osbtk.models.timeline.timeline_context import TimelineContext
-from osbtk.models.scene.triangle3d_create_request import Triangle3dCreateRequest
+from osbtk.models.api.scene.triangle3d_create_request import Triangle3dCreateRequest
 from osbtk.client.options import Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dAddChildrenOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Sprite3dCreateOptions, Triangle3dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

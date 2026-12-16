@@ -1,40 +1,22 @@
 # coding: utf-8
 
 # flake8: noqa
-from osbtk.models.timeline.active_item_result import ActiveItemResult
-from osbtk.models.timeline.mapset import Mapset
-from osbtk.models.timeline.optional_time_range_result import OptionalTimeRangeResult
-from osbtk.models.timeline.time_range_result import TimeRangeResult
-from osbtk.models.timeline.time_request import TimeRequest
-from osbtk.models.timeline.timeline import Timeline
-from osbtk.models.timeline.timeline_add_request import TimelineAddRequest
-from osbtk.models.timeline.timeline_all_clips_request import TimelineAllClipsRequest
-from osbtk.models.timeline.timeline_child_count_request import TimelineChildCountRequest
-from osbtk.models.timeline.timeline_clip import TimelineClip
-from osbtk.models.timeline.timeline_clip_count_request import TimelineClipCountRequest
-from osbtk.models.timeline.timeline_clip_item import TimelineClipItem
-from osbtk.models.timeline.timeline_clip_list_result import TimelineClipListResult
-from osbtk.models.timeline.timeline_context import TimelineContext
-from osbtk.models.timeline.timeline_context_add_scene_request import TimelineContextAddSceneRequest
-from osbtk.models.timeline.timeline_context_assign_difficulty_request import TimelineContextAssignDifficultyRequest
-from osbtk.models.timeline.timeline_context_assign_mapset_request import TimelineContextAssignMapsetRequest
-from osbtk.models.timeline.timeline_context_create_request import TimelineContextCreateRequest
-from osbtk.models.timeline.timeline_context_info import TimelineContextInfo
-from osbtk.models.timeline.timeline_context_request import TimelineContextRequest
-from osbtk.models.timeline.timeline_context_select_difficulty_request import TimelineContextSelectDifficultyRequest
-from osbtk.models.timeline.timeline_context_select_mapset_request import TimelineContextSelectMapsetRequest
-from osbtk.models.timeline.timeline_context_time_request import TimelineContextTimeRequest
-from osbtk.models.timeline.timeline_duration_request import TimelineDurationRequest
-from osbtk.models.timeline.timeline_flush_request import TimelineFlushRequest
-from osbtk.models.timeline.timeline_group_request import TimelineGroupRequest
-from osbtk.models.timeline.timeline_key import TimelineKey
-from osbtk.models.timeline.timeline_merge_request import TimelineMergeRequest
-from osbtk.models.timeline.timeline_repeat_request import TimelineRepeatRequest
-from osbtk.models.timeline.timeline_result import TimelineResult
-from osbtk.models.timeline.timeline_reverse_request import TimelineReverseRequest
-from osbtk.models.timeline.timeline_scale_request import TimelineScaleRequest
-from osbtk.models.timeline.timeline_shift_request import TimelineShiftRequest
-from osbtk.models.timeline.timeline_slice_request import TimelineSliceRequest
-from osbtk.models.timeline.timeline_stagger_request import TimelineStaggerRequest
-from osbtk.models.timeline.timeline_time_range_request import TimelineTimeRangeRequest
-from osbtk.models.timeline.timeline_tree import TimelineTree
+from importlib import import_module
+
+_EXPORTS = {
+    "Mapset": "mapset",
+    "Timeline": "timeline",
+    "TimelineClip": "timeline_clip",
+    "TimelineClipItem": "timeline_clip_item",
+    "TimelineContext": "timeline_context",
+    "TimelineContextInfo": "timeline_context_info",
+    "TimelineKey": "timeline_key",
+    "TimelineTree": "timeline_tree",
+}
+
+
+def __getattr__(name: str):
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(f".{module}", __name__), name)

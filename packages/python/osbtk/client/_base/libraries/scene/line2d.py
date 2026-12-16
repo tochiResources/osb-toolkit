@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.scene.line2d_api import Line2dAPI
 from osbtk.client._base.libraries.scene.sprite2d import Sprite2d as Sprite2dBase
-from osbtk.models.scene.line2d_create_request import Line2dCreateRequest
+from osbtk.models.api.scene.line2d_create_request import Line2dCreateRequest
 from osbtk.models.scene.node2d import Node2d
 from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.client.options import Line2dCreateOptions, to_kwargs

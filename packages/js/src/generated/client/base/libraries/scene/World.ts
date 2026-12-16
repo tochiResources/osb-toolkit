@@ -1,23 +1,23 @@
 import type { Configuration } from '../../../../runtime';
 import { WorldAPI } from '../../../../api/scene/WorldAPI';
-import type { ActiveItemResult } from '../../../../models/timeline/ActiveItemResult';
+import type { ActiveItemResult } from '../../../../models/api/timeline/ActiveItemResult';
 import type { BakeOptions } from '../../../../models/scene/BakeOptions';
 import type { DimensionKind } from '../../../../models/scene/DimensionKind';
 import type { Keyframe1 } from '../../../../models/keyframe/Keyframe1';
 import type { Keyframe3 } from '../../../../models/keyframe/Keyframe3';
 import type { Keyframe4 } from '../../../../models/keyframe/Keyframe4';
-import type { LodSampleResult } from '../../../../models/media/LodSampleResult';
+import type { LodSampleResult } from '../../../../models/api/media/LodSampleResult';
 import type { Node3d } from '../../../../models/scene/Node3d';
 import type { Scene } from '../../../../models/scene/Scene';
 import type { SceneCameraValue } from '../../../../models/scene/SceneCameraValue';
 import type { Storyboard } from '../../../../models/storyboard/Storyboard';
-import type { TimeRangeResult } from '../../../../models/timeline/TimeRangeResult';
+import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { TimelineContext } from '../../../../models/timeline/TimelineContext';
 import type { TransformTimeline3d } from '../../../../models/scene/TransformTimeline3d';
 import type { World as WorldModel } from '../../../../models/scene/World';
-import type { WorldDofResult } from '../../../../models/scene/WorldDofResult';
+import type { WorldDofResult } from '../../../../models/api/scene/WorldDofResult';
 import type { WorldSpace } from '../../../../models/scene/WorldSpace';
-import type { WorldSpaceResult } from '../../../../models/scene/WorldSpaceResult';
+import type { WorldSpaceResult } from '../../../../models/api/scene/WorldSpaceResult';
 import type { WorldAddCameraOptions, WorldAddSceneOptions, WorldAddTimelineOptions, WorldCreateOptions, WorldDistanceOptions, WorldGenerateOptions, WorldOptions, WorldTimeOptions } from '../../../options';
 import { isWorldAddCameraOptions, isWorldAddSceneOptions, isWorldAddTimelineOptions, isWorldCreateOptions, isWorldDistanceOptions, isWorldGenerateOptions, isWorldOptions, isWorldTimeOptions } from '../../../options';
 

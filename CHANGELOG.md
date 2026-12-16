@@ -11,24 +11,26 @@
 <ul>
 <li>
 <details>
-<summary>Expose readonly model collection indexes (<a href="https://github.com/tochiResources/osb-toolkit/commit/a11e7752344dca885f0eb43b225c7ab488aad43a">#a11e775</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Expose readonly model collection indexes (<a href="https://github.com/tochiResources/osb-toolkit/commit/a11e775">#a11e775</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add read-only index fields to Node2d, Node3d, StoryboardSprite, StoryboardLayer and SpriteInfo, populate them from collection position in runtime/native operations, and rename the Node3d sorter key to sortIndex/sort_index. Update SDK generators, docs and architecture diagrams.
 
 </details>
 </li>
 </ul>
+
 - Expose storyboard field and playfield conventions ([#b05144f](https://github.com/tochiResources/osb-toolkit/commit/b05144f) by [T0chi](https://github.com/T0chi))
 <ul>
 <li>
 <details>
-<summary>Add positional SDK overloads and constructors (<a href="https://github.com/tochiResources/osb-toolkit/commit/55529058eb2b9f112c3387024e2c0ba5aac3eae4">#5552905</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add positional SDK overloads and constructors (<a href="https://github.com/tochiResources/osb-toolkit/commit/5552905">#5552905</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add positional overloads and required-field constructors across generated and handwritten SDK surfaces, keep options forms, and document the language equivalents. Update generated bindings, docs, tests, and examples.
 
 </details>
 </li>
 </ul>
+
 - Refine generator scene and layer factories ([#d29d20d](https://github.com/tochiResources/osb-toolkit/commit/d29d20d) by [T0chi](https://github.com/T0chi))
 - Add configurable filesystem context and write results ([#28c5f5e](https://github.com/tochiResources/osb-toolkit/commit/28c5f5e) by [T0chi](https://github.com/T0chi))
 
@@ -40,7 +42,7 @@
 <ul>
 <li>
 <details>
-<summary>Align world space and scene camera rules (<a href="https://github.com/tochiResources/osb-toolkit/commit/03580d7c7644d1f86e39d5d8ecc6752665c3d716">#03580d7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Align world space and scene camera rules (<a href="https://github.com/tochiResources/osb-toolkit/commit/03580d7">#03580d7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Ensure world space clips cover hosted camera clips, keep explicit world sizes unbounded, remove camera state and camera operations from scenes and timelines, and give worlds node transform fields applied to elements in the world without transforming world space.
 
@@ -114,6 +116,7 @@
 
 </details>
 
+
 ## 0.10.0 (December 2026)
 
 <details>
@@ -124,19 +127,20 @@
 <ul>
 <li>
 <details>
-<summary>Add scoped storyboard creation helpers (<a href="https://github.com/tochiResources/osb-toolkit/commit/3fef1e7597e530b45d009b2a9ee7c6ec574cd93d">#3fef1e7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add scoped storyboard creation helpers (<a href="https://github.com/tochiResources/osb-toolkit/commit/3fef1e7">#3fef1e7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add createStoryboard/create_storyboard/CreateStoryboard helpers with optional runtime options across TypeScript, C#, Python, Java, Go, Rust and C++ so runtimes are released on normal completion, errors and async rejections. Migrate authoring examples and docs to the scoped helpers and add regression coverage.
 
 </details>
 </li>
 </ul>
+
 - Add worlds, camera selection and timeline context ([#5d246f3](https://github.com/tochiResources/osb-toolkit/commit/5d246f3) by [T0chi](https://github.com/T0chi))
 - Contextualize generated API docs and type helper commands ([#1e28c0b](https://github.com/tochiResources/osb-toolkit/commit/1e28c0b) by [T0chi](https://github.com/T0chi))
 <ul>
 <li>
 <details>
-<summary>Add cubic-bezier command easing and typed helper models (<a href="https://github.com/tochiResources/osb-toolkit/commit/b9e9af4c2e67cbaeec74b9e2264fd13dc6ed9710">#b9e9af4</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add cubic-bezier command easing and typed helper models (<a href="https://github.com/tochiResources/osb-toolkit/commit/b9e9af4">#b9e9af4</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add a CubicBezierEasing model with optional amplification, array/object parsing, and runtime command sampling.
 - Accept named, model, and inline cubic-bezier easings in sprite and group command helpers across all SDKs.
@@ -149,7 +153,7 @@
 <ul>
 <li>
 <details>
-<summary>Add categorized runnable examples for every SDK (<a href="https://github.com/tochiResources/osb-toolkit/commit/e55ffe672100839261cf377c1b581212d00e2b3b">#e55ffe6</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add categorized runnable examples for every SDK (<a href="https://github.com/tochiResources/osb-toolkit/commit/e55ffe6">#e55ffe6</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Adds standalone examples for C#, C++, Go, Java, Python and Rust alongside the split TypeScript suite, covering storyboard authoring, runtime surfaces and libraries with per-language READMEs and shared helpers.
 
@@ -159,7 +163,7 @@
 <ul>
 <li>
 <details>
-<summary>Add explicit layer assignment and group transforms (<a href="https://github.com/tochiResources/osb-toolkit/commit/0f7ac73a0efdf0d10fef8541f2aac7431326bcfb">#0f7ac73</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add explicit layer assignment and group transforms (<a href="https://github.com/tochiResources/osb-toolkit/commit/0f7ac73">#0f7ac73</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Adds strict named layer creation with an explicit osu! layer, a generated Group client with container and vector-math transform operations, dedicated contextual OpenAPI descriptions for every operation, and regenerated SDKs, docs, and tests.
 
@@ -169,7 +173,7 @@
 <ul>
 <li>
 <details>
-<summary>Complete generated C++ client parity (<a href="https://github.com/tochiResources/osb-toolkit/commit/0396c072183c32e8c2859d16b195ac1628ed5ffb">#0396c07</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Complete generated C++ client parity (<a href="https://github.com/tochiResources/osb-toolkit/commit/0396c07">#0396c07</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Complete the generated C++ client surface with typed handles, model mappings, keyword-safe naming and expanded runtime coverage.
 
@@ -179,7 +183,7 @@
 <ul>
 <li>
 <details>
-<summary>Add configurable storyboard export and sprite splitting (<a href="https://github.com/tochiResources/osb-toolkit/commit/03fa69009532fa72d92af75c2a3330c5dbc8e21f">#03fa690</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add configurable storyboard export and sprite splitting (<a href="https://github.com/tochiResources/osb-toolkit/commit/03fa690">#03fa690</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add configurable storyboard export formatting and precision, command-count sprite splitting with loop handling, direct export operations, and SDK coverage.
 
@@ -189,7 +193,7 @@
 <ul>
 <li>
 <details>
-<summary>Add 3D rotation, sorting, extended line and camera helpers (<a href="https://github.com/tochiResources/osb-toolkit/commit/39a1b85db75396e163e4a1b2ecefb142d7fc222d">#39a1b85</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add 3D rotation, sorting, extended line and camera helpers (<a href="https://github.com/tochiResources/osb-toolkit/commit/39a1b85">#39a1b85</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add per-axis and quaternion rotation, sprite sorting modes, extended line geometry, and camera projection and depth helpers across the SDKs.
 
@@ -199,7 +203,7 @@
 <ul>
 <li>
 <details>
-<summary>Add typed keyframe and helper client operations (<a href="https://github.com/tochiResources/osb-toolkit/commit/a8feeb2acb93951548c8bf2744a2ae941d2420de">#a8feeb2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add typed keyframe and helper client operations (<a href="https://github.com/tochiResources/osb-toolkit/commit/a8feeb2">#a8feeb2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Expose typed operations for keyframe, timeline, color, command, origin and easing helpers, retaining generic call support and adding SDK coverage.
 
@@ -209,7 +213,7 @@
 <ul>
 <li>
 <details>
-<summary>Add generator context, random and FFT authoring helpers (<a href="https://github.com/tochiResources/osb-toolkit/commit/6274ee9a7017dd104c433daeb69dcef175c665c0">#6274ee9</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add generator context, random and FFT authoring helpers (<a href="https://github.com/tochiResources/osb-toolkit/commit/6274ee9">#6274ee9</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add deterministic random seed and integer-range helpers, advanced FFT options and frequency queries, generator context configuration and logging, dependency tracking, bitmap lookups, and project and mapset file reads across the SDKs.
 
@@ -219,7 +223,7 @@
 <ul>
 <li>
 <details>
-<summary>Add sprite command editing and inspection (<a href="https://github.com/tochiResources/osb-toolkit/commit/cbfb09def798791586ccc77f1c8714ca3f594e74">#cbfb09d</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add sprite command editing and inspection (<a href="https://github.com/tochiResources/osb-toolkit/commit/cbfb09d">#cbfb09d</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add typed command values, optional cubic-bezier easing, command listings, statistics and diagnostics, range-based clearing, active, time-range and bounds helpers, initial-state/name/exclude updates, and metadata round-trips across the SDKs.
 
@@ -229,7 +233,7 @@
 <ul>
 <li>
 <details>
-<summary>Add typed animation and sample handles (<a href="https://github.com/tochiResources/osb-toolkit/commit/1d7d473edee07aa6ae0ec00f3f9cad7737f6912d">#1d7d473</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add typed animation and sample handles (<a href="https://github.com/tochiResources/osb-toolkit/commit/1d7d473">#1d7d473</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Return typed animation and sample handles from layer creation, expose animation timing and frame helpers plus sample listing and exclusion, preserve the full sprite command surface, and update SDK docs and tests.
 
@@ -239,7 +243,7 @@
 <ul>
 <li>
 <details>
-<summary>Add beatmap and mapset context queries (<a href="https://github.com/tochiResources/osb-toolkit/commit/450c2d2bb70da8c79716cd0b44947960605c752e">#450c2d2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add beatmap and mapset context queries (<a href="https://github.com/tochiResources/osb-toolkit/commit/450c2d2">#450c2d2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add difficulty-range scaling, timing ticks, beatmap queries and multi-beatmap context management to the SDKs, with tests covering tick generation, difficulty ranges and mapset loading.
 
@@ -249,7 +253,7 @@
 <ul>
 <li>
 <details>
-<summary>Expand the beatmap model (<a href="https://github.com/tochiResources/osb-toolkit/commit/2e256e992ab30c61b907e1c1bcb342c1339d2044">#2e256e9</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Expand the beatmap model (<a href="https://github.com/tochiResources/osb-toolkit/commit/2e256e9">#2e256e9</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Expose complete beatmap metadata, timing-point details, hit-object fields and slider geometry across parsers, exporters and SDKs, with round-trip coverage.
 
@@ -259,7 +263,7 @@
 <ul>
 <li>
 <details>
-<summary>Expand parsing, orientation and loop detection across SDKs (<a href="https://github.com/tochiResources/osb-toolkit/commit/045371bf439e3c872926b34b4b4318fda2c3296c">#045371b</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Expand parsing, orientation and loop detection across SDKs (<a href="https://github.com/tochiResources/osb-toolkit/commit/045371b">#045371b</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add file-based beatmap parsing, orientation resolution and loop detection across the SDKs, with parity checks covering the full operation surface.
 
@@ -277,7 +281,7 @@
 <ul>
 <li>
 <details>
-<summary>Repair remaining language bindings (<a href="https://github.com/tochiResources/osb-toolkit/commit/340b5b7fc32f1940f5a876363b6483dc1b9a007f">#340b5b7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Repair remaining language bindings (<a href="https://github.com/tochiResources/osb-toolkit/commit/340b5b7">#340b5b7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Regenerate and repair the remaining SDK bindings so all generated clients compile and pass their tests.
 
@@ -306,7 +310,7 @@
 <ul>
 <li>
 <details>
-<summary>Rename layer clean operation to flush (<a href="https://github.com/tochiResources/osb-toolkit/commit/86cb4f699954c8d166648f95114de79a79f12c20">#86cb4f6</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Rename layer clean operation to flush (<a href="https://github.com/tochiResources/osb-toolkit/commit/86cb4f6">#86cb4f6</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Renames Layer/Group clean to flush and GroupCleanResult to GroupFlushResult across the contract, runtime bridge, generated SDKs, facades, docs, tests and examples while preserving clean-cut command options.
 
@@ -316,7 +320,7 @@
 <ul>
 <li>
 <details>
-<summary>Rename runtime free to dispose (<a href="https://github.com/tochiResources/osb-toolkit/commit/4c51e8dc994ac7cc4107b758102752ad5ea41246">#4c51e8d</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Rename runtime free to dispose (<a href="https://github.com/tochiResources/osb-toolkit/commit/4c51e8d">#4c51e8d</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Renames the TypeScript runtime and generator cleanup method to dispose across the native wrapper, SDK clients, tests, examples and authoring docs.
 
@@ -326,7 +330,7 @@
 <ul>
 <li>
 <details>
-<summary>Box resolved sprite export units (<a href="https://github.com/tochiResources/osb-toolkit/commit/6b8f92f2e4589e9e628565b764b5b973e22cf3fd">#6b8f92f</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Box resolved sprite export units (<a href="https://github.com/tochiResources/osb-toolkit/commit/6b8f92f">#6b8f92f</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Keeps the resolved export item enum small for clippy while preserving the ordered sprite and sample export payloads.
 
@@ -336,7 +340,7 @@
 <ul>
 <li>
 <details>
-<summary>Split TypeScript examples by category (<a href="https://github.com/tochiResources/osb-toolkit/commit/8642a494dd8f284bec2dbd2306a203c84979b8f5">#8642a49</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Split TypeScript examples by category (<a href="https://github.com/tochiResources/osb-toolkit/commit/8642a49">#8642a49</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Organize examples into category folders with one runnable example per file and shared helpers.
 
@@ -346,7 +350,7 @@
 <ul>
 <li>
 <details>
-<summary>Standardize generated client naming (<a href="https://github.com/tochiResources/osb-toolkit/commit/a8384743ed33e01e755f8257b5e6cecde1a23537">#a838474</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Standardize generated client naming (<a href="https://github.com/tochiResources/osb-toolkit/commit/a838474">#a838474</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Use consistent language-appropriate naming for generated clients across SDKs, documentation and examples, keeping existing storyboard APIs unchanged.
 
@@ -362,7 +366,7 @@
 <ul>
 <li>
 <details>
-<summary>Document groups and generated operation descriptions (<a href="https://github.com/tochiResources/osb-toolkit/commit/5c72cf252477ccc22fa5a3b3350410f41e96e8db">#5c72cf2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Document groups and generated operation descriptions (<a href="https://github.com/tochiResources/osb-toolkit/commit/5c72cf2">#5c72cf2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Adds authored Group usage notes and updated architecture diagrams on top of the regenerated operation and model reference pages.
 
@@ -372,13 +376,14 @@
 <ul>
 <li>
 <details>
-<summary>Extend generated client documentation coverage (<a href="https://github.com/tochiResources/osb-toolkit/commit/c3887c55fdc38df8e9dd0b4e7bb0bd5535104cba">#c3887c5</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Extend generated client documentation coverage (<a href="https://github.com/tochiResources/osb-toolkit/commit/c3887c5">#c3887c5</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add documentation coverage for generated clients, options and models across Python, Go, Java and C++.
 
 </details>
 </li>
 </ul>
+
 - Add TypeScript SDK examples ([#087d9a3](https://github.com/tochiResources/osb-toolkit/commit/087d9a3) by [T0chi](https://github.com/T0chi))
 - Restore project link ([#9356d69](https://github.com/tochiResources/osb-toolkit/commit/9356d69) by [T0chi](https://github.com/T0chi))
 - Document generated TypeScript and C# client APIs ([#8656794](https://github.com/tochiResources/osb-toolkit/commit/8656794) by [T0chi](https://github.com/T0chi))
@@ -400,7 +405,7 @@
 <ul>
 <li>
 <details>
-<summary>Validate generated client docs across bindings (<a href="https://github.com/tochiResources/osb-toolkit/commit/aa8360c93c79365320e5408dca60004d41acc9db">#aa8360c</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Validate generated client docs across bindings (<a href="https://github.com/tochiResources/osb-toolkit/commit/aa8360c">#aa8360c</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add cross-binding checks for generated client documentation coverage and operation parity.
 
@@ -410,13 +415,14 @@
 <ul>
 <li>
 <details>
-<summary>Add cross-language SDK regression coverage (<a href="https://github.com/tochiResources/osb-toolkit/commit/cb3e797112c7d522e3151e727c8a4befd9ff734b">#cb3e797</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add cross-language SDK regression coverage (<a href="https://github.com/tochiResources/osb-toolkit/commit/cb3e797">#cb3e797</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add regression tests covering typed handles, reserved-name handling, 64-bit fields and helper dispatch across the generated bindings.
 
 </details>
 </li>
 </ul>
+
 - Add TypeScript and C# regressions for new SDK features ([#42ccdab](https://github.com/tochiResources/osb-toolkit/commit/42ccdab) by [T0chi](https://github.com/T0chi))
 
 </details>
@@ -429,6 +435,7 @@
 
 </details>
 
+
 ## 0.9.0 (December 2026)
 
 <details>
@@ -437,7 +444,7 @@
 <ul>
 <li>
 <details>
-<summary>Complete the typed Rust 2D primitive clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/74ab51f33c897c9429ea2ede00f25a58908135b0">#74ab51f</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Complete the typed Rust 2D primitive clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/74ab51f">#74ab51f</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add Triangle2d and Mesh2d to the typed Rust clean surface, wire their create requests through the SDK client, and extend the clean 2D scene regression test.
 
@@ -447,7 +454,7 @@
 <ul>
 <li>
 <details>
-<summary>Add the 2D mesh scene object (<a href="https://github.com/tochiResources/osb-toolkit/commit/130f9f41543b0ed5bea1f7a37468c8ebf3f71e20">#130f9f4</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add the 2D mesh scene object (<a href="https://github.com/tochiResources/osb-toolkit/commit/130f9f4">#130f9f4</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Implement Mesh2d in the runtime resolver (triangles to two filled sprites, quads to one, per-face materials), add the mesh leaf and Mesh2d.create to the contract/native bridge, regenerate the 42-tag/154-operation SDKs, expose the TS/C#/Java/Python entries, and add Rust/TS/C#/Java/Python coverage. This closes the supported 2D primitive inventory.
 
@@ -457,7 +464,7 @@
 <ul>
 <li>
 <details>
-<summary>Add the 2D triangle scene object (<a href="https://github.com/tochiResources/osb-toolkit/commit/56b2716880138d149a17ecd9d6deff4a7e530897">#56b2716</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add the 2D triangle scene object (<a href="https://github.com/tochiResources/osb-toolkit/commit/56b2716">#56b2716</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Resolve Triangle2d to two filled sprites (including the horizontal-flip flag), add the triangle leaf and Triangle2d.create to the contract/native bridge, regenerate the 41-tag/153-operation SDKs, expose the TS/C#/Java/Python entries, and cover triangle baking in Rust, TypeScript, C#, Java and Python.
 
@@ -467,7 +474,7 @@
 <ul>
 <li>
 <details>
-<summary>Expose the 2D line client everywhere (<a href="https://github.com/tochiResources/osb-toolkit/commit/981e9ecb9c02f77ebb0f69472a9653400964bb3a">#981e9ec</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Expose the 2D line client everywhere (<a href="https://github.com/tochiResources/osb-toolkit/commit/981e9ec">#981e9ec</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add the Line2d typed clean client to the Rust SDK, expose osb.line2d in Java and Python, and extend the Rust clean/Java/Python regression tests. The raw C++ client and every other generated entry already include Line2d.
 
@@ -477,7 +484,7 @@
 <ul>
 <li>
 <details>
-<summary>Add the 2D line scene object (<a href="https://github.com/tochiResources/osb-toolkit/commit/2b3859eea000b5242d143a5f59e9755fb2d15207">#2b3859e</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add the 2D line scene object (<a href="https://github.com/tochiResources/osb-toolkit/commit/2b3859e">#2b3859e</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Implement Line2d in the runtime scene resolver, add the line leaf to the 2D wire model with a native create operation, regenerate the 40-tag/152-operation contract and SDKs, expose the TS/C# entry clients, and cover line baking in Rust, TypeScript and C#.
 
@@ -487,7 +494,7 @@
 <ul>
 <li>
 <details>
-<summary>Expose sampled flip state on sprites (<a href="https://github.com/tochiResources/osb-toolkit/commit/52b227bf7faedc2b714620927ccd2c2460af7e0e">#52b227b</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Expose sampled flip state on sprites (<a href="https://github.com/tochiResources/osb-toolkit/commit/52b227b">#52b227b</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add flipH/flipV to the sampled SpriteState in the Rust contract and native bridge, regenerate the SDK models, and expose FlipHAt/FlipVAt (flipHAt/flipVAt, flip_h_at/flip_v_at) on the clean and convenience sprite clients. Regression coverage now runs in the Rust, TypeScript, C#, Go, Java and Python suites.
 
@@ -503,7 +510,7 @@
 <ul>
 <li>
 <details>
-<summary>Restore the C# clean SetAnchor helper (<a href="https://github.com/tochiResources/osb-toolkit/commit/c65ab91ade5c4b094649b9637fed712cdedee416">#c65ab91</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Restore the C# clean SetAnchor helper (<a href="https://github.com/tochiResources/osb-toolkit/commit/c65ab91">#c65ab91</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Generate SetAnchor on the clean C# Sprite client and cover it in the SDK test after the generated-client switch.
 
@@ -519,7 +526,7 @@
 <ul>
 <li>
 <details>
-<summary>Use generated C# layer and sprite clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/ff724da79c9f359eaef90ad518dbd45ad34cbe4e">#ff724da</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Use generated C# layer and sprite clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/ff724da">#ff724da</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Delete the duplicated hand-written C# Layer/Sprite wrappers, return the generated clean Layer from Storyboarding.Runtime and Generator, and make generated command methods fluent so existing chains keep working. The C# SDK tests now run entirely against the generated clients.
 
@@ -544,6 +551,7 @@
 
 </details>
 
+
 ## 0.8.0 (December 2026)
 
 <details>
@@ -552,7 +560,7 @@
 <ul>
 <li>
 <details>
-<summary>Regenerate SDKs with the scene class surface (<a href="https://github.com/tochiResources/osb-toolkit/commit/1fa046904a0f4ef177cf160cc25ce52999d2bbf8">#1fa0469</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Regenerate SDKs with the scene class surface (<a href="https://github.com/tochiResources/osb-toolkit/commit/1fa0469">#1fa0469</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Regenerate the OpenAPI contract, generated models, clean clients, bindings and docs for the expanded scene/object/helper tree. Update the clean emitters for the new tags and the TypeScript/C# collisions, expose the generated classes from both entry surfaces, and add TS/C# regression coverage for scene generation, object parsing and text layout.
 
@@ -562,7 +570,7 @@
 <ul>
 <li>
 <details>
-<summary>Implement the expanded bridge operations (<a href="https://github.com/tochiResources/osb-toolkit/commit/facab11910b543d99b6dd252e3ef2b12827876d5">#facab11</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Implement the expanded bridge operations (<a href="https://github.com/tochiResources/osb-toolkit/commit/facab11">#facab11</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Implement scene/object factories, generator scene generation and transactions, camera/object state, parser/subdivision/procedural/text operations, math/curve/diagnostics additions, beatmap/control-point values and animation/sample runtime ops. Add native coverage and retire the legacy runtime bakeScene op.
 
@@ -572,7 +580,7 @@
 <ul>
 <li>
 <details>
-<summary>Expose the scene and helper class contract (<a href="https://github.com/tochiResources/osb-toolkit/commit/ade8cabc42c5a80b0525a1267f5559a257392e01">#ade8cab</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Expose the scene and helper class contract (<a href="https://github.com/tochiResources/osb-toolkit/commit/ade8cab">#ade8cab</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add the scene/object value classes, generator factories and transactions, runtime storyboarding classes, helper namespace tags, stateless math, curve flattening, model diagnostics, parser/subdivision/procedural/text operations and state models to the OpenAPI contract. Add contract inventory coverage and native dispatch for the stateless additions.
 
@@ -582,7 +590,7 @@
 <ul>
 <li>
 <details>
-<summary>Complete the 3D scene input model (<a href="https://github.com/tochiResources/osb-toolkit/commit/a9e312bd515ced23cbcf7ea21ad0b06b25b3fc8f">#a9e312b</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Complete the 3D scene input model (<a href="https://github.com/tochiResources/osb-toolkit/commit/a9e312b">#a9e312b</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Represent group nodes, sprites, lines, triangles and meshes in the plain 3D input, carry node color/opacity/inheritance and distance fade, and support perspective or orthographic scene cameras. Preserve the sprite-only compatibility path and add runtime tests for the new object kinds and camera selection.
 
@@ -598,7 +606,7 @@
 <ul>
 <li>
 <details>
-<summary>Align the remaining SDK bindings (<a href="https://github.com/tochiResources/osb-toolkit/commit/e5ad34553a82ba2236c68bb9b31fa340d56b57d6">#e5ad345</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Align the remaining SDK bindings (<a href="https://github.com/tochiResources/osb-toolkit/commit/e5ad345">#e5ad345</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Update the generated Rust tests and emitters, fix C++ runtime option generation, make Go and Java clean clients handle the new bound Animation and optional sample handles, and regenerate the remaining bindings. All Rust, TypeScript, C#, C++, Python, Go, Java and WASM suites now pass.
 
@@ -608,7 +616,7 @@
 <ul>
 <li>
 <details>
-<summary>Harden storyboards, optimization and SDK bindings (<a href="https://github.com/tochiResources/osb-toolkit/commit/22543b29da9ec64a0d65df03eecaec350d17e3c9">#22543b2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Harden storyboards, optimization and SDK bindings (<a href="https://github.com/tochiResources/osb-toolkit/commit/22543b2">#22543b2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Fix runtime command/loop/parameter sampling, optimizer merging and HSB export, diagnostics overlap/event handling, 2D scene inheritance/validation and sprite transforms, and 3D bake/mesh/loop/retime defects. Fix beatmap slider repeats, timing lookups, combo assignment and .osu export formatting. Align native bridge parameter fallback, scene2d bake embedding, Rust SDK scene defaults, and generated clean/SDK Optimize wrappers and docs; add regression and rich export coverage across SDKs.
 
@@ -624,7 +632,7 @@
 <ul>
 <li>
 <details>
-<summary>Finalize the scene surface and clean checks (<a href="https://github.com/tochiResources/osb-toolkit/commit/0808bbaaecac7f7695424f3fb98969428a2e3894">#0808bba</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Finalize the scene surface and clean checks (<a href="https://github.com/tochiResources/osb-toolkit/commit/0808bba">#0808bba</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Document the 3D scene/object/generator/text surface, drop the now-unused TypeScript option guards, and fix the test assertions so dbx check is warning-free. The final plan/bug-log status and all validation suites are green.
 
@@ -640,7 +648,7 @@
 <ul>
 <li>
 <details>
-<summary>Install wasm toolchain before build (<a href="https://github.com/tochiResources/osb-toolkit/commit/62ed5a26a164ade609d5bdaa6a796c2f04446e9c">#62ed5a2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Install wasm toolchain before build (<a href="https://github.com/tochiResources/osb-toolkit/commit/62ed5a2">#62ed5a2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - The generated CI ran yarn build before adding the wasm32-unknown-unknown target or wasm-bindgen-cli, but the native workspace build task builds the WASM package. Install the target via the Rust toolchain action and install the pinned wasm-bindgen CLI in the pre-steps so build, typecheck, test and all later binding steps work.
 
@@ -657,6 +665,7 @@
 - Update feature cards ([#2ebc3d4](https://github.com/tochiResources/osb-toolkit/commit/2ebc3d4) by [T0chi](https://github.com/T0chi))
 
 </details>
+
 
 ## 0.7.0 (December 2026)
 
@@ -682,6 +691,7 @@
 
 </details>
 
+
 ## 0.6.1 (December 2026)
 
 <details>
@@ -690,6 +700,7 @@
 - Remove the unplanned Generator.exportOsb operation ([#52320f6](https://github.com/tochiResources/osb-toolkit/commit/52320f6) by [T0chi](https://github.com/T0chi))
 
 </details>
+
 
 ## 0.6.0 (December 2026)
 
@@ -700,6 +711,7 @@
 
 </details>
 
+
 ## 0.5.0 (December 2026)
 
 <details>
@@ -708,6 +720,7 @@
 - Lay out text planes against a glyph atlas ([#8baa142](https://github.com/tochiResources/osb-toolkit/commit/8baa142) by [T0chi](https://github.com/T0chi))
 
 </details>
+
 
 ## 0.4.0 (December 2026)
 
@@ -727,6 +740,7 @@
 
 </details>
 
+
 ## 0.3.1 (December 2026)
 
 <details>
@@ -736,6 +750,7 @@
 - Finish the Go clean naming pass ([#df48a52](https://github.com/tochiResources/osb-toolkit/commit/df48a52) by [T0chi](https://github.com/T0chi))
 
 </details>
+
 
 ## 0.3.0 (December 2026)
 
@@ -776,6 +791,7 @@
 
 </details>
 
+
 ## 0.2.0 (December 2026)
 
 <details>
@@ -792,13 +808,14 @@
 <ul>
 <li>
 <details>
-<summary>Add the clean C++ and Rust clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/27dc66ad0e06a152a59d16077a13f847269f5556">#27dc66a</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add the clean C++ and Rust clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/27dc66a">#27dc66a</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Rust gains a `clean` module with `<X>Options` types and one class per stateless tag, plus the composed `clean::Client`. C++ gains `osbtk_clean.hpp` with the same options-based classes over the existing hand-written SDK; the runtime classes stay the handle-bound surface. Adds Rust and C++ tests.
 
 </details>
 </li>
 </ul>
+
 - Add tools/ae-recorder ([#fc51cf4](https://github.com/tochiResources/osb-toolkit/commit/fc51cf4) by [T0chi](https://github.com/T0chi))
 - Add tools/ae-export ([#201fed8](https://github.com/tochiResources/osb-toolkit/commit/201fed8) by [T0chi](https://github.com/T0chi))
 - Add .dbx/toolchain ([#a848d4f](https://github.com/tochiResources/osb-toolkit/commit/a848d4f) by [T0chi](https://github.com/T0chi))
@@ -807,7 +824,7 @@
 <ul>
 <li>
 <details>
-<summary>Adopt @tochii/errors for the TS and C# SDKs (<a href="https://github.com/tochiResources/osb-toolkit/commit/50f60763708e080f5debd833decd68e4d76d39fb">#50f6076</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Adopt @tochii/errors for the TS and C# SDKs (<a href="https://github.com/tochiResources/osb-toolkit/commit/50f6076">#50f6076</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Generated TypeScript runtime errors now extend `TochiResError` and map HTTP statuses to the shared `Api*` codes, and the C# `ApiException` plus `osbTKException` extend `TochiResException`, so codes and categories cross the native bridge unchanged.
 - Add generator post-process steps for both languages so regeneration keeps the shared base classes, depend on the published `@tochii/errors` 0.1.11 and `TochiRes.Errors` 0.1.11, and cover the behaviour with SDK tests.
@@ -819,7 +836,7 @@
 <ul>
 <li>
 <details>
-<summary>Add clean runtime clients for Rust and C++ (<a href="https://github.com/tochiResources/osb-toolkit/commit/82ffc2f4cc57b3d939c5b7dfdc7266d25b016eb6">#82ffc2f</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add clean runtime clients for Rust and C++ (<a href="https://github.com/tochiResources/osb-toolkit/commit/82ffc2f">#82ffc2f</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Give Rust and C++ the same handle-bound clean surface as the other SDKs while keeping the hand-written runtime as the transport.
 - Rust:
@@ -839,7 +856,7 @@
 <ul>
 <li>
 <details>
-<summary>Fold the stateless surface into the Core tag (<a href="https://github.com/tochiResources/osb-toolkit/commit/e929fbb0642dd2ae05fb62ee9698efe8c6301f6d">#e929fbb</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Fold the stateless surface into the Core tag (<a href="https://github.com/tochiResources/osb-toolkit/commit/e929fbb">#e929fbb</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Tag the version, parsing, easing, curve and origin operations as `Core` so every SDK emits one grouped `Core` client instead of separate Common/Curve/ Animations/Parsing/Origin classes. Operation IDs stay as the stable bridge names until the class-scoped naming pass.
 - Update the clean section map and the Rust clean emitter.
@@ -851,6 +868,7 @@
 </details>
 </li>
 </ul>
+
 - Add scripts/generate-openapi/typescript ([#4d14e3b](https://github.com/tochiResources/osb-toolkit/commit/4d14e3b) by [T0chi](https://github.com/T0chi))
 - Add scripts/generate-openapi/rust ([#966bdcb](https://github.com/tochiResources/osb-toolkit/commit/966bdcb) by [T0chi](https://github.com/T0chi))
 - Add scripts/generate-openapi/python ([#e0124f9](https://github.com/tochiResources/osb-toolkit/commit/e0124f9) by [T0chi](https://github.com/T0chi))
@@ -1015,7 +1033,7 @@
 <ul>
 <li>
 <details>
-<summary>Type the complex C++ clean options (<a href="https://github.com/tochiResources/osb-toolkit/commit/002a9ed567527a0fcffea36c66d730c5f0fbf42d">#002a9ed</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Type the complex C++ clean options (<a href="https://github.com/tochiResources/osb-toolkit/commit/002a9ed">#002a9ed</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Generate model structs (`ImageCrop`, `ImageOptions`, `RgbaColor`, `Shape`) and JSON serialisers for the C++ clean options that previously took raw JSON strings. `Image.process`, `Imagegen.render_shapes`, `Media.extract_frames` and `Media.encode_video` now accept typed fields; only the contract's free-form values stay strings (command `start_json`/`end_json`, helper `input_json`, `bake3d` `input_json`).
 - Cover the new surface in `packages/cpp/test/clean.cpp` and refresh the C++ reference page.
@@ -1026,7 +1044,7 @@
 <ul>
 <li>
 <details>
-<summary>Skip empty clean option models (<a href="https://github.com/tochiResources/osb-toolkit/commit/aeeaa64b3a1e69bdd883319d9b4c6bed425dec91">#aeeaa64</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Skip empty clean option models (<a href="https://github.com/tochiResources/osb-toolkit/commit/aeeaa64">#aeeaa64</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Filter clean option models by a non-zero property count in the TypeScript, C#, Java, Python and Go emitters. `HandleRequest` and `SegmentRequest` only carry handle fields, so their clean options were emitted as empty interfaces/classes/structs/dataclasses.
 - Regenerate the bindings, which drops `HandleOptions` and `SegmentOptions` and leaves handle-bound operations with parameterless signatures.
@@ -1043,7 +1061,7 @@
 <ul>
 <li>
 <details>
-<summary>Normalize osbTK naming (<a href="https://github.com/tochiResources/osb-toolkit/commit/819d711563ea5d9f2adb069138955bf2cccb5bae">#819d711</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Normalize osbTK naming (<a href="https://github.com/tochiResources/osb-toolkit/commit/819d711">#819d711</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Rename the Rust runtime and API types to `OsbTKRuntime` and `OsbTKApi`, and the Java test class to `OsbTKSdkTest`. The C ABI symbols, Python and Go modules, the Java package and the C++ namespace stay lowercase by convention.
 - `include/osbtk.h` was updated by hand because cbindgen is not installed locally; regenerate it when the tool is available.
@@ -1054,7 +1072,7 @@
 <ul>
 <li>
 <details>
-<summary>Move osb-server and osb-cli into osb-to-plugin (<a href="https://github.com/tochiResources/osb-toolkit/commit/dfc7ca5868dc90f1047c1e888174c94cf35f2e73">#dfc7ca5</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Move osb-server and osb-cli into osb-to-plugin (<a href="https://github.com/tochiResources/osb-toolkit/commit/dfc7ca5">#dfc7ca5</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Both crates are host-facing (convert/build jobs, the HTTP API, host artifact packaging and the `osb` CLI), and nothing else in osb-toolkit depends on them. Move them to the sibling repo and drop them from the workspace.
 - Also refresh the architecture diagrams so they no longer list the service/CLI as osb-toolkit crates.
@@ -1065,7 +1083,7 @@
 <ul>
 <li>
 <details>
-<summary>Move installer packaging out of osb-toolkit (<a href="https://github.com/tochiResources/osb-toolkit/commit/3fbf5e7b989ba3c0d96227c6bb5b88951f9612d3">#3fbf5e7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Move installer packaging out of osb-toolkit (<a href="https://github.com/tochiResources/osb-toolkit/commit/3fbf5e7">#3fbf5e7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Installer layout, manifest, NSIS and license generation now belong to the installer repo. Remove the Rust package module, the `/v1/package` job and the `osb package` subcommand from osb-toolkit; keep only the host artifact packaging (`.aex`/`.ofx.bundle`) in the service.
 - This also drops the installer-specific tests and the external `OSBTK_INSTALLER_CLI` bridge.
@@ -1076,7 +1094,7 @@
 <ul>
 <li>
 <details>
-<summary>Move the host generator into osb-to-plugin (<a href="https://github.com/tochiResources/osb-toolkit/commit/462eef0fb47977966269b3abecaba563e8667c6c">#462eef0</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Move the host generator into osb-to-plugin (<a href="https://github.com/tochiResources/osb-toolkit/commit/462eef0">#462eef0</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - The converter/CLI and shared IR/types now live in osb-to-plugin's packages/generate, together with the C# examples and the Roslyn lint tool. Keep osb-toolkit focused on the Rust engine, contract and generated SDKs.
 - remove packages/core, packages/shared and tools/csharp-lint
@@ -1086,13 +1104,14 @@
 </details>
 </li>
 </ul>
+
 - Strip internal references from source comments ([#c19acc2](https://github.com/tochiResources/osb-toolkit/commit/c19acc2) by [T0chi](https://github.com/T0chi))
 
 #### Codegen
 <ul>
 <li>
 <details>
-<summary>Generate the Go clientkit facade (<a href="https://github.com/tochiResources/osb-toolkit/commit/91dbfc9821a1e8a931973b153cc72223cd9caa0c">#91dbfc9</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Generate the Go clientkit facade (<a href="https://github.com/tochiResources/osb-toolkit/commit/91dbfc9">#91dbfc9</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Derive `osbtk/clientkit` from the contract instead of hand-maintaining it, so the composed clean surface stays in sync with the generated clients. The runtime facade only binds the tags the native runtime exposes (`Generator`, `Audio`); the root positional facades remain hand-written by design.
 
@@ -1102,7 +1121,7 @@
 <ul>
 <li>
 <details>
-<summary>Scope the Core operations to their tag (<a href="https://github.com/tochiResources/osb-toolkit/commit/00404906be180ed8214c433f98580492171ab010">#0040490</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Scope the Core operations to their tag (<a href="https://github.com/tochiResources/osb-toolkit/commit/0040490">#0040490</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Rename the stateless bridge operations from their historical Common/Parsing/Animations/Curve/Origin prefixes to Core.* so every operation ID prefix now matches its tag. Paths and operation IDs stay identical, so the generated clients and the native dispatch keep agreeing on the op name.
 - paths.rs: rename the 20 Core operations and their /bridge paths
@@ -1118,7 +1137,7 @@
 <ul>
 <li>
 <details>
-<summary>Split the clean emitters by language (<a href="https://github.com/tochiResources/osb-toolkit/commit/975d99e82cafac7b48ae908bc31414feda1fcb5e">#975d99e</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Split the clean emitters by language (<a href="https://github.com/tochiResources/osb-toolkit/commit/975d99e">#975d99e</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Move the 2k-line `clean.ts` into `scripts/generate-openapi/clean/`: shared contract/option/result helpers, one emitter per SDK language, the Rust clean emitter, and the reference writer, with a barrel `index.ts`.
 
@@ -1130,7 +1149,7 @@
 <ul>
 <li>
 <details>
-<summary>Rename the transport to ClientAPI (<a href="https://github.com/tochiResources/osb-toolkit/commit/f299a6ce01421a29a514e839a6a280198cd94010">#f299a6c</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Rename the transport to ClientAPI (<a href="https://github.com/tochiResources/osb-toolkit/commit/f299a6c">#f299a6c</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - The generated APIClient/NewAPIClient are renamed to ClientAPI/NewClientAPI by the Go post-processor, freeing the plain Client name. The hand-written bridge constructor is Client again.
 
@@ -1140,7 +1159,7 @@
 <ul>
 <li>
 <details>
-<summary>Add the composed clean-client surface (<a href="https://github.com/tochiResources/osb-toolkit/commit/75235cae1adb37432f21a9e4f08605de55cdf6fb">#75235ca</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add the composed clean-client surface (<a href="https://github.com/tochiResources/osb-toolkit/commit/75235ca">#75235ca</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - The root package cannot import its generated client subpackages (they import the root models), so osbtk/clientkit composes the clean clients and binds Layer/Sprite handles. Go clean clients stay options-only; the bridge constructor is now NewClient so the generated APIClient name stays free of collisions.
 
@@ -1152,7 +1171,7 @@
 <ul>
 <li>
 <details>
-<summary>Wire the public entry to the clean clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/0dc07019f8d46be34b0323bcb4d77329ef1fce34">#0dc0701</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Wire the public entry to the clean clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/0dc0701">#0dc0701</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - The stateless libraries and the runtime generator/audio now delegate to the generated clean clients; the effect facade and the command/keyframe helper namespaces stay hand-written. Tests use the unwrapped clean signatures.
 
@@ -1164,7 +1183,7 @@
 <ul>
 <li>
 <details>
-<summary>Wire the public entry to the clean clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/f0837c587c0357efff87dbd4b2c7c981ccaea6db">#f0837c5</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Wire the public entry to the clean clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/f0837c5">#f0837c5</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - `osb` now composes the generated clean clients; only the effect runtime, the parsing/command helpers, the 3D bake and the shared helpers stay hand-written. Tests use the unwrapped clean signatures.
 
@@ -1176,7 +1195,7 @@
 <ul>
 <li>
 <details>
-<summary>Wire the public entry to the clean clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/b77b07dccd96cda18158cf947fe288c174a839bd">#b77b07d</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Wire the public entry to the clean clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/b77b07d">#b77b07d</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - The stateless libraries are now the generated clean clients exposed from `osb`; only the effect runtime, command/keyframe/helper namespaces and the 3D bake remain hand-written. Tests use the unwrapped clean signatures.
 
@@ -1200,7 +1219,7 @@
 <ul>
 <li>
 <details>
-<summary>Drop the converter pages and sibling-repo references (<a href="https://github.com/tochiResources/osb-toolkit/commit/e1304b1e0a99772cba2a061bc26c1b305e6f8121">#e1304b1</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Drop the converter pages and sibling-repo references (<a href="https://github.com/tochiResources/osb-toolkit/commit/e1304b1">#e1304b1</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Remove the CLI and C#-subset pages and stop pointing the guide, home page and architecture diagram at the sibling host-generator repo. The system diagram now covers only the toolkit's own crates and SDKs.
 
@@ -1210,7 +1229,7 @@
 <ul>
 <li>
 <details>
-<summary>Map clean options and document the Rust/C++ surfaces (<a href="https://github.com/tochiResources/osb-toolkit/commit/98b98bea9002d9a03f24cfb79776f700580aaf94">#98b98be</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Map clean options and document the Rust/C++ surfaces (<a href="https://github.com/tochiResources/osb-toolkit/commit/98b98be">#98b98be</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Annotate every generated `*Request` model with its clean `<X>Options` type (or note that it is handle-bound only), and add the mapping plus the unwrapped-result table to the models index.
 - Document the Rust `clean` module and the generated C++ `osbtk_clean.hpp`, including the runtime entry points and options shapes.
@@ -1218,18 +1237,20 @@
 </details>
 </li>
 </ul>
+
 - Format README project links ([#bf88d7c](https://github.com/tochiResources/osb-toolkit/commit/bf88d7c) by [T0chi](https://github.com/T0chi))
 - Update the SDK overview ([#3e946d0](https://github.com/tochiResources/osb-toolkit/commit/3e946d0) by [T0chi](https://github.com/T0chi))
 <ul>
 <li>
 <details>
-<summary>Generate the SDK reference from the clean surface (<a href="https://github.com/tochiResources/osb-toolkit/commit/6c92941c8b1b736655fe1c0ed21e00ea4fec18c2">#6c92941</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Generate the SDK reference from the clean surface (<a href="https://github.com/tochiResources/osb-toolkit/commit/6c92941">#6c92941</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - The reference pages now show the clean classes, &lt;X&gt;Options tables, the arity-ordered positional overloads and the unwrapped result types instead of the raw *Request methods. The model pages still come from the OpenAPI markdown generator.
 
 </details>
 </li>
 </ul>
+
 - Describe the clean SDK client surface ([#be2bff9](https://github.com/tochiResources/osb-toolkit/commit/be2bff9) by [T0chi](https://github.com/T0chi))
 - Polish the README and package description ([#f7e301a](https://github.com/tochiResources/osb-toolkit/commit/f7e301a) by [T0chi](https://github.com/T0chi))
 - Wire the SDK reference into the site ([#d9ee655](https://github.com/tochiResources/osb-toolkit/commit/d9ee655) by [T0chi](https://github.com/T0chi))
@@ -1259,7 +1280,7 @@
 <ul>
 <li>
 <details>
-<summary>Apply the v3 formatter (<a href="https://github.com/tochiResources/osb-toolkit/commit/832a326d0975a3d3624a13c2a6de5e51bb50fd81">#832a326</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Apply the v3 formatter (<a href="https://github.com/tochiResources/osb-toolkit/commit/832a326">#832a326</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Oxfmt from the v3 toolchain reformats the source, scripts and docs.
 
@@ -1269,7 +1290,7 @@
 <ul>
 <li>
 <details>
-<summary>Reformat with the v2 toolchain (<a href="https://github.com/tochiResources/osb-toolkit/commit/98426d4a710db15e343aa330c7f712a0347e4f0d">#98426d4</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Reformat with the v2 toolchain (<a href="https://github.com/tochiResources/osb-toolkit/commit/98426d4">#98426d4</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Oxfmt from the v2 toolchain now formats Markdown tables and reflows a few TypeScript expressions.
 
@@ -1288,19 +1309,20 @@
 <ul>
 <li>
 <details>
-<summary>Cover the clean structured helper input in C# and Java (<a href="https://github.com/tochiResources/osb-toolkit/commit/2caa25a1f42d57a405065171e5b0fcbd09e10913">#2caa25a</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Cover the clean structured helper input in C# and Java (<a href="https://github.com/tochiResources/osb-toolkit/commit/2caa25a">#2caa25a</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Expose the generated clean `Helpers` client on the C# and Java entry points and assert that `HelperOptions.Input` accepts a structured keyframe channel, matching the Python/Go/Rust coverage.
 
 </details>
 </li>
 </ul>
+
 - Exercise void clean results in Go ([#9d124f8](https://github.com/tochiResources/osb-toolkit/commit/9d124f8) by [T0chi](https://github.com/T0chi))
 - Cover clean result unwrapping ([#29dae0d](https://github.com/tochiResources/osb-toolkit/commit/29dae0d) by [T0chi](https://github.com/T0chi))
 <ul>
 <li>
 <details>
-<summary>Cover the handle-bound clean clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/0d78ffc52c9f432af6a0d9b0f541e7fd6c391913">#0d78ffc</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Cover the handle-bound clean clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/0d78ffc">#0d78ffc</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Exercise the generated clean Layer/Sprite injection and options types from TypeScript, Python, Java and Go.
 
@@ -1312,13 +1334,14 @@
 <ul>
 <li>
 <details>
-<summary>Guard against empty clean option models (<a href="https://github.com/tochiResources/osb-toolkit/commit/c35dedeff40be37687ceba532a6ff3a2556d0a85">#c35dede</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Guard against empty clean option models (<a href="https://github.com/tochiResources/osb-toolkit/commit/c35dede">#c35dede</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Scan every binding for `HandleOptions`/`SegmentOptions` and reject empty TypeScript option interfaces, so a request that becomes handle-only cannot reintroduce an empty options type.
 
 </details>
 </li>
 </ul>
+
 - Add packages/python/tests ([#06025fc](https://github.com/tochiResources/osb-toolkit/commit/06025fc) by [T0chi](https://github.com/T0chi))
 - Add packages/java/src/test/java/moe/tochi/osbtk ([#a656744](https://github.com/tochiResources/osb-toolkit/commit/a656744) by [T0chi](https://github.com/T0chi))
 - Add packages/csharp/tochiRes.osbTK.Tests ([#cc4b8eb](https://github.com/tochiResources/osb-toolkit/commit/cc4b8eb) by [T0chi](https://github.com/T0chi))
@@ -1351,7 +1374,7 @@
 <ul>
 <li>
 <details>
-<summary>Move the package pack and test config into toolchain.vite (<a href="https://github.com/tochiResources/osb-toolkit/commit/2fd5387ed137edd4931f64d365f17a7c1929e47f">#2fd5387</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Move the package pack and test config into toolchain.vite (<a href="https://github.com/tochiResources/osb-toolkit/commit/2fd5387">#2fd5387</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Move the standalone `tsdown.config.ts` (pack) and `vitest.config.ts` (test) options into each workspace's `dbx.config.ts` and let sync generate the corresponding `vite.config.ts` shims. Run `vp pack` / `vp test run` from the package scripts, and ignore the generated workspace shims in the formatter.
 
@@ -1361,7 +1384,7 @@
 <ul>
 <li>
 <details>
-<summary>Migrate the dbx config to v3 (<a href="https://github.com/tochiResources/osb-toolkit/commit/ed770379c70ca8ea3a1c621e3bb3f712749bdd1f">#ed77037</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Migrate the dbx config to v3 (<a href="https://github.com/tochiResources/osb-toolkit/commit/ed77037">#ed77037</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Let the v3 sync migrate the config: include `DEFAULT_FMT_IGNORE_PATTERNS`, seed `tsconfig.workspaces.json`, write the `.vite-hooks` dispatcher instead of husky, and stop managing the standalone `.oxfmtrc.json` / `.oxlintrc.json` in Vite+ mode.
 - Ignore the managed `commitlint.config.mjs` in the formatter so sync and check stay stable, and regenerate the workflows, commitlint config and editor settings for v3.
@@ -1372,7 +1395,7 @@
 <ul>
 <li>
 <details>
-<summary>Ignore generated paths in the formatter (<a href="https://github.com/tochiResources/osb-toolkit/commit/209f1e94cfe29f30832e0549b390680234cb98e3">#209f1e9</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Ignore generated paths in the formatter (<a href="https://github.com/tochiResources/osb-toolkit/commit/209f1e9">#209f1e9</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Define only the `ignorePatterns` option under `fmt.oxc`, keeping the previous default ignore list, so the generated and toolchain-managed trees stay out of the formatter.
 
@@ -1382,7 +1405,7 @@
 <ul>
 <li>
 <details>
-<summary>Use the toolchain formatter and linter defaults (<a href="https://github.com/tochiResources/osb-toolkit/commit/87d3b1efd85765378b39849cb6267143e9b07a8d">#87d3b1e</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Use the toolchain formatter and linter defaults (<a href="https://github.com/tochiResources/osb-toolkit/commit/87d3b1e">#87d3b1e</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Drop the custom `vite.fmt`/`vite.lint` options and the hand-maintained formatter/linter settings. Enabling `fmt`/`lint` with `oxc: true` and `vscode: true` uses the toolchain defaults instead.
 
@@ -1392,7 +1415,7 @@
 <ul>
 <li>
 <details>
-<summary>Finish the toolchain v2 config migration (<a href="https://github.com/tochiResources/osb-toolkit/commit/1b802f77fda6ddef3fc3ee4a535304d3750a9728">#1b802f7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Finish the toolchain v2 config migration (<a href="https://github.com/tochiResources/osb-toolkit/commit/1b802f7">#1b802f7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Keep the custom formatter/linter options in `vite.fmt`/`vite.lint` — that is the Vite+ config `dbx fmt`/`dbx lint`/`dbx check` actually load — and use the new `fmt.vscode`/`lint.vscode` sections only for editor defaults. Dropping `vite` left `vp check` on its defaults and flagged 380 generated files.
 - Regenerate the 2.3.4 workflows, the Oxc configs, editor settings (including the docs workspace) and the manifest, and drop the extra recursive sync step now that the generated workflow already runs `--recursive`.
@@ -1403,7 +1426,7 @@
 <ul>
 <li>
 <details>
-<summary>Migrate the dbx config to v2 (<a href="https://github.com/tochiResources/osb-toolkit/commit/c3d48a821ce1f1e9609f232937e458c45ce0c1f9">#c3d48a8</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Migrate the dbx config to v2 (<a href="https://github.com/tochiResources/osb-toolkit/commit/c3d48a8">#c3d48a8</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - v2 replaced `changelog.workflows` with the `ci` section and moved commitlint scopes under `changelog.commitlint`; without this migration the sync deletes the generated workflows and commitlint config.
 - Adopt the v2 sync output: `.oxfmtrc.json`/`.oxlintrc.json` from the Vite+ fmt/lint sections, the typed Vite shim, per-workspace manifests, and the project metadata it writes (`repository.directory`, `git+` URLs). Workspace projects keep Vite config generation off, and `.gitignore` now keeps only the manifests under nested `.dbx` trees.
@@ -1411,12 +1434,13 @@
 </details>
 </li>
 </ul>
+
 - Refresh the dbx configuration ([#4c95963](https://github.com/tochiResources/osb-toolkit/commit/4c95963) by [T0chi](https://github.com/T0chi))
 - Add scripts ([#c9f0007](https://github.com/tochiResources/osb-toolkit/commit/c9f0007) by [T0chi](https://github.com/T0chi))
 <ul>
 <li>
 <details>
-<summary>Add dbx and Vite+ configuration (<a href="https://github.com/tochiResources/osb-toolkit/commit/16fd1d386dc273664914b17f2a583bf78c350ef7">#16fd1d3</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add dbx and Vite+ configuration (<a href="https://github.com/tochiResources/osb-toolkit/commit/16fd1d3">#16fd1d3</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Configure @deltabox/toolchain (dbx.config.ts), the generated Vite+ shim, workspace tsconfigs, commitlint, openapi-generator config and rustfmt.
 
@@ -1430,7 +1454,7 @@
 <ul>
 <li>
 <details>
-<summary>Add package manifest and lockfile (<a href="https://github.com/tochiResources/osb-toolkit/commit/f1e017748041816ad029d74cb0ebf3eda2ff5af7">#f1e0177</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add package manifest and lockfile (<a href="https://github.com/tochiResources/osb-toolkit/commit/f1e0177">#f1e0177</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add the root @tochii/osb-toolkit manifest, Yarn catalog and lockfile.
 
@@ -1451,7 +1475,7 @@
 <ul>
 <li>
 <details>
-<summary>Add generated GitHub workflows (<a href="https://github.com/tochiResources/osb-toolkit/commit/ea6409a1c028a6b16dbd465b9fc75330f45c58e7">#ea6409a</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add generated GitHub workflows (<a href="https://github.com/tochiResources/osb-toolkit/commit/ea6409a">#ea6409a</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add the dbx-generated CI, changelog and sync workflows.
 
@@ -1469,7 +1493,7 @@
 <ul>
 <li>
 <details>
-<summary>Prune stale workspace config and commit scopes (<a href="https://github.com/tochiResources/osb-toolkit/commit/e0d8d70e8016b2f62f477960c34b4771f650bef8">#e0d8d70</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Prune stale workspace config and commit scopes (<a href="https://github.com/tochiResources/osb-toolkit/commit/e0d8d70">#e0d8d70</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Delete the leftover `tsconfig.monorepo.json` and drop the generate/host package paths and commit scopes that moved out of this repo, then resync the managed files with `dbx sync`.
 
@@ -1479,7 +1503,7 @@
 <ul>
 <li>
 <details>
-<summary>Drop the stale Tauri app references from osb-toolkit (<a href="https://github.com/tochiResources/osb-toolkit/commit/fdf93915956347edc3b0fe1ae031e7ec7ea9a67e">#fdf9391</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Drop the stale Tauri app references from osb-toolkit (<a href="https://github.com/tochiResources/osb-toolkit/commit/fdf9391">#fdf9391</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - osb-toolkit has no desktop app; the Tauri client lives in osb-to-plugin and the installer GUI lives in the installer repo. Remove the `apps/*` workspace entry, the `dev:client`/`w:client` scripts, the remaining stale host-app scripts, and the Tauri ignore patterns.
 
@@ -1489,7 +1513,7 @@
 <ul>
 <li>
 <details>
-<summary>Relicense osb-toolkit as MIT (<a href="https://github.com/tochiResources/osb-toolkit/commit/e672bc7daf19908d0123e607c4fc747605836784">#e672bc7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Relicense osb-toolkit as MIT (<a href="https://github.com/tochiResources/osb-toolkit/commit/e672bc7">#e672bc7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - The host plug-in generator and its shared types now live in osb-to-plugin, so the remaining engine, contract and SDK code no longer needs the BSD-3-Clause OpenFX compatibility default. Update the LICENSE, Cargo/npm/ Python metadata, README and the OpenAPI document, and make the installer default MIT while keeping BSD-3-Clause selectable.
 
@@ -1499,19 +1523,20 @@
 <ul>
 <li>
 <details>
-<summary>Revise README with development updates and notes (<a href="https://github.com/tochiResources/osb-toolkit/commit/c7cf4a7b555678866c575f2c23648130edae06e6">#c7cf4a7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Revise README with development updates and notes (<a href="https://github.com/tochiResources/osb-toolkit/commit/c7cf4a7">#c7cf4a7</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - **Signed-off-by:** Victor Sango <34287213+T0chi@users.noreply.github.com>
 
 </details>
 </li>
 </ul>
+
 - Clean nested build outputs ([#f6b254c](https://github.com/tochiResources/osb-toolkit/commit/f6b254c) by [T0chi](https://github.com/T0chi))
 - Remove the AE host tools ([#9b55555](https://github.com/tochiResources/osb-toolkit/commit/9b55555) by [T0chi](https://github.com/T0chi))
 <ul>
 <li>
 <details>
-<summary>Bootstrap repository metadata and ignores (<a href="https://github.com/tochiResources/osb-toolkit/commit/8b4b35ca76e045a409182f06d844d0172d73408c">#8b4b35c</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Bootstrap repository metadata and ignores (<a href="https://github.com/tochiResources/osb-toolkit/commit/8b4b35c">#8b4b35c</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add the editor config, git attributes and ignore rules, license, readme, third-party notices, VS Code settings and the husky commit hook.
 
@@ -1526,7 +1551,7 @@
 <ul>
 <li>
 <details>
-<summary>Adopt the stable v3 toolchain and Vite+ tooling (<a href="https://github.com/tochiResources/osb-toolkit/commit/66c391883b54cd7389186fd6ab5e2b3b7e4e6493">#66c3918</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Adopt the stable v3 toolchain and Vite+ tooling (<a href="https://github.com/tochiResources/osb-toolkit/commit/66c3918">#66c3918</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Move to `@deltabox/toolchain` 3.0.0 and `vite-plus` 1.10.0, and drop the standalone `vite`, `vitest`, `tsdown` and `unrun` dependencies in favour of the `vp` commands.
 
@@ -1536,18 +1561,19 @@
 <ul>
 <li>
 <details>
-<summary>Upgrade the deltabox toolchain to v3 (<a href="https://github.com/tochiResources/osb-toolkit/commit/8fb29c21736493c022fcff18f4c6e70fdcd35fac">#8fb29c2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Upgrade the deltabox toolchain to v3 (<a href="https://github.com/tochiResources/osb-toolkit/commit/8fb29c2">#8fb29c2</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Move to the `3.0.0-beta.25` pre-release, bump `vite-plus` to 1.9.0, drop the husky dependency in favour of `vp hooks enable`, and raise the Node engine to the v3 range.
 
 </details>
 </li>
 </ul>
+
 - Bump the deltabox toolchain to 2.3.4 ([#ba3cf1f](https://github.com/tochiResources/osb-toolkit/commit/ba3cf1f) by [T0chi](https://github.com/T0chi))
 <ul>
 <li>
 <details>
-<summary>Upgrade the deltabox toolchain to v2 (<a href="https://github.com/tochiResources/osb-toolkit/commit/6fdcffcd7146cb0ba7742c7b1a0a8d591ea2cba9">#6fdcffc</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Upgrade the deltabox toolchain to v2 (<a href="https://github.com/tochiResources/osb-toolkit/commit/6fdcffc">#6fdcffc</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Move `@deltabox/toolchain` to 2.1.1, activate husky from `postinstall` (Yarn Berry never runs `prepare`) and make `dbx:sync` recursive so every workspace config is refreshed.
 
@@ -1559,7 +1585,7 @@
 <ul>
 <li>
 <details>
-<summary>Regenerate the C ABI header with cbindgen (<a href="https://github.com/tochiResources/osb-toolkit/commit/3f899e5789896bd5217b6db7472395494064654c">#3f899e5</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Regenerate the C ABI header with cbindgen (<a href="https://github.com/tochiResources/osb-toolkit/commit/3f899e5">#3f899e5</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Run `cbindgen --config crates/osb-native/cbindgen.toml` from the crate directory (the workspace manifest has no `package` table). The header now carries the generated doxygen comments and standard includes.
 
@@ -1575,7 +1601,7 @@
 <ul>
 <li>
 <details>
-<summary>Derive the C++ clean clients from the contract (<a href="https://github.com/tochiResources/osb-toolkit/commit/f883efb43109eafe3d14cd52f1f67e1df4d0442f">#f883efb</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Derive the C++ clean clients from the contract (<a href="https://github.com/tochiResources/osb-toolkit/commit/f883efb">#f883efb</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Replace the template copy with `emitCppClean` in `clean/cpp.ts`, which reads the OpenAPI contract like the Rust emitter. It generates the `<X>Options` structs, method signatures, docs and the composed `Client`, maps contract models to `sdk::*` types, and keeps JSON-string fields for the complex requests the hand-written C++ SDK already accepts as JSON.
 - Delete the now-unused C++ clean template and point the C++ generator stage at the emitter. `packages/cpp/test/clean.cpp` remains the acceptance test.
@@ -1586,7 +1612,7 @@
 <ul>
 <li>
 <details>
-<summary>Generate the C++ and Rust clean clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/a717af1796201a357524cc665c98d066a5859cb4">#a717af1</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Generate the C++ and Rust clean clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/a717af1">#a717af1</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Rust emits its clean module directly from the contract (options, classes and clean::Client) and the tests move to an integration test. C++ gets a generator that writes `osbtk_clean.hpp` from a maintained template, since the C++ SDK has no OpenAPI generator stage.
 
@@ -1596,7 +1622,7 @@
 <ul>
 <li>
 <details>
-<summary>Map free-form option properties to objects (<a href="https://github.com/tochiResources/osb-toolkit/commit/5a1a769a0e406309a6239a6b845a6df198ff1520">#5a1a769</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Map free-form option properties to objects (<a href="https://github.com/tochiResources/osb-toolkit/commit/5a1a769">#5a1a769</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Untyped request properties (e.g. `HelperOptions.input`) now map to `object`/`Any`/`Object`/`interface{}` instead of string, so the clean helper clients accept structured input. String properties keep their explicit case. Adds Python and Go coverage with a structured helper payload.
 
@@ -1606,7 +1632,7 @@
 <ul>
 <li>
 <details>
-<summary>Document the clean client classes (<a href="https://github.com/tochiResources/osb-toolkit/commit/987be9c7ecf01c2d82f832a82cb7a36e3709ab40">#987be9c</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Document the clean client classes (<a href="https://github.com/tochiResources/osb-toolkit/commit/987be9c">#987be9c</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Each generated clean class now carries a class-level doc block in its language-native form. Go already had the class comment.
 
@@ -1616,7 +1642,7 @@
 <ul>
 <li>
 <details>
-<summary>Document clean accessors and parameters (<a href="https://github.com/tochiResources/osb-toolkit/commit/a52699aabdc4556d9ca8c02c70dc6b5dc3736743">#a52699a</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Document clean accessors and parameters (<a href="https://github.com/tochiResources/osb-toolkit/commit/a52699a">#a52699a</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Every clean client method now carries a language-native doc block: the summary, one entry per positional/options parameter, and the unwrapped return description. This applies to TypeScript JSDoc, C# XML docs, Python docstrings, Java Javadoc and Go comments.
 
@@ -1626,18 +1652,19 @@
 <ul>
 <li>
 <details>
-<summary>Order overloads by arity for every option (<a href="https://github.com/tochiResources/osb-toolkit/commit/143e06a421491032bdce2288ea56ed5e5148cba0">#143e06a</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Order overloads by arity for every option (<a href="https://github.com/tochiResources/osb-toolkit/commit/143e06a">#143e06a</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Emit one positional overload per arity from the required count to the full option set, ordered smallest-first, with the options form last. Remove the eight-property cutoff so every options-based operation gets the convenience surface.
 
 </details>
 </li>
 </ul>
+
 - Remove the unused result-type helper ([#eb422d4](https://github.com/tochiResources/osb-toolkit/commit/eb422d4) by [T0chi](https://github.com/T0chi))
 <ul>
 <li>
 <details>
-<summary>Unwrap clean result wrappers (<a href="https://github.com/tochiResources/osb-toolkit/commit/572dcc02b753c6a78249b77e0eac2b4a08e2036d">#572dcc0</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Unwrap clean result wrappers (<a href="https://github.com/tochiResources/osb-toolkit/commit/572dcc0">#572dcc0</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Return ordinary values from the clean clients (void for OkResult, numbers/strings/booleans and optional points for the other single-field result wrappers) across all SDKs, and adapt the TypeScript effect runtime to the new signatures.
 
@@ -1647,7 +1674,7 @@
 <ul>
 <li>
 <details>
-<summary>Add positional overloads for clean options (<a href="https://github.com/tochiResources/osb-toolkit/commit/3c0d41f8e7df9cb01de2c4e5459605cff5c50002">#3c0d41f</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Add positional overloads for clean options (<a href="https://github.com/tochiResources/osb-toolkit/commit/3c0d41f">#3c0d41f</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Methods whose clean options have fewer than eight properties also accept the individual values positionally, so the generated clients stay convenient without hand-written wrappers.
 
@@ -1657,7 +1684,7 @@
 <ul>
 <li>
 <details>
-<summary>Split clean clients by runtime core and libraries (<a href="https://github.com/tochiResources/osb-toolkit/commit/e26bdccacbe221cff8d7d1162c02c2b7c72660ee">#e26bdcc</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Split clean clients by runtime core and libraries (<a href="https://github.com/tochiResources/osb-toolkit/commit/e26bdcc">#e26bdcc</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Mirror the TypeScript layout in C#, Python, Java and Go: runtime, core and library packages with shared options, plus gofmt for generated Go.
 
@@ -1667,13 +1694,14 @@
 <ul>
 <li>
 <details>
-<summary>Generate clean options and handle-bound clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/9831bdaee7fec91398de71389c43e184403c0b1e">#9831bda</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Generate clean options and handle-bound clients (<a href="https://github.com/tochiResources/osb-toolkit/commit/9831bda">#9831bda</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Add clean &lt;X&gt;Options types without binding props and make the generated Layer/Sprite classes own their handles across TypeScript, C#, Python, Java and Go.
 
 </details>
 </li>
 </ul>
+
 - Clean the Go generated names ([#ad6f126](https://github.com/tochiResources/osb-toolkit/commit/ad6f126) by [T0chi](https://github.com/T0chi))
 - Protect the Java transport ([#e8ab74e](https://github.com/tochiResources/osb-toolkit/commit/e8ab74e) by [T0chi](https://github.com/T0chi))
 - Protect the Python transport ([#795785f](https://github.com/tochiResources/osb-toolkit/commit/795785f) by [T0chi](https://github.com/T0chi))
@@ -1782,7 +1810,7 @@
 <ul>
 <li>
 <details>
-<summary>Make the clean clients the primary TypeScript surface (<a href="https://github.com/tochiResources/osb-toolkit/commit/f8732cb4933dae3ba1bd99b8c27015177ab8c649">#f8732cb</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
+<summary>Make the clean clients the primary TypeScript surface (<a href="https://github.com/tochiResources/osb-toolkit/commit/f8732cb">#f8732cb</a> by <a href="https://github.com/T0chi">T0chi</a>)</summary>
 
 - Wire the runtime and Core entries to the generated clean clients, bind layers/sprites through the runtime, and move the authoring tests to the clean overloads.
 

@@ -59,6 +59,16 @@ The TypeScript examples `runtime/cameras.ts`, `libraries/loop.ts`,
 `libraries/procedural.ts` are not mirrored because `osb-sdk` does not expose
 those generated clients/operations.
 
+## Operations
+
+[`operations/all_operations.rs`](./operations/all_operations.rs) is a
+compile-checked operation coverage manifest listing **every** osbClient
+operation with its tag, client expression, method name and call shape:
+
+```bash
+cargo run --manifest-path examples/rust/Cargo.toml --example all_operations
+```
+
 ## Running
 
 Run any example from the repository root with Cargo's `--manifest-path` option:

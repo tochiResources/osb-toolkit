@@ -4,16 +4,16 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.beatmap.beatmap_api import BeatmapAPI
 from osbtk.models.beatmap.beatmap import Beatmap
-from osbtk.models.beatmap.beatmap_time_request import BeatmapTimeRequest
-from osbtk.models.beatmap.beatmap_value_request import BeatmapValueRequest
+from osbtk.models.api.beatmap.beatmap_time_request import BeatmapTimeRequest
+from osbtk.models.api.beatmap.beatmap_value_request import BeatmapValueRequest
 from osbtk.models.beatmap.control_point import ControlPoint
-from osbtk.models.beatmap.control_points_result import ControlPointsResult
-from osbtk.models.beatmap.difficulty_range_request import DifficultyRangeRequest
-from osbtk.models.beatmap.hit_objects_result import HitObjectsResult
-from osbtk.models.beatmap.optional_control_point_result import OptionalControlPointResult
-from osbtk.models.beatmap.timing_points_result import TimingPointsResult
-from osbtk.models.beatmap.timing_tick_request import TimingTickRequest
-from osbtk.models.beatmap.timing_ticks_result import TimingTicksResult
+from osbtk.models.api.beatmap.control_points_result import ControlPointsResult
+from osbtk.models.api.beatmap.difficulty_range_request import DifficultyRangeRequest
+from osbtk.models.api.beatmap.hit_objects_result import HitObjectsResult
+from osbtk.models.api.beatmap.optional_control_point_result import OptionalControlPointResult
+from osbtk.models.api.beatmap.timing_points_result import TimingPointsResult
+from osbtk.models.api.beatmap.timing_tick_request import TimingTickRequest
+from osbtk.models.api.beatmap.timing_ticks_result import TimingTicksResult
 from osbtk.client.options import BeatmapTimeOptions, BeatmapValueOptions, DifficultyRangeOptions, TimingTickOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

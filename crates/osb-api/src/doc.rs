@@ -546,7 +546,7 @@ use crate::{conventions, curve, enums, mapset, math, model, request, response, s
         curve::FitResult,
         curve::StrokeRequest,
         curve::OptionalPointResult,
-        crate::storyboarding2d::Keyframe2d,
+        crate::storyboarding2d::ChannelKeyframe,
         crate::storyboarding2d::TimelineKey,
         crate::storyboarding2d::TimelineClip,
         crate::storyboarding2d::Timeline,

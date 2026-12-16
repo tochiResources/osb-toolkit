@@ -135,14 +135,43 @@ describe('stateless and runtime contract classification', () => {
     }
   });
 
-  it('lists every contract operation in the TypeScript operation manifest', () => {
-    const manifest = readFileSync(
-      join(root, 'examples/typescript/operations/all-operations.ts'),
-      'utf8'
-    );
-    const listed = [...manifest.matchAll(/operation: '([^']+)'/g)].map(match => match[1]!);
-    const expected = [...new Set(operations.map(operation => operation.operationId!))];
-    expect(listed.sort()).toEqual(expected.sort());
+  it('lists every contract operation in every language operation manifest', () => {
+    const expected = [...new Set(operations.map(operation => operation.operationId!))].sort();
+    const manifests: [string, RegExp][] = [
+      [
+        'examples/typescript/operations/all-operations.ts',
+        /operation:\s*'([^']+)'/g,
+      ],
+      [
+        'examples/csharp/operations/AllOperations.cs',
+        /new OperationCoverage\("([^"]+)"/g,
+      ],
+      [
+        'examples/java/operations/AllOperations.java',
+        /new OperationCoverage\("([^"]+)"/g,
+      ],
+      [
+        'examples/python/operations/all_operations.py',
+        /OperationCoverage\("([^"]+)"/g,
+      ],
+      [
+        'examples/go/operations/all_operations.go',
+        /operation:\s*"([^"]+)"/g,
+      ],
+      [
+        'examples/rust/operations/all_operations.rs',
+        /operation:\s*"([^"]+)"/g,
+      ],
+      [
+        'examples/cpp/operations/all_operations.cpp',
+        /OperationCoverage\{"([^"]+)"/g,
+      ],
+    ];
+    for (const [path, pattern] of manifests) {
+      const manifest = readFileSync(join(root, path), 'utf8');
+      const listed = [...manifest.matchAll(pattern)].map(match => match[1]!);
+      expect(listed.sort(), path).toEqual(expected);
+    }
   });
 
   it('preserves transaction operations in generated Generator clients', () => {

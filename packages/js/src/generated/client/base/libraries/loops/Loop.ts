@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../../runtime';
 import { LoopAPI } from '../../../../api/loops/LoopAPI';
-import type { LoopDetectResult } from '../../../../models/loops/LoopDetectResult';
+import type { LoopDetectResult } from '../../../../models/api/loops/LoopDetectResult';
 import type { LoopSample } from '../../../../models/loops/LoopSample';
 import type { LoopDetectOptions } from '../../../options';
 import { isLoopDetectOptions } from '../../../options';

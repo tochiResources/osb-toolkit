@@ -3,11 +3,11 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.core.origin_api import OriginAPI
-from osbtk.models.core.helper_request import HelperRequest
-from osbtk.models.core.origin_get_origin_vector_request import OriginGetOriginVectorRequest
-from osbtk.models.core.origin_in_screen_bounds_request import OriginInScreenBoundsRequest
-from osbtk.models.core.origin_resolve_anchor3d_request import OriginResolveAnchor3dRequest
-from osbtk.models.core.origin_resolve_anchor_request import OriginResolveAnchorRequest
+from osbtk.models.api.core.helper_request import HelperRequest
+from osbtk.models.api.core.origin_get_origin_vector_request import OriginGetOriginVectorRequest
+from osbtk.models.api.core.origin_in_screen_bounds_request import OriginInScreenBoundsRequest
+from osbtk.models.api.core.origin_resolve_anchor3d_request import OriginResolveAnchor3dRequest
+from osbtk.models.api.core.origin_resolve_anchor_request import OriginResolveAnchorRequest
 from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.core.vector2 import Vector2
 from osbtk.models.core.vector3 import Vector3

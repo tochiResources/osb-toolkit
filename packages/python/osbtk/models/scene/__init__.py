@@ -1,92 +1,50 @@
 # coding: utf-8
 
 # flake8: noqa
-from osbtk.models.scene.bake_options import BakeOptions
-from osbtk.models.scene.baked_command import BakedCommand
-from osbtk.models.scene.baked_sprite import BakedSprite
-from osbtk.models.scene.baked_storyboard import BakedStoryboard
-from osbtk.models.scene.baked_value import BakedValue
-from osbtk.models.scene.baked_value_one_of import BakedValueOneOf
-from osbtk.models.scene.baked_value_one_of1 import BakedValueOneOf1
-from osbtk.models.scene.baked_value_one_of2 import BakedValueOneOf2
-from osbtk.models.scene.camera2d import Camera2d
-from osbtk.models.scene.camera2d_state import Camera2dState
-from osbtk.models.scene.camera2d_state_request import Camera2dStateRequest
-from osbtk.models.scene.camera3d import Camera3d
-from osbtk.models.scene.camera3d_create_request import Camera3dCreateRequest
-from osbtk.models.scene.camera3d_kind import Camera3dKind
-from osbtk.models.scene.camera3d_linearize_z_request import Camera3dLinearizeZRequest
-from osbtk.models.scene.camera3d_opacity_at_request import Camera3dOpacityAtRequest
-from osbtk.models.scene.camera3d_state import Camera3dState
-from osbtk.models.scene.camera3d_state_request import Camera3dStateRequest
-from osbtk.models.scene.camera3d_to_screen_space_request import Camera3dToScreenSpaceRequest
-from osbtk.models.scene.dimension_kind import DimensionKind
-from osbtk.models.scene.line2d import Line2d
-from osbtk.models.scene.line2d_create_request import Line2dCreateRequest
-from osbtk.models.scene.line3d_create_request import Line3dCreateRequest
-from osbtk.models.scene.line3d_ex_create_request import Line3dExCreateRequest
-from osbtk.models.scene.mesh2d import Mesh2d
-from osbtk.models.scene.mesh2d_create_request import Mesh2dCreateRequest
-from osbtk.models.scene.mesh3d_create_request import Mesh3dCreateRequest
-from osbtk.models.scene.mesh_face import MeshFace
-from osbtk.models.scene.node2d import Node2d
-from osbtk.models.scene.node2d_add_child_request import Node2dAddChildRequest
-from osbtk.models.scene.node2d_add_children_request import Node2dAddChildrenRequest
-from osbtk.models.scene.node2d_child import Node2dChild
-from osbtk.models.scene.node2d_create_request import Node2dCreateRequest
-from osbtk.models.scene.node2d_time_range_request import Node2dTimeRangeRequest
-from osbtk.models.scene.node3d import Node3d
-from osbtk.models.scene.node3d_add_child_request import Node3dAddChildRequest
-from osbtk.models.scene.node3d_add_children_request import Node3dAddChildrenRequest
-from osbtk.models.scene.node3d_child import Node3dChild
-from osbtk.models.scene.node3d_create_request import Node3dCreateRequest
-from osbtk.models.scene.node3d_kind import Node3dKind
-from osbtk.models.scene.node3d_time_range_request import Node3dTimeRangeRequest
-from osbtk.models.scene.object2d_state import Object2dState
-from osbtk.models.scene.object2d_state_request import Object2dStateRequest
-from osbtk.models.scene.object3d_rotation_flip_request import Object3dRotationFlipRequest
-from osbtk.models.scene.object3d_state import Object3dState
-from osbtk.models.scene.object3d_state_request import Object3dStateRequest
-from osbtk.models.scene.optional_world_result import OptionalWorldResult
-from osbtk.models.scene.scene import Scene
-from osbtk.models.scene.scene2d import Scene2d
-from osbtk.models.scene.scene2d_add_child_request import Scene2dAddChildRequest
-from osbtk.models.scene.scene2d_add_children_request import Scene2dAddChildrenRequest
-from osbtk.models.scene.scene2d_add_timeline_request import Scene2dAddTimelineRequest
-from osbtk.models.scene.scene2d_create_node_request import Scene2dCreateNodeRequest
-from osbtk.models.scene.scene2d_generate_request import Scene2dGenerateRequest
-from osbtk.models.scene.scene2d_time_range_request import Scene2dTimeRangeRequest
-from osbtk.models.scene.scene2d_time_range_result import Scene2dTimeRangeResult
-from osbtk.models.scene.scene3d import Scene3d
-from osbtk.models.scene.scene3d_add_child_request import Scene3dAddChildRequest
-from osbtk.models.scene.scene3d_add_children_request import Scene3dAddChildrenRequest
-from osbtk.models.scene.scene3d_add_timeline_request import Scene3dAddTimelineRequest
-from osbtk.models.scene.scene3d_generate_request import Scene3dGenerateRequest
-from osbtk.models.scene.scene3d_time_range_request import Scene3dTimeRangeRequest
-from osbtk.models.scene.scene3d_time_range_result import Scene3dTimeRangeResult
-from osbtk.models.scene.scene_camera_value import SceneCameraValue
-from osbtk.models.scene.scene_create_request import SceneCreateRequest
-from osbtk.models.scene.scene_generate_request import SceneGenerateRequest
-from osbtk.models.scene.scene_list_result import SceneListResult
-from osbtk.models.scene.sorter_type import SorterType
-from osbtk.models.scene.sprite2d import Sprite2d
-from osbtk.models.scene.sprite2d_create_request import Sprite2dCreateRequest
-from osbtk.models.scene.sprite3d_create_request import Sprite3dCreateRequest
-from osbtk.models.scene.transform2d import Transform2d
-from osbtk.models.scene.transform_timeline2d import TransformTimeline2d
-from osbtk.models.scene.transform_timeline3d import TransformTimeline3d
-from osbtk.models.scene.triangle2d import Triangle2d
-from osbtk.models.scene.triangle2d_create_request import Triangle2dCreateRequest
-from osbtk.models.scene.triangle3d_create_request import Triangle3dCreateRequest
-from osbtk.models.scene.world import World
-from osbtk.models.scene.world_add_camera_request import WorldAddCameraRequest
-from osbtk.models.scene.world_add_scene_request import WorldAddSceneRequest
-from osbtk.models.scene.world_add_timeline_request import WorldAddTimelineRequest
-from osbtk.models.scene.world_create_request import WorldCreateRequest
-from osbtk.models.scene.world_distance_request import WorldDistanceRequest
-from osbtk.models.scene.world_dof_result import WorldDofResult
-from osbtk.models.scene.world_generate_request import WorldGenerateRequest
-from osbtk.models.scene.world_request import WorldRequest
-from osbtk.models.scene.world_space import WorldSpace
-from osbtk.models.scene.world_space_result import WorldSpaceResult
-from osbtk.models.scene.world_time_request import WorldTimeRequest
+from importlib import import_module
+
+_EXPORTS = {
+    "BakedCommand": "baked_command",
+    "BakedSprite": "baked_sprite",
+    "BakedStoryboard": "baked_storyboard",
+    "BakedValue": "baked_value",
+    "BakedValueOneOf": "baked_value_one_of",
+    "BakedValueOneOf1": "baked_value_one_of1",
+    "BakedValueOneOf2": "baked_value_one_of2",
+    "BakeOptions": "bake_options",
+    "Camera2d": "camera2d",
+    "Camera2dState": "camera2d_state",
+    "Camera3d": "camera3d",
+    "Camera3dKind": "camera3d_kind",
+    "Camera3dState": "camera3d_state",
+    "DimensionKind": "dimension_kind",
+    "Line2d": "line2d",
+    "Mesh2d": "mesh2d",
+    "MeshFace": "mesh_face",
+    "Node2d": "node2d",
+    "Node2dChild": "node2d_child",
+    "Node3d": "node3d",
+    "Node3dChild": "node3d_child",
+    "Node3dKind": "node3d_kind",
+    "Object2dState": "object2d_state",
+    "Object3dState": "object3d_state",
+    "Scene": "scene",
+    "Scene2d": "scene2d",
+    "Scene3d": "scene3d",
+    "SceneCameraValue": "scene_camera_value",
+    "SorterType": "sorter_type",
+    "Sprite2d": "sprite2d",
+    "Transform2d": "transform2d",
+    "TransformTimeline2d": "transform_timeline2d",
+    "TransformTimeline3d": "transform_timeline3d",
+    "Triangle2d": "triangle2d",
+    "World": "world",
+    "WorldSpace": "world_space",
+}
+
+
+def __getattr__(name: str):
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(f".{module}", __name__), name)

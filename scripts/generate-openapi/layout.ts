@@ -182,6 +182,20 @@ export function modelCategory(name: string): Category {
   throw new Error(`openapi: no category registered for model \`${name}\``);
 }
 
+/** Whether a raw model is an API request/result model (suffix `Request`/`Result`). */
+export function isApiModel(name: string): boolean {
+  return name.endsWith('Request') || name.endsWith('Result');
+}
+
+/**
+ * The folder segments for a generated model under the SDK's generated root.
+ * API request/result models live under `models/api/<category>`, while other
+ * models live directly under `models/<category>`.
+ */
+export function modelSegments(name: string): string[] {
+  return ['models', ...(isApiModel(name) ? ['api'] : []), modelCategory(name)];
+}
+
 /** The clean-client section for a tag. */
 export function tagSection(tag: string, runtime: boolean): ClientSection {
   if (coreTags.has(tag)) return 'core';
@@ -273,7 +287,7 @@ export function relativeSpecifier(fromDir: string[], target: string[], extension
 
 /** The module specifier for a model class imported from `fromDir` (root-relative). */
 export function modelSpecifier(fromDir: string[], modelName: string, extension = ''): string {
-  return relativeSpecifier(fromDir, ['models', modelCategory(modelName), modelName], extension);
+  return relativeSpecifier(fromDir, [...modelSegments(modelName), modelName], extension);
 }
 
 /** The module specifier for an API class imported from `fromDir` (root-relative). */

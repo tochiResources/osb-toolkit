@@ -1,12 +1,15 @@
 # coding: utf-8
 
 # flake8: noqa
-from osbtk.models.parsing.export_osu_request import ExportOsuRequest
-from osbtk.models.parsing.export_osu_result import ExportOsuResult
-from osbtk.models.parsing.import_osb_result import ImportOsbResult
-from osbtk.models.parsing.obj_parse_options import ObjParseOptions
-from osbtk.models.parsing.osz_export_request import OszExportRequest
-from osbtk.models.parsing.osz_import_request import OszImportRequest
-from osbtk.models.parsing.parse_bytes_request import ParseBytesRequest
-from osbtk.models.parsing.parse_obj_request import ParseObjRequest
-from osbtk.models.parsing.parse_osb_result import ParseOsbResult
+from importlib import import_module
+
+_EXPORTS = {
+    "ObjParseOptions": "obj_parse_options",
+}
+
+
+def __getattr__(name: str):
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(f".{module}", __name__), name)

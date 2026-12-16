@@ -7,7 +7,7 @@
 
 namespace osbtk::osb_client {
 
-inline std::string json(const Keyframe2d& value) {
+inline std::string json(const ChannelKeyframe& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {

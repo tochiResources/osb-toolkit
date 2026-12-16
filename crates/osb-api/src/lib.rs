@@ -135,7 +135,7 @@ pub use storyboard::{
     StoryboardSample, StoryboardSprite, StoryboardTrigger,
 };
 pub use storyboarding2d::{
-    Camera2d, Channel2d, Keyframe2d, Line2d, Mesh2d, Node2d, Node2dChild, Scene2d,
+    Camera2d, Channel2d, ChannelKeyframe, Line2d, Mesh2d, Node2d, Node2dChild, Scene2d,
     Scene2dAddChildRequest, Scene2dAddChildrenRequest, Scene2dCreateNodeRequest,
     Scene2dGenerateRequest, Scene2dTimeRangeRequest, Scene2dTimeRangeResult, Sprite2d, Timeline,
     TimelineClip, TimelineKey, Transform2d, TransformTimeline2d, Triangle2d,

@@ -4,11 +4,11 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.diagnostics.diagnostics_api import DiagnosticsAPI
 from osbtk.models.beatmap.beatmap import Beatmap
-from osbtk.models.diagnostics.diagnose_beatmap_request import DiagnoseBeatmapRequest
-from osbtk.models.diagnostics.diagnose_storyboard_request import DiagnoseStoryboardRequest
+from osbtk.models.api.diagnostics.diagnose_beatmap_request import DiagnoseBeatmapRequest
+from osbtk.models.api.diagnostics.diagnose_storyboard_request import DiagnoseStoryboardRequest
 from osbtk.models.diagnostics.diagnostic_report import DiagnosticReport
 from osbtk.models.storyboard.storyboard import Storyboard
-from osbtk.models.text.text_request import TextRequest
+from osbtk.models.api.text.text_request import TextRequest
 from osbtk.client.options import DiagnoseBeatmapOptions, DiagnoseStoryboardOptions, TextRequestOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

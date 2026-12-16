@@ -64,6 +64,16 @@ The TypeScript `libraries/io` example is a JavaScript host helper with no
 counterpart in the C++ SDK; C++ examples use `std::filesystem` / `std::fstream`
 for their temporary files.
 
+## Operations
+
+[`operations/all_operations.cpp`](./operations/all_operations.cpp) is a
+compile-checked operation coverage manifest listing **every** osbClient
+operation with its tag, client expression, method name and call shape:
+
+```powershell
+.\examples\cpp\build.ps1 operations/all_operations
+```
+
 ## Building and running
 
 Run from the repository root. The helper script locates MSVC with `vswhere` on

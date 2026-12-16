@@ -35,7 +35,7 @@ from osbtk.client.options import (
 from osbtk.models import (
     BakeOptions,
     Channel2d,
-    Keyframe2d,
+    ChannelKeyframe,
     Mapset,
     Node2d,
     OsbLayer,
@@ -85,17 +85,17 @@ def main() -> None:
     backdrop.transform = Transform2d(
         position=Channel2d(
             keys=[
-                Keyframe2d(time=0, value=[427, 240]),
-                Keyframe2d(time=1000, value=[427, 230]),
+                ChannelKeyframe(time=0, value=[427, 240]),
+                ChannelKeyframe(time=1000, value=[427, 230]),
             ]
         ),
         scale=Channel2d(
             keys=[
-                Keyframe2d(time=0, value=[1.05, 1.05]),
-                Keyframe2d(time=1000, value=[1, 1]),
+                ChannelKeyframe(time=0, value=[1.05, 1.05]),
+                ChannelKeyframe(time=1000, value=[1, 1]),
             ]
         ),
-        opacity=Channel2d(keys=[Keyframe2d(time=0, value=[1])]),
+        opacity=Channel2d(keys=[ChannelKeyframe(time=0, value=[1])]),
     )
     title = client.scene2d.create_sprite(
         Sprite2dCreateOptions(
@@ -103,11 +103,11 @@ def main() -> None:
         )
     )
     title.transform = Transform2d(
-        position=Channel2d(keys=[Keyframe2d(time=0, value=[427, 220])]),
+        position=Channel2d(keys=[ChannelKeyframe(time=0, value=[427, 220])]),
         opacity=Channel2d(
             keys=[
-                Keyframe2d(time=0, value=[0]),
-                Keyframe2d(time=500, value=[1]),
+                ChannelKeyframe(time=0, value=[0]),
+                ChannelKeyframe(time=500, value=[1]),
             ]
         ),
     )

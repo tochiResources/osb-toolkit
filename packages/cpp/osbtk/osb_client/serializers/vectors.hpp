@@ -44,8 +44,8 @@ inline std::string json(const std::vector<ControlPointModel>& value) {
     });
 }
 
-inline std::string json(const std::vector<Keyframe2d>& value) {
-    return detail::array_json(value, [](const Keyframe2d& item) {
+inline std::string json(const std::vector<ChannelKeyframe>& value) {
+    return detail::array_json(value, [](const ChannelKeyframe& item) {
         return json(item);
     });
 }

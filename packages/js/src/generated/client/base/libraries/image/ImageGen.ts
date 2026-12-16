@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../../runtime';
 import { ImageGenAPI } from '../../../../api/image/ImageGenAPI';
-import type { AtlasResult } from '../../../../models/image/AtlasResult';
+import type { AtlasResult } from '../../../../models/api/image/AtlasResult';
 import type { ImageInfo } from '../../../../models/image/ImageInfo';
 import type { RgbaColor } from '../../../../models/color/RgbaColor';
 import type { Shape } from '../../../../models/image/Shape';

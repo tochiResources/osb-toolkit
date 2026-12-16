@@ -3,32 +3,32 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.scene.world_api import WorldAPI
-from osbtk.models.timeline.active_item_result import ActiveItemResult
+from osbtk.models.api.timeline.active_item_result import ActiveItemResult
 from osbtk.models.scene.bake_options import BakeOptions
 from osbtk.models.scene.dimension_kind import DimensionKind
 from osbtk.models.keyframe.keyframe1 import Keyframe1
 from osbtk.models.keyframe.keyframe3 import Keyframe3
 from osbtk.models.keyframe.keyframe4 import Keyframe4
-from osbtk.models.media.lod_sample_result import LodSampleResult
+from osbtk.models.api.media.lod_sample_result import LodSampleResult
 from osbtk.models.scene.node3d import Node3d
 from osbtk.models.scene.scene import Scene
 from osbtk.models.scene.scene_camera_value import SceneCameraValue
 from osbtk.models.storyboard.storyboard import Storyboard
-from osbtk.models.timeline.time_range_result import TimeRangeResult
+from osbtk.models.api.timeline.time_range_result import TimeRangeResult
 from osbtk.models.timeline.timeline_context import TimelineContext
 from osbtk.models.scene.transform_timeline3d import TransformTimeline3d
 from osbtk.models.scene.world import World
-from osbtk.models.scene.world_add_camera_request import WorldAddCameraRequest
-from osbtk.models.scene.world_add_scene_request import WorldAddSceneRequest
-from osbtk.models.scene.world_add_timeline_request import WorldAddTimelineRequest
-from osbtk.models.scene.world_create_request import WorldCreateRequest
-from osbtk.models.scene.world_distance_request import WorldDistanceRequest
-from osbtk.models.scene.world_dof_result import WorldDofResult
-from osbtk.models.scene.world_generate_request import WorldGenerateRequest
-from osbtk.models.scene.world_request import WorldRequest
+from osbtk.models.api.scene.world_add_camera_request import WorldAddCameraRequest
+from osbtk.models.api.scene.world_add_scene_request import WorldAddSceneRequest
+from osbtk.models.api.scene.world_add_timeline_request import WorldAddTimelineRequest
+from osbtk.models.api.scene.world_create_request import WorldCreateRequest
+from osbtk.models.api.scene.world_distance_request import WorldDistanceRequest
+from osbtk.models.api.scene.world_dof_result import WorldDofResult
+from osbtk.models.api.scene.world_generate_request import WorldGenerateRequest
+from osbtk.models.api.scene.world_request import WorldRequest
 from osbtk.models.scene.world_space import WorldSpace
-from osbtk.models.scene.world_space_result import WorldSpaceResult
-from osbtk.models.scene.world_time_request import WorldTimeRequest
+from osbtk.models.api.scene.world_space_result import WorldSpaceResult
+from osbtk.models.api.scene.world_time_request import WorldTimeRequest
 from osbtk.client.options import WorldAddCameraOptions, WorldAddSceneOptions, WorldAddTimelineOptions, WorldCreateOptions, WorldDistanceOptions, WorldGenerateOptions, WorldOptions, WorldTimeOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

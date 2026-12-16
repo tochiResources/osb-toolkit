@@ -4,7 +4,7 @@ import { Node2dAPI } from '../../../../api/scene/Node2dAPI';
 import { Object2d as Object2dBase } from './Object2d';
 import type { Node2d as Node2dModel } from '../../../../models/scene/Node2d';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { TimeRangeResult } from '../../../../models/timeline/TimeRangeResult';
+import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { Node2dCreateOptions, Node2dTimeRangeOptions } from '../../../options';
 import { isNode2dCreateOptions, isNode2dTimeRangeOptions } from '../../../options';
 

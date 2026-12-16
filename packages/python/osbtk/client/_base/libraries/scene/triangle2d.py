@@ -6,7 +6,7 @@ from osbtk.api.scene.triangle2d_api import Triangle2dAPI
 from osbtk.client._base.libraries.scene.sprite2d import Sprite2d as Sprite2dBase
 from osbtk.models.scene.node2d import Node2d
 from osbtk.models.core.osb_origin import OsbOrigin
-from osbtk.models.scene.triangle2d_create_request import Triangle2dCreateRequest
+from osbtk.models.api.scene.triangle2d_create_request import Triangle2dCreateRequest
 from osbtk.client.options import Triangle2dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

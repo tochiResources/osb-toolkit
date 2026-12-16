@@ -3,7 +3,7 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.orientation.orientation_api import OrientationAPI
-from osbtk.models.orientation.orientation_resolve_request import OrientationResolveRequest
+from osbtk.models.api.orientation.orientation_resolve_request import OrientationResolveRequest
 from osbtk.models.orientation.projection_context import ProjectionContext
 from osbtk.models.procedural.resolved_sprite_output import ResolvedSpriteOutput
 from osbtk.models.orientation.sprite_orientation import SpriteOrientation

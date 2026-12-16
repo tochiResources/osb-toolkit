@@ -2,11 +2,11 @@ import type { Configuration } from '../../../../runtime';
 import { BeatmapAPI } from '../../../../api/beatmap/BeatmapAPI';
 import type { Beatmap as BeatmapModel } from '../../../../models/beatmap/Beatmap';
 import type { ControlPoint } from '../../../../models/beatmap/ControlPoint';
-import type { ControlPointsResult } from '../../../../models/beatmap/ControlPointsResult';
-import type { HitObjectsResult } from '../../../../models/beatmap/HitObjectsResult';
-import type { OptionalControlPointResult } from '../../../../models/beatmap/OptionalControlPointResult';
-import type { TimingPointsResult } from '../../../../models/beatmap/TimingPointsResult';
-import type { TimingTicksResult } from '../../../../models/beatmap/TimingTicksResult';
+import type { ControlPointsResult } from '../../../../models/api/beatmap/ControlPointsResult';
+import type { HitObjectsResult } from '../../../../models/api/beatmap/HitObjectsResult';
+import type { OptionalControlPointResult } from '../../../../models/api/beatmap/OptionalControlPointResult';
+import type { TimingPointsResult } from '../../../../models/api/beatmap/TimingPointsResult';
+import type { TimingTicksResult } from '../../../../models/api/beatmap/TimingTicksResult';
 import type { BeatmapTimeOptions, BeatmapValueOptions, DifficultyRangeOptions, TimingTickOptions } from '../../../options';
 import { isBeatmapTimeOptions, isBeatmapValueOptions, isDifficultyRangeOptions, isTimingTickOptions } from '../../../options';
 

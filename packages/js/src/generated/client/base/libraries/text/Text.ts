@@ -2,7 +2,7 @@ import type { Configuration } from '../../../../runtime';
 import { TextAPI } from '../../../../api/text/TextAPI';
 import type { GlyphAtlas } from '../../../../models/text/GlyphAtlas';
 import type { Node3d } from '../../../../models/scene/Node3d';
-import type { TextLayoutResult } from '../../../../models/text/TextLayoutResult';
+import type { TextLayoutResult } from '../../../../models/api/text/TextLayoutResult';
 import type { TextOptions } from '../../../../models/text/TextOptions';
 import type { TextLayoutOptions } from '../../../options';
 import { isTextLayoutOptions } from '../../../options';

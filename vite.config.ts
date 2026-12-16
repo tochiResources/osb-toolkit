@@ -118,8 +118,8 @@ export default defineConfig({
                 ci: {
                     changelog: changelogWorkflow(),
                     release: releaseWorkflow(),
+                    sync: true,
                     ci: {
-                        pushBranches: ['dev', 'main'],
                         pullRequestBranches: [
                             'main',
                             'dev',
@@ -170,7 +170,6 @@ export default defineConfig({
                             workflow: true,
                         },
                     },
-                    sync: true,
                     custom: {
                         sdk: {
                             provider: 'github',

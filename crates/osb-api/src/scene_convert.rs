@@ -20,7 +20,9 @@ use crate::storyboard::{
     CommandValue, StoryboardCommand, StoryboardCommandKind, StoryboardLayer, StoryboardLoop,
     StoryboardSprite, StoryboardTrigger,
 };
-use crate::storyboarding2d::{Channel2d, Keyframe2d, Node2d, Node2dChild, Sprite2d, Transform2d};
+use crate::storyboarding2d::{
+    Channel2d, ChannelKeyframe, Node2d, Node2dChild, Sprite2d, Transform2d,
+};
 use crate::storyboarding3d::{
     Keyframe1, Keyframe2, Keyframe3, Keyframe4, Node3d, Node3dChild, Node3dKind,
 };
@@ -198,7 +200,7 @@ impl<'de> Deserialize<'de> for Node3dChild {
 /// A keyframe channel being assembled from a generic sprite's commands.
 #[derive(Debug, Clone, Default)]
 struct ChannelKeys {
-    keys: Vec<Keyframe2d>,
+    keys: Vec<ChannelKeyframe>,
 }
 
 impl ChannelKeys {
@@ -212,7 +214,7 @@ impl ChannelKeys {
 
     /// Records a command start key (a key at the same time is replaced).
     fn start(&mut self, time: f64, value: Vec<f64>, easing: Easing) {
-        let key = Keyframe2d {
+        let key = ChannelKeyframe {
             time,
             value,
             easing: (easing != Easing::None).then_some(easing),
@@ -238,7 +240,7 @@ impl ChannelKeys {
         {
             return;
         }
-        self.keys.push(Keyframe2d {
+        self.keys.push(ChannelKeyframe {
             time,
             value,
             easing: None,
@@ -386,7 +388,7 @@ struct ConvertedTransforms {
     extra_commands: Vec<StoryboardCommand>,
 }
 
-fn sample_scalar(keys: &[Keyframe2d], time: f64) -> f64 {
+fn sample_scalar(keys: &[ChannelKeyframe], time: f64) -> f64 {
     if keys.is_empty() {
         return 0.0;
     }
@@ -409,7 +411,7 @@ fn sample_scalar(keys: &[Keyframe2d], time: f64) -> f64 {
     previous.value.first().copied().unwrap_or(0.0)
 }
 
-fn merge_axes(x: Vec<Keyframe2d>, y: Vec<Keyframe2d>) -> Vec<Keyframe2d> {
+fn merge_axes(x: Vec<ChannelKeyframe>, y: Vec<ChannelKeyframe>) -> Vec<ChannelKeyframe> {
     let mut times: Vec<f64> = x.iter().chain(y.iter()).map(|key| key.time).collect();
     times.sort_by(f64::total_cmp);
     times.dedup_by(|a, b| (*a - *b).abs() <= 1e-9);
@@ -421,7 +423,7 @@ fn merge_axes(x: Vec<Keyframe2d>, y: Vec<Keyframe2d>) -> Vec<Keyframe2d> {
             let easing = xkey
                 .and_then(|key| key.easing)
                 .or_else(|| ykey.and_then(|key| key.easing));
-            Keyframe2d {
+            ChannelKeyframe {
                 time,
                 value: vec![sample_scalar(&x, time), sample_scalar(&y, time)],
                 easing,

@@ -4,11 +4,11 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.scene.object2d_api import Object2dAPI
 from osbtk.models.scene.node2d import Node2d
-from osbtk.models.scene.node2d_add_child_request import Node2dAddChildRequest
-from osbtk.models.scene.node2d_add_children_request import Node2dAddChildrenRequest
+from osbtk.models.api.scene.node2d_add_child_request import Node2dAddChildRequest
+from osbtk.models.api.scene.node2d_add_children_request import Node2dAddChildrenRequest
 from osbtk.models.scene.node2d_child import Node2dChild
 from osbtk.models.scene.object2d_state import Object2dState
-from osbtk.models.scene.object2d_state_request import Object2dStateRequest
+from osbtk.models.api.scene.object2d_state_request import Object2dStateRequest
 from osbtk.client.options import Node2dAddChildOptions, Node2dAddChildrenOptions, Object2dStateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

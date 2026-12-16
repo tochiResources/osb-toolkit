@@ -195,7 +195,7 @@ struct BeatmapModel {
 };
 
 /// A keyframe with a scalar, vector or color value.
-struct Keyframe2d {
+struct ChannelKeyframe {
     /// The easing applied from this keyframe to the next.
     std::optional<std::string> easing;
     /// The keyframe time in milliseconds.
@@ -207,7 +207,7 @@ struct Keyframe2d {
 /// A keyframed channel.
 struct Channel2d {
     /// The keyframes, ordered by time.
-    std::vector<Keyframe2d> keys = {};
+    std::vector<ChannelKeyframe> keys = {};
 };
 
 /// A line/capsule leaf inside a 2D scene.

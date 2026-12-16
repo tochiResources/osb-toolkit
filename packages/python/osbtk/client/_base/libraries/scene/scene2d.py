@@ -3,24 +3,24 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.scene.scene2d_api import Scene2dAPI
-from osbtk.models.scene.line2d_create_request import Line2dCreateRequest
-from osbtk.models.scene.mesh2d_create_request import Mesh2dCreateRequest
+from osbtk.models.api.scene.line2d_create_request import Line2dCreateRequest
+from osbtk.models.api.scene.mesh2d_create_request import Mesh2dCreateRequest
 from osbtk.models.scene.node2d import Node2d
 from osbtk.models.scene.node2d_child import Node2dChild
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.scene.scene2d import Scene2d
-from osbtk.models.scene.scene2d_add_child_request import Scene2dAddChildRequest
-from osbtk.models.scene.scene2d_add_children_request import Scene2dAddChildrenRequest
-from osbtk.models.scene.scene2d_add_timeline_request import Scene2dAddTimelineRequest
-from osbtk.models.scene.scene2d_create_node_request import Scene2dCreateNodeRequest
-from osbtk.models.scene.scene2d_generate_request import Scene2dGenerateRequest
-from osbtk.models.scene.scene2d_time_range_request import Scene2dTimeRangeRequest
-from osbtk.models.scene.scene2d_time_range_result import Scene2dTimeRangeResult
-from osbtk.models.scene.sprite2d_create_request import Sprite2dCreateRequest
+from osbtk.models.api.scene.scene2d_add_child_request import Scene2dAddChildRequest
+from osbtk.models.api.scene.scene2d_add_children_request import Scene2dAddChildrenRequest
+from osbtk.models.api.scene.scene2d_add_timeline_request import Scene2dAddTimelineRequest
+from osbtk.models.api.scene.scene2d_create_node_request import Scene2dCreateNodeRequest
+from osbtk.models.api.scene.scene2d_generate_request import Scene2dGenerateRequest
+from osbtk.models.api.scene.scene2d_time_range_request import Scene2dTimeRangeRequest
+from osbtk.models.api.scene.scene2d_time_range_result import Scene2dTimeRangeResult
+from osbtk.models.api.scene.sprite2d_create_request import Sprite2dCreateRequest
 from osbtk.models.storyboard.storyboard import Storyboard
 from osbtk.models.timeline.timeline_context import TimelineContext
-from osbtk.models.scene.triangle2d_create_request import Triangle2dCreateRequest
+from osbtk.models.api.scene.triangle2d_create_request import Triangle2dCreateRequest
 from osbtk.client.options import Line2dCreateOptions, Mesh2dCreateOptions, Scene2dAddChildOptions, Scene2dAddChildrenOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, Sprite2dCreateOptions, Triangle2dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

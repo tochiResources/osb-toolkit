@@ -1,10 +1,10 @@
 import type { Configuration } from '../../../../runtime';
 import { ParsingAPI } from '../../../../api/parsing/ParsingAPI';
 import type { Beatmap } from '../../../../models/beatmap/Beatmap';
-import type { ExportOsuResult } from '../../../../models/parsing/ExportOsuResult';
+import type { ExportOsuResult } from '../../../../models/api/parsing/ExportOsuResult';
 import type { OszManifest } from '../../../../models/beatmap/OszManifest';
-import type { ParseOsbResult } from '../../../../models/parsing/ParseOsbResult';
-import type { PointListResult } from '../../../../models/curve/PointListResult';
+import type { ParseOsbResult } from '../../../../models/api/parsing/ParseOsbResult';
+import type { PointListResult } from '../../../../models/api/curve/PointListResult';
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { ExportOsuOptions, OszExportOptions, OszImportOptions, PathOptions, SimplifyOptions, TextRequestOptions } from '../../../options';
 import { isExportOsuOptions, isOszExportOptions, isOszImportOptions, isPathOptions, isSimplifyOptions, isTextRequestOptions } from '../../../options';

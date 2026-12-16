@@ -64,6 +64,16 @@ Build the native library first (`cargo build -p osb-native --release` or
 | [`scene3d.go`](./libraries/scene3d.go)         | `go run ./libraries/scene3d.go`     | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.               |
 | [`io.go`](./libraries/io.go)                   | `go run ./libraries/io.go`          | Filesystem IO operations via the Go standard library (the SDK has no generated IO client). |
 
+## Operations
+
+[`operations/all_operations.go`](./operations/all_operations.go) is a
+compile-checked operation coverage manifest listing **every** osbClient
+operation with its tag, client expression, method name and call shape:
+
+```bash
+go run ./operations/all_operations.go
+```
+
 ## Running
 
 From `examples/go`:

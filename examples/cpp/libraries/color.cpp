@@ -7,8 +7,8 @@ int main() {
         osbtk::osb_client::Client client(lib);
         const auto base = examples::rgb();
         const osbtk::osb_client::Channel2d channel = {
-            {osbtk::osb_client::Keyframe2d{std::nullopt, 0.0, {1.0, 0.0, 0.0, 1.0}},
-             osbtk::osb_client::Keyframe2d{std::nullopt, 100.0, {0.0, 0.0, 1.0, 1.0}}}};
+            {osbtk::osb_client::ChannelKeyframe{std::nullopt, 0.0, {1.0, 0.0, 0.0, 1.0}},
+             osbtk::osb_client::ChannelKeyframe{std::nullopt, 100.0, {0.0, 0.0, 1.0, 1.0}}}};
         const std::vector<osbtk::osb_client::ColorStop> stops = {
             {osbtk::sdk::Color4{0.0, 0.0, 0.0, 1.0}, 0.0},
             {osbtk::sdk::Color4{1.0, 1.0, 1.0, 1.0}, 1.0},

@@ -1,7 +1,7 @@
 import type { Configuration } from '../../../../runtime';
 import { TimelineAPI } from '../../../../api/timeline/TimelineAPI';
 import type { Channel2d } from '../../../../models/keyframe/Channel2d';
-import type { TimeRangeResult } from '../../../../models/timeline/TimeRangeResult';
+import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { TimelineClipItem } from '../../../../models/timeline/TimelineClipItem';
 import type { TimelineTree } from '../../../../models/timeline/TimelineTree';
 import type { HelperOptions, TimelineAddOptions, TimelineAllClipsOptions, TimelineChildCountOptions, TimelineClipCountOptions, TimelineDurationOptions, TimelineFlushOptions, TimelineGroupOptions, TimelineMergeOptions, TimelineRepeatOptions, TimelineReverseOptions, TimelineScaleOptions, TimelineShiftOptions, TimelineSliceOptions, TimelineStaggerOptions, TimelineTimeRangeOptions } from '../../../options';

@@ -4,13 +4,13 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.scene.camera3d_api import Camera3dAPI
 from osbtk.models.scene.camera3d import Camera3d
-from osbtk.models.scene.camera3d_create_request import Camera3dCreateRequest
+from osbtk.models.api.scene.camera3d_create_request import Camera3dCreateRequest
 from osbtk.models.scene.camera3d_kind import Camera3dKind
-from osbtk.models.scene.camera3d_linearize_z_request import Camera3dLinearizeZRequest
-from osbtk.models.scene.camera3d_opacity_at_request import Camera3dOpacityAtRequest
+from osbtk.models.api.scene.camera3d_linearize_z_request import Camera3dLinearizeZRequest
+from osbtk.models.api.scene.camera3d_opacity_at_request import Camera3dOpacityAtRequest
 from osbtk.models.scene.camera3d_state import Camera3dState
-from osbtk.models.scene.camera3d_state_request import Camera3dStateRequest
-from osbtk.models.scene.camera3d_to_screen_space_request import Camera3dToScreenSpaceRequest
+from osbtk.models.api.scene.camera3d_state_request import Camera3dStateRequest
+from osbtk.models.api.scene.camera3d_to_screen_space_request import Camera3dToScreenSpaceRequest
 from osbtk.models.core.matrix4 import Matrix4
 from osbtk.models.core.vector3 import Vector3
 from osbtk.models.core.vector4 import Vector4

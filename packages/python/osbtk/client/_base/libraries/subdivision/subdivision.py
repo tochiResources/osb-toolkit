@@ -5,8 +5,8 @@ from abc import ABC, abstractmethod
 from osbtk.api.subdivision.subdivision_api import SubdivisionAPI
 from osbtk.models.orientation.projection_context import ProjectionContext
 from osbtk.models.orientation.sprite_projection import SpriteProjection
-from osbtk.models.subdivision.subdivision_request import SubdivisionRequest
-from osbtk.models.subdivision.subdivision_result import SubdivisionResult
+from osbtk.models.api.subdivision.subdivision_request import SubdivisionRequest
+from osbtk.models.api.subdivision.subdivision_result import SubdivisionResult
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client.options import SubdivisionOptions, to_kwargs
 from typing import Any, Dict, List, Optional

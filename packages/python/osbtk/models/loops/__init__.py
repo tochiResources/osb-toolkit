@@ -1,7 +1,16 @@
 # coding: utf-8
 
 # flake8: noqa
-from osbtk.models.loops.loop_detect_request import LoopDetectRequest
-from osbtk.models.loops.loop_detect_result import LoopDetectResult
-from osbtk.models.loops.loop_detection_output import LoopDetectionOutput
-from osbtk.models.loops.loop_sample import LoopSample
+from importlib import import_module
+
+_EXPORTS = {
+    "LoopDetectionOutput": "loop_detection_output",
+    "LoopSample": "loop_sample",
+}
+
+
+def __getattr__(name: str):
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(f".{module}", __name__), name)

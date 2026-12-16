@@ -654,7 +654,7 @@ dependencies = [
 
 [[package]]
 name = "osb-api"
-version = "0.1.0"
+version = "0.11.0"
 dependencies = [
  "osb-image",
  "osb-media",
@@ -666,7 +666,7 @@ dependencies = [
 
 [[package]]
 name = "osb-core"
-version = "0.1.0"
+version = "0.11.0"
 dependencies = [
  "i_overlay",
  "js-sys",
@@ -678,7 +678,7 @@ dependencies = [
 
 [[package]]
 name = "osb-image"
-version = "0.1.0"
+version = "0.11.0"
 dependencies = [
  "image",
  "osb-core",
@@ -688,7 +688,7 @@ dependencies = [
 
 [[package]]
 name = "osb-image-gen"
-version = "0.1.0"
+version = "0.11.0"
 dependencies = [
  "font8x8",
  "image",
@@ -698,7 +698,7 @@ dependencies = [
 
 [[package]]
 name = "osb-media"
-version = "0.1.0"
+version = "0.11.0"
 dependencies = [
  "osb-core",
  "osb-runtime",
@@ -709,7 +709,7 @@ dependencies = [
 
 [[package]]
 name = "osb-native"
-version = "0.1.0"
+version = "0.11.0"
 dependencies = [
  "osb-api",
  "osb-core",
@@ -723,7 +723,7 @@ dependencies = [
 
 [[package]]
 name = "osb-runtime"
-version = "0.1.0"
+version = "0.11.0"
 dependencies = [
  "image",
  "osb-core",
@@ -738,7 +738,7 @@ dependencies = [
 
 [[package]]
 name = "osb-sdk"
-version = "0.1.0"
+version = "0.11.0"
 dependencies = [
  "osb-core",
  "osb-native",

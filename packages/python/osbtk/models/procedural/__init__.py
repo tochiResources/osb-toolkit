@@ -1,9 +1,18 @@
 # coding: utf-8
 
 # flake8: noqa
-from osbtk.models.procedural.auto_flip_settings import AutoFlipSettings
-from osbtk.models.procedural.generated_sprite_output import GeneratedSpriteOutput
-from osbtk.models.procedural.resolved_sprite_output import ResolvedSpriteOutput
-from osbtk.models.procedural.sprite_generate_request import SpriteGenerateRequest
-from osbtk.models.procedural.sprite_manifest_result import SpriteManifestResult
-from osbtk.models.procedural.sub_sprite_output import SubSpriteOutput
+from importlib import import_module
+
+_EXPORTS = {
+    "AutoFlipSettings": "auto_flip_settings",
+    "GeneratedSpriteOutput": "generated_sprite_output",
+    "ResolvedSpriteOutput": "resolved_sprite_output",
+    "SubSpriteOutput": "sub_sprite_output",
+}
+
+
+def __getattr__(name: str):
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(f".{module}", __name__), name)

@@ -5,8 +5,8 @@ from abc import ABC, abstractmethod
 from osbtk.api.image.image_api import ImageAPI
 from osbtk.models.image.image_info import ImageInfo
 from osbtk.models.image.image_options import ImageOptions
-from osbtk.models.image.image_process_request import ImageProcessRequest
-from osbtk.models.curve.path_request import PathRequest
+from osbtk.models.api.image.image_process_request import ImageProcessRequest
+from osbtk.models.api.curve.path_request import PathRequest
 from osbtk.client.options import ImageProcessOptions, PathOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

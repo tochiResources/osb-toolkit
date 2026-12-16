@@ -1,4 +1,4 @@
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
@@ -43,7 +43,7 @@ describe('generated SDK package and category layout', () => {
 
   it('publishes js and wasm with READMEs, catalogued toolchain and no private flags', () => {
     const catalog = readFileSync(join(root, '.yarnrc.yml'), 'utf8');
-    expect(catalog).toContain('"@deltabox/toolchain": ^3.1.7');
+    expect(catalog).toContain('"@deltabox/toolchain": ^3.1.9');
 
     const rootPackage = JSON.parse(readFileSync(join(root, 'package.json'), 'utf8')) as {
       devDependencies: Record<string, string>;
@@ -85,16 +85,37 @@ describe('generated SDK package and category layout', () => {
       expect(existsSync(pyModelFile(name)), `Python ${name}`).toBe(true);
       expect(existsSync(rustModelFile(name)), `Rust ${name}`).toBe(true);
       expect(tsModelFile(name)).toContain(join('models', category));
-      expect(csModelFile(name)).toContain(join('Model', category[0]!.toUpperCase() + category.slice(1)));
+      expect(csModelFile(name)).toContain(
+        join('Generated', 'Model', category[0]!.toUpperCase() + category.slice(1))
+      );
       expect(pyModelFile(name)).toContain(join('models', category));
       expect(rustModelFile(name)).toContain(join('models', category));
     }
+
+    for (const [name, category] of [
+      ['WorldCreateRequest', 'scene'],
+      ['AudioDurationResult', 'audio'],
+    ] as const) {
+      expect(existsSync(tsModelFile(name)), `TS ${name}`).toBe(true);
+      expect(existsSync(csModelFile(name)), `C# ${name}`).toBe(true);
+      expect(existsSync(pyModelFile(name)), `Python ${name}`).toBe(true);
+      expect(existsSync(rustModelFile(name)), `Rust ${name}`).toBe(true);
+      expect(tsModelFile(name)).toContain(join('models', 'api', category));
+      expect(csModelFile(name)).toContain(
+        join('Generated', 'Model', 'Api', category[0]!.toUpperCase() + category.slice(1))
+      );
+      expect(pyModelFile(name)).toContain(join('models', 'api', category));
+      expect(rustModelFile(name)).toContain(join('models', 'api', category));
+    }
+    const csharpSourceDirs = readdirSync(join(bindings, 'csharp/tochiRes.osbTK/src'));
+    expect(csharpSourceDirs).toContain('Generated');
+    expect(csharpSourceDirs).not.toContain('generated');
 
     expect(
       readFileSync(join(bindings, 'js/src/generated/api/scene/Node2dAPI.ts'), 'utf8')
     ).toContain('export class Node2dAPI');
     const csharpApi = readFileSync(
-      join(bindings, 'csharp/tochiRes.osbTK/src/generated/Api/Scene/Node2dAPI.cs'),
+      join(bindings, 'csharp/tochiRes.osbTK/src/Generated/Api/Scene/Node2dAPI.cs'),
       'utf8'
     );
     expect(csharpApi).toMatch(/namespace tochiRes\.osbTK\.Api\b/);

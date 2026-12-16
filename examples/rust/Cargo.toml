@@ -137,3 +137,7 @@ path = "libraries/scene3d.rs"
 [[example]]
 name = "io"
 path = "libraries/io.rs"
+
+[[example]]
+name = "all_operations"
+path = "operations/all_operations.rs"

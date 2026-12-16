@@ -4,22 +4,22 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.easing.easing_api import EasingAPI
 from osbtk.models.easing.easing import Easing
-from osbtk.models.easing.easing_amplify_bezier_request import EasingAmplifyBezierRequest
-from osbtk.models.easing.easing_amplify_easing_request import EasingAmplifyEasingRequest
-from osbtk.models.easing.easing_bezier_value_request import EasingBezierValueRequest
-from osbtk.models.easing.easing_blend_easing_request import EasingBlendEasingRequest
-from osbtk.models.easing.easing_compose_easing_request import EasingComposeEasingRequest
-from osbtk.models.easing.easing_mirror_easing_request import EasingMirrorEasingRequest
-from osbtk.models.easing.easing_ping_pong_easing_request import EasingPingPongEasingRequest
-from osbtk.models.easing.easing_remap_easing_request import EasingRemapEasingRequest
-from osbtk.models.easing.easing_repeat_easing_request import EasingRepeatEasingRequest
-from osbtk.models.easing.easing_reverse_easing_request import EasingReverseEasingRequest
-from osbtk.models.easing.easing_sample_bezier_request import EasingSampleBezierRequest
-from osbtk.models.easing.easing_sample_easing_request import EasingSampleEasingRequest
+from osbtk.models.api.easing.easing_amplify_bezier_request import EasingAmplifyBezierRequest
+from osbtk.models.api.easing.easing_amplify_easing_request import EasingAmplifyEasingRequest
+from osbtk.models.api.easing.easing_bezier_value_request import EasingBezierValueRequest
+from osbtk.models.api.easing.easing_blend_easing_request import EasingBlendEasingRequest
+from osbtk.models.api.easing.easing_compose_easing_request import EasingComposeEasingRequest
+from osbtk.models.api.easing.easing_mirror_easing_request import EasingMirrorEasingRequest
+from osbtk.models.api.easing.easing_ping_pong_easing_request import EasingPingPongEasingRequest
+from osbtk.models.api.easing.easing_remap_easing_request import EasingRemapEasingRequest
+from osbtk.models.api.easing.easing_repeat_easing_request import EasingRepeatEasingRequest
+from osbtk.models.api.easing.easing_reverse_easing_request import EasingReverseEasingRequest
+from osbtk.models.api.easing.easing_sample_bezier_request import EasingSampleBezierRequest
+from osbtk.models.api.easing.easing_sample_easing_request import EasingSampleEasingRequest
 from osbtk.models.easing.easing_segment import EasingSegment
-from osbtk.models.easing.easing_stagger_easing_request import EasingStaggerEasingRequest
-from osbtk.models.easing.easing_stretch_easing_request import EasingStretchEasingRequest
-from osbtk.models.core.helper_request import HelperRequest
+from osbtk.models.api.easing.easing_stagger_easing_request import EasingStaggerEasingRequest
+from osbtk.models.api.easing.easing_stretch_easing_request import EasingStretchEasingRequest
+from osbtk.models.api.core.helper_request import HelperRequest
 from osbtk.client.options import EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, HelperOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

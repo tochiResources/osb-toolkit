@@ -1,35 +1,27 @@
 # coding: utf-8
 
 # flake8: noqa
-from osbtk.models.command.command_align_commands_request import CommandAlignCommandsRequest
-from osbtk.models.command.command_apply_bezier_request import CommandApplyBezierRequest
-from osbtk.models.command.command_apply_easing_request import CommandApplyEasingRequest
-from osbtk.models.command.command_duplicate_commands_request import CommandDuplicateCommandsRequest
-from osbtk.models.command.command_filter_commands_request import CommandFilterCommandsRequest
-from osbtk.models.command.command_flatten_commands_request import CommandFlattenCommandsRequest
-from osbtk.models.command.command_kind import CommandKind
-from osbtk.models.command.command_kind_stats import CommandKindStats
-from osbtk.models.command.command_list_result import CommandListResult
-from osbtk.models.command.command_map_commands_request import CommandMapCommandsRequest
-from osbtk.models.command.command_merge_commands_request import CommandMergeCommandsRequest
-from osbtk.models.command.command_quantize_commands_request import CommandQuantizeCommandsRequest
-from osbtk.models.command.command_randomize_commands_request import CommandRandomizeCommandsRequest
-from osbtk.models.command.command_remove_commands_request import CommandRemoveCommandsRequest
-from osbtk.models.command.command_request import CommandRequest
-from osbtk.models.command.command_reverse_commands_request import CommandReverseCommandsRequest
-from osbtk.models.command.command_scale_commands_request import CommandScaleCommandsRequest
-from osbtk.models.command.command_select_commands_request import CommandSelectCommandsRequest
-from osbtk.models.command.command_set_easing_request import CommandSetEasingRequest
-from osbtk.models.command.command_shift_commands_request import CommandShiftCommandsRequest
-from osbtk.models.command.command_split_commands_request import CommandSplitCommandsRequest
-from osbtk.models.command.command_value import CommandValue
-from osbtk.models.command.command_value_one_of import CommandValueOneOf
-from osbtk.models.command.command_value_one_of1 import CommandValueOneOf1
-from osbtk.models.command.command_value_one_of2 import CommandValueOneOf2
-from osbtk.models.command.parameter_type import ParameterType
-from osbtk.models.command.parameter_value import ParameterValue
-from osbtk.models.command.parameter_value_one_of import ParameterValueOneOf
-from osbtk.models.command.parameter_value_one_of1 import ParameterValueOneOf1
-from osbtk.models.command.parameter_value_one_of2 import ParameterValueOneOf2
-from osbtk.models.command.storyboard_command import StoryboardCommand
-from osbtk.models.command.storyboard_command_kind import StoryboardCommandKind
+from importlib import import_module
+
+_EXPORTS = {
+    "CommandKind": "command_kind",
+    "CommandKindStats": "command_kind_stats",
+    "CommandValue": "command_value",
+    "CommandValueOneOf": "command_value_one_of",
+    "CommandValueOneOf1": "command_value_one_of1",
+    "CommandValueOneOf2": "command_value_one_of2",
+    "ParameterType": "parameter_type",
+    "ParameterValue": "parameter_value",
+    "ParameterValueOneOf": "parameter_value_one_of",
+    "ParameterValueOneOf1": "parameter_value_one_of1",
+    "ParameterValueOneOf2": "parameter_value_one_of2",
+    "StoryboardCommand": "storyboard_command",
+    "StoryboardCommandKind": "storyboard_command_kind",
+}
+
+
+def __getattr__(name: str):
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(f".{module}", __name__), name)

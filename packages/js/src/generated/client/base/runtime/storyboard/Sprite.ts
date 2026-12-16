@@ -9,11 +9,11 @@ import type { ExportSettings } from '../../../../models/optimize/ExportSettings'
 import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { ParameterType } from '../../../../models/command/ParameterType';
 import type { SpriteCommandStats } from '../../../../models/storyboard/SpriteCommandStats';
-import type { SpriteCommandsResult } from '../../../../models/storyboard/SpriteCommandsResult';
+import type { SpriteCommandsResult } from '../../../../models/api/storyboard/SpriteCommandsResult';
 import type { SpriteInfo } from '../../../../models/storyboard/SpriteInfo';
 import type { SpriteState } from '../../../../models/storyboard/SpriteState';
 import type { StoryboardCommandKind } from '../../../../models/command/StoryboardCommandKind';
-import type { TimeRangeResult } from '../../../../models/timeline/TimeRangeResult';
+import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { CommandOptions, SpriteBoundsOptions, SpriteClearCommandsOptions, SpriteClearOptions, SpriteExcludeOptions, SpriteInitialStateOptions, SpriteNameOptions, SpriteTimeOptions, SpriteWriteOsbOptions, StartLoopGroupOptions, StartTriggerGroupOptions } from '../../../options';
 import { isCommandOptions, isSpriteBoundsOptions, isSpriteClearCommandsOptions, isSpriteClearOptions, isSpriteExcludeOptions, isSpriteInitialStateOptions, isSpriteNameOptions, isSpriteTimeOptions, isSpriteWriteOsbOptions, isStartLoopGroupOptions, isStartTriggerGroupOptions } from '../../../options';

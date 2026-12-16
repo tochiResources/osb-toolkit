@@ -1,9 +1,9 @@
 import type { Configuration } from '../../../../runtime';
 import { IOAPI } from '../../../../api/io/IOAPI';
-import type { IoListResult } from '../../../../models/io/IoListResult';
-import type { IoReadResult } from '../../../../models/io/IoReadResult';
-import type { IoWriteResult } from '../../../../models/io/IoWriteResult';
-import type { IoWriteTextResult } from '../../../../models/io/IoWriteTextResult';
+import type { IoListResult } from '../../../../models/api/io/IoListResult';
+import type { IoReadResult } from '../../../../models/api/io/IoReadResult';
+import type { IoWriteResult } from '../../../../models/api/io/IoWriteResult';
+import type { IoWriteTextResult } from '../../../../models/api/io/IoWriteTextResult';
 import type { IoTransferOptions, IoWriteOptions, IoWriteTextOptions, PathOptions } from '../../../options';
 import { isIoTransferOptions, isIoWriteOptions, isIoWriteTextOptions, isPathOptions } from '../../../options';
 

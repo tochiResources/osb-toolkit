@@ -16,7 +16,7 @@ export const specPath = join(root, 'packages', 'openapi', 'osbtk.openapi.json');
 
 /** Every generated SDK target. */
 export const targets = {
-  csharp: join(root, 'packages', 'csharp', 'tochiRes.osbTK', 'src', 'generated'),
+  csharp: join(root, 'packages', 'csharp', 'tochiRes.osbTK', 'src', 'Generated'),
   typescript: join(root, 'packages', 'js', 'src', 'generated'),
   python: join(root, 'packages', 'python', 'osbtk'),
   go: join(root, 'packages', 'go', 'osb'),

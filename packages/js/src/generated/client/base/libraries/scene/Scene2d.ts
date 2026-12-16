@@ -6,7 +6,7 @@ import type { Node2dChild } from '../../../../models/scene/Node2dChild';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { OsbOrigin } from '../../../../models/core/OsbOrigin';
 import type { Scene2d as Scene2dModel } from '../../../../models/scene/Scene2d';
-import type { Scene2dTimeRangeResult } from '../../../../models/scene/Scene2dTimeRangeResult';
+import type { Scene2dTimeRangeResult } from '../../../../models/api/scene/Scene2dTimeRangeResult';
 import type { Storyboard } from '../../../../models/storyboard/Storyboard';
 import type { TimelineContext } from '../../../../models/timeline/TimelineContext';
 import type { Line2dCreateOptions, Mesh2dCreateOptions, Scene2dAddChildOptions, Scene2dAddChildrenOptions, Scene2dAddTimelineOptions, Scene2dCreateNodeOptions, Scene2dGenerateOptions, Scene2dTimeRangeOptions, Sprite2dCreateOptions, Triangle2dCreateOptions } from '../../../options';

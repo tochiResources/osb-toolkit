@@ -7,8 +7,8 @@ int main() {
         osbtk::osb_client::Client client(lib);
 
         const osbtk::osb_client::Channel2d channel = {
-            {osbtk::osb_client::Keyframe2d{std::nullopt, 0.0, {0.0, 0.0}},
-             osbtk::osb_client::Keyframe2d{std::nullopt, 1000.0, {100.0, 50.0}}}};
+            {osbtk::osb_client::ChannelKeyframe{std::nullopt, 0.0, {0.0, 0.0}},
+             osbtk::osb_client::ChannelKeyframe{std::nullopt, 1000.0, {100.0, 50.0}}}};
 
         osbtk::osb_client::KeyframeAlignKeyframesOptions align;
         align.channel = channel;

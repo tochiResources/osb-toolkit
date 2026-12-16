@@ -9,7 +9,7 @@ import {
 } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { modelCategory, pascalName, relativeSpecifier, tagCategory } from '../layout';
+import { modelSegments, pascalName, relativeSpecifier, tagCategory } from '../layout';
 
 function moveToCategory(root: string, relative: string, target: string): void {
   const from = join(root, relative);
@@ -25,7 +25,7 @@ export function restructureTypeScriptGenerated(root: string): void {
     .filter(file => file.endsWith('.ts') && file !== 'index.ts')
     .map(file => file.slice(0, -'.ts'.length));
   const modelPaths = new Map(
-    modelNames.map(name => [name, ['models', modelCategory(name), name] as string[]])
+    modelNames.map(name => [name, [...modelSegments(name), name] as string[]])
   );
 
   const apiDir = join(root, 'api');
@@ -59,9 +59,9 @@ export function restructureTypeScriptGenerated(root: string): void {
 
   for (const name of modelNames) {
     const source = join(modelsDir, `${name}.ts`);
-    const category = modelCategory(name);
-    const text = rewrite(readFileSync(source, 'utf8'), ['models', category]);
-    const destination = join(modelsDir, category, `${name}.ts`);
+    const segments = modelSegments(name);
+    const text = rewrite(readFileSync(source, 'utf8'), segments);
+    const destination = join(modelsDir, ...segments.slice(1), `${name}.ts`);
     mkdirSync(dirname(destination), { recursive: true });
     writeFileSync(destination, text, 'utf8');
     rmSync(source, { force: true });
@@ -71,7 +71,10 @@ export function restructureTypeScriptGenerated(root: string): void {
     `${modelNames
       .slice()
       .sort()
-      .map(name => `export * from './${modelCategory(name)}/${name}';`)
+      .map(name => {
+        const segments = modelSegments(name);
+        return `export * from './${segments.slice(1).join('/')}/${name}';`;
+      })
       .join('\n')}\n`,
     'utf8'
   );
@@ -119,7 +122,7 @@ export function restructurePythonGenerated(root: string): void {
   const modelFiles = readdirSync(modelsDir).filter(
     file => file.endsWith('.py') && file !== '__init__.py'
   );
-  const modelCategoryByModule = new Map<string, string>();
+  const modelSegmentsByModule = new Map<string, string[]>();
   for (const file of modelFiles) {
     const module = file.slice(0, -'.py'.length);
     let className = modelExports.get(module)?.split(',')[0]?.split(' as ')[0]?.trim();
@@ -128,7 +131,7 @@ export function restructurePythonGenerated(root: string): void {
       className = /^class (\w+)\(BaseModel\):/m.exec(source)?.[1];
     }
     if (!className) throw new Error(`openapi: cannot classify Python model module ${module}`);
-    modelCategoryByModule.set(module, modelCategory(className));
+    modelSegmentsByModule.set(module, modelSegments(className).slice(1));
   }
 
   const apiExports = parseInit(apiDir, 'osbtk.api');
@@ -148,20 +151,30 @@ export function restructurePythonGenerated(root: string): void {
     text.replace(
       new RegExp(`from osbtk\\.${packageName}\\.(\\w+) import`, 'g'),
       (match, module: string) => {
-        const category =
+        const segments =
           packageName === 'models'
-            ? modelCategoryByModule.get(module)
-            : apiCategoryByModule.get(module);
-        return category ? `from osbtk.${packageName}.${category}.${module} import` : match;
+            ? modelSegmentsByModule.get(module)
+            : apiCategoryByModule.has(module)
+              ? [apiCategoryByModule.get(module)!]
+              : undefined;
+        return segments
+          ? `from osbtk.${packageName}.${segments.join('.')}.${module} import`
+          : match;
       }
     );
 
+  const modelEntriesBySegments = new Map<string, { module: string; export: string }[]>();
   for (const file of modelFiles) {
     const module = file.slice(0, -'.py'.length);
-    const category = modelCategoryByModule.get(module)!;
+    const segments = modelSegmentsByModule.get(module)!;
+    const key = segments.join('/');
+    const entries = modelEntriesBySegments.get(key) ?? [];
+    entries.push({ module, export: modelExports.get(module) ?? '' });
+    modelEntriesBySegments.set(key, entries);
+
     const source = join(modelsDir, file);
     const text = rewrite(readFileSync(source, 'utf8'), 'models');
-    const destination = join(modelsDir, category, file);
+    const destination = join(modelsDir, ...segments, file);
     mkdirSync(dirname(destination), { recursive: true });
     writeFileSync(destination, text, 'utf8');
     rmSync(source, { force: true });
@@ -169,28 +182,67 @@ export function restructurePythonGenerated(root: string): void {
   writeFileSync(
     join(modelsDir, '__init__.py'),
     `# coding: utf-8\n\n# flake8: noqa\n# import models into model package\n` +
-      `${modelFiles
-        .slice()
-        .sort((a, b) => a.localeCompare(b))
-        .map(file => {
-          const module = file.slice(0, -'.py'.length);
-          const category = modelCategoryByModule.get(module)!;
-          return `from osbtk.models.${category}.${module} import ${modelExports.get(module) ?? ''}`;
-        })
+      `${[...modelEntriesBySegments.entries()]
+        .sort(([a], [b]) => a.localeCompare(b))
+        .flatMap(([key, entries]) =>
+          entries
+            .sort((a, b) => a.module.localeCompare(b.module))
+            .map(
+              entry =>
+                `from osbtk.models.${key.replaceAll('/', '.')}.${entry.module} import ${entry.export}`
+            )
+        )
         .join('\n')}\n`,
     'utf8'
   );
-  for (const category of new Set(modelCategoryByModule.values())) {
-    const lines = modelFiles
-      .filter(file => modelCategoryByModule.get(file.slice(0, -'.py'.length)) === category)
-      .sort()
-      .map(file => {
-        const module = file.slice(0, -'.py'.length);
-        return `from osbtk.models.${category}.${module} import ${modelExports.get(module) ?? ''}`;
-      });
+  const lazyInit = (exports: { name: string; module: string }[], header: string): string => {
+    const entries = exports
+      .slice()
+      .sort((a, b) => a.name.localeCompare(b.name))
+      .map(entry => `    ${JSON.stringify(entry.name)}: ${JSON.stringify(entry.module)},`);
+    return `${header}
+from importlib import import_module
+
+_EXPORTS = {
+${entries.join('\n')}
+}
+
+
+def __getattr__(name: str):
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(f".{module}", __name__), name)
+`;
+  };
+  for (const [key, entries] of [...modelEntriesBySegments.entries()].sort(([a], [b]) =>
+    a.localeCompare(b)
+  )) {
+    const segments = key.split('/');
+    const exportNames = entries.map(entry => ({
+      name: entry.export.split(' as ').pop()!.trim(),
+      module: entry.module,
+    }));
     writeFileSync(
-      join(modelsDir, category, '__init__.py'),
-      `# coding: utf-8\n\n# flake8: noqa\n${lines.join('\n')}\n`,
+      join(modelsDir, ...segments, '__init__.py'),
+      lazyInit(exportNames, '# coding: utf-8\n\n# flake8: noqa'),
+      'utf8'
+    );
+  }
+  const apiSegmentEntries = [...modelEntriesBySegments.entries()].filter(([key]) =>
+    key.startsWith('api/')
+  );
+  if (apiSegmentEntries.length > 0) {
+    const apiExports = apiSegmentEntries.flatMap(([key, entries]) => {
+      const category = key.split('/')[1]!;
+      return entries.map(entry => ({
+        name: entry.export.split(' as ').pop()!.trim(),
+        module: `${category}.${entry.module}`,
+      }));
+    });
+    writeFileSync(
+      join(modelsDir, 'api', '__init__.py'),
+      lazyInit(apiExports, '# coding: utf-8\n\n# flake8: noqa'),
       'utf8'
     );
   }
@@ -251,8 +303,15 @@ export function restructureCSharpGenerated(root: string): void {
       moveToCategory(root, join(directory, file), join(directory, category, file));
     }
   };
-  move('Model', modelCategory);
   move('Api', name => tagCategory(name.slice(0, -'API'.length)));
+  const modelDir = join(root, 'Model');
+  if (!existsSync(modelDir)) return;
+  for (const file of readdirSync(modelDir).filter(file => file.endsWith('.cs'))) {
+    const name = file.slice(0, -'.cs'.length);
+    if (supporting.has(name)) continue;
+    const segments = modelSegments(name).slice(1).map(pascalName);
+    moveToCategory(root, join('Model', file), join('Model', ...segments, file));
+  }
 }
 
 /** Moves Rust model files into category folders and rebuilds module re-exports. */
@@ -263,32 +322,52 @@ export function restructureRustGenerated(modelsDir: string): void {
     const match = /^pub use self::(\w+)::(\w+);$/.exec(line.trim());
     if (match) modules.set(match[1]!, match[2]!);
   }
-  const categoryByModule = new Map<string, string>();
+  const segmentsByModule = new Map<string, string[]>();
   for (const [module, className] of modules) {
-    categoryByModule.set(module, modelCategory(className));
+    segmentsByModule.set(module, modelSegments(className).slice(1));
   }
-  for (const [module, category] of categoryByModule) {
+  const entriesByPath = new Map<string, { module: string; className: string }[]>();
+  for (const [module, segments] of segmentsByModule) {
     const source = join(modelsDir, `${module}.rs`);
     if (!existsSync(source)) continue;
-    const destination = join(modelsDir, category, `${module}.rs`);
+    const destination = join(modelsDir, ...segments, `${module}.rs`);
     mkdirSync(dirname(destination), { recursive: true });
     renameSync(source, destination);
+    const key = segments.join('/');
+    const entries = entriesByPath.get(key) ?? [];
+    entries.push({ module, className: modules.get(module)! });
+    entriesByPath.set(key, entries);
   }
-  const categories = [...new Set(categoryByModule.values())].sort();
-  for (const category of categories) {
-    const entries = [...modules.entries()]
-      .filter(([module]) => categoryByModule.get(module) === category)
-      .sort(([a], [b]) => a.localeCompare(b));
+  for (const [key, entries] of entriesByPath) {
+    const segments = key.split('/');
     writeFileSync(
-      join(modelsDir, category, 'mod.rs'),
+      join(modelsDir, ...segments, 'mod.rs'),
       entries
-        .map(([module, className]) => `mod ${module};\npub use self::${module}::${className};`)
+        .sort((a, b) => a.module.localeCompare(b.module))
+        .map(entry => `mod ${entry.module};\npub use self::${entry.module}::${entry.className};`)
         .join('\n') + '\n',
       'utf8'
     );
   }
-  const root = categories
-    .map(category => `pub mod ${category};\npub use self::${category}::*;`)
+  const apiCategories = [...entriesByPath.keys()]
+    .filter(key => key.startsWith('api/'))
+    .map(key => key.split('/')[1]!)
+    .filter((category, index, list) => list.indexOf(category) === index)
+    .sort();
+  if (apiCategories.length > 0) {
+    writeFileSync(
+      join(modelsDir, 'api', 'mod.rs'),
+      apiCategories
+        .map(category => `pub mod ${category};\npub use self::${category}::*;`)
+        .join('\n') + '\n',
+      'utf8'
+    );
+  }
+  const rootDirectories = [
+    ...new Set([...entriesByPath.keys()].map(key => key.split('/')[0]!)),
+  ].sort();
+  const root = rootDirectories
+    .map(directory => `pub mod ${directory};\npub use self::${directory}::*;`)
     .join('\n');
   writeFileSync(modPath, `${root}\n`, 'utf8');
 }

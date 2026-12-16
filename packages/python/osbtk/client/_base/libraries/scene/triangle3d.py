@@ -5,7 +5,7 @@ from abc import ABC, abstractmethod
 from osbtk.api.scene.triangle3d_api import Triangle3dAPI
 from osbtk.client._base.libraries.scene.sprite3d import Sprite3d as Sprite3dBase
 from osbtk.models.scene.node3d import Node3d
-from osbtk.models.scene.triangle3d_create_request import Triangle3dCreateRequest
+from osbtk.models.api.scene.triangle3d_create_request import Triangle3dCreateRequest
 from osbtk.client.options import Triangle3dCreateOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

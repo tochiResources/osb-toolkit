@@ -15,7 +15,7 @@ use crate::storyboarding3d::MeshFace;
 /// A keyframe with a scalar, vector or color value.
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 #[serde(rename_all = "camelCase")]
-pub struct Keyframe2d {
+pub struct ChannelKeyframe {
     /// The keyframe time in milliseconds.
     pub time: f64,
     /// The value components (`[x, y]`, `[x, y, z]`, a color, ...).
@@ -29,7 +29,7 @@ pub struct Keyframe2d {
 #[derive(Debug, Clone, PartialEq, Serialize, Deserialize, ToSchema)]
 pub struct Channel2d {
     /// The keyframes, ordered by time.
-    pub keys: Vec<Keyframe2d>,
+    pub keys: Vec<ChannelKeyframe>,
 }
 
 /// A node's static transform channels.

@@ -18,7 +18,7 @@ param(
 $ErrorActionPreference = "Stop"
 $root = (Resolve-Path (Join-Path $PSScriptRoot "..\..")).Path
 $out = if ($env:OSBTK_CPP_OUT) { $env:OSBTK_CPP_OUT } else { Join-Path $PSScriptRoot "build" }
-$categories = @("storyboard", "runtime", "libraries")
+$categories = @("storyboard", "runtime", "libraries", "operations")
 
 if ($Clean) {
     if (Test-Path $out) { Remove-Item -Recurse -Force $out }

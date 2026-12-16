@@ -1,14 +1,18 @@
 # coding: utf-8
 
 # flake8: noqa
-from osbtk.models.optimize.export_osb_request import ExportOsbRequest
-from osbtk.models.optimize.export_settings import ExportSettings
-from osbtk.models.optimize.export_storyboard_request import ExportStoryboardRequest
-from osbtk.models.optimize.optimize_options import OptimizeOptions
-from osbtk.models.optimize.optimize_osu_request import OptimizeOsuRequest
-from osbtk.models.optimize.optimize_osu_result import OptimizeOsuResult
-from osbtk.models.optimize.optimize_osu_stats import OptimizeOsuStats
-from osbtk.models.optimize.optimize_request import OptimizeRequest
-from osbtk.models.optimize.optimize_result import OptimizeResult
-from osbtk.models.optimize.optimize_stats import OptimizeStats
-from osbtk.models.optimize.optimize_storyboard_request import OptimizeStoryboardRequest
+from importlib import import_module
+
+_EXPORTS = {
+    "ExportSettings": "export_settings",
+    "OptimizeOptions": "optimize_options",
+    "OptimizeOsuStats": "optimize_osu_stats",
+    "OptimizeStats": "optimize_stats",
+}
+
+
+def __getattr__(name: str):
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(f".{module}", __name__), name)

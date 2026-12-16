@@ -1,29 +1,21 @@
 # coding: utf-8
 
 # flake8: noqa
-from osbtk.models.keyframe.channel2d import Channel2d
-from osbtk.models.keyframe.channel_result import ChannelResult
-from osbtk.models.keyframe.keyframe1 import Keyframe1
-from osbtk.models.keyframe.keyframe2 import Keyframe2
-from osbtk.models.keyframe.keyframe2d import Keyframe2d
-from osbtk.models.keyframe.keyframe3 import Keyframe3
-from osbtk.models.keyframe.keyframe4 import Keyframe4
-from osbtk.models.keyframe.keyframe_align_keyframes_request import KeyframeAlignKeyframesRequest
-from osbtk.models.keyframe.keyframe_ease_keyframes_request import KeyframeEaseKeyframesRequest
-from osbtk.models.keyframe.keyframe_flatten_request import KeyframeFlattenRequest
-from osbtk.models.keyframe.keyframe_loop_keyframes_request import KeyframeLoopKeyframesRequest
-from osbtk.models.keyframe.keyframe_merge_keyframes_request import KeyframeMergeKeyframesRequest
-from osbtk.models.keyframe.keyframe_mirror_request import KeyframeMirrorRequest
-from osbtk.models.keyframe.keyframe_offset_keyframes_request import KeyframeOffsetKeyframesRequest
-from osbtk.models.keyframe.keyframe_pulse_request import KeyframePulseRequest
-from osbtk.models.keyframe.keyframe_randomize_request import KeyframeRandomizeRequest
-from osbtk.models.keyframe.keyframe_repeat_keyframes_request import KeyframeRepeatKeyframesRequest
-from osbtk.models.keyframe.keyframe_resample_keyframes_request import KeyframeResampleKeyframesRequest
-from osbtk.models.keyframe.keyframe_reverse_keyframes_request import KeyframeReverseKeyframesRequest
-from osbtk.models.keyframe.keyframe_scale_keyframes_request import KeyframeScaleKeyframesRequest
-from osbtk.models.keyframe.keyframe_scatter_request import KeyframeScatterRequest
-from osbtk.models.keyframe.keyframe_simplify_keyframes_request import KeyframeSimplifyKeyframesRequest
-from osbtk.models.keyframe.keyframe_smooth_keyframes_request import KeyframeSmoothKeyframesRequest
-from osbtk.models.keyframe.keyframe_stagger_request import KeyframeStaggerRequest
-from osbtk.models.keyframe.keyframe_transform_result import KeyframeTransformResult
-from osbtk.models.keyframe.keyframe_transform_value import KeyframeTransformValue
+from importlib import import_module
+
+_EXPORTS = {
+    "Channel2d": "channel2d",
+    "ChannelKeyframe": "channel_keyframe",
+    "Keyframe1": "keyframe1",
+    "Keyframe2": "keyframe2",
+    "Keyframe3": "keyframe3",
+    "Keyframe4": "keyframe4",
+    "KeyframeTransformValue": "keyframe_transform_value",
+}
+
+
+def __getattr__(name: str):
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(f".{module}", __name__), name)

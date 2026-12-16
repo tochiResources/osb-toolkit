@@ -17,7 +17,7 @@ import moe.tochi.osbtk.client.WorldCreateOptions;
 import moe.tochi.osbtk.client.WorldGenerateOptions;
 import moe.tochi.osbtk.model.Channel2d;
 import moe.tochi.osbtk.model.ExportSettings;
-import moe.tochi.osbtk.model.Keyframe2d;
+import moe.tochi.osbtk.model.ChannelKeyframe;
 import moe.tochi.osbtk.model.Mapset;
 import moe.tochi.osbtk.model.Node2d;
 import moe.tochi.osbtk.model.Node2dChild;
@@ -73,12 +73,12 @@ public final class FullPipeline {
         backdrop.transform(
                 new Transform2d()
                         .position(new Channel2d(List.of(
-                                new Keyframe2d(0.0, List.of(427.0, 240.0)),
-                                new Keyframe2d(1000.0, List.of(427.0, 230.0)))))
+                                new ChannelKeyframe(0.0, List.of(427.0, 240.0)),
+                                new ChannelKeyframe(1000.0, List.of(427.0, 230.0)))))
                         .scale(new Channel2d(List.of(
-                                new Keyframe2d(0.0, List.of(1.05, 1.05)),
-                                new Keyframe2d(1000.0, List.of(1.0, 1.0)))))
-                        .opacity(new Channel2d(List.of(new Keyframe2d(0.0, List.of(1.0))))));
+                                new ChannelKeyframe(0.0, List.of(1.05, 1.05)),
+                                new ChannelKeyframe(1000.0, List.of(1.0, 1.0)))))
+                        .opacity(new Channel2d(List.of(new ChannelKeyframe(0.0, List.of(1.0))))));
         Node2d title = moe.tochi.osbtk.client.libraries.Scene2d.createSprite(
                 Sprite2dCreateOptions.builder()
                         .texturePath("sb/title.png")
@@ -87,10 +87,10 @@ public final class FullPipeline {
                         .build());
         title.transform(
                 new Transform2d()
-                        .position(new Channel2d(List.of(new Keyframe2d(0.0, List.of(427.0, 220.0)))))
+                        .position(new Channel2d(List.of(new ChannelKeyframe(0.0, List.of(427.0, 220.0)))))
                         .opacity(new Channel2d(List.of(
-                                new Keyframe2d(0.0, List.of(0.0)),
-                                new Keyframe2d(500.0, List.of(1.0))))));
+                                new ChannelKeyframe(0.0, List.of(0.0)),
+                                new ChannelKeyframe(500.0, List.of(1.0))))));
         Scene2d scene = moe.tochi.osbtk.client.libraries.Scene2d.addChildren(
                 Scene2dAddChildrenOptions.builder()
                         .children(List.of(new Node2dChild(backdrop), new Node2dChild(title)))

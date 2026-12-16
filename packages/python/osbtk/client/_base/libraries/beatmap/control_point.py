@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.beatmap.control_point_api import ControlPointAPI
 from osbtk.models.beatmap.control_point import ControlPoint
-from osbtk.models.beatmap.control_point_value_request import ControlPointValueRequest
+from osbtk.models.api.beatmap.control_point_value_request import ControlPointValueRequest
 from osbtk.client.options import ControlPointValueOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

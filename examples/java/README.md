@@ -71,6 +71,16 @@ If `packages/java/target/classes` is missing, the script runs
 Requirements: JDK 25, Maven, and a built `osb-native` shared library (for example
 `cargo build -p osb-native`).
 
+## Operations
+
+[`operations/AllOperations.java`](./operations/AllOperations.java) is a
+compile-checked operation coverage manifest listing **every** osbClient
+operation with its tag, client expression, method name and call shape:
+
+```bash
+node examples/java/run.mjs operations/AllOperations.java
+```
+
 ## Running
 
 Run from the repository root:

@@ -1,10 +1,18 @@
 # coding: utf-8
 
 # flake8: noqa
-from osbtk.models.text.glyph import Glyph
-from osbtk.models.text.glyph_atlas import GlyphAtlas
-from osbtk.models.text.placed_glyph_output import PlacedGlyphOutput
-from osbtk.models.text.text_layout_request import TextLayoutRequest
-from osbtk.models.text.text_layout_result import TextLayoutResult
-from osbtk.models.text.text_options import TextOptions
-from osbtk.models.text.text_request import TextRequest
+from importlib import import_module
+
+_EXPORTS = {
+    "Glyph": "glyph",
+    "GlyphAtlas": "glyph_atlas",
+    "PlacedGlyphOutput": "placed_glyph_output",
+    "TextOptions": "text_options",
+}
+
+
+def __getattr__(name: str):
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(f".{module}", __name__), name)

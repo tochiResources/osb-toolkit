@@ -1,26 +1,33 @@
 # coding: utf-8
 
 # flake8: noqa
-from osbtk.models.image.atlas_frame import AtlasFrame
-from osbtk.models.image.atlas_request import AtlasRequest
-from osbtk.models.image.atlas_result import AtlasResult
-from osbtk.models.image.bitmap_info import BitmapInfo
-from osbtk.models.image.image_bevel import ImageBevel
-from osbtk.models.image.image_color import ImageColor
-from osbtk.models.image.image_crop import ImageCrop
-from osbtk.models.image.image_drop_shadow import ImageDropShadow
-from osbtk.models.image.image_glow import ImageGlow
-from osbtk.models.image.image_gradient_map import ImageGradientMap
-from osbtk.models.image.image_info import ImageInfo
-from osbtk.models.image.image_options import ImageOptions
-from osbtk.models.image.image_outline import ImageOutline
-from osbtk.models.image.image_pattern import ImagePattern
-from osbtk.models.image.image_pattern_kind import ImagePatternKind
-from osbtk.models.image.image_process_request import ImageProcessRequest
-from osbtk.models.image.line_cap import LineCap
-from osbtk.models.image.line_join import LineJoin
-from osbtk.models.image.pattern_fill import PatternFill
-from osbtk.models.image.render_shapes_request import RenderShapesRequest
-from osbtk.models.image.shape import Shape
-from osbtk.models.image.shape_kind import ShapeKind
-from osbtk.models.image.shape_pattern_kind import ShapePatternKind
+from importlib import import_module
+
+_EXPORTS = {
+    "AtlasFrame": "atlas_frame",
+    "BitmapInfo": "bitmap_info",
+    "ImageBevel": "image_bevel",
+    "ImageColor": "image_color",
+    "ImageCrop": "image_crop",
+    "ImageDropShadow": "image_drop_shadow",
+    "ImageGlow": "image_glow",
+    "ImageGradientMap": "image_gradient_map",
+    "ImageInfo": "image_info",
+    "ImageOptions": "image_options",
+    "ImageOutline": "image_outline",
+    "ImagePattern": "image_pattern",
+    "ImagePatternKind": "image_pattern_kind",
+    "LineCap": "line_cap",
+    "LineJoin": "line_join",
+    "PatternFill": "pattern_fill",
+    "Shape": "shape",
+    "ShapeKind": "shape_kind",
+    "ShapePatternKind": "shape_pattern_kind",
+}
+
+
+def __getattr__(name: str):
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(f".{module}", __name__), name)

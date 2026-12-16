@@ -2,7 +2,7 @@ import type { Configuration } from '../../../../runtime';
 import { disposeClient, isClientDisposed, type Disposable } from '../../../../bridge';
 import type { AudioAPI } from '../../../../api/audio/AudioAPI';
 import type { Easing } from '../../../../models/easing/Easing';
-import type { FftResult } from '../../../../models/audio/FftResult';
+import type { FftResult } from '../../../../models/api/audio/FftResult';
 import type { FftFrequencyOptions, FftOptions, GetFftOptions } from '../../../options';
 import { isFftFrequencyOptions, isFftOptions, isGetFftOptions } from '../../../options';
 

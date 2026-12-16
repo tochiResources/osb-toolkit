@@ -12,7 +12,7 @@ int main() {
             examples::raw_call(lib, "Camera2d.create", "{}");
 
         auto keyframe = [](double time, std::vector<double> value) {
-            osbtk::osb_client::Keyframe2d key;
+            osbtk::osb_client::ChannelKeyframe key;
             key.time = time;
             key.value = std::move(value);
             return key;

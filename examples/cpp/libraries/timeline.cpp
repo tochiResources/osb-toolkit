@@ -7,13 +7,13 @@ int main() {
         osbtk::osb_client::Client client(lib);
 
         const osbtk::osb_client::Channel2d channel = {
-            {osbtk::osb_client::Keyframe2d{std::nullopt, 0.0, {0.0, 0.0}},
-             osbtk::osb_client::Keyframe2d{std::nullopt, 1000.0, {100.0, 50.0}}}};
+            {osbtk::osb_client::ChannelKeyframe{std::nullopt, 0.0, {0.0, 0.0}},
+             osbtk::osb_client::ChannelKeyframe{std::nullopt, 1000.0, {100.0, 50.0}}}};
         const osbtk::osb_client::TimelineTree timeline = {
             std::nullopt,
             std::vector<osbtk::osb_client::TimelineClipItem>{
                 osbtk::osb_client::TimelineClipItem{
-                    osbtk::osb_client::Channel2d{{osbtk::osb_client::Keyframe2d{
+                    osbtk::osb_client::Channel2d{{osbtk::osb_client::ChannelKeyframe{
                         std::nullopt, 0.0, {0.0}}}},
                     0.0},
                 osbtk::osb_client::TimelineClipItem{channel, 200.0},

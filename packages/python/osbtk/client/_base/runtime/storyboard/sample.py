@@ -3,12 +3,12 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.sample_api import SampleAPI
-from osbtk.models.storyboard.create_sample_request import CreateSampleRequest
+from osbtk.models.api.storyboard.create_sample_request import CreateSampleRequest
 from osbtk.models.optimize.export_settings import ExportSettings
-from osbtk.models.storyboard.sample_exclude_request import SampleExcludeRequest
-from osbtk.models.storyboard.sample_handle_request import SampleHandleRequest
+from osbtk.models.api.storyboard.sample_exclude_request import SampleExcludeRequest
+from osbtk.models.api.storyboard.sample_handle_request import SampleHandleRequest
 from osbtk.models.storyboard.sample_info import SampleInfo
-from osbtk.models.storyboard.sample_write_osb_request import SampleWriteOsbRequest
+from osbtk.models.api.storyboard.sample_write_osb_request import SampleWriteOsbRequest
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
 from osbtk.client.options import CreateSampleOptions, SampleExcludeOptions, SampleWriteOsbOptions, to_kwargs

@@ -2,7 +2,7 @@ import type { Configuration } from '../../../../runtime';
 import { TimelineContextAPI } from '../../../../api/timeline/TimelineContextAPI';
 import type { Beatmap } from '../../../../models/beatmap/Beatmap';
 import type { Mapset } from '../../../../models/timeline/Mapset';
-import type { OptionalBeatmapResult } from '../../../../models/beatmap/OptionalBeatmapResult';
+import type { OptionalBeatmapResult } from '../../../../models/api/beatmap/OptionalBeatmapResult';
 import type { Scene } from '../../../../models/scene/Scene';
 import type { TimelineContext as TimelineContextModel } from '../../../../models/timeline/TimelineContext';
 import type { TimelineContextInfo } from '../../../../models/timeline/TimelineContextInfo';

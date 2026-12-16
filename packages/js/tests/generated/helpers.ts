@@ -2,11 +2,7 @@ import { readFileSync, readdirSync } from 'node:fs';
 import { extname, join } from 'node:path';
 import { fileURLToPath } from 'node:url';
 
-import {
-  clientSegments,
-  modelCategory,
-  tagSection,
-} from '../../../../scripts/generate-openapi/layout';
+import { clientSegments, modelSegments, tagSection } from '../../../../scripts/generate-openapi/layout';
 
 export const root = fileURLToPath(new URL('../../../../', import.meta.url));
 export const bindings = join(root, 'packages');
@@ -103,14 +99,15 @@ export function goClientFile(tag: string, base = true): string {
 }
 
 export function tsModelFile(name: string): string {
-  return join(root, 'packages/js/src/generated/models', modelCategory(name), `${name}.ts`);
+  return join(root, 'packages/js/src/generated', ...modelSegments(name), `${name}.ts`);
 }
 
 export function csModelFile(name: string): string {
+  const segments = modelSegments(name).slice(1).map(pascal);
   return join(
     root,
-    'packages/csharp/tochiRes.osbTK/src/generated/Model',
-    pascal(modelCategory(name)),
+    'packages/csharp/tochiRes.osbTK/src/Generated/Model',
+    ...segments,
     `${name}.cs`
   );
 }
@@ -118,8 +115,8 @@ export function csModelFile(name: string): string {
 export function pyModelFile(name: string): string {
   return join(
     root,
-    'packages/python/osbtk/models',
-    modelCategory(name),
+    'packages/python/osbtk',
+    ...modelSegments(name),
     `${snakeCase(name)}.py`
   );
 }
@@ -127,8 +124,8 @@ export function pyModelFile(name: string): string {
 export function rustModelFile(name: string): string {
   return join(
     root,
-    'crates/osb-sdk/src/models',
-    modelCategory(name),
+    'crates/osb-sdk/src',
+    ...modelSegments(name),
     `${snakeCase(name)}.rs`
   );
 }

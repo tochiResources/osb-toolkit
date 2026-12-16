@@ -3,14 +3,14 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.core.core_api import CoreAPI
-from osbtk.models.easing.apply_easing_request import ApplyEasingRequest
+from osbtk.models.api.easing.apply_easing_request import ApplyEasingRequest
 from osbtk.models.easing.cubic_bezier_easing import CubicBezierEasing
 from osbtk.models.easing.easing import Easing
-from osbtk.models.easing.easing_value_request import EasingValueRequest
-from osbtk.models.core.get_origin_vector_request import GetOriginVectorRequest
-from osbtk.models.core.in_screen_bounds_request import InScreenBoundsRequest
-from osbtk.models.core.math_request import MathRequest
-from osbtk.models.core.math_result import MathResult
+from osbtk.models.api.easing.easing_value_request import EasingValueRequest
+from osbtk.models.api.core.get_origin_vector_request import GetOriginVectorRequest
+from osbtk.models.api.core.in_screen_bounds_request import InScreenBoundsRequest
+from osbtk.models.api.core.math_request import MathRequest
+from osbtk.models.api.core.math_result import MathResult
 from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client.options import ApplyEasingOptions, EasingValueOptions, GetOriginVectorOptions, InScreenBoundsOptions, MathOptions, to_kwargs

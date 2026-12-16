@@ -4,7 +4,7 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.scene.mesh2d_api import Mesh2dAPI
 from osbtk.client._base.libraries.scene.sprite2d import Sprite2d as Sprite2dBase
-from osbtk.models.scene.mesh2d_create_request import Mesh2dCreateRequest
+from osbtk.models.api.scene.mesh2d_create_request import Mesh2dCreateRequest
 from osbtk.models.scene.node2d import Node2d
 from osbtk.models.core.osb_origin import OsbOrigin
 from osbtk.client.options import Mesh2dCreateOptions, to_kwargs

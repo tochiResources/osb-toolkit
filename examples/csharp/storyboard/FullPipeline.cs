@@ -67,17 +67,17 @@ public static class FullPipeline
         backdrop.Transform = new Transform2d(
             position: new Channel2d(
                 [
-                    new Keyframe2d(0, [427, 240]),
-                    new Keyframe2d(1000, [427, 230]),
+                    new ChannelKeyframe(0, [427, 240]),
+                    new ChannelKeyframe(1000, [427, 230]),
                 ]
             ),
             scale: new Channel2d(
                 [
-                    new Keyframe2d(0, [1.05, 1.05]),
-                    new Keyframe2d(1000, [1, 1]),
+                    new ChannelKeyframe(0, [1.05, 1.05]),
+                    new ChannelKeyframe(1000, [1, 1]),
                 ]
             ),
-            opacity: new Channel2d([new Keyframe2d(0, [1])])
+            opacity: new Channel2d([new ChannelKeyframe(0, [1])])
         );
         Node2d title = Scene2dClient.CreateSprite(
             new Sprite2dCreateOptions
@@ -88,11 +88,11 @@ public static class FullPipeline
             }
         );
         title.Transform = new Transform2d(
-            position: new Channel2d([new Keyframe2d(0, [427, 220])]),
+            position: new Channel2d([new ChannelKeyframe(0, [427, 220])]),
             opacity: new Channel2d(
                 [
-                    new Keyframe2d(0, [0]),
-                    new Keyframe2d(500, [1]),
+                    new ChannelKeyframe(0, [0]),
+                    new ChannelKeyframe(500, [1]),
                 ]
             )
         );

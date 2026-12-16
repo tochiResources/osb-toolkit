@@ -3,10 +3,10 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.image.image_gen_api import ImageGenAPI
-from osbtk.models.image.atlas_request import AtlasRequest
-from osbtk.models.image.atlas_result import AtlasResult
+from osbtk.models.api.image.atlas_request import AtlasRequest
+from osbtk.models.api.image.atlas_result import AtlasResult
 from osbtk.models.image.image_info import ImageInfo
-from osbtk.models.image.render_shapes_request import RenderShapesRequest
+from osbtk.models.api.image.render_shapes_request import RenderShapesRequest
 from osbtk.models.color.rgba_color import RgbaColor
 from osbtk.models.image.shape import Shape
 from osbtk.client.options import AtlasOptions, RenderShapesOptions, to_kwargs

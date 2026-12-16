@@ -1,7 +1,3 @@
-mod diagnose_beatmap_request;
-pub use self::diagnose_beatmap_request::DiagnoseBeatmapRequest;
-mod diagnose_storyboard_request;
-pub use self::diagnose_storyboard_request::DiagnoseStoryboardRequest;
 mod diagnostic;
 pub use self::diagnostic::Diagnostic;
 mod diagnostic_code;

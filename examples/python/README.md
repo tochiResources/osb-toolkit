@@ -58,6 +58,16 @@ file staging and host helpers live in
 | [`scene2d.py`](./libraries/scene2d.py)         | 2D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 | [`scene3d.py`](./libraries/scene3d.py)         | 3D scene value library: nodes, sprites, lines, triangles, meshes and baking.             |
 
+## Operations
+
+[`operations/all_operations.py`](./operations/all_operations.py) is an operation
+coverage manifest listing **every** osbClient operation with its tag, client
+expression, method name and call shape:
+
+```bash
+python examples/python/operations/all_operations.py
+```
+
 ## Running
 
 The examples locate `packages/python` and the native library automatically from

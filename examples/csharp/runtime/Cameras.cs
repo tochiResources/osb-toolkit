@@ -18,10 +18,10 @@ public static class Cameras
     {
         Camera2d camera2dValue = Camera2dRuntime.Create();
         Camera2d camera2dInput = new(
-            position: new Channel2d([new Keyframe2d(time: 0, value: [0, 0])]),
-            zoom: new Channel2d([new Keyframe2d(time: 0, value: [1, 1])]),
-            rotation: new Channel2d([new Keyframe2d(time: 0, value: [0])]),
-            anchor: new Channel2d([new Keyframe2d(time: 0, value: [0, 0])])
+            position: new Channel2d([new ChannelKeyframe(time: 0, value: [0, 0])]),
+            zoom: new Channel2d([new ChannelKeyframe(time: 0, value: [1, 1])]),
+            rotation: new Channel2d([new ChannelKeyframe(time: 0, value: [0])]),
+            anchor: new Channel2d([new ChannelKeyframe(time: 0, value: [0, 0])])
         );
         Camera2dState camera2dState = Camera2dRuntime.StateAt(camera2dInput, 0);
 

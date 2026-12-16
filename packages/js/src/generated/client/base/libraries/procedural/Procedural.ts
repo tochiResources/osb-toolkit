@@ -1,7 +1,7 @@
 import type { Configuration } from '../../../../runtime';
 import { ProceduralAPI } from '../../../../api/procedural/ProceduralAPI';
 import type { ProjectionContext } from '../../../../models/orientation/ProjectionContext';
-import type { SpriteManifestResult } from '../../../../models/procedural/SpriteManifestResult';
+import type { SpriteManifestResult } from '../../../../models/api/procedural/SpriteManifestResult';
 import type { SpriteProjection } from '../../../../models/orientation/SpriteProjection';
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { SpriteGenerateOptions } from '../../../options';

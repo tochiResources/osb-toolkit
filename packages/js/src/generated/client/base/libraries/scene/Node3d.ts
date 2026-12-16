@@ -4,7 +4,7 @@ import { Node3dAPI } from '../../../../api/scene/Node3dAPI';
 import { Object3d as Object3dBase } from './Object3d';
 import type { Node3d as Node3dModel } from '../../../../models/scene/Node3d';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
-import type { TimeRangeResult } from '../../../../models/timeline/TimeRangeResult';
+import type { TimeRangeResult } from '../../../../models/api/timeline/TimeRangeResult';
 import type { Node3dCreateOptions, Node3dTimeRangeOptions } from '../../../options';
 import { isNode3dCreateOptions, isNode3dTimeRangeOptions } from '../../../options';
 

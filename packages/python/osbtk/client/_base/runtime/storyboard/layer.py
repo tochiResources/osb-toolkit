@@ -3,20 +3,20 @@ from __future__ import annotations
 from abc import ABC, abstractmethod
 
 from osbtk.api.storyboard.layer_api import LayerAPI
-from osbtk.models.storyboard.create_animation_request import CreateAnimationRequest
-from osbtk.models.storyboard.create_sample_request import CreateSampleRequest
-from osbtk.models.storyboard.create_sprite_request import CreateSpriteRequest
-from osbtk.models.storyboard.group_add_index_request import GroupAddIndexRequest
-from osbtk.models.storyboard.group_change_position_request import GroupChangePositionRequest
-from osbtk.models.storyboard.group_indexes_result import GroupIndexesResult
-from osbtk.models.storyboard.group_request import GroupRequest
-from osbtk.models.storyboard.group_reverse_depth_request import GroupReverseDepthRequest
-from osbtk.models.storyboard.handle_request import HandleRequest
+from osbtk.models.api.storyboard.create_animation_request import CreateAnimationRequest
+from osbtk.models.api.storyboard.create_sample_request import CreateSampleRequest
+from osbtk.models.api.storyboard.create_sprite_request import CreateSpriteRequest
+from osbtk.models.api.storyboard.group_add_index_request import GroupAddIndexRequest
+from osbtk.models.api.storyboard.group_change_position_request import GroupChangePositionRequest
+from osbtk.models.api.storyboard.group_indexes_result import GroupIndexesResult
+from osbtk.models.api.storyboard.group_request import GroupRequest
+from osbtk.models.api.storyboard.group_reverse_depth_request import GroupReverseDepthRequest
+from osbtk.models.api.storyboard.handle_request import HandleRequest
 from osbtk.models.core.osb_layer import OsbLayer
 from osbtk.models.core.osb_loop_type import OsbLoopType
 from osbtk.models.core.osb_origin import OsbOrigin
-from osbtk.models.storyboard.samples_result import SamplesResult
-from osbtk.models.storyboard.sprites_result import SpritesResult
+from osbtk.models.api.storyboard.samples_result import SamplesResult
+from osbtk.models.api.storyboard.sprites_result import SpritesResult
 from osbtk.models.core.vector2 import Vector2
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient

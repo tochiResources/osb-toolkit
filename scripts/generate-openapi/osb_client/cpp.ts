@@ -1,7 +1,7 @@
 import { mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { dirname, join } from 'node:path';
 
-import { modelCategory, tagCategory } from '../layout';
+import { modelCategory, modelSegments, tagCategory } from '../layout';
 import { root } from '../shared';
 import {
   osbClientResultInfo,
@@ -2649,7 +2649,7 @@ struct StoryboardOptions : GeneratorContextOptions {
   }
   for (const name of modelNames) {
     appendModelSerializer(
-      modelCategory(name),
+      modelSegments(name).slice(1).join('/'),
       emitSerializer(
         cppModelName(name),
         modelFields.get(name)!,
@@ -2659,9 +2659,10 @@ struct StoryboardOptions : GeneratorContextOptions {
     );
   }
   for (const category of [...modelSerializersByCategory.keys()].sort()) {
+    const declarations = `${'../'.repeat(category.split('/').length)}declarations.hpp`;
     cppWriteClient(
       `serializers/models/${category}.hpp`,
-      ['<string>', '"../declarations.hpp"'],
+      ['<string>', `"${declarations}"`],
       modelSerializersByCategory.get(category)!.join('\n\n')
     );
   }

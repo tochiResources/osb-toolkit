@@ -261,7 +261,7 @@ public partial class SdkTests
     public void RunsTypedKeyframeAndHelperClients()
     {
         Channel2d channel = new(
-            new List<Keyframe2d>
+            new List<ChannelKeyframe>
             {
                 new(time: 0, value: new List<double> { 1 }),
                 new(time: 100, value: new List<double> { 2 }),
@@ -278,7 +278,7 @@ public partial class SdkTests
             new KeyframeFlattenOptions
             {
                 Channel = new Channel2d(
-                    new List<Keyframe2d>
+                    new List<ChannelKeyframe>
                     {
                         new(time: 0, value: new List<double> { 0, 2 }),
                         new(time: 100, value: new List<double> { 2, 4 }),
@@ -343,7 +343,7 @@ public partial class SdkTests
                     {
                         new(
                             channel: new Channel2d(
-                                new List<Keyframe2d> { new(time: 0, value: new List<double> { 0 }) }
+                                new List<ChannelKeyframe> { new(time: 0, value: new List<double> { 0 }) }
                             ),
                             start: 0
                         ),

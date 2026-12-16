@@ -220,6 +220,19 @@ function testPython(targetDir: string, manifest: SdkManifest, testDir: string): 
       },
     });
   }
+  const operations = join(root, 'examples', 'python', 'operations', 'all_operations.py');
+  if (existsSync(operations)) {
+    console.log('=== python operations/all_operations.py ===');
+    run('python', [operations], {
+      cwd: root,
+      env: {
+        PYTHONPATH: site,
+        OSBTK_USE_BUILT_SDK: '1',
+        OSBTK_NATIVE_LIB: undefined,
+      },
+    });
+    return files.length + 1;
+  }
   return files.length;
 }
 
@@ -243,6 +256,15 @@ function testGo(targetDir: string, manifest: SdkManifest, testDir: string): numb
       cwd: workspace,
       env: { OSBTK_NATIVE_LIB: nativePath },
     });
+  }
+  const operations = join(workspace, 'operations', 'all_operations.go');
+  if (existsSync(operations)) {
+    console.log('=== go operations/all_operations.go ===');
+    run('go', ['run', './operations/all_operations.go'], {
+      cwd: workspace,
+      env: { OSBTK_NATIVE_LIB: nativePath },
+    });
+    return files.length + 1;
   }
   return files.length;
 }

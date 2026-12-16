@@ -6,7 +6,7 @@ import type { Node3d } from '../../../../models/scene/Node3d';
 import type { Node3dChild } from '../../../../models/scene/Node3dChild';
 import type { OsbLayer } from '../../../../models/core/OsbLayer';
 import type { Scene3d as Scene3dModel } from '../../../../models/scene/Scene3d';
-import type { Scene3dTimeRangeResult } from '../../../../models/scene/Scene3dTimeRangeResult';
+import type { Scene3dTimeRangeResult } from '../../../../models/api/scene/Scene3dTimeRangeResult';
 import type { TimelineContext } from '../../../../models/timeline/TimelineContext';
 import type { Line3dCreateOptions, Mesh3dCreateOptions, Node3dCreateOptions, Scene3dAddChildOptions, Scene3dAddChildrenOptions, Scene3dAddTimelineOptions, Scene3dGenerateOptions, Scene3dTimeRangeOptions, Sprite3dCreateOptions, Triangle3dCreateOptions } from '../../../options';
 import { isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, isScene3dAddChildOptions, isScene3dAddChildrenOptions, isScene3dAddTimelineOptions, isScene3dGenerateOptions, isScene3dTimeRangeOptions, isSprite3dCreateOptions, isTriangle3dCreateOptions } from '../../../options';

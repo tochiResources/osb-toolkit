@@ -4,15 +4,15 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.scene.object3d_api import Object3dAPI
 from osbtk.models.scene.node3d import Node3d
-from osbtk.models.scene.node3d_add_child_request import Node3dAddChildRequest
-from osbtk.models.scene.node3d_add_children_request import Node3dAddChildrenRequest
+from osbtk.models.api.scene.node3d_add_child_request import Node3dAddChildRequest
+from osbtk.models.api.scene.node3d_add_children_request import Node3dAddChildrenRequest
 from osbtk.models.scene.node3d_child import Node3dChild
 from osbtk.models.parsing.obj_parse_options import ObjParseOptions
-from osbtk.models.scene.object3d_rotation_flip_request import Object3dRotationFlipRequest
+from osbtk.models.api.scene.object3d_rotation_flip_request import Object3dRotationFlipRequest
 from osbtk.models.scene.object3d_state import Object3dState
-from osbtk.models.scene.object3d_state_request import Object3dStateRequest
-from osbtk.models.parsing.parse_bytes_request import ParseBytesRequest
-from osbtk.models.parsing.parse_obj_request import ParseObjRequest
+from osbtk.models.api.scene.object3d_state_request import Object3dStateRequest
+from osbtk.models.api.parsing.parse_bytes_request import ParseBytesRequest
+from osbtk.models.api.parsing.parse_obj_request import ParseObjRequest
 from osbtk.client.options import Node3dAddChildOptions, Node3dAddChildrenOptions, Object3dRotationFlipOptions, Object3dStateOptions, ParseBytesOptions, ParseObjOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

@@ -4,10 +4,10 @@ from abc import ABC, abstractmethod
 
 from osbtk.api.audio.audio_api import AudioAPI
 from osbtk.models.easing.easing import Easing
-from osbtk.models.audio.fft_frequency_request import FftFrequencyRequest
-from osbtk.models.audio.fft_request import FftRequest
-from osbtk.models.audio.fft_result import FftResult
-from osbtk.models.audio.get_fft_request import GetFftRequest
+from osbtk.models.api.audio.fft_frequency_request import FftFrequencyRequest
+from osbtk.models.api.audio.fft_request import FftRequest
+from osbtk.models.api.audio.fft_result import FftResult
+from osbtk.models.api.audio.get_fft_request import GetFftRequest
 from osbtk.client_support import Disposable
 from osbtk.api_client import ApiClient
 from osbtk.client.options import FftFrequencyOptions, FftOptions, GetFftOptions, to_kwargs

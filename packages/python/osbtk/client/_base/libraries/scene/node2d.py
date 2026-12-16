@@ -5,10 +5,10 @@ from abc import ABC, abstractmethod
 from osbtk.api.scene.node2d_api import Node2dAPI
 from osbtk.client._base.libraries.scene.object2d import Object2d as Object2dBase
 from osbtk.models.scene.node2d import Node2d
-from osbtk.models.scene.node2d_create_request import Node2dCreateRequest
-from osbtk.models.scene.node2d_time_range_request import Node2dTimeRangeRequest
+from osbtk.models.api.scene.node2d_create_request import Node2dCreateRequest
+from osbtk.models.api.scene.node2d_time_range_request import Node2dTimeRangeRequest
 from osbtk.models.core.osb_layer import OsbLayer
-from osbtk.models.timeline.time_range_result import TimeRangeResult
+from osbtk.models.api.timeline.time_range_result import TimeRangeResult
 from osbtk.client.options import Node2dCreateOptions, Node2dTimeRangeOptions, to_kwargs
 from typing import Any, Dict, List, Optional
 from typing import overload

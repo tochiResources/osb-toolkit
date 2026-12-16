@@ -1,39 +1,18 @@
 # coding: utf-8
 
 # flake8: noqa
-from osbtk.models.color.color4 import Color4
-from osbtk.models.color.color_adjust_hue_request import ColorAdjustHueRequest
-from osbtk.models.color.color_apply_channel_request import ColorApplyChannelRequest
-from osbtk.models.color.color_apply_request import ColorApplyRequest
-from osbtk.models.color.color_complement_request import ColorComplementRequest
-from osbtk.models.color.color_darken_request import ColorDarkenRequest
-from osbtk.models.color.color_desaturate_request import ColorDesaturateRequest
-from osbtk.models.color.color_fade_in_request import ColorFadeInRequest
-from osbtk.models.color.color_fade_out_request import ColorFadeOutRequest
-from osbtk.models.color.color_fade_request import ColorFadeRequest
-from osbtk.models.color.color_from_space_request import ColorFromSpaceRequest
-from osbtk.models.color.color_gradient_channel_request import ColorGradientChannelRequest
-from osbtk.models.color.color_gradient_request import ColorGradientRequest
-from osbtk.models.color.color_grayscale_request import ColorGrayscaleRequest
-from osbtk.models.color.color_invert_request import ColorInvertRequest
-from osbtk.models.color.color_lighten_request import ColorLightenRequest
-from osbtk.models.color.color_mix_request import ColorMixRequest
-from osbtk.models.color.color_offset_channel_request import ColorOffsetChannelRequest
-from osbtk.models.color.color_offset_request import ColorOffsetRequest
-from osbtk.models.color.color_opacify_request import ColorOpacifyRequest
-from osbtk.models.color.color_randomize_channel_request import ColorRandomizeChannelRequest
-from osbtk.models.color.color_randomize_request import ColorRandomizeRequest
-from osbtk.models.color.color_result import ColorResult
-from osbtk.models.color.color_rotate_hue_request import ColorRotateHueRequest
-from osbtk.models.color.color_saturate_request import ColorSaturateRequest
-from osbtk.models.color.color_scale_channel_request import ColorScaleChannelRequest
-from osbtk.models.color.color_scale_request import ColorScaleRequest
-from osbtk.models.color.color_set_component_request import ColorSetComponentRequest
-from osbtk.models.color.color_shade_request import ColorShadeRequest
-from osbtk.models.color.color_stop import ColorStop
-from osbtk.models.color.color_tint_request import ColorTintRequest
-from osbtk.models.color.color_to_space_request import ColorToSpaceRequest
-from osbtk.models.color.color_transparentize_request import ColorTransparentizeRequest
-from osbtk.models.color.color_with_alpha_request import ColorWithAlphaRequest
-from osbtk.models.color.linear_gradient import LinearGradient
-from osbtk.models.color.rgba_color import RgbaColor
+from importlib import import_module
+
+_EXPORTS = {
+    "Color4": "color4",
+    "ColorStop": "color_stop",
+    "LinearGradient": "linear_gradient",
+    "RgbaColor": "rgba_color",
+}
+
+
+def __getattr__(name: str):
+    module = _EXPORTS.get(name)
+    if module is None:
+        raise AttributeError(f"module {__name__!r} has no attribute {name!r}")
+    return getattr(import_module(f".{module}", __name__), name)

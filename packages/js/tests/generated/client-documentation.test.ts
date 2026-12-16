@@ -111,7 +111,7 @@ describe('generated osbClient TS/C# documentation', () => {
   });
 
   it('documents every public generated C# model member', () => {
-    const modelRoot = join(bindings, 'csharp/tochiRes.osbTK/src/generated/Model');
+    const modelRoot = join(bindings, 'csharp/tochiRes.osbTK/src/Generated/Model');
     const missing: string[] = [];
     for (const file of filesUnder(modelRoot).filter(file => file.endsWith('.cs'))) {
       const lines = readFileSync(file, 'utf8').split('\n');

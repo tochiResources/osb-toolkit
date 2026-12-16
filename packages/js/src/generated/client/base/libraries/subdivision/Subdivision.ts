@@ -2,7 +2,7 @@ import type { Configuration } from '../../../../runtime';
 import { SubdivisionAPI } from '../../../../api/subdivision/SubdivisionAPI';
 import type { ProjectionContext } from '../../../../models/orientation/ProjectionContext';
 import type { SpriteProjection } from '../../../../models/orientation/SpriteProjection';
-import type { SubdivisionResult } from '../../../../models/subdivision/SubdivisionResult';
+import type { SubdivisionResult } from '../../../../models/api/subdivision/SubdivisionResult';
 import type { Vector2 } from '../../../../models/core/Vector2';
 import type { SubdivisionOptions } from '../../../options';
 import { isSubdivisionOptions } from '../../../options';

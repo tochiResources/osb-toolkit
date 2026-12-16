@@ -6,7 +6,11 @@ import { fileURLToPath } from 'node:url';
 
 import type { ChangelogConfig, ToolchainHooks } from '@deltabox/toolchain';
 import { loadToolchainConfig, resolveChangelogConfig } from '@deltabox/toolchain';
-import { buildSummary, renderChangelogEntry } from '@deltabox/toolchain/changelog';
+import {
+  buildSummary,
+  reformatChangelogContent,
+  renderChangelogEntry,
+} from '@deltabox/toolchain/changelog';
 
 type AfterVersionHookInfo = Parameters<NonNullable<ToolchainHooks['afterVersion']>>[0];
 
@@ -48,6 +52,7 @@ interface SdkDefinition {
 
 interface CliOptions {
   dryRun: boolean;
+  formatOnly: boolean;
   help: boolean;
   hookInfo?: AfterVersionHookInfo;
   version?: string;
@@ -482,6 +487,47 @@ function insertChangelogEntry(markdown: string | undefined, entry: string): stri
   return `${combined}\n`;
 }
 
+function changelogDetails(config: ChangelogConfig | undefined): unknown {
+  const versioning = config?.versioning;
+  if (!versioning || typeof versioning !== 'object') return undefined;
+  const commit = versioning.commit;
+  if (!commit || typeof commit !== 'object' || Array.isArray(commit)) return undefined;
+  return (commit as { details?: unknown }).details;
+}
+
+function repositorySlug(rootDir: string): string | undefined {
+  try {
+    const manifest = JSON.parse(readFileSync(join(rootDir, 'package.json'), 'utf8')) as {
+      repository?: string | { url?: string };
+    };
+    const url =
+      typeof manifest.repository === 'string' ? manifest.repository : manifest.repository?.url;
+    if (!url) return undefined;
+    const match = /github\.com[/:]([^/]+)\/([^/]+?)(?:\.git)?$/i.exec(url.replace(/^git\+/, ''));
+    if (!match?.[1] || !match[2]) return undefined;
+    return `${match[1]}/${match[2].replace(/\.git$/i, '')}`;
+  } catch {
+    return undefined;
+  }
+}
+
+function formatSdkChangelog(
+  markdown: string,
+  config: ChangelogConfig | undefined,
+  repo: string | undefined
+): string {
+  return reformatChangelogContent(
+    markdown,
+    repo,
+    true,
+    false,
+    config?.groups,
+    config?.breaking,
+    changelogDetails(config),
+    false
+  );
+}
+
 function buildSdkEntry(
   records: CommitInfo[],
   version: string,
@@ -523,12 +569,14 @@ Options:
       --hook-info <json>      JSON payload from toolchain.hooks.afterVersion
                               (cwd, version, changelog)
       --version <version>     Override the version read from root package.json
+      --format-only           Only reformat existing SDK changelogs
       --sdk <list>            Comma-separated SDK ids: csharp, java, python, go, rust, cpp
   -h, --help                  Show this help
 
 Examples:
   yarn sdk:changelog --dry-run
   yarn sdk:changelog --dry-run --sdk csharp,java
+  yarn sdk:changelog --format-only
   yarn sdk:changelog --hook-info '{"cwd":"...","version":"0.11.0"}'
 `;
 }
@@ -554,6 +602,7 @@ function parseHookInfo(raw: string): AfterVersionHookInfo {
 
 function parseArgs(argv: string[]): CliOptions {
   let dryRun = false;
+  let formatOnly = false;
   let help = false;
   let hookInfo: AfterVersionHookInfo | undefined;
   let version: string | undefined;
@@ -579,6 +628,9 @@ function parseArgs(argv: string[]): CliOptions {
       case '--dry-run':
         dryRun = true;
         break;
+      case '--format-only':
+        formatOnly = true;
+        break;
       case '--hook-info':
       case '--after-version':
         hookInfo = parseHookInfo(next());
@@ -602,7 +654,7 @@ function parseArgs(argv: string[]): CliOptions {
     const hookCwd = resolve(hookInfo.cwd);
     if (existsSync(join(hookCwd, 'package.json'))) rootDir = hookCwd;
   }
-  return { dryRun, help, hookInfo, version, root: rootDir, sdks };
+  return { dryRun, formatOnly, help, hookInfo, version, root: rootDir, sdks };
 }
 
 function applyEdits(edits: FileEdit[], dryRun: boolean): void {
@@ -619,6 +671,39 @@ async function main(): Promise<void> {
     return;
   }
   const rootDir = options.root;
+  const repo = repositorySlug(rootDir);
+  const config =
+    closestChangelogConfig(options.hookInfo) ?? (await loadConfig(rootDir)) ?? undefined;
+  const requestedSdkIds = options.sdks ? new Set(options.sdks) : undefined;
+  const validIds = new Set(SDKS.map(sdk => sdk.id));
+  for (const id of requestedSdkIds ?? []) {
+    if (!validIds.has(id)) {
+      throw new Error(`Unknown SDK "${id}". Valid SDKs: ${SDKS.map(sdk => sdk.id).join(', ')}`);
+    }
+  }
+
+  if (options.formatOnly) {
+    console.log(`SDK changelog format${options.dryRun ? ' [dry-run]' : ''}`);
+    for (const sdk of SDKS) {
+      if (requestedSdkIds && !requestedSdkIds.has(sdk.id)) continue;
+      const existing = readText(rootDir, sdk.changelogPath);
+      if (!existing) {
+        console.log(`==> ${sdk.id}: skipped (no changelog)`);
+        continue;
+      }
+      const formatted = formatSdkChangelog(existing, config, repo);
+      if (formatted === existing) {
+        console.log(`==> ${sdk.id}: already formatted`);
+        continue;
+      }
+      console.log(
+        `==> ${sdk.id}: ${options.dryRun ? 'would format' : 'formatting'} ${sdk.changelogPath}`
+      );
+      if (!options.dryRun) writeFileSync(join(rootDir, sdk.changelogPath), formatted, 'utf8');
+    }
+    return;
+  }
+
   const rootPackagePath = join(rootDir, 'package.json');
   if (!existsSync(rootPackagePath)) {
     throw new Error(`Root package.json not found at ${rootPackagePath}`);
@@ -667,16 +752,7 @@ async function main(): Promise<void> {
     }
   }
 
-  const config =
-    closestChangelogConfig(options.hookInfo) ?? (await loadConfig(rootDir)) ?? undefined;
   const date = new Date();
-  const requestedSdkIds = options.sdks ? new Set(options.sdks) : undefined;
-  const validIds = new Set(SDKS.map(sdk => sdk.id));
-  for (const id of requestedSdkIds ?? []) {
-    if (!validIds.has(id)) {
-      throw new Error(`Unknown SDK "${id}". Valid SDKs: ${SDKS.map(sdk => sdk.id).join(', ')}`);
-    }
-  }
 
   console.log(
     `SDK changelog sync for ${version} (${commits.length} commit(s) from root changelog)${
@@ -699,8 +775,12 @@ async function main(): Promise<void> {
       ? changelogHasVersion(existingChangelog, version)
       : false;
     const entry = alreadyInChangelog ? undefined : buildSdkEntry(related, version, config, date);
+    const formattedExisting = existingChangelog
+      ? formatSdkChangelog(existingChangelog, config, repo)
+      : undefined;
+    const changelogNeedsFormat = formattedExisting !== existingChangelog;
 
-    if (edits.length === 0 && alreadyInChangelog) {
+    if (edits.length === 0 && alreadyInChangelog && !changelogNeedsFormat) {
       console.log(`==> ${sdk.id}: already at ${version}; nothing to update`);
       continue;
     }
@@ -729,17 +809,26 @@ async function main(): Promise<void> {
     } else {
       console.log(`  ${sdk.changelogPath} already has ${version}`);
     }
+    if (changelogNeedsFormat) {
+      console.log(`  ${options.dryRun ? 'would format' : 'formatting'} ${sdk.changelogPath}`);
+    }
 
     if (!options.dryRun) {
       applyEdits(edits, false);
       if (entry) {
-        const nextChangelog = insertChangelogEntry(existingChangelog, entry);
         const absolutePath = join(rootDir, sdk.changelogPath);
         // Ensure the SDK root exists when creating its first changelog.
         if (!existsSync(dirname(absolutePath))) {
           throw new Error(`SDK root folder does not exist: ${dirname(absolutePath)}`);
         }
+        const nextChangelog = formatSdkChangelog(
+          insertChangelogEntry(existingChangelog, entry),
+          config,
+          repo
+        );
         writeFileSync(absolutePath, nextChangelog, 'utf8');
+      } else if (formattedExisting !== undefined && changelogNeedsFormat) {
+        writeFileSync(join(rootDir, sdk.changelogPath), formattedExisting, 'utf8');
       }
     }
   }

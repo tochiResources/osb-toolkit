@@ -28,10 +28,10 @@ func main() {
 		panic(err)
 	}
 	var camera2dInput osb.Camera2d
-	camera2dInput.SetPosition(osb.Channel2d{Keys: []osb.Keyframe2d{{Time: 0, Value: []float64{0, 0}}}})
-	camera2dInput.SetZoom(osb.Channel2d{Keys: []osb.Keyframe2d{{Time: 0, Value: []float64{1, 1}}}})
-	camera2dInput.SetRotation(osb.Channel2d{Keys: []osb.Keyframe2d{{Time: 0, Value: []float64{0}}}})
-	camera2dInput.SetAnchor(osb.Channel2d{Keys: []osb.Keyframe2d{{Time: 0, Value: []float64{0, 0}}}})
+	camera2dInput.SetPosition(osb.Channel2d{Keys: []osb.ChannelKeyframe{{Time: 0, Value: []float64{0, 0}}}})
+	camera2dInput.SetZoom(osb.Channel2d{Keys: []osb.ChannelKeyframe{{Time: 0, Value: []float64{1, 1}}}})
+	camera2dInput.SetRotation(osb.Channel2d{Keys: []osb.ChannelKeyframe{{Time: 0, Value: []float64{0}}}})
+	camera2dInput.SetAnchor(osb.Channel2d{Keys: []osb.ChannelKeyframe{{Time: 0, Value: []float64{0, 0}}}})
 	camera2dState, _, err := client.Camera2d.StateAt(ctx, options.Camera2dStateOptions{
 		Camera: camera2dInput,
 		Time:   0,
