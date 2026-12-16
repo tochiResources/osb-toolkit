@@ -125,42 +125,60 @@ export abstract class EffectGenerator implements Disposable {
     return this.client.createSprite(layerOrOptions);
   }
 
-  /** Finds a storyboard sprite by global index or name. */
+  /** Finds a storyboard sprite by global index. */
+  getSprite(index: number): Promise<Sprite>;
+  /** Finds a storyboard sprite by name. */
+  getSprite(name: string): Promise<Sprite>;
   getSprite(indexOrName: number | string): Promise<Sprite> {
     return typeof indexOrName === 'number'
       ? this.client.getSprite(indexOrName)
       : this.client.getSprite(indexOrName);
   }
 
-  /** Finds a generated line node by index or name. */
+  /** Finds a generated line node by index. */
+  getLine(index: number): Promise<Node3d>;
+  /** Finds a generated line node by name. */
+  getLine(name: string): Promise<Node3d>;
   getLine(indexOrName: number | string): Promise<Node3d> {
     return typeof indexOrName === 'number'
       ? this.client.getLine(indexOrName)
       : this.client.getLine(indexOrName);
   }
 
-  /** Finds a generated triangle node by index or name. */
+  /** Finds a generated triangle node by index. */
+  getTriangle(index: number): Promise<Node3d>;
+  /** Finds a generated triangle node by name. */
+  getTriangle(name: string): Promise<Node3d>;
   getTriangle(indexOrName: number | string): Promise<Node3d> {
     return typeof indexOrName === 'number'
       ? this.client.getTriangle(indexOrName)
       : this.client.getTriangle(indexOrName);
   }
 
-  /** Finds a generated mesh node by index or name. */
+  /** Finds a generated mesh node by index. */
+  getMesh(index: number): Promise<Node3d>;
+  /** Finds a generated mesh node by name. */
+  getMesh(name: string): Promise<Node3d>;
   getMesh(indexOrName: number | string): Promise<Node3d> {
     return typeof indexOrName === 'number'
       ? this.client.getMesh(indexOrName)
       : this.client.getMesh(indexOrName);
   }
 
-  /** Finds a generator scene by index or name. */
+  /** Finds a generator scene by index. */
+  getScene(index: number): Promise<Scene>;
+  /** Finds a generator scene by name. */
+  getScene(name: string): Promise<Scene>;
   getScene(indexOrName: number | string): Promise<Scene> {
     return typeof indexOrName === 'number'
       ? this.client.getScene(indexOrName)
       : this.client.getScene(indexOrName);
   }
 
-  /** Finds a generator or scene camera by index or name. */
+  /** Finds a generator or scene camera by index. */
+  getCamera(index: number): Promise<SceneCameraValue>;
+  /** Finds a generator or scene camera by name. */
+  getCamera(name: string): Promise<SceneCameraValue>;
   getCamera(indexOrName: number | string): Promise<SceneCameraValue> {
     return typeof indexOrName === 'number'
       ? this.client.getCamera(indexOrName)

@@ -10,7 +10,7 @@ from __future__ import annotations
 
 import inspect
 from dataclasses import dataclass
-from typing import Any, Callable
+from typing import Any, Callable, overload
 
 from osbtk import models  # noqa: F401  (re-export the generated models)
 from osbtk._native import bake3d, exec, fft, parse_osb, parse_osu, version
@@ -217,26 +217,50 @@ class EffectGenerator(Disposable):
             return self._client.get_layer(index=index, osb_layer=osb_layer)
         return self._client.get_layer(name_or_index, osb_layer)
 
+    @overload
+    def get_sprite(self, index: int) -> Any: ...
+    @overload
+    def get_sprite(self, name: str) -> Any: ...
     def get_sprite(self, index_or_name: Any) -> Any:
         """Finds a storyboard sprite by global index or name."""
         return self._client.get_sprite(index_or_name)
 
+    @overload
+    def get_line(self, index: int) -> Any: ...
+    @overload
+    def get_line(self, name: str) -> Any: ...
     def get_line(self, index_or_name: Any) -> Any:
         """Finds a generated line node by index or name."""
         return self._client.get_line(index_or_name)
 
+    @overload
+    def get_triangle(self, index: int) -> Any: ...
+    @overload
+    def get_triangle(self, name: str) -> Any: ...
     def get_triangle(self, index_or_name: Any) -> Any:
         """Finds a generated triangle node by index or name."""
         return self._client.get_triangle(index_or_name)
 
+    @overload
+    def get_mesh(self, index: int) -> Any: ...
+    @overload
+    def get_mesh(self, name: str) -> Any: ...
     def get_mesh(self, index_or_name: Any) -> Any:
         """Finds a generated mesh node by index or name."""
         return self._client.get_mesh(index_or_name)
 
+    @overload
+    def get_scene(self, index: int) -> Any: ...
+    @overload
+    def get_scene(self, name: str) -> Any: ...
     def get_scene(self, index_or_name: Any) -> Any:
         """Finds a generator scene by index or name."""
         return self._client.get_scene(index_or_name)
 
+    @overload
+    def get_camera(self, index: int) -> Any: ...
+    @overload
+    def get_camera(self, name: str) -> Any: ...
     def get_camera(self, index_or_name: Any) -> Any:
         """Finds a generator or scene camera by index or name."""
         return self._client.get_camera(index_or_name)

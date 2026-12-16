@@ -54,18 +54,59 @@ describe('stateless and runtime contract classification', () => {
       );
     }
     const ts = readFileSync(join(root, files[0]), 'utf8');
-    for (const name of [
-      'getSprite',
-      'getLine',
-      'getTriangle',
-      'getMesh',
-      'getScene',
-      'getCamera',
-    ]) {
+    const python = readFileSync(join(root, files[3]), 'utf8');
+    const csharp = readFileSync(join(root, files[1]), 'utf8');
+    const java = readFileSync(join(root, files[2]), 'utf8');
+    const cpp = readFileSync(join(root, files[5]), 'utf8');
+    const go = readFileSync(join(root, files[4]), 'utf8');
+    const rust = readFileSync(join(root, files[6]), 'utf8');
+    const manifest = readFileSync(
+      join(root, 'examples/typescript/operations/all-operations.ts'),
+      'utf8'
+    );
+    for (const suffix of ['Sprite', 'Line', 'Triangle', 'Mesh', 'Scene', 'Camera']) {
+      const name = `get${suffix}`;
       expect(ts).toContain(`async ${name}(index: number):`);
       expect(ts).toContain(`async ${name}(name: string):`);
       expect(ts).not.toContain(`${name}(options:`);
+      expect(manifest).toContain(`operation: 'Generator.${name}'`);
+      expect(manifest).not.toContain(`call: 'await sb.${name}(options)'`);
     }
+    for (const name of [
+      'get_sprite',
+      'get_line',
+      'get_triangle',
+      'get_mesh',
+      'get_scene',
+      'get_camera',
+    ]) {
+      expect(python).toContain(`def ${name}(self, index: int)`);
+      expect(python).toContain(`def ${name}(self, name: str)`);
+      expect(go).toContain(
+        `${name.replace(/(^|_)(\w)/g, (_, __, c) => c.toUpperCase())}(ctx context.Context, lookup any)`
+      );
+      expect(rust).toMatch(
+        new RegExp(`pub fn ${name}\\(\\s*&mut self,\\s*key: impl crate::IntoObjectLookup`)
+      );
+      expect(cpp).toContain(`${name}(int index)`);
+      expect(cpp).toContain(`${name}(const std::string& name)`);
+    }
+    for (const name of ['Sprite', 'Line', 'Triangle', 'Mesh', 'Scene', 'Camera']) {
+      expect(csharp).toContain(`Get${name}(int Index)`);
+      expect(csharp).toContain(`Get${name}(string Name)`);
+      expect(java).toContain(`get${name}(int index)`);
+      expect(java).toContain(`get${name}(String name)`);
+    }
+  });
+
+  it('lists every contract operation in the TypeScript operation manifest', () => {
+    const manifest = readFileSync(
+      join(root, 'examples/typescript/operations/all-operations.ts'),
+      'utf8'
+    );
+    const listed = [...manifest.matchAll(/operation: '([^']+)'/g)].map(match => match[1]!);
+    const expected = [...new Set(operations.map(operation => operation.operationId!))];
+    expect(listed.sort()).toEqual(expected.sort());
   });
 
   it('preserves transaction operations in generated Generator clients', () => {
