@@ -9,9 +9,9 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Base.Libraries;
 
 /// <summary>
-/// The stateless OsbClient `Diagnostics` base client.
+/// The abstract stateless OsbClient `Diagnostics` base client.
 /// </summary>
-public class Diagnostics
+public abstract class Diagnostics
 {
     /// <summary>The shared stateless native bridge configuration.</summary>
     protected static Configuration Configuration => ClientSessions.StatelessConfiguration;

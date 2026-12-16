@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.media_api import MediaAPI
 from ....models.encode_video_request import EncodeVideoRequest
 from ....models.extract_audio_request import ExtractAudioRequest
@@ -13,10 +15,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Media:
+class Media(ABC):
     """The stateless osb_client `Media` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Media` must be bound to a stateless native bridge.")
@@ -113,7 +116,7 @@ class Media:
             The encoded video's metadata
         """
         options = args[0] if args and isinstance(args[0], EncodeVideoOptions) else EncodeVideoOptions(*args, **kwargs)
-        return cls._api().encode_video(EncodeVideoRequest(**to_kwargs(options)))
+        return MediaAPI(cls._configuration()).encode_video(EncodeVideoRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -325,7 +328,7 @@ class Media:
             The exported video's metadata
         """
         options = args[0] if args and isinstance(args[0], StoryboardVideoOptions) else StoryboardVideoOptions(*args, **kwargs)
-        return cls._api().export_storyboard(StoryboardVideoRequest(**to_kwargs(options)))
+        return MediaAPI(cls._configuration()).export_storyboard(StoryboardVideoRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -362,7 +365,7 @@ class Media:
             The audio track was extracted to the requested output path
         """
         options = args[0] if args and isinstance(args[0], ExtractAudioOptions) else ExtractAudioOptions(*args, **kwargs)
-        cls._api().extract_audio(ExtractAudioRequest(**to_kwargs(options)))
+        MediaAPI(cls._configuration()).extract_audio(ExtractAudioRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -525,7 +528,7 @@ class Media:
             The extracted frame count
         """
         options = args[0] if args and isinstance(args[0], ExtractFramesOptions) else ExtractFramesOptions(*args, **kwargs)
-        return cls._api().extract_frames(ExtractFramesRequest(**to_kwargs(options)))
+        return MediaAPI(cls._configuration()).extract_frames(ExtractFramesRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -561,4 +564,4 @@ class Media:
             The media metadata
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        return cls._api().info(PathRequest(**to_kwargs(options)))
+        return MediaAPI(cls._configuration()).info(PathRequest(**to_kwargs(options)))

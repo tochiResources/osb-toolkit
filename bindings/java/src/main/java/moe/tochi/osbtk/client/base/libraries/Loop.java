@@ -12,9 +12,9 @@ import moe.tochi.osbtk.client.LoopDetectOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Loop` base client.
+ * The abstract stateless OsbClient `Loop` base client.
  */
-public class Loop {
+public abstract class Loop {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -22,15 +22,6 @@ public class Loop {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Loop` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static LoopAPI api() {
-        return new LoopAPI(configuration());
     }
 
     /**
@@ -55,7 +46,7 @@ public class Loop {
      * @return The detected loop period, if any
      */
     public static moe.tochi.osbtk.model.LoopDetectResult detect(LoopDetectOptions options) throws ApiException {
-        return api().detect(new LoopDetectRequest()
+        return new LoopAPI(configuration()).detect(new LoopDetectRequest()
             .maxPeriod(options.maxPeriod)
             .minPeriod(options.minPeriod)
             .samples(options.samples)

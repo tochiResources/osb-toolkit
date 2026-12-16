@@ -24,9 +24,9 @@ import moe.tochi.osbtk.client.ParseObjOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Object3d` base client.
+ * The abstract stateless OsbClient `Object3d` base client.
  */
-public class Object3d {
+public abstract class Object3d {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -34,15 +34,6 @@ public class Object3d {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Object3d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Object3dAPI api() {
-        return new Object3dAPI(configuration());
     }
 
     /**
@@ -89,7 +80,7 @@ public class Object3d {
      * @return The updated 3D node
      */
     public static moe.tochi.osbtk.model.Node3d addChild(Node3dAddChildOptions options) throws ApiException {
-        return api().addChild(new Node3dAddChildRequest()
+        return new Object3dAPI(configuration()).addChild(new Node3dAddChildRequest()
             .child(options.child)
             .node(options.node));
     }
@@ -114,7 +105,7 @@ public class Object3d {
      * @return The updated 3D node with all children appended
      */
     public static moe.tochi.osbtk.model.Node3d addChildren(Node3dAddChildrenOptions options) throws ApiException {
-        return api().addChildren(new Node3dAddChildrenRequest()
+        return new Object3dAPI(configuration()).addChildren(new Node3dAddChildrenRequest()
             .children(options.children)
             .node(options.node));
     }
@@ -150,7 +141,7 @@ public class Object3d {
      * @return The parsed mesh node
      */
     public static moe.tochi.osbtk.model.Node3d parseGltf(ParseBytesOptions options) throws ApiException {
-        return api().parseGltf(new ParseBytesRequest()
+        return new Object3dAPI(configuration()).parseGltf(new ParseBytesRequest()
             .bytes(options.bytes)
             .parseOptions(options.parseOptions));
     }
@@ -186,7 +177,7 @@ public class Object3d {
      * @return The parsed mesh node
      */
     public static moe.tochi.osbtk.model.Node3d parseObj(ParseObjOptions options) throws ApiException {
-        return api().parseObj(new ParseObjRequest()
+        return new Object3dAPI(configuration()).parseObj(new ParseObjRequest()
             .parseOptions(options.parseOptions)
             .text(options.text));
     }
@@ -222,7 +213,7 @@ public class Object3d {
      * @return The parsed mesh node
      */
     public static moe.tochi.osbtk.model.Node3d parseStl(ParseBytesOptions options) throws ApiException {
-        return api().parseStl(new ParseBytesRequest()
+        return new Object3dAPI(configuration()).parseStl(new ParseBytesRequest()
             .bytes(options.bytes)
             .parseOptions(options.parseOptions));
     }
@@ -258,7 +249,7 @@ public class Object3d {
      * @return The updated 3D object state
      */
     public static moe.tochi.osbtk.model.Object3dState rotationFlip(Object3dRotationFlipOptions options) throws ApiException {
-        return api().rotationFlip(new Object3dRotationFlipRequest()
+        return new Object3dAPI(configuration()).rotationFlip(new Object3dRotationFlipRequest()
             .flip(options.flip)
             .state(options.state));
     }
@@ -283,7 +274,7 @@ public class Object3d {
      * @return The sampled 3D object state
      */
     public static moe.tochi.osbtk.model.Object3dState stateAt(Object3dStateOptions options) throws ApiException {
-        return api().stateAt(new Object3dStateRequest()
+        return new Object3dAPI(configuration()).stateAt(new Object3dStateRequest()
             .node(options.node)
             .time(options.time));
     }

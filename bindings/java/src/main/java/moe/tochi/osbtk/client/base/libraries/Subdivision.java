@@ -14,9 +14,9 @@ import moe.tochi.osbtk.client.SubdivisionOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Subdivision` base client.
+ * The abstract stateless OsbClient `Subdivision` base client.
  */
-public class Subdivision {
+public abstract class Subdivision {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -24,15 +24,6 @@ public class Subdivision {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Subdivision` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static SubdivisionAPI api() {
-        return new SubdivisionAPI(configuration());
     }
 
     /**
@@ -57,7 +48,7 @@ public class Subdivision {
      * @return The subdivision cells
      */
     public static moe.tochi.osbtk.model.SubdivisionResult sprite(SubdivisionOptions options) throws ApiException {
-        return api().sprite(new SubdivisionRequest()
+        return new SubdivisionAPI(configuration()).sprite(new SubdivisionRequest()
             .anchor(options.anchor)
             .bitmapSize(options.bitmapSize)
             .context(options.context)

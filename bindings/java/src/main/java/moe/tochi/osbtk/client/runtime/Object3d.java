@@ -19,13 +19,4 @@ public abstract class Object3d extends moe.tochi.osbtk.client.base.runtime.Objec
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Object3d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Object3dAPI api() {
-        return new Object3dAPI(configuration());
-    }
 }

@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { OriginAPI } from '../../../api/OriginAPI';
+import { OriginAPI } from '../../../api/OriginAPI';
 import type { OsbOrigin } from '../../../models/OsbOrigin';
 import type { Vector2 } from '../../../models/Vector2';
 import type { Vector3 } from '../../../models/Vector3';
@@ -9,14 +9,14 @@ import { isHelperOptions, isOriginGetOriginVectorOptions, isOriginInScreenBounds
 /**
  * The stateless osbClient `Origin` base client.
  */
-export class Origin {
+export abstract class Origin {
     /** The stateless native bridge configuration resolved by the `Origin` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Origin` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Origin` API client bound to the stateless native bridge. */
-    protected static get api(): OriginAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Origin` must be bound to a stateless native bridge.');
     }
 
@@ -56,7 +56,7 @@ export class Origin {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
-        return (await this.api.call(options)).value;
+        return (await new OriginAPI(this.configuration).call(options)).value;
     }
 
     /**
@@ -88,7 +88,7 @@ export class Origin {
         const options: OriginGetOriginVectorOptions = isOriginGetOriginVectorOptions(optionsOrHeight)
             ? optionsOrHeight
             : ({ height: optionsOrHeight, origin: origin, width: width } as OriginGetOriginVectorOptions);
-        return (await this.api.getOriginVector(options)).value;
+        return (await new OriginAPI(this.configuration).getOriginVector(options)).value;
     }
 
     /**
@@ -121,7 +121,7 @@ export class Origin {
         const options: OriginInScreenBoundsOptions = isOriginInScreenBoundsOptions(optionsOrOrigin)
             ? optionsOrOrigin
             : ({ origin: optionsOrOrigin, position: position, rotation: rotation, size: size } as OriginInScreenBoundsOptions);
-        return (await this.api.inScreenBounds(options)).value;
+        return (await new OriginAPI(this.configuration).inScreenBounds(options)).value;
     }
 
     /**
@@ -154,7 +154,7 @@ export class Origin {
         const options: OriginResolveAnchorOptions = isOriginResolveAnchorOptions(optionsOrAnchor)
             ? optionsOrAnchor
             : ({ anchor: optionsOrAnchor, height: height, origin: origin, width: width } as OriginResolveAnchorOptions);
-        return (await this.api.resolveAnchor(options)).value;
+        return (await new OriginAPI(this.configuration).resolveAnchor(options)).value;
     }
 
     /**
@@ -187,6 +187,6 @@ export class Origin {
         const options: OriginResolveAnchor3dOptions = isOriginResolveAnchor3dOptions(optionsOrAnchor)
             ? optionsOrAnchor
             : ({ anchor: optionsOrAnchor, height: height, origin: origin, width: width } as OriginResolveAnchor3dOptions);
-        return (await this.api.resolveAnchor3d(options)).value;
+        return (await new OriginAPI(this.configuration).resolveAnchor3d(options)).value;
     }
 }

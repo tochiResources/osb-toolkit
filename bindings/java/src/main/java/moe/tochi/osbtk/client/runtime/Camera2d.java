@@ -19,13 +19,4 @@ public abstract class Camera2d extends moe.tochi.osbtk.client.base.runtime.Camer
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Camera2d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Camera2dAPI api() {
-        return new Camera2dAPI(configuration());
-    }
 }

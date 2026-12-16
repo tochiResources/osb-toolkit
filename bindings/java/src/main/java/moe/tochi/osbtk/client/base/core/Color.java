@@ -75,9 +75,9 @@ import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Color` base client.
+ * The abstract stateless OsbClient `Color` base client.
  */
-public class Color {
+public abstract class Color {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -85,15 +85,6 @@ public class Color {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Color` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static ColorAPI api() {
-        return new ColorAPI(configuration());
     }
 
     /**
@@ -116,7 +107,7 @@ public class Color {
      * @return The color with its HSL hue rotated
      */
     public static moe.tochi.osbtk.model.Color4 adjustHue(ColorAdjustHueOptions options) throws ApiException {
-        return api().adjustHue(new ColorAdjustHueRequest()
+        return new ColorAPI(configuration()).adjustHue(new ColorAdjustHueRequest()
             .color(options.color)
             .degrees(options.degrees)).getValue();
     }
@@ -273,7 +264,7 @@ public class Color {
      * @return The color after applying the named operation
      */
     public static moe.tochi.osbtk.model.Color4 apply(ColorApplyOptions options) throws ApiException {
-        return api().apply(new ColorApplyRequest()
+        return new ColorAPI(configuration()).apply(new ColorApplyRequest()
             .alpha(options.alpha)
             .amount(options.amount)
             .color(options.color)
@@ -438,7 +429,7 @@ public class Color {
      * @return The color channel after applying the named operation to every keyframe
      */
     public static moe.tochi.osbtk.model.Channel2d applyChannel(ColorApplyChannelOptions options) throws ApiException {
-        return api().applyChannel(new ColorApplyChannelRequest()
+        return new ColorAPI(configuration()).applyChannel(new ColorApplyChannelRequest()
             .alpha(options.alpha)
             .amount(options.amount)
             .channel(options.channel)
@@ -482,7 +473,7 @@ public class Color {
      * @return The color, color channel, or component tuple returned by the invoked color helper
      */
     public static Object call(HelperOptions options) throws ApiException {
-        return api().call(new HelperRequest()
+        return new ColorAPI(configuration()).call(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
     }
@@ -506,7 +497,7 @@ public class Color {
      * @return The complementary color, 180 degrees around the hue wheel
      */
     public static moe.tochi.osbtk.model.Color4 complement(ColorComplementOptions options) throws ApiException {
-        return api().complement(new ColorComplementRequest()
+        return new ColorAPI(configuration()).complement(new ColorComplementRequest()
             .color(options.color)).getValue();
     }
 
@@ -530,7 +521,7 @@ public class Color {
      * @return The color with its HSL lightness reduced
      */
     public static moe.tochi.osbtk.model.Color4 darken(ColorDarkenOptions options) throws ApiException {
-        return api().darken(new ColorDarkenRequest()
+        return new ColorAPI(configuration()).darken(new ColorDarkenRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -555,7 +546,7 @@ public class Color {
      * @return The color with its HSL saturation reduced
      */
     public static moe.tochi.osbtk.model.Color4 desaturate(ColorDesaturateOptions options) throws ApiException {
-        return api().desaturate(new ColorDesaturateRequest()
+        return new ColorAPI(configuration()).desaturate(new ColorDesaturateRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -580,7 +571,7 @@ public class Color {
      * @return The color with alpha set to the requested value
      */
     public static moe.tochi.osbtk.model.Color4 fade(ColorFadeOptions options) throws ApiException {
-        return api().fade(new ColorFadeRequest()
+        return new ColorAPI(configuration()).fade(new ColorFadeRequest()
             .alpha(options.alpha)
             .color(options.color)).getValue();
     }
@@ -605,7 +596,7 @@ public class Color {
      * @return The color with raised alpha
      */
     public static moe.tochi.osbtk.model.Color4 fadeIn(ColorFadeInOptions options) throws ApiException {
-        return api().fadeIn(new ColorFadeInRequest()
+        return new ColorAPI(configuration()).fadeIn(new ColorFadeInRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -630,7 +621,7 @@ public class Color {
      * @return The color with lowered alpha
      */
     public static moe.tochi.osbtk.model.Color4 fadeOut(ColorFadeOutOptions options) throws ApiException {
-        return api().fadeOut(new ColorFadeOutRequest()
+        return new ColorAPI(configuration()).fadeOut(new ColorFadeOutRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -666,7 +657,7 @@ public class Color {
      * @return The color converted from the requested color space
      */
     public static moe.tochi.osbtk.model.Color4 fromSpace(ColorFromSpaceOptions options) throws ApiException {
-        return api().fromSpace(new ColorFromSpaceRequest()
+        return new ColorAPI(configuration()).fromSpace(new ColorFromSpaceRequest()
             .space(options.space)
             .value(options.value)).getValue();
     }
@@ -718,7 +709,7 @@ public class Color {
      * @return The color sampled from the gradient at the requested time
      */
     public static moe.tochi.osbtk.model.Color4 gradient(ColorGradientOptions options) throws ApiException {
-        return api().gradient(new ColorGradientRequest()
+        return new ColorAPI(configuration()).gradient(new ColorGradientRequest()
             .repeat(options.repeat)
             .space(options.space)
             .stops(options.stops)
@@ -814,7 +805,7 @@ public class Color {
      * @return The color channel sampled from the gradient over the requested range
      */
     public static moe.tochi.osbtk.model.Channel2d gradientChannel(ColorGradientChannelOptions options) throws ApiException {
-        return api().gradientChannel(new ColorGradientChannelRequest()
+        return new ColorAPI(configuration()).gradientChannel(new ColorGradientChannelRequest()
             .count(options.count)
             .end(options.end)
             .repeat(options.repeat)
@@ -842,7 +833,7 @@ public class Color {
      * @return The color with HSL saturation removed
      */
     public static moe.tochi.osbtk.model.Color4 grayscale(ColorGrayscaleOptions options) throws ApiException {
-        return api().grayscale(new ColorGrayscaleRequest()
+        return new ColorAPI(configuration()).grayscale(new ColorGrayscaleRequest()
             .color(options.color)).getValue();
     }
 
@@ -865,7 +856,7 @@ public class Color {
      * @return The color with RGB channels inverted
      */
     public static moe.tochi.osbtk.model.Color4 invert(ColorInvertOptions options) throws ApiException {
-        return api().invert(new ColorInvertRequest()
+        return new ColorAPI(configuration()).invert(new ColorInvertRequest()
             .color(options.color)).getValue();
     }
 
@@ -889,7 +880,7 @@ public class Color {
      * @return The color with its HSL lightness raised
      */
     public static moe.tochi.osbtk.model.Color4 lighten(ColorLightenOptions options) throws ApiException {
-        return api().lighten(new ColorLightenRequest()
+        return new ColorAPI(configuration()).lighten(new ColorLightenRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -941,7 +932,7 @@ public class Color {
      * @return The blended color
      */
     public static moe.tochi.osbtk.model.Color4 mix(ColorMixOptions options) throws ApiException {
-        return api().mix(new ColorMixRequest()
+        return new ColorAPI(configuration()).mix(new ColorMixRequest()
             .color(options.color)
             .other(options.other)
             .space(options.space)
@@ -981,7 +972,7 @@ public class Color {
      * @return The color with the component delta applied
      */
     public static moe.tochi.osbtk.model.Color4 offset(ColorOffsetOptions options) throws ApiException {
-        return api().offset(new ColorOffsetRequest()
+        return new ColorAPI(configuration()).offset(new ColorOffsetRequest()
             .color(options.color)
             .delta(options.delta)
             .space(options.space)).getValue();
@@ -1020,7 +1011,7 @@ public class Color {
      * @return The color channel with the delta applied to every keyframe
      */
     public static moe.tochi.osbtk.model.Channel2d offsetChannel(ColorOffsetChannelOptions options) throws ApiException {
-        return api().offsetChannel(new ColorOffsetChannelRequest()
+        return new ColorAPI(configuration()).offsetChannel(new ColorOffsetChannelRequest()
             .channel(options.channel)
             .delta(options.delta)
             .space(options.space)).getValue();
@@ -1046,7 +1037,7 @@ public class Color {
      * @return The color with increased alpha
      */
     public static moe.tochi.osbtk.model.Color4 opacify(ColorOpacifyOptions options) throws ApiException {
-        return api().opacify(new ColorOpacifyRequest()
+        return new ColorAPI(configuration()).opacify(new ColorOpacifyRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -1124,7 +1115,7 @@ public class Color {
      * @return The color with seeded jitter applied
      */
     public static moe.tochi.osbtk.model.Color4 randomize(ColorRandomizeOptions options) throws ApiException {
-        return api().randomize(new ColorRandomizeRequest()
+        return new ColorAPI(configuration()).randomize(new ColorRandomizeRequest()
             .color(options.color)
             .max(options.max)
             .min(options.min)
@@ -1205,7 +1196,7 @@ public class Color {
      * @return The color channel with seeded jitter applied to every keyframe
      */
     public static moe.tochi.osbtk.model.Channel2d randomizeChannel(ColorRandomizeChannelOptions options) throws ApiException {
-        return api().randomizeChannel(new ColorRandomizeChannelRequest()
+        return new ColorAPI(configuration()).randomizeChannel(new ColorRandomizeChannelRequest()
             .channel(options.channel)
             .max(options.max)
             .min(options.min)
@@ -1233,7 +1224,7 @@ public class Color {
      * @return The color with its HSL hue rotated
      */
     public static moe.tochi.osbtk.model.Color4 rotateHue(ColorRotateHueOptions options) throws ApiException {
-        return api().rotateHue(new ColorRotateHueRequest()
+        return new ColorAPI(configuration()).rotateHue(new ColorRotateHueRequest()
             .color(options.color)
             .degrees(options.degrees)).getValue();
     }
@@ -1258,7 +1249,7 @@ public class Color {
      * @return The color with its HSL saturation raised
      */
     public static moe.tochi.osbtk.model.Color4 saturate(ColorSaturateOptions options) throws ApiException {
-        return api().saturate(new ColorSaturateRequest()
+        return new ColorAPI(configuration()).saturate(new ColorSaturateRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -1296,7 +1287,7 @@ public class Color {
      * @return The color with the component factors applied
      */
     public static moe.tochi.osbtk.model.Color4 scale(ColorScaleOptions options) throws ApiException {
-        return api().scale(new ColorScaleRequest()
+        return new ColorAPI(configuration()).scale(new ColorScaleRequest()
             .color(options.color)
             .factor(options.factor)
             .space(options.space)).getValue();
@@ -1335,7 +1326,7 @@ public class Color {
      * @return The color channel with the factors applied to every keyframe
      */
     public static moe.tochi.osbtk.model.Channel2d scaleChannel(ColorScaleChannelOptions options) throws ApiException {
-        return api().scaleChannel(new ColorScaleChannelRequest()
+        return new ColorAPI(configuration()).scaleChannel(new ColorScaleChannelRequest()
             .channel(options.channel)
             .factor(options.factor)
             .space(options.space)).getValue();
@@ -1376,7 +1367,7 @@ public class Color {
      * @return The color with the selected component replaced
      */
     public static moe.tochi.osbtk.model.Color4 setComponent(ColorSetComponentOptions options) throws ApiException {
-        return api().setComponent(new ColorSetComponentRequest()
+        return new ColorAPI(configuration()).setComponent(new ColorSetComponentRequest()
             .color(options.color)
             .component(options.component)
             .space(options.space)
@@ -1427,7 +1418,7 @@ public class Color {
      * @return The color mixed toward black
      */
     public static moe.tochi.osbtk.model.Color4 shade(ColorShadeOptions options) throws ApiException {
-        return api().shade(new ColorShadeRequest()
+        return new ColorAPI(configuration()).shade(new ColorShadeRequest()
             .color(options.color)
             .space(options.space)
             .weight(options.weight)).getValue();
@@ -1477,7 +1468,7 @@ public class Color {
      * @return The color mixed toward white
      */
     public static moe.tochi.osbtk.model.Color4 tint(ColorTintOptions options) throws ApiException {
-        return api().tint(new ColorTintRequest()
+        return new ColorAPI(configuration()).tint(new ColorTintRequest()
             .color(options.color)
             .space(options.space)
             .weight(options.weight)).getValue();
@@ -1514,7 +1505,7 @@ public class Color {
      * @return The color components in the requested color space
      */
     public static List<Double> toSpace(ColorToSpaceOptions options) throws ApiException {
-        return api().toSpace(new ColorToSpaceRequest()
+        return new ColorAPI(configuration()).toSpace(new ColorToSpaceRequest()
             .color(options.color)
             .space(options.space)).getValue();
     }
@@ -1539,7 +1530,7 @@ public class Color {
      * @return The color with decreased alpha
      */
     public static moe.tochi.osbtk.model.Color4 transparentize(ColorTransparentizeOptions options) throws ApiException {
-        return api().transparentize(new ColorTransparentizeRequest()
+        return new ColorAPI(configuration()).transparentize(new ColorTransparentizeRequest()
             .amount(options.amount)
             .color(options.color)).getValue();
     }
@@ -1564,7 +1555,7 @@ public class Color {
      * @return The color with alpha set to the requested value
      */
     public static moe.tochi.osbtk.model.Color4 withAlpha(ColorWithAlphaOptions options) throws ApiException {
-        return api().withAlpha(new ColorWithAlphaRequest()
+        return new ColorAPI(configuration()).withAlpha(new ColorWithAlphaRequest()
             .alpha(options.alpha)
             .color(options.color)).getValue();
     }

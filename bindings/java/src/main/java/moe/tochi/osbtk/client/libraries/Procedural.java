@@ -19,13 +19,4 @@ public abstract class Procedural extends moe.tochi.osbtk.client.base.libraries.P
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Procedural` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static ProceduralAPI api() {
-        return new ProceduralAPI(configuration());
-    }
 }

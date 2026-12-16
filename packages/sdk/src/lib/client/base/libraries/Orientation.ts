@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { OrientationAPI } from '../../../api/OrientationAPI';
+import { OrientationAPI } from '../../../api/OrientationAPI';
 import type { ProjectionContext } from '../../../models/ProjectionContext';
 import type { ResolvedSpriteOutput } from '../../../models/ResolvedSpriteOutput';
 import type { SpriteOrientation } from '../../../models/SpriteOrientation';
@@ -9,14 +9,14 @@ import { isOrientationResolveOptions } from '../../options';
 /**
  * The stateless osbClient `Orientation` base client.
  */
-export class Orientation {
+export abstract class Orientation {
     /** The stateless native bridge configuration resolved by the `Orientation` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Orientation` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Orientation` API client bound to the stateless native bridge. */
-    protected static get api(): OrientationAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Orientation` must be bound to a stateless native bridge.');
     }
 
@@ -48,6 +48,6 @@ export class Orientation {
         const options: OrientationResolveOptions = isOrientationResolveOptions(optionsOrContext)
             ? optionsOrContext
             : ({ context: optionsOrContext, orientation: orientation } as OrientationResolveOptions);
-        return this.api.resolve(options);
+        return new OrientationAPI(this.configuration).resolve(options);
     }
 }

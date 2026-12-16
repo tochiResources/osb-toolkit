@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../runtime';
 import type { Layer } from '../../runtime/Layer';
-import type { Scene2dAPI } from '../../../api/Scene2dAPI';
+import { Scene2dAPI } from '../../../api/Scene2dAPI';
 import type { Node2d } from '../../../models/Node2d';
 import type { Node2dChild } from '../../../models/Node2dChild';
 import type { OsbLayer } from '../../../models/OsbLayer';
@@ -15,14 +15,14 @@ import { isLine2dCreateOptions, isMesh2dCreateOptions, isScene2dAddChildOptions,
 /**
  * The stateless osbClient `Scene2d` base client.
  */
-export class Scene2d {
+export abstract class Scene2d {
     /** The stateless native bridge configuration resolved by the `Scene2d` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Scene2d` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Scene2d` API client bound to the stateless native bridge. */
-    protected static get api(): Scene2dAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Scene2d` must be bound to a stateless native bridge.');
     }
 
@@ -54,7 +54,7 @@ export class Scene2d {
         const options: Scene2dAddChildOptions = isScene2dAddChildOptions(optionsOrChild)
             ? optionsOrChild
             : ({ child: optionsOrChild, scene: scene } as Scene2dAddChildOptions);
-        return this.api.addChild(options);
+        return new Scene2dAPI(this.configuration).addChild(options);
     }
 
     /**
@@ -85,7 +85,7 @@ export class Scene2d {
         const options: Scene2dAddChildrenOptions = isScene2dAddChildrenOptions(optionsOrChildren)
             ? optionsOrChildren
             : ({ children: optionsOrChildren, scene: scene } as Scene2dAddChildrenOptions);
-        return this.api.addChildren(options);
+        return new Scene2dAPI(this.configuration).addChildren(options);
     }
 
     /**
@@ -116,7 +116,7 @@ export class Scene2d {
         const options: Scene2dAddTimelineOptions = isScene2dAddTimelineOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene, timeline: timeline } as Scene2dAddTimelineOptions);
-        return this.api.addTimeline(options);
+        return new Scene2dAPI(this.configuration).addTimeline(options);
     }
 
     /**
@@ -176,7 +176,7 @@ export class Scene2d {
         const options: Line2dCreateOptions = isLine2dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin, name: name } as Line2dCreateOptions);
-        return this.api.createLine(options);
+        return new Scene2dAPI(this.configuration).createLine(options);
     }
 
     /**
@@ -242,7 +242,7 @@ export class Scene2d {
         const options: Mesh2dCreateOptions = isMesh2dCreateOptions(optionsOrBitmapSize)
             ? optionsOrBitmapSize
             : ({ bitmapSize: optionsOrBitmapSize, name: name, origin: origin, texturePath: texturePath } as Mesh2dCreateOptions);
-        return this.api.createMesh(options);
+        return new Scene2dAPI(this.configuration).createMesh(options);
     }
 
     /**
@@ -287,7 +287,7 @@ export class Scene2d {
         const options: Scene2dCreateNodeOptions = isScene2dCreateNodeOptions(optionsOrLayer)
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Scene2dCreateNodeOptions);
-        return this.api.createNode((() => {
+        return new Scene2dAPI(this.configuration).createNode((() => {
             const layerValue = (options as Scene2dCreateNodeOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as Scene2dCreateNodeOptions;
@@ -354,7 +354,7 @@ export class Scene2d {
         const options: Sprite2dCreateOptions = isSprite2dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, additive: additive, name: name, origin: origin } as Sprite2dCreateOptions);
-        return this.api.createSprite(options);
+        return new Scene2dAPI(this.configuration).createSprite(options);
     }
 
     /**
@@ -414,7 +414,7 @@ export class Scene2d {
         const options: Triangle2dCreateOptions = isTriangle2dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin, name: name } as Triangle2dCreateOptions);
-        return this.api.createTriangle(options);
+        return new Scene2dAPI(this.configuration).createTriangle(options);
     }
 
     /**
@@ -444,7 +444,7 @@ export class Scene2d {
         const options: Scene2dGenerateOptions = isScene2dGenerateOptions(optionsOrInput)
             ? optionsOrInput
             : ({ input: optionsOrInput } as Scene2dGenerateOptions);
-        return this.api.generate(options);
+        return new Scene2dAPI(this.configuration).generate(options);
     }
 
     /**
@@ -474,6 +474,6 @@ export class Scene2d {
         const options: Scene2dTimeRangeOptions = isScene2dTimeRangeOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene } as Scene2dTimeRangeOptions);
-        return this.api.timeRange(options);
+        return new Scene2dAPI(this.configuration).timeRange(options);
     }
 }

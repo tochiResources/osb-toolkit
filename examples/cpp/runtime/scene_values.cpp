@@ -44,7 +44,7 @@ int main() {
                 osbtk::osb_client::Scene2dModel scene_input;
                 osbtk::osb_client::Node2dModel root;
                 root.name = "root";
-                osbtk::osb_client::Sprite2d sprite_input;
+                osbtk::osb_client::Sprite2dModel sprite_input;
                 sprite_input.texture_path = "sb/dot.png";
                 sprite_input.origin = osbtk::sdk::OsbOrigin::Centre;
                 osbtk::osb_client::Node2dModel child;

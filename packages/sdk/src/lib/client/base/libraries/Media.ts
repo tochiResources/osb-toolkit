@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { MediaAPI } from '../../../api/MediaAPI';
+import { MediaAPI } from '../../../api/MediaAPI';
 import type { FrameResult } from '../../../models/FrameResult';
 import type { MediaInfo } from '../../../models/MediaInfo';
 import type { EncodeVideoOptions, ExtractAudioOptions, ExtractFramesOptions, PathOptions, StoryboardVideoOptions } from '../../options';
@@ -8,14 +8,14 @@ import { isEncodeVideoOptions, isExtractAudioOptions, isExtractFramesOptions, is
 /**
  * The stateless osbClient `Media` base client.
  */
-export class Media {
+export abstract class Media {
     /** The stateless native bridge configuration resolved by the `Media` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Media` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Media` API client bound to the stateless native bridge. */
-    protected static get api(): MediaAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Media` must be bound to a stateless native bridge.');
     }
 
@@ -84,7 +84,7 @@ export class Media {
         const options: EncodeVideoOptions = isEncodeVideoOptions(optionsOrInputPattern)
             ? optionsOrInputPattern
             : ({ inputPattern: optionsOrInputPattern, output: output, fps: fps, codec: codec, crf: crf, pixelFormat: pixelFormat } as EncodeVideoOptions);
-        return this.api.encodeVideo(options);
+        return new MediaAPI(this.configuration).encodeVideo(options);
     }
 
     /**
@@ -250,7 +250,7 @@ export class Media {
         const options: StoryboardVideoOptions = isStoryboardVideoOptions(optionsOrHeight)
             ? optionsOrHeight
             : ({ height: optionsOrHeight, output: output, resourceDir: resourceDir, text: text, width: width, audioPath: audioPath, crf: crf, end: end, fps: fps, pixelFormat: pixelFormat, resolutionX: resolutionX, resolutionY: resolutionY, start: start } as StoryboardVideoOptions);
-        return this.api.exportStoryboard(options);
+        return new MediaAPI(this.configuration).exportStoryboard(options);
     }
 
     /**
@@ -281,7 +281,7 @@ export class Media {
         const options: ExtractAudioOptions = isExtractAudioOptions(optionsOrInput)
             ? optionsOrInput
             : ({ input: optionsOrInput, output: output } as ExtractAudioOptions);
-        await this.api.extractAudio(options);
+        await new MediaAPI(this.configuration).extractAudio(options);
     }
 
     /**
@@ -403,7 +403,7 @@ export class Media {
         const options: ExtractFramesOptions = isExtractFramesOptions(optionsOrInput)
             ? optionsOrInput
             : ({ input: optionsOrInput, outputDir: outputDir, count: count, end: end, fps: fps, height: height, pixelFormat: pixelFormat, start: start, width: width } as ExtractFramesOptions);
-        return this.api.extractFrames(options);
+        return new MediaAPI(this.configuration).extractFrames(options);
     }
 
     /**
@@ -433,6 +433,6 @@ export class Media {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
-        return this.api.info(options);
+        return new MediaAPI(this.configuration).info(options);
     }
 }

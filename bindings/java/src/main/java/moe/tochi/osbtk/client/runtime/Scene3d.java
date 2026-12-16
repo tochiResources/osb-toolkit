@@ -19,13 +19,4 @@ public abstract class Scene3d extends moe.tochi.osbtk.client.base.runtime.Scene3
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Scene3d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Scene3dAPI api() {
-        return new Scene3dAPI(configuration());
-    }
 }

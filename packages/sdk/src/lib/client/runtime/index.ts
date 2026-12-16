@@ -19,6 +19,8 @@ export { Sample } from './Sample';
 export { Scene2d } from './Scene2d';
 export { Scene3d } from './Scene3d';
 export { Sprite } from './Sprite';
+export { Sprite2d } from './Sprite2d';
+export { Sprite3d } from './Sprite3d';
 export { TimelineContext } from './TimelineContext';
 export { Triangle2d } from './Triangle2d';
 export { Triangle3d } from './Triangle3d';

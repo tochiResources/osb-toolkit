@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { ImageAPI } from '../../../api/ImageAPI';
+import { ImageAPI } from '../../../api/ImageAPI';
 import type { ImageInfo } from '../../../models/ImageInfo';
 import type { ImageOptions } from '../../../models/ImageOptions';
 import type { ImageProcessOptions, PathOptions } from '../../options';
@@ -8,14 +8,14 @@ import { isImageProcessOptions, isPathOptions } from '../../options';
 /**
  * The stateless osbClient `Image` base client.
  */
-export class Image {
+export abstract class Image {
     /** The stateless native bridge configuration resolved by the `Image` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Image` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Image` API client bound to the stateless native bridge. */
-    protected static get api(): ImageAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Image` must be bound to a stateless native bridge.');
     }
 
@@ -46,7 +46,7 @@ export class Image {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
-        return this.api.info(options);
+        return new ImageAPI(this.configuration).info(options);
     }
 
     /**
@@ -78,6 +78,6 @@ export class Image {
         const options: ImageProcessOptions = isImageProcessOptions(optionsOrOptions)
             ? optionsOrOptions
             : ({ options: optionsOrOptions, output: output, path: path } as ImageProcessOptions);
-        return this.api.process(options);
+        return new ImageAPI(this.configuration).process(options);
     }
 }

@@ -8,7 +8,9 @@ import (
 )
 
 // mesh3dBase is the stateless generated base client for Mesh3d.
-type mesh3dBase struct{}
+type mesh3dBase struct {
+	sprite3dBase
+}
 
 // api returns the generated Mesh3d service bound to the shared stateless native bridge.
 func (c mesh3dBase) api() *osbtk.Mesh3dService {

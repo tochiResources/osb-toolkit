@@ -10,7 +10,10 @@ import {
   optionFor,
   optionsDescription,
   orderedProperties,
+  ownOperations,
   parameterDescription,
+  parentOf,
+  syntheticClientTags,
   readContract,
   refName,
   requestModelGenerated,
@@ -591,9 +594,15 @@ function emitPython(contract: Contract): void {
   emitPythonOptions(dir, contract);
   const sections: Record<string, string[]> = { runtime: [], core: [], libraries: [] };
   const runtimeBound = runtimeTags(contract);
-  for (const [tag, operations] of [...contract.operations].sort()) {
+  const allTags = [...new Set([...contract.operations.keys(), ...syntheticClientTags])].sort();
+  for (const tag of allTags) {
+    const allOperations = contract.operations.get(tag) ?? [];
+    const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
     const className = clientName(tag);
     const isRuntime = runtimeBound.has(tag);
+    const operations = isRuntime ? allOperations : ownOperations(contract, tag);
+    const parent = parentOf(tag);
+    const apiTag = synthetic ? (parent ?? tag) : tag;
     const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
     const isAnimation = tag === 'Animation';
@@ -663,8 +672,10 @@ function emitPython(contract: Contract): void {
     const baseImports = [
       'from __future__ import annotations',
       '',
-      ...(isRuntime ? ['from abc import ABC, abstractmethod', ''] : []),
-      `from ....api.${pythonApiModule(tag)} import ${tag}API`,
+      'from abc import ABC, abstractmethod',
+      '',
+      `from ....api.${pythonApiModule(apiTag)} import ${apiTag}API`,
+      ...(!isRuntime && parent ? [`from .${snake(parent)} import ${parent} as ${parent}Base`] : []),
       ...(isAnimation
         ? ['from ....api.sprite_api import SpriteAPI', 'from .sprite import Sprite']
         : []),
@@ -796,7 +807,7 @@ function emitPython(contract: Contract): void {
       : baseMethods
           .replace(/    def /g, '    @classmethod\n    def ')
           .replace(/\bdef (\w+)\(self/g, 'def $1(cls')
-          .replace(/self\._api\b/g, 'cls._api()');
+          .replace(/self\._api\b/g, `${apiTag}API(cls._configuration())`);
     let baseConstructor: string;
     if (isLayer) {
       baseConstructor = `    def __init__(self, api: ${tag}API, handle: int) -> None:\n        """Binds this client to a ${tag === 'Group' ? 'group' : 'layer'} handle."""\n        self._api = api\n        self._handle = handle\n        self._client_closed = False\n        self._client_lease = None`;
@@ -809,7 +820,7 @@ function emitPython(contract: Contract): void {
     } else if (isRuntime) {
       baseConstructor = `    def __init__(self, api: ${tag}API) -> None:\n        """Binds this client to its generated API client."""\n        self._api = api\n        self._client_closed = False\n        self._client_lease = None`;
     } else {
-      baseConstructor = `    @classmethod\n    def _configuration(cls) -> Any:\n        """Returns the stateless native bridge configuration resolved by the superset."""\n        raise RuntimeError("osb_client \`${className}\` must be bound to a stateless native bridge.")\n\n    @classmethod\n    def _api(cls) -> ${tag}API:\n        """Returns the generated \`${tag}\` API bound to the stateless native bridge."""\n        return ${tag}API(cls._configuration())`;
+      baseConstructor = `    @classmethod\n    @abstractmethod\n    def _configuration(cls) -> Any:\n        """Returns the stateless native bridge configuration resolved by the superset."""\n        raise RuntimeError("osb_client \`${className}\` must be bound to a stateless native bridge.")\n\n    @classmethod\n    def _api(cls) -> ${apiTag}API:\n        """Returns the generated \`${apiTag}\` API bound to the stateless native bridge."""\n        return ${apiTag}API(cls._configuration())`;
     }
     const baseHooks: string[] = [];
     if (tag === 'Generator') {
@@ -838,10 +849,16 @@ function emitPython(contract: Contract): void {
         : isSample
           ? `\n    @property\n    def layer(self) -> int:\n        """The sample's layer handle."""\n        return self._layer\n\n    @property\n    def sample(self) -> int:\n        """The sample's index within its layer."""\n        return self._sample`
           : '';
-    const baseInheritance = isAnimation ? '(Sprite)' : isRuntime ? '(Disposable, ABC)' : '';
+    const baseInheritance = isAnimation
+      ? '(Sprite)'
+      : isRuntime
+        ? '(Disposable, ABC)'
+        : parent
+          ? `(${parent}Base, ABC)`
+          : '(ABC)';
     let baseText: string;
     if (!isRuntime) {
-      baseText = `${baseImports.join('\n')}\n\n\nclass ${className}:\n    """The stateless osb_client \`${className}\` base client."""${constantsText ? `\n\n${constantsText}` : ''}\n\n${baseConstructor}\n\n${baseMethodsText}\n`;
+      baseText = `${baseImports.join('\n')}\n\n\nclass ${className}${baseInheritance}:\n    """The stateless osb_client \`${className}\` base client."""${constantsText ? `\n\n${constantsText}` : ''}\n\n${baseConstructor}\n\n${baseMethodsText}\n`;
     } else {
       baseText = `${baseImports.join('\n')}\n\n\nclass ${className}${baseInheritance}:\n    """The osb_client \`${className}\` abstract base client."""\n\n${baseConstructor}${propertyAccessors}\n\n    def close(self) -> None:\n        """Releases this client's native bridge, if it owns one."""\n        if self._client_closed:\n            return\n        self._client_closed = True\n        lease = getattr(self, "_client_lease", None)\n        if lease is not None:\n            lease.close()\n\n    def dispose(self) -> None:\n        """Disposes this client. Alias for :meth:\`close\`."""\n        self.close()\n\n    @property\n    def closed(self) -> bool:\n        """Whether this client has been closed."""\n        return self._client_closed\n\n    def __enter__(self) -> "${className}":\n        """Enters the client context."""\n        return self\n\n    def __exit__(self, *_: object) -> None:\n        """Closes the client on context exit."""\n        self.close()\n\n    @abstractmethod\n    def _client_kind(self) -> str:\n        """The concrete superset client kind."""\n${baseHooks.length ? `\n${baseHooks.join('\n\n')}\n` : ''}\n${baseMethodsText}${tag === 'Sprite' ? `\n\n${pythonSpriteExtras()}` : tag === 'Group' ? `\n\n${pythonGroupExtras()}` : ''}\n`;
     }
@@ -854,7 +871,7 @@ function emitPython(contract: Contract): void {
       'from __future__ import annotations',
       '',
       ...(isRuntime ? ['from abc import ABC, abstractmethod', ''] : []),
-      `from ...api.${pythonApiModule(tag)} import ${tag}API`,
+      `from ...api.${pythonApiModule(apiTag)} import ${apiTag}API`,
       ...(isAnimation
         ? [
             'from ...api.animation_api import AnimationAPI',
@@ -893,7 +910,7 @@ function emitPython(contract: Contract): void {
     if (!isRuntime) {
       publicText = `${dedupedPublicImports.join('\n')}\n\n\nclass ${className}(${className}Base, ABC):\n${classDoc(
         `The abstract stateless osb_client \`${className}\` client. Call its class methods directly; it resolves the generated API client against the shared stateless native bridge and cannot be instantiated.`
-      )}\n\n    @classmethod\n    def _configuration(cls) -> Any:\n        """Returns the shared stateless native bridge configuration."""\n        return ClientSessions.stateless_configuration()\n\n    @classmethod\n    def _api(cls) -> ${tag}API:\n        """Returns the generated \`${tag}\` API client bound to the stateless bridge."""\n        return ${tag}API(cls._configuration())\n\n    @staticmethod\n    @abstractmethod\n    def _stateless_client_marker() -> None:\n        """Marks this static stateless client as abstract so it cannot be initialized."""\n`;
+      )}\n\n    @classmethod\n    def _configuration(cls) -> Any:\n        """Returns the shared stateless native bridge configuration."""\n        return ClientSessions.stateless_configuration()\n\n    @classmethod\n    def _api(cls) -> ${apiTag}API:\n        """Returns the generated \`${apiTag}\` API client bound to the stateless bridge."""\n        return ${apiTag}API(cls._configuration())\n\n    @staticmethod\n    @abstractmethod\n    def _stateless_client_marker() -> None:\n        """Marks this static stateless client as abstract so it cannot be initialized."""\n`;
     } else if (tag === 'Generator') {
       const publicConstructor = `    @overload
     def __init__(self) -> None:

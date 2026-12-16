@@ -1,5 +1,6 @@
 import type { Configuration } from '../../../runtime';
-import type { Triangle2dAPI } from '../../../api/Triangle2dAPI';
+import { Triangle2dAPI } from '../../../api/Triangle2dAPI';
+import { Sprite2d as Sprite2dBase } from './Sprite2d';
 import type { Node2d } from '../../../models/Node2d';
 import type { OsbOrigin } from '../../../models/OsbOrigin';
 import type { Triangle2dCreateOptions } from '../../options';
@@ -8,14 +9,14 @@ import { isTriangle2dCreateOptions } from '../../options';
 /**
  * The stateless osbClient `Triangle2d` base client.
  */
-export class Triangle2d {
+export abstract class Triangle2d extends Sprite2dBase {
     /** The stateless native bridge configuration resolved by the `Triangle2d` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Triangle2d` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Triangle2d` API client bound to the stateless native bridge. */
-    protected static get api(): Triangle2dAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Triangle2d` must be bound to a stateless native bridge.');
     }
 
@@ -76,6 +77,6 @@ export class Triangle2d {
         const options: Triangle2dCreateOptions = isTriangle2dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin, name: name } as Triangle2dCreateOptions);
-        return this.api.create(options);
+        return new Triangle2dAPI(this.configuration).create(options);
     }
 }

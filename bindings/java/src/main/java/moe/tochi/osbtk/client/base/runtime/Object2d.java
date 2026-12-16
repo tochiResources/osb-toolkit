@@ -17,9 +17,9 @@ import moe.tochi.osbtk.client.Object2dStateOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Object2d` base client.
+ * The abstract stateless OsbClient `Object2d` base client.
  */
-public class Object2d {
+public abstract class Object2d {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -27,15 +27,6 @@ public class Object2d {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Object2d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Object2dAPI api() {
-        return new Object2dAPI(configuration());
     }
 
     /**
@@ -82,7 +73,7 @@ public class Object2d {
      * @return The updated 2D node
      */
     public static moe.tochi.osbtk.model.Node2d addChild(Node2dAddChildOptions options) throws ApiException {
-        return api().addChild(new Node2dAddChildRequest()
+        return new Object2dAPI(configuration()).addChild(new Node2dAddChildRequest()
             .child(options.child)
             .node(options.node));
     }
@@ -107,7 +98,7 @@ public class Object2d {
      * @return The updated 2D node with all children appended
      */
     public static moe.tochi.osbtk.model.Node2d addChildren(Node2dAddChildrenOptions options) throws ApiException {
-        return api().addChildren(new Node2dAddChildrenRequest()
+        return new Object2dAPI(configuration()).addChildren(new Node2dAddChildrenRequest()
             .children(options.children)
             .node(options.node));
     }
@@ -132,7 +123,7 @@ public class Object2d {
      * @return The sampled 2D object state
      */
     public static moe.tochi.osbtk.model.Object2dState stateAt(Object2dStateOptions options) throws ApiException {
-        return api().stateAt(new Object2dStateRequest()
+        return new Object2dAPI(configuration()).stateAt(new Object2dStateRequest()
             .node(options.node)
             .time(options.time));
     }

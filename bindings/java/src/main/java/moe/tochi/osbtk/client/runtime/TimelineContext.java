@@ -19,13 +19,4 @@ public abstract class TimelineContext extends moe.tochi.osbtk.client.base.runtim
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `TimelineContext` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static TimelineContextAPI api() {
-        return new TimelineContextAPI(configuration());
-    }
 }

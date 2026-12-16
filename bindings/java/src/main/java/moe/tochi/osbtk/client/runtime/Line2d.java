@@ -19,13 +19,4 @@ public abstract class Line2d extends moe.tochi.osbtk.client.base.runtime.Line2d 
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Line2d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Line2dAPI api() {
-        return new Line2dAPI(configuration());
-    }
 }

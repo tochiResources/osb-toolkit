@@ -19,13 +19,4 @@ public abstract class Keyframe extends moe.tochi.osbtk.client.base.core.Keyframe
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Keyframe` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static KeyframeAPI api() {
-        return new KeyframeAPI(configuration());
-    }
 }

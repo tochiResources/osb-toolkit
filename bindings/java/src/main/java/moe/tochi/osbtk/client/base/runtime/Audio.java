@@ -29,7 +29,6 @@ public abstract class Audio implements AutoCloseable {
     protected Audio(AudioAPI api) {
         this.api = api;
     }
-
     private ClientLease clientLease;
     private boolean clientClosed;
 

@@ -9,45 +9,12 @@ import (
 
 // animationBase is the abstract generated base client for Animation.
 type animationBase struct {
-	api         *osbtk.AnimationService
-	layer       int32
-	sprite      int32
-	session     *osbtk.ClientSession
-	ownsSession bool
-	closed      bool
+	*spriteBase
+	api *osbtk.AnimationService
 }
 
 func newAnimationBase(api *osbtk.AnimationService, session *osbtk.ClientSession, owns bool, layer, sprite int32) *animationBase {
-	return &animationBase{api: api, session: session, ownsSession: owns, layer: layer, sprite: sprite}
-}
-
-// Close releases this client's native bridge if it owns one.
-func (c *animationBase) Close() {
-	if c.closed {
-		return
-	}
-	c.closed = true
-	if c.ownsSession && c.session != nil {
-		c.session.Close()
-	}
-}
-
-// Closed reports whether this client has been closed.
-func (c *animationBase) Closed() bool {
-	if c.closed {
-		return true
-	}
-	return c.session != nil && c.session.Closed()
-}
-
-// Layer returns the bound layer handle.
-func (c *animationBase) Layer() int32 {
-	return c.layer
-}
-
-// Sprite returns the bound sprite handle.
-func (c *animationBase) Sprite() int32 {
-	return c.sprite
+	return &animationBase{spriteBase: newSpriteBase(session.API.SpriteAPI, session, owns, layer, sprite), api: api}
 }
 
 // EndTime: Return the effective end time of the animation sprite in milliseconds.

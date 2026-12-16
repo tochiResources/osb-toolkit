@@ -3,12 +3,17 @@ import { join } from 'node:path';
 
 import { targets } from '../shared';
 import {
+  ancestorsOf,
+  clientParent,
+  inheritedOperationOwner,
   osbClientResultInfo,
   optionFor,
   orderedProperties,
+  ownOperations,
   readContract,
   refName,
   snake,
+  syntheticClientTags,
   tagConstants,
 } from './shared';
 import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from './shared';
@@ -18,10 +23,10 @@ const rustRuntimeTags = ['Generator', 'Layer', 'Group', 'Sprite', 'Animation', '
 
 /** Every tag whose operations are all stateless, derived from the contract. */
 function rustStatelessTags(contract: Contract): string[] {
-  return [...contract.operations]
+  const tags = [...contract.operations]
     .filter(([, operations]) => operations.length > 0 && operations.every(op => !op.runtime))
-    .map(([tag]) => tag)
-    .sort();
+    .map(([tag]) => tag);
+  return [...new Set([...tags, ...syntheticClientTags])].sort();
 }
 
 function rustTypeName(property: OptionProperty): string {
@@ -389,7 +394,7 @@ function rustRuntimeBody(tag: string, op: Operation): string {
         '            "origin": options.origin,',
         '            "position": options.position,',
         '        }))?;',
-        '        Ok(Animation { sb: &mut *self.sb, handle })',
+        '        Ok(Animation { sprite: Sprite { sb: &mut *self.sb, handle } })',
       ].join('\n');
     case 'Layer.createSample':
       return [
@@ -488,7 +493,7 @@ function rustRuntimeBody(tag: string, op: Operation): string {
         '            "origin": options.origin,',
         '            "position": options.position,',
         '        }))?;',
-        '        Ok(Animation { sb: &mut *self.sb, handle })',
+        '        Ok(Animation { sprite: Sprite { sb: &mut *self.sb, handle } })',
       ].join('\n');
     case 'Group.createGroup':
       return 'let handle: models::LayerHandle = self.sb.exec(json!({ "op": "Group.createGroup", "layer": self.handle.layer }))?;\n        Ok(Group { sb: &mut *self.sb, handle })';
@@ -692,6 +697,53 @@ function rustMethod(tag: string, op: Operation, option: OptionModel | undefined)
   )}, Error> {\n${conversion}        ${rustStatelessBody(tag, op, option)}\n    }`;
 }
 
+const rustSceneTags = new Set(Object.keys(clientParent));
+
+function rustSceneOperations(contract: Contract, tag: string): { op: Operation; owner: string }[] {
+  const result: { op: Operation; owner: string }[] = [];
+  const seen = new Set<string>();
+  const push = (op: Operation, owner: string) => {
+    if (seen.has(op.name)) return;
+    seen.add(op.name);
+    result.push({ op, owner });
+  };
+  for (const op of contract.operations.get(tag) ?? []) {
+    push(op, inheritedOperationOwner(contract, tag, op.name) ?? tag);
+  }
+  for (const ancestor of ancestorsOf(tag)) {
+    for (const op of contract.operations.get(ancestor) ?? []) push(op, ancestor);
+  }
+  return result;
+}
+
+function rustTraitMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
+  const hasOptions = (option?.properties.length ?? 0) > 0;
+  const args = hasOptions ? `options: impl Into<${option!.name}>` : '';
+  const conversion = hasOptions ? `        let options: ${option!.name} = options.into();\n` : '';
+  const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
+  return `${doc}    fn ${snake(op.name)}(${args}) -> Result<${rustResultType(
+    tag,
+    op
+  )}, Error> {\n${conversion}        ${rustStatelessBody(tag, op, option)}\n    }`;
+}
+
+function rustSceneForward(
+  tag: string,
+  op: Operation,
+  owner: string,
+  option: OptionModel | undefined
+): string {
+  const hasOptions = (option?.properties.length ?? 0) > 0;
+  const args = hasOptions ? `options: impl Into<${option!.name}>` : '';
+  const argsCall = hasOptions ? 'options' : '';
+  const doc = op.description ? `    /// ${op.description.replace(/\s+/g, ' ').trim()}\n` : '';
+  const allow = op.name === 'new' ? '    #[allow(clippy::new_ret_no_self)]\n' : '';
+  return `${doc}${allow}    pub fn ${snake(op.name)}(${args}) -> Result<${rustResultType(
+    owner,
+    op
+  )}, Error> {\n        <Self as ${owner}Ops>::${snake(op.name)}(${argsCall})\n    }`;
+}
+
 function rustRuntimeMethod(tag: string, op: Operation, option: OptionModel | undefined): string {
   const hasOptions = (option?.properties.length ?? 0) > 0;
   const specialLookup = tag === 'Generator' && rustGeneratorLookupNames.has(op.name);
@@ -824,24 +876,39 @@ impl crate::Disposable for Sprite<'_> {
 }`;
   }
   if (tag === 'Animation') {
+    const spriteMethods = methods
+      .replaceAll('self.handle', 'self.sprite.handle')
+      .replaceAll('self.sb', 'self.sprite.sb');
     return `/// The osb_client \`Animation\` client bound to a live runtime.
 pub struct Animation<'a> {
-    sb: &'a mut crate::Runtime,
-    handle: models::Handle,
+    sprite: Sprite<'a>,
 }
 
 impl<'a> Animation<'a> {
     /// The animation's layer handle.
     pub fn layer(&self) -> i32 {
-        self.handle.layer
+        self.sprite.layer()
     }
 
     /// The animation's index within its layer.
     pub fn sprite(&self) -> i32 {
-        self.handle.sprite
+        self.sprite.sprite()
     }
 
-${methods}
+${spriteMethods}
+}
+
+impl<'a> std::ops::Deref for Animation<'a> {
+    type Target = Sprite<'a>;
+    fn deref(&self) -> &Self::Target {
+        &self.sprite
+    }
+}
+
+impl<'a> std::ops::DerefMut for Animation<'a> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.sprite
+    }
 }
 
 impl crate::Disposable for Animation<'_> {
@@ -1032,13 +1099,47 @@ export function emitRustOsbClient(): void {
     })
     .join('\n\n');
 
+  const sceneTraitDefs = [...rustSceneTags]
+    .sort()
+    .map(tag => {
+      const parent = clientParent[tag] as string | undefined;
+      const methods = ownOperations(contract, tag)
+        .map(op => rustTraitMethod(tag, op, optionFor(contract, op)))
+        .join('\n\n');
+      return `/// The abstract \`${tag}\` scene-object operations shared by its subclasses.
+pub trait ${tag}Ops${parent ? `: ${parent}Ops` : ''} {${methods ? `\n${methods}\n` : ''}}`;
+    })
+    .join('\n\n');
+
   const statelessClasses = statelessTags
     .map(tag => {
+      if (rustSceneTags.has(tag)) {
+        const methods = rustSceneOperations(contract, tag)
+          .map(({ op, owner }) => rustSceneForward(tag, op, owner, optionFor(contract, op)))
+          .join('\n\n');
+        const traitImpls = [...ancestorsOf(tag).reverse(), tag]
+          .map(name => `impl ${name}Ops for ${tag} {}`)
+          .join('\n');
+        const constants = rustConstants(tagConstants(contract, tag));
+        return `/// The stateless osb_client \`${tag}\` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct ${tag};
+
+impl ${tag} {
+${constants ? `${constants}\n\n` : ''}${methods}
+}
+
+${traitImpls}`;
+      }
       const methods = (contract.operations.get(tag) ?? [])
         .map(op => rustMethod(tag, op, optionFor(contract, op)))
         .join('\n\n');
       const constants = rustConstants(tagConstants(contract, tag));
-      return `/// The stateless osb_client \`${tag}\` client. Call its associated functions directly; it has no instance state and does not need disposal.\npub struct ${tag};\n\nimpl ${tag} {\n${constants ? `${constants}\n\n` : ''}${methods}\n}`;
+      return `/// The stateless osb_client \`${tag}\` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct ${tag};
+
+impl ${tag} {
+${constants ? `${constants}\n\n` : ''}${methods}
+}`;
     })
     .join('\n\n');
 
@@ -1107,6 +1208,8 @@ use crate::models;
 ${structs}
 
 ${customStructs}
+
+${sceneTraitDefs}
 
 ${statelessClasses}
 

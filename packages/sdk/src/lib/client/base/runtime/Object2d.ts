@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { Object2dAPI } from '../../../api/Object2dAPI';
+import { Object2dAPI } from '../../../api/Object2dAPI';
 import type { Node2d } from '../../../models/Node2d';
 import type { Node2dChild } from '../../../models/Node2dChild';
 import type { Object2dState } from '../../../models/Object2dState';
@@ -9,14 +9,14 @@ import { isNode2dAddChildOptions, isNode2dAddChildrenOptions, isObject2dStateOpt
 /**
  * The stateless osbClient `Object2d` base client.
  */
-export class Object2d {
+export abstract class Object2d {
     /** The stateless native bridge configuration resolved by the `Object2d` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Object2d` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Object2d` API client bound to the stateless native bridge. */
-    protected static get api(): Object2dAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Object2d` must be bound to a stateless native bridge.');
     }
 
@@ -48,7 +48,7 @@ export class Object2d {
         const options: Node2dAddChildOptions = isNode2dAddChildOptions(optionsOrChild)
             ? optionsOrChild
             : ({ child: optionsOrChild, node: node } as Node2dAddChildOptions);
-        return this.api.addChild(options);
+        return new Object2dAPI(this.configuration).addChild(options);
     }
 
     /**
@@ -79,7 +79,7 @@ export class Object2d {
         const options: Node2dAddChildrenOptions = isNode2dAddChildrenOptions(optionsOrChildren)
             ? optionsOrChildren
             : ({ children: optionsOrChildren, node: node } as Node2dAddChildrenOptions);
-        return this.api.addChildren(options);
+        return new Object2dAPI(this.configuration).addChildren(options);
     }
 
     /**
@@ -110,6 +110,6 @@ export class Object2d {
         const options: Object2dStateOptions = isObject2dStateOptions(optionsOrNode)
             ? optionsOrNode
             : ({ node: optionsOrNode, time: time } as Object2dStateOptions);
-        return this.api.stateAt(options);
+        return new Object2dAPI(this.configuration).stateAt(options);
     }
 }

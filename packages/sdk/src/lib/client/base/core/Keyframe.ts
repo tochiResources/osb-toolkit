@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { KeyframeAPI } from '../../../api/KeyframeAPI';
+import { KeyframeAPI } from '../../../api/KeyframeAPI';
 import type { Channel2d } from '../../../models/Channel2d';
 import type { Easing } from '../../../models/Easing';
 import type { KeyframeTransformValue } from '../../../models/KeyframeTransformValue';
@@ -12,14 +12,14 @@ import { isHelperOptions, isKeyframeAlignKeyframesOptions, isKeyframeEaseKeyfram
 /**
  * The stateless osbClient `Keyframe` base client.
  */
-export class Keyframe {
+export abstract class Keyframe {
     /** The stateless native bridge configuration resolved by the `Keyframe` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Keyframe` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Keyframe` API client bound to the stateless native bridge. */
-    protected static get api(): KeyframeAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Keyframe` must be bound to a stateless native bridge.');
     }
 
@@ -111,7 +111,7 @@ export class Keyframe {
         const options: KeyframeAlignKeyframesOptions = isKeyframeAlignKeyframesOptions(optionsOrBeat)
             ? optionsOrBeat
             : ({ beat: optionsOrBeat, channel: channel, commands: commands, kind: kind, offset: offset, subdivision: subdivision } as KeyframeAlignKeyframesOptions);
-        return (await this.api.alignKeyframes(options)).value;
+        return (await new KeyframeAPI(this.configuration).alignKeyframes(options)).value;
     }
 
     /**
@@ -150,7 +150,7 @@ export class Keyframe {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
-        return (await this.api.call(options)).value;
+        return (await new KeyframeAPI(this.configuration).call(options)).value;
     }
 
     /**
@@ -222,7 +222,7 @@ export class Keyframe {
         const options: KeyframeEaseKeyframesOptions = isKeyframeEaseKeyframesOptions(optionsOrEasing)
             ? optionsOrEasing
             : ({ easing: optionsOrEasing, channel: channel, commands: commands, kind: kind, samples: samples } as KeyframeEaseKeyframesOptions);
-        return (await this.api.easeKeyframes(options)).value;
+        return (await new KeyframeAPI(this.configuration).easeKeyframes(options)).value;
     }
 
     /**
@@ -313,7 +313,7 @@ export class Keyframe {
         const options: KeyframeFlattenOptions = isKeyframeFlattenOptions(optionsOrAxis)
             ? optionsOrAxis
             : ({ axis: optionsOrAxis, channel: channel, commands: commands, kind: kind, mode: mode, value: value } as KeyframeFlattenOptions);
-        return (await this.api.flatten(options)).value;
+        return (await new KeyframeAPI(this.configuration).flatten(options)).value;
     }
 
     /**
@@ -418,7 +418,7 @@ export class Keyframe {
         const options: KeyframeLoopKeyframesOptions = isKeyframeLoopKeyframesOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, commands: commands, count: count, end: end, kind: kind, pingPong: pingPong, start: start } as KeyframeLoopKeyframesOptions);
-        return (await this.api.loopKeyframes(options)).value;
+        return (await new KeyframeAPI(this.configuration).loopKeyframes(options)).value;
     }
 
     /**
@@ -490,7 +490,7 @@ export class Keyframe {
         const options: KeyframeMergeKeyframesOptions = isKeyframeMergeKeyframesOptions(optionsOrOther)
             ? optionsOrOther
             : ({ other: optionsOrOther, amount: amount, channel: channel, commands: commands, kind: kind } as KeyframeMergeKeyframesOptions);
-        return (await this.api.mergeKeyframes(options)).value;
+        return (await new KeyframeAPI(this.configuration).mergeKeyframes(options)).value;
     }
 
     /**
@@ -568,7 +568,7 @@ export class Keyframe {
         const options: KeyframeMirrorOptions = isKeyframeMirrorOptions(optionsOrAxis)
             ? optionsOrAxis
             : ({ axis: optionsOrAxis, channel: channel, commands: commands, kind: kind, pivot: pivot } as KeyframeMirrorOptions);
-        return (await this.api.mirror(options)).value;
+        return (await new KeyframeAPI(this.configuration).mirror(options)).value;
     }
 
     /**
@@ -646,7 +646,7 @@ export class Keyframe {
         const options: KeyframeOffsetKeyframesOptions = isKeyframeOffsetKeyframesOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, commands: commands, delta: delta, deltaChannel: deltaChannel, kind: kind } as KeyframeOffsetKeyframesOptions);
-        return (await this.api.offsetKeyframes(options)).value;
+        return (await new KeyframeAPI(this.configuration).offsetKeyframes(options)).value;
     }
 
     /**
@@ -737,7 +737,7 @@ export class Keyframe {
         const options: KeyframePulseOptions = isKeyframePulseOptions(optionsOrAmplitude)
             ? optionsOrAmplitude
             : ({ amplitude: optionsOrAmplitude, base: base, duration: duration, frequency: frequency, phase: phase, step: step } as KeyframePulseOptions);
-        return (await this.api.pulse(options)).value;
+        return (await new KeyframeAPI(this.configuration).pulse(options)).value;
     }
 
     /**
@@ -857,7 +857,7 @@ export class Keyframe {
         const options: KeyframeRandomizeOptions = isKeyframeRandomizeOptions(optionsOrAxis)
             ? optionsOrAxis
             : ({ axis: optionsOrAxis, channel: channel, commands: commands, kind: kind, max: max, min: min, seed: seed, step: step } as KeyframeRandomizeOptions);
-        return (await this.api.randomize(options)).value;
+        return (await new KeyframeAPI(this.configuration).randomize(options)).value;
     }
 
     /**
@@ -962,7 +962,7 @@ export class Keyframe {
         const options: KeyframeRepeatKeyframesOptions = isKeyframeRepeatKeyframesOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, commands: commands, count: count, end: end, kind: kind, pingPong: pingPong, start: start } as KeyframeRepeatKeyframesOptions);
-        return (await this.api.repeatKeyframes(options)).value;
+        return (await new KeyframeAPI(this.configuration).repeatKeyframes(options)).value;
     }
 
     /**
@@ -1040,7 +1040,7 @@ export class Keyframe {
         const options: KeyframeResampleKeyframesOptions = isKeyframeResampleKeyframesOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, commands: commands, count: count, kind: kind, step: step } as KeyframeResampleKeyframesOptions);
-        return (await this.api.resampleKeyframes(options)).value;
+        return (await new KeyframeAPI(this.configuration).resampleKeyframes(options)).value;
     }
 
     /**
@@ -1118,7 +1118,7 @@ export class Keyframe {
         const options: KeyframeReverseKeyframesOptions = isKeyframeReverseKeyframesOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, commands: commands, end: end, kind: kind, start: start } as KeyframeReverseKeyframesOptions);
-        return (await this.api.reverseKeyframes(options)).value;
+        return (await new KeyframeAPI(this.configuration).reverseKeyframes(options)).value;
     }
 
     /**
@@ -1178,7 +1178,7 @@ export class Keyframe {
         const options: KeyframeScaleKeyframesOptions = isKeyframeScaleKeyframesOptions(optionsOrFactor)
             ? optionsOrFactor
             : ({ factor: optionsOrFactor, channel: channel, commands: commands, kind: kind } as KeyframeScaleKeyframesOptions);
-        return (await this.api.scaleKeyframes(options)).value;
+        return (await new KeyframeAPI(this.configuration).scaleKeyframes(options)).value;
     }
 
     /**
@@ -1256,7 +1256,7 @@ export class Keyframe {
         const options: KeyframeScatterOptions = isKeyframeScatterOptions(optionsOrCount)
             ? optionsOrCount
             : ({ count: optionsOrCount, max: max, min: min, seed: seed, spread: spread } as KeyframeScatterOptions);
-        return (await this.api.scatter(options)).value;
+        return (await new KeyframeAPI(this.configuration).scatter(options)).value;
     }
 
     /**
@@ -1334,7 +1334,7 @@ export class Keyframe {
         const options: KeyframeSimplifyKeyframesOptions = isKeyframeSimplifyKeyframesOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, commands: commands, decimals: decimals, kind: kind, tolerance: tolerance } as KeyframeSimplifyKeyframesOptions);
-        return (await this.api.simplifyKeyframes(options)).value;
+        return (await new KeyframeAPI(this.configuration).simplifyKeyframes(options)).value;
     }
 
     /**
@@ -1400,7 +1400,7 @@ export class Keyframe {
         const options: KeyframeSmoothKeyframesOptions = isKeyframeSmoothKeyframesOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, commands: commands, kind: kind, window: window } as KeyframeSmoothKeyframesOptions);
-        return (await this.api.smoothKeyframes(options)).value;
+        return (await new KeyframeAPI(this.configuration).smoothKeyframes(options)).value;
     }
 
     /**
@@ -1431,6 +1431,6 @@ export class Keyframe {
         const options: KeyframeStaggerOptions = isKeyframeStaggerOptions(optionsOrIndex)
             ? optionsOrIndex
             : ({ index: optionsOrIndex, step: step } as KeyframeStaggerOptions);
-        return (await this.api.stagger(options)).value;
+        return (await new KeyframeAPI(this.configuration).stagger(options)).value;
     }
 }

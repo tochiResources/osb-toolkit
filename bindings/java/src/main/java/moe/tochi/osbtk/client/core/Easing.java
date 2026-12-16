@@ -19,13 +19,4 @@ public abstract class Easing extends moe.tochi.osbtk.client.base.core.Easing {
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Easing` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static EasingAPI api() {
-        return new EasingAPI(configuration());
-    }
 }

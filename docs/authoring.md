@@ -369,6 +369,29 @@ const values = await createStoryboard(async generator => {
 `Scene3d.generate` bakes through a default camera. Use `World.generate` to bake
 through a camera hosted by a world.
 
+### Scene-object client inheritance
+
+The generated scene-object clients use a real inheritance hierarchy over
+abstract base classes instead of duplicating operations per class:
+
+- `Object2d` (abstract) -> `Node2d`, `Sprite2d` (abstract) ->
+  `Line2d` / `Triangle2d` / `Mesh2d`.
+- `Object3d` (abstract) -> `Node3d`, `Sprite3d` (abstract) ->
+  `Line3d` / `Triangle3d` / `Mesh3d`.
+- Runtime `Animation` inherits `Sprite`, and the abstract effect generator
+  subclasses the abstract generated `Generator` base and adds abstract
+  `generate()`.
+
+Base classes cannot be instantiated directly; the 2D and 3D trees stay
+independent so 2D operations never leak into 3D leaves. Shared operations such
+as `addChild`, `addChildren` and `stateAt` are declared once on
+`Object2d`/`Object3d` and inherited by `Node2d`/`Node3d`, `Sprite2d`/`Sprite3d`
+and the concrete line/triangle/mesh leaves. TypeScript, C#, Java, Python and C++
+use native `abstract` classes/inheritance; Go embeds base structs so methods are
+promoted; Rust expresses the tree with `Object2d`/`Object3d` hierarchy traits,
+`Deref` forwarding on scene leaves and `Object2dOps`/`Object3dOps` trait
+supertraits for the generated `osb_client` classes.
+
 ### Generic storyboard sprites and sprite groups as children
 
 Every child operation accepts an existing scene node, a generic

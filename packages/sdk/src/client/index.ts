@@ -37,6 +37,8 @@ import {
   Procedural,
   Scene2d,
   Scene3d,
+  Sprite2d,
+  Sprite3d,
   Subdivision,
   Text,
   Timeline,
@@ -80,6 +82,8 @@ export {
   Scene2d,
   StoryboardField,
   Scene3d,
+  Sprite2d,
+  Sprite3d,
   Subdivision,
   Text,
   TimelineContext,
@@ -186,6 +190,10 @@ export interface Client {
   storyboardField: typeof StoryboardField;
   /** The osu! playfield constants and stateless convention operations. */
   osuPlayfield: typeof OsuPlayfield;
+  /** The abstract 2D sprite base class shared by 2D scene leaves. */
+  sprite2d: typeof Sprite2d;
+  /** The abstract 3D sprite base class shared by 3D scene leaves. */
+  sprite3d: typeof Sprite3d;
   /** The 2D object-value library. */
   object2d: typeof Object2d;
   /** The 3D object-value library (including the parser). */
@@ -253,6 +261,8 @@ export function createClient(configuration?: Configuration, context?: IOContext)
     origin: Origin,
     storyboardField: StoryboardField,
     osuPlayfield: OsuPlayfield,
+    sprite2d: Sprite2d,
+    sprite3d: Sprite3d,
     object2d: Object2d,
     object3d: Object3d,
     subdivision: Subdivision,

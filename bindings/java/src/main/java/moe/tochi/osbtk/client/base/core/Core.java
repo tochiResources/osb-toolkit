@@ -23,9 +23,9 @@ import moe.tochi.osbtk.client.MathOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Core` base client.
+ * The abstract stateless OsbClient `Core` base client.
  */
-public class Core {
+public abstract class Core {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -33,15 +33,6 @@ public class Core {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Core` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static CoreAPI api() {
-        return new CoreAPI(configuration());
     }
 
     /**
@@ -64,7 +55,7 @@ public class Core {
      * @return The eased value at `t`
      */
     public static double applyEasing(ApplyEasingOptions options) throws ApiException {
-        return api().applyEasing(new ApplyEasingRequest()
+        return new CoreAPI(configuration()).applyEasing(new ApplyEasingRequest()
             .easing(options.easing)
             .t(options.t)).getValue();
     }
@@ -113,7 +104,7 @@ public class Core {
      * @return The eased value at `t` for the named or cubic-bezier easing
      */
     public static double easingValue(EasingValueOptions options) throws ApiException {
-        return api().easingValue(new EasingValueRequest()
+        return new CoreAPI(configuration()).easingValue(new EasingValueRequest()
             .cubicBezier(options.cubicBezier)
             .easing(options.easing)
             .t(options.t)).getValue();
@@ -140,7 +131,7 @@ public class Core {
      * @return The anchor offset for the origin
      */
     public static moe.tochi.osbtk.model.Vector2 getOriginVector(GetOriginVectorOptions options) throws ApiException {
-        return api().getOriginVector(new GetOriginVectorRequest()
+        return new CoreAPI(configuration()).getOriginVector(new GetOriginVectorRequest()
             .height(options.height)
             .origin(options.origin)
             .width(options.width));
@@ -168,7 +159,7 @@ public class Core {
      * @return Whether the sprite's bounds intersect the screen
      */
     public static boolean inScreenBounds(InScreenBoundsOptions options) throws ApiException {
-        return api().inScreenBounds(new InScreenBoundsRequest()
+        return new CoreAPI(configuration()).inScreenBounds(new InScreenBoundsRequest()
             .origin(options.origin)
             .position(options.position)
             .rotation(options.rotation)
@@ -206,7 +197,7 @@ public class Core {
      * @return The stateless math result
      */
     public static moe.tochi.osbtk.model.MathResult math(MathOptions options) throws ApiException {
-        return api().math(new MathRequest()
+        return new CoreAPI(configuration()).math(new MathRequest()
             .args(options.args)
             .name(options.name));
     }
@@ -217,6 +208,6 @@ public class Core {
      * @return The runtime version
      */
     public static String version() throws ApiException {
-        return api().version().getVersion();
+        return new CoreAPI(configuration()).version().getVersion();
     }
 }

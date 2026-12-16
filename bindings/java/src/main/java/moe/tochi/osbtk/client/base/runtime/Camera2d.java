@@ -11,9 +11,9 @@ import moe.tochi.osbtk.client.Camera2dStateOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Camera2d` base client.
+ * The abstract stateless OsbClient `Camera2d` base client.
  */
-public class Camera2d {
+public abstract class Camera2d {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -24,21 +24,12 @@ public class Camera2d {
     }
 
     /**
-     * Returns the generated `Camera2d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Camera2dAPI api() {
-        return new Camera2dAPI(configuration());
-    }
-
-    /**
      * Create an empty 2D camera value to add to a world.
      *
      * @return A new 2D camera value
      */
     public static moe.tochi.osbtk.model.Camera2d create() throws ApiException {
-        return api().create();
+        return new Camera2dAPI(configuration()).create();
     }
 
     /**
@@ -61,7 +52,7 @@ public class Camera2d {
      * @return The sampled 2D camera
      */
     public static moe.tochi.osbtk.model.Camera2dState stateAt(Camera2dStateOptions options) throws ApiException {
-        return api().stateAt(new Camera2dStateRequest()
+        return new Camera2dAPI(configuration()).stateAt(new Camera2dStateRequest()
             .camera(options.camera)
             .time(options.time));
     }

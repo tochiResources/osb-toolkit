@@ -47,9 +47,9 @@ import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Command` base client.
+ * The abstract stateless OsbClient `Command` base client.
  */
-public class Command {
+public abstract class Command {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -57,15 +57,6 @@ public class Command {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Command` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static CommandAPI api() {
-        return new CommandAPI(configuration());
     }
 
     /**
@@ -141,7 +132,7 @@ public class Command {
      * @return The command list aligned to the beat grid and value step
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> alignCommands(CommandAlignCommandsOptions options) throws ApiException {
-        return api().alignCommands(new CommandAlignCommandsRequest()
+        return new CommandAPI(configuration()).alignCommands(new CommandAlignCommandsRequest()
             .beat(options.beat)
             .commands(options.commands)
             .offset(options.offset)
@@ -190,7 +181,7 @@ public class Command {
      * @return The command list re-eased with the cubic-bezier curve
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> applyBezier(CommandApplyBezierOptions options) throws ApiException {
-        return api().applyBezier(new CommandApplyBezierRequest()
+        return new CommandAPI(configuration()).applyBezier(new CommandApplyBezierRequest()
             .commands(options.commands)
             .kind(options.kind)
             .samples(options.samples)
@@ -235,7 +226,7 @@ public class Command {
      * @return The command list re-eased across the requested spans
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> applyEasing(CommandApplyEasingOptions options) throws ApiException {
-        return api().applyEasing(new CommandApplyEasingRequest()
+        return new CommandAPI(configuration()).applyEasing(new CommandApplyEasingRequest()
             .commands(options.commands)
             .easing(options.easing)
             .kind(options.kind)
@@ -273,7 +264,7 @@ public class Command {
      * @return The transformed command list
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> call(HelperOptions options) throws ApiException {
-        return api().call(new HelperRequest()
+        return new CommandAPI(configuration()).call(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
     }
@@ -322,7 +313,7 @@ public class Command {
      * @return The command list with duplicated copies appended
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> duplicateCommands(CommandDuplicateCommandsOptions options) throws ApiException {
-        return api().duplicateCommands(new CommandDuplicateCommandsRequest()
+        return new CommandAPI(configuration()).duplicateCommands(new CommandDuplicateCommandsRequest()
             .commands(options.commands)
             .count(options.count)
             .offset(options.offset)).getValue();
@@ -386,7 +377,7 @@ public class Command {
      * @return The command list after filtering matches
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> filterCommands(CommandFilterCommandsOptions options) throws ApiException {
-        return api().filterCommands(new CommandFilterCommandsRequest()
+        return new CommandAPI(configuration()).filterCommands(new CommandFilterCommandsRequest()
             .commands(options.commands)
             .end(options.end)
             .kind(options.kind)
@@ -451,7 +442,7 @@ public class Command {
      * @return The commands flattened to a constant value or mode
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> flattenCommands(CommandFlattenCommandsOptions options) throws ApiException {
-        return api().flattenCommands(new CommandFlattenCommandsRequest()
+        return new CommandAPI(configuration()).flattenCommands(new CommandFlattenCommandsRequest()
             .commands(options.commands)
             .kind(options.kind)
             .mode(options.mode)
@@ -502,7 +493,7 @@ public class Command {
      * @return The command list with scalar values mapped
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> mapCommands(CommandMapCommandsOptions options) throws ApiException {
-        return api().mapCommands(new CommandMapCommandsRequest()
+        return new CommandAPI(configuration()).mapCommands(new CommandMapCommandsRequest()
             .commands(options.commands)
             .valueOffset(options.valueOffset)
             .valueScale(options.valueScale)).getValue();
@@ -539,7 +530,7 @@ public class Command {
      * @return The command list with adjacent compatible commands merged
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> mergeCommands(CommandMergeCommandsOptions options) throws ApiException {
-        return api().mergeCommands(new CommandMergeCommandsRequest()
+        return new CommandAPI(configuration()).mergeCommands(new CommandMergeCommandsRequest()
             .commands(options.commands)
             .tolerance(options.tolerance)).getValue();
     }
@@ -588,7 +579,7 @@ public class Command {
      * @return The command list quantized in time and value
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> quantizeCommands(CommandQuantizeCommandsOptions options) throws ApiException {
-        return api().quantizeCommands(new CommandQuantizeCommandsRequest()
+        return new CommandAPI(configuration()).quantizeCommands(new CommandQuantizeCommandsRequest()
             .commands(options.commands)
             .timeStep(options.timeStep)
             .valueStep(options.valueStep)).getValue();
@@ -652,7 +643,7 @@ public class Command {
      * @return The command list with seeded value jitter applied
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> randomizeCommands(CommandRandomizeCommandsOptions options) throws ApiException {
-        return api().randomizeCommands(new CommandRandomizeCommandsRequest()
+        return new CommandAPI(configuration()).randomizeCommands(new CommandRandomizeCommandsRequest()
             .commands(options.commands)
             .max(options.max)
             .min(options.min)
@@ -717,7 +708,7 @@ public class Command {
      * @return The command list with matching commands removed
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> removeCommands(CommandRemoveCommandsOptions options) throws ApiException {
-        return api().removeCommands(new CommandRemoveCommandsRequest()
+        return new CommandAPI(configuration()).removeCommands(new CommandRemoveCommandsRequest()
             .commands(options.commands)
             .end(options.end)
             .kind(options.kind)
@@ -745,7 +736,7 @@ public class Command {
      * @return The reversed command list
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> reverseCommands(CommandReverseCommandsOptions options) throws ApiException {
-        return api().reverseCommands(new CommandReverseCommandsRequest()
+        return new CommandAPI(configuration()).reverseCommands(new CommandReverseCommandsRequest()
             .commands(options.commands)
             .end(options.end)
             .start(options.start)).getValue();
@@ -784,7 +775,7 @@ public class Command {
      * @return The commands with times scaled around the anchor
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> scaleCommands(CommandScaleCommandsOptions options) throws ApiException {
-        return api().scaleCommands(new CommandScaleCommandsRequest()
+        return new CommandAPI(configuration()).scaleCommands(new CommandScaleCommandsRequest()
             .anchor(options.anchor)
             .commands(options.commands)
             .factor(options.factor)).getValue();
@@ -848,7 +839,7 @@ public class Command {
      * @return The commands matching the kind and time filter
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> selectCommands(CommandSelectCommandsOptions options) throws ApiException {
-        return api().selectCommands(new CommandSelectCommandsRequest()
+        return new CommandAPI(configuration()).selectCommands(new CommandSelectCommandsRequest()
             .commands(options.commands)
             .end(options.end)
             .kind(options.kind)
@@ -875,7 +866,7 @@ public class Command {
      * @return The command list with the easing updated
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> setEasing(CommandSetEasingOptions options) throws ApiException {
-        return api().setEasing(new CommandSetEasingRequest()
+        return new CommandAPI(configuration()).setEasing(new CommandSetEasingRequest()
             .commands(options.commands)
             .easing(options.easing)).getValue();
     }
@@ -900,7 +891,7 @@ public class Command {
      * @return The commands with start and end times shifted
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> shiftCommands(CommandShiftCommandsOptions options) throws ApiException {
-        return api().shiftCommands(new CommandShiftCommandsRequest()
+        return new CommandAPI(configuration()).shiftCommands(new CommandShiftCommandsRequest()
             .commands(options.commands)
             .delta(options.delta)).getValue();
     }
@@ -925,7 +916,7 @@ public class Command {
      * @return The command list split at the requested time
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> splitCommands(CommandSplitCommandsOptions options) throws ApiException {
-        return api().splitCommands(new CommandSplitCommandsRequest()
+        return new CommandAPI(configuration()).splitCommands(new CommandSplitCommandsRequest()
             .at(options.at)
             .commands(options.commands)).getValue();
     }

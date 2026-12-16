@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.timeline_api import TimelineAPI
 from ....models.channel2d import Channel2d
 from ....models.helper_request import HelperRequest
@@ -26,10 +28,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Timeline:
+class Timeline(ABC):
     """The stateless osb_client `Timeline` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Timeline` must be bound to a stateless native bridge.")
@@ -89,7 +92,7 @@ class Timeline:
             The timeline with the clip added
         """
         options = args[0] if args and isinstance(args[0], TimelineAddOptions) else TimelineAddOptions(*args, **kwargs)
-        return cls._api().add(TimelineAddRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).add(TimelineAddRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -125,7 +128,7 @@ class Timeline:
             Every timeline clip in shared time coordinates
         """
         options = args[0] if args and isinstance(args[0], TimelineAllClipsOptions) else TimelineAllClipsOptions(*args, **kwargs)
-        return cls._api().all_clips(TimelineAllClipsRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).all_clips(TimelineAllClipsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -175,7 +178,7 @@ class Timeline:
             The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return cls._api().call(HelperRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).call(HelperRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -211,7 +214,7 @@ class Timeline:
             The number of direct child timelines
         """
         options = args[0] if args and isinstance(args[0], TimelineChildCountOptions) else TimelineChildCountOptions(*args, **kwargs)
-        return cls._api().child_count(TimelineChildCountRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).child_count(TimelineChildCountRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -247,7 +250,7 @@ class Timeline:
             The total number of clips in the timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineClipCountOptions) else TimelineClipCountOptions(*args, **kwargs)
-        return cls._api().clip_count(TimelineClipCountRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).clip_count(TimelineClipCountRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -283,7 +286,7 @@ class Timeline:
             The latest clip end time in milliseconds
         """
         options = args[0] if args and isinstance(args[0], TimelineDurationOptions) else TimelineDurationOptions(*args, **kwargs)
-        return cls._api().duration(TimelineDurationRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).duration(TimelineDurationRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -319,7 +322,7 @@ class Timeline:
             The flattened timeline tree with absolute clip times
         """
         options = args[0] if args and isinstance(args[0], TimelineFlushOptions) else TimelineFlushOptions(*args, **kwargs)
-        return cls._api().flush(TimelineFlushRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).flush(TimelineFlushRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -369,7 +372,7 @@ class Timeline:
             The timeline with the child group added
         """
         options = args[0] if args and isinstance(args[0], TimelineGroupOptions) else TimelineGroupOptions(*args, **kwargs)
-        return cls._api().group(TimelineGroupRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).group(TimelineGroupRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -406,7 +409,7 @@ class Timeline:
             The timeline with the other tree overlaid
         """
         options = args[0] if args and isinstance(args[0], TimelineMergeOptions) else TimelineMergeOptions(*args, **kwargs)
-        return cls._api().merge(TimelineMergeRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).merge(TimelineMergeRequest(**to_kwargs(options))).value
 
     @classmethod
     def new(cls) -> TimelineTree:
@@ -415,7 +418,7 @@ class Timeline:
         Returns:
             An empty timeline tree
         """
-        return cls._api().new({}).value
+        return TimelineAPI(cls._configuration()).new({}).value
 
     @overload
     @classmethod
@@ -480,7 +483,7 @@ class Timeline:
             The repeated timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineRepeatOptions) else TimelineRepeatOptions(*args, **kwargs)
-        return cls._api().repeat(TimelineRepeatRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).repeat(TimelineRepeatRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -545,7 +548,7 @@ class Timeline:
             The time-reversed timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineReverseOptions) else TimelineReverseOptions(*args, **kwargs)
-        return cls._api().reverse(TimelineReverseRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).reverse(TimelineReverseRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -597,7 +600,7 @@ class Timeline:
             The time-scaled timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineScaleOptions) else TimelineScaleOptions(*args, **kwargs)
-        return cls._api().scale(TimelineScaleRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).scale(TimelineScaleRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -634,7 +637,7 @@ class Timeline:
             The shifted timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineShiftOptions) else TimelineShiftOptions(*args, **kwargs)
-        return cls._api().shift(TimelineShiftRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).shift(TimelineShiftRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -686,7 +689,7 @@ class Timeline:
             The sliced sub-timeline rebased to zero
         """
         options = args[0] if args and isinstance(args[0], TimelineSliceOptions) else TimelineSliceOptions(*args, **kwargs)
-        return cls._api().slice(TimelineSliceRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).slice(TimelineSliceRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -723,7 +726,7 @@ class Timeline:
             The staggered timeline tree
         """
         options = args[0] if args and isinstance(args[0], TimelineStaggerOptions) else TimelineStaggerOptions(*args, **kwargs)
-        return cls._api().stagger(TimelineStaggerRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).stagger(TimelineStaggerRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -759,4 +762,4 @@ class Timeline:
             The occupied start and end time, or `null` when empty
         """
         options = args[0] if args and isinstance(args[0], TimelineTimeRangeOptions) else TimelineTimeRangeOptions(*args, **kwargs)
-        return cls._api().time_range(TimelineTimeRangeRequest(**to_kwargs(options))).value
+        return TimelineAPI(cls._configuration()).time_range(TimelineTimeRangeRequest(**to_kwargs(options))).value

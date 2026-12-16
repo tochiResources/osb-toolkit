@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { HelpersAPI } from '../../../api/HelpersAPI';
+import { HelpersAPI } from '../../../api/HelpersAPI';
 import type { StoryboardCommand } from '../../../models/StoryboardCommand';
 import type { HelperOptions } from '../../options';
 import { isHelperOptions } from '../../options';
@@ -7,14 +7,14 @@ import { isHelperOptions } from '../../options';
 /**
  * The stateless osbClient `Helpers` base client.
  */
-export class Helpers {
+export abstract class Helpers {
     /** The stateless native bridge configuration resolved by the `Helpers` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Helpers` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Helpers` API client bound to the stateless native bridge. */
-    protected static get api(): HelpersAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Helpers` must be bound to a stateless native bridge.');
     }
 
@@ -54,7 +54,7 @@ export class Helpers {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
-        return (await this.api.call(options)).value;
+        return (await new HelpersAPI(this.configuration).call(options)).value;
     }
 
     /**
@@ -93,7 +93,7 @@ export class Helpers {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
-        return (await this.api.commands(options)).value;
+        return (await new HelpersAPI(this.configuration).commands(options)).value;
     }
 
     /**
@@ -132,6 +132,6 @@ export class Helpers {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
-        return (await this.api.keyframes(options)).value;
+        return (await new HelpersAPI(this.configuration).keyframes(options)).value;
     }
 }

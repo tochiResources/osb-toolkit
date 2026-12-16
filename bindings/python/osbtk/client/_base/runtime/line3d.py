@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.line3d_api import Line3dAPI
+from .sprite3d import Sprite3d as Sprite3dBase
 from ....models.line3d_create_request import Line3dCreateRequest
 from ....models.line3d_ex_create_request import Line3dExCreateRequest
 from ....models.node3d import Node3d
@@ -9,10 +12,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Line3d:
+class Line3d(Sprite3dBase, ABC):
     """The stateless osb_client `Line3d` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Line3d` must be bound to a stateless native bridge.")
@@ -101,7 +105,7 @@ class Line3d:
             A new 3D line node
         """
         options = args[0] if args and isinstance(args[0], Line3dCreateOptions) else Line3dCreateOptions(*args, **kwargs)
-        return cls._api().create(Line3dCreateRequest(**to_kwargs(options)))
+        return Line3dAPI(cls._configuration()).create(Line3dCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -346,4 +350,4 @@ class Line3d:
             A new extended 3D line node
         """
         options = args[0] if args and isinstance(args[0], Line3dExCreateOptions) else Line3dExCreateOptions(*args, **kwargs)
-        return cls._api().create_ex(Line3dExCreateRequest(**to_kwargs(options)))
+        return Line3dAPI(cls._configuration()).create_ex(Line3dExCreateRequest(**to_kwargs(options)))

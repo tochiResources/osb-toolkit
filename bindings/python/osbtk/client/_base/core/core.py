@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.core_api import CoreAPI
 from ....models.apply_easing_request import ApplyEasingRequest
 from ....models.cubic_bezier_easing import CubicBezierEasing
@@ -16,10 +18,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Core:
+class Core(ABC):
     """The stateless osb_client `Core` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Core` must be bound to a stateless native bridge.")
@@ -64,7 +67,7 @@ class Core:
             The eased value at `t`
         """
         options = args[0] if args and isinstance(args[0], ApplyEasingOptions) else ApplyEasingOptions(*args, **kwargs)
-        return cls._api().apply_easing(ApplyEasingRequest(**to_kwargs(options))).value
+        return CoreAPI(cls._configuration()).apply_easing(ApplyEasingRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -129,7 +132,7 @@ class Core:
             The eased value at `t` for the named or cubic-bezier easing
         """
         options = args[0] if args and isinstance(args[0], EasingValueOptions) else EasingValueOptions(*args, **kwargs)
-        return cls._api().easing_value(EasingValueRequest(**to_kwargs(options))).value
+        return CoreAPI(cls._configuration()).easing_value(EasingValueRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -167,7 +170,7 @@ class Core:
             The anchor offset for the origin
         """
         options = args[0] if args and isinstance(args[0], GetOriginVectorOptions) else GetOriginVectorOptions(*args, **kwargs)
-        return cls._api().get_origin_vector(GetOriginVectorRequest(**to_kwargs(options)))
+        return CoreAPI(cls._configuration()).get_origin_vector(GetOriginVectorRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -206,7 +209,7 @@ class Core:
             Whether the sprite's bounds intersect the screen
         """
         options = args[0] if args and isinstance(args[0], InScreenBoundsOptions) else InScreenBoundsOptions(*args, **kwargs)
-        return cls._api().in_screen_bounds(InScreenBoundsRequest(**to_kwargs(options))).value
+        return CoreAPI(cls._configuration()).in_screen_bounds(InScreenBoundsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -256,7 +259,7 @@ class Core:
             The stateless math result
         """
         options = args[0] if args and isinstance(args[0], MathOptions) else MathOptions(*args, **kwargs)
-        return cls._api().math(MathRequest(**to_kwargs(options)))
+        return CoreAPI(cls._configuration()).math(MathRequest(**to_kwargs(options)))
 
     @classmethod
     def version(cls) -> str:
@@ -265,4 +268,4 @@ class Core:
         Returns:
             The runtime version
         """
-        return cls._api().version().version
+        return CoreAPI(cls._configuration()).version().version

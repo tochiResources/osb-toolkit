@@ -1,5 +1,6 @@
 import type { Configuration } from '../../../runtime';
-import type { Mesh3dAPI } from '../../../api/Mesh3dAPI';
+import { Mesh3dAPI } from '../../../api/Mesh3dAPI';
+import { Sprite3d as Sprite3dBase } from './Sprite3d';
 import type { Node3d } from '../../../models/Node3d';
 import type { Mesh3dCreateOptions } from '../../options';
 import { isMesh3dCreateOptions } from '../../options';
@@ -7,14 +8,14 @@ import { isMesh3dCreateOptions } from '../../options';
 /**
  * The stateless osbClient `Mesh3d` base client.
  */
-export class Mesh3d {
+export abstract class Mesh3d extends Sprite3dBase {
     /** The stateless native bridge configuration resolved by the `Mesh3d` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Mesh3d` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Mesh3d` API client bound to the stateless native bridge. */
-    protected static get api(): Mesh3dAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Mesh3d` must be bound to a stateless native bridge.');
     }
 
@@ -51,6 +52,6 @@ export class Mesh3d {
         const options: Mesh3dCreateOptions = isMesh3dCreateOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName } as Mesh3dCreateOptions);
-        return this.api.create(options);
+        return new Mesh3dAPI(this.configuration).create(options);
     }
 }

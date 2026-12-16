@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { Camera2dAPI } from '../../../api/Camera2dAPI';
+import { Camera2dAPI } from '../../../api/Camera2dAPI';
 import type { Camera2d as Camera2dModel } from '../../../models/Camera2d';
 import type { Camera2dState } from '../../../models/Camera2dState';
 import type { Camera2dStateOptions } from '../../options';
@@ -8,14 +8,14 @@ import { isCamera2dStateOptions } from '../../options';
 /**
  * The stateless osbClient `Camera2d` base client.
  */
-export class Camera2d {
+export abstract class Camera2d {
     /** The stateless native bridge configuration resolved by the `Camera2d` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Camera2d` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Camera2d` API client bound to the stateless native bridge. */
-    protected static get api(): Camera2dAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Camera2d` must be bound to a stateless native bridge.');
     }
 
@@ -25,7 +25,7 @@ export class Camera2d {
      * @returns A new 2D camera value
      */
     static async create(): Promise<Camera2dModel> {
-        return this.api.create();
+        return new Camera2dAPI(this.configuration).create();
     }
 
     /**
@@ -56,6 +56,6 @@ export class Camera2d {
         const options: Camera2dStateOptions = isCamera2dStateOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, time: time } as Camera2dStateOptions);
-        return this.api.stateAt(options);
+        return new Camera2dAPI(this.configuration).stateAt(options);
     }
 }

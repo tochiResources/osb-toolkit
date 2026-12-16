@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.orientation_api import OrientationAPI
 from ....models.orientation_resolve_request import OrientationResolveRequest
 from ....models.projection_context import ProjectionContext
@@ -10,10 +12,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Orientation:
+class Orientation(ABC):
     """The stateless osb_client `Orientation` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Orientation` must be bound to a stateless native bridge.")
@@ -58,4 +61,4 @@ class Orientation:
             The resolved screen rotation and scale
         """
         options = args[0] if args and isinstance(args[0], OrientationResolveOptions) else OrientationResolveOptions(*args, **kwargs)
-        return cls._api().resolve(OrientationResolveRequest(**to_kwargs(options)))
+        return OrientationAPI(cls._configuration()).resolve(OrientationResolveRequest(**to_kwargs(options)))

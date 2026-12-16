@@ -1,5 +1,6 @@
 import type { Configuration } from '../../../runtime';
-import type { Line3dAPI } from '../../../api/Line3dAPI';
+import { Line3dAPI } from '../../../api/Line3dAPI';
+import { Sprite3d as Sprite3dBase } from './Sprite3d';
 import type { Node3d } from '../../../models/Node3d';
 import type { Line3dCreateOptions, Line3dExCreateOptions } from '../../options';
 import { isLine3dCreateOptions, isLine3dExCreateOptions } from '../../options';
@@ -7,14 +8,14 @@ import { isLine3dCreateOptions, isLine3dExCreateOptions } from '../../options';
 /**
  * The stateless osbClient `Line3d` base client.
  */
-export class Line3d {
+export abstract class Line3d extends Sprite3dBase {
     /** The stateless native bridge configuration resolved by the `Line3d` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Line3d` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Line3d` API client bound to the stateless native bridge. */
-    protected static get api(): Line3dAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Line3d` must be bound to a stateless native bridge.');
     }
 
@@ -75,7 +76,7 @@ export class Line3d {
         const options: Line3dCreateOptions = isLine3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Line3dCreateOptions);
-        return this.api.create(options);
+        return new Line3dAPI(this.configuration).create(options);
     }
 
     /**
@@ -259,6 +260,6 @@ export class Line3d {
         const options: Line3dExCreateOptions = isLine3dExCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, capOverlap: capOverlap, capSprite: capSprite, edgeOverlap: edgeOverlap, edgeSprite: edgeSprite, enableEndCap: enableEndCap, enableStartCap: enableStartCap, endThickness: endThickness, orientedCaps: orientedCaps, origin: origin, startThickness: startThickness } as Line3dExCreateOptions);
-        return this.api.createEx(options);
+        return new Line3dAPI(this.configuration).createEx(options);
     }
 }

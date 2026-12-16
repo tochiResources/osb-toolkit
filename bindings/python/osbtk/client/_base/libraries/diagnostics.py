@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.diagnostics_api import DiagnosticsAPI
 from ....models.beatmap import Beatmap
 from ....models.diagnose_beatmap_request import DiagnoseBeatmapRequest
@@ -12,10 +14,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Diagnostics:
+class Diagnostics(ABC):
     """The stateless osb_client `Diagnostics` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Diagnostics` must be bound to a stateless native bridge.")
@@ -59,7 +62,7 @@ class Diagnostics:
             Diagnostics for the beatmap model
         """
         options = args[0] if args and isinstance(args[0], DiagnoseBeatmapOptions) else DiagnoseBeatmapOptions(*args, **kwargs)
-        return cls._api().diagnose_beatmap(DiagnoseBeatmapRequest(**to_kwargs(options)))
+        return DiagnosticsAPI(cls._configuration()).diagnose_beatmap(DiagnoseBeatmapRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -95,7 +98,7 @@ class Diagnostics:
             Diagnostics for an `.osb` storyboard
         """
         options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
-        return cls._api().diagnose_osb(TextRequest(**to_kwargs(options)))
+        return DiagnosticsAPI(cls._configuration()).diagnose_osb(TextRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -131,7 +134,7 @@ class Diagnostics:
             Diagnostics for an `.osu` beatmap
         """
         options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
-        return cls._api().diagnose_osu(TextRequest(**to_kwargs(options)))
+        return DiagnosticsAPI(cls._configuration()).diagnose_osu(TextRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -167,4 +170,4 @@ class Diagnostics:
             Diagnostics for the storyboard model
         """
         options = args[0] if args and isinstance(args[0], DiagnoseStoryboardOptions) else DiagnoseStoryboardOptions(*args, **kwargs)
-        return cls._api().diagnose_storyboard(DiagnoseStoryboardRequest(**to_kwargs(options)))
+        return DiagnosticsAPI(cls._configuration()).diagnose_storyboard(DiagnoseStoryboardRequest(**to_kwargs(options)))

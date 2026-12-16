@@ -8,7 +8,9 @@ import (
 )
 
 // line2dBase is the stateless generated base client for Line2d.
-type line2dBase struct{}
+type line2dBase struct {
+	sprite2dBase
+}
 
 // api returns the generated Line2d service bound to the shared stateless native bridge.
 func (c line2dBase) api() *osbtk.Line2dService {

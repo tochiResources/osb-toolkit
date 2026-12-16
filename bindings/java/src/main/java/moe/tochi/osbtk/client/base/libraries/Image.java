@@ -14,9 +14,9 @@ import moe.tochi.osbtk.client.PathOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Image` base client.
+ * The abstract stateless OsbClient `Image` base client.
  */
-public class Image {
+public abstract class Image {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -24,15 +24,6 @@ public class Image {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Image` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static ImageAPI api() {
-        return new ImageAPI(configuration());
     }
 
     /**
@@ -54,7 +45,7 @@ public class Image {
      * @return The image's metadata
      */
     public static moe.tochi.osbtk.model.ImageInfo info(PathOptions options) throws ApiException {
-        return api().info(new PathRequest()
+        return new ImageAPI(configuration()).info(new PathRequest()
             .path(options.path));
     }
 
@@ -79,7 +70,7 @@ public class Image {
      * @return The processed image's metadata
      */
     public static moe.tochi.osbtk.model.ImageInfo process(ImageProcessOptions options) throws ApiException {
-        return api().process(new ImageProcessRequest()
+        return new ImageAPI(configuration()).process(new ImageProcessRequest()
             .options(options.options)
             .output(options.output)
             .path(options.path));

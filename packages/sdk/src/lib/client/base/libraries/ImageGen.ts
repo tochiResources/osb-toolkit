@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { ImageGenAPI } from '../../../api/ImageGenAPI';
+import { ImageGenAPI } from '../../../api/ImageGenAPI';
 import type { AtlasResult } from '../../../models/AtlasResult';
 import type { ImageInfo } from '../../../models/ImageInfo';
 import type { RgbaColor } from '../../../models/RgbaColor';
@@ -10,14 +10,14 @@ import { isAtlasOptions, isRenderShapesOptions } from '../../options';
 /**
  * The stateless osbClient `ImageGen` base client.
  */
-export class ImageGen {
+export abstract class ImageGen {
     /** The stateless native bridge configuration resolved by the `ImageGen` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `ImageGen` must be bound to a stateless native bridge.');
     }
 
     /** The generated `ImageGen` API client bound to the stateless native bridge. */
-    protected static get api(): ImageGenAPI {
+    protected static get api(): object {
         throw new Error('osbClient `ImageGen` must be bound to a stateless native bridge.');
     }
 
@@ -61,7 +61,7 @@ export class ImageGen {
         const options: AtlasOptions = isAtlasOptions(optionsOrMaxWidth)
             ? optionsOrMaxWidth
             : ({ maxWidth: optionsOrMaxWidth, output: output, paths: paths, padding: padding } as AtlasOptions);
-        return this.api.packAtlas(options);
+        return new ImageGenAPI(this.configuration).packAtlas(options);
     }
 
     /**
@@ -119,6 +119,6 @@ export class ImageGen {
         const options: RenderShapesOptions = isRenderShapesOptions(optionsOrWidth)
             ? optionsOrWidth
             : ({ width: optionsOrWidth, height: height, shapes: shapes, output: output, background: background, supersample: supersample } as RenderShapesOptions);
-        return this.api.renderShapes(options);
+        return new ImageGenAPI(this.configuration).renderShapes(options);
     }
 }

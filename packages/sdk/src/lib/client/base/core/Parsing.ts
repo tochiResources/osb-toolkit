@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { ParsingAPI } from '../../../api/ParsingAPI';
+import { ParsingAPI } from '../../../api/ParsingAPI';
 import type { Beatmap } from '../../../models/Beatmap';
 import type { ExportOsuResult } from '../../../models/ExportOsuResult';
 import type { OszManifest } from '../../../models/OszManifest';
@@ -12,14 +12,14 @@ import { isExportOsuOptions, isOszExportOptions, isOszImportOptions, isPathOptio
 /**
  * The stateless osbClient `Parsing` base client.
  */
-export class Parsing {
+export abstract class Parsing {
     /** The stateless native bridge configuration resolved by the `Parsing` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Parsing` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Parsing` API client bound to the stateless native bridge. */
-    protected static get api(): ParsingAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Parsing` must be bound to a stateless native bridge.');
     }
 
@@ -50,7 +50,7 @@ export class Parsing {
         const options: ExportOsuOptions = isExportOsuOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap } as ExportOsuOptions);
-        return this.api.exportOsu(options);
+        return new ParsingAPI(this.configuration).exportOsu(options);
     }
 
     /**
@@ -81,7 +81,7 @@ export class Parsing {
         const options: OszExportOptions = isOszExportOptions(optionsOrFiles)
             ? optionsOrFiles
             : ({ files: optionsOrFiles, output: output } as OszExportOptions);
-        return this.api.exportOsz(options);
+        return new ParsingAPI(this.configuration).exportOsz(options);
     }
 
     /**
@@ -112,7 +112,7 @@ export class Parsing {
         const options: OszImportOptions = isOszImportOptions(optionsOrOutputDir)
             ? optionsOrOutputDir
             : ({ outputDir: optionsOrOutputDir, path: path } as OszImportOptions);
-        return this.api.importOsz(options);
+        return new ParsingAPI(this.configuration).importOsz(options);
     }
 
     /**
@@ -142,7 +142,7 @@ export class Parsing {
         const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
             ? optionsOrText
             : ({ text: optionsOrText } as TextRequestOptions);
-        return this.api.parseOsb(options);
+        return new ParsingAPI(this.configuration).parseOsb(options);
     }
 
     /**
@@ -172,7 +172,7 @@ export class Parsing {
         const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
             ? optionsOrText
             : ({ text: optionsOrText } as TextRequestOptions);
-        return this.api.parseOsu(options);
+        return new ParsingAPI(this.configuration).parseOsu(options);
     }
 
     /**
@@ -202,7 +202,7 @@ export class Parsing {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
-        return this.api.parseOsuFile(options);
+        return new ParsingAPI(this.configuration).parseOsuFile(options);
     }
 
     /**
@@ -233,6 +233,6 @@ export class Parsing {
         const options: SimplifyOptions = isSimplifyOptions(optionsOrPoints)
             ? optionsOrPoints
             : ({ points: optionsOrPoints, tolerance: tolerance } as SimplifyOptions);
-        return this.api.simplify(options);
+        return new ParsingAPI(this.configuration).simplify(options);
     }
 }

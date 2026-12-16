@@ -19,13 +19,4 @@ public abstract class Loop extends moe.tochi.osbtk.client.base.libraries.Loop {
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Loop` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static LoopAPI api() {
-        return new LoopAPI(configuration());
-    }
 }

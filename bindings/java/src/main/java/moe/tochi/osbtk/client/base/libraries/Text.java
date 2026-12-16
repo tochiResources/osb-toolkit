@@ -14,9 +14,9 @@ import moe.tochi.osbtk.client.TextLayoutOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Text` base client.
+ * The abstract stateless OsbClient `Text` base client.
  */
-public class Text {
+public abstract class Text {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -24,15 +24,6 @@ public class Text {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Text` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static TextAPI api() {
-        return new TextAPI(configuration());
     }
 
     /**
@@ -68,7 +59,7 @@ public class Text {
      * @return The laid-out glyphs
      */
     public static moe.tochi.osbtk.model.TextLayoutResult layout(TextLayoutOptions options) throws ApiException {
-        return api().layout(new TextLayoutRequest()
+        return new TextAPI(configuration()).layout(new TextLayoutRequest()
             .atlas(options.atlas)
             .layoutOptions(options.layoutOptions)
             .text(options.text));
@@ -107,7 +98,7 @@ public class Text {
      * @return A text node ready for a scene
      */
     public static moe.tochi.osbtk.model.Node3d plane(TextLayoutOptions options) throws ApiException {
-        return api().plane(new TextLayoutRequest()
+        return new TextAPI(configuration()).plane(new TextLayoutRequest()
             .atlas(options.atlas)
             .layoutOptions(options.layoutOptions)
             .text(options.text));

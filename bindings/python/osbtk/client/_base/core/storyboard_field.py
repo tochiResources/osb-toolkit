@@ -1,12 +1,14 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.storyboard_field_api import StoryboardFieldAPI
 from ....models.box2 import Box2
 from ....models.vector2 import Vector2
 from typing import Any, ClassVar, Dict, List, Optional
 
 
-class StoryboardField:
+class StoryboardField(ABC):
     """The stateless osb_client `StoryboardField` base client."""
 
     # The compact storyboard bounds (0, 0) to (640, 480).
@@ -37,6 +39,7 @@ class StoryboardField:
     WidthWidescreen: ClassVar[float] = 854
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `StoryboardField` must be bound to a stateless native bridge.")
@@ -53,7 +56,7 @@ class StoryboardField:
         Returns:
             The compact storyboard bounds
         """
-        return cls._api().get_bounds_compact()
+        return StoryboardFieldAPI(cls._configuration()).get_bounds_compact()
 
     @classmethod
     def get_bounds_widescreen(cls) -> Box2:
@@ -62,7 +65,7 @@ class StoryboardField:
         Returns:
             The widescreen storyboard bounds
         """
-        return cls._api().get_bounds_widescreen()
+        return StoryboardFieldAPI(cls._configuration()).get_bounds_widescreen()
 
     @classmethod
     def get_size_compact(cls) -> Vector2:
@@ -71,7 +74,7 @@ class StoryboardField:
         Returns:
             The compact storyboard size (640x480)
         """
-        return cls._api().get_size_compact()
+        return StoryboardFieldAPI(cls._configuration()).get_size_compact()
 
     @classmethod
     def get_size_widescreen(cls) -> Vector2:
@@ -80,4 +83,4 @@ class StoryboardField:
         Returns:
             The widescreen storyboard size (854x480)
         """
-        return cls._api().get_size_widescreen()
+        return StoryboardFieldAPI(cls._configuration()).get_size_widescreen()

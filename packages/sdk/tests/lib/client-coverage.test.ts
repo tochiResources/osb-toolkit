@@ -3,7 +3,15 @@ import { join, relative } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { bindings, escapeRegExp, filesUnder, pascal, root, snakeCase } from './helpers';
+import {
+  bindings,
+  escapeRegExp,
+  filesUnder,
+  pascal,
+  root,
+  snakeCase,
+  withSceneAncestors,
+} from './helpers';
 describe('generated osbClient client coverage', () => {
   const clientClassName = (tag: string) => (tag === 'Generator' ? 'Generator' : tag);
 
@@ -34,14 +42,24 @@ describe('generated osbClient client coverage', () => {
       const csFiles = csByTag.get(clientClassName(tag));
       if (!tsFiles) missing.push(`TS client missing tag ${tag} for ${operation.operationId}`);
       else {
-        const tsSource = tsFiles.map(file => readFileSync(file, 'utf8')).join('\n');
+        const tsSource = withSceneAncestors(tag, ancestor =>
+          tsByTag
+            .get(clientClassName(ancestor))
+            ?.map(file => readFileSync(file, 'utf8'))
+            .join('\n')
+        );
         if (!new RegExp(`\\b(?:async\\s+)?${escapeRegExp(name)}\\s*\\(`).test(tsSource)) {
           missing.push(`TS ${tag}.${name} missing from ${relative(root, tsFiles[0])}`);
         }
       }
       if (!csFiles) missing.push(`C# client missing tag ${tag} for ${operation.operationId}`);
       else {
-        const csSource = csFiles.map(file => readFileSync(file, 'utf8')).join('\n');
+        const csSource = withSceneAncestors(tag, ancestor =>
+          csByTag
+            .get(clientClassName(ancestor))
+            ?.map(file => readFileSync(file, 'utf8'))
+            .join('\n')
+        );
         if (
           !new RegExp(`\\bpublic\\b[^\\n]*\\b${escapeRegExp(pascal(name))}\\s*\\(`).test(csSource)
         ) {
@@ -123,29 +141,33 @@ describe('generated osbClient client coverage', () => {
       const separator = operation.operationId.indexOf('.');
       const tag = operation.operationId.slice(0, separator);
       const name = operation.operationId.slice(separator + 1);
-      const pySource = pyByTag.get(clientClassName(tag));
+      const pySource = withSceneAncestors(tag, ancestor => pyByTag.get(clientClassName(ancestor)));
       if (!pySource) missing.push(`Python client missing tag ${tag} for ${operation.operationId}`);
       else if (!new RegExp(`\\bdef ${escapeRegExp(snakeCase(name))}\\s*\\(`).test(pySource)) {
         missing.push(`Python ${tag}.${name} missing from osbClient client`);
       }
-      const goSource = goByTag.get(clientClassName(tag));
+      const goSource = withSceneAncestors(tag, ancestor => goByTag.get(clientClassName(ancestor)));
       if (!goSource) missing.push(`Go client missing tag ${tag} for ${operation.operationId}`);
       else if (
         !new RegExp(`\\bfunc\\s+\\([^)]*\\)\\s+${escapeRegExp(pascal(name))}\\s*\\(`).test(goSource)
       ) {
         missing.push(`Go ${tag}.${name} missing from osbClient client`);
       }
-      const javaSource =
-        (javaByTag.get(clientClassName(tag)) ?? '') +
-        '\n' +
-        (javaExtraByTag.get(clientClassName(tag)) ?? '');
+      const javaSource = withSceneAncestors(tag, ancestor =>
+        [
+          javaByTag.get(clientClassName(ancestor)) ?? '',
+          javaExtraByTag.get(clientClassName(ancestor)) ?? '',
+        ].join('\n')
+      );
       if (!javaSource) missing.push(`Java client missing tag ${tag} for ${operation.operationId}`);
       else if (
         !new RegExp(`\\bpublic\\b[^\\n]*\\b${escapeRegExp(name)}(?:Op)?\\s*\\(`).test(javaSource)
       ) {
         missing.push(`Java ${tag}.${name} missing from osbClient client`);
       }
-      const cppSource = cppByTag.get(clientClassName(tag));
+      const cppSource = withSceneAncestors(tag, ancestor =>
+        cppByTag.get(clientClassName(ancestor))
+      );
       if (!cppSource) missing.push(`C++ client missing tag ${tag} for ${operation.operationId}`);
       else if (!new RegExp(`\\b${escapeRegExp(snakeCase(name))}_?\\s*\\(`).test(cppSource)) {
         missing.push(`C++ ${tag}.${name} missing from osbClient client`);

@@ -13,9 +13,9 @@ import moe.tochi.osbtk.client.OrientationResolveOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Orientation` base client.
+ * The abstract stateless OsbClient `Orientation` base client.
  */
-public class Orientation {
+public abstract class Orientation {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -23,15 +23,6 @@ public class Orientation {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Orientation` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static OrientationAPI api() {
-        return new OrientationAPI(configuration());
     }
 
     /**
@@ -54,7 +45,7 @@ public class Orientation {
      * @return The resolved screen rotation and scale
      */
     public static moe.tochi.osbtk.model.ResolvedSpriteOutput resolve(OrientationResolveOptions options) throws ApiException {
-        return api().resolve(new OrientationResolveRequest()
+        return new OrientationAPI(configuration()).resolve(new OrientationResolveRequest()
             .context(options.context)
             .orientation(options.orientation));
     }

@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.triangle3d_api import Triangle3dAPI
+from .sprite3d import Sprite3d as Sprite3dBase
 from ....models.node3d import Node3d
 from ....models.triangle3d_create_request import Triangle3dCreateRequest
 from ...options import Triangle3dCreateOptions, to_kwargs
@@ -8,10 +11,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Triangle3d:
+class Triangle3d(Sprite3dBase, ABC):
     """The stateless osb_client `Triangle3d` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Triangle3d` must be bound to a stateless native bridge.")
@@ -100,4 +104,4 @@ class Triangle3d:
             A new 3D triangle node
         """
         options = args[0] if args and isinstance(args[0], Triangle3dCreateOptions) else Triangle3dCreateOptions(*args, **kwargs)
-        return cls._api().create(Triangle3dCreateRequest(**to_kwargs(options)))
+        return Triangle3dAPI(cls._configuration()).create(Triangle3dCreateRequest(**to_kwargs(options)))

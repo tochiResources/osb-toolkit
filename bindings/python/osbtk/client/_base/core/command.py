@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.command_api import CommandAPI
 from ....models.command_align_commands_request import CommandAlignCommandsRequest
 from ....models.command_apply_bezier_request import CommandApplyBezierRequest
@@ -27,10 +29,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Command:
+class Command(ABC):
     """The stateless osb_client `Command` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Command` must be bound to a stateless native bridge.")
@@ -136,7 +139,7 @@ class Command:
             The command list aligned to the beat grid and value step
         """
         options = args[0] if args and isinstance(args[0], CommandAlignCommandsOptions) else CommandAlignCommandsOptions(*args, **kwargs)
-        return cls._api().align_commands(CommandAlignCommandsRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).align_commands(CommandAlignCommandsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -196,7 +199,7 @@ class Command:
             The command list re-eased with the cubic-bezier curve
         """
         options = args[0] if args and isinstance(args[0], CommandApplyBezierOptions) else CommandApplyBezierOptions(*args, **kwargs)
-        return cls._api().apply_bezier(CommandApplyBezierRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).apply_bezier(CommandApplyBezierRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -250,7 +253,7 @@ class Command:
             The command list re-eased across the requested spans
         """
         options = args[0] if args and isinstance(args[0], CommandApplyEasingOptions) else CommandApplyEasingOptions(*args, **kwargs)
-        return cls._api().apply_easing(CommandApplyEasingRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).apply_easing(CommandApplyEasingRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -300,7 +303,7 @@ class Command:
             The transformed command list
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return cls._api().call(HelperRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).call(HelperRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -365,7 +368,7 @@ class Command:
             The command list with duplicated copies appended
         """
         options = args[0] if args and isinstance(args[0], CommandDuplicateCommandsOptions) else CommandDuplicateCommandsOptions(*args, **kwargs)
-        return cls._api().duplicate_commands(CommandDuplicateCommandsRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).duplicate_commands(CommandDuplicateCommandsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -446,7 +449,7 @@ class Command:
             The command list after filtering matches
         """
         options = args[0] if args and isinstance(args[0], CommandFilterCommandsOptions) else CommandFilterCommandsOptions(*args, **kwargs)
-        return cls._api().filter_commands(CommandFilterCommandsRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).filter_commands(CommandFilterCommandsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -527,7 +530,7 @@ class Command:
             The commands flattened to a constant value or mode
         """
         options = args[0] if args and isinstance(args[0], CommandFlattenCommandsOptions) else CommandFlattenCommandsOptions(*args, **kwargs)
-        return cls._api().flatten_commands(CommandFlattenCommandsRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).flatten_commands(CommandFlattenCommandsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -592,7 +595,7 @@ class Command:
             The command list with scalar values mapped
         """
         options = args[0] if args and isinstance(args[0], CommandMapCommandsOptions) else CommandMapCommandsOptions(*args, **kwargs)
-        return cls._api().map_commands(CommandMapCommandsRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).map_commands(CommandMapCommandsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -642,7 +645,7 @@ class Command:
             The command list with adjacent compatible commands merged
         """
         options = args[0] if args and isinstance(args[0], CommandMergeCommandsOptions) else CommandMergeCommandsOptions(*args, **kwargs)
-        return cls._api().merge_commands(CommandMergeCommandsRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).merge_commands(CommandMergeCommandsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -707,7 +710,7 @@ class Command:
             The command list quantized in time and value
         """
         options = args[0] if args and isinstance(args[0], CommandQuantizeCommandsOptions) else CommandQuantizeCommandsOptions(*args, **kwargs)
-        return cls._api().quantize_commands(CommandQuantizeCommandsRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).quantize_commands(CommandQuantizeCommandsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -788,7 +791,7 @@ class Command:
             The command list with seeded value jitter applied
         """
         options = args[0] if args and isinstance(args[0], CommandRandomizeCommandsOptions) else CommandRandomizeCommandsOptions(*args, **kwargs)
-        return cls._api().randomize_commands(CommandRandomizeCommandsRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).randomize_commands(CommandRandomizeCommandsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -869,7 +872,7 @@ class Command:
             The command list with matching commands removed
         """
         options = args[0] if args and isinstance(args[0], CommandRemoveCommandsOptions) else CommandRemoveCommandsOptions(*args, **kwargs)
-        return cls._api().remove_commands(CommandRemoveCommandsRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).remove_commands(CommandRemoveCommandsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -907,7 +910,7 @@ class Command:
             The reversed command list
         """
         options = args[0] if args and isinstance(args[0], CommandReverseCommandsOptions) else CommandReverseCommandsOptions(*args, **kwargs)
-        return cls._api().reverse_commands(CommandReverseCommandsRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).reverse_commands(CommandReverseCommandsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -959,7 +962,7 @@ class Command:
             The commands with times scaled around the anchor
         """
         options = args[0] if args and isinstance(args[0], CommandScaleCommandsOptions) else CommandScaleCommandsOptions(*args, **kwargs)
-        return cls._api().scale_commands(CommandScaleCommandsRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).scale_commands(CommandScaleCommandsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1040,7 +1043,7 @@ class Command:
             The commands matching the kind and time filter
         """
         options = args[0] if args and isinstance(args[0], CommandSelectCommandsOptions) else CommandSelectCommandsOptions(*args, **kwargs)
-        return cls._api().select_commands(CommandSelectCommandsRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).select_commands(CommandSelectCommandsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1077,7 +1080,7 @@ class Command:
             The command list with the easing updated
         """
         options = args[0] if args and isinstance(args[0], CommandSetEasingOptions) else CommandSetEasingOptions(*args, **kwargs)
-        return cls._api().set_easing(CommandSetEasingRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).set_easing(CommandSetEasingRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1114,7 +1117,7 @@ class Command:
             The commands with start and end times shifted
         """
         options = args[0] if args and isinstance(args[0], CommandShiftCommandsOptions) else CommandShiftCommandsOptions(*args, **kwargs)
-        return cls._api().shift_commands(CommandShiftCommandsRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).shift_commands(CommandShiftCommandsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1151,4 +1154,4 @@ class Command:
             The command list split at the requested time
         """
         options = args[0] if args and isinstance(args[0], CommandSplitCommandsOptions) else CommandSplitCommandsOptions(*args, **kwargs)
-        return cls._api().split_commands(CommandSplitCommandsRequest(**to_kwargs(options))).value
+        return CommandAPI(cls._configuration()).split_commands(CommandSplitCommandsRequest(**to_kwargs(options))).value

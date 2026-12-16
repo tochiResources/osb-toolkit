@@ -20,9 +20,9 @@ import moe.tochi.osbtk.client.PathOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `IO` base client.
+ * The abstract stateless OsbClient `IO` base client.
  */
-public class IO {
+public abstract class IO {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -30,15 +30,6 @@ public class IO {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `IO` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static IOAPI api() {
-        return new IOAPI(configuration());
     }
 
     /**
@@ -57,7 +48,7 @@ public class IO {
      * @param options A request to copy or rename a path.
      */
     public static void copy(IoTransferOptions options) throws ApiException {
-        api().copy(new IoTransferRequest()
+        new IOAPI(configuration()).copy(new IoTransferRequest()
             .from(options.from)
             .to(options.to));
     }
@@ -77,7 +68,7 @@ public class IO {
      * @param options A request carrying a single file path.
      */
     public static void createDirAll(PathOptions options) throws ApiException {
-        api().createDirAll(new PathRequest()
+        new IOAPI(configuration()).createDirAll(new PathRequest()
             .path(options.path));
     }
 
@@ -87,7 +78,7 @@ public class IO {
      * @return The detected host environment name
      */
     public static String environment() throws ApiException {
-        return api().environment().getValue();
+        return new IOAPI(configuration()).environment().getValue();
     }
 
     /**
@@ -109,7 +100,7 @@ public class IO {
      * @return Whether the path exists
      */
     public static boolean exists(PathOptions options) throws ApiException {
-        return api().exists(new PathRequest()
+        return new IOAPI(configuration()).exists(new PathRequest()
             .path(options.path)).getValue();
     }
 
@@ -132,7 +123,7 @@ public class IO {
      * @return The file size in bytes
      */
     public static double fileSize(PathOptions options) throws ApiException {
-        return api().fileSize(new PathRequest()
+        return new IOAPI(configuration()).fileSize(new PathRequest()
             .path(options.path)).getValue();
     }
 
@@ -142,7 +133,7 @@ public class IO {
      * @return The detected host environment name
      */
     public static String installGlobalHost() throws ApiException {
-        return api().installGlobalHost().getValue();
+        return new IOAPI(configuration()).installGlobalHost().getValue();
     }
 
     /**
@@ -164,7 +155,7 @@ public class IO {
      * @return Whether the path is a directory
      */
     public static boolean isDir(PathOptions options) throws ApiException {
-        return api().isDir(new PathRequest()
+        return new IOAPI(configuration()).isDir(new PathRequest()
             .path(options.path)).getValue();
     }
 
@@ -187,7 +178,7 @@ public class IO {
      * @return Whether the path is a file
      */
     public static boolean isFile(PathOptions options) throws ApiException {
-        return api().isFile(new PathRequest()
+        return new IOAPI(configuration()).isFile(new PathRequest()
             .path(options.path)).getValue();
     }
 
@@ -210,7 +201,7 @@ public class IO {
      * @return The sorted directory entry names
      */
     public static moe.tochi.osbtk.model.IoListResult list(PathOptions options) throws ApiException {
-        return api().callList(new PathRequest()
+        return new IOAPI(configuration()).callList(new PathRequest()
             .path(options.path));
     }
 
@@ -233,7 +224,7 @@ public class IO {
      * @return The file's bytes
      */
     public static moe.tochi.osbtk.model.IoReadResult read(PathOptions options) throws ApiException {
-        return api().read(new PathRequest()
+        return new IOAPI(configuration()).read(new PathRequest()
             .path(options.path));
     }
 
@@ -256,7 +247,7 @@ public class IO {
      * @return The file's UTF-8 text
      */
     public static String readString(PathOptions options) throws ApiException {
-        return api().readString(new PathRequest()
+        return new IOAPI(configuration()).readString(new PathRequest()
             .path(options.path)).getValue();
     }
 
@@ -275,7 +266,7 @@ public class IO {
      * @param options A request carrying a single file path.
      */
     public static void removeDirAll(PathOptions options) throws ApiException {
-        api().removeDirAll(new PathRequest()
+        new IOAPI(configuration()).removeDirAll(new PathRequest()
             .path(options.path));
     }
 
@@ -294,7 +285,7 @@ public class IO {
      * @param options A request carrying a single file path.
      */
     public static void removeFile(PathOptions options) throws ApiException {
-        api().removeFile(new PathRequest()
+        new IOAPI(configuration()).removeFile(new PathRequest()
             .path(options.path));
     }
 
@@ -314,7 +305,7 @@ public class IO {
      * @param options A request to copy or rename a path.
      */
     public static void rename(IoTransferOptions options) throws ApiException {
-        api().rename(new IoTransferRequest()
+        new IOAPI(configuration()).rename(new IoTransferRequest()
             .from(options.from)
             .to(options.to));
     }
@@ -339,7 +330,7 @@ public class IO {
      * @return The written bytes, resolved file path and persisted flag
      */
     public static moe.tochi.osbtk.model.IoWriteResult write(IoWriteOptions options) throws ApiException {
-        return api().write(new IoWriteRequest()
+        return new IOAPI(configuration()).write(new IoWriteRequest()
             .content(options.content)
             .path(options.path));
     }
@@ -364,7 +355,7 @@ public class IO {
      * @return The written text, resolved file path and persisted flag
      */
     public static moe.tochi.osbtk.model.IoWriteTextResult writeString(IoWriteTextOptions options) throws ApiException {
-        return api().writeString(new IoWriteTextRequest()
+        return new IOAPI(configuration()).writeString(new IoWriteTextRequest()
             .content(options.content)
             .path(options.path));
     }

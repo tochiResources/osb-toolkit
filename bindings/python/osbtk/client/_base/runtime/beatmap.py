@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.beatmap_api import BeatmapAPI
 from ....models.beatmap import Beatmap
 from ....models.beatmap_time_request import BeatmapTimeRequest
@@ -17,10 +19,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Beatmap:
+class Beatmap(ABC):
     """The stateless osb_client `Beatmap` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Beatmap` must be bound to a stateless native bridge.")
@@ -65,7 +68,7 @@ class Beatmap:
             The beat duration at the time
         """
         options = args[0] if args and isinstance(args[0], BeatmapTimeOptions) else BeatmapTimeOptions(*args, **kwargs)
-        return cls._api().beat_duration_at(BeatmapTimeRequest(**to_kwargs(options))).value
+        return BeatmapAPI(cls._configuration()).beat_duration_at(BeatmapTimeRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -102,7 +105,7 @@ class Beatmap:
             The BPM at the time
         """
         options = args[0] if args and isinstance(args[0], BeatmapTimeOptions) else BeatmapTimeOptions(*args, **kwargs)
-        return cls._api().bpm_at(BeatmapTimeRequest(**to_kwargs(options))).value
+        return BeatmapAPI(cls._configuration()).bpm_at(BeatmapTimeRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -139,7 +142,7 @@ class Beatmap:
             The active control point, if any
         """
         options = args[0] if args and isinstance(args[0], BeatmapTimeOptions) else BeatmapTimeOptions(*args, **kwargs)
-        return cls._api().control_point_at(BeatmapTimeRequest(**to_kwargs(options)))
+        return BeatmapAPI(cls._configuration()).control_point_at(BeatmapTimeRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -175,7 +178,7 @@ class Beatmap:
             The beatmap's control points
         """
         options = args[0] if args and isinstance(args[0], BeatmapValueOptions) else BeatmapValueOptions(*args, **kwargs)
-        return cls._api().control_points(BeatmapValueRequest(**to_kwargs(options)))
+        return BeatmapAPI(cls._configuration()).control_points(BeatmapValueRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -214,7 +217,7 @@ class Beatmap:
             The scaled difficulty value
         """
         options = args[0] if args and isinstance(args[0], DifficultyRangeOptions) else DifficultyRangeOptions(*args, **kwargs)
-        return cls._api().difficulty_range(DifficultyRangeRequest(**to_kwargs(options))).value
+        return BeatmapAPI(cls._configuration()).difficulty_range(DifficultyRangeRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -250,7 +253,7 @@ class Beatmap:
             The number of hit objects
         """
         options = args[0] if args and isinstance(args[0], BeatmapValueOptions) else BeatmapValueOptions(*args, **kwargs)
-        return cls._api().hit_object_count(BeatmapValueRequest(**to_kwargs(options))).value
+        return BeatmapAPI(cls._configuration()).hit_object_count(BeatmapValueRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -286,7 +289,7 @@ class Beatmap:
             The beatmap's hit objects
         """
         options = args[0] if args and isinstance(args[0], BeatmapValueOptions) else BeatmapValueOptions(*args, **kwargs)
-        return cls._api().hit_objects(BeatmapValueRequest(**to_kwargs(options)))
+        return BeatmapAPI(cls._configuration()).hit_objects(BeatmapValueRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -322,7 +325,7 @@ class Beatmap:
             The beatmap model
         """
         options = args[0] if args and isinstance(args[0], BeatmapValueOptions) else BeatmapValueOptions(*args, **kwargs)
-        return cls._api().info(BeatmapValueRequest(**to_kwargs(options)))
+        return BeatmapAPI(cls._configuration()).info(BeatmapValueRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -359,7 +362,7 @@ class Beatmap:
             The active red timing point
         """
         options = args[0] if args and isinstance(args[0], BeatmapTimeOptions) else BeatmapTimeOptions(*args, **kwargs)
-        return cls._api().timing_point_at(BeatmapTimeRequest(**to_kwargs(options)))
+        return BeatmapAPI(cls._configuration()).timing_point_at(BeatmapTimeRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -395,7 +398,7 @@ class Beatmap:
             The beatmap's red timing points
         """
         options = args[0] if args and isinstance(args[0], BeatmapValueOptions) else BeatmapValueOptions(*args, **kwargs)
-        return cls._api().timing_points(BeatmapValueRequest(**to_kwargs(options)))
+        return BeatmapAPI(cls._configuration()).timing_points(BeatmapValueRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -434,4 +437,4 @@ class Beatmap:
             The timing ticks in the requested range
         """
         options = args[0] if args and isinstance(args[0], TimingTickOptions) else TimingTickOptions(*args, **kwargs)
-        return cls._api().timing_ticks(TimingTickRequest(**to_kwargs(options)))
+        return BeatmapAPI(cls._configuration()).timing_ticks(TimingTickRequest(**to_kwargs(options)))

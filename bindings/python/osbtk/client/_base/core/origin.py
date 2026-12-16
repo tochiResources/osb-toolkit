@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.origin_api import OriginAPI
 from ....models.helper_request import HelperRequest
 from ....models.origin_get_origin_vector_request import OriginGetOriginVectorRequest
@@ -14,10 +16,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Origin:
+class Origin(ABC):
     """The stateless osb_client `Origin` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Origin` must be bound to a stateless native bridge.")
@@ -75,7 +78,7 @@ class Origin:
             The vector or boolean returned by the invoked origin helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return cls._api().call(HelperRequest(**to_kwargs(options))).value
+        return OriginAPI(cls._configuration()).call(HelperRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -113,7 +116,7 @@ class Origin:
             The anchor offset vector for the origin
         """
         options = args[0] if args and isinstance(args[0], OriginGetOriginVectorOptions) else OriginGetOriginVectorOptions(*args, **kwargs)
-        return cls._api().get_origin_vector(OriginGetOriginVectorRequest(**to_kwargs(options))).value
+        return OriginAPI(cls._configuration()).get_origin_vector(OriginGetOriginVectorRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -152,7 +155,7 @@ class Origin:
             Whether the sampled sprite bounds intersect the screen
         """
         options = args[0] if args and isinstance(args[0], OriginInScreenBoundsOptions) else OriginInScreenBoundsOptions(*args, **kwargs)
-        return cls._api().in_screen_bounds(OriginInScreenBoundsRequest(**to_kwargs(options))).value
+        return OriginAPI(cls._configuration()).in_screen_bounds(OriginInScreenBoundsRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -191,7 +194,7 @@ class Origin:
             The resolved 2D anchor point
         """
         options = args[0] if args and isinstance(args[0], OriginResolveAnchorOptions) else OriginResolveAnchorOptions(*args, **kwargs)
-        return cls._api().resolve_anchor(OriginResolveAnchorRequest(**to_kwargs(options))).value
+        return OriginAPI(cls._configuration()).resolve_anchor(OriginResolveAnchorRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -230,4 +233,4 @@ class Origin:
             The resolved 3D anchor point
         """
         options = args[0] if args and isinstance(args[0], OriginResolveAnchor3dOptions) else OriginResolveAnchor3dOptions(*args, **kwargs)
-        return cls._api().resolve_anchor3d(OriginResolveAnchor3dRequest(**to_kwargs(options))).value
+        return OriginAPI(cls._configuration()).resolve_anchor3d(OriginResolveAnchor3dRequest(**to_kwargs(options))).value

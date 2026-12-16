@@ -12,9 +12,9 @@ import moe.tochi.osbtk.client.Mesh2dCreateOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Mesh2d` base client.
+ * The abstract stateless OsbClient `Mesh2d` base client.
  */
-public class Mesh2d {
+public abstract class Mesh2d extends Sprite2d {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -22,15 +22,6 @@ public class Mesh2d {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Mesh2d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Mesh2dAPI api() {
-        return new Mesh2dAPI(configuration());
     }
 
     /**
@@ -100,7 +91,7 @@ public class Mesh2d {
      * @return A new 2D mesh node
      */
     public static moe.tochi.osbtk.model.Node2d create(Mesh2dCreateOptions options) throws ApiException {
-        return api().create(new Mesh2dCreateRequest()
+        return new Mesh2dAPI(configuration()).create(new Mesh2dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
             .origin(options.origin)

@@ -23,9 +23,9 @@ import moe.tochi.osbtk.client.Camera3dToScreenSpaceOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Camera3d` base client.
+ * The abstract stateless OsbClient `Camera3d` base client.
  */
-public class Camera3d {
+public abstract class Camera3d {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -33,15 +33,6 @@ public class Camera3d {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Camera3d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Camera3dAPI api() {
-        return new Camera3dAPI(configuration());
     }
 
     /**
@@ -72,7 +63,7 @@ public class Camera3d {
      * @return A new 3D camera value
      */
     public static moe.tochi.osbtk.model.Camera3d create(Camera3dCreateOptions options) throws ApiException {
-        return api().create(new Camera3dCreateRequest()
+        return new Camera3dAPI(configuration()).create(new Camera3dCreateRequest()
             .kind(options.kind));
     }
 
@@ -96,7 +87,7 @@ public class Camera3d {
      * @return The linearized depth
      */
     public static double linearizeZ(Camera3dLinearizeZOptions options) throws ApiException {
-        return api().linearizeZ(new Camera3dLinearizeZRequest()
+        return new Camera3dAPI(configuration()).linearizeZ(new Camera3dLinearizeZRequest()
             .camera(options.camera)
             .z(options.z)).getValue();
     }
@@ -121,7 +112,7 @@ public class Camera3d {
      * @return The distance fade opacity
      */
     public static double opacityAt(Camera3dOpacityAtOptions options) throws ApiException {
-        return api().opacityAt(new Camera3dOpacityAtRequest()
+        return new Camera3dAPI(configuration()).opacityAt(new Camera3dOpacityAtRequest()
             .camera(options.camera)
             .distance(options.distance)).getValue();
     }
@@ -146,7 +137,7 @@ public class Camera3d {
      * @return The sampled 3D camera
      */
     public static moe.tochi.osbtk.model.Camera3dState stateAt(Camera3dStateOptions options) throws ApiException {
-        return api().stateAt(new Camera3dStateRequest()
+        return new Camera3dAPI(configuration()).stateAt(new Camera3dStateRequest()
             .camera(options.camera)
             .time(options.time));
     }
@@ -172,7 +163,7 @@ public class Camera3d {
      * @return The projected screen-space point `(x, y, depth, w)`
      */
     public static moe.tochi.osbtk.model.Vector4 toScreenSpace(Camera3dToScreenSpaceOptions options) throws ApiException {
-        return api().toScreenSpace(new Camera3dToScreenSpaceRequest()
+        return new Camera3dAPI(configuration()).toScreenSpace(new Camera3dToScreenSpaceRequest()
             .camera(options.camera)
             .point(options.point)
             .transform(options.transform));

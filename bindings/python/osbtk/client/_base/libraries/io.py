@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.ioapi import IOAPI
 from ....models.io_list_result import IoListResult
 from ....models.io_read_result import IoReadResult
@@ -14,10 +16,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class IO:
+class IO(ABC):
     """The stateless osb_client `IO` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `IO` must be bound to a stateless native bridge.")
@@ -62,7 +65,7 @@ class IO:
             The file was copied
         """
         options = args[0] if args and isinstance(args[0], IoTransferOptions) else IoTransferOptions(*args, **kwargs)
-        cls._api().copy(IoTransferRequest(**to_kwargs(options)))
+        IOAPI(cls._configuration()).copy(IoTransferRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -98,7 +101,7 @@ class IO:
             The directory was created
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        cls._api().create_dir_all(PathRequest(**to_kwargs(options)))
+        IOAPI(cls._configuration()).create_dir_all(PathRequest(**to_kwargs(options)))
 
     @classmethod
     def environment(cls) -> str:
@@ -107,7 +110,7 @@ class IO:
         Returns:
             The detected host environment name
         """
-        return cls._api().environment().value
+        return IOAPI(cls._configuration()).environment().value
 
     @overload
     @classmethod
@@ -143,7 +146,7 @@ class IO:
             Whether the path exists
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        return cls._api().exists(PathRequest(**to_kwargs(options))).value
+        return IOAPI(cls._configuration()).exists(PathRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -179,7 +182,7 @@ class IO:
             The file size in bytes
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        return cls._api().file_size(PathRequest(**to_kwargs(options))).value
+        return IOAPI(cls._configuration()).file_size(PathRequest(**to_kwargs(options))).value
 
     @classmethod
     def install_global_host(cls) -> str:
@@ -188,7 +191,7 @@ class IO:
         Returns:
             The detected host environment name
         """
-        return cls._api().install_global_host().value
+        return IOAPI(cls._configuration()).install_global_host().value
 
     @overload
     @classmethod
@@ -224,7 +227,7 @@ class IO:
             Whether the path is a directory
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        return cls._api().is_dir(PathRequest(**to_kwargs(options))).value
+        return IOAPI(cls._configuration()).is_dir(PathRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -260,7 +263,7 @@ class IO:
             Whether the path is a file
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        return cls._api().is_file(PathRequest(**to_kwargs(options))).value
+        return IOAPI(cls._configuration()).is_file(PathRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -296,7 +299,7 @@ class IO:
             The sorted directory entry names
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        return cls._api().list(PathRequest(**to_kwargs(options)))
+        return IOAPI(cls._configuration()).list(PathRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -332,7 +335,7 @@ class IO:
             The file's bytes
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        return cls._api().read(PathRequest(**to_kwargs(options)))
+        return IOAPI(cls._configuration()).read(PathRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -368,7 +371,7 @@ class IO:
             The file's UTF-8 text
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        return cls._api().read_string(PathRequest(**to_kwargs(options))).value
+        return IOAPI(cls._configuration()).read_string(PathRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -404,7 +407,7 @@ class IO:
             The directory was removed
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        cls._api().remove_dir_all(PathRequest(**to_kwargs(options)))
+        IOAPI(cls._configuration()).remove_dir_all(PathRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -440,7 +443,7 @@ class IO:
             The file was removed
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        cls._api().remove_file(PathRequest(**to_kwargs(options)))
+        IOAPI(cls._configuration()).remove_file(PathRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -477,7 +480,7 @@ class IO:
             The file was renamed
         """
         options = args[0] if args and isinstance(args[0], IoTransferOptions) else IoTransferOptions(*args, **kwargs)
-        cls._api().rename(IoTransferRequest(**to_kwargs(options)))
+        IOAPI(cls._configuration()).rename(IoTransferRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -514,7 +517,7 @@ class IO:
             The written bytes, resolved file path and persisted flag
         """
         options = args[0] if args and isinstance(args[0], IoWriteOptions) else IoWriteOptions(*args, **kwargs)
-        return cls._api().write(IoWriteRequest(**to_kwargs(options)))
+        return IOAPI(cls._configuration()).write(IoWriteRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -551,4 +554,4 @@ class IO:
             The written text, resolved file path and persisted flag
         """
         options = args[0] if args and isinstance(args[0], IoWriteTextOptions) else IoWriteTextOptions(*args, **kwargs)
-        return cls._api().write_string(IoWriteTextRequest(**to_kwargs(options)))
+        return IOAPI(cls._configuration()).write_string(IoWriteTextRequest(**to_kwargs(options)))

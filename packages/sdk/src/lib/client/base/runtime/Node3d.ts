@@ -1,87 +1,25 @@
 import type { Configuration } from '../../../runtime';
 import type { Layer } from '../../runtime/Layer';
-import type { Node3dAPI } from '../../../api/Node3dAPI';
+import { Node3dAPI } from '../../../api/Node3dAPI';
+import { Object3d as Object3dBase } from './Object3d';
 import type { Node3d as Node3dModel } from '../../../models/Node3d';
-import type { Node3dChild } from '../../../models/Node3dChild';
 import type { OsbLayer } from '../../../models/OsbLayer';
 import type { TimeRangeResult } from '../../../models/TimeRangeResult';
-import type { Node3dAddChildOptions, Node3dAddChildrenOptions, Node3dCreateOptions, Node3dTimeRangeOptions } from '../../options';
-import { isNode3dAddChildOptions, isNode3dAddChildrenOptions, isNode3dCreateOptions, isNode3dTimeRangeOptions } from '../../options';
+import type { Node3dCreateOptions, Node3dTimeRangeOptions } from '../../options';
+import { isNode3dCreateOptions, isNode3dTimeRangeOptions } from '../../options';
 
 /**
  * The stateless osbClient `Node3d` base client.
  */
-export class Node3d {
+export abstract class Node3d extends Object3dBase {
     /** The stateless native bridge configuration resolved by the `Node3d` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Node3d` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Node3d` API client bound to the stateless native bridge. */
-    protected static get api(): Node3dAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Node3d` must be bound to a stateless native bridge.');
-    }
-
-    /**
-     * Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
-     *
-     * @param child The child node, storyboard sprite or storyboard layer/group to append.
-     * @param node The node to update.
-     *
-     * @returns The updated 3D node
-     */
-    static async addChild(child: Node3dChild, node: Node3dModel): Promise<Node3dModel>;
-    /**
-     * Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
-     *
-     * @param options Append a child node, sprite or sprite group to a 3D group node and return the updated node.
-     *
-     * @returns The updated 3D node
-     */
-    static async addChild(options: Node3dAddChildOptions): Promise<Node3dModel>;
-    /**
-     * Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
-     *
-     * @param options Append a child node, sprite or sprite group to a 3D group node and return the updated node.
-     *
-     * @returns The updated 3D node
-     */
-    static async addChild(optionsOrChild?: Node3dAddChildOptions | Node3dChild, node?: Node3dModel): Promise<Node3dModel> {
-        const options: Node3dAddChildOptions = isNode3dAddChildOptions(optionsOrChild)
-            ? optionsOrChild
-            : ({ child: optionsOrChild, node: node } as Node3dAddChildOptions);
-        return this.api.addChild(options);
-    }
-
-    /**
-     * Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
-     *
-     * @param children The child nodes, storyboard sprites and storyboard layers/groups to append.
-     * @param node The node to update.
-     *
-     * @returns The updated 3D node with all children appended
-     */
-    static async addChildren(children: Node3dChild[], node: Node3dModel): Promise<Node3dModel>;
-    /**
-     * Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
-     *
-     * @param options Append several child nodes, sprites and sprite groups to a 3D group node and return the updated node.
-     *
-     * @returns The updated 3D node with all children appended
-     */
-    static async addChildren(options: Node3dAddChildrenOptions): Promise<Node3dModel>;
-    /**
-     * Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
-     *
-     * @param options Append several child nodes, sprites and sprite groups to a 3D group node and return the updated node.
-     *
-     * @returns The updated 3D node with all children appended
-     */
-    static async addChildren(optionsOrChildren?: Node3dAddChildrenOptions | Node3dChild[], node?: Node3dModel): Promise<Node3dModel> {
-        const options: Node3dAddChildrenOptions = isNode3dAddChildrenOptions(optionsOrChildren)
-            ? optionsOrChildren
-            : ({ children: optionsOrChildren, node: node } as Node3dAddChildrenOptions);
-        return this.api.addChildren(options);
     }
 
     /**
@@ -126,7 +64,7 @@ export class Node3d {
         const options: Node3dCreateOptions = isNode3dCreateOptions(optionsOrLayer)
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Node3dCreateOptions);
-        return this.api.create((() => {
+        return new Node3dAPI(this.configuration).create((() => {
             const layerValue = (options as Node3dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as Node3dCreateOptions;
@@ -163,6 +101,6 @@ export class Node3d {
         const options: Node3dTimeRangeOptions = isNode3dTimeRangeOptions(optionsOrNode)
             ? optionsOrNode
             : ({ node: optionsOrNode } as Node3dTimeRangeOptions);
-        return this.api.timeRange(options);
+        return new Node3dAPI(this.configuration).timeRange(options);
     }
 }

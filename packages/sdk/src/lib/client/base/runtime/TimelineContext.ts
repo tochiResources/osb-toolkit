@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { TimelineContextAPI } from '../../../api/TimelineContextAPI';
+import { TimelineContextAPI } from '../../../api/TimelineContextAPI';
 import type { Beatmap } from '../../../models/Beatmap';
 import type { Mapset } from '../../../models/Mapset';
 import type { OptionalBeatmapResult } from '../../../models/OptionalBeatmapResult';
@@ -12,14 +12,14 @@ import { isTimelineContextAddSceneOptions, isTimelineContextAssignDifficultyOpti
 /**
  * The stateless osbClient `TimelineContext` base client.
  */
-export class TimelineContext {
+export abstract class TimelineContext {
     /** The stateless native bridge configuration resolved by the `TimelineContext` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `TimelineContext` must be bound to a stateless native bridge.');
     }
 
     /** The generated `TimelineContext` API client bound to the stateless native bridge. */
-    protected static get api(): TimelineContextAPI {
+    protected static get api(): object {
         throw new Error('osbClient `TimelineContext` must be bound to a stateless native bridge.');
     }
 
@@ -50,7 +50,7 @@ export class TimelineContext {
         const options: TimelineContextOptions = isTimelineContextOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineContextOptions);
-        return this.api.activeBeatmap(options);
+        return new TimelineContextAPI(this.configuration).activeBeatmap(options);
     }
 
     /**
@@ -81,7 +81,7 @@ export class TimelineContext {
         const options: TimelineContextAddSceneOptions = isTimelineContextAddSceneOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene, timeline: timeline } as TimelineContextAddSceneOptions);
-        return this.api.addScene(options);
+        return new TimelineContextAPI(this.configuration).addScene(options);
     }
 
     /**
@@ -133,7 +133,7 @@ export class TimelineContext {
         const options: TimelineContextAssignDifficultyOptions = isTimelineContextAssignDifficultyOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap, timeline: timeline, mapset: mapset, select: select } as TimelineContextAssignDifficultyOptions);
-        return this.api.assignDifficulty(options);
+        return new TimelineContextAPI(this.configuration).assignDifficulty(options);
     }
 
     /**
@@ -174,7 +174,7 @@ export class TimelineContext {
         const options: TimelineContextAssignMapsetOptions = isTimelineContextAssignMapsetOptions(optionsOrMapset)
             ? optionsOrMapset
             : ({ mapset: optionsOrMapset, timeline: timeline, select: select } as TimelineContextAssignMapsetOptions);
-        return this.api.assignMapset(options);
+        return new TimelineContextAPI(this.configuration).assignMapset(options);
     }
 
     /**
@@ -213,7 +213,7 @@ export class TimelineContext {
         const options: TimelineContextTimeOptions = isTimelineContextTimeOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline, time: time } as TimelineContextTimeOptions);
-        return this.api.contextInfo(options);
+        return new TimelineContextAPI(this.configuration).contextInfo(options);
     }
 
     /**
@@ -279,7 +279,7 @@ export class TimelineContext {
         const options: TimelineContextCreateOptions = isTimelineContextCreateOptions(optionsOrEndTime)
             ? optionsOrEndTime
             : ({ endTime: optionsOrEndTime, index: index, name: name, startTime: startTime } as TimelineContextCreateOptions);
-        return this.api.create(options);
+        return new TimelineContextAPI(this.configuration).create(options);
     }
 
     /**
@@ -320,7 +320,7 @@ export class TimelineContext {
         const options: TimelineContextSelectDifficultyOptions = isTimelineContextSelectDifficultyOptions(optionsOrDifficulty)
             ? optionsOrDifficulty
             : ({ difficulty: optionsOrDifficulty, timeline: timeline, mapset: mapset } as TimelineContextSelectDifficultyOptions);
-        return this.api.selectDifficulty(options);
+        return new TimelineContextAPI(this.configuration).selectDifficulty(options);
     }
 
     /**
@@ -351,6 +351,6 @@ export class TimelineContext {
         const options: TimelineContextSelectMapsetOptions = isTimelineContextSelectMapsetOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, timeline: timeline } as TimelineContextSelectMapsetOptions);
-        return this.api.selectMapset(options);
+        return new TimelineContextAPI(this.configuration).selectMapset(options);
     }
 }

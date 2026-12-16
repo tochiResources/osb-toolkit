@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.scene2d_api import Scene2dAPI
 from ....models.line2d_create_request import Line2dCreateRequest
 from ....models.mesh2d_create_request import Mesh2dCreateRequest
@@ -24,10 +26,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Scene2d:
+class Scene2d(ABC):
     """The stateless osb_client `Scene2d` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Scene2d` must be bound to a stateless native bridge.")
@@ -72,7 +75,7 @@ class Scene2d:
             The updated scene
         """
         options = args[0] if args and isinstance(args[0], Scene2dAddChildOptions) else Scene2dAddChildOptions(*args, **kwargs)
-        return cls._api().add_child(Scene2dAddChildRequest(**to_kwargs(options)))
+        return Scene2dAPI(cls._configuration()).add_child(Scene2dAddChildRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -109,7 +112,7 @@ class Scene2d:
             The updated scene with all children appended
         """
         options = args[0] if args and isinstance(args[0], Scene2dAddChildrenOptions) else Scene2dAddChildrenOptions(*args, **kwargs)
-        return cls._api().add_children(Scene2dAddChildrenRequest(**to_kwargs(options)))
+        return Scene2dAPI(cls._configuration()).add_children(Scene2dAddChildrenRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -146,7 +149,7 @@ class Scene2d:
             The scene with the timeline added
         """
         options = args[0] if args and isinstance(args[0], Scene2dAddTimelineOptions) else Scene2dAddTimelineOptions(*args, **kwargs)
-        return cls._api().add_timeline(Scene2dAddTimelineRequest(**to_kwargs(options)))
+        return Scene2dAPI(cls._configuration()).add_timeline(Scene2dAddTimelineRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -227,7 +230,7 @@ class Scene2d:
             A new 2D line node
         """
         options = args[0] if args and isinstance(args[0], Line2dCreateOptions) else Line2dCreateOptions(*args, **kwargs)
-        return cls._api().create_line(Line2dCreateRequest(**to_kwargs(options)))
+        return Scene2dAPI(cls._configuration()).create_line(Line2dCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -318,7 +321,7 @@ class Scene2d:
             A new 2D mesh node
         """
         options = args[0] if args and isinstance(args[0], Mesh2dCreateOptions) else Mesh2dCreateOptions(*args, **kwargs)
-        return cls._api().create_mesh(Mesh2dCreateRequest(**to_kwargs(options)))
+        return Scene2dAPI(cls._configuration()).create_mesh(Mesh2dCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -378,7 +381,7 @@ class Scene2d:
             A new group node
         """
         options = args[0] if args and isinstance(args[0], Scene2dCreateNodeOptions) else Scene2dCreateNodeOptions(*args, **kwargs)
-        return cls._api().create_node(Scene2dCreateNodeRequest(**to_kwargs(options)))
+        return Scene2dAPI(cls._configuration()).create_node(Scene2dCreateNodeRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -459,7 +462,7 @@ class Scene2d:
             A new 2D sprite node
         """
         options = args[0] if args and isinstance(args[0], Sprite2dCreateOptions) else Sprite2dCreateOptions(*args, **kwargs)
-        return cls._api().create_sprite(Sprite2dCreateRequest(**to_kwargs(options)))
+        return Scene2dAPI(cls._configuration()).create_sprite(Sprite2dCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -540,7 +543,7 @@ class Scene2d:
             A new 2D triangle node
         """
         options = args[0] if args and isinstance(args[0], Triangle2dCreateOptions) else Triangle2dCreateOptions(*args, **kwargs)
-        return cls._api().create_triangle(Triangle2dCreateRequest(**to_kwargs(options)))
+        return Scene2dAPI(cls._configuration()).create_triangle(Triangle2dCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -576,7 +579,7 @@ class Scene2d:
             The baked 2D storyboard
         """
         options = args[0] if args and isinstance(args[0], Scene2dGenerateOptions) else Scene2dGenerateOptions(*args, **kwargs)
-        return cls._api().generate(Scene2dGenerateRequest(**to_kwargs(options)))
+        return Scene2dAPI(cls._configuration()).generate(Scene2dGenerateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -612,4 +615,4 @@ class Scene2d:
             The scene's keyframed span
         """
         options = args[0] if args and isinstance(args[0], Scene2dTimeRangeOptions) else Scene2dTimeRangeOptions(*args, **kwargs)
-        return cls._api().time_range(Scene2dTimeRangeRequest(**to_kwargs(options)))
+        return Scene2dAPI(cls._configuration()).time_range(Scene2dTimeRangeRequest(**to_kwargs(options)))

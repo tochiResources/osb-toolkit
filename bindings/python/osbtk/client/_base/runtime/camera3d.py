@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.camera3d_api import Camera3dAPI
 from ....models.camera3d import Camera3d
 from ....models.camera3d_create_request import Camera3dCreateRequest
@@ -17,10 +19,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Camera3d:
+class Camera3d(ABC):
     """The stateless osb_client `Camera3d` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Camera3d` must be bound to a stateless native bridge.")
@@ -74,7 +77,7 @@ class Camera3d:
             A new 3D camera value
         """
         options = args[0] if args and isinstance(args[0], Camera3dCreateOptions) else Camera3dCreateOptions(*args, **kwargs)
-        return cls._api().create(Camera3dCreateRequest(**to_kwargs(options)))
+        return Camera3dAPI(cls._configuration()).create(Camera3dCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -111,7 +114,7 @@ class Camera3d:
             The linearized depth
         """
         options = args[0] if args and isinstance(args[0], Camera3dLinearizeZOptions) else Camera3dLinearizeZOptions(*args, **kwargs)
-        return cls._api().linearize_z(Camera3dLinearizeZRequest(**to_kwargs(options))).value
+        return Camera3dAPI(cls._configuration()).linearize_z(Camera3dLinearizeZRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -148,7 +151,7 @@ class Camera3d:
             The distance fade opacity
         """
         options = args[0] if args and isinstance(args[0], Camera3dOpacityAtOptions) else Camera3dOpacityAtOptions(*args, **kwargs)
-        return cls._api().opacity_at(Camera3dOpacityAtRequest(**to_kwargs(options))).value
+        return Camera3dAPI(cls._configuration()).opacity_at(Camera3dOpacityAtRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -185,7 +188,7 @@ class Camera3d:
             The sampled 3D camera
         """
         options = args[0] if args and isinstance(args[0], Camera3dStateOptions) else Camera3dStateOptions(*args, **kwargs)
-        return cls._api().state_at(Camera3dStateRequest(**to_kwargs(options)))
+        return Camera3dAPI(cls._configuration()).state_at(Camera3dStateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -223,4 +226,4 @@ class Camera3d:
             The projected screen-space point `(x, y, depth, w)`
         """
         options = args[0] if args and isinstance(args[0], Camera3dToScreenSpaceOptions) else Camera3dToScreenSpaceOptions(*args, **kwargs)
-        return cls._api().to_screen_space(Camera3dToScreenSpaceRequest(**to_kwargs(options)))
+        return Camera3dAPI(cls._configuration()).to_screen_space(Camera3dToScreenSpaceRequest(**to_kwargs(options)))

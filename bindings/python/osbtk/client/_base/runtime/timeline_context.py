@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.timeline_context_api import TimelineContextAPI
 from ....models.beatmap import Beatmap
 from ....models.mapset import Mapset
@@ -20,10 +22,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class TimelineContext:
+class TimelineContext(ABC):
     """The stateless osb_client `TimelineContext` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `TimelineContext` must be bound to a stateless native bridge.")
@@ -67,7 +70,7 @@ class TimelineContext:
             The active beatmap selected by the timeline context
         """
         options = args[0] if args and isinstance(args[0], TimelineContextOptions) else TimelineContextOptions(*args, **kwargs)
-        return cls._api().active_beatmap(TimelineContextRequest(**to_kwargs(options)))
+        return TimelineContextAPI(cls._configuration()).active_beatmap(TimelineContextRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -104,7 +107,7 @@ class TimelineContext:
             The timeline with the scene added
         """
         options = args[0] if args and isinstance(args[0], TimelineContextAddSceneOptions) else TimelineContextAddSceneOptions(*args, **kwargs)
-        return cls._api().add_scene(TimelineContextAddSceneRequest(**to_kwargs(options)))
+        return TimelineContextAPI(cls._configuration()).add_scene(TimelineContextAddSceneRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -172,7 +175,7 @@ class TimelineContext:
             The timeline with the difficulty assigned
         """
         options = args[0] if args and isinstance(args[0], TimelineContextAssignDifficultyOptions) else TimelineContextAssignDifficultyOptions(*args, **kwargs)
-        return cls._api().assign_difficulty(TimelineContextAssignDifficultyRequest(**to_kwargs(options)))
+        return TimelineContextAPI(cls._configuration()).assign_difficulty(TimelineContextAssignDifficultyRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -224,7 +227,7 @@ class TimelineContext:
             The timeline with the mapset assigned
         """
         options = args[0] if args and isinstance(args[0], TimelineContextAssignMapsetOptions) else TimelineContextAssignMapsetOptions(*args, **kwargs)
-        return cls._api().assign_mapset(TimelineContextAssignMapsetRequest(**to_kwargs(options)))
+        return TimelineContextAPI(cls._configuration()).assign_mapset(TimelineContextAssignMapsetRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -274,7 +277,7 @@ class TimelineContext:
             The timeline context information
         """
         options = args[0] if args and isinstance(args[0], TimelineContextTimeOptions) else TimelineContextTimeOptions(*args, **kwargs)
-        return cls._api().context_info(TimelineContextTimeRequest(**to_kwargs(options)))
+        return TimelineContextAPI(cls._configuration()).context_info(TimelineContextTimeRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -365,7 +368,7 @@ class TimelineContext:
             The new timeline context
         """
         options = args[0] if args and isinstance(args[0], TimelineContextCreateOptions) else TimelineContextCreateOptions(*args, **kwargs)
-        return cls._api().create(TimelineContextCreateRequest(**to_kwargs(options)))
+        return TimelineContextAPI(cls._configuration()).create(TimelineContextCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -417,7 +420,7 @@ class TimelineContext:
             The timeline with the difficulty selected
         """
         options = args[0] if args and isinstance(args[0], TimelineContextSelectDifficultyOptions) else TimelineContextSelectDifficultyOptions(*args, **kwargs)
-        return cls._api().select_difficulty(TimelineContextSelectDifficultyRequest(**to_kwargs(options)))
+        return TimelineContextAPI(cls._configuration()).select_difficulty(TimelineContextSelectDifficultyRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -454,4 +457,4 @@ class TimelineContext:
             The timeline with the mapset selected
         """
         options = args[0] if args and isinstance(args[0], TimelineContextSelectMapsetOptions) else TimelineContextSelectMapsetOptions(*args, **kwargs)
-        return cls._api().select_mapset(TimelineContextSelectMapsetRequest(**to_kwargs(options)))
+        return TimelineContextAPI(cls._configuration()).select_mapset(TimelineContextSelectMapsetRequest(**to_kwargs(options)))

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.curve_api import CurveAPI
 from ....models.arc_request import ArcRequest
 from ....models.boolean_operation import BooleanOperation
@@ -24,10 +26,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Curve:
+class Curve(ABC):
     """The stateless osb_client `Curve` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Curve` must be bound to a stateless native bridge.")
@@ -91,7 +94,7 @@ class Curve:
             Points along a circular arc
         """
         options = args[0] if args and isinstance(args[0], ArcOptions) else ArcOptions(*args, **kwargs)
-        return cls._api().arc(ArcRequest(**to_kwargs(options)))
+        return CurveAPI(cls._configuration()).arc(ArcRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -129,7 +132,7 @@ class Curve:
             The resulting contours
         """
         options = args[0] if args and isinstance(args[0], BooleanOptions) else BooleanOptions(*args, **kwargs)
-        return cls._api().boolean(BooleanRequest(**to_kwargs(options)))
+        return CurveAPI(cls._configuration()).boolean(BooleanRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -165,7 +168,7 @@ class Curve:
             The curve's axis-aligned bounding box
         """
         options = args[0] if args and isinstance(args[0], CurveOptions) else CurveOptions(*args, **kwargs)
-        return cls._api().bounding_box(CurveRequest(**to_kwargs(options)))
+        return CurveAPI(cls._configuration()).bounding_box(CurveRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -217,7 +220,7 @@ class Curve:
             The curvature at `t`
         """
         options = args[0] if args and isinstance(args[0], CurvePointOptions) else CurvePointOptions(*args, **kwargs)
-        return cls._api().curvature(CurvePointRequest(**to_kwargs(options))).value
+        return CurveAPI(cls._configuration()).curvature(CurvePointRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -254,7 +257,7 @@ class Curve:
             The distance from a point to the curve
         """
         options = args[0] if args and isinstance(args[0], CurveDistanceOptions) else CurveDistanceOptions(*args, **kwargs)
-        return cls._api().distance_to(CurveDistanceRequest(**to_kwargs(options))).value
+        return CurveAPI(cls._configuration()).distance_to(CurveDistanceRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -308,7 +311,7 @@ class Curve:
             Points around an ellipse
         """
         options = args[0] if args and isinstance(args[0], EllipseOptions) else EllipseOptions(*args, **kwargs)
-        return cls._api().ellipse(EllipseRequest(**to_kwargs(options)))
+        return CurveAPI(cls._configuration()).ellipse(EllipseRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -345,7 +348,7 @@ class Curve:
             The fitted cubic Bézier segments
         """
         options = args[0] if args and isinstance(args[0], FitOptions) else FitOptions(*args, **kwargs)
-        return cls._api().fit(FitRequest(**to_kwargs(options)))
+        return CurveAPI(cls._configuration()).fit(FitRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -381,7 +384,7 @@ class Curve:
             The flattened polyline
         """
         options = args[0] if args and isinstance(args[0], CurveOptions) else CurveOptions(*args, **kwargs)
-        return cls._api().flatten(CurveRequest(**to_kwargs(options)))
+        return CurveAPI(cls._configuration()).flatten(CurveRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -417,7 +420,7 @@ class Curve:
             The curve's arc length
         """
         options = args[0] if args and isinstance(args[0], CurveOptions) else CurveOptions(*args, **kwargs)
-        return cls._api().length(CurveRequest(**to_kwargs(options))).value
+        return CurveAPI(cls._configuration()).length(CurveRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -456,7 +459,7 @@ class Curve:
             The intersection point, or null
         """
         options = args[0] if args and isinstance(args[0], LineIntersectOptions) else LineIntersectOptions(*args, **kwargs)
-        return cls._api().line_intersect(LineIntersectRequest(**to_kwargs(options))).point
+        return CurveAPI(cls._configuration()).line_intersect(LineIntersectRequest(**to_kwargs(options))).point
 
     @overload
     @classmethod
@@ -508,7 +511,7 @@ class Curve:
             The unit normal at `t`
         """
         options = args[0] if args and isinstance(args[0], CurvePointOptions) else CurvePointOptions(*args, **kwargs)
-        return cls._api().normal(CurvePointRequest(**to_kwargs(options)))
+        return CurveAPI(cls._configuration()).normal(CurvePointRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -545,7 +548,7 @@ class Curve:
             The polyline offset along the curve's normal
         """
         options = args[0] if args and isinstance(args[0], CurveOffsetOptions) else CurveOffsetOptions(*args, **kwargs)
-        return cls._api().offset(CurveOffsetRequest(**to_kwargs(options)))
+        return CurveAPI(cls._configuration()).offset(CurveOffsetRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -597,7 +600,7 @@ class Curve:
             The point at `t`, parametrically or by arc length
         """
         options = args[0] if args and isinstance(args[0], CurvePointOptions) else CurvePointOptions(*args, **kwargs)
-        return cls._api().point(CurvePointRequest(**to_kwargs(options)))
+        return CurveAPI(cls._configuration()).point(CurvePointRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -649,7 +652,7 @@ class Curve:
             `count` points along the curve
         """
         options = args[0] if args and isinstance(args[0], CurveSampleOptions) else CurveSampleOptions(*args, **kwargs)
-        return cls._api().sample(CurveSampleRequest(**to_kwargs(options)))
+        return CurveAPI(cls._configuration()).sample(CurveSampleRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -701,7 +704,7 @@ class Curve:
             The closed stroke outline
         """
         options = args[0] if args and isinstance(args[0], StrokeOptions) else StrokeOptions(*args, **kwargs)
-        return cls._api().stroke(StrokeRequest(**to_kwargs(options)))
+        return CurveAPI(cls._configuration()).stroke(StrokeRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -753,4 +756,4 @@ class Curve:
             The unit tangent at `t`
         """
         options = args[0] if args and isinstance(args[0], CurvePointOptions) else CurvePointOptions(*args, **kwargs)
-        return cls._api().tangent(CurvePointRequest(**to_kwargs(options)))
+        return CurveAPI(cls._configuration()).tangent(CurvePointRequest(**to_kwargs(options)))

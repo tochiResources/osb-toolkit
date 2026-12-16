@@ -14,9 +14,9 @@ import moe.tochi.osbtk.client.SpriteGenerateOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Procedural` base client.
+ * The abstract stateless OsbClient `Procedural` base client.
  */
-public class Procedural {
+public abstract class Procedural {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -24,15 +24,6 @@ public class Procedural {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Procedural` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static ProceduralAPI api() {
-        return new ProceduralAPI(configuration());
     }
 
     /**
@@ -59,7 +50,7 @@ public class Procedural {
      * @return The generated sprite manifest
      */
     public static moe.tochi.osbtk.model.SpriteManifestResult generate(SpriteGenerateOptions options) throws ApiException {
-        return api().generate(new SpriteGenerateRequest()
+        return new ProceduralAPI(configuration()).generate(new SpriteGenerateRequest()
             .anchor(options.anchor)
             .bitmapSize(options.bitmapSize)
             .context(options.context)

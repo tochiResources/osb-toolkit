@@ -19,13 +19,4 @@ public abstract class Timeline extends moe.tochi.osbtk.client.base.core.Timeline
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Timeline` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static TimelineAPI api() {
-        return new TimelineAPI(configuration());
-    }
 }

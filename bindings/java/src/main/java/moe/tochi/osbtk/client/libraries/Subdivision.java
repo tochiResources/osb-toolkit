@@ -19,13 +19,4 @@ public abstract class Subdivision extends moe.tochi.osbtk.client.base.libraries.
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Subdivision` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static SubdivisionAPI api() {
-        return new SubdivisionAPI(configuration());
-    }
 }

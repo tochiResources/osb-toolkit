@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.easing_api import EasingAPI
 from ....models.easing import Easing
 from ....models.easing_amplify_bezier_request import EasingAmplifyBezierRequest
@@ -23,10 +25,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Easing:
+class Easing(ABC):
     """The stateless osb_client `Easing` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Easing` must be bound to a stateless native bridge.")
@@ -92,7 +95,7 @@ class Easing:
             The amplified cubic-bezier easing value at `t`
         """
         options = args[0] if args and isinstance(args[0], EasingAmplifyBezierOptions) else EasingAmplifyBezierOptions(*args, **kwargs)
-        return cls._api().amplify_bezier(EasingAmplifyBezierRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).amplify_bezier(EasingAmplifyBezierRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -130,7 +133,7 @@ class Easing:
             The amplified easing value
         """
         options = args[0] if args and isinstance(args[0], EasingAmplifyEasingOptions) else EasingAmplifyEasingOptions(*args, **kwargs)
-        return cls._api().amplify_easing(EasingAmplifyEasingRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).amplify_easing(EasingAmplifyEasingRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -170,7 +173,7 @@ class Easing:
             The cubic-bezier easing value at `t`
         """
         options = args[0] if args and isinstance(args[0], EasingBezierValueOptions) else EasingBezierValueOptions(*args, **kwargs)
-        return cls._api().bezier_value(EasingBezierValueRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).bezier_value(EasingBezierValueRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -224,7 +227,7 @@ class Easing:
             The blended easing value
         """
         options = args[0] if args and isinstance(args[0], EasingBlendEasingOptions) else EasingBlendEasingOptions(*args, **kwargs)
-        return cls._api().blend_easing(EasingBlendEasingRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).blend_easing(EasingBlendEasingRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -274,7 +277,7 @@ class Easing:
             The scalar easing value or sample list returned by the invoked easing helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return cls._api().call(HelperRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).call(HelperRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -312,7 +315,7 @@ class Easing:
             The composed easing value
         """
         options = args[0] if args and isinstance(args[0], EasingComposeEasingOptions) else EasingComposeEasingOptions(*args, **kwargs)
-        return cls._api().compose_easing(EasingComposeEasingRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).compose_easing(EasingComposeEasingRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -349,7 +352,7 @@ class Easing:
             The mirrored easing value
         """
         options = args[0] if args and isinstance(args[0], EasingMirrorEasingOptions) else EasingMirrorEasingOptions(*args, **kwargs)
-        return cls._api().mirror_easing(EasingMirrorEasingRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).mirror_easing(EasingMirrorEasingRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -386,7 +389,7 @@ class Easing:
             The ping-ponged easing value
         """
         options = args[0] if args and isinstance(args[0], EasingPingPongEasingOptions) else EasingPingPongEasingOptions(*args, **kwargs)
-        return cls._api().ping_pong_easing(EasingPingPongEasingRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).ping_pong_easing(EasingPingPongEasingRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -423,7 +426,7 @@ class Easing:
             The remapped easing value
         """
         options = args[0] if args and isinstance(args[0], EasingRemapEasingOptions) else EasingRemapEasingOptions(*args, **kwargs)
-        return cls._api().remap_easing(EasingRemapEasingRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).remap_easing(EasingRemapEasingRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -475,7 +478,7 @@ class Easing:
             The repeated easing value
         """
         options = args[0] if args and isinstance(args[0], EasingRepeatEasingOptions) else EasingRepeatEasingOptions(*args, **kwargs)
-        return cls._api().repeat_easing(EasingRepeatEasingRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).repeat_easing(EasingRepeatEasingRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -512,7 +515,7 @@ class Easing:
             The time-reversed easing value
         """
         options = args[0] if args and isinstance(args[0], EasingReverseEasingOptions) else EasingReverseEasingOptions(*args, **kwargs)
-        return cls._api().reverse_easing(EasingReverseEasingRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).reverse_easing(EasingReverseEasingRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -568,7 +571,7 @@ class Easing:
             The evenly spaced cubic-bezier samples
         """
         options = args[0] if args and isinstance(args[0], EasingSampleBezierOptions) else EasingSampleBezierOptions(*args, **kwargs)
-        return cls._api().sample_bezier(EasingSampleBezierRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).sample_bezier(EasingSampleBezierRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -618,7 +621,7 @@ class Easing:
             The evenly spaced easing samples
         """
         options = args[0] if args and isinstance(args[0], EasingSampleEasingOptions) else EasingSampleEasingOptions(*args, **kwargs)
-        return cls._api().sample_easing(EasingSampleEasingRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).sample_easing(EasingSampleEasingRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -655,7 +658,7 @@ class Easing:
             The stagger offset in milliseconds
         """
         options = args[0] if args and isinstance(args[0], EasingStaggerEasingOptions) else EasingStaggerEasingOptions(*args, **kwargs)
-        return cls._api().stagger_easing(EasingStaggerEasingRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).stagger_easing(EasingStaggerEasingRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -694,4 +697,4 @@ class Easing:
             The eased value over the remapped subrange
         """
         options = args[0] if args and isinstance(args[0], EasingStretchEasingOptions) else EasingStretchEasingOptions(*args, **kwargs)
-        return cls._api().stretch_easing(EasingStretchEasingRequest(**to_kwargs(options))).value
+        return EasingAPI(cls._configuration()).stretch_easing(EasingStretchEasingRequest(**to_kwargs(options))).value

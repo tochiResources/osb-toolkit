@@ -23,17 +23,36 @@ use super::{
 };
 
 /// The base of every 2D scene object.
+///
+/// Every built-in 2D object (the [`Node2d`] transform node and the sprite,
+/// line, triangle and mesh leaves) delegates its shared object behaviour to an
+/// embedded [`Node2d`]. Implementors only provide their base-node accessors,
+/// clone hook and leaf-specific accessors; all transform, hierarchy and range
+/// forwarding lives here once instead of being repeated per leaf class.
 pub trait Object2d: std::fmt::Debug + Send + Sync {
-    /// A label for debugging.
-    fn name(&self) -> &str;
-    /// The osu! layer this object's sprites are written to, if any.
-    fn layer(&self) -> Option<OsbLayer>;
-    /// The object's children.
-    fn children(&self) -> &[Box<dyn Object2d>];
-    /// Mutable access to the children.
-    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object2d>>;
+    /// The transform node this object is built on.
+    fn base_node(&self) -> &Node2d;
+    /// Mutable access to the transform node this object is built on.
+    fn base_node_mut(&mut self) -> &mut Node2d;
     /// A boxed clone (so `Box<dyn Object2d>: Clone`).
     fn clone_box(&self) -> Box<dyn Object2d>;
+
+    /// A label for debugging.
+    fn name(&self) -> &str {
+        &self.base_node().name
+    }
+    /// The osu! layer this object's sprites are written to, if any.
+    fn layer(&self) -> Option<OsbLayer> {
+        self.base_node().layer
+    }
+    /// The object's children.
+    fn children(&self) -> &[Box<dyn Object2d>] {
+        &self.base_node().children
+    }
+    /// Mutable access to the children.
+    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object2d>> {
+        &mut self.base_node_mut().children
+    }
 
     /// Adds a child object.
     fn add(&mut self, child: Box<dyn Object2d>) {
@@ -66,53 +85,66 @@ pub trait Object2d: std::fmt::Debug + Send + Sync {
         None
     }
 
-    /// This object's transform node, if it has one (every built-in object does).
+    /// This object's transform node.
     fn node(&self) -> Option<&Node2d> {
-        None
+        Some(self.base_node())
     }
 
-    /// Mutable access to this object's transform node, if it has one.
+    /// Mutable access to this object's transform node.
     fn node_mut(&mut self) -> Option<&mut Node2d> {
-        None
+        Some(self.base_node_mut())
     }
 
-    // -- transform contributions (identity by default; `Node2d` overrides) --
+    // -- transform contributions delegated to the base node -----------------
 
     /// The sampled translation in storyboard pixels.
-    fn position_at(&self, _time: f64) -> Vec2 {
-        Vec2::ZERO
+    fn position_at(&self, time: f64) -> Vec2 {
+        self.base_node()
+            .position
+            .vec2_at(time)
+            .unwrap_or(Vec2::ZERO)
     }
     /// The sampled per-axis scale.
-    fn scale_at(&self, _time: f64) -> Vec2 {
-        Vec2::ONE
+    fn scale_at(&self, time: f64) -> Vec2 {
+        self.base_node().scale.vec2_at(time).unwrap_or(Vec2::ONE)
     }
     /// The sampled rotation in radians.
-    fn rotation_at(&self, _time: f64) -> f64 {
-        0.0
+    fn rotation_at(&self, time: f64) -> f64 {
+        self.base_node().rotation.scalar_at(time).unwrap_or(0.0)
     }
     /// The sampled opacity in `0..=1`.
-    fn opacity_at(&self, _time: f64) -> f64 {
-        1.0
+    fn opacity_at(&self, time: f64) -> f64 {
+        let node = self.base_node();
+        let opacity = node.opacity.scalar_at(time).unwrap_or(1.0);
+        match &node.timeline {
+            Some(timeline) => opacity * timeline.opacity_at(time),
+            None => opacity,
+        }
     }
     /// The sampled tint.
-    fn color_at(&self, _time: f64) -> Color4 {
-        Color4::WHITE
+    fn color_at(&self, time: f64) -> Color4 {
+        let node = self.base_node();
+        let color = node.color.color_at(time).unwrap_or(Color4::WHITE);
+        match &node.timeline {
+            Some(timeline) => multiply_color(color, timeline.color_at(time)),
+            None => color,
+        }
     }
     /// The sampled rotation/scale pivot, in local pixels.
-    fn anchor_at(&self, _time: f64) -> Vec2 {
-        Vec2::ZERO
+    fn anchor_at(&self, time: f64) -> Vec2 {
+        self.base_node().anchor.vec2_at(time).unwrap_or(Vec2::ZERO)
     }
     /// Whether children inherit this object's transform.
     fn inherits_transform(&self) -> bool {
-        true
+        self.base_node().inherits_transform
     }
     /// Whether children inherit this object's opacity.
     fn inherits_opacity(&self) -> bool {
-        true
+        self.base_node().inherits_opacity
     }
     /// Whether children inherit this object's tint.
     fn inherits_color(&self) -> bool {
-        true
+        self.base_node().inherits_color
     }
 
     /// The object's occupied `[start, end]` range (its transform, sprite and
@@ -138,9 +170,22 @@ pub trait Object2d: std::fmt::Debug + Send + Sync {
         range
     }
 
+    /// Leaf-specific channel range (beyond the base node transform).
+    fn leaf_time_range(&self) -> Option<(f64, f64)> {
+        None
+    }
+
     /// This object's own transform range (without children).
     fn transform_range(&self) -> Option<(f64, f64)> {
-        None
+        merge_range(self.base_node().own_time_range(), self.leaf_time_range())
+    }
+}
+
+fn merge_range(a: Option<(f64, f64)>, b: Option<(f64, f64)>) -> Option<(f64, f64)> {
+    match (a, b) {
+        (Some((a0, a1)), Some((b0, b1))) => Some((a0.min(b0), a1.max(b1))),
+        (Some(range), None) | (None, Some(range)) => Some(range),
+        (None, None) => None,
     }
 }
 
@@ -406,64 +451,14 @@ impl Node2d {
 }
 
 impl Object2d for Node2d {
-    fn name(&self) -> &str {
-        &self.name
+    fn base_node(&self) -> &Node2d {
+        self
     }
-    fn layer(&self) -> Option<OsbLayer> {
-        self.layer
-    }
-    fn children(&self) -> &[Box<dyn Object2d>] {
-        &self.children
-    }
-    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object2d>> {
-        &mut self.children
+    fn base_node_mut(&mut self) -> &mut Node2d {
+        self
     }
     fn clone_box(&self) -> Box<dyn Object2d> {
         Box::new(self.clone())
-    }
-    fn node(&self) -> Option<&Node2d> {
-        Some(self)
-    }
-    fn node_mut(&mut self) -> Option<&mut Node2d> {
-        Some(self)
-    }
-    fn position_at(&self, time: f64) -> Vec2 {
-        self.position.vec2_at(time).unwrap_or(Vec2::ZERO)
-    }
-    fn scale_at(&self, time: f64) -> Vec2 {
-        self.scale.vec2_at(time).unwrap_or(Vec2::ONE)
-    }
-    fn rotation_at(&self, time: f64) -> f64 {
-        self.rotation.scalar_at(time).unwrap_or(0.0)
-    }
-    fn opacity_at(&self, time: f64) -> f64 {
-        let opacity = self.opacity.scalar_at(time).unwrap_or(1.0);
-        match &self.timeline {
-            Some(timeline) => opacity * timeline.opacity_at(time),
-            None => opacity,
-        }
-    }
-    fn color_at(&self, time: f64) -> Color4 {
-        let color = self.color.color_at(time).unwrap_or(Color4::WHITE);
-        match &self.timeline {
-            Some(timeline) => multiply_color(color, timeline.color_at(time)),
-            None => color,
-        }
-    }
-    fn anchor_at(&self, time: f64) -> Vec2 {
-        self.anchor.vec2_at(time).unwrap_or(Vec2::ZERO)
-    }
-    fn inherits_transform(&self) -> bool {
-        self.inherits_transform
-    }
-    fn inherits_opacity(&self) -> bool {
-        self.inherits_opacity
-    }
-    fn inherits_color(&self) -> bool {
-        self.inherits_color
-    }
-    fn transform_range(&self) -> Option<(f64, f64)> {
-        self.own_time_range()
     }
 }
 
@@ -496,59 +491,17 @@ impl Sprite2d {
 }
 
 impl Object2d for Sprite2d {
-    fn name(&self) -> &str {
-        &self.node.name
+    fn base_node(&self) -> &Node2d {
+        &self.node
     }
-    fn layer(&self) -> Option<OsbLayer> {
-        self.node.layer
-    }
-    fn children(&self) -> &[Box<dyn Object2d>] {
-        &self.node.children
-    }
-    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object2d>> {
-        &mut self.node.children
+    fn base_node_mut(&mut self) -> &mut Node2d {
+        &mut self.node
     }
     fn clone_box(&self) -> Box<dyn Object2d> {
         Box::new(self.clone())
     }
     fn sprite(&self) -> Option<&Sprite2d> {
         Some(self)
-    }
-    fn node(&self) -> Option<&Node2d> {
-        Some(&self.node)
-    }
-    fn node_mut(&mut self) -> Option<&mut Node2d> {
-        Some(&mut self.node)
-    }
-    fn position_at(&self, time: f64) -> Vec2 {
-        self.node.position_at(time)
-    }
-    fn scale_at(&self, time: f64) -> Vec2 {
-        self.node.scale_at(time)
-    }
-    fn rotation_at(&self, time: f64) -> f64 {
-        self.node.rotation_at(time)
-    }
-    fn opacity_at(&self, time: f64) -> f64 {
-        self.node.opacity_at(time)
-    }
-    fn color_at(&self, time: f64) -> Color4 {
-        self.node.color_at(time)
-    }
-    fn anchor_at(&self, time: f64) -> Vec2 {
-        self.node.anchor_at(time)
-    }
-    fn inherits_transform(&self) -> bool {
-        self.node.inherits_transform
-    }
-    fn inherits_opacity(&self) -> bool {
-        self.node.inherits_opacity
-    }
-    fn inherits_color(&self) -> bool {
-        self.node.inherits_color
-    }
-    fn transform_range(&self) -> Option<(f64, f64)> {
-        self.node.own_time_range()
     }
 }
 
@@ -587,17 +540,11 @@ impl Line2d {
 }
 
 impl Object2d for Line2d {
-    fn name(&self) -> &str {
-        &self.node.name
+    fn base_node(&self) -> &Node2d {
+        &self.node
     }
-    fn layer(&self) -> Option<OsbLayer> {
-        self.node.layer
-    }
-    fn children(&self) -> &[Box<dyn Object2d>] {
-        &self.node.children
-    }
-    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object2d>> {
-        &mut self.node.children
+    fn base_node_mut(&mut self) -> &mut Node2d {
+        &mut self.node
     }
     fn clone_box(&self) -> Box<dyn Object2d> {
         Box::new(self.clone())
@@ -605,47 +552,11 @@ impl Object2d for Line2d {
     fn line(&self) -> Option<&Line2d> {
         Some(self)
     }
-    fn node(&self) -> Option<&Node2d> {
-        Some(&self.node)
-    }
-    fn node_mut(&mut self) -> Option<&mut Node2d> {
-        Some(&mut self.node)
-    }
-    fn position_at(&self, time: f64) -> Vec2 {
-        self.node.position_at(time)
-    }
-    fn scale_at(&self, time: f64) -> Vec2 {
-        self.node.scale_at(time)
-    }
-    fn rotation_at(&self, time: f64) -> f64 {
-        self.node.rotation_at(time)
-    }
-    fn opacity_at(&self, time: f64) -> f64 {
-        self.node.opacity_at(time)
-    }
-    fn color_at(&self, time: f64) -> Color4 {
-        self.node.color_at(time)
-    }
-    fn anchor_at(&self, time: f64) -> Vec2 {
-        self.node.anchor_at(time)
-    }
-    fn inherits_transform(&self) -> bool {
-        self.node.inherits_transform
-    }
-    fn inherits_opacity(&self) -> bool {
-        self.node.inherits_opacity
-    }
-    fn inherits_color(&self) -> bool {
-        self.node.inherits_color
-    }
-    fn transform_range(&self) -> Option<(f64, f64)> {
-        let mut range = self.node.own_time_range();
+    fn leaf_time_range(&self) -> Option<(f64, f64)> {
+        let mut range = None;
         for channel in [&self.start, &self.end, &self.thickness] {
             if let Some((start, end)) = channel.time_range() {
-                range = Some(match range {
-                    Some((lo, hi)) => (lo.min(start), hi.max(end)),
-                    None => (start, end),
-                });
+                range = merge_range(range, Some((start, end)));
             }
         }
         range
@@ -685,17 +596,11 @@ impl Triangle2d {
 }
 
 impl Object2d for Triangle2d {
-    fn name(&self) -> &str {
-        &self.node.name
+    fn base_node(&self) -> &Node2d {
+        &self.node
     }
-    fn layer(&self) -> Option<OsbLayer> {
-        self.node.layer
-    }
-    fn children(&self) -> &[Box<dyn Object2d>] {
-        &self.node.children
-    }
-    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object2d>> {
-        &mut self.node.children
+    fn base_node_mut(&mut self) -> &mut Node2d {
+        &mut self.node
     }
     fn clone_box(&self) -> Box<dyn Object2d> {
         Box::new(self.clone())
@@ -703,47 +608,11 @@ impl Object2d for Triangle2d {
     fn triangle(&self) -> Option<&Triangle2d> {
         Some(self)
     }
-    fn node(&self) -> Option<&Node2d> {
-        Some(&self.node)
-    }
-    fn node_mut(&mut self) -> Option<&mut Node2d> {
-        Some(&mut self.node)
-    }
-    fn position_at(&self, time: f64) -> Vec2 {
-        self.node.position_at(time)
-    }
-    fn scale_at(&self, time: f64) -> Vec2 {
-        self.node.scale_at(time)
-    }
-    fn rotation_at(&self, time: f64) -> f64 {
-        self.node.rotation_at(time)
-    }
-    fn opacity_at(&self, time: f64) -> f64 {
-        self.node.opacity_at(time)
-    }
-    fn color_at(&self, time: f64) -> Color4 {
-        self.node.color_at(time)
-    }
-    fn anchor_at(&self, time: f64) -> Vec2 {
-        self.node.anchor_at(time)
-    }
-    fn inherits_transform(&self) -> bool {
-        self.node.inherits_transform
-    }
-    fn inherits_opacity(&self) -> bool {
-        self.node.inherits_opacity
-    }
-    fn inherits_color(&self) -> bool {
-        self.node.inherits_color
-    }
-    fn transform_range(&self) -> Option<(f64, f64)> {
-        let mut range = self.node.own_time_range();
+    fn leaf_time_range(&self) -> Option<(f64, f64)> {
+        let mut range = None;
         for channel in &self.points {
             if let Some((start, end)) = channel.time_range() {
-                range = Some(match range {
-                    Some((lo, hi)) => (lo.min(start), hi.max(end)),
-                    None => (start, end),
-                });
+                range = merge_range(range, Some((start, end)));
             }
         }
         range
@@ -800,17 +669,11 @@ impl Default for Mesh2d {
 }
 
 impl Object2d for Mesh2d {
-    fn name(&self) -> &str {
-        &self.node.name
+    fn base_node(&self) -> &Node2d {
+        &self.node
     }
-    fn layer(&self) -> Option<OsbLayer> {
-        self.node.layer
-    }
-    fn children(&self) -> &[Box<dyn Object2d>] {
-        &self.node.children
-    }
-    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object2d>> {
-        &mut self.node.children
+    fn base_node_mut(&mut self) -> &mut Node2d {
+        &mut self.node
     }
     fn clone_box(&self) -> Box<dyn Object2d> {
         Box::new(self.clone())
@@ -818,43 +681,29 @@ impl Object2d for Mesh2d {
     fn mesh(&self) -> Option<&Mesh2d> {
         Some(self)
     }
-    fn node(&self) -> Option<&Node2d> {
-        Some(&self.node)
-    }
-    fn node_mut(&mut self) -> Option<&mut Node2d> {
-        Some(&mut self.node)
-    }
-    fn position_at(&self, time: f64) -> Vec2 {
-        self.node.position_at(time)
-    }
-    fn scale_at(&self, time: f64) -> Vec2 {
-        self.node.scale_at(time)
-    }
-    fn rotation_at(&self, time: f64) -> f64 {
-        self.node.rotation_at(time)
-    }
-    fn opacity_at(&self, time: f64) -> f64 {
-        self.node.opacity_at(time)
-    }
-    fn color_at(&self, time: f64) -> Color4 {
-        self.node.color_at(time)
-    }
-    fn anchor_at(&self, time: f64) -> Vec2 {
-        self.node.anchor_at(time)
-    }
-    fn inherits_transform(&self) -> bool {
-        self.node.inherits_transform
-    }
-    fn inherits_opacity(&self) -> bool {
-        self.node.inherits_opacity
-    }
-    fn inherits_color(&self) -> bool {
-        self.node.inherits_color
-    }
-    fn transform_range(&self) -> Option<(f64, f64)> {
-        self.node.own_time_range()
-    }
 }
+
+// Leaves expose their embedded base node transparently, so `node.field` and
+// node methods are available directly on `Sprite2d`, `Line2d`, `Triangle2d`
+// and `Mesh2d` like inherited members.
+macro_rules! deref_to_node2d {
+    ($($ty:ident),+ $(,)?) => {
+        $(
+            impl std::ops::Deref for $ty {
+                type Target = Node2d;
+                fn deref(&self) -> &Self::Target {
+                    &self.node
+                }
+            }
+            impl std::ops::DerefMut for $ty {
+                fn deref_mut(&mut self) -> &mut Self::Target {
+                    &mut self.node
+                }
+            }
+        )+
+    };
+}
+deref_to_node2d!(Sprite2d, Line2d, Triangle2d, Mesh2d);
 
 fn child_flatten(object: &mut dyn Object2d, axis: Option<Axis>, mode: FlattenMode) {
     if let Some(node) = object.node_mut() {

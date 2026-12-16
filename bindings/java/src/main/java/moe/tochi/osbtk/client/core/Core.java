@@ -19,13 +19,4 @@ public abstract class Core extends moe.tochi.osbtk.client.base.core.Core {
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Core` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static CoreAPI api() {
-        return new CoreAPI(configuration());
-    }
 }

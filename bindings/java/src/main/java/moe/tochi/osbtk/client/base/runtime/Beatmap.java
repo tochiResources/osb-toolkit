@@ -22,9 +22,9 @@ import moe.tochi.osbtk.client.TimingTickOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Beatmap` base client.
+ * The abstract stateless OsbClient `Beatmap` base client.
  */
-public class Beatmap {
+public abstract class Beatmap {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -32,15 +32,6 @@ public class Beatmap {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Beatmap` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static BeatmapAPI api() {
-        return new BeatmapAPI(configuration());
     }
 
     /**
@@ -63,7 +54,7 @@ public class Beatmap {
      * @return The beat duration at the time
      */
     public static double beatDurationAt(BeatmapTimeOptions options) throws ApiException {
-        return api().beatDurationAt(new BeatmapTimeRequest()
+        return new BeatmapAPI(configuration()).beatDurationAt(new BeatmapTimeRequest()
             .beatmap(options.beatmap)
             .time(options.time)).getValue();
     }
@@ -88,7 +79,7 @@ public class Beatmap {
      * @return The BPM at the time
      */
     public static double bpmAt(BeatmapTimeOptions options) throws ApiException {
-        return api().bpmAt(new BeatmapTimeRequest()
+        return new BeatmapAPI(configuration()).bpmAt(new BeatmapTimeRequest()
             .beatmap(options.beatmap)
             .time(options.time)).getValue();
     }
@@ -113,7 +104,7 @@ public class Beatmap {
      * @return The active control point, if any
      */
     public static moe.tochi.osbtk.model.OptionalControlPointResult controlPointAt(BeatmapTimeOptions options) throws ApiException {
-        return api().controlPointAt(new BeatmapTimeRequest()
+        return new BeatmapAPI(configuration()).controlPointAt(new BeatmapTimeRequest()
             .beatmap(options.beatmap)
             .time(options.time));
     }
@@ -137,7 +128,7 @@ public class Beatmap {
      * @return The beatmap's control points
      */
     public static moe.tochi.osbtk.model.ControlPointsResult controlPoints(BeatmapValueOptions options) throws ApiException {
-        return api().controlPoints(new BeatmapValueRequest()
+        return new BeatmapAPI(configuration()).controlPoints(new BeatmapValueRequest()
             .beatmap(options.beatmap));
     }
 
@@ -163,7 +154,7 @@ public class Beatmap {
      * @return The scaled difficulty value
      */
     public static double difficultyRange(DifficultyRangeOptions options) throws ApiException {
-        return api().difficultyRange(new DifficultyRangeRequest()
+        return new BeatmapAPI(configuration()).difficultyRange(new DifficultyRangeRequest()
             .difficulty(options.difficulty)
             .max(options.max)
             .mid(options.mid)
@@ -189,7 +180,7 @@ public class Beatmap {
      * @return The number of hit objects
      */
     public static double hitObjectCount(BeatmapValueOptions options) throws ApiException {
-        return api().hitObjectCount(new BeatmapValueRequest()
+        return new BeatmapAPI(configuration()).hitObjectCount(new BeatmapValueRequest()
             .beatmap(options.beatmap)).getValue();
     }
 
@@ -212,7 +203,7 @@ public class Beatmap {
      * @return The beatmap's hit objects
      */
     public static moe.tochi.osbtk.model.HitObjectsResult hitObjects(BeatmapValueOptions options) throws ApiException {
-        return api().hitObjects(new BeatmapValueRequest()
+        return new BeatmapAPI(configuration()).hitObjects(new BeatmapValueRequest()
             .beatmap(options.beatmap));
     }
 
@@ -235,7 +226,7 @@ public class Beatmap {
      * @return The beatmap model
      */
     public static moe.tochi.osbtk.model.Beatmap info(BeatmapValueOptions options) throws ApiException {
-        return api().info(new BeatmapValueRequest()
+        return new BeatmapAPI(configuration()).info(new BeatmapValueRequest()
             .beatmap(options.beatmap));
     }
 
@@ -259,7 +250,7 @@ public class Beatmap {
      * @return The active red timing point
      */
     public static moe.tochi.osbtk.model.ControlPoint timingPointAt(BeatmapTimeOptions options) throws ApiException {
-        return api().timingPointAt(new BeatmapTimeRequest()
+        return new BeatmapAPI(configuration()).timingPointAt(new BeatmapTimeRequest()
             .beatmap(options.beatmap)
             .time(options.time));
     }
@@ -283,7 +274,7 @@ public class Beatmap {
      * @return The beatmap's red timing points
      */
     public static moe.tochi.osbtk.model.TimingPointsResult timingPoints(BeatmapValueOptions options) throws ApiException {
-        return api().timingPoints(new BeatmapValueRequest()
+        return new BeatmapAPI(configuration()).timingPoints(new BeatmapValueRequest()
             .beatmap(options.beatmap));
     }
 
@@ -309,7 +300,7 @@ public class Beatmap {
      * @return The timing ticks in the requested range
      */
     public static moe.tochi.osbtk.model.TimingTicksResult timingTicks(TimingTickOptions options) throws ApiException {
-        return api().timingTicks(new TimingTickRequest()
+        return new BeatmapAPI(configuration()).timingTicks(new TimingTickRequest()
             .beatmap(options.beatmap)
             .endTime(options.endTime)
             .snapDivisor(options.snapDivisor)

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.subdivision_api import SubdivisionAPI
 from ....models.projection_context import ProjectionContext
 from ....models.sprite_projection import SpriteProjection
@@ -11,10 +13,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Subdivision:
+class Subdivision(ABC):
     """The stateless osb_client `Subdivision` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Subdivision` must be bound to a stateless native bridge.")
@@ -61,4 +64,4 @@ class Subdivision:
             The subdivision cells
         """
         options = args[0] if args and isinstance(args[0], SubdivisionOptions) else SubdivisionOptions(*args, **kwargs)
-        return cls._api().sprite(SubdivisionRequest(**to_kwargs(options)))
+        return SubdivisionAPI(cls._configuration()).sprite(SubdivisionRequest(**to_kwargs(options)))

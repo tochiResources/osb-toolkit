@@ -19,13 +19,4 @@ public abstract class Mesh3d extends moe.tochi.osbtk.client.base.runtime.Mesh3d 
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Mesh3d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Mesh3dAPI api() {
-        return new Mesh3dAPI(configuration());
-    }
 }

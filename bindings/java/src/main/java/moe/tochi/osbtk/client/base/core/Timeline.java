@@ -44,9 +44,9 @@ import moe.tochi.osbtk.client.TimelineTimeRangeOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Timeline` base client.
+ * The abstract stateless OsbClient `Timeline` base client.
  */
-public class Timeline {
+public abstract class Timeline {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -54,15 +54,6 @@ public class Timeline {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Timeline` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static TimelineAPI api() {
-        return new TimelineAPI(configuration());
     }
 
     /**
@@ -98,7 +89,7 @@ public class Timeline {
      * @return The timeline with the clip added
      */
     public static moe.tochi.osbtk.model.TimelineTree add(TimelineAddOptions options) throws ApiException {
-        return api().add(new TimelineAddRequest()
+        return new TimelineAPI(configuration()).add(new TimelineAddRequest()
             .channel(options.channel)
             .start(options.start)
             .timeline(options.timeline)).getValue();
@@ -123,7 +114,7 @@ public class Timeline {
      * @return Every timeline clip in shared time coordinates
      */
     public static List<moe.tochi.osbtk.model.TimelineClipItem> allClips(TimelineAllClipsOptions options) throws ApiException {
-        return api().allClips(new TimelineAllClipsRequest()
+        return new TimelineAPI(configuration()).allClips(new TimelineAllClipsRequest()
             .timeline(options.timeline)).getValue();
     }
 
@@ -158,7 +149,7 @@ public class Timeline {
      * @return The timeline tree, duration, time range, or clip list returned by the invoked timeline helper
      */
     public static Object call(HelperOptions options) throws ApiException {
-        return api().call(new HelperRequest()
+        return new TimelineAPI(configuration()).call(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
     }
@@ -182,7 +173,7 @@ public class Timeline {
      * @return The number of direct child timelines
      */
     public static double childCount(TimelineChildCountOptions options) throws ApiException {
-        return api().childCount(new TimelineChildCountRequest()
+        return new TimelineAPI(configuration()).childCount(new TimelineChildCountRequest()
             .timeline(options.timeline)).getValue();
     }
 
@@ -205,7 +196,7 @@ public class Timeline {
      * @return The total number of clips in the timeline tree
      */
     public static double clipCount(TimelineClipCountOptions options) throws ApiException {
-        return api().clipCount(new TimelineClipCountRequest()
+        return new TimelineAPI(configuration()).clipCount(new TimelineClipCountRequest()
             .timeline(options.timeline)).getValue();
     }
 
@@ -228,7 +219,7 @@ public class Timeline {
      * @return The latest clip end time in milliseconds
      */
     public static double duration(TimelineDurationOptions options) throws ApiException {
-        return api().duration(new TimelineDurationRequest()
+        return new TimelineAPI(configuration()).duration(new TimelineDurationRequest()
             .timeline(options.timeline)).getValue();
     }
 
@@ -251,7 +242,7 @@ public class Timeline {
      * @return The flattened timeline tree with absolute clip times
      */
     public static moe.tochi.osbtk.model.TimelineTree flush(TimelineFlushOptions options) throws ApiException {
-        return api().flush(new TimelineFlushRequest()
+        return new TimelineAPI(configuration()).flush(new TimelineFlushRequest()
             .timeline(options.timeline)).getValue();
     }
 
@@ -286,7 +277,7 @@ public class Timeline {
      * @return The timeline with the child group added
      */
     public static moe.tochi.osbtk.model.TimelineTree group(TimelineGroupOptions options) throws ApiException {
-        return api().group(new TimelineGroupRequest()
+        return new TimelineAPI(configuration()).group(new TimelineGroupRequest()
             .child(options.child)
             .timeline(options.timeline)).getValue();
     }
@@ -311,7 +302,7 @@ public class Timeline {
      * @return The timeline with the other tree overlaid
      */
     public static moe.tochi.osbtk.model.TimelineTree merge(TimelineMergeOptions options) throws ApiException {
-        return api().merge(new TimelineMergeRequest()
+        return new TimelineAPI(configuration()).merge(new TimelineMergeRequest()
             .other(options.other)
             .timeline(options.timeline)).getValue();
     }
@@ -322,7 +313,7 @@ public class Timeline {
      * @return An empty timeline tree
      */
     public static moe.tochi.osbtk.model.TimelineTree newOp() throws ApiException {
-        return api().callNew(new java.util.HashMap<String, Object>()).getValue();
+        return new TimelineAPI(configuration()).callNew(new java.util.HashMap<String, Object>()).getValue();
     }
 
     /**
@@ -369,7 +360,7 @@ public class Timeline {
      * @return The repeated timeline tree
      */
     public static moe.tochi.osbtk.model.TimelineTree repeat(TimelineRepeatOptions options) throws ApiException {
-        return api().repeat(new TimelineRepeatRequest()
+        return new TimelineAPI(configuration()).repeat(new TimelineRepeatRequest()
             .count(options.count)
             .pingPong(options.pingPong)
             .timeline(options.timeline)).getValue();
@@ -419,7 +410,7 @@ public class Timeline {
      * @return The time-reversed timeline tree
      */
     public static moe.tochi.osbtk.model.TimelineTree reverse(TimelineReverseOptions options) throws ApiException {
-        return api().reverse(new TimelineReverseRequest()
+        return new TimelineAPI(configuration()).reverse(new TimelineReverseRequest()
             .end(options.end)
             .start(options.start)
             .timeline(options.timeline)).getValue();
@@ -458,7 +449,7 @@ public class Timeline {
      * @return The time-scaled timeline tree
      */
     public static moe.tochi.osbtk.model.TimelineTree scale(TimelineScaleOptions options) throws ApiException {
-        return api().scale(new TimelineScaleRequest()
+        return new TimelineAPI(configuration()).scale(new TimelineScaleRequest()
             .anchor(options.anchor)
             .factor(options.factor)
             .timeline(options.timeline)).getValue();
@@ -484,7 +475,7 @@ public class Timeline {
      * @return The shifted timeline tree
      */
     public static moe.tochi.osbtk.model.TimelineTree shift(TimelineShiftOptions options) throws ApiException {
-        return api().shift(new TimelineShiftRequest()
+        return new TimelineAPI(configuration()).shift(new TimelineShiftRequest()
             .delta(options.delta)
             .timeline(options.timeline)).getValue();
     }
@@ -522,7 +513,7 @@ public class Timeline {
      * @return The sliced sub-timeline rebased to zero
      */
     public static moe.tochi.osbtk.model.TimelineTree slice(TimelineSliceOptions options) throws ApiException {
-        return api().slice(new TimelineSliceRequest()
+        return new TimelineAPI(configuration()).slice(new TimelineSliceRequest()
             .end(options.end)
             .start(options.start)
             .timeline(options.timeline)).getValue();
@@ -548,7 +539,7 @@ public class Timeline {
      * @return The staggered timeline tree
      */
     public static moe.tochi.osbtk.model.TimelineTree stagger(TimelineStaggerOptions options) throws ApiException {
-        return api().stagger(new TimelineStaggerRequest()
+        return new TimelineAPI(configuration()).stagger(new TimelineStaggerRequest()
             .step(options.step)
             .timeline(options.timeline)).getValue();
     }
@@ -572,7 +563,7 @@ public class Timeline {
      * @return The occupied start and end time, or `null` when empty
      */
     public static moe.tochi.osbtk.model.TimeRangeResult timeRange(TimelineTimeRangeOptions options) throws ApiException {
-        return api().timeRange(new TimelineTimeRangeRequest()
+        return new TimelineAPI(configuration()).timeRange(new TimelineTimeRangeRequest()
             .timeline(options.timeline)).getValue();
     }
 }

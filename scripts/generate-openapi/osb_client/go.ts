@@ -12,7 +12,10 @@ import {
   optionFor,
   optionsDescription,
   orderedProperties,
+  ownOperations,
+  parentOf,
   pascal,
+  syntheticClientTags,
   readContract,
   refName,
   requestModelGenerated,
@@ -466,9 +469,15 @@ function emitGo(contract: Contract): void {
   clear(dir);
   emitGoOptions(dir, contract);
   const runtimeBound = runtimeTags(contract);
-  for (const [tag, operations] of [...contract.operations].sort()) {
+  const allTags = [...new Set([...contract.operations.keys(), ...syntheticClientTags])].sort();
+  for (const tag of allTags) {
+    const allOperations = contract.operations.get(tag) ?? [];
+    const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
     const className = clientName(tag);
     const isRuntime = runtimeBound.has(tag);
+    const operations = isRuntime ? allOperations : ownOperations(contract, tag);
+    const parent = parentOf(tag);
+    const apiTag = synthetic ? (parent ?? tag) : tag;
     const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
     const isSample = tag === 'Sample';
@@ -634,7 +643,7 @@ function emitGo(contract: Contract): void {
         : `api *osbtk.${tag}Service, session *osbtk.ClientSession, owns bool`;
     const accessors = isLayer
       ? `// Handle returns the bound ${tag === 'Group' ? 'group' : 'layer'} handle.\nfunc (c *${baseName}) Handle() int32 {\n\treturn c.handle\n}\n\n`
-      : isBound
+      : isBound && !isAnimation
         ? `// Layer returns the bound layer handle.\nfunc (c *${baseName}) Layer() int32 {\n\treturn c.layer\n}\n\n// ${isSample ? 'Sample' : 'Sprite'} returns the bound ${isSample ? 'sample' : 'sprite'} handle.\nfunc (c *${baseName}) ${isSample ? 'Sample' : 'Sprite'}() int32 {\n\treturn c.${isSample ? 'sample' : 'sprite'}\n}\n\n`
         : '';
     const constantsText =
@@ -643,7 +652,20 @@ function emitGo(contract: Contract): void {
         : '';
     let baseText: string;
     if (!isRuntime) {
-      baseText = `package ${section}\n\nimport (\n\t"context"\n\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n' : ''}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n// ${baseName} is the stateless generated base client for ${className}.\ntype ${baseName} struct{}\n\n// api returns the generated ${tag} service bound to the shared stateless native bridge.\nfunc (c ${baseName}) api() *osbtk.${tag}Service {\n\treturn osbtk.StatelessAPI().${tag}API\n}${constantsText ? `\n\n${constantsText}` : ''}\n\n${methods}\n`;
+      const parentBase = parent
+        ? `${parent.charAt(0).toLowerCase()}${parent.slice(1)}Base`
+        : undefined;
+      const baseImports = [
+        ...(operations.length > 0 ? ['\t"context"', '\t"net/http"'] : []),
+        ...(usesOptions
+          ? ['\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"']
+          : []),
+        '\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"',
+      ];
+      const structBody = parentBase ? ` {\n\t${parentBase}\n}` : '{}';
+      baseText = `package ${section}\n\nimport (\n${baseImports.join('\n')}\n)\n\n// ${baseName} is the stateless generated base client for ${className}.\ntype ${baseName} struct${structBody}\n\n// api returns the generated ${apiTag} service bound to the shared stateless native bridge.\nfunc (c ${baseName}) api() *osbtk.${apiTag}Service {\n\treturn osbtk.StatelessAPI().${apiTag}API\n}${constantsText ? `\n\n${constantsText}` : ''}\n\n${methods}\n`;
+    } else if (isAnimation) {
+      baseText = `package ${section}\n\nimport (\n\t"context"\n\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n' : ''}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n// ${baseName} is the abstract generated base client for ${className}.\ntype ${baseName} struct {\n\t*spriteBase\n\tapi *osbtk.AnimationService\n}\n\nfunc new${className}Base(api *osbtk.AnimationService, session *osbtk.ClientSession, owns bool, layer, sprite int32) *${baseName} {\n\treturn &${baseName}{spriteBase: newSpriteBase(session.API.SpriteAPI, session, owns, layer, sprite), api: api}\n}\n\n${methods}\n`;
     } else {
       baseText = `package ${section}\n\nimport (\n\t"context"\n${tag === 'Generator' ? '\t"fmt"\n' : ''}\t"net/http"\n${usesOptions ? '\tosbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n' : ''}\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n// ${baseName} is the abstract generated base client for ${className}.\ntype ${baseName} struct {\n${baseFields}\n\tsession     *osbtk.ClientSession\n\townsSession bool\n\tclosed      bool\n}\n\nfunc new${className}Base(${baseCtorParams}) *${baseName} {\n\treturn &${baseName}{${baseInit}}\n}\n\n// Close releases this client's native bridge if it owns one.\nfunc (c *${baseName}) Close() {\n\tif c.closed {\n\t\treturn\n\t}\n\tc.closed = true\n\tif c.ownsSession && c.session != nil {\n\t\tc.session.Close()\n\t}\n}\n\n// Closed reports whether this client has been closed.\nfunc (c *${baseName}) Closed() bool {\n\tif c.closed {\n\t\treturn true\n\t}\n\treturn c.session != nil && c.session.Closed()\n}\n\n${tag === 'Generator' ? `// Sprite creates a Sprite client bound to a layer/sprite handle pair on this runtime.\nfunc (c *${baseName}) Sprite(layer, sprite int32) *Sprite {\n\treturn newSpriteFromSession(c.session, layer, sprite, false)\n}\n\n` : ''}${accessors}${methods}\n`;
     }
@@ -765,6 +787,8 @@ const clientkitRuntime = new Set([
   'Object2d',
   'Object3d',
   'Sample',
+  'Sprite2d',
+  'Sprite3d',
   'Triangle2d',
   'Triangle3d',
   'World',
@@ -786,7 +810,7 @@ const clientkitCore = new Set([
 
 /** Writes the composed OsbClient `clientkit` facade over the generated clients. */
 function emitGoClientkit(contract: Contract): void {
-  const tags = [...contract.operations.keys()].sort();
+  const tags = [...new Set([...contract.operations.keys(), ...syntheticClientTags])].sort();
   const runtimeBound = runtimeTags(contract);
   const runtime = tags.filter(
     tag => clientkitRuntime.has(tag) && (!runtimeBound.has(tag) || tag === 'Generator')

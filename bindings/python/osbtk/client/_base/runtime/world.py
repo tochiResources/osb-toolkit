@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.world_api import WorldAPI
 from ....models.active_item_result import ActiveItemResult
 from ....models.bake_options import BakeOptions
@@ -32,10 +34,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class World:
+class World(ABC):
     """The stateless osb_client `World` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `World` must be bound to a stateless native bridge.")
@@ -93,7 +96,7 @@ class World:
             The active world camera selection
         """
         options = args[0] if args and isinstance(args[0], WorldTimeOptions) else WorldTimeOptions(*args, **kwargs)
-        return cls._api().active_camera(WorldTimeRequest(**to_kwargs(options)))
+        return WorldAPI(cls._configuration()).active_camera(WorldTimeRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -143,7 +146,7 @@ class World:
             The active world scene selection
         """
         options = args[0] if args and isinstance(args[0], WorldTimeOptions) else WorldTimeOptions(*args, **kwargs)
-        return cls._api().active_scene(WorldTimeRequest(**to_kwargs(options)))
+        return WorldAPI(cls._configuration()).active_scene(WorldTimeRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -193,7 +196,7 @@ class World:
             The active world timeline selection
         """
         options = args[0] if args and isinstance(args[0], WorldTimeOptions) else WorldTimeOptions(*args, **kwargs)
-        return cls._api().active_timeline(WorldTimeRequest(**to_kwargs(options)))
+        return WorldAPI(cls._configuration()).active_timeline(WorldTimeRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -230,7 +233,7 @@ class World:
             The world with the camera added
         """
         options = args[0] if args and isinstance(args[0], WorldAddCameraOptions) else WorldAddCameraOptions(*args, **kwargs)
-        return cls._api().add_camera(WorldAddCameraRequest(**to_kwargs(options)))
+        return WorldAPI(cls._configuration()).add_camera(WorldAddCameraRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -267,7 +270,7 @@ class World:
             The world with the scene added
         """
         options = args[0] if args and isinstance(args[0], WorldAddSceneOptions) else WorldAddSceneOptions(*args, **kwargs)
-        return cls._api().add_scene(WorldAddSceneRequest(**to_kwargs(options)))
+        return WorldAPI(cls._configuration()).add_scene(WorldAddSceneRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -304,7 +307,7 @@ class World:
             The world with the timeline added
         """
         options = args[0] if args and isinstance(args[0], WorldAddTimelineOptions) else WorldAddTimelineOptions(*args, **kwargs)
-        return cls._api().add_timeline(WorldAddTimelineRequest(**to_kwargs(options)))
+        return WorldAPI(cls._configuration()).add_timeline(WorldAddTimelineRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -665,7 +668,7 @@ class World:
             The new world value
         """
         options = args[0] if args and isinstance(args[0], WorldCreateOptions) else WorldCreateOptions(*args, **kwargs)
-        return cls._api().create(WorldCreateRequest(**to_kwargs(options)))
+        return WorldAPI(cls._configuration()).create(WorldCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -702,7 +705,7 @@ class World:
             The world-space DOF sample
         """
         options = args[0] if args and isinstance(args[0], WorldDistanceOptions) else WorldDistanceOptions(*args, **kwargs)
-        return cls._api().dof_at(WorldDistanceRequest(**to_kwargs(options)))
+        return WorldAPI(cls._configuration()).dof_at(WorldDistanceRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -752,7 +755,7 @@ class World:
             The baked storyboard model
         """
         options = args[0] if args and isinstance(args[0], WorldGenerateOptions) else WorldGenerateOptions(*args, **kwargs)
-        return cls._api().generate(WorldGenerateRequest(**to_kwargs(options)))
+        return WorldAPI(cls._configuration()).generate(WorldGenerateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -789,7 +792,7 @@ class World:
             The selected LOD level and detail scale
         """
         options = args[0] if args and isinstance(args[0], WorldDistanceOptions) else WorldDistanceOptions(*args, **kwargs)
-        return cls._api().lod_at(WorldDistanceRequest(**to_kwargs(options)))
+        return WorldAPI(cls._configuration()).lod_at(WorldDistanceRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -825,7 +828,7 @@ class World:
             The resolved world space
         """
         options = args[0] if args and isinstance(args[0], WorldOptions) else WorldOptions(*args, **kwargs)
-        return cls._api().space(WorldRequest(**to_kwargs(options)))
+        return WorldAPI(cls._configuration()).space(WorldRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -861,4 +864,4 @@ class World:
             The world's keyframed span
         """
         options = args[0] if args and isinstance(args[0], WorldOptions) else WorldOptions(*args, **kwargs)
-        return cls._api().time_range(WorldRequest(**to_kwargs(options)))
+        return WorldAPI(cls._configuration()).time_range(WorldRequest(**to_kwargs(options)))

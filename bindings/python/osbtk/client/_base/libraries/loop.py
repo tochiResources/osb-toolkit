@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.loop_api import LoopAPI
 from ....models.loop_detect_request import LoopDetectRequest
 from ....models.loop_detect_result import LoopDetectResult
@@ -9,10 +11,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Loop:
+class Loop(ABC):
     """The stateless osb_client `Loop` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Loop` must be bound to a stateless native bridge.")
@@ -59,4 +62,4 @@ class Loop:
             The detected loop period, if any
         """
         options = args[0] if args and isinstance(args[0], LoopDetectOptions) else LoopDetectOptions(*args, **kwargs)
-        return cls._api().detect(LoopDetectRequest(**to_kwargs(options)))
+        return LoopAPI(cls._configuration()).detect(LoopDetectRequest(**to_kwargs(options)))

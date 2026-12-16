@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.parsing_api import ParsingAPI
 from ....models.beatmap import Beatmap
 from ....models.export_osu_request import ExportOsuRequest
@@ -18,10 +20,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Parsing:
+class Parsing(ABC):
     """The stateless osb_client `Parsing` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Parsing` must be bound to a stateless native bridge.")
@@ -65,7 +68,7 @@ class Parsing:
             The serialized .osu text
         """
         options = args[0] if args and isinstance(args[0], ExportOsuOptions) else ExportOsuOptions(*args, **kwargs)
-        return cls._api().export_osu(ExportOsuRequest(**to_kwargs(options)))
+        return ParsingAPI(cls._configuration()).export_osu(ExportOsuRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -102,7 +105,7 @@ class Parsing:
             The written archive manifest
         """
         options = args[0] if args and isinstance(args[0], OszExportOptions) else OszExportOptions(*args, **kwargs)
-        return cls._api().export_osz(OszExportRequest(**to_kwargs(options)))
+        return ParsingAPI(cls._configuration()).export_osz(OszExportRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -139,7 +142,7 @@ class Parsing:
             The extracted archive manifest
         """
         options = args[0] if args and isinstance(args[0], OszImportOptions) else OszImportOptions(*args, **kwargs)
-        return cls._api().import_osz(OszImportRequest(**to_kwargs(options)))
+        return ParsingAPI(cls._configuration()).import_osz(OszImportRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -175,7 +178,7 @@ class Parsing:
             The storyboard summary
         """
         options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
-        return cls._api().parse_osb(TextRequest(**to_kwargs(options)))
+        return ParsingAPI(cls._configuration()).parse_osb(TextRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -211,7 +214,7 @@ class Parsing:
             The parsed beatmap
         """
         options = args[0] if args and isinstance(args[0], TextRequestOptions) else TextRequestOptions(*args, **kwargs)
-        return cls._api().parse_osu(TextRequest(**to_kwargs(options)))
+        return ParsingAPI(cls._configuration()).parse_osu(TextRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -247,7 +250,7 @@ class Parsing:
             The parsed beatmap
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        return cls._api().parse_osu_file(PathRequest(**to_kwargs(options)))
+        return ParsingAPI(cls._configuration()).parse_osu_file(PathRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -284,4 +287,4 @@ class Parsing:
             The simplified polyline
         """
         options = args[0] if args and isinstance(args[0], SimplifyOptions) else SimplifyOptions(*args, **kwargs)
-        return cls._api().simplify(SimplifyRequest(**to_kwargs(options)))
+        return ParsingAPI(cls._configuration()).simplify(SimplifyRequest(**to_kwargs(options)))

@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { CurveAPI } from '../../../api/CurveAPI';
+import { CurveAPI } from '../../../api/CurveAPI';
 import type { BooleanOperation } from '../../../models/BooleanOperation';
 import type { Box2 } from '../../../models/Box2';
 import type { ContourListResult } from '../../../models/ContourListResult';
@@ -13,14 +13,14 @@ import { isArcOptions, isBooleanOptions, isCurveDistanceOptions, isCurveOffsetOp
 /**
  * The stateless osbClient `Curve` base client.
  */
-export class Curve {
+export abstract class Curve {
     /** The stateless native bridge configuration resolved by the `Curve` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Curve` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Curve` API client bound to the stateless native bridge. */
-    protected static get api(): CurveAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Curve` must be bound to a stateless native bridge.');
     }
 
@@ -66,7 +66,7 @@ export class Curve {
         const options: ArcOptions = isArcOptions(optionsOrCenter)
             ? optionsOrCenter
             : ({ center: optionsOrCenter, radius: radius, startAngle: startAngle, sweepAngle: sweepAngle, count: count } as ArcOptions);
-        return this.api.arc(options);
+        return new CurveAPI(this.configuration).arc(options);
     }
 
     /**
@@ -98,7 +98,7 @@ export class Curve {
         const options: BooleanOptions = isBooleanOptions(optionsOrClip)
             ? optionsOrClip
             : ({ clip: optionsOrClip, operation: operation, subject: subject } as BooleanOptions);
-        return this.api._boolean(options);
+        return new CurveAPI(this.configuration)._boolean(options);
     }
 
     /**
@@ -128,7 +128,7 @@ export class Curve {
         const options: CurveOptions = isCurveOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve } as CurveOptions);
-        return this.api.boundingBox(options);
+        return new CurveAPI(this.configuration).boundingBox(options);
     }
 
     /**
@@ -169,7 +169,7 @@ export class Curve {
         const options: CurvePointOptions = isCurvePointOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve, t: t, byArcLength: byArcLength } as CurvePointOptions);
-        return (await this.api.curvature(options)).value;
+        return (await new CurveAPI(this.configuration).curvature(options)).value;
     }
 
     /**
@@ -200,7 +200,7 @@ export class Curve {
         const options: CurveDistanceOptions = isCurveDistanceOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve, point: point } as CurveDistanceOptions);
-        return (await this.api.distanceTo(options)).value;
+        return (await new CurveAPI(this.configuration).distanceTo(options)).value;
     }
 
     /**
@@ -243,7 +243,7 @@ export class Curve {
         const options: EllipseOptions = isEllipseOptions(optionsOrCenter)
             ? optionsOrCenter
             : ({ center: optionsOrCenter, radiusX: radiusX, radiusY: radiusY, count: count } as EllipseOptions);
-        return this.api.ellipse(options);
+        return new CurveAPI(this.configuration).ellipse(options);
     }
 
     /**
@@ -274,7 +274,7 @@ export class Curve {
         const options: FitOptions = isFitOptions(optionsOrPoints)
             ? optionsOrPoints
             : ({ points: optionsOrPoints, tolerance: tolerance } as FitOptions);
-        return this.api.fit(options);
+        return new CurveAPI(this.configuration).fit(options);
     }
 
     /**
@@ -304,7 +304,7 @@ export class Curve {
         const options: CurveOptions = isCurveOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve } as CurveOptions);
-        return this.api.flatten(options);
+        return new CurveAPI(this.configuration).flatten(options);
     }
 
     /**
@@ -334,7 +334,7 @@ export class Curve {
         const options: CurveOptions = isCurveOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve } as CurveOptions);
-        return (await this.api.length(options)).value;
+        return (await new CurveAPI(this.configuration).length(options)).value;
     }
 
     /**
@@ -367,7 +367,7 @@ export class Curve {
         const options: LineIntersectOptions = isLineIntersectOptions(optionsOrA1)
             ? optionsOrA1
             : ({ a1: optionsOrA1, a2: a2, b1: b1, b2: b2 } as LineIntersectOptions);
-        return (await this.api.lineIntersect(options)).point ?? null;
+        return (await new CurveAPI(this.configuration).lineIntersect(options)).point ?? null;
     }
 
     /**
@@ -408,7 +408,7 @@ export class Curve {
         const options: CurvePointOptions = isCurvePointOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve, t: t, byArcLength: byArcLength } as CurvePointOptions);
-        return this.api.normal(options);
+        return new CurveAPI(this.configuration).normal(options);
     }
 
     /**
@@ -439,7 +439,7 @@ export class Curve {
         const options: CurveOffsetOptions = isCurveOffsetOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve, distance: distance } as CurveOffsetOptions);
-        return this.api.offset(options);
+        return new CurveAPI(this.configuration).offset(options);
     }
 
     /**
@@ -480,7 +480,7 @@ export class Curve {
         const options: CurvePointOptions = isCurvePointOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve, t: t, byArcLength: byArcLength } as CurvePointOptions);
-        return this.api.point(options);
+        return new CurveAPI(this.configuration).point(options);
     }
 
     /**
@@ -521,7 +521,7 @@ export class Curve {
         const options: CurveSampleOptions = isCurveSampleOptions(optionsOrCount)
             ? optionsOrCount
             : ({ count: optionsOrCount, curve: curve, byArcLength: byArcLength } as CurveSampleOptions);
-        return this.api.sample(options);
+        return new CurveAPI(this.configuration).sample(options);
     }
 
     /**
@@ -562,7 +562,7 @@ export class Curve {
         const options: StrokeOptions = isStrokeOptions(optionsOrPoints)
             ? optionsOrPoints
             : ({ points: optionsOrPoints, width: width, closed: closed } as StrokeOptions);
-        return this.api.stroke(options);
+        return new CurveAPI(this.configuration).stroke(options);
     }
 
     /**
@@ -603,6 +603,6 @@ export class Curve {
         const options: CurvePointOptions = isCurvePointOptions(optionsOrCurve)
             ? optionsOrCurve
             : ({ curve: optionsOrCurve, t: t, byArcLength: byArcLength } as CurvePointOptions);
-        return this.api.tangent(options);
+        return new CurveAPI(this.configuration).tangent(options);
     }
 }

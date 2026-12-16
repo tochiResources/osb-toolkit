@@ -4,6 +4,7 @@ import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
+import moe.tochi.osbtk.api.SpriteAPI;
 import moe.tochi.osbtk.api.AnimationAPI;
 import java.util.List;
 
@@ -12,7 +13,7 @@ import java.util.List;
  */
 public abstract class Animation extends moe.tochi.osbtk.client.base.runtime.Animation implements AutoCloseable {
     Animation(ClientLease lease, int layer, int sprite) {
-        super(new AnimationAPI(lease.apiClient()), layer, sprite);
+        super(new AnimationAPI(lease.apiClient()), new SpriteAPI(lease.apiClient()), layer, sprite);
         initializeClient(lease);
     }
 

@@ -8,7 +8,9 @@ import (
 )
 
 // line3dBase is the stateless generated base client for Line3d.
-type line3dBase struct{}
+type line3dBase struct {
+	sprite3dBase
+}
 
 // api returns the generated Line3d service bound to the shared stateless native bridge.
 func (c line3dBase) api() *osbtk.Line3dService {

@@ -8233,6 +8233,261 @@ impl From<GeneratorContextOptions> for GeneratorOptions {
     }
 }
 
+/// The abstract `Line2d` scene-object operations shared by its subclasses.
+pub trait Line2dOps: Sprite2dOps {
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
+    fn create(options: impl Into<Line2dCreateOptions>) -> Result<models::Node2d, Error> {
+        let options: Line2dCreateOptions = options.into();
+        crate::Client::line2d_create(models::Line2dCreateRequest {
+            texture_path: options.texture_path,
+            origin: options.origin.map(Some),
+            bitmap_size: options.bitmap_size.map(Some),
+            name: Some(options.name),
+        })
+    }
+}
+
+/// The abstract `Line3d` scene-object operations shared by its subclasses.
+pub trait Line3dOps: Sprite3dOps {
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
+    fn create(options: impl Into<Line3dCreateOptions>) -> Result<models::Node3d, Error> {
+        let options: Line3dCreateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Line3d.create"));
+        }
+        crate::client::call::<models::Node3d>(request)
+    }
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    fn create_ex(options: impl Into<Line3dExCreateOptions>) -> Result<models::Node3d, Error> {
+        let options: Line3dExCreateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Line3d.createEx"));
+        }
+        crate::client::call::<models::Node3d>(request)
+    }
+}
+
+/// The abstract `Mesh2d` scene-object operations shared by its subclasses.
+pub trait Mesh2dOps: Sprite2dOps {
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
+    fn create(options: impl Into<Mesh2dCreateOptions>) -> Result<models::Node2d, Error> {
+        let options: Mesh2dCreateOptions = options.into();
+        crate::Client::mesh2d_create(models::Mesh2dCreateRequest {
+            name: options.name.map(Some),
+            texture_path: options.texture_path.map(Some),
+            origin: options.origin.map(Some),
+            bitmap_size: options.bitmap_size.map(Some),
+        })
+    }
+}
+
+/// The abstract `Mesh3d` scene-object operations shared by its subclasses.
+pub trait Mesh3dOps: Sprite3dOps {
+    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
+    fn create(options: impl Into<Mesh3dCreateOptions>) -> Result<models::Node3d, Error> {
+        let options: Mesh3dCreateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Mesh3d.create"));
+        }
+        crate::client::call::<models::Node3d>(request)
+    }
+}
+
+/// The abstract `Node2d` scene-object operations shared by its subclasses.
+pub trait Node2dOps: Object2dOps {
+    /// Create an empty 2D group node with an optional name and layer.
+    fn create(options: impl Into<Node2dCreateOptions>) -> Result<models::Node2d, Error> {
+        let options: Node2dCreateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Node2d.create"));
+        }
+        crate::client::call::<models::Node2d>(request)
+    }
+
+    /// Return the 2D node subtree's keyframed time span.
+    fn time_range(
+        options: impl Into<Node2dTimeRangeOptions>,
+    ) -> Result<models::TimeRangeResult, Error> {
+        let options: Node2dTimeRangeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Node2d.timeRange"));
+        }
+        crate::client::call::<models::TimeRangeResult>(request)
+    }
+}
+
+/// The abstract `Node3d` scene-object operations shared by its subclasses.
+pub trait Node3dOps: Object3dOps {
+    /// Create an empty 3D group node with an optional name and layer.
+    fn create(options: impl Into<Node3dCreateOptions>) -> Result<models::Node3d, Error> {
+        let options: Node3dCreateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Node3d.create"));
+        }
+        crate::client::call::<models::Node3d>(request)
+    }
+
+    /// Return the 3D node subtree's keyframed time span.
+    fn time_range(
+        options: impl Into<Node3dTimeRangeOptions>,
+    ) -> Result<models::TimeRangeResult, Error> {
+        let options: Node3dTimeRangeOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Node3d.timeRange"));
+        }
+        crate::client::call::<models::TimeRangeResult>(request)
+    }
+}
+
+/// The abstract `Object2d` scene-object operations shared by its subclasses.
+pub trait Object2dOps {
+    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
+    fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
+        let options: Node2dAddChildOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Object2d.addChild"));
+        }
+        crate::client::call::<models::Node2d>(request)
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+    fn add_children(options: impl Into<Node2dAddChildrenOptions>) -> Result<models::Node2d, Error> {
+        let options: Node2dAddChildrenOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Object2d.addChildren"));
+        }
+        crate::client::call::<models::Node2d>(request)
+    }
+
+    /// Sample a 2D object node's transform, opacity and color state at a time.
+    fn state_at(options: impl Into<Object2dStateOptions>) -> Result<models::Object2dState, Error> {
+        let options: Object2dStateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Object2d.stateAt"));
+        }
+        crate::client::call::<models::Object2dState>(request)
+    }
+}
+
+/// The abstract `Object3d` scene-object operations shared by its subclasses.
+pub trait Object3dOps {
+    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
+    fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
+        let options: Node3dAddChildOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Object3d.addChild"));
+        }
+        crate::client::call::<models::Node3d>(request)
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+    fn add_children(options: impl Into<Node3dAddChildrenOptions>) -> Result<models::Node3d, Error> {
+        let options: Node3dAddChildrenOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Object3d.addChildren"));
+        }
+        crate::client::call::<models::Node3d>(request)
+    }
+
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
+        let options: ParseBytesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Object3d.parseGltf"));
+        }
+        crate::client::call::<models::Node3d>(request)
+    }
+
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
+        let options: ParseObjOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Object3d.parseObj"));
+        }
+        crate::client::call::<models::Node3d>(request)
+    }
+
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
+        let options: ParseBytesOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Object3d.parseStl"));
+        }
+        crate::client::call::<models::Node3d>(request)
+    }
+
+    /// Apply a rotation-flip operation to a sampled 3D object state.
+    fn rotation_flip(
+        options: impl Into<Object3dRotationFlipOptions>,
+    ) -> Result<models::Object3dState, Error> {
+        let options: Object3dRotationFlipOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Object3d.rotationFlip"));
+        }
+        crate::client::call::<models::Object3dState>(request)
+    }
+
+    /// Sample a 3D object node's world transform, opacity and depth state at a time.
+    fn state_at(options: impl Into<Object3dStateOptions>) -> Result<models::Object3dState, Error> {
+        let options: Object3dStateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Object3d.stateAt"));
+        }
+        crate::client::call::<models::Object3dState>(request)
+    }
+}
+
+/// The abstract `Sprite2d` scene-object operations shared by its subclasses.
+pub trait Sprite2dOps: Object2dOps {}
+
+/// The abstract `Sprite3d` scene-object operations shared by its subclasses.
+pub trait Sprite3dOps: Object3dOps {}
+
+/// The abstract `Triangle2d` scene-object operations shared by its subclasses.
+pub trait Triangle2dOps: Sprite2dOps {
+    /// Create a 2D triangle node with optional texture, origin and bitmap size.
+    fn create(options: impl Into<Triangle2dCreateOptions>) -> Result<models::Node2d, Error> {
+        let options: Triangle2dCreateOptions = options.into();
+        crate::Client::triangle2d_create(models::Triangle2dCreateRequest {
+            texture_path: options.texture_path,
+            origin: options.origin.map(Some),
+            bitmap_size: options.bitmap_size.map(Some),
+            name: Some(options.name),
+        })
+    }
+}
+
+/// The abstract `Triangle3d` scene-object operations shared by its subclasses.
+pub trait Triangle3dOps: Sprite3dOps {
+    /// Create a 3D triangle node with optional texture, origin and bitmap size.
+    fn create(options: impl Into<Triangle3dCreateOptions>) -> Result<models::Node3d, Error> {
+        let options: Triangle3dCreateOptions = options.into();
+        let mut request = serde_json::to_value(options)?;
+        if let serde_json::Value::Object(map) = &mut request {
+            map.insert("op".to_string(), json!("Triangle3d.create"));
+        }
+        crate::client::call::<models::Node3d>(request)
+    }
+}
+
 /// The stateless osb_client `Beatmap` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Beatmap;
 
@@ -10417,15 +10672,32 @@ pub struct Line2d;
 impl Line2d {
     /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
     pub fn create(options: impl Into<Line2dCreateOptions>) -> Result<models::Node2d, Error> {
-        let options: Line2dCreateOptions = options.into();
-        crate::Client::line2d_create(models::Line2dCreateRequest {
-            texture_path: options.texture_path,
-            origin: options.origin.map(Some),
-            bitmap_size: options.bitmap_size.map(Some),
-            name: Some(options.name),
-        })
+        <Self as Line2dOps>::create(options)
+    }
+
+    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
+    pub fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
+        <Self as Object2dOps>::add_child(options)
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+    pub fn add_children(
+        options: impl Into<Node2dAddChildrenOptions>,
+    ) -> Result<models::Node2d, Error> {
+        <Self as Object2dOps>::add_children(options)
+    }
+
+    /// Sample a 2D object node's transform, opacity and color state at a time.
+    pub fn state_at(
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Object2dState, Error> {
+        <Self as Object2dOps>::state_at(options)
     }
 }
+
+impl Object2dOps for Line2d {}
+impl Sprite2dOps for Line2d {}
+impl Line2dOps for Line2d {}
 
 /// The stateless osb_client `Line3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Line3d;
@@ -10433,24 +10705,59 @@ pub struct Line3d;
 impl Line3d {
     /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
     pub fn create(options: impl Into<Line3dCreateOptions>) -> Result<models::Node3d, Error> {
-        let options: Line3dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Line3d.create"));
-        }
-        crate::client::call::<models::Node3d>(request)
+        <Self as Line3dOps>::create(options)
     }
 
     /// Create an extended 3D line node with separate cap, edge and thickness settings.
     pub fn create_ex(options: impl Into<Line3dExCreateOptions>) -> Result<models::Node3d, Error> {
-        let options: Line3dExCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Line3d.createEx"));
-        }
-        crate::client::call::<models::Node3d>(request)
+        <Self as Line3dOps>::create_ex(options)
+    }
+
+    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
+    pub fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::add_child(options)
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+    pub fn add_children(
+        options: impl Into<Node3dAddChildrenOptions>,
+    ) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::add_children(options)
+    }
+
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    pub fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_gltf(options)
+    }
+
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    pub fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_obj(options)
+    }
+
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    pub fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_stl(options)
+    }
+
+    /// Apply a rotation-flip operation to a sampled 3D object state.
+    pub fn rotation_flip(
+        options: impl Into<Object3dRotationFlipOptions>,
+    ) -> Result<models::Object3dState, Error> {
+        <Self as Object3dOps>::rotation_flip(options)
+    }
+
+    /// Sample a 3D object node's world transform, opacity and depth state at a time.
+    pub fn state_at(
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Object3dState, Error> {
+        <Self as Object3dOps>::state_at(options)
     }
 }
+
+impl Object3dOps for Line3d {}
+impl Sprite3dOps for Line3d {}
+impl Line3dOps for Line3d {}
 
 /// The stateless osb_client `Loop` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Loop;
@@ -10547,15 +10854,32 @@ pub struct Mesh2d;
 impl Mesh2d {
     /// Create a 2D mesh node with optional texture, origin and bitmap size.
     pub fn create(options: impl Into<Mesh2dCreateOptions>) -> Result<models::Node2d, Error> {
-        let options: Mesh2dCreateOptions = options.into();
-        crate::Client::mesh2d_create(models::Mesh2dCreateRequest {
-            name: options.name.map(Some),
-            texture_path: options.texture_path.map(Some),
-            origin: options.origin.map(Some),
-            bitmap_size: options.bitmap_size.map(Some),
-        })
+        <Self as Mesh2dOps>::create(options)
+    }
+
+    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
+    pub fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
+        <Self as Object2dOps>::add_child(options)
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+    pub fn add_children(
+        options: impl Into<Node2dAddChildrenOptions>,
+    ) -> Result<models::Node2d, Error> {
+        <Self as Object2dOps>::add_children(options)
+    }
+
+    /// Sample a 2D object node's transform, opacity and color state at a time.
+    pub fn state_at(
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Object2dState, Error> {
+        <Self as Object2dOps>::state_at(options)
     }
 }
+
+impl Object2dOps for Mesh2d {}
+impl Sprite2dOps for Mesh2d {}
+impl Mesh2dOps for Mesh2d {}
 
 /// The stateless osb_client `Mesh3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Mesh3d;
@@ -10563,14 +10887,54 @@ pub struct Mesh3d;
 impl Mesh3d {
     /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
     pub fn create(options: impl Into<Mesh3dCreateOptions>) -> Result<models::Node3d, Error> {
-        let options: Mesh3dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Mesh3d.create"));
-        }
-        crate::client::call::<models::Node3d>(request)
+        <Self as Mesh3dOps>::create(options)
+    }
+
+    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
+    pub fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::add_child(options)
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+    pub fn add_children(
+        options: impl Into<Node3dAddChildrenOptions>,
+    ) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::add_children(options)
+    }
+
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    pub fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_gltf(options)
+    }
+
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    pub fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_obj(options)
+    }
+
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    pub fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_stl(options)
+    }
+
+    /// Apply a rotation-flip operation to a sampled 3D object state.
+    pub fn rotation_flip(
+        options: impl Into<Object3dRotationFlipOptions>,
+    ) -> Result<models::Object3dState, Error> {
+        <Self as Object3dOps>::rotation_flip(options)
+    }
+
+    /// Sample a 3D object node's world transform, opacity and depth state at a time.
+    pub fn state_at(
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Object3dState, Error> {
+        <Self as Object3dOps>::state_at(options)
     }
 }
+
+impl Object3dOps for Mesh3d {}
+impl Sprite3dOps for Mesh3d {}
+impl Mesh3dOps for Mesh3d {}
 
 /// The stateless osb_client `Node2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Node2d;
@@ -10578,48 +10942,38 @@ pub struct Node2d;
 impl Node2d {
     /// Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.
     pub fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
-        let options: Node2dAddChildOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Node2d.addChild"));
-        }
-        crate::client::call::<models::Node2d>(request)
+        <Self as Object2dOps>::add_child(options)
     }
 
     /// Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.
     pub fn add_children(
         options: impl Into<Node2dAddChildrenOptions>,
     ) -> Result<models::Node2d, Error> {
-        let options: Node2dAddChildrenOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Node2d.addChildren"));
-        }
-        crate::client::call::<models::Node2d>(request)
+        <Self as Object2dOps>::add_children(options)
     }
 
     /// Create an empty 2D group node with an optional name and layer.
     pub fn create(options: impl Into<Node2dCreateOptions>) -> Result<models::Node2d, Error> {
-        let options: Node2dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Node2d.create"));
-        }
-        crate::client::call::<models::Node2d>(request)
+        <Self as Node2dOps>::create(options)
     }
 
     /// Return the 2D node subtree's keyframed time span.
     pub fn time_range(
         options: impl Into<Node2dTimeRangeOptions>,
     ) -> Result<models::TimeRangeResult, Error> {
-        let options: Node2dTimeRangeOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Node2d.timeRange"));
-        }
-        crate::client::call::<models::TimeRangeResult>(request)
+        <Self as Node2dOps>::time_range(options)
+    }
+
+    /// Sample a 2D object node's transform, opacity and color state at a time.
+    pub fn state_at(
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Object2dState, Error> {
+        <Self as Object2dOps>::state_at(options)
     }
 }
+
+impl Object2dOps for Node2d {}
+impl Node2dOps for Node2d {}
 
 /// The stateless osb_client `Node3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Node3d;
@@ -10627,48 +10981,60 @@ pub struct Node3d;
 impl Node3d {
     /// Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
     pub fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
-        let options: Node3dAddChildOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Node3d.addChild"));
-        }
-        crate::client::call::<models::Node3d>(request)
+        <Self as Object3dOps>::add_child(options)
     }
 
     /// Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
     pub fn add_children(
         options: impl Into<Node3dAddChildrenOptions>,
     ) -> Result<models::Node3d, Error> {
-        let options: Node3dAddChildrenOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Node3d.addChildren"));
-        }
-        crate::client::call::<models::Node3d>(request)
+        <Self as Object3dOps>::add_children(options)
     }
 
     /// Create an empty 3D group node with an optional name and layer.
     pub fn create(options: impl Into<Node3dCreateOptions>) -> Result<models::Node3d, Error> {
-        let options: Node3dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Node3d.create"));
-        }
-        crate::client::call::<models::Node3d>(request)
+        <Self as Node3dOps>::create(options)
     }
 
     /// Return the 3D node subtree's keyframed time span.
     pub fn time_range(
         options: impl Into<Node3dTimeRangeOptions>,
     ) -> Result<models::TimeRangeResult, Error> {
-        let options: Node3dTimeRangeOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Node3d.timeRange"));
-        }
-        crate::client::call::<models::TimeRangeResult>(request)
+        <Self as Node3dOps>::time_range(options)
+    }
+
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    pub fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_gltf(options)
+    }
+
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    pub fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_obj(options)
+    }
+
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    pub fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_stl(options)
+    }
+
+    /// Apply a rotation-flip operation to a sampled 3D object state.
+    pub fn rotation_flip(
+        options: impl Into<Object3dRotationFlipOptions>,
+    ) -> Result<models::Object3dState, Error> {
+        <Self as Object3dOps>::rotation_flip(options)
+    }
+
+    /// Sample a 3D object node's world transform, opacity and depth state at a time.
+    pub fn state_at(
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Object3dState, Error> {
+        <Self as Object3dOps>::state_at(options)
     }
 }
+
+impl Object3dOps for Node3d {}
+impl Node3dOps for Node3d {}
 
 /// The stateless osb_client `Object2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Object2d;
@@ -10676,38 +11042,25 @@ pub struct Object2d;
 impl Object2d {
     /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
     pub fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
-        let options: Node2dAddChildOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object2d.addChild"));
-        }
-        crate::client::call::<models::Node2d>(request)
+        <Self as Object2dOps>::add_child(options)
     }
 
     /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
     pub fn add_children(
         options: impl Into<Node2dAddChildrenOptions>,
     ) -> Result<models::Node2d, Error> {
-        let options: Node2dAddChildrenOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object2d.addChildren"));
-        }
-        crate::client::call::<models::Node2d>(request)
+        <Self as Object2dOps>::add_children(options)
     }
 
     /// Sample a 2D object node's transform, opacity and color state at a time.
     pub fn state_at(
         options: impl Into<Object2dStateOptions>,
     ) -> Result<models::Object2dState, Error> {
-        let options: Object2dStateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object2d.stateAt"));
-        }
-        crate::client::call::<models::Object2dState>(request)
+        <Self as Object2dOps>::state_at(options)
     }
 }
+
+impl Object2dOps for Object2d {}
 
 /// The stateless osb_client `Object3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Object3d;
@@ -10715,80 +11068,47 @@ pub struct Object3d;
 impl Object3d {
     /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
     pub fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
-        let options: Node3dAddChildOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object3d.addChild"));
-        }
-        crate::client::call::<models::Node3d>(request)
+        <Self as Object3dOps>::add_child(options)
     }
 
     /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
     pub fn add_children(
         options: impl Into<Node3dAddChildrenOptions>,
     ) -> Result<models::Node3d, Error> {
-        let options: Node3dAddChildrenOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object3d.addChildren"));
-        }
-        crate::client::call::<models::Node3d>(request)
+        <Self as Object3dOps>::add_children(options)
     }
 
     /// Parse a glTF binary or text mesh into a 3D mesh node.
     pub fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        let options: ParseBytesOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object3d.parseGltf"));
-        }
-        crate::client::call::<models::Node3d>(request)
+        <Self as Object3dOps>::parse_gltf(options)
     }
 
     /// Parse Wavefront OBJ text into a 3D mesh node.
     pub fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
-        let options: ParseObjOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object3d.parseObj"));
-        }
-        crate::client::call::<models::Node3d>(request)
+        <Self as Object3dOps>::parse_obj(options)
     }
 
     /// Parse binary or text STL mesh data into a 3D mesh node.
     pub fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
-        let options: ParseBytesOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object3d.parseStl"));
-        }
-        crate::client::call::<models::Node3d>(request)
+        <Self as Object3dOps>::parse_stl(options)
     }
 
     /// Apply a rotation-flip operation to a sampled 3D object state.
     pub fn rotation_flip(
         options: impl Into<Object3dRotationFlipOptions>,
     ) -> Result<models::Object3dState, Error> {
-        let options: Object3dRotationFlipOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object3d.rotationFlip"));
-        }
-        crate::client::call::<models::Object3dState>(request)
+        <Self as Object3dOps>::rotation_flip(options)
     }
 
     /// Sample a 3D object node's world transform, opacity and depth state at a time.
     pub fn state_at(
         options: impl Into<Object3dStateOptions>,
     ) -> Result<models::Object3dState, Error> {
-        let options: Object3dStateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Object3d.stateAt"));
-        }
-        crate::client::call::<models::Object3dState>(request)
+        <Self as Object3dOps>::state_at(options)
     }
 }
+
+impl Object3dOps for Object3d {}
 
 /// The stateless osb_client `Optimize` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Optimize;
@@ -11428,6 +11748,82 @@ impl Scene3d {
     }
 }
 
+/// The stateless osb_client `Sprite2d` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct Sprite2d;
+
+impl Sprite2d {
+    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
+    pub fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
+        <Self as Object2dOps>::add_child(options)
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+    pub fn add_children(
+        options: impl Into<Node2dAddChildrenOptions>,
+    ) -> Result<models::Node2d, Error> {
+        <Self as Object2dOps>::add_children(options)
+    }
+
+    /// Sample a 2D object node's transform, opacity and color state at a time.
+    pub fn state_at(
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Object2dState, Error> {
+        <Self as Object2dOps>::state_at(options)
+    }
+}
+
+impl Object2dOps for Sprite2d {}
+impl Sprite2dOps for Sprite2d {}
+
+/// The stateless osb_client `Sprite3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
+pub struct Sprite3d;
+
+impl Sprite3d {
+    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
+    pub fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::add_child(options)
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+    pub fn add_children(
+        options: impl Into<Node3dAddChildrenOptions>,
+    ) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::add_children(options)
+    }
+
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    pub fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_gltf(options)
+    }
+
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    pub fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_obj(options)
+    }
+
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    pub fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_stl(options)
+    }
+
+    /// Apply a rotation-flip operation to a sampled 3D object state.
+    pub fn rotation_flip(
+        options: impl Into<Object3dRotationFlipOptions>,
+    ) -> Result<models::Object3dState, Error> {
+        <Self as Object3dOps>::rotation_flip(options)
+    }
+
+    /// Sample a 3D object node's world transform, opacity and depth state at a time.
+    pub fn state_at(
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Object3dState, Error> {
+        <Self as Object3dOps>::state_at(options)
+    }
+}
+
+impl Object3dOps for Sprite3d {}
+impl Sprite3dOps for Sprite3d {}
+
 /// The stateless osb_client `StoryboardField` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct StoryboardField;
 
@@ -11912,15 +12308,32 @@ pub struct Triangle2d;
 impl Triangle2d {
     /// Create a 2D triangle node with optional texture, origin and bitmap size.
     pub fn create(options: impl Into<Triangle2dCreateOptions>) -> Result<models::Node2d, Error> {
-        let options: Triangle2dCreateOptions = options.into();
-        crate::Client::triangle2d_create(models::Triangle2dCreateRequest {
-            texture_path: options.texture_path,
-            origin: options.origin.map(Some),
-            bitmap_size: options.bitmap_size.map(Some),
-            name: Some(options.name),
-        })
+        <Self as Triangle2dOps>::create(options)
+    }
+
+    /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
+    pub fn add_child(options: impl Into<Node2dAddChildOptions>) -> Result<models::Node2d, Error> {
+        <Self as Object2dOps>::add_child(options)
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 2D object node in one call.
+    pub fn add_children(
+        options: impl Into<Node2dAddChildrenOptions>,
+    ) -> Result<models::Node2d, Error> {
+        <Self as Object2dOps>::add_children(options)
+    }
+
+    /// Sample a 2D object node's transform, opacity and color state at a time.
+    pub fn state_at(
+        options: impl Into<Object2dStateOptions>,
+    ) -> Result<models::Object2dState, Error> {
+        <Self as Object2dOps>::state_at(options)
     }
 }
+
+impl Object2dOps for Triangle2d {}
+impl Sprite2dOps for Triangle2d {}
+impl Triangle2dOps for Triangle2d {}
 
 /// The stateless osb_client `Triangle3d` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct Triangle3d;
@@ -11928,14 +12341,54 @@ pub struct Triangle3d;
 impl Triangle3d {
     /// Create a 3D triangle node with optional texture, origin and bitmap size.
     pub fn create(options: impl Into<Triangle3dCreateOptions>) -> Result<models::Node3d, Error> {
-        let options: Triangle3dCreateOptions = options.into();
-        let mut request = serde_json::to_value(options)?;
-        if let serde_json::Value::Object(map) = &mut request {
-            map.insert("op".to_string(), json!("Triangle3d.create"));
-        }
-        crate::client::call::<models::Node3d>(request)
+        <Self as Triangle3dOps>::create(options)
+    }
+
+    /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
+    pub fn add_child(options: impl Into<Node3dAddChildOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::add_child(options)
+    }
+
+    /// Append several child nodes, storyboard sprites and sprite groups to a 3D object node in one call.
+    pub fn add_children(
+        options: impl Into<Node3dAddChildrenOptions>,
+    ) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::add_children(options)
+    }
+
+    /// Parse a glTF binary or text mesh into a 3D mesh node.
+    pub fn parse_gltf(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_gltf(options)
+    }
+
+    /// Parse Wavefront OBJ text into a 3D mesh node.
+    pub fn parse_obj(options: impl Into<ParseObjOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_obj(options)
+    }
+
+    /// Parse binary or text STL mesh data into a 3D mesh node.
+    pub fn parse_stl(options: impl Into<ParseBytesOptions>) -> Result<models::Node3d, Error> {
+        <Self as Object3dOps>::parse_stl(options)
+    }
+
+    /// Apply a rotation-flip operation to a sampled 3D object state.
+    pub fn rotation_flip(
+        options: impl Into<Object3dRotationFlipOptions>,
+    ) -> Result<models::Object3dState, Error> {
+        <Self as Object3dOps>::rotation_flip(options)
+    }
+
+    /// Sample a 3D object node's world transform, opacity and depth state at a time.
+    pub fn state_at(
+        options: impl Into<Object3dStateOptions>,
+    ) -> Result<models::Object3dState, Error> {
+        <Self as Object3dOps>::state_at(options)
     }
 }
+
+impl Object3dOps for Triangle3d {}
+impl Sprite3dOps for Triangle3d {}
+impl Triangle3dOps for Triangle3d {}
 
 /// The stateless osb_client `World` client. Call its associated functions directly; it has no instance state and does not need disposal.
 pub struct World;
@@ -12510,8 +12963,10 @@ impl<'a> Layer<'a> {
             "position": options.position,
         }))?;
         Ok(Animation {
-            sb: &mut *self.sb,
-            handle,
+            sprite: Sprite {
+                sb: &mut *self.sb,
+                handle,
+            },
         })
     }
 
@@ -12765,8 +13220,10 @@ impl<'a> Group<'a> {
             "position": options.position,
         }))?;
         Ok(Animation {
-            sb: &mut *self.sb,
-            handle,
+            sprite: Sprite {
+                sb: &mut *self.sb,
+                handle,
+            },
         })
     }
 
@@ -13074,24 +13531,23 @@ impl crate::Disposable for Sprite<'_> {
 
 /// The osb_client `Animation` client bound to a live runtime.
 pub struct Animation<'a> {
-    sb: &'a mut crate::Runtime,
-    handle: models::Handle,
+    sprite: Sprite<'a>,
 }
 
 impl<'a> Animation<'a> {
     /// The animation's layer handle.
     pub fn layer(&self) -> i32 {
-        self.handle.layer
+        self.sprite.layer()
     }
 
     /// The animation's index within its layer.
     pub fn sprite(&self) -> i32 {
-        self.handle.sprite
+        self.sprite.sprite()
     }
 
     /// Return the effective end time of the animation sprite in milliseconds.
     pub fn end_time(&mut self) -> Result<f64, Error> {
-        let result: models::ScalarResult = self.sb.exec(json!({ "op": "Animation.endTime", "layer": self.handle.layer, "sprite": self.handle.sprite }))?;
+        let result: models::ScalarResult = self.sprite.sb.exec(json!({ "op": "Animation.endTime", "layer": self.sprite.handle.layer, "sprite": self.sprite.handle.sprite }))?;
         Ok(result.value)
     }
 
@@ -13101,17 +13557,17 @@ impl<'a> Animation<'a> {
         options: impl Into<SpriteTimeOptions>,
     ) -> Result<models::FrameIndexResult, Error> {
         let options: SpriteTimeOptions = options.into();
-        self.sb.exec(json!({ "op": "Animation.frameAt", "layer": self.handle.layer, "sprite": self.handle.sprite, "time": options.time }))
+        self.sprite.sb.exec(json!({ "op": "Animation.frameAt", "layer": self.sprite.handle.layer, "sprite": self.sprite.handle.sprite, "time": options.time }))
     }
 
     /// Return the animation sprite's initial state and frame metadata.
     pub fn info(&mut self) -> Result<models::SpriteInfo, Error> {
-        self.sb.exec(json!({ "op": "Animation.info", "layer": self.handle.layer, "sprite": self.handle.sprite }))
+        self.sprite.sb.exec(json!({ "op": "Animation.info", "layer": self.sprite.handle.layer, "sprite": self.sprite.handle.sprite }))
     }
 
     /// Return the duration of one complete animation loop in milliseconds.
     pub fn loop_duration(&mut self) -> Result<f64, Error> {
-        let result: models::ScalarResult = self.sb.exec(json!({ "op": "Animation.loopDuration", "layer": self.handle.layer, "sprite": self.handle.sprite }))?;
+        let result: models::ScalarResult = self.sprite.sb.exec(json!({ "op": "Animation.loopDuration", "layer": self.sprite.handle.layer, "sprite": self.sprite.handle.sprite }))?;
         Ok(result.value)
     }
 
@@ -13121,8 +13577,21 @@ impl<'a> Animation<'a> {
         options: impl Into<SpriteTimeOptions>,
     ) -> Result<String, Error> {
         let options: SpriteTimeOptions = options.into();
-        let result: models::StringResult = self.sb.exec(json!({ "op": "Animation.texturePathAt", "layer": self.handle.layer, "sprite": self.handle.sprite, "time": options.time }))?;
+        let result: models::StringResult = self.sprite.sb.exec(json!({ "op": "Animation.texturePathAt", "layer": self.sprite.handle.layer, "sprite": self.sprite.handle.sprite, "time": options.time }))?;
         Ok(result.value)
+    }
+}
+
+impl<'a> std::ops::Deref for Animation<'a> {
+    type Target = Sprite<'a>;
+    fn deref(&self) -> &Self::Target {
+        &self.sprite
+    }
+}
+
+impl<'a> std::ops::DerefMut for Animation<'a> {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.sprite
     }
 }
 
@@ -13301,6 +13770,8 @@ pub struct Client {
     pub procedural: Procedural,
     pub scene2d: Scene2d,
     pub scene3d: Scene3d,
+    pub sprite2d: Sprite2d,
+    pub sprite3d: Sprite3d,
     pub storyboard_field: StoryboardField,
     pub subdivision: Subdivision,
     pub text: Text,
@@ -13353,6 +13824,8 @@ impl Client {
             procedural: Procedural,
             scene2d: Scene2d,
             scene3d: Scene3d,
+            sprite2d: Sprite2d,
+            sprite3d: Sprite3d,
             storyboard_field: StoryboardField,
             subdivision: Subdivision,
             text: Text,

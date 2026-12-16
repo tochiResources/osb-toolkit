@@ -8,7 +8,9 @@ import (
 )
 
 // triangle3dBase is the stateless generated base client for Triangle3d.
-type triangle3dBase struct{}
+type triangle3dBase struct {
+	sprite3dBase
+}
 
 // api returns the generated Triangle3d service bound to the shared stateless native bridge.
 func (c triangle3dBase) api() *osbtk.Triangle3dService {

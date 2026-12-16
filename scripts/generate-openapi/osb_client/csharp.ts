@@ -12,7 +12,10 @@ import {
   optionFor,
   optionsDescription,
   orderedProperties,
+  ownOperations,
   parameterDescription,
+  parentOf,
+  syntheticClientTags,
   pascal,
   readContract,
   refName,
@@ -507,9 +510,15 @@ function emitCSharp(contract: Contract): void {
   clear(dir);
   emitCSharpOptions(dir, contract);
   const runtimeBound = runtimeTags(contract);
-  for (const [tag, operations] of [...contract.operations].sort()) {
+  const allTags = [...new Set([...contract.operations.keys(), ...syntheticClientTags])].sort();
+  for (const tag of allTags) {
+    const allOperations = contract.operations.get(tag) ?? [];
+    const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
     const className = clientName(tag);
     const isRuntime = runtimeBound.has(tag);
+    const operations = isRuntime ? allOperations : ownOperations(contract, tag);
+    const parent = parentOf(tag);
+    const apiTag = synthetic ? (parent ?? tag) : tag;
     const isLayer = tag === 'Layer' || tag === 'Group';
     const isSprite = tag === 'Sprite';
     const isAnimation = tag === 'Animation';
@@ -674,7 +683,8 @@ function emitCSharp(contract: Contract): void {
           .replace(/\bapi\./g, 'Api.');
     const baseCtorDoc = xml(`Creates a new abstract \`${className}\` base client.`, '    ');
     const constantsText = csharpConstants(tagConstants(contract, tag));
-    const statelessBaseMember = `    /// <summary>The shared stateless native bridge configuration.</summary>\n    protected static Configuration Configuration => ClientSessions.StatelessConfiguration;\n\n    /// <summary>The generated \`${tag}\` API client bound to the stateless native bridge.</summary>\n    protected static ${tag}API Api =>\n        new ${tag}API(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);${constantsText ? `\n\n${constantsText}` : ''}`;
+    const hide = parent ? 'new ' : '';
+    const statelessBaseMember = `    /// <summary>The shared stateless native bridge configuration.</summary>\n    protected static ${hide}Configuration Configuration => ClientSessions.StatelessConfiguration;\n\n    /// <summary>The generated \`${apiTag}\` API client bound to the stateless native bridge.</summary>\n    protected static ${hide}${apiTag}API Api =>\n        new ${apiTag}API(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);${constantsText ? `\n\n${constantsText}` : ''}`;
     const baseMember = isLayer
       ? `    private readonly ${tag}API api;\n    private readonly int handle;\n\n${baseCtorDoc}    protected ${tag}(${tag}API api, int handle)\n    {\n        this.api = api;\n        this.handle = handle;\n    }`
       : isAnimation
@@ -725,7 +735,7 @@ function emitCSharp(contract: Contract): void {
       : `\n    private IDisposable _clientLifetime;\n\n    /// <summary>\n    /// The client configuration used to construct child clients.\n    /// </summary>\n    protected Configuration ClientConfiguration { get; private set; }\n\n    /// <summary>\n    /// Whether <see cref=\"Dispose\"/> has released this client's native bridge.\n    /// </summary>\n    public bool IsDisposed { get; private set; }\n\n    /// <summary>\n    /// Registers the bridge session owned by this client.\n    /// </summary>\n    protected void InitializeClient(Configuration configuration, IDisposable lifetime)\n    {\n        ClientConfiguration = configuration;\n        _clientLifetime = lifetime;\n    }\n\n    /// <summary>\n    /// Releases the client's native bridge.\n    /// </summary>\n    public virtual void Dispose()\n    {\n        if (IsDisposed)\n        {\n            return;\n        }\n        IsDisposed = true;\n        _clientLifetime?.Dispose();\n        _clientLifetime = null!;\n        GC.SuppressFinalize(this);\n    }`;
     let baseText: string;
     if (!isRuntime) {
-      baseText = `#nullable disable\nusing System;\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n${baseAliases.join('\n')}\n\nnamespace tochiRes.osbTK.Client.Base.${pascal(section)};\n\n${xml(`The stateless OsbClient \`${className}\` base client.`, '')}public class ${className}\n{\n${statelessBaseMember}\n\n${baseMethodsText}\n}\n`;
+      baseText = `#nullable disable\nusing System;\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n${baseAliases.join('\n')}\n\nnamespace tochiRes.osbTK.Client.Base.${pascal(section)};\n\n${xml(`The abstract stateless OsbClient \`${className}\` base client.`, '')}public abstract class ${className}${parent ? ` : ${parent}` : ''}\n{\n${statelessBaseMember}\n\n${baseMethodsText}\n}\n`;
     } else {
       baseText = `#nullable disable\nusing System;\nusing tochiRes.osbTK.Api;\nusing tochiRes.osbTK.Client;\nusing tochiRes.osbTK.Model;\nusing Model = tochiRes.osbTK.Model;\n${baseAliases.join('\n')}\n\nnamespace tochiRes.osbTK.Client.Base.${pascal(section)};\n\n${xml(`The abstract OsbClient \`${className}\` base client.`, '')}public abstract class ${className}${baseInheritance}\n{\n${baseMember}${lifecycleBlock}${baseAccessors}\n${baseHooks.length ? `\n${baseHooks.join('\n\n')}\n` : ''}\n${baseMethodsText}\n}\n`;
     }
@@ -753,9 +763,9 @@ ${xml(`The abstract stateless OsbClient \`${className}\` client. Its static meth
     /// <summary>The shared stateless native bridge configuration.</summary>
     protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
-    /// <summary>The generated \`${tag}\` API client bound to the stateless native bridge.</summary>
-    protected static new ${tag}API Api =>
-        new ${tag}API(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
+    /// <summary>The generated \`${apiTag}\` API client bound to the stateless native bridge.</summary>
+    protected static new ${apiTag}API Api =>
+        new ${apiTag}API(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 }
 `;
       writeFileSync(join(outDir, `${className}.cs`), publicText, 'utf8');

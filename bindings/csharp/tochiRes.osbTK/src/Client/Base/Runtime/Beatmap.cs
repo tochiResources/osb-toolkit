@@ -9,9 +9,9 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Base.Runtime;
 
 /// <summary>
-/// The stateless OsbClient `Beatmap` base client.
+/// The abstract stateless OsbClient `Beatmap` base client.
 /// </summary>
-public class Beatmap
+public abstract class Beatmap
 {
     /// <summary>The shared stateless native bridge configuration.</summary>
     protected static Configuration Configuration => ClientSessions.StatelessConfiguration;

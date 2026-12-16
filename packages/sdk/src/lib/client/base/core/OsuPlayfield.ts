@@ -1,19 +1,19 @@
 import type { Configuration } from '../../../runtime';
-import type { OsuPlayfieldAPI } from '../../../api/OsuPlayfieldAPI';
+import { OsuPlayfieldAPI } from '../../../api/OsuPlayfieldAPI';
 import type { Box2 } from '../../../models/Box2';
 import type { Vector2 } from '../../../models/Vector2';
 
 /**
  * The stateless osbClient `OsuPlayfield` base client.
  */
-export class OsuPlayfield {
+export abstract class OsuPlayfield {
     /** The stateless native bridge configuration resolved by the `OsuPlayfield` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `OsuPlayfield` must be bound to a stateless native bridge.');
     }
 
     /** The generated `OsuPlayfield` API client bound to the stateless native bridge. */
-    protected static get api(): OsuPlayfieldAPI {
+    protected static get api(): object {
         throw new Error('osbClient `OsuPlayfield` must be bound to a stateless native bridge.');
     }
 
@@ -178,7 +178,7 @@ export class OsuPlayfield {
      * @returns The storyboard centre (320, 240)
      */
     static async getCentre(): Promise<Vector2> {
-        return this.api.getCentre();
+        return new OsuPlayfieldAPI(this.configuration).getCentre();
     }
 
     /**
@@ -187,7 +187,7 @@ export class OsuPlayfield {
      * @returns The base hit-object stacking offset (6.4)
      */
     static async getHitobjectStackingOffset(): Promise<number> {
-        return (await this.api.getHitobjectStackingOffset()).value;
+        return (await new OsuPlayfieldAPI(this.configuration).getHitobjectStackingOffset()).value;
     }
 
     /**
@@ -196,7 +196,7 @@ export class OsuPlayfield {
      * @returns The base hit-object radius (64)
      */
     static async getObjectRadius(): Promise<number> {
-        return (await this.api.getObjectRadius()).value;
+        return (await new OsuPlayfieldAPI(this.configuration).getObjectRadius()).value;
     }
 
     /**
@@ -205,7 +205,7 @@ export class OsuPlayfield {
      * @returns The osu! playfield centre in playfield coordinates (256, 192)
      */
     static async getPlayfieldCentre(): Promise<Vector2> {
-        return this.api.getPlayfieldCentre();
+        return new OsuPlayfieldAPI(this.configuration).getPlayfieldCentre();
     }
 
     /**
@@ -214,7 +214,7 @@ export class OsuPlayfield {
      * @returns The osu! playfield size (512x384)
      */
     static async getSize(): Promise<Vector2> {
-        return this.api.getSize();
+        return new OsuPlayfieldAPI(this.configuration).getSize();
     }
 
     /**
@@ -223,7 +223,7 @@ export class OsuPlayfield {
      * @returns The compact storyboard bounds
      */
     static async getStoryboardBounds(): Promise<Box2> {
-        return this.api.getStoryboardBounds();
+        return new OsuPlayfieldAPI(this.configuration).getStoryboardBounds();
     }
 
     /**
@@ -232,7 +232,7 @@ export class OsuPlayfield {
      * @returns The playfield-to-storyboard offset (64, 56)
      */
     static async getStoryboardOffset(): Promise<Vector2> {
-        return this.api.getStoryboardOffset();
+        return new OsuPlayfieldAPI(this.configuration).getStoryboardOffset();
     }
 
     /**
@@ -241,7 +241,7 @@ export class OsuPlayfield {
      * @returns The compact storyboard size (640x480)
      */
     static async getStoryboardSize(): Promise<Vector2> {
-        return this.api.getStoryboardSize();
+        return new OsuPlayfieldAPI(this.configuration).getStoryboardSize();
     }
 
     /**
@@ -250,7 +250,7 @@ export class OsuPlayfield {
      * @returns The widescreen storyboard bounds
      */
     static async getStoryboardWidescreenBounds(): Promise<Box2> {
-        return this.api.getStoryboardWidescreenBounds();
+        return new OsuPlayfieldAPI(this.configuration).getStoryboardWidescreenBounds();
     }
 
     /**
@@ -259,6 +259,6 @@ export class OsuPlayfield {
      * @returns The widescreen storyboard size (854x480)
      */
     static async getStoryboardWidescreenSize(): Promise<Vector2> {
-        return this.api.getStoryboardWidescreenSize();
+        return new OsuPlayfieldAPI(this.configuration).getStoryboardWidescreenSize();
     }
 }

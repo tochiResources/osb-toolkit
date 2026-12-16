@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.helpers_api import HelpersAPI
 from ....models.helper_request import HelperRequest
 from ....models.storyboard_command import StoryboardCommand
@@ -8,10 +10,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Helpers:
+class Helpers(ABC):
     """The stateless osb_client `Helpers` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Helpers` must be bound to a stateless native bridge.")
@@ -69,7 +72,7 @@ class Helpers:
             The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return cls._api().call(HelperRequest(**to_kwargs(options))).value
+        return HelpersAPI(cls._configuration()).call(HelperRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -119,7 +122,7 @@ class Helpers:
             The transformed command list
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return cls._api().commands(HelperRequest(**to_kwargs(options))).value
+        return HelpersAPI(cls._configuration()).commands(HelperRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -169,4 +172,4 @@ class Helpers:
             The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return cls._api().keyframes(HelperRequest(**to_kwargs(options))).value
+        return HelpersAPI(cls._configuration()).keyframes(HelperRequest(**to_kwargs(options))).value

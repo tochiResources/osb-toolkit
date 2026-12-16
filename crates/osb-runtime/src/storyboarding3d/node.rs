@@ -77,17 +77,37 @@ pub struct LeafMeta {
 }
 
 /// The base of every 3D scene object.
+///
+/// Every built-in 3D object (the [`Node3d`] transform node and the sprite,
+/// line, extended-line, triangle and mesh leaves) delegates its shared object
+/// behaviour to an embedded [`Node3d`]. Implementors only provide their
+/// base-node accessors, clone hook and leaf projection hooks; all transform,
+/// inheritance, sorting and hierarchy forwarding lives here once instead of
+/// being repeated per leaf class.
 pub trait Object3d: std::fmt::Debug + Send + Sync {
-    /// A label for debugging.
-    fn name(&self) -> &str;
-    /// The osu! layer this object's sprites are written to, if any.
-    fn layer(&self) -> Option<OsbLayer>;
-    /// The object's children.
-    fn children(&self) -> &[Box<dyn Object3d>];
-    /// Mutable access to the children.
-    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object3d>>;
+    /// The transform node this object is built on.
+    fn base_node(&self) -> &Node3d;
+    /// Mutable access to the transform node this object is built on.
+    fn base_node_mut(&mut self) -> &mut Node3d;
     /// A boxed clone (so `Box<dyn Object3d>: Clone`).
     fn clone_box(&self) -> Box<dyn Object3d>;
+
+    /// A label for debugging.
+    fn name(&self) -> &str {
+        &self.base_node().name
+    }
+    /// The osu! layer this object's sprites are written to, if any.
+    fn layer(&self) -> Option<OsbLayer> {
+        self.base_node().layer
+    }
+    /// The object's children.
+    fn children(&self) -> &[Box<dyn Object3d>] {
+        &self.base_node().children
+    }
+    /// Mutable access to the children.
+    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object3d>> {
+        &mut self.base_node_mut().children
+    }
 
     /// Adds a child object.
     fn add(&mut self, child: Box<dyn Object3d>) {
@@ -100,98 +120,98 @@ pub trait Object3d: std::fmt::Debug + Send + Sync {
         self.children_mut().extend(children);
     }
 
-    // -- transform contributions (identity by default; `Node3d` overrides) --
+    // -- transform contributions delegated to the base node -----------------
 
     /// This object's local transform at `time`.
-    fn local_transform_at(&self, _time: f64) -> Matrix4 {
-        Matrix4::identity()
+    fn local_transform_at(&self, time: f64) -> Matrix4 {
+        self.base_node().transform_at(time)
     }
     /// This object's local tint at `time`.
-    fn color_at(&self, _time: f64) -> Color4 {
-        Color4::WHITE
+    fn color_at(&self, time: f64) -> Color4 {
+        self.base_node().color_with_timeline(time)
     }
     /// This object's local opacity at `time`.
-    fn opacity_at(&self, _time: f64) -> f64 {
-        1.0
+    fn opacity_at(&self, time: f64) -> f64 {
+        self.base_node().opacity_with_timeline(time)
     }
     /// This object's local Euler rotation at `time` (radians).
-    fn rotation_at(&self, _time: f64) -> Vec3 {
-        Vec3::ZERO
+    fn rotation_at(&self, time: f64) -> Vec3 {
+        self.base_node().euler_rotation_at(time)
     }
     /// This object's local painter's-algorithm depth offset at `time`.
-    fn z_depth_at(&self, _time: f64) -> f64 {
-        0.0
+    fn z_depth_at(&self, time: f64) -> f64 {
+        self.base_node().z_depth_with_timeline(time)
     }
     /// Whether children inherit this object's color.
     fn inherits_color(&self) -> bool {
-        true
+        self.base_node().inherits_color
     }
     /// Whether children inherit this object's opacity.
     fn inherits_opacity(&self) -> bool {
-        true
+        self.base_node().inherits_opacity
     }
     /// Whether children add this object's Euler rotation.
     fn inherits_rotation(&self) -> bool {
-        true
+        self.base_node().inherits_rotation
     }
     /// Whether children add this object's `z_depth`.
     fn inherits_z_depth(&self) -> bool {
-        true
+        self.base_node().inherits_z_depth
     }
 
     /// The child sorting strategy for this object.
     fn sorter_type(&self) -> SorterType {
-        SorterType::Default
+        self.base_node().sorter_type
     }
 
     /// This object's sort key.
     fn sort_index(&self) -> f64 {
-        0.0
+        self.base_node().sort_index
     }
 
     /// Whether this object draws below its parent's sprite.
     fn draws_below_parent(&self) -> bool {
-        false
+        self.base_node().draw_below_parent
     }
 
     /// Whether this object was 3D (used by sorter strategies).
     fn was_3d(&self) -> bool {
-        false
+        self.base_node().was_3d
     }
 
     /// Whether this object's children inherit its osu! layer.
     fn children_inherit_layer(&self) -> bool {
-        false
+        self.base_node().children_inherit_layer
     }
 
     /// Whether this object is part of a composition group.
     fn within_composition(&self) -> bool {
-        false
+        self.base_node().within_composition
     }
 
     /// Whether this object is a scene root (not itself drawn).
     fn is_scene(&self) -> bool {
-        false
+        self.base_node().is_scene
     }
 
     /// Whether this object is a camera (not itself drawn).
     fn is_camera(&self) -> bool {
-        false
+        self.base_node().is_camera
     }
 
     /// Whether this object carries 3D content.
     fn has_3d(&self) -> bool {
-        false
+        self.base_node().has_3d
     }
 
     /// A 2D subtree drawn in this object's local space, if any (3D is the superset).
     fn scene2d(&self) -> Option<&Node2d> {
-        None
+        self.base_node().scene2d.as_deref()
     }
 
-    /// Mutable access to the 2D subtree slot, if this object has one.
+    /// Mutable access to the 2D subtree slot.
     fn scene2d_mut(&mut self) -> Option<&mut Option<Box<Node2d>>> {
-        None
+        Some(&mut self.base_node_mut().scene2d)
     }
 
     /// Appends this object's projected sprite leaves at `time`. The order and
@@ -443,106 +463,38 @@ impl Node3d {
 }
 
 impl Object3d for Node3d {
-    fn name(&self) -> &str {
-        &self.name
+    fn base_node(&self) -> &Node3d {
+        self
     }
-
-    fn layer(&self) -> Option<OsbLayer> {
-        self.layer
+    fn base_node_mut(&mut self) -> &mut Node3d {
+        self
     }
-
-    fn children(&self) -> &[Box<dyn Object3d>] {
-        &self.children
-    }
-
-    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object3d>> {
-        &mut self.children
-    }
-
     fn clone_box(&self) -> Box<dyn Object3d> {
         Box::new(self.clone())
     }
-
-    fn local_transform_at(&self, time: f64) -> Matrix4 {
-        self.transform_at(time)
-    }
-
-    fn color_at(&self, time: f64) -> Color4 {
-        self.color_with_timeline(time)
-    }
-
-    fn opacity_at(&self, time: f64) -> f64 {
-        self.opacity_with_timeline(time)
-    }
-
-    fn rotation_at(&self, time: f64) -> Vec3 {
-        self.euler_rotation_at(time)
-    }
-
-    fn z_depth_at(&self, time: f64) -> f64 {
-        self.z_depth_with_timeline(time)
-    }
-
-    fn sorter_type(&self) -> SorterType {
-        self.sorter_type
-    }
-
-    fn sort_index(&self) -> f64 {
-        self.sort_index
-    }
-
-    fn draws_below_parent(&self) -> bool {
-        self.draw_below_parent
-    }
-
-    fn was_3d(&self) -> bool {
-        self.was_3d
-    }
-
-    fn children_inherit_layer(&self) -> bool {
-        self.children_inherit_layer
-    }
-
-    fn within_composition(&self) -> bool {
-        self.within_composition
-    }
-
-    fn is_scene(&self) -> bool {
-        self.is_scene
-    }
-
-    fn is_camera(&self) -> bool {
-        self.is_camera
-    }
-
-    fn has_3d(&self) -> bool {
-        self.has_3d
-    }
-
-    fn inherits_color(&self) -> bool {
-        self.inherits_color
-    }
-
-    fn inherits_opacity(&self) -> bool {
-        self.inherits_opacity
-    }
-
-    fn inherits_rotation(&self) -> bool {
-        self.inherits_rotation
-    }
-
-    fn inherits_z_depth(&self) -> bool {
-        self.inherits_z_depth
-    }
-
-    fn scene2d(&self) -> Option<&Node2d> {
-        self.scene2d.as_deref()
-    }
-
-    fn scene2d_mut(&mut self) -> Option<&mut Option<Box<Node2d>>> {
-        Some(&mut self.scene2d)
-    }
 }
+
+// Leaves expose their embedded base node transparently, so `node.field` and
+// node methods are available directly on `Sprite3d`, `Line3d`, `Line3dEx`,
+// `Triangle3d` and `Mesh3d` like inherited members.
+macro_rules! deref_to_node3d {
+    ($($ty:ident),+ $(,)?) => {
+        $(
+            impl std::ops::Deref for $ty {
+                type Target = Node3d;
+                fn deref(&self) -> &Self::Target {
+                    &self.node
+                }
+            }
+            impl std::ops::DerefMut for $ty {
+                fn deref_mut(&mut self) -> &mut Self::Target {
+                    &mut self.node
+                }
+            }
+        )+
+    };
+}
+deref_to_node3d!(Sprite3d, Line3d, Line3dEx, Triangle3d, Mesh3d);
 
 /// A sprite: a [`Node3d`] with a texture path, origin and screen-space scale/
 /// rotation.
@@ -671,106 +623,15 @@ impl Sprite3d {
 }
 
 impl Object3d for Sprite3d {
-    fn name(&self) -> &str {
-        &self.node.name
+    fn base_node(&self) -> &Node3d {
+        &self.node
     }
-
-    fn layer(&self) -> Option<OsbLayer> {
-        self.node.layer
+    fn base_node_mut(&mut self) -> &mut Node3d {
+        &mut self.node
     }
-
-    fn children(&self) -> &[Box<dyn Object3d>] {
-        &self.node.children
-    }
-
-    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object3d>> {
-        &mut self.node.children
-    }
-
     fn clone_box(&self) -> Box<dyn Object3d> {
         Box::new(self.clone())
     }
-
-    fn local_transform_at(&self, time: f64) -> Matrix4 {
-        self.node.transform_at(time)
-    }
-
-    fn color_at(&self, time: f64) -> Color4 {
-        self.node.color_with_timeline(time)
-    }
-
-    fn opacity_at(&self, time: f64) -> f64 {
-        self.node.opacity_with_timeline(time)
-    }
-
-    fn rotation_at(&self, time: f64) -> Vec3 {
-        self.node.euler_rotation_at(time)
-    }
-
-    fn z_depth_at(&self, time: f64) -> f64 {
-        self.node.z_depth_with_timeline(time)
-    }
-
-    fn sorter_type(&self) -> SorterType {
-        self.node.sorter_type
-    }
-
-    fn sort_index(&self) -> f64 {
-        self.node.sort_index
-    }
-
-    fn draws_below_parent(&self) -> bool {
-        self.node.draw_below_parent
-    }
-
-    fn was_3d(&self) -> bool {
-        self.node.was_3d
-    }
-
-    fn children_inherit_layer(&self) -> bool {
-        self.node.children_inherit_layer
-    }
-
-    fn within_composition(&self) -> bool {
-        self.node.within_composition
-    }
-
-    fn is_scene(&self) -> bool {
-        self.node.is_scene
-    }
-
-    fn is_camera(&self) -> bool {
-        self.node.is_camera
-    }
-
-    fn has_3d(&self) -> bool {
-        self.node.has_3d
-    }
-
-    fn inherits_color(&self) -> bool {
-        self.node.inherits_color
-    }
-
-    fn inherits_opacity(&self) -> bool {
-        self.node.inherits_opacity
-    }
-
-    fn inherits_rotation(&self) -> bool {
-        self.node.inherits_rotation
-    }
-
-    fn inherits_z_depth(&self) -> bool {
-        self.node.inherits_z_depth
-    }
-
-    fn scene2d(&self) -> Option<&Node2d> {
-        self.node.scene2d.as_deref()
-    }
-
-    fn scene2d_mut(&mut self) -> Option<&mut Option<Box<Node2d>>> {
-        Some(&mut self.node.scene2d)
-    }
-
     fn leaves(&self, out: &mut Vec<LeafMeta>) {
         if self.is_animated() {
             for frame in &self.frames {
@@ -835,92 +696,15 @@ impl Line3d {
 }
 
 impl Object3d for Line3d {
-    fn name(&self) -> &str {
-        &self.node.name
+    fn base_node(&self) -> &Node3d {
+        &self.node
     }
-    fn layer(&self) -> Option<OsbLayer> {
-        self.node.layer
-    }
-    fn children(&self) -> &[Box<dyn Object3d>] {
-        &self.node.children
-    }
-    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object3d>> {
-        &mut self.node.children
+    fn base_node_mut(&mut self) -> &mut Node3d {
+        &mut self.node
     }
     fn clone_box(&self) -> Box<dyn Object3d> {
         Box::new(self.clone())
     }
-    fn local_transform_at(&self, time: f64) -> Matrix4 {
-        self.node.transform_at(time)
-    }
-    fn color_at(&self, time: f64) -> Color4 {
-        self.node.color_with_timeline(time)
-    }
-    fn opacity_at(&self, time: f64) -> f64 {
-        self.node.opacity_with_timeline(time)
-    }
-    fn rotation_at(&self, time: f64) -> Vec3 {
-        self.node.euler_rotation_at(time)
-    }
-    fn z_depth_at(&self, time: f64) -> f64 {
-        self.node.z_depth_with_timeline(time)
-    }
-    fn sorter_type(&self) -> SorterType {
-        self.node.sorter_type
-    }
-
-    fn sort_index(&self) -> f64 {
-        self.node.sort_index
-    }
-
-    fn draws_below_parent(&self) -> bool {
-        self.node.draw_below_parent
-    }
-
-    fn was_3d(&self) -> bool {
-        self.node.was_3d
-    }
-
-    fn children_inherit_layer(&self) -> bool {
-        self.node.children_inherit_layer
-    }
-
-    fn within_composition(&self) -> bool {
-        self.node.within_composition
-    }
-
-    fn is_scene(&self) -> bool {
-        self.node.is_scene
-    }
-
-    fn is_camera(&self) -> bool {
-        self.node.is_camera
-    }
-
-    fn has_3d(&self) -> bool {
-        self.node.has_3d
-    }
-
-    fn inherits_color(&self) -> bool {
-        self.node.inherits_color
-    }
-    fn inherits_opacity(&self) -> bool {
-        self.node.inherits_opacity
-    }
-    fn inherits_rotation(&self) -> bool {
-        self.node.inherits_rotation
-    }
-    fn inherits_z_depth(&self) -> bool {
-        self.node.inherits_z_depth
-    }
-    fn scene2d(&self) -> Option<&Node2d> {
-        self.node.scene2d.as_deref()
-    }
-
-    fn scene2d_mut(&mut self) -> Option<&mut Option<Box<Node2d>>> {
-        Some(&mut self.node.scene2d)
-    }
-
     fn leaves(&self, out: &mut Vec<LeafMeta>) {
         out.push(LeafMeta {
             sprite_path: self.sprite_path.clone(),
@@ -1019,80 +803,14 @@ impl Line3dEx {
 }
 
 impl Object3d for Line3dEx {
-    fn name(&self) -> &str {
-        &self.node.name
+    fn base_node(&self) -> &Node3d {
+        &self.node
     }
-    fn layer(&self) -> Option<OsbLayer> {
-        self.node.layer
-    }
-    fn children(&self) -> &[Box<dyn Object3d>] {
-        &self.node.children
-    }
-    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object3d>> {
-        &mut self.node.children
+    fn base_node_mut(&mut self) -> &mut Node3d {
+        &mut self.node
     }
     fn clone_box(&self) -> Box<dyn Object3d> {
         Box::new(self.clone())
-    }
-    fn local_transform_at(&self, time: f64) -> Matrix4 {
-        self.node.transform_at(time)
-    }
-    fn color_at(&self, time: f64) -> Color4 {
-        self.node.color_with_timeline(time)
-    }
-    fn opacity_at(&self, time: f64) -> f64 {
-        self.node.opacity_with_timeline(time)
-    }
-    fn rotation_at(&self, time: f64) -> Vec3 {
-        self.node.euler_rotation_at(time)
-    }
-    fn z_depth_at(&self, time: f64) -> f64 {
-        self.node.z_depth_with_timeline(time)
-    }
-    fn inherits_color(&self) -> bool {
-        self.node.inherits_color
-    }
-    fn inherits_opacity(&self) -> bool {
-        self.node.inherits_opacity
-    }
-    fn inherits_rotation(&self) -> bool {
-        self.node.inherits_rotation
-    }
-    fn inherits_z_depth(&self) -> bool {
-        self.node.inherits_z_depth
-    }
-    fn sorter_type(&self) -> SorterType {
-        self.node.sorter_type
-    }
-    fn sort_index(&self) -> f64 {
-        self.node.sort_index
-    }
-    fn draws_below_parent(&self) -> bool {
-        self.node.draw_below_parent
-    }
-    fn was_3d(&self) -> bool {
-        self.node.was_3d
-    }
-    fn children_inherit_layer(&self) -> bool {
-        self.node.children_inherit_layer
-    }
-    fn within_composition(&self) -> bool {
-        self.node.within_composition
-    }
-    fn is_scene(&self) -> bool {
-        self.node.is_scene
-    }
-    fn is_camera(&self) -> bool {
-        self.node.is_camera
-    }
-    fn has_3d(&self) -> bool {
-        self.node.has_3d
-    }
-    fn scene2d(&self) -> Option<&Node2d> {
-        self.node.scene2d.as_deref()
-    }
-    fn scene2d_mut(&mut self) -> Option<&mut Option<Box<Node2d>>> {
-        Some(&mut self.node.scene2d)
     }
     fn leaves(&self, out: &mut Vec<LeafMeta>) {
         let meta = |path: String, flip_h: bool| LeafMeta {
@@ -1278,92 +996,15 @@ impl Triangle3d {
 }
 
 impl Object3d for Triangle3d {
-    fn name(&self) -> &str {
-        &self.node.name
+    fn base_node(&self) -> &Node3d {
+        &self.node
     }
-    fn layer(&self) -> Option<OsbLayer> {
-        self.node.layer
-    }
-    fn children(&self) -> &[Box<dyn Object3d>] {
-        &self.node.children
-    }
-    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object3d>> {
-        &mut self.node.children
+    fn base_node_mut(&mut self) -> &mut Node3d {
+        &mut self.node
     }
     fn clone_box(&self) -> Box<dyn Object3d> {
         Box::new(self.clone())
     }
-    fn local_transform_at(&self, time: f64) -> Matrix4 {
-        self.node.transform_at(time)
-    }
-    fn color_at(&self, time: f64) -> Color4 {
-        self.node.color_with_timeline(time)
-    }
-    fn opacity_at(&self, time: f64) -> f64 {
-        self.node.opacity_with_timeline(time)
-    }
-    fn rotation_at(&self, time: f64) -> Vec3 {
-        self.node.euler_rotation_at(time)
-    }
-    fn z_depth_at(&self, time: f64) -> f64 {
-        self.node.z_depth_with_timeline(time)
-    }
-    fn sorter_type(&self) -> SorterType {
-        self.node.sorter_type
-    }
-
-    fn sort_index(&self) -> f64 {
-        self.node.sort_index
-    }
-
-    fn draws_below_parent(&self) -> bool {
-        self.node.draw_below_parent
-    }
-
-    fn was_3d(&self) -> bool {
-        self.node.was_3d
-    }
-
-    fn children_inherit_layer(&self) -> bool {
-        self.node.children_inherit_layer
-    }
-
-    fn within_composition(&self) -> bool {
-        self.node.within_composition
-    }
-
-    fn is_scene(&self) -> bool {
-        self.node.is_scene
-    }
-
-    fn is_camera(&self) -> bool {
-        self.node.is_camera
-    }
-
-    fn has_3d(&self) -> bool {
-        self.node.has_3d
-    }
-
-    fn inherits_color(&self) -> bool {
-        self.node.inherits_color
-    }
-    fn inherits_opacity(&self) -> bool {
-        self.node.inherits_opacity
-    }
-    fn inherits_rotation(&self) -> bool {
-        self.node.inherits_rotation
-    }
-    fn inherits_z_depth(&self) -> bool {
-        self.node.inherits_z_depth
-    }
-    fn scene2d(&self) -> Option<&Node2d> {
-        self.node.scene2d.as_deref()
-    }
-
-    fn scene2d_mut(&mut self) -> Option<&mut Option<Box<Node2d>>> {
-        Some(&mut self.node.scene2d)
-    }
-
     fn leaves(&self, out: &mut Vec<LeafMeta>) {
         for flip_h in [false, true] {
             out.push(LeafMeta {
@@ -1442,92 +1083,15 @@ impl Default for Mesh3d {
 }
 
 impl Object3d for Mesh3d {
-    fn name(&self) -> &str {
-        &self.node.name
+    fn base_node(&self) -> &Node3d {
+        &self.node
     }
-    fn layer(&self) -> Option<OsbLayer> {
-        self.node.layer
-    }
-    fn children(&self) -> &[Box<dyn Object3d>] {
-        &self.node.children
-    }
-    fn children_mut(&mut self) -> &mut Vec<Box<dyn Object3d>> {
-        &mut self.node.children
+    fn base_node_mut(&mut self) -> &mut Node3d {
+        &mut self.node
     }
     fn clone_box(&self) -> Box<dyn Object3d> {
         Box::new(self.clone())
     }
-    fn local_transform_at(&self, time: f64) -> Matrix4 {
-        self.node.transform_at(time)
-    }
-    fn color_at(&self, time: f64) -> Color4 {
-        self.node.color_with_timeline(time)
-    }
-    fn opacity_at(&self, time: f64) -> f64 {
-        self.node.opacity_with_timeline(time)
-    }
-    fn rotation_at(&self, time: f64) -> Vec3 {
-        self.node.euler_rotation_at(time)
-    }
-    fn z_depth_at(&self, time: f64) -> f64 {
-        self.node.z_depth_with_timeline(time)
-    }
-    fn sorter_type(&self) -> SorterType {
-        self.node.sorter_type
-    }
-
-    fn sort_index(&self) -> f64 {
-        self.node.sort_index
-    }
-
-    fn draws_below_parent(&self) -> bool {
-        self.node.draw_below_parent
-    }
-
-    fn was_3d(&self) -> bool {
-        self.node.was_3d
-    }
-
-    fn children_inherit_layer(&self) -> bool {
-        self.node.children_inherit_layer
-    }
-
-    fn within_composition(&self) -> bool {
-        self.node.within_composition
-    }
-
-    fn is_scene(&self) -> bool {
-        self.node.is_scene
-    }
-
-    fn is_camera(&self) -> bool {
-        self.node.is_camera
-    }
-
-    fn has_3d(&self) -> bool {
-        self.node.has_3d
-    }
-
-    fn inherits_color(&self) -> bool {
-        self.node.inherits_color
-    }
-    fn inherits_opacity(&self) -> bool {
-        self.node.inherits_opacity
-    }
-    fn inherits_rotation(&self) -> bool {
-        self.node.inherits_rotation
-    }
-    fn inherits_z_depth(&self) -> bool {
-        self.node.inherits_z_depth
-    }
-    fn scene2d(&self) -> Option<&Node2d> {
-        self.node.scene2d.as_deref()
-    }
-
-    fn scene2d_mut(&mut self) -> Option<&mut Option<Box<Node2d>>> {
-        Some(&mut self.node.scene2d)
-    }
-
     fn leaves(&self, out: &mut Vec<LeafMeta>) {
         for face in &self.faces {
             let path = face

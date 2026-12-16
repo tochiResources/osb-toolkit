@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { CommandAPI } from '../../../api/CommandAPI';
+import { CommandAPI } from '../../../api/CommandAPI';
 import type { Easing } from '../../../models/Easing';
 import type { StoryboardCommand } from '../../../models/StoryboardCommand';
 import type { StoryboardCommandKind } from '../../../models/StoryboardCommandKind';
@@ -9,14 +9,14 @@ import { isCommandAlignCommandsOptions, isCommandApplyBezierOptions, isCommandAp
 /**
  * The stateless osbClient `Command` base client.
  */
-export class Command {
+export abstract class Command {
     /** The stateless native bridge configuration resolved by the `Command` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Command` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Command` API client bound to the stateless native bridge. */
-    protected static get api(): CommandAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Command` must be bound to a stateless native bridge.');
     }
 
@@ -89,7 +89,7 @@ export class Command {
         const options: CommandAlignCommandsOptions = isCommandAlignCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, beat: beat, offset: offset, subdivision: subdivision, valueStep: valueStep } as CommandAlignCommandsOptions);
-        return (await this.api.alignCommands(options)).value;
+        return (await new CommandAPI(this.configuration).alignCommands(options)).value;
     }
 
     /**
@@ -138,7 +138,7 @@ export class Command {
         const options: CommandApplyBezierOptions = isCommandApplyBezierOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, kind: kind, x1: x1, x2: x2, y1: y1, y2: y2, samples: samples } as CommandApplyBezierOptions);
-        return (await this.api.applyBezier(options)).value;
+        return (await new CommandAPI(this.configuration).applyBezier(options)).value;
     }
 
     /**
@@ -181,7 +181,7 @@ export class Command {
         const options: CommandApplyEasingOptions = isCommandApplyEasingOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, easing: easing, kind: kind, samples: samples } as CommandApplyEasingOptions);
-        return (await this.api.applyEasing(options)).value;
+        return (await new CommandAPI(this.configuration).applyEasing(options)).value;
     }
 
     /**
@@ -220,7 +220,7 @@ export class Command {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
-        return (await this.api.call(options)).value;
+        return (await new CommandAPI(this.configuration).call(options)).value;
     }
 
     /**
@@ -269,7 +269,7 @@ export class Command {
         const options: CommandDuplicateCommandsOptions = isCommandDuplicateCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, count: count, offset: offset } as CommandDuplicateCommandsOptions);
-        return (await this.api.duplicateCommands(options)).value;
+        return (await new CommandAPI(this.configuration).duplicateCommands(options)).value;
     }
 
     /**
@@ -329,7 +329,7 @@ export class Command {
         const options: CommandFilterCommandsOptions = isCommandFilterCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, end: end, kind: kind, start: start } as CommandFilterCommandsOptions);
-        return (await this.api.filterCommands(options)).value;
+        return (await new CommandAPI(this.configuration).filterCommands(options)).value;
     }
 
     /**
@@ -389,7 +389,7 @@ export class Command {
         const options: CommandFlattenCommandsOptions = isCommandFlattenCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, kind: kind, mode: mode, value: value } as CommandFlattenCommandsOptions);
-        return (await this.api.flattenCommands(options)).value;
+        return (await new CommandAPI(this.configuration).flattenCommands(options)).value;
     }
 
     /**
@@ -438,7 +438,7 @@ export class Command {
         const options: CommandMapCommandsOptions = isCommandMapCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, valueOffset: valueOffset, valueScale: valueScale } as CommandMapCommandsOptions);
-        return (await this.api.mapCommands(options)).value;
+        return (await new CommandAPI(this.configuration).mapCommands(options)).value;
     }
 
     /**
@@ -477,7 +477,7 @@ export class Command {
         const options: CommandMergeCommandsOptions = isCommandMergeCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, tolerance: tolerance } as CommandMergeCommandsOptions);
-        return (await this.api.mergeCommands(options)).value;
+        return (await new CommandAPI(this.configuration).mergeCommands(options)).value;
     }
 
     /**
@@ -526,7 +526,7 @@ export class Command {
         const options: CommandQuantizeCommandsOptions = isCommandQuantizeCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, timeStep: timeStep, valueStep: valueStep } as CommandQuantizeCommandsOptions);
-        return (await this.api.quantizeCommands(options)).value;
+        return (await new CommandAPI(this.configuration).quantizeCommands(options)).value;
     }
 
     /**
@@ -586,7 +586,7 @@ export class Command {
         const options: CommandRandomizeCommandsOptions = isCommandRandomizeCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, max: max, min: min, seed: seed } as CommandRandomizeCommandsOptions);
-        return (await this.api.randomizeCommands(options)).value;
+        return (await new CommandAPI(this.configuration).randomizeCommands(options)).value;
     }
 
     /**
@@ -646,7 +646,7 @@ export class Command {
         const options: CommandRemoveCommandsOptions = isCommandRemoveCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, end: end, kind: kind, start: start } as CommandRemoveCommandsOptions);
-        return (await this.api.removeCommands(options)).value;
+        return (await new CommandAPI(this.configuration).removeCommands(options)).value;
     }
 
     /**
@@ -678,7 +678,7 @@ export class Command {
         const options: CommandReverseCommandsOptions = isCommandReverseCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, end: end, start: start } as CommandReverseCommandsOptions);
-        return (await this.api.reverseCommands(options)).value;
+        return (await new CommandAPI(this.configuration).reverseCommands(options)).value;
     }
 
     /**
@@ -719,7 +719,7 @@ export class Command {
         const options: CommandScaleCommandsOptions = isCommandScaleCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, factor: factor, anchor: anchor } as CommandScaleCommandsOptions);
-        return (await this.api.scaleCommands(options)).value;
+        return (await new CommandAPI(this.configuration).scaleCommands(options)).value;
     }
 
     /**
@@ -779,7 +779,7 @@ export class Command {
         const options: CommandSelectCommandsOptions = isCommandSelectCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, end: end, kind: kind, start: start } as CommandSelectCommandsOptions);
-        return (await this.api.selectCommands(options)).value;
+        return (await new CommandAPI(this.configuration).selectCommands(options)).value;
     }
 
     /**
@@ -810,7 +810,7 @@ export class Command {
         const options: CommandSetEasingOptions = isCommandSetEasingOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, easing: easing } as CommandSetEasingOptions);
-        return (await this.api.setEasing(options)).value;
+        return (await new CommandAPI(this.configuration).setEasing(options)).value;
     }
 
     /**
@@ -841,7 +841,7 @@ export class Command {
         const options: CommandShiftCommandsOptions = isCommandShiftCommandsOptions(optionsOrCommands)
             ? optionsOrCommands
             : ({ commands: optionsOrCommands, delta: delta } as CommandShiftCommandsOptions);
-        return (await this.api.shiftCommands(options)).value;
+        return (await new CommandAPI(this.configuration).shiftCommands(options)).value;
     }
 
     /**
@@ -872,6 +872,6 @@ export class Command {
         const options: CommandSplitCommandsOptions = isCommandSplitCommandsOptions(optionsOrAt)
             ? optionsOrAt
             : ({ at: optionsOrAt, commands: commands } as CommandSplitCommandsOptions);
-        return (await this.api.splitCommands(options)).value;
+        return (await new CommandAPI(this.configuration).splitCommands(options)).value;
     }
 }

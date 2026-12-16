@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { OptimizeAPI } from '../../../api/OptimizeAPI';
+import { OptimizeAPI } from '../../../api/OptimizeAPI';
 import type { ExportSettings } from '../../../models/ExportSettings';
 import type { OptimizeOptions } from '../../../models/OptimizeOptions';
 import type { OptimizeOsuResult } from '../../../models/OptimizeOsuResult';
@@ -11,14 +11,14 @@ import { isExportOsbOptions, isExportStoryboardOptions, isOptimizeOsuOptions, is
 /**
  * The stateless osbClient `Optimize` base client.
  */
-export class Optimize {
+export abstract class Optimize {
     /** The stateless native bridge configuration resolved by the `Optimize` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Optimize` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Optimize` API client bound to the stateless native bridge. */
-    protected static get api(): OptimizeAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Optimize` must be bound to a stateless native bridge.');
     }
 
@@ -58,7 +58,7 @@ export class Optimize {
         const options: ExportOsbOptions = isExportOsbOptions(optionsOrText)
             ? optionsOrText
             : ({ text: optionsOrText, exportSettings: exportSettings } as ExportOsbOptions);
-        return (await this.api.exportOsb(options)).value;
+        return (await new OptimizeAPI(this.configuration).exportOsb(options)).value;
     }
 
     /**
@@ -97,7 +97,7 @@ export class Optimize {
         const options: ExportStoryboardOptions = isExportStoryboardOptions(optionsOrStoryboard)
             ? optionsOrStoryboard
             : ({ storyboard: optionsOrStoryboard, exportSettings: exportSettings } as ExportStoryboardOptions);
-        return (await this.api.exportStoryboard(options)).value;
+        return (await new OptimizeAPI(this.configuration).exportStoryboard(options)).value;
     }
 
     /**
@@ -138,7 +138,7 @@ export class Optimize {
         const options: OptimizeRequestOptions = isOptimizeRequestOptions(optionsOrOptions)
             ? optionsOrOptions
             : ({ options: optionsOrOptions, text: text, exportSettings: exportSettings } as OptimizeRequestOptions);
-        return this.api.optimizeOsb(options);
+        return new OptimizeAPI(this.configuration).optimizeOsb(options);
     }
 
     /**
@@ -168,7 +168,7 @@ export class Optimize {
         const options: OptimizeOsuOptions = isOptimizeOsuOptions(optionsOrText)
             ? optionsOrText
             : ({ text: optionsOrText } as OptimizeOsuOptions);
-        return this.api.optimizeOsu(options);
+        return new OptimizeAPI(this.configuration).optimizeOsu(options);
     }
 
     /**
@@ -209,6 +209,6 @@ export class Optimize {
         const options: OptimizeStoryboardOptions = isOptimizeStoryboardOptions(optionsOrOptions)
             ? optionsOrOptions
             : ({ options: optionsOrOptions, storyboard: storyboard, exportSettings: exportSettings } as OptimizeStoryboardOptions);
-        return this.api.optimizeStoryboard(options);
+        return new OptimizeAPI(this.configuration).optimizeStoryboard(options);
     }
 }

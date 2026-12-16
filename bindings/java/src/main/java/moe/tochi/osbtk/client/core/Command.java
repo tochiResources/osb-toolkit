@@ -19,13 +19,4 @@ public abstract class Command extends moe.tochi.osbtk.client.base.core.Command {
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Command` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static CommandAPI api() {
-        return new CommandAPI(configuration());
-    }
 }

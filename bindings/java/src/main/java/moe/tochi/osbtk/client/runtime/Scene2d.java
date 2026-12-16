@@ -19,13 +19,4 @@ public abstract class Scene2d extends moe.tochi.osbtk.client.base.runtime.Scene2
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Scene2d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Scene2dAPI api() {
-        return new Scene2dAPI(configuration());
-    }
 }

@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { TextAPI } from '../../../api/TextAPI';
+import { TextAPI } from '../../../api/TextAPI';
 import type { GlyphAtlas } from '../../../models/GlyphAtlas';
 import type { Node3d } from '../../../models/Node3d';
 import type { TextLayoutResult } from '../../../models/TextLayoutResult';
@@ -10,14 +10,14 @@ import { isTextLayoutOptions } from '../../options';
 /**
  * The stateless osbClient `Text` base client.
  */
-export class Text {
+export abstract class Text {
     /** The stateless native bridge configuration resolved by the `Text` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Text` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Text` API client bound to the stateless native bridge. */
-    protected static get api(): TextAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Text` must be bound to a stateless native bridge.');
     }
 
@@ -59,7 +59,7 @@ export class Text {
         const options: TextLayoutOptions = isTextLayoutOptions(optionsOrAtlas)
             ? optionsOrAtlas
             : ({ atlas: optionsOrAtlas, text: text, layoutOptions: layoutOptions } as TextLayoutOptions);
-        return this.api.layout(options);
+        return new TextAPI(this.configuration).layout(options);
     }
 
     /**
@@ -100,6 +100,6 @@ export class Text {
         const options: TextLayoutOptions = isTextLayoutOptions(optionsOrAtlas)
             ? optionsOrAtlas
             : ({ atlas: optionsOrAtlas, text: text, layoutOptions: layoutOptions } as TextLayoutOptions);
-        return this.api.plane(options);
+        return new TextAPI(this.configuration).plane(options);
     }
 }

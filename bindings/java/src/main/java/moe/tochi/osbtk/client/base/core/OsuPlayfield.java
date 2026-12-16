@@ -11,9 +11,9 @@ import moe.tochi.osbtk.model.Vector2;
 import java.util.List;
 
 /**
- * The stateless OsbClient `OsuPlayfield` base client.
+ * The abstract stateless OsbClient `OsuPlayfield` base client.
  */
-public class OsuPlayfield {
+public abstract class OsuPlayfield {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -21,15 +21,6 @@ public class OsuPlayfield {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `OsuPlayfield` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static OsuPlayfieldAPI api() {
-        return new OsuPlayfieldAPI(configuration());
     }
 
     /**
@@ -193,7 +184,7 @@ public class OsuPlayfield {
      * @return The storyboard centre (320, 240)
      */
     public static moe.tochi.osbtk.model.Vector2 getCentre() throws ApiException {
-        return api().getCentre();
+        return new OsuPlayfieldAPI(configuration()).getCentre();
     }
 
     /**
@@ -202,7 +193,7 @@ public class OsuPlayfield {
      * @return The base hit-object stacking offset (6.4)
      */
     public static double getHitobjectStackingOffset() throws ApiException {
-        return api().getHitobjectStackingOffset().getValue();
+        return new OsuPlayfieldAPI(configuration()).getHitobjectStackingOffset().getValue();
     }
 
     /**
@@ -211,7 +202,7 @@ public class OsuPlayfield {
      * @return The base hit-object radius (64)
      */
     public static double getObjectRadius() throws ApiException {
-        return api().getObjectRadius().getValue();
+        return new OsuPlayfieldAPI(configuration()).getObjectRadius().getValue();
     }
 
     /**
@@ -220,7 +211,7 @@ public class OsuPlayfield {
      * @return The osu! playfield centre in playfield coordinates (256, 192)
      */
     public static moe.tochi.osbtk.model.Vector2 getPlayfieldCentre() throws ApiException {
-        return api().getPlayfieldCentre();
+        return new OsuPlayfieldAPI(configuration()).getPlayfieldCentre();
     }
 
     /**
@@ -229,7 +220,7 @@ public class OsuPlayfield {
      * @return The osu! playfield size (512x384)
      */
     public static moe.tochi.osbtk.model.Vector2 getSize() throws ApiException {
-        return api().getSize();
+        return new OsuPlayfieldAPI(configuration()).getSize();
     }
 
     /**
@@ -238,7 +229,7 @@ public class OsuPlayfield {
      * @return The compact storyboard bounds
      */
     public static moe.tochi.osbtk.model.Box2 getStoryboardBounds() throws ApiException {
-        return api().getStoryboardBounds();
+        return new OsuPlayfieldAPI(configuration()).getStoryboardBounds();
     }
 
     /**
@@ -247,7 +238,7 @@ public class OsuPlayfield {
      * @return The playfield-to-storyboard offset (64, 56)
      */
     public static moe.tochi.osbtk.model.Vector2 getStoryboardOffset() throws ApiException {
-        return api().getStoryboardOffset();
+        return new OsuPlayfieldAPI(configuration()).getStoryboardOffset();
     }
 
     /**
@@ -256,7 +247,7 @@ public class OsuPlayfield {
      * @return The compact storyboard size (640x480)
      */
     public static moe.tochi.osbtk.model.Vector2 getStoryboardSize() throws ApiException {
-        return api().getStoryboardSize();
+        return new OsuPlayfieldAPI(configuration()).getStoryboardSize();
     }
 
     /**
@@ -265,7 +256,7 @@ public class OsuPlayfield {
      * @return The widescreen storyboard bounds
      */
     public static moe.tochi.osbtk.model.Box2 getStoryboardWidescreenBounds() throws ApiException {
-        return api().getStoryboardWidescreenBounds();
+        return new OsuPlayfieldAPI(configuration()).getStoryboardWidescreenBounds();
     }
 
     /**
@@ -274,6 +265,6 @@ public class OsuPlayfield {
      * @return The widescreen storyboard size (854x480)
      */
     public static moe.tochi.osbtk.model.Vector2 getStoryboardWidescreenSize() throws ApiException {
-        return api().getStoryboardWidescreenSize();
+        return new OsuPlayfieldAPI(configuration()).getStoryboardWidescreenSize();
     }
 }

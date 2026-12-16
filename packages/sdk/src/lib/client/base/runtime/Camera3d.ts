@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { Camera3dAPI } from '../../../api/Camera3dAPI';
+import { Camera3dAPI } from '../../../api/Camera3dAPI';
 import type { Camera3d as Camera3dModel } from '../../../models/Camera3d';
 import type { Camera3dKind } from '../../../models/Camera3dKind';
 import type { Camera3dState } from '../../../models/Camera3dState';
@@ -12,14 +12,14 @@ import { isCamera3dCreateOptions, isCamera3dLinearizeZOptions, isCamera3dOpacity
 /**
  * The stateless osbClient `Camera3d` base client.
  */
-export class Camera3d {
+export abstract class Camera3d {
     /** The stateless native bridge configuration resolved by the `Camera3d` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Camera3d` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Camera3d` API client bound to the stateless native bridge. */
-    protected static get api(): Camera3dAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Camera3d` must be bound to a stateless native bridge.');
     }
 
@@ -56,7 +56,7 @@ export class Camera3d {
         const options: Camera3dCreateOptions = isCamera3dCreateOptions(optionsOrKind)
             ? optionsOrKind
             : ({ kind: optionsOrKind } as Camera3dCreateOptions);
-        return this.api.create(options);
+        return new Camera3dAPI(this.configuration).create(options);
     }
 
     /**
@@ -87,7 +87,7 @@ export class Camera3d {
         const options: Camera3dLinearizeZOptions = isCamera3dLinearizeZOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, z: z } as Camera3dLinearizeZOptions);
-        return (await this.api.linearizeZ(options)).value;
+        return (await new Camera3dAPI(this.configuration).linearizeZ(options)).value;
     }
 
     /**
@@ -118,7 +118,7 @@ export class Camera3d {
         const options: Camera3dOpacityAtOptions = isCamera3dOpacityAtOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, distance: distance } as Camera3dOpacityAtOptions);
-        return (await this.api.opacityAt(options)).value;
+        return (await new Camera3dAPI(this.configuration).opacityAt(options)).value;
     }
 
     /**
@@ -149,7 +149,7 @@ export class Camera3d {
         const options: Camera3dStateOptions = isCamera3dStateOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, time: time } as Camera3dStateOptions);
-        return this.api.stateAt(options);
+        return new Camera3dAPI(this.configuration).stateAt(options);
     }
 
     /**
@@ -181,6 +181,6 @@ export class Camera3d {
         const options: Camera3dToScreenSpaceOptions = isCamera3dToScreenSpaceOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, point: point, transform: transform } as Camera3dToScreenSpaceOptions);
-        return this.api.toScreenSpace(options);
+        return new Camera3dAPI(this.configuration).toScreenSpace(options);
     }
 }

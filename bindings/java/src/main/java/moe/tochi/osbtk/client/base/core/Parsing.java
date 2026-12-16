@@ -26,9 +26,9 @@ import moe.tochi.osbtk.client.TextRequestOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Parsing` base client.
+ * The abstract stateless OsbClient `Parsing` base client.
  */
-public class Parsing {
+public abstract class Parsing {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -36,15 +36,6 @@ public class Parsing {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Parsing` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static ParsingAPI api() {
-        return new ParsingAPI(configuration());
     }
 
     /**
@@ -66,7 +57,7 @@ public class Parsing {
      * @return The serialized .osu text
      */
     public static moe.tochi.osbtk.model.ExportOsuResult exportOsu(ExportOsuOptions options) throws ApiException {
-        return api().exportOsu(new ExportOsuRequest()
+        return new ParsingAPI(configuration()).exportOsu(new ExportOsuRequest()
             .beatmap(options.beatmap));
     }
 
@@ -90,7 +81,7 @@ public class Parsing {
      * @return The written archive manifest
      */
     public static moe.tochi.osbtk.model.OszManifest exportOsz(OszExportOptions options) throws ApiException {
-        return api().exportOsz(new OszExportRequest()
+        return new ParsingAPI(configuration()).exportOsz(new OszExportRequest()
             .files(options.files)
             .output(options.output));
     }
@@ -115,7 +106,7 @@ public class Parsing {
      * @return The extracted archive manifest
      */
     public static moe.tochi.osbtk.model.OszManifest importOsz(OszImportOptions options) throws ApiException {
-        return api().importOsz(new OszImportRequest()
+        return new ParsingAPI(configuration()).importOsz(new OszImportRequest()
             .outputDir(options.outputDir)
             .path(options.path));
     }
@@ -139,7 +130,7 @@ public class Parsing {
      * @return The storyboard summary
      */
     public static moe.tochi.osbtk.model.ParseOsbResult parseOsb(TextRequestOptions options) throws ApiException {
-        return api().parseOsb(new TextRequest()
+        return new ParsingAPI(configuration()).parseOsb(new TextRequest()
             .text(options.text));
     }
 
@@ -162,7 +153,7 @@ public class Parsing {
      * @return The parsed beatmap
      */
     public static moe.tochi.osbtk.model.Beatmap parseOsu(TextRequestOptions options) throws ApiException {
-        return api().parseOsu(new TextRequest()
+        return new ParsingAPI(configuration()).parseOsu(new TextRequest()
             .text(options.text));
     }
 
@@ -185,7 +176,7 @@ public class Parsing {
      * @return The parsed beatmap
      */
     public static moe.tochi.osbtk.model.Beatmap parseOsuFile(PathOptions options) throws ApiException {
-        return api().parseOsuFile(new PathRequest()
+        return new ParsingAPI(configuration()).parseOsuFile(new PathRequest()
             .path(options.path));
     }
 
@@ -209,7 +200,7 @@ public class Parsing {
      * @return The simplified polyline
      */
     public static moe.tochi.osbtk.model.PointListResult simplify(SimplifyOptions options) throws ApiException {
-        return api().simplify(new SimplifyRequest()
+        return new ParsingAPI(configuration()).simplify(new SimplifyRequest()
             .points(options.points)
             .tolerance(options.tolerance));
     }

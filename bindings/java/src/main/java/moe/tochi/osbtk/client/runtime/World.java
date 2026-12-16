@@ -19,13 +19,4 @@ public abstract class World extends moe.tochi.osbtk.client.base.runtime.World {
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `World` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static WorldAPI api() {
-        return new WorldAPI(configuration());
-    }
 }

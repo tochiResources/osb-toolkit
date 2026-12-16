@@ -13,9 +13,9 @@ import moe.tochi.osbtk.client.Line3dExCreateOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Line3d` base client.
+ * The abstract stateless OsbClient `Line3d` base client.
  */
-public class Line3d {
+public abstract class Line3d extends Sprite3d {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -23,15 +23,6 @@ public class Line3d {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Line3d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Line3dAPI api() {
-        return new Line3dAPI(configuration());
     }
 
     /**
@@ -92,7 +83,7 @@ public class Line3d {
      * @return A new 3D line node
      */
     public static moe.tochi.osbtk.model.Node3d create(Line3dCreateOptions options) throws ApiException {
-        return api().create(new Line3dCreateRequest()
+        return new Line3dAPI(configuration()).create(new Line3dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
             .origin(options.origin)
@@ -305,7 +296,7 @@ public class Line3d {
      * @return A new extended 3D line node
      */
     public static moe.tochi.osbtk.model.Node3d createEx(Line3dExCreateOptions options) throws ApiException {
-        return api().createEx(new Line3dExCreateRequest()
+        return new Line3dAPI(configuration()).createEx(new Line3dExCreateRequest()
             .bitmapSize(options.bitmapSize)
             .capOverlap(options.capOverlap)
             .capSprite(options.capSprite)

@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { ColorAPI } from '../../../api/ColorAPI';
+import { ColorAPI } from '../../../api/ColorAPI';
 import type { Channel2d } from '../../../models/Channel2d';
 import type { Color4 } from '../../../models/Color4';
 import type { ColorStop } from '../../../models/ColorStop';
@@ -9,14 +9,14 @@ import { isColorAdjustHueOptions, isColorApplyChannelOptions, isColorApplyOption
 /**
  * The stateless osbClient `Color` base client.
  */
-export class Color {
+export abstract class Color {
     /** The stateless native bridge configuration resolved by the `Color` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Color` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Color` API client bound to the stateless native bridge. */
-    protected static get api(): ColorAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Color` must be bound to a stateless native bridge.');
     }
 
@@ -48,7 +48,7 @@ export class Color {
         const options: ColorAdjustHueOptions = isColorAdjustHueOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, degrees: degrees } as ColorAdjustHueOptions);
-        return (await this.api.adjustHue(options)).value;
+        return (await new ColorAPI(this.configuration).adjustHue(options)).value;
     }
 
     /**
@@ -187,7 +187,7 @@ export class Color {
         const options: ColorApplyOptions = isColorApplyOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, op: op, alpha: alpha, amount: amount, component: component, degrees: degrees, other: other, space: space, value: value, weight: weight } as ColorApplyOptions);
-        return (await this.api.apply(options)).value;
+        return (await new ColorAPI(this.configuration).apply(options)).value;
     }
 
     /**
@@ -326,7 +326,7 @@ export class Color {
         const options: ColorApplyChannelOptions = isColorApplyChannelOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, op: op, alpha: alpha, amount: amount, component: component, degrees: degrees, other: other, space: space, value: value, weight: weight } as ColorApplyChannelOptions);
-        return (await this.api.applyChannel(options)).value;
+        return (await new ColorAPI(this.configuration).applyChannel(options)).value;
     }
 
     /**
@@ -365,7 +365,7 @@ export class Color {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
-        return (await this.api.call(options)).value;
+        return (await new ColorAPI(this.configuration).call(options)).value;
     }
 
     /**
@@ -395,7 +395,7 @@ export class Color {
         const options: ColorComplementOptions = isColorComplementOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor } as ColorComplementOptions);
-        return (await this.api.complement(options)).value;
+        return (await new ColorAPI(this.configuration).complement(options)).value;
     }
 
     /**
@@ -426,7 +426,7 @@ export class Color {
         const options: ColorDarkenOptions = isColorDarkenOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorDarkenOptions);
-        return (await this.api.darken(options)).value;
+        return (await new ColorAPI(this.configuration).darken(options)).value;
     }
 
     /**
@@ -457,7 +457,7 @@ export class Color {
         const options: ColorDesaturateOptions = isColorDesaturateOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorDesaturateOptions);
-        return (await this.api.desaturate(options)).value;
+        return (await new ColorAPI(this.configuration).desaturate(options)).value;
     }
 
     /**
@@ -488,7 +488,7 @@ export class Color {
         const options: ColorFadeOptions = isColorFadeOptions(optionsOrAlpha)
             ? optionsOrAlpha
             : ({ alpha: optionsOrAlpha, color: color } as ColorFadeOptions);
-        return (await this.api.fade(options)).value;
+        return (await new ColorAPI(this.configuration).fade(options)).value;
     }
 
     /**
@@ -519,7 +519,7 @@ export class Color {
         const options: ColorFadeInOptions = isColorFadeInOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorFadeInOptions);
-        return (await this.api.fadeIn(options)).value;
+        return (await new ColorAPI(this.configuration).fadeIn(options)).value;
     }
 
     /**
@@ -550,7 +550,7 @@ export class Color {
         const options: ColorFadeOutOptions = isColorFadeOutOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorFadeOutOptions);
-        return (await this.api.fadeOut(options)).value;
+        return (await new ColorAPI(this.configuration).fadeOut(options)).value;
     }
 
     /**
@@ -589,7 +589,7 @@ export class Color {
         const options: ColorFromSpaceOptions = isColorFromSpaceOptions(optionsOrValue)
             ? optionsOrValue
             : ({ value: optionsOrValue, space: space } as ColorFromSpaceOptions);
-        return (await this.api.fromSpace(options)).value;
+        return (await new ColorAPI(this.configuration).fromSpace(options)).value;
     }
 
     /**
@@ -641,7 +641,7 @@ export class Color {
         const options: ColorGradientOptions = isColorGradientOptions(optionsOrStops)
             ? optionsOrStops
             : ({ stops: optionsOrStops, t: t, repeat: repeat, space: space } as ColorGradientOptions);
-        return (await this.api.gradient(options)).value;
+        return (await new ColorAPI(this.configuration).gradient(options)).value;
     }
 
     /**
@@ -726,7 +726,7 @@ export class Color {
         const options: ColorGradientChannelOptions = isColorGradientChannelOptions(optionsOrStops)
             ? optionsOrStops
             : ({ stops: optionsOrStops, count: count, end: end, repeat: repeat, space: space, start: start } as ColorGradientChannelOptions);
-        return (await this.api.gradientChannel(options)).value;
+        return (await new ColorAPI(this.configuration).gradientChannel(options)).value;
     }
 
     /**
@@ -756,7 +756,7 @@ export class Color {
         const options: ColorGrayscaleOptions = isColorGrayscaleOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor } as ColorGrayscaleOptions);
-        return (await this.api.grayscale(options)).value;
+        return (await new ColorAPI(this.configuration).grayscale(options)).value;
     }
 
     /**
@@ -786,7 +786,7 @@ export class Color {
         const options: ColorInvertOptions = isColorInvertOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor } as ColorInvertOptions);
-        return (await this.api.invert(options)).value;
+        return (await new ColorAPI(this.configuration).invert(options)).value;
     }
 
     /**
@@ -817,7 +817,7 @@ export class Color {
         const options: ColorLightenOptions = isColorLightenOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorLightenOptions);
-        return (await this.api.lighten(options)).value;
+        return (await new ColorAPI(this.configuration).lighten(options)).value;
     }
 
     /**
@@ -869,7 +869,7 @@ export class Color {
         const options: ColorMixOptions = isColorMixOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, other: other, space: space, weight: weight } as ColorMixOptions);
-        return (await this.api.mix(options)).value;
+        return (await new ColorAPI(this.configuration).mix(options)).value;
     }
 
     /**
@@ -910,7 +910,7 @@ export class Color {
         const options: ColorOffsetOptions = isColorOffsetOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, delta: delta, space: space } as ColorOffsetOptions);
-        return (await this.api.offset(options)).value;
+        return (await new ColorAPI(this.configuration).offset(options)).value;
     }
 
     /**
@@ -951,7 +951,7 @@ export class Color {
         const options: ColorOffsetChannelOptions = isColorOffsetChannelOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, delta: delta, space: space } as ColorOffsetChannelOptions);
-        return (await this.api.offsetChannel(options)).value;
+        return (await new ColorAPI(this.configuration).offsetChannel(options)).value;
     }
 
     /**
@@ -982,7 +982,7 @@ export class Color {
         const options: ColorOpacifyOptions = isColorOpacifyOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorOpacifyOptions);
-        return (await this.api.opacify(options)).value;
+        return (await new ColorAPI(this.configuration).opacify(options)).value;
     }
 
     /**
@@ -1054,7 +1054,7 @@ export class Color {
         const options: ColorRandomizeOptions = isColorRandomizeOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, max: max, min: min, seed: seed, space: space } as ColorRandomizeOptions);
-        return (await this.api.randomize(options)).value;
+        return (await new ColorAPI(this.configuration).randomize(options)).value;
     }
 
     /**
@@ -1126,7 +1126,7 @@ export class Color {
         const options: ColorRandomizeChannelOptions = isColorRandomizeChannelOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, max: max, min: min, seed: seed, space: space } as ColorRandomizeChannelOptions);
-        return (await this.api.randomizeChannel(options)).value;
+        return (await new ColorAPI(this.configuration).randomizeChannel(options)).value;
     }
 
     /**
@@ -1157,7 +1157,7 @@ export class Color {
         const options: ColorRotateHueOptions = isColorRotateHueOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, degrees: degrees } as ColorRotateHueOptions);
-        return (await this.api.rotateHue(options)).value;
+        return (await new ColorAPI(this.configuration).rotateHue(options)).value;
     }
 
     /**
@@ -1188,7 +1188,7 @@ export class Color {
         const options: ColorSaturateOptions = isColorSaturateOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorSaturateOptions);
-        return (await this.api.saturate(options)).value;
+        return (await new ColorAPI(this.configuration).saturate(options)).value;
     }
 
     /**
@@ -1229,7 +1229,7 @@ export class Color {
         const options: ColorScaleOptions = isColorScaleOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, factor: factor, space: space } as ColorScaleOptions);
-        return (await this.api.scale(options)).value;
+        return (await new ColorAPI(this.configuration).scale(options)).value;
     }
 
     /**
@@ -1270,7 +1270,7 @@ export class Color {
         const options: ColorScaleChannelOptions = isColorScaleChannelOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, factor: factor, space: space } as ColorScaleChannelOptions);
-        return (await this.api.scaleChannel(options)).value;
+        return (await new ColorAPI(this.configuration).scaleChannel(options)).value;
     }
 
     /**
@@ -1313,7 +1313,7 @@ export class Color {
         const options: ColorSetComponentOptions = isColorSetComponentOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, component: component, value: value, space: space } as ColorSetComponentOptions);
-        return (await this.api.setComponent(options)).value;
+        return (await new ColorAPI(this.configuration).setComponent(options)).value;
     }
 
     /**
@@ -1362,7 +1362,7 @@ export class Color {
         const options: ColorShadeOptions = isColorShadeOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, space: space, weight: weight } as ColorShadeOptions);
-        return (await this.api.shade(options)).value;
+        return (await new ColorAPI(this.configuration).shade(options)).value;
     }
 
     /**
@@ -1411,7 +1411,7 @@ export class Color {
         const options: ColorTintOptions = isColorTintOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, space: space, weight: weight } as ColorTintOptions);
-        return (await this.api.tint(options)).value;
+        return (await new ColorAPI(this.configuration).tint(options)).value;
     }
 
     /**
@@ -1450,7 +1450,7 @@ export class Color {
         const options: ColorToSpaceOptions = isColorToSpaceOptions(optionsOrColor)
             ? optionsOrColor
             : ({ color: optionsOrColor, space: space } as ColorToSpaceOptions);
-        return (await this.api.toSpace(options)).value;
+        return (await new ColorAPI(this.configuration).toSpace(options)).value;
     }
 
     /**
@@ -1481,7 +1481,7 @@ export class Color {
         const options: ColorTransparentizeOptions = isColorTransparentizeOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, color: color } as ColorTransparentizeOptions);
-        return (await this.api.transparentize(options)).value;
+        return (await new ColorAPI(this.configuration).transparentize(options)).value;
     }
 
     /**
@@ -1512,6 +1512,6 @@ export class Color {
         const options: ColorWithAlphaOptions = isColorWithAlphaOptions(optionsOrAlpha)
             ? optionsOrAlpha
             : ({ alpha: optionsOrAlpha, color: color } as ColorWithAlphaOptions);
-        return (await this.api.withAlpha(options)).value;
+        return (await new ColorAPI(this.configuration).withAlpha(options)).value;
     }
 }

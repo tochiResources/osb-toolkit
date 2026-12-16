@@ -39,9 +39,9 @@ import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Easing` base client.
+ * The abstract stateless OsbClient `Easing` base client.
  */
-public class Easing {
+public abstract class Easing {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -49,15 +49,6 @@ public class Easing {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Easing` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static EasingAPI api() {
-        return new EasingAPI(configuration());
     }
 
     /**
@@ -99,7 +90,7 @@ public class Easing {
      * @return The amplified cubic-bezier easing value at `t`
      */
     public static double amplifyBezier(EasingAmplifyBezierOptions options) throws ApiException {
-        return api().amplifyBezier(new EasingAmplifyBezierRequest()
+        return new EasingAPI(configuration()).amplifyBezier(new EasingAmplifyBezierRequest()
             .amount(options.amount)
             .t(options.t)
             .x1(options.x1)
@@ -129,7 +120,7 @@ public class Easing {
      * @return The amplified easing value
      */
     public static double amplifyEasing(EasingAmplifyEasingOptions options) throws ApiException {
-        return api().amplifyEasing(new EasingAmplifyEasingRequest()
+        return new EasingAPI(configuration()).amplifyEasing(new EasingAmplifyEasingRequest()
             .amount(options.amount)
             .easing(options.easing)
             .t(options.t)).getValue();
@@ -158,7 +149,7 @@ public class Easing {
      * @return The cubic-bezier easing value at `t`
      */
     public static double bezierValue(EasingBezierValueOptions options) throws ApiException {
-        return api().bezierValue(new EasingBezierValueRequest()
+        return new EasingAPI(configuration()).bezierValue(new EasingBezierValueRequest()
             .t(options.t)
             .x1(options.x1)
             .x2(options.x2)
@@ -201,7 +192,7 @@ public class Easing {
      * @return The blended easing value
      */
     public static double blendEasing(EasingBlendEasingOptions options) throws ApiException {
-        return api().blendEasing(new EasingBlendEasingRequest()
+        return new EasingAPI(configuration()).blendEasing(new EasingBlendEasingRequest()
             .a(options.a)
             .amount(options.amount)
             .b(options.b)
@@ -239,7 +230,7 @@ public class Easing {
      * @return The scalar easing value or sample list returned by the invoked easing helper
      */
     public static Object call(HelperOptions options) throws ApiException {
-        return api().call(new HelperRequest()
+        return new EasingAPI(configuration()).call(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
     }
@@ -265,7 +256,7 @@ public class Easing {
      * @return The composed easing value
      */
     public static double composeEasing(EasingComposeEasingOptions options) throws ApiException {
-        return api().composeEasing(new EasingComposeEasingRequest()
+        return new EasingAPI(configuration()).composeEasing(new EasingComposeEasingRequest()
             .inner(options.inner)
             .outer(options.outer)
             .t(options.t)).getValue();
@@ -291,7 +282,7 @@ public class Easing {
      * @return The mirrored easing value
      */
     public static double mirrorEasing(EasingMirrorEasingOptions options) throws ApiException {
-        return api().mirrorEasing(new EasingMirrorEasingRequest()
+        return new EasingAPI(configuration()).mirrorEasing(new EasingMirrorEasingRequest()
             .easing(options.easing)
             .t(options.t)).getValue();
     }
@@ -316,7 +307,7 @@ public class Easing {
      * @return The ping-ponged easing value
      */
     public static double pingPongEasing(EasingPingPongEasingOptions options) throws ApiException {
-        return api().pingPongEasing(new EasingPingPongEasingRequest()
+        return new EasingAPI(configuration()).pingPongEasing(new EasingPingPongEasingRequest()
             .easing(options.easing)
             .t(options.t)).getValue();
     }
@@ -341,7 +332,7 @@ public class Easing {
      * @return The remapped easing value
      */
     public static double remapEasing(EasingRemapEasingOptions options) throws ApiException {
-        return api().remapEasing(new EasingRemapEasingRequest()
+        return new EasingAPI(configuration()).remapEasing(new EasingRemapEasingRequest()
             .segments(options.segments)
             .t(options.t)).getValue();
     }
@@ -379,7 +370,7 @@ public class Easing {
      * @return The repeated easing value
      */
     public static double repeatEasing(EasingRepeatEasingOptions options) throws ApiException {
-        return api().repeatEasing(new EasingRepeatEasingRequest()
+        return new EasingAPI(configuration()).repeatEasing(new EasingRepeatEasingRequest()
             .count(options.count)
             .easing(options.easing)
             .t(options.t)).getValue();
@@ -405,7 +396,7 @@ public class Easing {
      * @return The time-reversed easing value
      */
     public static double reverseEasing(EasingReverseEasingOptions options) throws ApiException {
-        return api().reverseEasing(new EasingReverseEasingRequest()
+        return new EasingAPI(configuration()).reverseEasing(new EasingReverseEasingRequest()
             .easing(options.easing)
             .t(options.t)).getValue();
     }
@@ -447,7 +438,7 @@ public class Easing {
      * @return The evenly spaced cubic-bezier samples
      */
     public static List<Double> sampleBezier(EasingSampleBezierOptions options) throws ApiException {
-        return api().sampleBezier(new EasingSampleBezierRequest()
+        return new EasingAPI(configuration()).sampleBezier(new EasingSampleBezierRequest()
             .count(options.count)
             .x1(options.x1)
             .x2(options.x2)
@@ -486,7 +477,7 @@ public class Easing {
      * @return The evenly spaced easing samples
      */
     public static List<Double> sampleEasing(EasingSampleEasingOptions options) throws ApiException {
-        return api().sampleEasing(new EasingSampleEasingRequest()
+        return new EasingAPI(configuration()).sampleEasing(new EasingSampleEasingRequest()
             .count(options.count)
             .easing(options.easing)).getValue();
     }
@@ -511,7 +502,7 @@ public class Easing {
      * @return The stagger offset in milliseconds
      */
     public static double staggerEasing(EasingStaggerEasingOptions options) throws ApiException {
-        return api().staggerEasing(new EasingStaggerEasingRequest()
+        return new EasingAPI(configuration()).staggerEasing(new EasingStaggerEasingRequest()
             .index(options.index)
             .step(options.step)).getValue();
     }
@@ -538,7 +529,7 @@ public class Easing {
      * @return The eased value over the remapped subrange
      */
     public static double stretchEasing(EasingStretchEasingOptions options) throws ApiException {
-        return api().stretchEasing(new EasingStretchEasingRequest()
+        return new EasingAPI(configuration()).stretchEasing(new EasingStretchEasingRequest()
             .easing(options.easing)
             .from(options.from)
             .t(options.t)

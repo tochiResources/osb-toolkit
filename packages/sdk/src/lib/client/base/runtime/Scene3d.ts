@@ -1,6 +1,6 @@
 import type { Configuration } from '../../../runtime';
 import type { Layer } from '../../runtime/Layer';
-import type { Scene3dAPI } from '../../../api/Scene3dAPI';
+import { Scene3dAPI } from '../../../api/Scene3dAPI';
 import type { BakedStoryboard } from '../../../models/BakedStoryboard';
 import type { Node3d } from '../../../models/Node3d';
 import type { Node3dChild } from '../../../models/Node3dChild';
@@ -14,14 +14,14 @@ import { isLine3dCreateOptions, isMesh3dCreateOptions, isNode3dCreateOptions, is
 /**
  * The stateless osbClient `Scene3d` base client.
  */
-export class Scene3d {
+export abstract class Scene3d {
     /** The stateless native bridge configuration resolved by the `Scene3d` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Scene3d` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Scene3d` API client bound to the stateless native bridge. */
-    protected static get api(): Scene3dAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Scene3d` must be bound to a stateless native bridge.');
     }
 
@@ -53,7 +53,7 @@ export class Scene3d {
         const options: Scene3dAddChildOptions = isScene3dAddChildOptions(optionsOrChild)
             ? optionsOrChild
             : ({ child: optionsOrChild, scene: scene } as Scene3dAddChildOptions);
-        return this.api.addChild(options);
+        return new Scene3dAPI(this.configuration).addChild(options);
     }
 
     /**
@@ -84,7 +84,7 @@ export class Scene3d {
         const options: Scene3dAddChildrenOptions = isScene3dAddChildrenOptions(optionsOrChildren)
             ? optionsOrChildren
             : ({ children: optionsOrChildren, scene: scene } as Scene3dAddChildrenOptions);
-        return this.api.addChildren(options);
+        return new Scene3dAPI(this.configuration).addChildren(options);
     }
 
     /**
@@ -115,7 +115,7 @@ export class Scene3d {
         const options: Scene3dAddTimelineOptions = isScene3dAddTimelineOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene, timeline: timeline } as Scene3dAddTimelineOptions);
-        return this.api.addTimeline(options);
+        return new Scene3dAPI(this.configuration).addTimeline(options);
     }
 
     /**
@@ -175,7 +175,7 @@ export class Scene3d {
         const options: Line3dCreateOptions = isLine3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Line3dCreateOptions);
-        return this.api.createLine(options);
+        return new Scene3dAPI(this.configuration).createLine(options);
     }
 
     /**
@@ -211,7 +211,7 @@ export class Scene3d {
         const options: Mesh3dCreateOptions = isMesh3dCreateOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName } as Mesh3dCreateOptions);
-        return this.api.createMesh(options);
+        return new Scene3dAPI(this.configuration).createMesh(options);
     }
 
     /**
@@ -256,7 +256,7 @@ export class Scene3d {
         const options: Node3dCreateOptions = isNode3dCreateOptions(optionsOrLayer)
             ? optionsOrLayer
             : ({ layer: optionsOrLayer, name: name } as Node3dCreateOptions);
-        return this.api.createNode((() => {
+        return new Scene3dAPI(this.configuration).createNode((() => {
             const layerValue = (options as Node3dCreateOptions).layer as unknown;
             if (typeof layerValue === 'object' && layerValue !== null) {
                 const { layer: _layer, ...rest } = options as Node3dCreateOptions;
@@ -323,7 +323,7 @@ export class Scene3d {
         const options: Sprite3dCreateOptions = isSprite3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, additive: additive, name: name, origin: origin } as Sprite3dCreateOptions);
-        return this.api.createSprite(options);
+        return new Scene3dAPI(this.configuration).createSprite(options);
     }
 
     /**
@@ -383,7 +383,7 @@ export class Scene3d {
         const options: Triangle3dCreateOptions = isTriangle3dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, name: name, origin: origin } as Triangle3dCreateOptions);
-        return this.api.createTriangle(options);
+        return new Scene3dAPI(this.configuration).createTriangle(options);
     }
 
     /**
@@ -413,7 +413,7 @@ export class Scene3d {
         const options: Scene3dGenerateOptions = isScene3dGenerateOptions(optionsOrInput)
             ? optionsOrInput
             : ({ input: optionsOrInput } as Scene3dGenerateOptions);
-        return this.api.generate(options);
+        return new Scene3dAPI(this.configuration).generate(options);
     }
 
     /**
@@ -443,6 +443,6 @@ export class Scene3d {
         const options: Scene3dTimeRangeOptions = isScene3dTimeRangeOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene } as Scene3dTimeRangeOptions);
-        return this.api.timeRange(options);
+        return new Scene3dAPI(this.configuration).timeRange(options);
     }
 }

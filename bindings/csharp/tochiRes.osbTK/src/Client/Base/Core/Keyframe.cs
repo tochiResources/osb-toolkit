@@ -9,9 +9,9 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Base.Core;
 
 /// <summary>
-/// The stateless OsbClient `Keyframe` base client.
+/// The abstract stateless OsbClient `Keyframe` base client.
 /// </summary>
-public class Keyframe
+public abstract class Keyframe
 {
     /// <summary>The shared stateless native bridge configuration.</summary>
     protected static Configuration Configuration => ClientSessions.StatelessConfiguration;

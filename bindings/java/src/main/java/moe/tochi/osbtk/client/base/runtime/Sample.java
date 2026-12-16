@@ -37,7 +37,6 @@ public abstract class Sample implements AutoCloseable {
         this.layer = layer;
         this.sample = sample;
     }
-
     private ClientLease clientLease;
     private boolean clientClosed;
 

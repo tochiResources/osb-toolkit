@@ -19,13 +19,4 @@ public abstract class Media extends moe.tochi.osbtk.client.base.libraries.Media 
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Media` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static MediaAPI api() {
-        return new MediaAPI(configuration());
-    }
 }

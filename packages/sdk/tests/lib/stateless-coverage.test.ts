@@ -3,7 +3,7 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { pascal, root, snakeCase } from './helpers';
+import { pascal, root, snakeCase, withSceneAncestors } from './helpers';
 
 interface Operation {
   name: string;
@@ -166,7 +166,7 @@ describe('stateless client coverage', () => {
     for (const [language, audit] of Object.entries(languages)) {
       for (const tag of statelessCapableTags) {
         const operations = (byTag.get(tag) ?? []).filter(op => !op.runtime);
-        const source = audit.file(tag);
+        const source = withSceneAncestors(tag, audit.file);
         if (!source) {
           gaps.push(`${language} ${tag}: missing class`);
           continue;

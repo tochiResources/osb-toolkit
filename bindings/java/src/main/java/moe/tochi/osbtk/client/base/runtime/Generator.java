@@ -113,7 +113,6 @@ public abstract class Generator implements AutoCloseable {
     protected Generator(GeneratorAPI api) {
         this.api = api;
     }
-
     private ClientLease clientLease;
     private boolean clientClosed;
 

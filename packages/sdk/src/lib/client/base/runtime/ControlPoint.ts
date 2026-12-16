@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { ControlPointAPI } from '../../../api/ControlPointAPI';
+import { ControlPointAPI } from '../../../api/ControlPointAPI';
 import type { ControlPoint as ControlPointModel } from '../../../models/ControlPoint';
 import type { ControlPointValueOptions } from '../../options';
 import { isControlPointValueOptions } from '../../options';
@@ -7,14 +7,14 @@ import { isControlPointValueOptions } from '../../options';
 /**
  * The stateless osbClient `ControlPoint` base client.
  */
-export class ControlPoint {
+export abstract class ControlPoint {
     /** The stateless native bridge configuration resolved by the `ControlPoint` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `ControlPoint` must be bound to a stateless native bridge.');
     }
 
     /** The generated `ControlPoint` API client bound to the stateless native bridge. */
-    protected static get api(): ControlPointAPI {
+    protected static get api(): object {
         throw new Error('osbClient `ControlPoint` must be bound to a stateless native bridge.');
     }
 
@@ -45,7 +45,7 @@ export class ControlPoint {
         const options: ControlPointValueOptions = isControlPointValueOptions(optionsOrControlPoint)
             ? optionsOrControlPoint
             : ({ controlPoint: optionsOrControlPoint } as ControlPointValueOptions);
-        return (await this.api.bpm(options)).value;
+        return (await new ControlPointAPI(this.configuration).bpm(options)).value;
     }
 
     /**
@@ -75,6 +75,6 @@ export class ControlPoint {
         const options: ControlPointValueOptions = isControlPointValueOptions(optionsOrControlPoint)
             ? optionsOrControlPoint
             : ({ controlPoint: optionsOrControlPoint } as ControlPointValueOptions);
-        return (await this.api.isInherited(options)).value;
+        return (await new ControlPointAPI(this.configuration).isInherited(options)).value;
     }
 }

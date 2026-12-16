@@ -11,9 +11,9 @@ import moe.tochi.osbtk.client.Triangle3dCreateOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Triangle3d` base client.
+ * The abstract stateless OsbClient `Triangle3d` base client.
  */
-public class Triangle3d {
+public abstract class Triangle3d extends Sprite3d {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -21,15 +21,6 @@ public class Triangle3d {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Triangle3d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Triangle3dAPI api() {
-        return new Triangle3dAPI(configuration());
     }
 
     /**
@@ -90,7 +81,7 @@ public class Triangle3d {
      * @return A new 3D triangle node
      */
     public static moe.tochi.osbtk.model.Node3d create(Triangle3dCreateOptions options) throws ApiException {
-        return api().create(new Triangle3dCreateRequest()
+        return new Triangle3dAPI(configuration()).create(new Triangle3dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
             .origin(options.origin)

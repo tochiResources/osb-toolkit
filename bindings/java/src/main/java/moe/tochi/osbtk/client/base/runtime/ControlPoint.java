@@ -10,9 +10,9 @@ import moe.tochi.osbtk.client.ControlPointValueOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `ControlPoint` base client.
+ * The abstract stateless OsbClient `ControlPoint` base client.
  */
-public class ControlPoint {
+public abstract class ControlPoint {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -20,15 +20,6 @@ public class ControlPoint {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `ControlPoint` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static ControlPointAPI api() {
-        return new ControlPointAPI(configuration());
     }
 
     /**
@@ -50,7 +41,7 @@ public class ControlPoint {
      * @return The BPM for the control point
      */
     public static double bpm(ControlPointValueOptions options) throws ApiException {
-        return api().bpm(new ControlPointValueRequest()
+        return new ControlPointAPI(configuration()).bpm(new ControlPointValueRequest()
             .controlPoint(options.controlPoint)).getValue();
     }
 
@@ -73,7 +64,7 @@ public class ControlPoint {
      * @return Whether the control point is inherited
      */
     public static boolean isInherited(ControlPointValueOptions options) throws ApiException {
-        return api().isInherited(new ControlPointValueRequest()
+        return new ControlPointAPI(configuration()).isInherited(new ControlPointValueRequest()
             .controlPoint(options.controlPoint)).getValue();
     }
 }

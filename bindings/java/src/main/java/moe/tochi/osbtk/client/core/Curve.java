@@ -19,13 +19,4 @@ public abstract class Curve extends moe.tochi.osbtk.client.base.core.Curve {
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Curve` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static CurveAPI api() {
-        return new CurveAPI(configuration());
-    }
 }

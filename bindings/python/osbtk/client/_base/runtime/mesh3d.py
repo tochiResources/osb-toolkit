@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.mesh3d_api import Mesh3dAPI
+from .sprite3d import Sprite3d as Sprite3dBase
 from ....models.mesh3d_create_request import Mesh3dCreateRequest
 from ....models.node3d import Node3d
 from ...options import Mesh3dCreateOptions, to_kwargs
@@ -8,10 +11,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Mesh3d:
+class Mesh3d(Sprite3dBase, ABC):
     """The stateless osb_client `Mesh3d` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Mesh3d` must be bound to a stateless native bridge.")
@@ -65,4 +69,4 @@ class Mesh3d:
             A new 3D mesh node
         """
         options = args[0] if args and isinstance(args[0], Mesh3dCreateOptions) else Mesh3dCreateOptions(*args, **kwargs)
-        return cls._api().create(Mesh3dCreateRequest(**to_kwargs(options)))
+        return Mesh3dAPI(cls._configuration()).create(Mesh3dCreateRequest(**to_kwargs(options)))

@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { EasingAPI } from '../../../api/EasingAPI';
+import { EasingAPI } from '../../../api/EasingAPI';
 import type { Easing as EasingModel } from '../../../models/Easing';
 import type { EasingSegment } from '../../../models/EasingSegment';
 import type { EasingAmplifyBezierOptions, EasingAmplifyEasingOptions, EasingBezierValueOptions, EasingBlendEasingOptions, EasingComposeEasingOptions, EasingMirrorEasingOptions, EasingPingPongEasingOptions, EasingRemapEasingOptions, EasingRepeatEasingOptions, EasingReverseEasingOptions, EasingSampleBezierOptions, EasingSampleEasingOptions, EasingStaggerEasingOptions, EasingStretchEasingOptions, HelperOptions } from '../../options';
@@ -8,14 +8,14 @@ import { isEasingAmplifyBezierOptions, isEasingAmplifyEasingOptions, isEasingBez
 /**
  * The stateless osbClient `Easing` base client.
  */
-export class Easing {
+export abstract class Easing {
     /** The stateless native bridge configuration resolved by the `Easing` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Easing` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Easing` API client bound to the stateless native bridge. */
-    protected static get api(): EasingAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Easing` must be bound to a stateless native bridge.');
     }
 
@@ -63,7 +63,7 @@ export class Easing {
         const options: EasingAmplifyBezierOptions = isEasingAmplifyBezierOptions(optionsOrT)
             ? optionsOrT
             : ({ t: optionsOrT, x1: x1, x2: x2, y1: y1, y2: y2, amount: amount } as EasingAmplifyBezierOptions);
-        return (await this.api.amplifyBezier(options)).value;
+        return (await new EasingAPI(this.configuration).amplifyBezier(options)).value;
     }
 
     /**
@@ -95,7 +95,7 @@ export class Easing {
         const options: EasingAmplifyEasingOptions = isEasingAmplifyEasingOptions(optionsOrAmount)
             ? optionsOrAmount
             : ({ amount: optionsOrAmount, easing: easing, t: t } as EasingAmplifyEasingOptions);
-        return (await this.api.amplifyEasing(options)).value;
+        return (await new EasingAPI(this.configuration).amplifyEasing(options)).value;
     }
 
     /**
@@ -129,7 +129,7 @@ export class Easing {
         const options: EasingBezierValueOptions = isEasingBezierValueOptions(optionsOrT)
             ? optionsOrT
             : ({ t: optionsOrT, x1: x1, x2: x2, y1: y1, y2: y2 } as EasingBezierValueOptions);
-        return (await this.api.bezierValue(options)).value;
+        return (await new EasingAPI(this.configuration).bezierValue(options)).value;
     }
 
     /**
@@ -172,7 +172,7 @@ export class Easing {
         const options: EasingBlendEasingOptions = isEasingBlendEasingOptions(optionsOrA)
             ? optionsOrA
             : ({ a: optionsOrA, b: b, t: t, amount: amount } as EasingBlendEasingOptions);
-        return (await this.api.blendEasing(options)).value;
+        return (await new EasingAPI(this.configuration).blendEasing(options)).value;
     }
 
     /**
@@ -211,7 +211,7 @@ export class Easing {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
-        return (await this.api.call(options)).value;
+        return (await new EasingAPI(this.configuration).call(options)).value;
     }
 
     /**
@@ -243,7 +243,7 @@ export class Easing {
         const options: EasingComposeEasingOptions = isEasingComposeEasingOptions(optionsOrInner)
             ? optionsOrInner
             : ({ inner: optionsOrInner, outer: outer, t: t } as EasingComposeEasingOptions);
-        return (await this.api.composeEasing(options)).value;
+        return (await new EasingAPI(this.configuration).composeEasing(options)).value;
     }
 
     /**
@@ -274,7 +274,7 @@ export class Easing {
         const options: EasingMirrorEasingOptions = isEasingMirrorEasingOptions(optionsOrEasing)
             ? optionsOrEasing
             : ({ easing: optionsOrEasing, t: t } as EasingMirrorEasingOptions);
-        return (await this.api.mirrorEasing(options)).value;
+        return (await new EasingAPI(this.configuration).mirrorEasing(options)).value;
     }
 
     /**
@@ -305,7 +305,7 @@ export class Easing {
         const options: EasingPingPongEasingOptions = isEasingPingPongEasingOptions(optionsOrEasing)
             ? optionsOrEasing
             : ({ easing: optionsOrEasing, t: t } as EasingPingPongEasingOptions);
-        return (await this.api.pingPongEasing(options)).value;
+        return (await new EasingAPI(this.configuration).pingPongEasing(options)).value;
     }
 
     /**
@@ -336,7 +336,7 @@ export class Easing {
         const options: EasingRemapEasingOptions = isEasingRemapEasingOptions(optionsOrSegments)
             ? optionsOrSegments
             : ({ segments: optionsOrSegments, t: t } as EasingRemapEasingOptions);
-        return (await this.api.remapEasing(options)).value;
+        return (await new EasingAPI(this.configuration).remapEasing(options)).value;
     }
 
     /**
@@ -377,7 +377,7 @@ export class Easing {
         const options: EasingRepeatEasingOptions = isEasingRepeatEasingOptions(optionsOrEasing)
             ? optionsOrEasing
             : ({ easing: optionsOrEasing, t: t, count: count } as EasingRepeatEasingOptions);
-        return (await this.api.repeatEasing(options)).value;
+        return (await new EasingAPI(this.configuration).repeatEasing(options)).value;
     }
 
     /**
@@ -408,7 +408,7 @@ export class Easing {
         const options: EasingReverseEasingOptions = isEasingReverseEasingOptions(optionsOrEasing)
             ? optionsOrEasing
             : ({ easing: optionsOrEasing, t: t } as EasingReverseEasingOptions);
-        return (await this.api.reverseEasing(options)).value;
+        return (await new EasingAPI(this.configuration).reverseEasing(options)).value;
     }
 
     /**
@@ -453,7 +453,7 @@ export class Easing {
         const options: EasingSampleBezierOptions = isEasingSampleBezierOptions(optionsOrX1)
             ? optionsOrX1
             : ({ x1: optionsOrX1, x2: x2, y1: y1, y2: y2, count: count } as EasingSampleBezierOptions);
-        return (await this.api.sampleBezier(options)).value;
+        return (await new EasingAPI(this.configuration).sampleBezier(options)).value;
     }
 
     /**
@@ -492,7 +492,7 @@ export class Easing {
         const options: EasingSampleEasingOptions = isEasingSampleEasingOptions(optionsOrEasing)
             ? optionsOrEasing
             : ({ easing: optionsOrEasing, count: count } as EasingSampleEasingOptions);
-        return (await this.api.sampleEasing(options)).value;
+        return (await new EasingAPI(this.configuration).sampleEasing(options)).value;
     }
 
     /**
@@ -523,7 +523,7 @@ export class Easing {
         const options: EasingStaggerEasingOptions = isEasingStaggerEasingOptions(optionsOrIndex)
             ? optionsOrIndex
             : ({ index: optionsOrIndex, step: step } as EasingStaggerEasingOptions);
-        return (await this.api.staggerEasing(options)).value;
+        return (await new EasingAPI(this.configuration).staggerEasing(options)).value;
     }
 
     /**
@@ -556,6 +556,6 @@ export class Easing {
         const options: EasingStretchEasingOptions = isEasingStretchEasingOptions(optionsOrEasing)
             ? optionsOrEasing
             : ({ easing: optionsOrEasing, from: from, t: t, to: to } as EasingStretchEasingOptions);
-        return (await this.api.stretchEasing(options)).value;
+        return (await new EasingAPI(this.configuration).stretchEasing(options)).value;
     }
 }

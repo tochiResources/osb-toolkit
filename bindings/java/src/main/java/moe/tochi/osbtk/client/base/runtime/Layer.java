@@ -48,7 +48,6 @@ public abstract class Layer implements AutoCloseable {
         this.api = api;
         this.handle = handle;
     }
-
     private ClientLease clientLease;
     private boolean clientClosed;
 

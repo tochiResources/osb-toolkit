@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.optimize_api import OptimizeAPI
 from ....models.export_osb_request import ExportOsbRequest
 from ....models.export_settings import ExportSettings
@@ -16,10 +18,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Optimize:
+class Optimize(ABC):
     """The stateless osb_client `Optimize` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Optimize` must be bound to a stateless native bridge.")
@@ -77,7 +80,7 @@ class Optimize:
             The exported `.osb` text
         """
         options = args[0] if args and isinstance(args[0], ExportOsbOptions) else ExportOsbOptions(*args, **kwargs)
-        return cls._api().export_osb(ExportOsbRequest(**to_kwargs(options))).value
+        return OptimizeAPI(cls._configuration()).export_osb(ExportOsbRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -127,7 +130,7 @@ class Optimize:
             The exported `.osb` text
         """
         options = args[0] if args and isinstance(args[0], ExportStoryboardOptions) else ExportStoryboardOptions(*args, **kwargs)
-        return cls._api().export_storyboard(ExportStoryboardRequest(**to_kwargs(options))).value
+        return OptimizeAPI(cls._configuration()).export_storyboard(ExportStoryboardRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -179,7 +182,7 @@ class Optimize:
             The optimized `.osb` text and stats
         """
         options = args[0] if args and isinstance(args[0], OptimizeRequestOptions) else OptimizeRequestOptions(*args, **kwargs)
-        return cls._api().optimize_osb(OptimizeRequest(**to_kwargs(options)))
+        return OptimizeAPI(cls._configuration()).optimize_osb(OptimizeRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -215,7 +218,7 @@ class Optimize:
             The optimized `.osu` text and stats
         """
         options = args[0] if args and isinstance(args[0], OptimizeOsuOptions) else OptimizeOsuOptions(*args, **kwargs)
-        return cls._api().optimize_osu(OptimizeOsuRequest(**to_kwargs(options)))
+        return OptimizeAPI(cls._configuration()).optimize_osu(OptimizeOsuRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -267,4 +270,4 @@ class Optimize:
             The optimized `.osb` text and stats
         """
         options = args[0] if args and isinstance(args[0], OptimizeStoryboardOptions) else OptimizeStoryboardOptions(*args, **kwargs)
-        return cls._api().optimize_storyboard(OptimizeStoryboardRequest(**to_kwargs(options)))
+        return OptimizeAPI(cls._configuration()).optimize_storyboard(OptimizeStoryboardRequest(**to_kwargs(options)))

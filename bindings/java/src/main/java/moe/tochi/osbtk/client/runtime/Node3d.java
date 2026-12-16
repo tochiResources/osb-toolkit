@@ -19,13 +19,4 @@ public abstract class Node3d extends moe.tochi.osbtk.client.base.runtime.Node3d 
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Node3d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Node3dAPI api() {
-        return new Node3dAPI(configuration());
-    }
 }

@@ -1,19 +1,19 @@
 import type { Configuration } from '../../../runtime';
-import type { StoryboardFieldAPI } from '../../../api/StoryboardFieldAPI';
+import { StoryboardFieldAPI } from '../../../api/StoryboardFieldAPI';
 import type { Box2 } from '../../../models/Box2';
 import type { Vector2 } from '../../../models/Vector2';
 
 /**
  * The stateless osbClient `StoryboardField` base client.
  */
-export class StoryboardField {
+export abstract class StoryboardField {
     /** The stateless native bridge configuration resolved by the `StoryboardField` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `StoryboardField` must be bound to a stateless native bridge.');
     }
 
     /** The generated `StoryboardField` API client bound to the stateless native bridge. */
-    protected static get api(): StoryboardFieldAPI {
+    protected static get api(): object {
         throw new Error('osbClient `StoryboardField` must be bound to a stateless native bridge.');
     }
 
@@ -68,7 +68,7 @@ export class StoryboardField {
      * @returns The compact storyboard bounds
      */
     static async getBoundsCompact(): Promise<Box2> {
-        return this.api.getBoundsCompact();
+        return new StoryboardFieldAPI(this.configuration).getBoundsCompact();
     }
 
     /**
@@ -77,7 +77,7 @@ export class StoryboardField {
      * @returns The widescreen storyboard bounds
      */
     static async getBoundsWidescreen(): Promise<Box2> {
-        return this.api.getBoundsWidescreen();
+        return new StoryboardFieldAPI(this.configuration).getBoundsWidescreen();
     }
 
     /**
@@ -86,7 +86,7 @@ export class StoryboardField {
      * @returns The compact storyboard size (640x480)
      */
     static async getSizeCompact(): Promise<Vector2> {
-        return this.api.getSizeCompact();
+        return new StoryboardFieldAPI(this.configuration).getSizeCompact();
     }
 
     /**
@@ -95,6 +95,6 @@ export class StoryboardField {
      * @returns The widescreen storyboard size (854x480)
      */
     static async getSizeWidescreen(): Promise<Vector2> {
-        return this.api.getSizeWidescreen();
+        return new StoryboardFieldAPI(this.configuration).getSizeWidescreen();
     }
 }

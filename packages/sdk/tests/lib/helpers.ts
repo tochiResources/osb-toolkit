@@ -187,3 +187,31 @@ export function sectionPath(tag: string): string {
   }
   return 'runtime';
 }
+
+/** The generated scene-object client inheritance tree shared across SDKs. */
+export const sceneObjectParents: Record<string, string> = {
+  Node2d: 'Object2d',
+  Sprite2d: 'Object2d',
+  Line2d: 'Sprite2d',
+  Triangle2d: 'Sprite2d',
+  Mesh2d: 'Sprite2d',
+  Node3d: 'Object3d',
+  Sprite3d: 'Object3d',
+  Line3d: 'Sprite3d',
+  Triangle3d: 'Sprite3d',
+  Mesh3d: 'Sprite3d',
+};
+
+/** Concatenates one client class's generated source with its ancestor classes. */
+export function withSceneAncestors(tag: string, read: (tag: string) => string | undefined): string {
+  const parts: string[] = [];
+  const seen = new Set<string>();
+  let current: string | undefined = tag;
+  while (current && !seen.has(current)) {
+    seen.add(current);
+    const source = read(current);
+    if (source) parts.push(source);
+    current = sceneObjectParents[current];
+  }
+  return parts.join('\n');
+}

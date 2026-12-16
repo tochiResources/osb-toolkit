@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { ProceduralAPI } from '../../../api/ProceduralAPI';
+import { ProceduralAPI } from '../../../api/ProceduralAPI';
 import type { ProjectionContext } from '../../../models/ProjectionContext';
 import type { SpriteManifestResult } from '../../../models/SpriteManifestResult';
 import type { SpriteProjection } from '../../../models/SpriteProjection';
@@ -10,14 +10,14 @@ import { isSpriteGenerateOptions } from '../../options';
 /**
  * The stateless osbClient `Procedural` base client.
  */
-export class Procedural {
+export abstract class Procedural {
     /** The stateless native bridge configuration resolved by the `Procedural` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Procedural` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Procedural` API client bound to the stateless native bridge. */
-    protected static get api(): ProceduralAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Procedural` must be bound to a stateless native bridge.');
     }
 
@@ -53,6 +53,6 @@ export class Procedural {
         const options: SpriteGenerateOptions = isSpriteGenerateOptions(optionsOrAnchor)
             ? optionsOrAnchor
             : ({ anchor: optionsOrAnchor, bitmapSize: bitmapSize, context: context, outDir: outDir, projection: projection, sourcePath: sourcePath } as SpriteGenerateOptions);
-        return this.api.generate(options);
+        return new ProceduralAPI(this.configuration).generate(options);
     }
 }

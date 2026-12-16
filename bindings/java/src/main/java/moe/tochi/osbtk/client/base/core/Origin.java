@@ -21,9 +21,9 @@ import moe.tochi.osbtk.client.OriginResolveAnchorOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Origin` base client.
+ * The abstract stateless OsbClient `Origin` base client.
  */
-public class Origin {
+public abstract class Origin {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -31,15 +31,6 @@ public class Origin {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Origin` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static OriginAPI api() {
-        return new OriginAPI(configuration());
     }
 
     /**
@@ -73,7 +64,7 @@ public class Origin {
      * @return The vector or boolean returned by the invoked origin helper
      */
     public static Object call(HelperOptions options) throws ApiException {
-        return api().call(new HelperRequest()
+        return new OriginAPI(configuration()).call(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
     }
@@ -99,7 +90,7 @@ public class Origin {
      * @return The anchor offset vector for the origin
      */
     public static moe.tochi.osbtk.model.Vector2 getOriginVector(OriginGetOriginVectorOptions options) throws ApiException {
-        return api().getOriginVector(new OriginGetOriginVectorRequest()
+        return new OriginAPI(configuration()).getOriginVector(new OriginGetOriginVectorRequest()
             .height(options.height)
             .origin(options.origin)
             .width(options.width)).getValue();
@@ -127,7 +118,7 @@ public class Origin {
      * @return Whether the sampled sprite bounds intersect the screen
      */
     public static boolean inScreenBounds(OriginInScreenBoundsOptions options) throws ApiException {
-        return api().inScreenBounds(new OriginInScreenBoundsRequest()
+        return new OriginAPI(configuration()).inScreenBounds(new OriginInScreenBoundsRequest()
             .origin(options.origin)
             .position(options.position)
             .rotation(options.rotation)
@@ -156,7 +147,7 @@ public class Origin {
      * @return The resolved 2D anchor point
      */
     public static moe.tochi.osbtk.model.Vector2 resolveAnchor(OriginResolveAnchorOptions options) throws ApiException {
-        return api().resolveAnchor(new OriginResolveAnchorRequest()
+        return new OriginAPI(configuration()).resolveAnchor(new OriginResolveAnchorRequest()
             .anchor(options.anchor)
             .height(options.height)
             .origin(options.origin)
@@ -185,7 +176,7 @@ public class Origin {
      * @return The resolved 3D anchor point
      */
     public static moe.tochi.osbtk.model.Vector3 resolveAnchor3d(OriginResolveAnchor3dOptions options) throws ApiException {
-        return api().resolveAnchor3d(new OriginResolveAnchor3dRequest()
+        return new OriginAPI(configuration()).resolveAnchor3d(new OriginResolveAnchor3dRequest()
             .anchor(options.anchor)
             .height(options.height)
             .origin(options.origin)

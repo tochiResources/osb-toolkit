@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.text_api import TextAPI
 from ....models.glyph_atlas import GlyphAtlas
 from ....models.node3d import Node3d
@@ -11,10 +13,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Text:
+class Text(ABC):
     """The stateless osb_client `Text` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Text` must be bound to a stateless native bridge.")
@@ -74,7 +77,7 @@ class Text:
             The laid-out glyphs
         """
         options = args[0] if args and isinstance(args[0], TextLayoutOptions) else TextLayoutOptions(*args, **kwargs)
-        return cls._api().layout(TextLayoutRequest(**to_kwargs(options)))
+        return TextAPI(cls._configuration()).layout(TextLayoutRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -126,4 +129,4 @@ class Text:
             A text node ready for a scene
         """
         options = args[0] if args and isinstance(args[0], TextLayoutOptions) else TextLayoutOptions(*args, **kwargs)
-        return cls._api().plane(TextLayoutRequest(**to_kwargs(options)))
+        return TextAPI(cls._configuration()).plane(TextLayoutRequest(**to_kwargs(options)))

@@ -66,6 +66,8 @@ const runtime = new Set([
   'Layer',
   'Group',
   'Sprite',
+  'Sprite2d',
+  'Sprite3d',
   'Scene2d',
   'Scene3d',
   'Animation',
@@ -87,6 +89,69 @@ const runtime = new Set([
   'World',
   'TimelineContext',
 ]);
+
+/**
+ * Stateless classes that are part of the shared scene-object class tree but do
+ * not own contract operations. `Sprite2d`/`Sprite3d` are the abstract sprite
+ * bases that the concrete line/triangle/mesh factories extend.
+ */
+export const syntheticClientTags = ['Sprite2d', 'Sprite3d'] as const;
+
+/**
+ * The inheritance tree for generated stateless scene-object clients.
+ * Every class in the tree is emitted with the same base/superset split and
+ * inherits both methods and abstract-class status from its parent.
+ */
+export const clientParent: Record<string, string | undefined> = {
+  Object2d: undefined,
+  Node2d: 'Object2d',
+  Sprite2d: 'Object2d',
+  Line2d: 'Sprite2d',
+  Triangle2d: 'Sprite2d',
+  Mesh2d: 'Sprite2d',
+  Object3d: undefined,
+  Node3d: 'Object3d',
+  Sprite3d: 'Object3d',
+  Line3d: 'Sprite3d',
+  Triangle3d: 'Sprite3d',
+  Mesh3d: 'Sprite3d',
+};
+
+/** The parent class name of a generated client class, if it inherits another. */
+export function parentOf(tag: string): string | undefined {
+  return clientParent[tag];
+}
+
+/** All ancestors of a generated client class, nearest parent first. */
+export function ancestorsOf(tag: string): string[] {
+  const result: string[] = [];
+  let current = parentOf(tag);
+  while (current) {
+    result.push(current);
+    current = parentOf(current);
+  }
+  return result;
+}
+
+/** The nearest generated ancestor that has a contract operation with `name`. */
+export function inheritedOperationOwner(
+  contract: Contract,
+  tag: string,
+  name: string
+): string | undefined {
+  for (const ancestor of ancestorsOf(tag)) {
+    const operations = contract.operations.get(ancestor) ?? [];
+    if (operations.some(operation => operation.name === name)) return ancestor;
+  }
+  return undefined;
+}
+
+/** The non-runtime operations a class declares itself (inherited ones are omitted). */
+export function ownOperations(contract: Contract, tag: string): Operation[] {
+  return (contract.operations.get(tag) ?? []).filter(
+    operation => !inheritedOperationOwner(contract, tag, operation.name)
+  );
+}
 
 export function sectionOf(tag: string): 'runtime' | 'core' | 'libraries' {
   if (core.has(tag)) return 'core';

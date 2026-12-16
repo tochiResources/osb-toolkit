@@ -12,9 +12,9 @@ import moe.tochi.osbtk.client.Line2dCreateOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Line2d` base client.
+ * The abstract stateless OsbClient `Line2d` base client.
  */
-public class Line2d {
+public abstract class Line2d extends Sprite2d {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -22,15 +22,6 @@ public class Line2d {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Line2d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Line2dAPI api() {
-        return new Line2dAPI(configuration());
     }
 
     /**
@@ -91,7 +82,7 @@ public class Line2d {
      * @return A new 2D line node
      */
     public static moe.tochi.osbtk.model.Node2d create(Line2dCreateOptions options) throws ApiException {
-        return api().create(new Line2dCreateRequest()
+        return new Line2dAPI(configuration()).create(new Line2dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
             .origin(options.origin)

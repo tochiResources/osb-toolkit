@@ -9,9 +9,9 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Base.Runtime;
 
 /// <summary>
-/// The stateless OsbClient `Camera2d` base client.
+/// The abstract stateless OsbClient `Camera2d` base client.
 /// </summary>
-public class Camera2d
+public abstract class Camera2d
 {
     /// <summary>The shared stateless native bridge configuration.</summary>
     protected static Configuration Configuration => ClientSessions.StatelessConfiguration;

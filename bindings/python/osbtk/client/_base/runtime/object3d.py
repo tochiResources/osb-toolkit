@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.object3d_api import Object3dAPI
 from ....models.node3d import Node3d
 from ....models.node3d_add_child_request import Node3dAddChildRequest
@@ -16,10 +18,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Object3d:
+class Object3d(ABC):
     """The stateless osb_client `Object3d` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Object3d` must be bound to a stateless native bridge.")
@@ -64,7 +67,7 @@ class Object3d:
             The updated 3D node
         """
         options = args[0] if args and isinstance(args[0], Node3dAddChildOptions) else Node3dAddChildOptions(*args, **kwargs)
-        return cls._api().add_child(Node3dAddChildRequest(**to_kwargs(options)))
+        return Object3dAPI(cls._configuration()).add_child(Node3dAddChildRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -101,7 +104,7 @@ class Object3d:
             The updated 3D node with all children appended
         """
         options = args[0] if args and isinstance(args[0], Node3dAddChildrenOptions) else Node3dAddChildrenOptions(*args, **kwargs)
-        return cls._api().add_children(Node3dAddChildrenRequest(**to_kwargs(options)))
+        return Object3dAPI(cls._configuration()).add_children(Node3dAddChildrenRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -151,7 +154,7 @@ class Object3d:
             The parsed mesh node
         """
         options = args[0] if args and isinstance(args[0], ParseBytesOptions) else ParseBytesOptions(*args, **kwargs)
-        return cls._api().parse_gltf(ParseBytesRequest(**to_kwargs(options)))
+        return Object3dAPI(cls._configuration()).parse_gltf(ParseBytesRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -201,7 +204,7 @@ class Object3d:
             The parsed mesh node
         """
         options = args[0] if args and isinstance(args[0], ParseObjOptions) else ParseObjOptions(*args, **kwargs)
-        return cls._api().parse_obj(ParseObjRequest(**to_kwargs(options)))
+        return Object3dAPI(cls._configuration()).parse_obj(ParseObjRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -251,7 +254,7 @@ class Object3d:
             The parsed mesh node
         """
         options = args[0] if args and isinstance(args[0], ParseBytesOptions) else ParseBytesOptions(*args, **kwargs)
-        return cls._api().parse_stl(ParseBytesRequest(**to_kwargs(options)))
+        return Object3dAPI(cls._configuration()).parse_stl(ParseBytesRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -301,7 +304,7 @@ class Object3d:
             The updated 3D object state
         """
         options = args[0] if args and isinstance(args[0], Object3dRotationFlipOptions) else Object3dRotationFlipOptions(*args, **kwargs)
-        return cls._api().rotation_flip(Object3dRotationFlipRequest(**to_kwargs(options)))
+        return Object3dAPI(cls._configuration()).rotation_flip(Object3dRotationFlipRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -338,4 +341,4 @@ class Object3d:
             The sampled 3D object state
         """
         options = args[0] if args and isinstance(args[0], Object3dStateOptions) else Object3dStateOptions(*args, **kwargs)
-        return cls._api().state_at(Object3dStateRequest(**to_kwargs(options)))
+        return Object3dAPI(cls._configuration()).state_at(Object3dStateRequest(**to_kwargs(options)))

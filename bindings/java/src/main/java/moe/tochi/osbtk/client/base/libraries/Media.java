@@ -20,9 +20,9 @@ import moe.tochi.osbtk.client.StoryboardVideoOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Media` base client.
+ * The abstract stateless OsbClient `Media` base client.
  */
-public class Media {
+public abstract class Media {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -30,15 +30,6 @@ public class Media {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Media` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static MediaAPI api() {
-        return new MediaAPI(configuration());
     }
 
     /**
@@ -107,7 +98,7 @@ public class Media {
      * @return The encoded video's metadata
      */
     public static moe.tochi.osbtk.model.MediaInfo encodeVideo(EncodeVideoOptions options) throws ApiException {
-        return api().encodeVideo(new EncodeVideoRequest()
+        return new MediaAPI(configuration()).encodeVideo(new EncodeVideoRequest()
             .codec(options.codec)
             .crf(options.crf)
             .fps(options.fps)
@@ -295,7 +286,7 @@ public class Media {
      * @return The exported video's metadata
      */
     public static moe.tochi.osbtk.model.MediaInfo exportStoryboard(StoryboardVideoOptions options) throws ApiException {
-        return api().exportStoryboard(new StoryboardVideoRequest()
+        return new MediaAPI(configuration()).exportStoryboard(new StoryboardVideoRequest()
             .audioPath(options.audioPath)
             .crf(options.crf)
             .end(options.end)
@@ -327,7 +318,7 @@ public class Media {
      * @param options An audio-extraction request (media -> audio file).
      */
     public static void extractAudio(ExtractAudioOptions options) throws ApiException {
-        api().extractAudio(new ExtractAudioRequest()
+        new MediaAPI(configuration()).extractAudio(new ExtractAudioRequest()
             .input(options.input)
             .output(options.output));
     }
@@ -464,7 +455,7 @@ public class Media {
      * @return The extracted frame count
      */
     public static moe.tochi.osbtk.model.FrameResult extractFrames(ExtractFramesOptions options) throws ApiException {
-        return api().extractFrames(new ExtractFramesRequest()
+        return new MediaAPI(configuration()).extractFrames(new ExtractFramesRequest()
             .count(options.count)
             .end(options.end)
             .fps(options.fps)
@@ -495,7 +486,7 @@ public class Media {
      * @return The media metadata
      */
     public static moe.tochi.osbtk.model.MediaInfo info(PathOptions options) throws ApiException {
-        return api().info(new PathRequest()
+        return new MediaAPI(configuration()).info(new PathRequest()
             .path(options.path));
     }
 }

@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.line2d_api import Line2dAPI
+from .sprite2d import Sprite2d as Sprite2dBase
 from ....models.line2d_create_request import Line2dCreateRequest
 from ....models.node2d import Node2d
 from ....models.osb_origin import OsbOrigin
@@ -9,10 +12,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Line2d:
+class Line2d(Sprite2dBase, ABC):
     """The stateless osb_client `Line2d` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Line2d` must be bound to a stateless native bridge.")
@@ -101,4 +105,4 @@ class Line2d:
             A new 2D line node
         """
         options = args[0] if args and isinstance(args[0], Line2dCreateOptions) else Line2dCreateOptions(*args, **kwargs)
-        return cls._api().create(Line2dCreateRequest(**to_kwargs(options)))
+        return Line2dAPI(cls._configuration()).create(Line2dCreateRequest(**to_kwargs(options)))

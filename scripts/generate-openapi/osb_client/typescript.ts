@@ -11,6 +11,9 @@ import {
   optionFor,
   optionsDescription,
   orderedProperties,
+  ownOperations,
+  parentOf,
+  syntheticClientTags,
   parameterDescription,
   pascal,
   readContract,
@@ -509,7 +512,11 @@ function tsMethod(
   const isSample = tag === 'Sample';
   const isAnimation = tag === 'Animation';
   const isBound = isSprite || isAnimation || isSample;
-  const clientApi = isAnimation ? 'this.animationApi' : 'this.api';
+  const clientApi = isAnimation
+    ? 'this.animationApi'
+    : isStatic
+      ? `new ${tag}API(this.configuration)`
+      : 'this.api';
   const boundFields = isSample
     ? '{ layer: this.layer, sample: this.sample }'
     : '{ layer: this.layer, sprite: this.sprite }';
@@ -948,9 +955,15 @@ function emitTypeScript(contract: Contract): void {
   emitTypeScriptOptions(dir, contract);
   const sections: Record<string, string[]> = { runtime: [], core: [], libraries: [] };
   const runtimeBound = runtimeTags(contract);
-  for (const [tag, operations] of [...contract.operations].sort()) {
-    const className = clientName(tag);
+  const allTags = [...new Set([...contract.operations.keys(), ...syntheticClientTags])].sort();
+  for (const tag of allTags) {
+    const allOperations = contract.operations.get(tag) ?? [];
+    const synthetic = (syntheticClientTags as readonly string[]).includes(tag);
     const isRuntime = runtimeBound.has(tag);
+    const operations = isRuntime ? allOperations : ownOperations(contract, tag);
+    const className = clientName(tag);
+    const parent = parentOf(tag);
+    const apiTag = synthetic ? (parent ?? tag) : tag;
     const section = sectionOf(tag);
     const outDir = join(dir, section);
     const baseOutDir = join(dir, 'base', section);
@@ -1044,8 +1057,13 @@ function emitTypeScript(contract: Contract): void {
         : []),
       ...(isRuntime
         ? [`import { disposeClient, isClientDisposed, type Disposable } from '../../../bridge';`]
-        : [`import type { ${tag}API } from '../../../api/${tag}API';`]),
+        : operations.length > 0
+          ? [`import { ${apiTag}API } from '../../../api/${apiTag}API';`]
+          : []),
       ...(isRuntime ? [`import type { ${tag}API } from '../../../api/${tag}API';`] : []),
+      ...(!isRuntime && parent
+        ? [`import { ${parent} as ${parent}Base } from './${parent}';`]
+        : []),
       ...[...results].sort().map(type => {
         const alias = modelAliases.get(type);
         return `import type { ${type}${alias ? ` as ${alias}` : ''} } from '../../../models/${type}';`;
@@ -1132,7 +1150,7 @@ function emitTypeScript(contract: Contract): void {
     let baseText: string;
     if (!isRuntime) {
       const baseDoc = jsdoc(`The stateless osbClient \`${className}\` base client.`);
-      baseText = `${baseImports.join('\n')}\n\n${baseDoc}export class ${className} {\n    /** The stateless native bridge configuration resolved by the \`${className}\` superset. */\n    protected static get configuration(): Configuration {\n        throw new Error('osbClient \`${className}\` must be bound to a stateless native bridge.');\n    }\n\n    /** The generated \`${tag}\` API client bound to the stateless native bridge. */\n    protected static get api(): ${tag}API {\n        throw new Error('osbClient \`${className}\` must be bound to a stateless native bridge.');\n    }${constantsText ? `\n\n${constantsText}` : ''}\n\n${methods}${extras}\n}\n`;
+      baseText = `${baseImports.join('\n')}\n\n${baseDoc}export abstract class ${className}${parent ? ` extends ${parent}Base` : ''} {\n    /** The stateless native bridge configuration resolved by the \`${className}\` superset. */\n    protected static get configuration(): Configuration {\n        throw new Error('osbClient \`${className}\` must be bound to a stateless native bridge.');\n    }\n\n    /** The generated \`${apiTag}\` API client bound to the stateless native bridge. */\n    protected static get api(): object {\n        throw new Error('osbClient \`${className}\` must be bound to a stateless native bridge.');\n    }${constantsText ? `\n\n${constantsText}` : ''}\n\n${methods}${extras}\n}\n`;
     } else {
       const baseDoc = jsdoc(`The abstract osbClient \`${className}\` base client.`);
       baseText = `${baseImports.join('\n')}\n\n${baseDoc}export abstract class ${className}${baseInheritance} implements Disposable {\n    /** Creates a new \`${className}\` base client. */\n${constructor}\n\n    /** Releases this client's native bridge, if it owns one. */\n    dispose(): void {\n        disposeClient(this);\n    }\n\n    /** Whether this client has been disposed. */\n    get isDisposed(): boolean {\n        return isClientDisposed(this);\n    }\n${baseHooks.length ? `\n${baseHooks.join('\n\n')}\n` : ''}\n${methods}${extras}\n}\n`;
@@ -1154,7 +1172,7 @@ function emitTypeScript(contract: Contract): void {
           ? `import { ioConfiguration } from '../../bridge';`
           : `import { statelessConfiguration } from '../../bridge';`,
     ];
-    publicImports.push(`import { ${tag}API } from '../../api/${tag}API';`);
+    publicImports.push(`import { ${apiTag}API } from '../../api/${apiTag}API';`);
     if (isAnimation) {
       publicImports.push(
         `import { AnimationAPI } from '../../api/AnimationAPI';`,
@@ -1197,7 +1215,7 @@ function emitTypeScript(contract: Contract): void {
             `${tsDoc(tag, op, optionFor(contract, op), [], '    ')}    static readonly ${op.name}: typeof ${className}Base.${op.name} = ${className}Base.${op.name};`
         )
         .join('\n\n');
-      publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export abstract class ${className} extends ${className}Base {\n    /** The shared stateless native bridge configuration. */\n    protected static get configuration(): Configuration {\n        return ${tag === 'IO' ? 'ioConfiguration()' : 'statelessConfiguration()'};\n    }\n\n    /** The generated \`${tag}\` API client bound to the stateless native bridge. */\n    protected static get api(): ${tag}API {\n        return new ${tag}API(this.configuration);\n    }${ownStaticMethods ? `\n\n${ownStaticMethods}` : ''}\n}\n`;
+      publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export abstract class ${className} extends ${className}Base {\n    /** The shared stateless native bridge configuration. */\n    protected static get configuration(): Configuration {\n        return ${tag === 'IO' ? 'ioConfiguration()' : 'statelessConfiguration()'};\n    }\n\n    /** The generated \`${apiTag}\` API client bound to the stateless native bridge. */\n    protected static get api(): ${apiTag}API {\n        return new ${apiTag}API(this.configuration);\n    }${ownStaticMethods ? `\n\n${ownStaticMethods}` : ''}\n}\n`;
     } else if (tag === 'Generator') {
       const classDoc = jsdoc(
         `The osbClient \`Generator\` client.\n\nThis is the only runtime client initialized explicitly. Remember to call \`dispose()\` after use to release its native runtime.`

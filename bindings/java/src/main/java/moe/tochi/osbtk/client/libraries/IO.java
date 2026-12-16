@@ -19,13 +19,4 @@ public abstract class IO extends moe.tochi.osbtk.client.base.libraries.IO {
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `IO` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static IOAPI api() {
-        return new IOAPI(configuration());
-    }
 }

@@ -19,13 +19,4 @@ public abstract class Text extends moe.tochi.osbtk.client.base.libraries.Text {
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Text` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static TextAPI api() {
-        return new TextAPI(configuration());
-    }
 }

@@ -9,15 +9,15 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Base.Runtime;
 
 /// <summary>
-/// The stateless OsbClient `Triangle3d` base client.
+/// The abstract stateless OsbClient `Triangle3d` base client.
 /// </summary>
-public class Triangle3d
+public abstract class Triangle3d : Sprite3d
 {
     /// <summary>The shared stateless native bridge configuration.</summary>
-    protected static Configuration Configuration => ClientSessions.StatelessConfiguration;
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
     /// <summary>The generated `Triangle3d` API client bound to the stateless native bridge.</summary>
-    protected static Triangle3dAPI Api =>
+    protected static new Triangle3dAPI Api =>
         new Triangle3dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 
     /// <summary>

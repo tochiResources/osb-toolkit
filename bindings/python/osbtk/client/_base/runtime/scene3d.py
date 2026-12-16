@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.scene3d_api import Scene3dAPI
 from ....models.baked_storyboard import BakedStoryboard
 from ....models.line3d_create_request import Line3dCreateRequest
@@ -23,10 +25,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Scene3d:
+class Scene3d(ABC):
     """The stateless osb_client `Scene3d` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Scene3d` must be bound to a stateless native bridge.")
@@ -71,7 +74,7 @@ class Scene3d:
             The updated scene
         """
         options = args[0] if args and isinstance(args[0], Scene3dAddChildOptions) else Scene3dAddChildOptions(*args, **kwargs)
-        return cls._api().add_child(Scene3dAddChildRequest(**to_kwargs(options)))
+        return Scene3dAPI(cls._configuration()).add_child(Scene3dAddChildRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -108,7 +111,7 @@ class Scene3d:
             The updated scene with all children appended
         """
         options = args[0] if args and isinstance(args[0], Scene3dAddChildrenOptions) else Scene3dAddChildrenOptions(*args, **kwargs)
-        return cls._api().add_children(Scene3dAddChildrenRequest(**to_kwargs(options)))
+        return Scene3dAPI(cls._configuration()).add_children(Scene3dAddChildrenRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -145,7 +148,7 @@ class Scene3d:
             The scene with the timeline added
         """
         options = args[0] if args and isinstance(args[0], Scene3dAddTimelineOptions) else Scene3dAddTimelineOptions(*args, **kwargs)
-        return cls._api().add_timeline(Scene3dAddTimelineRequest(**to_kwargs(options)))
+        return Scene3dAPI(cls._configuration()).add_timeline(Scene3dAddTimelineRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -226,7 +229,7 @@ class Scene3d:
             A new 3D line node
         """
         options = args[0] if args and isinstance(args[0], Line3dCreateOptions) else Line3dCreateOptions(*args, **kwargs)
-        return cls._api().create_line(Line3dCreateRequest(**to_kwargs(options)))
+        return Scene3dAPI(cls._configuration()).create_line(Line3dCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -272,7 +275,7 @@ class Scene3d:
             A new 3D mesh node
         """
         options = args[0] if args and isinstance(args[0], Mesh3dCreateOptions) else Mesh3dCreateOptions(*args, **kwargs)
-        return cls._api().create_mesh(Mesh3dCreateRequest(**to_kwargs(options)))
+        return Scene3dAPI(cls._configuration()).create_mesh(Mesh3dCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -332,7 +335,7 @@ class Scene3d:
             A new 3D node
         """
         options = args[0] if args and isinstance(args[0], Node3dCreateOptions) else Node3dCreateOptions(*args, **kwargs)
-        return cls._api().create_node(Node3dCreateRequest(**to_kwargs(options)))
+        return Scene3dAPI(cls._configuration()).create_node(Node3dCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -413,7 +416,7 @@ class Scene3d:
             A new 3D sprite node
         """
         options = args[0] if args and isinstance(args[0], Sprite3dCreateOptions) else Sprite3dCreateOptions(*args, **kwargs)
-        return cls._api().create_sprite(Sprite3dCreateRequest(**to_kwargs(options)))
+        return Scene3dAPI(cls._configuration()).create_sprite(Sprite3dCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -494,7 +497,7 @@ class Scene3d:
             A new 3D triangle node
         """
         options = args[0] if args and isinstance(args[0], Triangle3dCreateOptions) else Triangle3dCreateOptions(*args, **kwargs)
-        return cls._api().create_triangle(Triangle3dCreateRequest(**to_kwargs(options)))
+        return Scene3dAPI(cls._configuration()).create_triangle(Triangle3dCreateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -530,7 +533,7 @@ class Scene3d:
             Baked command spans
         """
         options = args[0] if args and isinstance(args[0], Scene3dGenerateOptions) else Scene3dGenerateOptions(*args, **kwargs)
-        return cls._api().generate(Scene3dGenerateRequest(**to_kwargs(options)))
+        return Scene3dAPI(cls._configuration()).generate(Scene3dGenerateRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -566,4 +569,4 @@ class Scene3d:
             The scene's keyframed span
         """
         options = args[0] if args and isinstance(args[0], Scene3dTimeRangeOptions) else Scene3dTimeRangeOptions(*args, **kwargs)
-        return cls._api().time_range(Scene3dTimeRangeRequest(**to_kwargs(options)))
+        return Scene3dAPI(cls._configuration()).time_range(Scene3dTimeRangeRequest(**to_kwargs(options)))

@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.procedural_api import ProceduralAPI
 from ....models.projection_context import ProjectionContext
 from ....models.sprite_generate_request import SpriteGenerateRequest
@@ -11,10 +13,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Procedural:
+class Procedural(ABC):
     """The stateless osb_client `Procedural` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Procedural` must be bound to a stateless native bridge.")
@@ -63,4 +66,4 @@ class Procedural:
             The generated sprite manifest
         """
         options = args[0] if args and isinstance(args[0], SpriteGenerateOptions) else SpriteGenerateOptions(*args, **kwargs)
-        return cls._api().generate(SpriteGenerateRequest(**to_kwargs(options)))
+        return ProceduralAPI(cls._configuration()).generate(SpriteGenerateRequest(**to_kwargs(options)))

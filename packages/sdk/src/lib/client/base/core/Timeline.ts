@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { TimelineAPI } from '../../../api/TimelineAPI';
+import { TimelineAPI } from '../../../api/TimelineAPI';
 import type { Channel2d } from '../../../models/Channel2d';
 import type { TimeRangeResult } from '../../../models/TimeRangeResult';
 import type { TimelineClipItem } from '../../../models/TimelineClipItem';
@@ -10,14 +10,14 @@ import { isHelperOptions, isTimelineAddOptions, isTimelineAllClipsOptions, isTim
 /**
  * The stateless osbClient `Timeline` base client.
  */
-export class Timeline {
+export abstract class Timeline {
     /** The stateless native bridge configuration resolved by the `Timeline` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Timeline` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Timeline` API client bound to the stateless native bridge. */
-    protected static get api(): TimelineAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Timeline` must be bound to a stateless native bridge.');
     }
 
@@ -59,7 +59,7 @@ export class Timeline {
         const options: TimelineAddOptions = isTimelineAddOptions(optionsOrChannel)
             ? optionsOrChannel
             : ({ channel: optionsOrChannel, timeline: timeline, start: start } as TimelineAddOptions);
-        return (await this.api.add(options)).value;
+        return (await new TimelineAPI(this.configuration).add(options)).value;
     }
 
     /**
@@ -89,7 +89,7 @@ export class Timeline {
         const options: TimelineAllClipsOptions = isTimelineAllClipsOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineAllClipsOptions);
-        return (await this.api.allClips(options)).value;
+        return (await new TimelineAPI(this.configuration).allClips(options)).value;
     }
 
     /**
@@ -128,7 +128,7 @@ export class Timeline {
         const options: HelperOptions = isHelperOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, input: input } as HelperOptions);
-        return (await this.api.call(options)).value;
+        return (await new TimelineAPI(this.configuration).call(options)).value;
     }
 
     /**
@@ -158,7 +158,7 @@ export class Timeline {
         const options: TimelineChildCountOptions = isTimelineChildCountOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineChildCountOptions);
-        return (await this.api.childCount(options)).value;
+        return (await new TimelineAPI(this.configuration).childCount(options)).value;
     }
 
     /**
@@ -188,7 +188,7 @@ export class Timeline {
         const options: TimelineClipCountOptions = isTimelineClipCountOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineClipCountOptions);
-        return (await this.api.clipCount(options)).value;
+        return (await new TimelineAPI(this.configuration).clipCount(options)).value;
     }
 
     /**
@@ -218,7 +218,7 @@ export class Timeline {
         const options: TimelineDurationOptions = isTimelineDurationOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineDurationOptions);
-        return (await this.api.duration(options)).value;
+        return (await new TimelineAPI(this.configuration).duration(options)).value;
     }
 
     /**
@@ -248,7 +248,7 @@ export class Timeline {
         const options: TimelineFlushOptions = isTimelineFlushOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineFlushOptions);
-        return (await this.api.flush(options)).value;
+        return (await new TimelineAPI(this.configuration).flush(options)).value;
     }
 
     /**
@@ -287,7 +287,7 @@ export class Timeline {
         const options: TimelineGroupOptions = isTimelineGroupOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline, child: child } as TimelineGroupOptions);
-        return (await this.api.group(options)).value;
+        return (await new TimelineAPI(this.configuration).group(options)).value;
     }
 
     /**
@@ -318,7 +318,7 @@ export class Timeline {
         const options: TimelineMergeOptions = isTimelineMergeOptions(optionsOrOther)
             ? optionsOrOther
             : ({ other: optionsOrOther, timeline: timeline } as TimelineMergeOptions);
-        return (await this.api.merge(options)).value;
+        return (await new TimelineAPI(this.configuration).merge(options)).value;
     }
 
     /**
@@ -327,7 +327,7 @@ export class Timeline {
      * @returns An empty timeline tree
      */
     static async new(): Promise<TimelineTree> {
-        return (await this.api._new({})).value;
+        return (await new TimelineAPI(this.configuration)._new({})).value;
     }
 
     /**
@@ -376,7 +376,7 @@ export class Timeline {
         const options: TimelineRepeatOptions = isTimelineRepeatOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline, count: count, pingPong: pingPong } as TimelineRepeatOptions);
-        return (await this.api.repeat(options)).value;
+        return (await new TimelineAPI(this.configuration).repeat(options)).value;
     }
 
     /**
@@ -425,7 +425,7 @@ export class Timeline {
         const options: TimelineReverseOptions = isTimelineReverseOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline, end: end, start: start } as TimelineReverseOptions);
-        return (await this.api.reverse(options)).value;
+        return (await new TimelineAPI(this.configuration).reverse(options)).value;
     }
 
     /**
@@ -466,7 +466,7 @@ export class Timeline {
         const options: TimelineScaleOptions = isTimelineScaleOptions(optionsOrFactor)
             ? optionsOrFactor
             : ({ factor: optionsOrFactor, timeline: timeline, anchor: anchor } as TimelineScaleOptions);
-        return (await this.api.scale(options)).value;
+        return (await new TimelineAPI(this.configuration).scale(options)).value;
     }
 
     /**
@@ -497,7 +497,7 @@ export class Timeline {
         const options: TimelineShiftOptions = isTimelineShiftOptions(optionsOrDelta)
             ? optionsOrDelta
             : ({ delta: optionsOrDelta, timeline: timeline } as TimelineShiftOptions);
-        return (await this.api.shift(options)).value;
+        return (await new TimelineAPI(this.configuration).shift(options)).value;
     }
 
     /**
@@ -538,7 +538,7 @@ export class Timeline {
         const options: TimelineSliceOptions = isTimelineSliceOptions(optionsOrStart)
             ? optionsOrStart
             : ({ start: optionsOrStart, timeline: timeline, end: end } as TimelineSliceOptions);
-        return (await this.api.slice(options)).value;
+        return (await new TimelineAPI(this.configuration).slice(options)).value;
     }
 
     /**
@@ -569,7 +569,7 @@ export class Timeline {
         const options: TimelineStaggerOptions = isTimelineStaggerOptions(optionsOrStep)
             ? optionsOrStep
             : ({ step: optionsOrStep, timeline: timeline } as TimelineStaggerOptions);
-        return (await this.api.stagger(options)).value;
+        return (await new TimelineAPI(this.configuration).stagger(options)).value;
     }
 
     /**
@@ -599,6 +599,6 @@ export class Timeline {
         const options: TimelineTimeRangeOptions = isTimelineTimeRangeOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline } as TimelineTimeRangeOptions);
-        return (await this.api.timeRange(options)).value ?? null;
+        return (await new TimelineAPI(this.configuration).timeRange(options)).value ?? null;
     }
 }

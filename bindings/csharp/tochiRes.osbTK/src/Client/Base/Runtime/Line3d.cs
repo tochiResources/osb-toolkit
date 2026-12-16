@@ -9,15 +9,15 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Base.Runtime;
 
 /// <summary>
-/// The stateless OsbClient `Line3d` base client.
+/// The abstract stateless OsbClient `Line3d` base client.
 /// </summary>
-public class Line3d
+public abstract class Line3d : Sprite3d
 {
     /// <summary>The shared stateless native bridge configuration.</summary>
-    protected static Configuration Configuration => ClientSessions.StatelessConfiguration;
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
     /// <summary>The generated `Line3d` API client bound to the stateless native bridge.</summary>
-    protected static Line3dAPI Api =>
+    protected static new Line3dAPI Api =>
         new Line3dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 
     /// <summary>

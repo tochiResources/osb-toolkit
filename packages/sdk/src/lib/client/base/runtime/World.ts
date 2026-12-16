@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { WorldAPI } from '../../../api/WorldAPI';
+import { WorldAPI } from '../../../api/WorldAPI';
 import type { ActiveItemResult } from '../../../models/ActiveItemResult';
 import type { BakeOptions } from '../../../models/BakeOptions';
 import type { DimensionKind } from '../../../models/DimensionKind';
@@ -24,14 +24,14 @@ import { isWorldAddCameraOptions, isWorldAddSceneOptions, isWorldAddTimelineOpti
 /**
  * The stateless osbClient `World` base client.
  */
-export class World {
+export abstract class World {
     /** The stateless native bridge configuration resolved by the `World` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `World` must be bound to a stateless native bridge.');
     }
 
     /** The generated `World` API client bound to the stateless native bridge. */
-    protected static get api(): WorldAPI {
+    protected static get api(): object {
         throw new Error('osbClient `World` must be bound to a stateless native bridge.');
     }
 
@@ -71,7 +71,7 @@ export class World {
         const options: WorldTimeOptions = isWorldTimeOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld, time: time } as WorldTimeOptions);
-        return this.api.activeCamera(options);
+        return new WorldAPI(this.configuration).activeCamera(options);
     }
 
     /**
@@ -110,7 +110,7 @@ export class World {
         const options: WorldTimeOptions = isWorldTimeOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld, time: time } as WorldTimeOptions);
-        return this.api.activeScene(options);
+        return new WorldAPI(this.configuration).activeScene(options);
     }
 
     /**
@@ -149,7 +149,7 @@ export class World {
         const options: WorldTimeOptions = isWorldTimeOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld, time: time } as WorldTimeOptions);
-        return this.api.activeTimeline(options);
+        return new WorldAPI(this.configuration).activeTimeline(options);
     }
 
     /**
@@ -180,7 +180,7 @@ export class World {
         const options: WorldAddCameraOptions = isWorldAddCameraOptions(optionsOrCamera)
             ? optionsOrCamera
             : ({ camera: optionsOrCamera, world: world } as WorldAddCameraOptions);
-        return this.api.addCamera(options);
+        return new WorldAPI(this.configuration).addCamera(options);
     }
 
     /**
@@ -211,7 +211,7 @@ export class World {
         const options: WorldAddSceneOptions = isWorldAddSceneOptions(optionsOrScene)
             ? optionsOrScene
             : ({ scene: optionsOrScene, world: world } as WorldAddSceneOptions);
-        return this.api.addScene(options);
+        return new WorldAPI(this.configuration).addScene(options);
     }
 
     /**
@@ -242,7 +242,7 @@ export class World {
         const options: WorldAddTimelineOptions = isWorldAddTimelineOptions(optionsOrTimeline)
             ? optionsOrTimeline
             : ({ timeline: optionsOrTimeline, world: world } as WorldAddTimelineOptions);
-        return this.api.addTimeline(options);
+        return new WorldAPI(this.configuration).addTimeline(options);
     }
 
     /**
@@ -518,7 +518,7 @@ export class World {
         const options: WorldCreateOptions = isWorldCreateOptions(optionsOrChildren)
             ? optionsOrChildren
             : ({ children: optionsOrChildren, color: color, kind: kind, name: name, opacity: opacity, pivot: pivot, position: position, rotation: rotation, rotationQuaternion: rotationQuaternion, rotationX: rotationX, rotationY: rotationY, rotationZ: rotationZ, scale: scale, space: space, timeline: timeline, zDepth: zDepth } as WorldCreateOptions);
-        return this.api.create(options);
+        return new WorldAPI(this.configuration).create(options);
     }
 
     /**
@@ -549,7 +549,7 @@ export class World {
         const options: WorldDistanceOptions = isWorldDistanceOptions(optionsOrDistance)
             ? optionsOrDistance
             : ({ distance: optionsOrDistance, world: world } as WorldDistanceOptions);
-        return this.api.dofAt(options);
+        return new WorldAPI(this.configuration).dofAt(options);
     }
 
     /**
@@ -588,7 +588,7 @@ export class World {
         const options: WorldGenerateOptions = isWorldGenerateOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld, options: optionsValue } as WorldGenerateOptions);
-        return this.api.generate(options);
+        return new WorldAPI(this.configuration).generate(options);
     }
 
     /**
@@ -619,7 +619,7 @@ export class World {
         const options: WorldDistanceOptions = isWorldDistanceOptions(optionsOrDistance)
             ? optionsOrDistance
             : ({ distance: optionsOrDistance, world: world } as WorldDistanceOptions);
-        return this.api.lodAt(options);
+        return new WorldAPI(this.configuration).lodAt(options);
     }
 
     /**
@@ -649,7 +649,7 @@ export class World {
         const options: WorldOptions = isWorldOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld } as WorldOptions);
-        return this.api.space(options);
+        return new WorldAPI(this.configuration).space(options);
     }
 
     /**
@@ -679,6 +679,6 @@ export class World {
         const options: WorldOptions = isWorldOptions(optionsOrWorld)
             ? optionsOrWorld
             : ({ world: optionsOrWorld } as WorldOptions);
-        return this.api.timeRange(options);
+        return new WorldAPI(this.configuration).timeRange(options);
     }
 }

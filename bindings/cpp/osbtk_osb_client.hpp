@@ -421,7 +421,7 @@ struct StoryboardCommand {
 };
 
 /// A sprite leaf inside a 2D scene.
-struct Sprite2d {
+struct Sprite2dModel {
     /// Whether the sprite composites additively.
     std::optional<bool> additive;
     /// The sprite's command list.
@@ -523,7 +523,7 @@ struct Node2dModel {
     /// A label for debugging.
     std::optional<std::string> name;
     /// A sprite leaf; absent for a group node.
-    std::optional<Sprite2d> sprite;
+    std::optional<Sprite2dModel> sprite;
     /// The node's per-field transform timeline.
     std::optional<TransformTimeline2d> timeline;
     /// The node's static transform channels.
@@ -4102,7 +4102,7 @@ inline std::string json(const MeshFace& value);
 inline std::string json(const Mesh2dModel& value);
 inline std::string json(const CubicBezierEasing& value);
 inline std::string json(const StoryboardCommand& value);
-inline std::string json(const Sprite2d& value);
+inline std::string json(const Sprite2dModel& value);
 inline std::string json(const TimelineKey& value);
 inline std::string json(const TimelineClip& value);
 inline std::string json(const TimelineModel& value);
@@ -4469,7 +4469,7 @@ inline std::string json(const StoryboardCommand& value) {
     return body;
 }
 
-inline std::string json(const Sprite2d& value) {
+inline std::string json(const Sprite2dModel& value) {
     std::string body = "{";
     bool first = true;
     const auto add = [&](const char* key, const std::string& encoded) {
@@ -9166,9 +9166,11 @@ class EffectGenerator;
 
 namespace detail {
 
-/// The stateless osb_client `Core` base client.
+/// The abstract stateless osb_client `Core` base client.
 class CoreBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~CoreBase() = 0;
     /// Evaluate a named easing function at a normalized time in 0..1.
     static double apply_easing(const ApplyEasingOptions& options);
 
@@ -9212,15 +9214,20 @@ public:
     static std::string version();
 
 protected:
+    /// Creates the stateless base client.
+    CoreBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
     /// A stateless sdk::Client helper bound to the shared bridge.
     static sdk::Client impl() { return sdk::Client(configuration()); }
 };
+inline CoreBase::~CoreBase() = default;
 
-/// The stateless osb_client `Curve` base client.
+/// The abstract stateless osb_client `Curve` base client.
 class CurveBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~CurveBase() = 0;
     /// Sample points along a circular arc defined by center, radius and sweep angle.
     static sdk::PointList arc(const ArcOptions& options);
 
@@ -9342,15 +9349,20 @@ public:
     static sdk::Vector2 tangent(sdk::CurveSpec curve, double t, bool by_arc_length);
 
 protected:
+    /// Creates the stateless base client.
+    CurveBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
     /// A stateless sdk::Curve helper bound to the shared bridge.
     static sdk::Curve impl() { return sdk::Curve(configuration()); }
 };
+inline CurveBase::~CurveBase() = default;
 
-/// The stateless osb_client `Parsing` base client.
+/// The abstract stateless osb_client `Parsing` base client.
 class ParsingBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~ParsingBase() = 0;
     /// Serialize a beatmap model back to .osu text.
     static Json export_osu(const ExportOsuOptions& options);
 
@@ -9394,6 +9406,8 @@ public:
     static sdk::PointList simplify(std::vector<sdk::Vector2> points, double tolerance);
 
 protected:
+    /// Creates the stateless base client.
+    ParsingBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
     /// A stateless curve helper bound to the shared bridge.
@@ -9401,10 +9415,13 @@ protected:
     /// A stateless sdk::Storyboarding helper bound to the shared bridge.
     static sdk::Storyboarding impl() { return sdk::Storyboarding(configuration()); }
 };
+inline ParsingBase::~ParsingBase() = default;
 
-/// The stateless osb_client `IO` base client.
+/// The abstract stateless osb_client `IO` base client.
 class IOBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~IOBase() = 0;
     /// Copy a file from one path to another.
     static void copy(const IoTransferOptions& options);
 
@@ -9496,13 +9513,18 @@ public:
     static Json write_string(std::string content, std::string path);
 
 protected:
+    /// Creates the stateless base client.
+    IOBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline IOBase::~IOBase() = default;
 
-/// The stateless osb_client `Keyframe` base client.
+/// The abstract stateless osb_client `Keyframe` base client.
 class KeyframeBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~KeyframeBase() = 0;
     /// Snap keyframe times to a beat grid with optional offset and subdivision.
     static Json align_keyframes(const KeyframeAlignKeyframesOptions& options);
 
@@ -9870,13 +9892,18 @@ public:
     static double stagger(int index, double step);
 
 protected:
+    /// Creates the stateless base client.
+    KeyframeBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline KeyframeBase::~KeyframeBase() = default;
 
-/// The stateless osb_client `Timeline` base client.
+/// The abstract stateless osb_client `Timeline` base client.
 class TimelineBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~TimelineBase() = 0;
     /// Add a keyframe channel clip to a timeline at a start time.
     static Json add(const TimelineAddOptions& options);
 
@@ -10004,13 +10031,18 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<TimelineTree, T>, int> = 0> static Json time_range(T&& value);
 
 protected:
+    /// Creates the stateless base client.
+    TimelineBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline TimelineBase::~TimelineBase() = default;
 
-/// The stateless osb_client `Color` base client.
+/// The abstract stateless osb_client `Color` base client.
 class ColorBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~ColorBase() = 0;
     /// Rotate a color's HSL hue by the given angle in degrees.
     static Json adjust_hue(const ColorAdjustHueOptions& options);
 
@@ -10339,13 +10371,18 @@ public:
     static Json with_alpha(double alpha, sdk::Color4 color);
 
 protected:
+    /// Creates the stateless base client.
+    ColorBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline ColorBase::~ColorBase() = default;
 
-/// The stateless osb_client `Command` base client.
+/// The abstract stateless osb_client `Command` base client.
 class CommandBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~CommandBase() = 0;
     /// Snap command times to a beat grid and quantize scalar values to a step.
     static Json align_commands(const CommandAlignCommandsOptions& options);
 
@@ -10545,13 +10582,18 @@ public:
     static Json split_commands(double at, std::vector<StoryboardCommand> commands);
 
 protected:
+    /// Creates the stateless base client.
+    CommandBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline CommandBase::~CommandBase() = default;
 
-/// The stateless osb_client `Origin` base client.
+/// The abstract stateless osb_client `Origin` base client.
 class OriginBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~OriginBase() = 0;
     /// Dispatch a raw origin helper by name.
     static Json call(const HelperOptions& options);
 
@@ -10586,13 +10628,18 @@ public:
     static Json resolve_anchor3d(sdk::Vector3 anchor, double height, sdk::OsbOrigin origin, double width);
 
 protected:
+    /// Creates the stateless base client.
+    OriginBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline OriginBase::~OriginBase() = default;
 
-/// The stateless osb_client `Easing` base client.
+/// The abstract stateless osb_client `Easing` base client.
 class EasingBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~EasingBase() = 0;
     /// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
     static double amplify_bezier(const EasingAmplifyBezierOptions& options);
 
@@ -10702,13 +10749,19 @@ public:
     static double stretch_easing(std::string easing, double from, double t, double to);
 
 protected:
+    /// Creates the stateless base client.
+    EasingBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline EasingBase::~EasingBase() = default;
 
-/// The stateless osb_client `StoryboardField` base client.
+/// The abstract stateless osb_client `StoryboardField` base client.
 class StoryboardFieldBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~StoryboardFieldBase() = 0;
+
     /// The compact storyboard bounds (0, 0) to (640, 480).
     static inline const sdk::Box2 BoundsCompact = sdk::Box2{sdk::Vector2{0, 0}, sdk::Vector2{640, 480}};
 
@@ -10735,7 +10788,6 @@ public:
 
     /// The widescreen 16:9 storyboard width in pixels (854).
     static constexpr double WidthWidescreen = 854;
-
     /// Return the compact storyboard bounds (0, 0) to (640, 480).
     static sdk::Box2 get_bounds_compact();
 
@@ -10749,13 +10801,19 @@ public:
     static sdk::Vector2 get_size_widescreen();
 
 protected:
+    /// Creates the stateless base client.
+    StoryboardFieldBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline StoryboardFieldBase::~StoryboardFieldBase() = default;
 
-/// The stateless osb_client `OsuPlayfield` base client.
+/// The abstract stateless osb_client `OsuPlayfield` base client.
 class OsuPlayfieldBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~OsuPlayfieldBase() = 0;
+
     /// The compact playfield bottom-centre origin in storyboard pixels (320, 480).
     static inline const sdk::Vector2 Bottom = sdk::Vector2{320, 480};
 
@@ -10848,7 +10906,6 @@ public:
 
     /// The osu! playfield width in osu! pixels (512).
     static constexpr double Width = 512;
-
     /// Return the storyboard centre (320, 240).
     static sdk::Vector2 get_centre();
 
@@ -10880,13 +10937,18 @@ public:
     static sdk::Vector2 get_storyboard_widescreen_size();
 
 protected:
+    /// Creates the stateless base client.
+    OsuPlayfieldBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline OsuPlayfieldBase::~OsuPlayfieldBase() = default;
 
-/// The stateless osb_client `Beatmap` base client.
+/// The abstract stateless osb_client `Beatmap` base client.
 class BeatmapBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~BeatmapBase() = 0;
     /// Return the beat duration in milliseconds from the timing point active at a time.
     static double beat_duration_at(const BeatmapTimeOptions& options);
 
@@ -10954,13 +11016,18 @@ public:
     static Json timing_ticks(BeatmapModel beatmap, double end_time, int snap_divisor, double start_time);
 
 protected:
+    /// Creates the stateless base client.
+    BeatmapBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline BeatmapBase::~BeatmapBase() = default;
 
-/// The stateless osb_client `Camera2d` base client.
+/// The abstract stateless osb_client `Camera2d` base client.
 class Camera2dBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Camera2dBase() = 0;
     /// Create an empty 2D camera value to add to a world.
     static Json create();
 
@@ -10971,13 +11038,18 @@ public:
     static Json state_at(Camera2dModel camera, double time);
 
 protected:
+    /// Creates the stateless base client.
+    Camera2dBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline Camera2dBase::~Camera2dBase() = default;
 
-/// The stateless osb_client `Camera3d` base client.
+/// The abstract stateless osb_client `Camera3d` base client.
 class Camera3dBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Camera3dBase() = 0;
     /// Create an empty 3D camera value of the requested kind.
     static Json create(const Camera3dCreateOptions& options);
 
@@ -11012,13 +11084,18 @@ public:
     static Json to_screen_space(Camera3dState camera, sdk::Vector3 point, Matrix4 transform);
 
 protected:
+    /// Creates the stateless base client.
+    Camera3dBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline Camera3dBase::~Camera3dBase() = default;
 
-/// The stateless osb_client `ControlPoint` base client.
+/// The abstract stateless osb_client `ControlPoint` base client.
 class ControlPointBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~ControlPointBase() = 0;
     /// Return the control point's effective beats per minute.
     static double bpm(const ControlPointValueOptions& options);
 
@@ -11032,13 +11109,18 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<ControlPointModel, T>, int> = 0> static bool is_inherited(T&& value);
 
 protected:
+    /// Creates the stateless base client.
+    ControlPointBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline ControlPointBase::~ControlPointBase() = default;
 
-/// The stateless osb_client `Diagnostics` base client.
+/// The abstract stateless osb_client `Diagnostics` base client.
 class DiagnosticsBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~DiagnosticsBase() = 0;
     /// Diagnose a beatmap model for timing, structure and metadata issues.
     static Json diagnose_beatmap(const DiagnoseBeatmapOptions& options);
 
@@ -11064,15 +11146,20 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<Storyboard, T>, int> = 0> static Json diagnose_storyboard(T&& value);
 
 protected:
+    /// Creates the stateless base client.
+    DiagnosticsBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
     /// A stateless sdk::Diagnostics helper bound to the shared bridge.
     static sdk::Diagnostics impl() { return sdk::Diagnostics(configuration()); }
 };
+inline DiagnosticsBase::~DiagnosticsBase() = default;
 
-/// The stateless osb_client `Optimize` base client.
+/// The abstract stateless osb_client `Optimize` base client.
 class OptimizeBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~OptimizeBase() = 0;
     /// Re-export .osb storyboard text using the requested writer settings.
     static std::string export_osb(const ExportOsbOptions& options);
 
@@ -11107,15 +11194,20 @@ public:
     static Json optimize_storyboard(std::string options, std::string storyboard);
 
 protected:
+    /// Creates the stateless base client.
+    OptimizeBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
     /// A stateless sdk::Optimize helper bound to the shared bridge.
     static sdk::Optimize impl() { return sdk::Optimize(configuration()); }
 };
+inline OptimizeBase::~OptimizeBase() = default;
 
-/// The stateless osb_client `Image` base client.
+/// The abstract stateless osb_client `Image` base client.
 class ImageBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~ImageBase() = 0;
     /// Read an image's dimensions and format metadata from a file path.
     static Json info(const PathOptions& options);
 
@@ -11129,15 +11221,20 @@ public:
     static Json process(ImageOptions options, std::string output, std::string path);
 
 protected:
+    /// Creates the stateless base client.
+    ImageBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
     /// A stateless sdk::Image helper bound to the shared bridge.
     static sdk::Image impl() { return sdk::Image(configuration()); }
 };
+inline ImageBase::~ImageBase() = default;
 
-/// The stateless osb_client `ImageGen` base client.
+/// The abstract stateless osb_client `ImageGen` base client.
 class ImageGenBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~ImageGenBase() = 0;
     /// Pack frame images into a sprite atlas and return its frames and output metadata.
     static Json pack_atlas(const AtlasOptions& options);
 
@@ -11160,15 +11257,20 @@ public:
     static Json render_shapes(int width, int height, std::vector<Shape> shapes, std::string output, std::optional<RgbaColor> background, std::optional<int> supersample);
 
 protected:
+    /// Creates the stateless base client.
+    ImageGenBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
     /// A stateless sdk::ImageGen helper bound to the shared bridge.
     static sdk::ImageGen impl() { return sdk::ImageGen(configuration()); }
 };
+inline ImageGenBase::~ImageGenBase() = default;
 
-/// The stateless osb_client `Media` base client.
+/// The abstract stateless osb_client `Media` base client.
 class MediaBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~MediaBase() = 0;
     /// Encode an image sequence into a video file and return its media metadata.
     static Json encode_video(const EncodeVideoOptions& options);
 
@@ -11254,15 +11356,20 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json info(T&& value);
 
 protected:
+    /// Creates the stateless base client.
+    MediaBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
     /// A stateless sdk::Media helper bound to the shared bridge.
     static sdk::Media impl() { return sdk::Media(configuration()); }
 };
+inline MediaBase::~MediaBase() = default;
 
-/// The stateless osb_client `Loop` base client.
+/// The abstract stateless osb_client `Loop` base client.
 class LoopBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~LoopBase() = 0;
     /// Detect a repeating loop period in a channel or sample sequence.
     static Json detect(const LoopDetectOptions& options);
 
@@ -11270,13 +11377,18 @@ public:
     static Json detect(double max_period, double min_period, std::vector<LoopSample> samples, double tolerance);
 
 protected:
+    /// Creates the stateless base client.
+    LoopBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline LoopBase::~LoopBase() = default;
 
-/// The stateless osb_client `Orientation` base client.
+/// The abstract stateless osb_client `Orientation` base client.
 class OrientationBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~OrientationBase() = 0;
     /// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
     static Json resolve(const OrientationResolveOptions& options);
 
@@ -11284,13 +11396,18 @@ public:
     static Json resolve(ProjectionContext context, std::string orientation);
 
 protected:
+    /// Creates the stateless base client.
+    OrientationBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline OrientationBase::~OrientationBase() = default;
 
-/// The stateless osb_client `Procedural` base client.
+/// The abstract stateless osb_client `Procedural` base client.
 class ProceduralBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~ProceduralBase() = 0;
     /// Generate procedural sprite resources and return the manifest of written files.
     static Json generate(const SpriteGenerateOptions& options);
 
@@ -11298,13 +11415,18 @@ public:
     static Json generate(std::vector<double> anchor, sdk::Vector2 bitmap_size, ProjectionContext context, std::string out_dir, std::string projection, std::string source_path);
 
 protected:
+    /// Creates the stateless base client.
+    ProceduralBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline ProceduralBase::~ProceduralBase() = default;
 
-/// The stateless osb_client `Subdivision` base client.
+/// The abstract stateless osb_client `Subdivision` base client.
 class SubdivisionBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~SubdivisionBase() = 0;
     /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
     static Json sprite(const SubdivisionOptions& options);
 
@@ -11312,13 +11434,18 @@ public:
     static Json sprite(std::vector<double> anchor, sdk::Vector2 bitmap_size, ProjectionContext context, std::string projection);
 
 protected:
+    /// Creates the stateless base client.
+    SubdivisionBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline SubdivisionBase::~SubdivisionBase() = default;
 
-/// The stateless osb_client `Text` base client.
+/// The abstract stateless osb_client `Text` base client.
 class TextBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~TextBase() = 0;
     /// Lay out text against a bitmap glyph atlas and return positioned glyphs.
     static Json layout(const TextLayoutOptions& options);
 
@@ -11338,13 +11465,18 @@ public:
     static Json plane(GlyphAtlas atlas, std::string text, std::optional<TextOptions> layout_options);
 
 protected:
+    /// Creates the stateless base client.
+    TextBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline TextBase::~TextBase() = default;
 
-/// The stateless osb_client `Scene2d` base client.
+/// The abstract stateless osb_client `Scene2d` base client.
 class Scene2dBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Scene2dBase() = 0;
     /// Append a child node, storyboard sprite or sprite group to a 2D scene and convert it into a 2D node.
     static Json add_child(const Scene2dAddChildOptions& options);
 
@@ -11451,13 +11583,18 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json time_range(T&& value);
 
 protected:
+    /// Creates the stateless base client.
+    Scene2dBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline Scene2dBase::~Scene2dBase() = default;
 
-/// The stateless osb_client `Scene3d` base client.
+/// The abstract stateless osb_client `Scene3d` base client.
 class Scene3dBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Scene3dBase() = 0;
     /// Append a child node, storyboard sprite or sprite group to a 3D scene and convert it into a 3D node.
     static Json add_child(const Scene3dAddChildOptions& options);
 
@@ -11555,217 +11692,18 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json time_range(T&& value);
 
 protected:
+    /// Creates the stateless base client.
+    Scene3dBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline Scene3dBase::~Scene3dBase() = default;
 
-/// The stateless osb_client `Line2d` base client.
-class Line2dBase {
-public:
-    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(const Line2dCreateOptions& options);
-
-    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create(T&& value);
-
-    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
-
-    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-
-/// The stateless osb_client `Line3d` base client.
-class Line3dBase {
-public:
-    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(const Line3dCreateOptions& options);
-
-    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create(T&& value);
-
-    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
-
-    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(const Line3dExCreateOptions& options);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_ex(T&& value);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps, std::optional<int> origin);
-
-    /// Create an extended 3D line node with separate cap, edge and thickness settings.
-    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps, std::optional<int> origin, std::optional<double> start_thickness);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-
-/// The stateless osb_client `Mesh2d` base client.
-class Mesh2dBase {
-public:
-    /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    static Json create(const Mesh2dCreateOptions& options);
-
-    /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    static Json create();
-
-    /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<double>>, T>, int> = 0> static Json create(T&& value);
-
-    /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    static Json create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
-
-    /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    static Json create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
-
-    /// Create a 2D mesh node with optional texture, origin and bitmap size.
-    static Json create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> texture_path);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-
-/// The stateless osb_client `Mesh3d` base client.
-class Mesh3dBase {
-public:
-    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
-    static Json create(const Mesh3dCreateOptions& options);
-
-    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
-    static Json create();
-
-    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json create(T&& value);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-
-/// The stateless osb_client `Node2d` base client.
-class Node2dBase {
-public:
-    /// Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.
-    static Json add_child(const Node2dAddChildOptions& options);
-
-    /// Append a child node, storyboard sprite or sprite group to a 2D group node and convert it into a 2D node.
-    static Json add_child(Node2dChild child, Node2dModel node);
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.
-    static Json add_children(const Node2dAddChildrenOptions& options);
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 2D group node in one call.
-    static Json add_children(std::vector<Node2dChild> children, Node2dModel node);
-
-    /// Create an empty 2D group node with an optional name and layer.
-    static Json create(const Node2dCreateOptions& options);
-
-    /// Create an empty 2D group node with an optional name and layer.
-    static Json create();
-
-    /// Create an empty 2D group node with an optional name and layer.
-    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::OsbLayer>, T>, int> = 0> static Json create(T&& value);
-
-    /// Create an empty 2D group node with an optional name and layer.
-    static Json create(std::optional<sdk::OsbLayer> layer, std::optional<std::string> name);
-
-    /// Return the 2D node subtree's keyframed time span.
-    static Json time_range(const Node2dTimeRangeOptions& options);
-
-    /// Return the 2D node subtree's keyframed time span.
-    template <typename T, std::enable_if_t<std::is_constructible_v<Node2dModel, T>, int> = 0> static Json time_range(T&& value);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-
-/// The stateless osb_client `Node3d` base client.
-class Node3dBase {
-public:
-    /// Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
-    static Json add_child(const Node3dAddChildOptions& options);
-
-    /// Append a child node, storyboard sprite or sprite group to a 3D group node and convert it into a 3D node.
-    static Json add_child(Node3dChild child, Node3dModel node);
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
-    static Json add_children(const Node3dAddChildrenOptions& options);
-
-    /// Append several child nodes, storyboard sprites and sprite groups to a 3D group node in one call.
-    static Json add_children(std::vector<Node3dChild> children, Node3dModel node);
-
-    /// Create an empty 3D group node with an optional name and layer.
-    static Json create(const Node3dCreateOptions& options);
-
-    /// Create an empty 3D group node with an optional name and layer.
-    static Json create();
-
-    /// Create an empty 3D group node with an optional name and layer.
-    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> static Json create(T&& value);
-
-    /// Create an empty 3D group node with an optional name and layer.
-    static Json create(sdk::OsbLayer layer, std::string name);
-
-    /// Return the 3D node subtree's keyframed time span.
-    static Json time_range(const Node3dTimeRangeOptions& options);
-
-    /// Return the 3D node subtree's keyframed time span.
-    template <typename T, std::enable_if_t<std::is_constructible_v<Node3dModel, T>, int> = 0> static Json time_range(T&& value);
-
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-
-/// The stateless osb_client `Object2d` base client.
+/// The abstract stateless osb_client `Object2d` base client.
 class Object2dBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Object2dBase() = 0;
     /// Append a child node, storyboard sprite or sprite group to a 2D object node and convert it into a 2D node.
     static Json add_child(const Node2dAddChildOptions& options);
 
@@ -11785,13 +11723,61 @@ public:
     static Json state_at(Node2dModel node, double time);
 
 protected:
+    /// Creates the stateless base client.
+    Object2dBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline Object2dBase::~Object2dBase() = default;
 
-/// The stateless osb_client `Object3d` base client.
+/// The abstract stateless osb_client `Sprite2d` base client.
+class Sprite2dBase : public Object2dBase {
+public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Sprite2dBase() = 0;
+
+
+protected:
+    /// Creates the stateless base client.
+    Sprite2dBase() = default;
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Sprite2dBase::~Sprite2dBase() = default;
+
+/// The abstract stateless osb_client `Line2d` base client.
+class Line2dBase : public Sprite2dBase {
+public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Line2dBase() = 0;
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
+    static Json create(const Line2dCreateOptions& options);
+
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create(T&& value);
+
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
+
+protected:
+    /// Creates the stateless base client.
+    Line2dBase() = default;
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Line2dBase::~Line2dBase() = default;
+
+/// The abstract stateless osb_client `Object3d` base client.
 class Object3dBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Object3dBase() = 0;
     /// Append a child node, storyboard sprite or sprite group to a 3D object node and convert it into a 3D node.
     static Json add_child(const Node3dAddChildOptions& options);
 
@@ -11847,13 +11833,215 @@ public:
     static Json state_at(Node3dModel node, double time);
 
 protected:
+    /// Creates the stateless base client.
+    Object3dBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline Object3dBase::~Object3dBase() = default;
 
-/// The stateless osb_client `Triangle2d` base client.
-class Triangle2dBase {
+/// The abstract stateless osb_client `Sprite3d` base client.
+class Sprite3dBase : public Object3dBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Sprite3dBase() = 0;
+
+
+protected:
+    /// Creates the stateless base client.
+    Sprite3dBase() = default;
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Sprite3dBase::~Sprite3dBase() = default;
+
+/// The abstract stateless osb_client `Line3d` base client.
+class Line3dBase : public Sprite3dBase {
+public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Line3dBase() = 0;
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
+    static Json create(const Line3dCreateOptions& options);
+
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create(T&& value);
+
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
+
+    /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
+    static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(const Line3dExCreateOptions& options);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int> = 0> static Json create_ex(T&& value);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps, std::optional<int> origin);
+
+    /// Create an extended 3D line node with separate cap, edge and thickness settings.
+    static Json create_ex(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<double> cap_overlap, std::optional<std::string> cap_sprite, std::optional<double> edge_overlap, std::optional<std::string> edge_sprite, std::optional<bool> enable_end_cap, std::optional<bool> enable_start_cap, std::optional<double> end_thickness, std::optional<bool> oriented_caps, std::optional<int> origin, std::optional<double> start_thickness);
+
+protected:
+    /// Creates the stateless base client.
+    Line3dBase() = default;
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Line3dBase::~Line3dBase() = default;
+
+/// The abstract stateless osb_client `Mesh2d` base client.
+class Mesh2dBase : public Sprite2dBase {
+public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Mesh2dBase() = 0;
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
+    static Json create(const Mesh2dCreateOptions& options);
+
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
+    static Json create();
+
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::vector<double>>, T>, int> = 0> static Json create(T&& value);
+
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
+    static Json create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name);
+
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
+    static Json create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin);
+
+    /// Create a 2D mesh node with optional texture, origin and bitmap size.
+    static Json create(std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> texture_path);
+
+protected:
+    /// Creates the stateless base client.
+    Mesh2dBase() = default;
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Mesh2dBase::~Mesh2dBase() = default;
+
+/// The abstract stateless osb_client `Mesh3d` base client.
+class Mesh3dBase : public Sprite3dBase {
+public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Mesh3dBase() = 0;
+    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
+    static Json create(const Mesh3dCreateOptions& options);
+
+    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
+    static Json create();
+
+    /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std::string>, T>, int> = 0> static Json create(T&& value);
+
+protected:
+    /// Creates the stateless base client.
+    Mesh3dBase() = default;
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Mesh3dBase::~Mesh3dBase() = default;
+
+/// The abstract stateless osb_client `Node2d` base client.
+class Node2dBase : public Object2dBase {
+public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Node2dBase() = 0;
+    /// Create an empty 2D group node with an optional name and layer.
+    static Json create(const Node2dCreateOptions& options);
+
+    /// Create an empty 2D group node with an optional name and layer.
+    static Json create();
+
+    /// Create an empty 2D group node with an optional name and layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<sdk::OsbLayer>, T>, int> = 0> static Json create(T&& value);
+
+    /// Create an empty 2D group node with an optional name and layer.
+    static Json create(std::optional<sdk::OsbLayer> layer, std::optional<std::string> name);
+
+    /// Return the 2D node subtree's keyframed time span.
+    static Json time_range(const Node2dTimeRangeOptions& options);
+
+    /// Return the 2D node subtree's keyframed time span.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Node2dModel, T>, int> = 0> static Json time_range(T&& value);
+
+protected:
+    /// Creates the stateless base client.
+    Node2dBase() = default;
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Node2dBase::~Node2dBase() = default;
+
+/// The abstract stateless osb_client `Node3d` base client.
+class Node3dBase : public Object3dBase {
+public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Node3dBase() = 0;
+    /// Create an empty 3D group node with an optional name and layer.
+    static Json create(const Node3dCreateOptions& options);
+
+    /// Create an empty 3D group node with an optional name and layer.
+    static Json create();
+
+    /// Create an empty 3D group node with an optional name and layer.
+    template <typename T, std::enable_if_t<std::is_constructible_v<sdk::OsbLayer, T>, int> = 0> static Json create(T&& value);
+
+    /// Create an empty 3D group node with an optional name and layer.
+    static Json create(sdk::OsbLayer layer, std::string name);
+
+    /// Return the 3D node subtree's keyframed time span.
+    static Json time_range(const Node3dTimeRangeOptions& options);
+
+    /// Return the 3D node subtree's keyframed time span.
+    template <typename T, std::enable_if_t<std::is_constructible_v<Node3dModel, T>, int> = 0> static Json time_range(T&& value);
+
+protected:
+    /// Creates the stateless base client.
+    Node3dBase() = default;
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Node3dBase::~Node3dBase() = default;
+
+/// The abstract stateless osb_client `Triangle2d` base client.
+class Triangle2dBase : public Sprite2dBase {
+public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Triangle2dBase() = 0;
     /// Create a 2D triangle node with optional texture, origin and bitmap size.
     static Json create(const Triangle2dCreateOptions& options);
 
@@ -11870,13 +12058,18 @@ public:
     static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<sdk::OsbOrigin> origin, std::optional<std::string> name);
 
 protected:
+    /// Creates the stateless base client.
+    Triangle2dBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline Triangle2dBase::~Triangle2dBase() = default;
 
-/// The stateless osb_client `Triangle3d` base client.
-class Triangle3dBase {
+/// The abstract stateless osb_client `Triangle3d` base client.
+class Triangle3dBase : public Sprite3dBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~Triangle3dBase() = 0;
     /// Create a 3D triangle node with optional texture, origin and bitmap size.
     static Json create(const Triangle3dCreateOptions& options);
 
@@ -11893,13 +12086,18 @@ public:
     static Json create(std::string texture_path, std::optional<std::vector<double>> bitmap_size, std::optional<std::string> name, std::optional<int> origin);
 
 protected:
+    /// Creates the stateless base client.
+    Triangle3dBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline Triangle3dBase::~Triangle3dBase() = default;
 
-/// The stateless osb_client `World` base client.
+/// The abstract stateless osb_client `World` base client.
 class WorldBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~WorldBase() = 0;
     /// Select the active world camera: the active-command camera with the largest index.
     static Json active_camera(const WorldTimeOptions& options);
 
@@ -12033,13 +12231,18 @@ public:
     template <typename T, std::enable_if_t<std::is_constructible_v<WorldModel, T>, int> = 0> static Json time_range(T&& value);
 
 protected:
+    /// Creates the stateless base client.
+    WorldBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline WorldBase::~WorldBase() = default;
 
-/// The stateless osb_client `TimelineContext` base client.
+/// The abstract stateless osb_client `TimelineContext` base client.
 class TimelineContextBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~TimelineContextBase() = 0;
     /// Return the active .osu beatmap selected by a timeline's mapset and difficulty context.
     static Json active_beatmap(const TimelineContextOptions& options);
 
@@ -12116,13 +12319,18 @@ public:
     static Json select_mapset(std::string name, TimelineContextModel timeline);
 
 protected:
+    /// Creates the stateless base client.
+    TimelineContextBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
+inline TimelineContextBase::~TimelineContextBase() = default;
 
-/// The stateless osb_client `Helpers` base client.
+/// The abstract stateless osb_client `Helpers` base client.
 class HelpersBase {
 public:
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~HelpersBase() = 0;
     /// Dispatch a shared motion-graphics helper by name with a raw input object.
     static Json call(const HelperOptions& options);
 
@@ -12151,11 +12359,14 @@ public:
     static Json keyframes(std::string name, std::string input);
 
 protected:
+    /// Creates the stateless base client.
+    HelpersBase() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
     /// A stateless sdk::Scene3d::Helpers helper bound to the shared bridge.
     static sdk::Scene3d::Helpers impl() { return sdk::Scene3d::Helpers(configuration()); }
 };
+inline HelpersBase::~HelpersBase() = default;
 
 /// The abstract osb_client `Sprite` base client.
 class SpriteBase {
@@ -13793,6 +14004,28 @@ protected:
 };
 inline Scene3d::~Scene3d() = default;
 
+/// The abstract stateless osb_client `Object2d` client. Call its static methods directly; it cannot be initialized explicitly.
+class Object2d : public detail::Object2dBase {
+public:
+    /// Pure virtual destructor so the stateless client cannot be instantiated.
+    virtual ~Object2d() = 0;
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Object2d::~Object2d() = default;
+
+/// The abstract stateless osb_client `Sprite2d` client. Call its static methods directly; it cannot be initialized explicitly.
+class Sprite2d : public detail::Sprite2dBase {
+public:
+    /// Pure virtual destructor so the stateless client cannot be instantiated.
+    virtual ~Sprite2d() = 0;
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Sprite2d::~Sprite2d() = default;
+
 /// The abstract stateless osb_client `Line2d` client. Call its static methods directly; it cannot be initialized explicitly.
 class Line2d : public detail::Line2dBase {
 public:
@@ -13803,6 +14036,28 @@ protected:
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
 inline Line2d::~Line2d() = default;
+
+/// The abstract stateless osb_client `Object3d` client. Call its static methods directly; it cannot be initialized explicitly.
+class Object3d : public detail::Object3dBase {
+public:
+    /// Pure virtual destructor so the stateless client cannot be instantiated.
+    virtual ~Object3d() = 0;
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Object3d::~Object3d() = default;
+
+/// The abstract stateless osb_client `Sprite3d` client. Call its static methods directly; it cannot be initialized explicitly.
+class Sprite3d : public detail::Sprite3dBase {
+public:
+    /// Pure virtual destructor so the stateless client cannot be instantiated.
+    virtual ~Sprite3d() = 0;
+protected:
+    /// The shared stateless native bridge configuration.
+    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
+};
+inline Sprite3d::~Sprite3d() = default;
 
 /// The abstract stateless osb_client `Line3d` client. Call its static methods directly; it cannot be initialized explicitly.
 class Line3d : public detail::Line3dBase {
@@ -13858,28 +14113,6 @@ protected:
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
 };
 inline Node3d::~Node3d() = default;
-
-/// The abstract stateless osb_client `Object2d` client. Call its static methods directly; it cannot be initialized explicitly.
-class Object2d : public detail::Object2dBase {
-public:
-    /// Pure virtual destructor so the stateless client cannot be instantiated.
-    virtual ~Object2d() = 0;
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Object2d::~Object2d() = default;
-
-/// The abstract stateless osb_client `Object3d` client. Call its static methods directly; it cannot be initialized explicitly.
-class Object3d : public detail::Object3dBase {
-public:
-    /// Pure virtual destructor so the stateless client cannot be instantiated.
-    virtual ~Object3d() = 0;
-protected:
-    /// The shared stateless native bridge configuration.
-    static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }
-};
-inline Object3d::~Object3d() = default;
 
 /// The abstract stateless osb_client `Triangle2d` client. Call its static methods directly; it cannot be initialized explicitly.
 class Triangle2d : public detail::Triangle2dBase {
@@ -18617,6 +18850,41 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, 
     return time_range(positional_options);
 }
 
+inline Json Object2dBase::add_child(const Node2dAddChildOptions& options) {
+    return detail::call(configuration(), "Object2d.addChild", request_json(options));
+}
+
+inline Json Object2dBase::add_child(Node2dChild child, Node2dModel node) {
+    Node2dAddChildOptions positional_options;
+    positional_options.child = child;
+    positional_options.node = node;
+    return add_child(positional_options);
+}
+
+inline Json Object2dBase::add_children(const Node2dAddChildrenOptions& options) {
+    return detail::call(configuration(), "Object2d.addChildren", request_json(options));
+}
+
+inline Json Object2dBase::add_children(std::vector<Node2dChild> children, Node2dModel node) {
+    Node2dAddChildrenOptions positional_options;
+    positional_options.children = children;
+    positional_options.node = node;
+    return add_children(positional_options);
+}
+
+inline Json Object2dBase::state_at(const Object2dStateOptions& options) {
+    return detail::call(configuration(), "Object2d.stateAt", request_json(options));
+}
+
+inline Json Object2dBase::state_at(Node2dModel node, double time) {
+    Object2dStateOptions positional_options;
+    positional_options.node = node;
+    positional_options.time = time;
+    return state_at(positional_options);
+}
+
+
+
 inline Json Line2dBase::create(const Line2dCreateOptions& options) {
     return detail::call(configuration(), "Line2d.create", request_json(options));
 }
@@ -18650,6 +18918,109 @@ inline Json Line2dBase::create(std::string texture_path, std::optional<std::vect
     positional_options.name = name;
     return create(positional_options);
 }
+
+inline Json Object3dBase::add_child(const Node3dAddChildOptions& options) {
+    return detail::call(configuration(), "Object3d.addChild", request_json(options));
+}
+
+inline Json Object3dBase::add_child(Node3dChild child, Node3dModel node) {
+    Node3dAddChildOptions positional_options;
+    positional_options.child = child;
+    positional_options.node = node;
+    return add_child(positional_options);
+}
+
+inline Json Object3dBase::add_children(const Node3dAddChildrenOptions& options) {
+    return detail::call(configuration(), "Object3d.addChildren", request_json(options));
+}
+
+inline Json Object3dBase::add_children(std::vector<Node3dChild> children, Node3dModel node) {
+    Node3dAddChildrenOptions positional_options;
+    positional_options.children = children;
+    positional_options.node = node;
+    return add_children(positional_options);
+}
+
+inline Json Object3dBase::parse_gltf(const ParseBytesOptions& options) {
+    return detail::call(configuration(), "Object3d.parseGltf", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int>> inline Json Object3dBase::parse_gltf(T&& value) {
+    ParseBytesOptions positional_options;
+    positional_options.bytes = std::forward<T>(value);
+    return parse_gltf(positional_options);
+}
+
+inline Json Object3dBase::parse_gltf(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options) {
+    ParseBytesOptions positional_options;
+    positional_options.bytes = bytes;
+    positional_options.parse_options = parse_options;
+    return parse_gltf(positional_options);
+}
+
+inline Json Object3dBase::parse_obj(const ParseObjOptions& options) {
+    return detail::call(configuration(), "Object3d.parseObj", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Object3dBase::parse_obj(T&& value) {
+    ParseObjOptions positional_options;
+    positional_options.text = std::forward<T>(value);
+    return parse_obj(positional_options);
+}
+
+inline Json Object3dBase::parse_obj(std::string text, std::optional<ObjParseOptions> parse_options) {
+    ParseObjOptions positional_options;
+    positional_options.text = text;
+    positional_options.parse_options = parse_options;
+    return parse_obj(positional_options);
+}
+
+inline Json Object3dBase::parse_stl(const ParseBytesOptions& options) {
+    return detail::call(configuration(), "Object3d.parseStl", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int>> inline Json Object3dBase::parse_stl(T&& value) {
+    ParseBytesOptions positional_options;
+    positional_options.bytes = std::forward<T>(value);
+    return parse_stl(positional_options);
+}
+
+inline Json Object3dBase::parse_stl(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options) {
+    ParseBytesOptions positional_options;
+    positional_options.bytes = bytes;
+    positional_options.parse_options = parse_options;
+    return parse_stl(positional_options);
+}
+
+inline Json Object3dBase::rotation_flip(const Object3dRotationFlipOptions& options) {
+    return detail::call(configuration(), "Object3d.rotationFlip", request_json(options));
+}
+
+template <typename T, std::enable_if_t<std::is_constructible_v<Object3dState, T>, int>> inline Json Object3dBase::rotation_flip(T&& value) {
+    Object3dRotationFlipOptions positional_options;
+    positional_options.state = std::forward<T>(value);
+    return rotation_flip(positional_options);
+}
+
+inline Json Object3dBase::rotation_flip(Object3dState state, std::optional<bool> flip) {
+    Object3dRotationFlipOptions positional_options;
+    positional_options.state = state;
+    positional_options.flip = flip;
+    return rotation_flip(positional_options);
+}
+
+inline Json Object3dBase::state_at(const Object3dStateOptions& options) {
+    return detail::call(configuration(), "Object3d.stateAt", request_json(options));
+}
+
+inline Json Object3dBase::state_at(Node3dModel node, double time) {
+    Object3dStateOptions positional_options;
+    positional_options.node = node;
+    positional_options.time = time;
+    return state_at(positional_options);
+}
+
+
 
 inline Json Line3dBase::create(const Line3dCreateOptions& options) {
     return detail::call(configuration(), "Line3d.create", request_json(options));
@@ -18881,28 +19252,6 @@ template <typename T, std::enable_if_t<std::is_constructible_v<std::optional<std
     return create(positional_options);
 }
 
-inline Json Node2dBase::add_child(const Node2dAddChildOptions& options) {
-    return detail::call(configuration(), "Node2d.addChild", request_json(options));
-}
-
-inline Json Node2dBase::add_child(Node2dChild child, Node2dModel node) {
-    Node2dAddChildOptions positional_options;
-    positional_options.child = child;
-    positional_options.node = node;
-    return add_child(positional_options);
-}
-
-inline Json Node2dBase::add_children(const Node2dAddChildrenOptions& options) {
-    return detail::call(configuration(), "Node2d.addChildren", request_json(options));
-}
-
-inline Json Node2dBase::add_children(std::vector<Node2dChild> children, Node2dModel node) {
-    Node2dAddChildrenOptions positional_options;
-    positional_options.children = children;
-    positional_options.node = node;
-    return add_children(positional_options);
-}
-
 inline Json Node2dBase::create(const Node2dCreateOptions& options) {
     return detail::call(configuration(), "Node2d.create", request_json(options));
 }
@@ -18935,28 +19284,6 @@ template <typename T, std::enable_if_t<std::is_constructible_v<Node2dModel, T>, 
     return time_range(positional_options);
 }
 
-inline Json Node3dBase::add_child(const Node3dAddChildOptions& options) {
-    return detail::call(configuration(), "Node3d.addChild", request_json(options));
-}
-
-inline Json Node3dBase::add_child(Node3dChild child, Node3dModel node) {
-    Node3dAddChildOptions positional_options;
-    positional_options.child = child;
-    positional_options.node = node;
-    return add_child(positional_options);
-}
-
-inline Json Node3dBase::add_children(const Node3dAddChildrenOptions& options) {
-    return detail::call(configuration(), "Node3d.addChildren", request_json(options));
-}
-
-inline Json Node3dBase::add_children(std::vector<Node3dChild> children, Node3dModel node) {
-    Node3dAddChildrenOptions positional_options;
-    positional_options.children = children;
-    positional_options.node = node;
-    return add_children(positional_options);
-}
-
 inline Json Node3dBase::create(const Node3dCreateOptions& options) {
     return detail::call(configuration(), "Node3d.create", request_json(options));
 }
@@ -18987,140 +19314,6 @@ template <typename T, std::enable_if_t<std::is_constructible_v<Node3dModel, T>, 
     Node3dTimeRangeOptions positional_options;
     positional_options.node = std::forward<T>(value);
     return time_range(positional_options);
-}
-
-inline Json Object2dBase::add_child(const Node2dAddChildOptions& options) {
-    return detail::call(configuration(), "Object2d.addChild", request_json(options));
-}
-
-inline Json Object2dBase::add_child(Node2dChild child, Node2dModel node) {
-    Node2dAddChildOptions positional_options;
-    positional_options.child = child;
-    positional_options.node = node;
-    return add_child(positional_options);
-}
-
-inline Json Object2dBase::add_children(const Node2dAddChildrenOptions& options) {
-    return detail::call(configuration(), "Object2d.addChildren", request_json(options));
-}
-
-inline Json Object2dBase::add_children(std::vector<Node2dChild> children, Node2dModel node) {
-    Node2dAddChildrenOptions positional_options;
-    positional_options.children = children;
-    positional_options.node = node;
-    return add_children(positional_options);
-}
-
-inline Json Object2dBase::state_at(const Object2dStateOptions& options) {
-    return detail::call(configuration(), "Object2d.stateAt", request_json(options));
-}
-
-inline Json Object2dBase::state_at(Node2dModel node, double time) {
-    Object2dStateOptions positional_options;
-    positional_options.node = node;
-    positional_options.time = time;
-    return state_at(positional_options);
-}
-
-inline Json Object3dBase::add_child(const Node3dAddChildOptions& options) {
-    return detail::call(configuration(), "Object3d.addChild", request_json(options));
-}
-
-inline Json Object3dBase::add_child(Node3dChild child, Node3dModel node) {
-    Node3dAddChildOptions positional_options;
-    positional_options.child = child;
-    positional_options.node = node;
-    return add_child(positional_options);
-}
-
-inline Json Object3dBase::add_children(const Node3dAddChildrenOptions& options) {
-    return detail::call(configuration(), "Object3d.addChildren", request_json(options));
-}
-
-inline Json Object3dBase::add_children(std::vector<Node3dChild> children, Node3dModel node) {
-    Node3dAddChildrenOptions positional_options;
-    positional_options.children = children;
-    positional_options.node = node;
-    return add_children(positional_options);
-}
-
-inline Json Object3dBase::parse_gltf(const ParseBytesOptions& options) {
-    return detail::call(configuration(), "Object3d.parseGltf", request_json(options));
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int>> inline Json Object3dBase::parse_gltf(T&& value) {
-    ParseBytesOptions positional_options;
-    positional_options.bytes = std::forward<T>(value);
-    return parse_gltf(positional_options);
-}
-
-inline Json Object3dBase::parse_gltf(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options) {
-    ParseBytesOptions positional_options;
-    positional_options.bytes = bytes;
-    positional_options.parse_options = parse_options;
-    return parse_gltf(positional_options);
-}
-
-inline Json Object3dBase::parse_obj(const ParseObjOptions& options) {
-    return detail::call(configuration(), "Object3d.parseObj", request_json(options));
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::string, T>, int>> inline Json Object3dBase::parse_obj(T&& value) {
-    ParseObjOptions positional_options;
-    positional_options.text = std::forward<T>(value);
-    return parse_obj(positional_options);
-}
-
-inline Json Object3dBase::parse_obj(std::string text, std::optional<ObjParseOptions> parse_options) {
-    ParseObjOptions positional_options;
-    positional_options.text = text;
-    positional_options.parse_options = parse_options;
-    return parse_obj(positional_options);
-}
-
-inline Json Object3dBase::parse_stl(const ParseBytesOptions& options) {
-    return detail::call(configuration(), "Object3d.parseStl", request_json(options));
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<std::vector<int>, T>, int>> inline Json Object3dBase::parse_stl(T&& value) {
-    ParseBytesOptions positional_options;
-    positional_options.bytes = std::forward<T>(value);
-    return parse_stl(positional_options);
-}
-
-inline Json Object3dBase::parse_stl(std::vector<int> bytes, std::optional<ObjParseOptions> parse_options) {
-    ParseBytesOptions positional_options;
-    positional_options.bytes = bytes;
-    positional_options.parse_options = parse_options;
-    return parse_stl(positional_options);
-}
-
-inline Json Object3dBase::rotation_flip(const Object3dRotationFlipOptions& options) {
-    return detail::call(configuration(), "Object3d.rotationFlip", request_json(options));
-}
-
-template <typename T, std::enable_if_t<std::is_constructible_v<Object3dState, T>, int>> inline Json Object3dBase::rotation_flip(T&& value) {
-    Object3dRotationFlipOptions positional_options;
-    positional_options.state = std::forward<T>(value);
-    return rotation_flip(positional_options);
-}
-
-inline Json Object3dBase::rotation_flip(Object3dState state, std::optional<bool> flip) {
-    Object3dRotationFlipOptions positional_options;
-    positional_options.state = state;
-    positional_options.flip = flip;
-    return rotation_flip(positional_options);
-}
-
-inline Json Object3dBase::state_at(const Object3dStateOptions& options) {
-    return detail::call(configuration(), "Object3d.stateAt", request_json(options));
-}
-
-inline Json Object3dBase::state_at(Node3dModel node, double time) {
-    Object3dStateOptions positional_options;
-    positional_options.node = node;
-    positional_options.time = time;
-    return state_at(positional_options);
 }
 
 inline Json Triangle2dBase::create(const Triangle2dCreateOptions& options) {

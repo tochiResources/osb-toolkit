@@ -55,6 +55,8 @@ from osbtk.client import (
     Scene2d,
     Scene3d,
     Sprite,
+    Sprite2d,
+    Sprite3d,
     Subdivision,
     Text,
     Timeline,
@@ -143,6 +145,8 @@ class _Client:
     origin = Origin
     storyboard_field = StoryboardField
     osu_playfield = OsuPlayfield
+    sprite2d = Sprite2d
+    sprite3d = Sprite3d
     object2d = Object2d
     object3d = Object3d
     subdivision = Subdivision

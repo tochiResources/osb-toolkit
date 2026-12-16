@@ -19,13 +19,4 @@ public abstract class Image extends moe.tochi.osbtk.client.base.libraries.Image 
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Image` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static ImageAPI api() {
-        return new ImageAPI(configuration());
-    }
 }

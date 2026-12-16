@@ -9,15 +9,15 @@ using Model = tochiRes.osbTK.Model;
 namespace tochiRes.osbTK.Client.Base.Runtime;
 
 /// <summary>
-/// The stateless OsbClient `Mesh2d` base client.
+/// The abstract stateless OsbClient `Mesh2d` base client.
 /// </summary>
-public class Mesh2d
+public abstract class Mesh2d : Sprite2d
 {
     /// <summary>The shared stateless native bridge configuration.</summary>
-    protected static Configuration Configuration => ClientSessions.StatelessConfiguration;
+    protected static new Configuration Configuration => ClientSessions.StatelessConfiguration;
 
     /// <summary>The generated `Mesh2d` API client bound to the stateless native bridge.</summary>
-    protected static Mesh2dAPI Api =>
+    protected static new Mesh2dAPI Api =>
         new Mesh2dAPI(ClientSessions.StatelessTransport, ClientSessions.StatelessTransport, Configuration);
 
     /// <summary>

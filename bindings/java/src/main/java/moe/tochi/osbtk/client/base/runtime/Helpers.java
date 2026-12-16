@@ -11,9 +11,9 @@ import moe.tochi.osbtk.client.HelperOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Helpers` base client.
+ * The abstract stateless OsbClient `Helpers` base client.
  */
-public class Helpers {
+public abstract class Helpers {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -21,15 +21,6 @@ public class Helpers {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Helpers` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static HelpersAPI api() {
-        return new HelpersAPI(configuration());
     }
 
     /**
@@ -63,7 +54,7 @@ public class Helpers {
      * @return The JSON value returned by the invoked motion-graphics helper; its shape depends on the helper
      */
     public static Object call(HelperOptions options) throws ApiException {
-        return api().call(new HelperRequest()
+        return new HelpersAPI(configuration()).call(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
     }
@@ -99,7 +90,7 @@ public class Helpers {
      * @return The transformed command list
      */
     public static List<moe.tochi.osbtk.model.StoryboardCommand> commands(HelperOptions options) throws ApiException {
-        return api().commands(new HelperRequest()
+        return new HelpersAPI(configuration()).commands(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
     }
@@ -135,7 +126,7 @@ public class Helpers {
      * @return The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
     public static Object keyframes(HelperOptions options) throws ApiException {
-        return api().keyframes(new HelperRequest()
+        return new HelpersAPI(configuration()).keyframes(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
     }

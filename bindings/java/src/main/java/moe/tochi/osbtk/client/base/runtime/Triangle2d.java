@@ -12,9 +12,9 @@ import moe.tochi.osbtk.client.Triangle2dCreateOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Triangle2d` base client.
+ * The abstract stateless OsbClient `Triangle2d` base client.
  */
-public class Triangle2d {
+public abstract class Triangle2d extends Sprite2d {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -22,15 +22,6 @@ public class Triangle2d {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Triangle2d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Triangle2dAPI api() {
-        return new Triangle2dAPI(configuration());
     }
 
     /**
@@ -91,7 +82,7 @@ public class Triangle2d {
      * @return A new 2D triangle node
      */
     public static moe.tochi.osbtk.model.Node2d create(Triangle2dCreateOptions options) throws ApiException {
-        return api().create(new Triangle2dCreateRequest()
+        return new Triangle2dAPI(configuration()).create(new Triangle2dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
             .origin(options.origin)

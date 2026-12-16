@@ -23,9 +23,9 @@ import moe.tochi.osbtk.client.OptimizeStoryboardOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Optimize` base client.
+ * The abstract stateless OsbClient `Optimize` base client.
  */
-public class Optimize {
+public abstract class Optimize {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -33,15 +33,6 @@ public class Optimize {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Optimize` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static OptimizeAPI api() {
-        return new OptimizeAPI(configuration());
     }
 
     /**
@@ -75,7 +66,7 @@ public class Optimize {
      * @return The exported `.osb` text
      */
     public static String exportOsb(ExportOsbOptions options) throws ApiException {
-        return api().exportOsb(new ExportOsbRequest()
+        return new OptimizeAPI(configuration()).exportOsb(new ExportOsbRequest()
             .exportSettings(options.exportSettings)
             .text(options.text)).getValue();
     }
@@ -111,7 +102,7 @@ public class Optimize {
      * @return The exported `.osb` text
      */
     public static String exportStoryboard(ExportStoryboardOptions options) throws ApiException {
-        return api().exportStoryboard(new ExportStoryboardRequest()
+        return new OptimizeAPI(configuration()).exportStoryboard(new ExportStoryboardRequest()
             .exportSettings(options.exportSettings)
             .storyboard(options.storyboard)).getValue();
     }
@@ -149,7 +140,7 @@ public class Optimize {
      * @return The optimized `.osb` text and stats
      */
     public static moe.tochi.osbtk.model.OptimizeResult optimizeOsb(OptimizeRequestOptions options) throws ApiException {
-        return api().optimizeOsb(new OptimizeRequest()
+        return new OptimizeAPI(configuration()).optimizeOsb(new OptimizeRequest()
             .exportSettings(options.exportSettings)
             .options(options.options)
             .text(options.text));
@@ -174,7 +165,7 @@ public class Optimize {
      * @return The optimized `.osu` text and stats
      */
     public static moe.tochi.osbtk.model.OptimizeOsuResult optimizeOsu(OptimizeOsuOptions options) throws ApiException {
-        return api().optimizeOsu(new OptimizeOsuRequest()
+        return new OptimizeAPI(configuration()).optimizeOsu(new OptimizeOsuRequest()
             .text(options.text));
     }
 
@@ -211,7 +202,7 @@ public class Optimize {
      * @return The optimized `.osb` text and stats
      */
     public static moe.tochi.osbtk.model.OptimizeResult optimizeStoryboard(OptimizeStoryboardOptions options) throws ApiException {
-        return api().optimizeStoryboard(new OptimizeStoryboardRequest()
+        return new OptimizeAPI(configuration()).optimizeStoryboard(new OptimizeStoryboardRequest()
             .exportSettings(options.exportSettings)
             .options(options.options)
             .storyboard(options.storyboard));

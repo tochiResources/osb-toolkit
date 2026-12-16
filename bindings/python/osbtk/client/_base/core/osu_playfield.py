@@ -1,12 +1,14 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.osu_playfield_api import OsuPlayfieldAPI
 from ....models.box2 import Box2
 from ....models.vector2 import Vector2
 from typing import Any, ClassVar, Dict, List, Optional
 
 
-class OsuPlayfield:
+class OsuPlayfield(ABC):
     """The stateless osb_client `OsuPlayfield` base client."""
 
     # The compact playfield bottom-centre origin in storyboard pixels (320, 480).
@@ -103,6 +105,7 @@ class OsuPlayfield:
     Width: ClassVar[float] = 512
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `OsuPlayfield` must be bound to a stateless native bridge.")
@@ -119,7 +122,7 @@ class OsuPlayfield:
         Returns:
             The storyboard centre (320, 240)
         """
-        return cls._api().get_centre()
+        return OsuPlayfieldAPI(cls._configuration()).get_centre()
 
     @classmethod
     def get_hitobject_stacking_offset(cls) -> float:
@@ -128,7 +131,7 @@ class OsuPlayfield:
         Returns:
             The base hit-object stacking offset (6.4)
         """
-        return cls._api().get_hitobject_stacking_offset().value
+        return OsuPlayfieldAPI(cls._configuration()).get_hitobject_stacking_offset().value
 
     @classmethod
     def get_object_radius(cls) -> float:
@@ -137,7 +140,7 @@ class OsuPlayfield:
         Returns:
             The base hit-object radius (64)
         """
-        return cls._api().get_object_radius().value
+        return OsuPlayfieldAPI(cls._configuration()).get_object_radius().value
 
     @classmethod
     def get_playfield_centre(cls) -> Vector2:
@@ -146,7 +149,7 @@ class OsuPlayfield:
         Returns:
             The osu! playfield centre in playfield coordinates (256, 192)
         """
-        return cls._api().get_playfield_centre()
+        return OsuPlayfieldAPI(cls._configuration()).get_playfield_centre()
 
     @classmethod
     def get_size(cls) -> Vector2:
@@ -155,7 +158,7 @@ class OsuPlayfield:
         Returns:
             The osu! playfield size (512x384)
         """
-        return cls._api().get_size()
+        return OsuPlayfieldAPI(cls._configuration()).get_size()
 
     @classmethod
     def get_storyboard_bounds(cls) -> Box2:
@@ -164,7 +167,7 @@ class OsuPlayfield:
         Returns:
             The compact storyboard bounds
         """
-        return cls._api().get_storyboard_bounds()
+        return OsuPlayfieldAPI(cls._configuration()).get_storyboard_bounds()
 
     @classmethod
     def get_storyboard_offset(cls) -> Vector2:
@@ -173,7 +176,7 @@ class OsuPlayfield:
         Returns:
             The playfield-to-storyboard offset (64, 56)
         """
-        return cls._api().get_storyboard_offset()
+        return OsuPlayfieldAPI(cls._configuration()).get_storyboard_offset()
 
     @classmethod
     def get_storyboard_size(cls) -> Vector2:
@@ -182,7 +185,7 @@ class OsuPlayfield:
         Returns:
             The compact storyboard size (640x480)
         """
-        return cls._api().get_storyboard_size()
+        return OsuPlayfieldAPI(cls._configuration()).get_storyboard_size()
 
     @classmethod
     def get_storyboard_widescreen_bounds(cls) -> Box2:
@@ -191,7 +194,7 @@ class OsuPlayfield:
         Returns:
             The widescreen storyboard bounds
         """
-        return cls._api().get_storyboard_widescreen_bounds()
+        return OsuPlayfieldAPI(cls._configuration()).get_storyboard_widescreen_bounds()
 
     @classmethod
     def get_storyboard_widescreen_size(cls) -> Vector2:
@@ -200,4 +203,4 @@ class OsuPlayfield:
         Returns:
             The widescreen storyboard size (854x480)
         """
-        return cls._api().get_storyboard_widescreen_size()
+        return OsuPlayfieldAPI(cls._configuration()).get_storyboard_widescreen_size()

@@ -19,13 +19,4 @@ public abstract class ControlPoint extends moe.tochi.osbtk.client.base.runtime.C
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `ControlPoint` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static ControlPointAPI api() {
-        return new ControlPointAPI(configuration());
-    }
 }

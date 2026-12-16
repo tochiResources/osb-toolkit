@@ -19,13 +19,4 @@ public abstract class Beatmap extends moe.tochi.osbtk.client.base.runtime.Beatma
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Beatmap` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static BeatmapAPI api() {
-        return new BeatmapAPI(configuration());
-    }
 }

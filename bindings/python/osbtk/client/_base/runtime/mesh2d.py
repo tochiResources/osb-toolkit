@@ -1,6 +1,9 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.mesh2d_api import Mesh2dAPI
+from .sprite2d import Sprite2d as Sprite2dBase
 from ....models.mesh2d_create_request import Mesh2dCreateRequest
 from ....models.node2d import Node2d
 from ....models.osb_origin import OsbOrigin
@@ -9,10 +12,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Mesh2d:
+class Mesh2d(Sprite2dBase, ABC):
     """The stateless osb_client `Mesh2d` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Mesh2d` must be bound to a stateless native bridge.")
@@ -111,4 +115,4 @@ class Mesh2d:
             A new 2D mesh node
         """
         options = args[0] if args and isinstance(args[0], Mesh2dCreateOptions) else Mesh2dCreateOptions(*args, **kwargs)
-        return cls._api().create(Mesh2dCreateRequest(**to_kwargs(options)))
+        return Mesh2dAPI(cls._configuration()).create(Mesh2dCreateRequest(**to_kwargs(options)))

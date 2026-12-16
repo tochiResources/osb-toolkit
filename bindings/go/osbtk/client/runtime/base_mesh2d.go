@@ -8,7 +8,9 @@ import (
 )
 
 // mesh2dBase is the stateless generated base client for Mesh2d.
-type mesh2dBase struct{}
+type mesh2dBase struct {
+	sprite2dBase
+}
 
 // api returns the generated Mesh2d service bound to the shared stateless native bridge.
 func (c mesh2dBase) api() *osbtk.Mesh2dService {

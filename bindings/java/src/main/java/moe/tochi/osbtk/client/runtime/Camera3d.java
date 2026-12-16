@@ -19,13 +19,4 @@ public abstract class Camera3d extends moe.tochi.osbtk.client.base.runtime.Camer
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Camera3d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Camera3dAPI api() {
-        return new Camera3dAPI(configuration());
-    }
 }

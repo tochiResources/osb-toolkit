@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { CoreAPI } from '../../../api/CoreAPI';
+import { CoreAPI } from '../../../api/CoreAPI';
 import type { CubicBezierEasing } from '../../../models/CubicBezierEasing';
 import type { Easing } from '../../../models/Easing';
 import type { MathResult } from '../../../models/MathResult';
@@ -11,14 +11,14 @@ import { isApplyEasingOptions, isEasingValueOptions, isGetOriginVectorOptions, i
 /**
  * The stateless osbClient `Core` base client.
  */
-export class Core {
+export abstract class Core {
     /** The stateless native bridge configuration resolved by the `Core` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Core` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Core` API client bound to the stateless native bridge. */
-    protected static get api(): CoreAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Core` must be bound to a stateless native bridge.');
     }
 
@@ -50,7 +50,7 @@ export class Core {
         const options: ApplyEasingOptions = isApplyEasingOptions(optionsOrEasing)
             ? optionsOrEasing
             : ({ easing: optionsOrEasing, t: t } as ApplyEasingOptions);
-        return (await this.api.applyEasing(options)).value;
+        return (await new CoreAPI(this.configuration).applyEasing(options)).value;
     }
 
     /**
@@ -99,7 +99,7 @@ export class Core {
         const options: EasingValueOptions = isEasingValueOptions(optionsOrT)
             ? optionsOrT
             : ({ t: optionsOrT, easing: easing, cubicBezier: cubicBezier } as EasingValueOptions);
-        return (await this.api.easingValue(options)).value;
+        return (await new CoreAPI(this.configuration).easingValue(options)).value;
     }
 
     /**
@@ -131,7 +131,7 @@ export class Core {
         const options: GetOriginVectorOptions = isGetOriginVectorOptions(optionsOrOrigin)
             ? optionsOrOrigin
             : ({ origin: optionsOrOrigin, width: width, height: height } as GetOriginVectorOptions);
-        return this.api.getOriginVector(options);
+        return new CoreAPI(this.configuration).getOriginVector(options);
     }
 
     /**
@@ -164,7 +164,7 @@ export class Core {
         const options: InScreenBoundsOptions = isInScreenBoundsOptions(optionsOrPosition)
             ? optionsOrPosition
             : ({ position: optionsOrPosition, size: size, rotation: rotation, origin: origin } as InScreenBoundsOptions);
-        return (await this.api.inScreenBounds(options)).value;
+        return (await new CoreAPI(this.configuration).inScreenBounds(options)).value;
     }
 
     /**
@@ -203,7 +203,7 @@ export class Core {
         const options: MathOptions = isMathOptions(optionsOrName)
             ? optionsOrName
             : ({ name: optionsOrName, args: args } as MathOptions);
-        return this.api.math(options);
+        return new CoreAPI(this.configuration).math(options);
     }
 
     /**
@@ -212,6 +212,6 @@ export class Core {
      * @returns The runtime version
      */
     static async version(): Promise<string> {
-        return (await this.api.version()).version;
+        return (await new CoreAPI(this.configuration).version()).version;
     }
 }

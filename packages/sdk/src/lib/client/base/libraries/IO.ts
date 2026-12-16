@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { IOAPI } from '../../../api/IOAPI';
+import { IOAPI } from '../../../api/IOAPI';
 import type { IoListResult } from '../../../models/IoListResult';
 import type { IoReadResult } from '../../../models/IoReadResult';
 import type { IoWriteResult } from '../../../models/IoWriteResult';
@@ -10,14 +10,14 @@ import { isIoTransferOptions, isIoWriteOptions, isIoWriteTextOptions, isPathOpti
 /**
  * The stateless osbClient `IO` base client.
  */
-export class IO {
+export abstract class IO {
     /** The stateless native bridge configuration resolved by the `IO` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `IO` must be bound to a stateless native bridge.');
     }
 
     /** The generated `IO` API client bound to the stateless native bridge. */
-    protected static get api(): IOAPI {
+    protected static get api(): object {
         throw new Error('osbClient `IO` must be bound to a stateless native bridge.');
     }
 
@@ -49,7 +49,7 @@ export class IO {
         const options: IoTransferOptions = isIoTransferOptions(optionsOrFrom)
             ? optionsOrFrom
             : ({ from: optionsOrFrom, to: to } as IoTransferOptions);
-        await this.api.copy(options);
+        await new IOAPI(this.configuration).copy(options);
     }
 
     /**
@@ -79,7 +79,7 @@ export class IO {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
-        await this.api.createDirAll(options);
+        await new IOAPI(this.configuration).createDirAll(options);
     }
 
     /**
@@ -88,7 +88,7 @@ export class IO {
      * @returns The detected host environment name
      */
     static async environment(): Promise<string> {
-        return (await this.api.environment()).value;
+        return (await new IOAPI(this.configuration).environment()).value;
     }
 
     /**
@@ -118,7 +118,7 @@ export class IO {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
-        return (await this.api._exists(options)).value;
+        return (await new IOAPI(this.configuration)._exists(options)).value;
     }
 
     /**
@@ -148,7 +148,7 @@ export class IO {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
-        return (await this.api.fileSize(options)).value;
+        return (await new IOAPI(this.configuration).fileSize(options)).value;
     }
 
     /**
@@ -157,7 +157,7 @@ export class IO {
      * @returns The detected host environment name
      */
     static async installGlobalHost(): Promise<string> {
-        return (await this.api.installGlobalHost()).value;
+        return (await new IOAPI(this.configuration).installGlobalHost()).value;
     }
 
     /**
@@ -187,7 +187,7 @@ export class IO {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
-        return (await this.api.isDir(options)).value;
+        return (await new IOAPI(this.configuration).isDir(options)).value;
     }
 
     /**
@@ -217,7 +217,7 @@ export class IO {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
-        return (await this.api.isFile(options)).value;
+        return (await new IOAPI(this.configuration).isFile(options)).value;
     }
 
     /**
@@ -247,7 +247,7 @@ export class IO {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
-        return this.api.list(options);
+        return new IOAPI(this.configuration).list(options);
     }
 
     /**
@@ -277,7 +277,7 @@ export class IO {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
-        return this.api.read(options);
+        return new IOAPI(this.configuration).read(options);
     }
 
     /**
@@ -307,7 +307,7 @@ export class IO {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
-        return (await this.api.readString(options)).value;
+        return (await new IOAPI(this.configuration).readString(options)).value;
     }
 
     /**
@@ -337,7 +337,7 @@ export class IO {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
-        await this.api.removeDirAll(options);
+        await new IOAPI(this.configuration).removeDirAll(options);
     }
 
     /**
@@ -367,7 +367,7 @@ export class IO {
         const options: PathOptions = isPathOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath } as PathOptions);
-        await this.api.removeFile(options);
+        await new IOAPI(this.configuration).removeFile(options);
     }
 
     /**
@@ -398,7 +398,7 @@ export class IO {
         const options: IoTransferOptions = isIoTransferOptions(optionsOrFrom)
             ? optionsOrFrom
             : ({ from: optionsOrFrom, to: to } as IoTransferOptions);
-        await this.api.rename(options);
+        await new IOAPI(this.configuration).rename(options);
     }
 
     /**
@@ -429,7 +429,7 @@ export class IO {
         const options: IoWriteOptions = isIoWriteOptions(optionsOrContent)
             ? optionsOrContent
             : ({ content: optionsOrContent, path: path } as IoWriteOptions);
-        return this.api.write(options);
+        return new IOAPI(this.configuration).write(options);
     }
 
     /**
@@ -460,6 +460,6 @@ export class IO {
         const options: IoWriteTextOptions = isIoWriteTextOptions(optionsOrContent)
             ? optionsOrContent
             : ({ content: optionsOrContent, path: path } as IoWriteTextOptions);
-        return this.api.writeString(options);
+        return new IOAPI(this.configuration).writeString(options);
     }
 }

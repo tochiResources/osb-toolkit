@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.object2d_api import Object2dAPI
 from ....models.node2d import Node2d
 from ....models.node2d_add_child_request import Node2dAddChildRequest
@@ -12,10 +14,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Object2d:
+class Object2d(ABC):
     """The stateless osb_client `Object2d` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Object2d` must be bound to a stateless native bridge.")
@@ -60,7 +63,7 @@ class Object2d:
             The updated 2D node
         """
         options = args[0] if args and isinstance(args[0], Node2dAddChildOptions) else Node2dAddChildOptions(*args, **kwargs)
-        return cls._api().add_child(Node2dAddChildRequest(**to_kwargs(options)))
+        return Object2dAPI(cls._configuration()).add_child(Node2dAddChildRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -97,7 +100,7 @@ class Object2d:
             The updated 2D node with all children appended
         """
         options = args[0] if args and isinstance(args[0], Node2dAddChildrenOptions) else Node2dAddChildrenOptions(*args, **kwargs)
-        return cls._api().add_children(Node2dAddChildrenRequest(**to_kwargs(options)))
+        return Object2dAPI(cls._configuration()).add_children(Node2dAddChildrenRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -134,4 +137,4 @@ class Object2d:
             The sampled 2D object state
         """
         options = args[0] if args and isinstance(args[0], Object2dStateOptions) else Object2dStateOptions(*args, **kwargs)
-        return cls._api().state_at(Object2dStateRequest(**to_kwargs(options)))
+        return Object2dAPI(cls._configuration()).state_at(Object2dStateRequest(**to_kwargs(options)))

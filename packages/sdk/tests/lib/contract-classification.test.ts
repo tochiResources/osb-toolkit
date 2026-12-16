@@ -306,8 +306,8 @@ describe('stateless and runtime contract classification', () => {
         join(clientRoot, 'base', sectionPath(tag), `${tag}.ts`),
         'utf8'
       );
-      expect(baseFile).toContain(`export class ${tag}`);
-      expect(baseFile).not.toContain('abstract class');
+      expect(baseFile).toContain(`export abstract class ${tag}`);
+      expect(baseFile).toContain('abstract class');
       expect(baseFile).not.toContain('Disposable');
       expect(baseFile).toContain('static async');
     }
@@ -321,6 +321,79 @@ describe('stateless and runtime contract classification', () => {
     expect(generator).toContain('createAudio');
     expect(generator).toContain('Remember to dispose');
   });
+  it('generates an abstract inherited scene-object hierarchy across languages', () => {
+    const tsRoot = join(root, 'packages/sdk/src/lib/client/base/runtime');
+    expect(readFileSync(join(tsRoot, 'Object2d.ts'), 'utf8')).toContain(
+      'export abstract class Object2d'
+    );
+    expect(readFileSync(join(tsRoot, 'Node2d.ts'), 'utf8')).toContain(
+      'export abstract class Node2d extends Object2dBase'
+    );
+    expect(readFileSync(join(tsRoot, 'Sprite2d.ts'), 'utf8')).toContain(
+      'export abstract class Sprite2d extends Object2dBase'
+    );
+    const tsLine2d = readFileSync(join(tsRoot, 'Line2d.ts'), 'utf8');
+    expect(tsLine2d).toContain('export abstract class Line2d extends Sprite2dBase');
+    expect(tsLine2d).not.toContain('static async addChild(');
+    expect(readFileSync(join(tsRoot, 'Object2d.ts'), 'utf8')).toContain('static async addChild(');
+    expect(readFileSync(join(tsRoot, 'Animation.ts'), 'utf8')).toContain(
+      'export abstract class Animation extends Sprite'
+    );
+
+    const csRoot = join(root, 'bindings/csharp/tochiRes.osbTK/src/Client/Base/Runtime');
+    expect(readFileSync(join(csRoot, 'Node2d.cs'), 'utf8')).toContain(
+      'public abstract class Node2d : Object2d'
+    );
+    expect(readFileSync(join(csRoot, 'Line2d.cs'), 'utf8')).toContain(
+      'public abstract class Line2d : Sprite2d'
+    );
+    expect(readFileSync(join(csRoot, 'Animation.cs'), 'utf8')).toContain(
+      'public abstract class Animation : Sprite'
+    );
+
+    const pyRoot = join(root, 'bindings/python/osbtk/client/_base/runtime');
+    expect(readFileSync(join(pyRoot, 'node2d.py'), 'utf8')).toContain(
+      'class Node2d(Object2dBase, ABC):'
+    );
+    expect(readFileSync(join(pyRoot, 'line2d.py'), 'utf8')).toContain(
+      'class Line2d(Sprite2dBase, ABC):'
+    );
+    expect(readFileSync(join(pyRoot, 'object2d.py'), 'utf8')).toContain('class Object2d(ABC):');
+
+    const javaRoot = join(root, 'bindings/java/src/main/java/moe/tochi/osbtk/client/base/runtime');
+    expect(readFileSync(join(javaRoot, 'Node2d.java'), 'utf8')).toContain(
+      'public abstract class Node2d extends Object2d'
+    );
+    expect(readFileSync(join(javaRoot, 'Line2d.java'), 'utf8')).toContain(
+      'public abstract class Line2d extends Sprite2d'
+    );
+    expect(readFileSync(join(javaRoot, 'Animation.java'), 'utf8')).toContain(
+      'public abstract class Animation extends Sprite'
+    );
+
+    const goRoot = join(root, 'bindings/go/osbtk/client/runtime');
+    expect(readFileSync(join(goRoot, 'base_node2d.go'), 'utf8')).toMatch(
+      /type node2dBase struct \{\s*object2dBase/
+    );
+    expect(readFileSync(join(goRoot, 'base_line2d.go'), 'utf8')).toMatch(
+      /type line2dBase struct \{\s*sprite2dBase/
+    );
+    expect(readFileSync(join(goRoot, 'base_animation.go'), 'utf8')).toContain('*spriteBase');
+
+    const cpp = readFileSync(join(root, 'bindings/cpp/osbtk_osb_client.hpp'), 'utf8');
+    expect(cpp).toContain('class Node2dBase : public Object2dBase {');
+    expect(cpp).toContain('class Line2dBase : public Sprite2dBase {');
+    expect(cpp).toContain('virtual ~Object2dBase() = 0;');
+    expect(cpp).toContain('inline Object2dBase::~Object2dBase() = default;');
+    expect(cpp).not.toContain('class Object2dBase {\npublic:\n    /// Create');
+
+    const rust = readFileSync(join(root, 'crates/osb-sdk/src/osb_client.rs'), 'utf8');
+    expect(rust).toContain('pub trait Node2dOps: Object2dOps');
+    expect(rust).toContain('pub trait Line2dOps: Sprite2dOps');
+    expect(rust).toContain('impl Sprite2dOps for Line2d {}');
+    expect(rust).toContain("std::ops::Deref for Animation<'a>");
+  });
+
   it('keeps cameras on worlds and cameras, and gives worlds node transform fields', () => {
     const contract = JSON.parse(
       readFileSync(join(root, 'bindings/openapi/osbtk.openapi.json'), 'utf8')

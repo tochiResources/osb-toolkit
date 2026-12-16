@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.color_api import ColorAPI
 from ....models.channel2d import Channel2d
 from ....models.color4 import Color4
@@ -41,10 +43,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Color:
+class Color(ABC):
     """The stateless osb_client `Color` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Color` must be bound to a stateless native bridge.")
@@ -89,7 +92,7 @@ class Color:
             The color with its HSL hue rotated
         """
         options = args[0] if args and isinstance(args[0], ColorAdjustHueOptions) else ColorAdjustHueOptions(*args, **kwargs)
-        return cls._api().adjust_hue(ColorAdjustHueRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).adjust_hue(ColorAdjustHueRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -274,7 +277,7 @@ class Color:
             The color after applying the named operation
         """
         options = args[0] if args and isinstance(args[0], ColorApplyOptions) else ColorApplyOptions(*args, **kwargs)
-        return cls._api().apply(ColorApplyRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).apply(ColorApplyRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -459,7 +462,7 @@ class Color:
             The color channel after applying the named operation to every keyframe
         """
         options = args[0] if args and isinstance(args[0], ColorApplyChannelOptions) else ColorApplyChannelOptions(*args, **kwargs)
-        return cls._api().apply_channel(ColorApplyChannelRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).apply_channel(ColorApplyChannelRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -509,7 +512,7 @@ class Color:
             The color, color channel, or component tuple returned by the invoked color helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return cls._api().call(HelperRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).call(HelperRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -545,7 +548,7 @@ class Color:
             The complementary color, 180 degrees around the hue wheel
         """
         options = args[0] if args and isinstance(args[0], ColorComplementOptions) else ColorComplementOptions(*args, **kwargs)
-        return cls._api().complement(ColorComplementRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).complement(ColorComplementRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -582,7 +585,7 @@ class Color:
             The color with its HSL lightness reduced
         """
         options = args[0] if args and isinstance(args[0], ColorDarkenOptions) else ColorDarkenOptions(*args, **kwargs)
-        return cls._api().darken(ColorDarkenRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).darken(ColorDarkenRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -619,7 +622,7 @@ class Color:
             The color with its HSL saturation reduced
         """
         options = args[0] if args and isinstance(args[0], ColorDesaturateOptions) else ColorDesaturateOptions(*args, **kwargs)
-        return cls._api().desaturate(ColorDesaturateRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).desaturate(ColorDesaturateRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -656,7 +659,7 @@ class Color:
             The color with alpha set to the requested value
         """
         options = args[0] if args and isinstance(args[0], ColorFadeOptions) else ColorFadeOptions(*args, **kwargs)
-        return cls._api().fade(ColorFadeRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).fade(ColorFadeRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -693,7 +696,7 @@ class Color:
             The color with raised alpha
         """
         options = args[0] if args and isinstance(args[0], ColorFadeInOptions) else ColorFadeInOptions(*args, **kwargs)
-        return cls._api().fade_in(ColorFadeInRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).fade_in(ColorFadeInRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -730,7 +733,7 @@ class Color:
             The color with lowered alpha
         """
         options = args[0] if args and isinstance(args[0], ColorFadeOutOptions) else ColorFadeOutOptions(*args, **kwargs)
-        return cls._api().fade_out(ColorFadeOutRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).fade_out(ColorFadeOutRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -780,7 +783,7 @@ class Color:
             The color converted from the requested color space
         """
         options = args[0] if args and isinstance(args[0], ColorFromSpaceOptions) else ColorFromSpaceOptions(*args, **kwargs)
-        return cls._api().from_space(ColorFromSpaceRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).from_space(ColorFromSpaceRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -848,7 +851,7 @@ class Color:
             The color sampled from the gradient at the requested time
         """
         options = args[0] if args and isinstance(args[0], ColorGradientOptions) else ColorGradientOptions(*args, **kwargs)
-        return cls._api().gradient(ColorGradientRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).gradient(ColorGradientRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -964,7 +967,7 @@ class Color:
             The color channel sampled from the gradient over the requested range
         """
         options = args[0] if args and isinstance(args[0], ColorGradientChannelOptions) else ColorGradientChannelOptions(*args, **kwargs)
-        return cls._api().gradient_channel(ColorGradientChannelRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).gradient_channel(ColorGradientChannelRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1000,7 +1003,7 @@ class Color:
             The color with HSL saturation removed
         """
         options = args[0] if args and isinstance(args[0], ColorGrayscaleOptions) else ColorGrayscaleOptions(*args, **kwargs)
-        return cls._api().grayscale(ColorGrayscaleRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).grayscale(ColorGrayscaleRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1036,7 +1039,7 @@ class Color:
             The color with RGB channels inverted
         """
         options = args[0] if args and isinstance(args[0], ColorInvertOptions) else ColorInvertOptions(*args, **kwargs)
-        return cls._api().invert(ColorInvertRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).invert(ColorInvertRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1073,7 +1076,7 @@ class Color:
             The color with its HSL lightness raised
         """
         options = args[0] if args and isinstance(args[0], ColorLightenOptions) else ColorLightenOptions(*args, **kwargs)
-        return cls._api().lighten(ColorLightenRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).lighten(ColorLightenRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1141,7 +1144,7 @@ class Color:
             The blended color
         """
         options = args[0] if args and isinstance(args[0], ColorMixOptions) else ColorMixOptions(*args, **kwargs)
-        return cls._api().mix(ColorMixRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).mix(ColorMixRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1193,7 +1196,7 @@ class Color:
             The color with the component delta applied
         """
         options = args[0] if args and isinstance(args[0], ColorOffsetOptions) else ColorOffsetOptions(*args, **kwargs)
-        return cls._api().offset(ColorOffsetRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).offset(ColorOffsetRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1245,7 +1248,7 @@ class Color:
             The color channel with the delta applied to every keyframe
         """
         options = args[0] if args and isinstance(args[0], ColorOffsetChannelOptions) else ColorOffsetChannelOptions(*args, **kwargs)
-        return cls._api().offset_channel(ColorOffsetChannelRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).offset_channel(ColorOffsetChannelRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1282,7 +1285,7 @@ class Color:
             The color with increased alpha
         """
         options = args[0] if args and isinstance(args[0], ColorOpacifyOptions) else ColorOpacifyOptions(*args, **kwargs)
-        return cls._api().opacify(ColorOpacifyRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).opacify(ColorOpacifyRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1380,7 +1383,7 @@ class Color:
             The color with seeded jitter applied
         """
         options = args[0] if args and isinstance(args[0], ColorRandomizeOptions) else ColorRandomizeOptions(*args, **kwargs)
-        return cls._api().randomize(ColorRandomizeRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).randomize(ColorRandomizeRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1478,7 +1481,7 @@ class Color:
             The color channel with seeded jitter applied to every keyframe
         """
         options = args[0] if args and isinstance(args[0], ColorRandomizeChannelOptions) else ColorRandomizeChannelOptions(*args, **kwargs)
-        return cls._api().randomize_channel(ColorRandomizeChannelRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).randomize_channel(ColorRandomizeChannelRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1515,7 +1518,7 @@ class Color:
             The color with its HSL hue rotated
         """
         options = args[0] if args and isinstance(args[0], ColorRotateHueOptions) else ColorRotateHueOptions(*args, **kwargs)
-        return cls._api().rotate_hue(ColorRotateHueRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).rotate_hue(ColorRotateHueRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1552,7 +1555,7 @@ class Color:
             The color with its HSL saturation raised
         """
         options = args[0] if args and isinstance(args[0], ColorSaturateOptions) else ColorSaturateOptions(*args, **kwargs)
-        return cls._api().saturate(ColorSaturateRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).saturate(ColorSaturateRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1604,7 +1607,7 @@ class Color:
             The color with the component factors applied
         """
         options = args[0] if args and isinstance(args[0], ColorScaleOptions) else ColorScaleOptions(*args, **kwargs)
-        return cls._api().scale(ColorScaleRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).scale(ColorScaleRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1656,7 +1659,7 @@ class Color:
             The color channel with the factors applied to every keyframe
         """
         options = args[0] if args and isinstance(args[0], ColorScaleChannelOptions) else ColorScaleChannelOptions(*args, **kwargs)
-        return cls._api().scale_channel(ColorScaleChannelRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).scale_channel(ColorScaleChannelRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1710,7 +1713,7 @@ class Color:
             The color with the selected component replaced
         """
         options = args[0] if args and isinstance(args[0], ColorSetComponentOptions) else ColorSetComponentOptions(*args, **kwargs)
-        return cls._api().set_component(ColorSetComponentRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).set_component(ColorSetComponentRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1775,7 +1778,7 @@ class Color:
             The color mixed toward black
         """
         options = args[0] if args and isinstance(args[0], ColorShadeOptions) else ColorShadeOptions(*args, **kwargs)
-        return cls._api().shade(ColorShadeRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).shade(ColorShadeRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1840,7 +1843,7 @@ class Color:
             The color mixed toward white
         """
         options = args[0] if args and isinstance(args[0], ColorTintOptions) else ColorTintOptions(*args, **kwargs)
-        return cls._api().tint(ColorTintRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).tint(ColorTintRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1890,7 +1893,7 @@ class Color:
             The color components in the requested color space
         """
         options = args[0] if args and isinstance(args[0], ColorToSpaceOptions) else ColorToSpaceOptions(*args, **kwargs)
-        return cls._api().to_space(ColorToSpaceRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).to_space(ColorToSpaceRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1927,7 +1930,7 @@ class Color:
             The color with decreased alpha
         """
         options = args[0] if args and isinstance(args[0], ColorTransparentizeOptions) else ColorTransparentizeOptions(*args, **kwargs)
-        return cls._api().transparentize(ColorTransparentizeRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).transparentize(ColorTransparentizeRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1964,4 +1967,4 @@ class Color:
             The color with alpha set to the requested value
         """
         options = args[0] if args and isinstance(args[0], ColorWithAlphaOptions) else ColorWithAlphaOptions(*args, **kwargs)
-        return cls._api().with_alpha(ColorWithAlphaRequest(**to_kwargs(options))).value
+        return ColorAPI(cls._configuration()).with_alpha(ColorWithAlphaRequest(**to_kwargs(options))).value

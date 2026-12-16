@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.camera2d_api import Camera2dAPI
 from ....models.camera2d import Camera2d
 from ....models.camera2d_state import Camera2dState
@@ -9,10 +11,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Camera2d:
+class Camera2d(ABC):
     """The stateless osb_client `Camera2d` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Camera2d` must be bound to a stateless native bridge.")
@@ -29,7 +32,7 @@ class Camera2d:
         Returns:
             A new 2D camera value
         """
-        return cls._api().create()
+        return Camera2dAPI(cls._configuration()).create()
 
     @overload
     @classmethod
@@ -66,4 +69,4 @@ class Camera2d:
             The sampled 2D camera
         """
         options = args[0] if args and isinstance(args[0], Camera2dStateOptions) else Camera2dStateOptions(*args, **kwargs)
-        return cls._api().state_at(Camera2dStateRequest(**to_kwargs(options)))
+        return Camera2dAPI(cls._configuration()).state_at(Camera2dStateRequest(**to_kwargs(options)))

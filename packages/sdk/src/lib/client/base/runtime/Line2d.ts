@@ -1,5 +1,6 @@
 import type { Configuration } from '../../../runtime';
-import type { Line2dAPI } from '../../../api/Line2dAPI';
+import { Line2dAPI } from '../../../api/Line2dAPI';
+import { Sprite2d as Sprite2dBase } from './Sprite2d';
 import type { Node2d } from '../../../models/Node2d';
 import type { OsbOrigin } from '../../../models/OsbOrigin';
 import type { Line2dCreateOptions } from '../../options';
@@ -8,14 +9,14 @@ import { isLine2dCreateOptions } from '../../options';
 /**
  * The stateless osbClient `Line2d` base client.
  */
-export class Line2d {
+export abstract class Line2d extends Sprite2dBase {
     /** The stateless native bridge configuration resolved by the `Line2d` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Line2d` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Line2d` API client bound to the stateless native bridge. */
-    protected static get api(): Line2dAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Line2d` must be bound to a stateless native bridge.');
     }
 
@@ -76,6 +77,6 @@ export class Line2d {
         const options: Line2dCreateOptions = isLine2dCreateOptions(optionsOrTexturePath)
             ? optionsOrTexturePath
             : ({ texturePath: optionsOrTexturePath, bitmapSize: bitmapSize, origin: origin, name: name } as Line2dCreateOptions);
-        return this.api.create(options);
+        return new Line2dAPI(this.configuration).create(options);
     }
 }

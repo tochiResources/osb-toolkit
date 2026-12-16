@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.image_gen_api import ImageGenAPI
 from ....models.atlas_request import AtlasRequest
 from ....models.atlas_result import AtlasResult
@@ -12,10 +14,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class ImageGen:
+class ImageGen(ABC):
     """The stateless osb_client `ImageGen` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `ImageGen` must be bound to a stateless native bridge.")
@@ -77,7 +80,7 @@ class ImageGen:
             The packed atlas
         """
         options = args[0] if args and isinstance(args[0], AtlasOptions) else AtlasOptions(*args, **kwargs)
-        return cls._api().pack_atlas(AtlasRequest(**to_kwargs(options)))
+        return ImageGenAPI(cls._configuration()).pack_atlas(AtlasRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -151,4 +154,4 @@ class ImageGen:
             The rendered image's metadata
         """
         options = args[0] if args and isinstance(args[0], RenderShapesOptions) else RenderShapesOptions(*args, **kwargs)
-        return cls._api().render_shapes(RenderShapesRequest(**to_kwargs(options)))
+        return ImageGenAPI(cls._configuration()).render_shapes(RenderShapesRequest(**to_kwargs(options)))

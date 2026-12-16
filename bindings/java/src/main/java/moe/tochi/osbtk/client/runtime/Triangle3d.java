@@ -19,13 +19,4 @@ public abstract class Triangle3d extends moe.tochi.osbtk.client.base.runtime.Tri
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Triangle3d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Triangle3dAPI api() {
-        return new Triangle3dAPI(configuration());
-    }
 }

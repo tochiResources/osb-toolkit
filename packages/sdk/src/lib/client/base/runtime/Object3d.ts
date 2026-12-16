@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { Object3dAPI } from '../../../api/Object3dAPI';
+import { Object3dAPI } from '../../../api/Object3dAPI';
 import type { Node3d } from '../../../models/Node3d';
 import type { Node3dChild } from '../../../models/Node3dChild';
 import type { ObjParseOptions } from '../../../models/ObjParseOptions';
@@ -10,14 +10,14 @@ import { isNode3dAddChildOptions, isNode3dAddChildrenOptions, isObject3dRotation
 /**
  * The stateless osbClient `Object3d` base client.
  */
-export class Object3d {
+export abstract class Object3d {
     /** The stateless native bridge configuration resolved by the `Object3d` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Object3d` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Object3d` API client bound to the stateless native bridge. */
-    protected static get api(): Object3dAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Object3d` must be bound to a stateless native bridge.');
     }
 
@@ -49,7 +49,7 @@ export class Object3d {
         const options: Node3dAddChildOptions = isNode3dAddChildOptions(optionsOrChild)
             ? optionsOrChild
             : ({ child: optionsOrChild, node: node } as Node3dAddChildOptions);
-        return this.api.addChild(options);
+        return new Object3dAPI(this.configuration).addChild(options);
     }
 
     /**
@@ -80,7 +80,7 @@ export class Object3d {
         const options: Node3dAddChildrenOptions = isNode3dAddChildrenOptions(optionsOrChildren)
             ? optionsOrChildren
             : ({ children: optionsOrChildren, node: node } as Node3dAddChildrenOptions);
-        return this.api.addChildren(options);
+        return new Object3dAPI(this.configuration).addChildren(options);
     }
 
     /**
@@ -119,7 +119,7 @@ export class Object3d {
         const options: ParseBytesOptions = isParseBytesOptions(optionsOrBytes)
             ? optionsOrBytes
             : ({ bytes: optionsOrBytes, parseOptions: parseOptions } as ParseBytesOptions);
-        return this.api.parseGltf(options);
+        return new Object3dAPI(this.configuration).parseGltf(options);
     }
 
     /**
@@ -158,7 +158,7 @@ export class Object3d {
         const options: ParseObjOptions = isParseObjOptions(optionsOrText)
             ? optionsOrText
             : ({ text: optionsOrText, parseOptions: parseOptions } as ParseObjOptions);
-        return this.api.parseObj(options);
+        return new Object3dAPI(this.configuration).parseObj(options);
     }
 
     /**
@@ -197,7 +197,7 @@ export class Object3d {
         const options: ParseBytesOptions = isParseBytesOptions(optionsOrBytes)
             ? optionsOrBytes
             : ({ bytes: optionsOrBytes, parseOptions: parseOptions } as ParseBytesOptions);
-        return this.api.parseStl(options);
+        return new Object3dAPI(this.configuration).parseStl(options);
     }
 
     /**
@@ -236,7 +236,7 @@ export class Object3d {
         const options: Object3dRotationFlipOptions = isObject3dRotationFlipOptions(optionsOrState)
             ? optionsOrState
             : ({ state: optionsOrState, flip: flip } as Object3dRotationFlipOptions);
-        return this.api.rotationFlip(options);
+        return new Object3dAPI(this.configuration).rotationFlip(options);
     }
 
     /**
@@ -267,6 +267,6 @@ export class Object3d {
         const options: Object3dStateOptions = isObject3dStateOptions(optionsOrNode)
             ? optionsOrNode
             : ({ node: optionsOrNode, time: time } as Object3dStateOptions);
-        return this.api.stateAt(options);
+        return new Object3dAPI(this.configuration).stateAt(options);
     }
 }

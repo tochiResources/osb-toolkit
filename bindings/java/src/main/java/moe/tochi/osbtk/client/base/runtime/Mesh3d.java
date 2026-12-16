@@ -11,9 +11,9 @@ import moe.tochi.osbtk.client.Mesh3dCreateOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Mesh3d` base client.
+ * The abstract stateless OsbClient `Mesh3d` base client.
  */
-public class Mesh3d {
+public abstract class Mesh3d extends Sprite3d {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -21,15 +21,6 @@ public class Mesh3d {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Mesh3d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Mesh3dAPI api() {
-        return new Mesh3dAPI(configuration());
     }
 
     /**
@@ -60,7 +51,7 @@ public class Mesh3d {
      * @return A new 3D mesh node
      */
     public static moe.tochi.osbtk.model.Node3d create(Mesh3dCreateOptions options) throws ApiException {
-        return api().create(new Mesh3dCreateRequest()
+        return new Mesh3dAPI(configuration()).create(new Mesh3dCreateRequest()
             .name(options.name));
     }
 }

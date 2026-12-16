@@ -8,9 +8,12 @@ import {
   operationSummary,
   optionFor,
   orderedProperties,
+  ownOperations,
+  parentOf,
   readContract,
   refName,
   snake,
+  syntheticClientTags,
   tagConstants,
 } from './shared';
 import type { Contract, Operation, OptionModel, OptionProperty, TagConstant } from './shared';
@@ -601,6 +604,7 @@ const cppModelAliases = new Map([
   ['Node3d', 'Node3dModel'],
   ['Scene2d', 'Scene2dModel'],
   ['Scene3d', 'Scene3dModel'],
+  ['Sprite2d', 'Sprite2dModel'],
   ['Timeline', 'TimelineModel'],
   ['TimelineContext', 'TimelineContextModel'],
   ['Triangle2d', 'Triangle2dModel'],
@@ -1882,15 +1886,22 @@ function emitBaseClass(
   if (!runtime) {
     const helper = cppStatelessImpl(tag);
     const constants = cppConstants(tagConstants(contract, tag));
-    return `/// The stateless osb_client \`${tag}\` base client.
-class ${tag}Base {
+    const parent = parentOf(tag);
+    const inheritance = parent ? ` : public ${parent}Base` : '';
+    return `/// The abstract stateless osb_client \`${tag}\` base client.
+class ${tag}Base${inheritance} {
 public:
-${constants ? `${constants}\n\n` : ''}${methods}
+    /// Pure virtual destructor so the stateless base client cannot be instantiated.
+    virtual ~${tag}Base() = 0;
+${constants ? `\n${constants}\n` : ''}${methods}
 
 protected:
+    /// Creates the stateless base client.
+    ${tag}Base() = default;
     /// The shared stateless native bridge configuration.
     static const Library& configuration() { return ::osbtk::osb_client::detail::stateless_library(); }${helper.curve ? `\n    /// A stateless curve helper bound to the shared bridge.\n    static sdk::Curve curve() { return sdk::Curve(configuration()); }` : ''}${helper.impl ? `\n    /// A stateless ${helper.impl} helper bound to the shared bridge.\n    static ${helper.impl} impl() { return ${helper.impl}(configuration()); }` : ''}
-};`;
+};
+inline ${tag}Base::~${tag}Base() = default;`;
   }
   let constructor: string;
   let fields: string;
@@ -2313,8 +2324,17 @@ struct ${name} {
   ].join('\n\n');
 
   const runtimeOrder = ['Sprite', 'Animation', 'Sample', 'Group', 'Layer', 'Audio', 'Generator'];
+  const allStatelessTags: string[] = [...new Set([...cppOsbClientTags, ...syntheticClientTags])];
+  const orderedStatelessTags: string[] = [];
+  const visitStatelessTag = (tag: string): void => {
+    if (orderedStatelessTags.includes(tag)) return;
+    const parent = parentOf(tag);
+    if (parent) visitStatelessTag(parent);
+    orderedStatelessTags.push(tag);
+  };
+  for (const tag of allStatelessTags) visitStatelessTag(tag);
   const allTags = [
-    ...cppOsbClientTags.map(tag => ({ tag, runtime: false })),
+    ...orderedStatelessTags.map(tag => ({ tag, runtime: false })),
     ...runtimeOrder.map(tag => ({ tag, runtime: true })),
   ];
   const forwardDecls = `${runtimeOrder
@@ -2322,9 +2342,13 @@ struct ${name} {
     .join(
       '\n'
     )}\n/// Forward declaration of the abstract effect generator.\nclass EffectGenerator;`;
+  const ownTagOps = (tag: string): Operation[] => {
+    const runtime = (cppRuntimeTags as readonly string[]).includes(tag);
+    return runtime ? (contract.operations.get(tag) ?? []) : ownOperations(contract, tag);
+  };
   const baseText = allTags
     .map(({ tag, runtime }) =>
-      emitBaseClass(tag, contract.operations.get(tag) ?? [], contract, runtime, useTypedSources)
+      emitBaseClass(tag, ownTagOps(tag), contract, runtime, useTypedSources)
     )
     .join('\n\n');
   const effectGeneratorClass = `/// The abstract effect-script generator mirroring the concrete Generator.
@@ -2358,19 +2382,13 @@ public:
     Json generate() override = 0;
 };`;
   const publicClassText = [
-    ...cppOsbClientTags.map(tag => emitPublicClass(tag, false)),
+    ...orderedStatelessTags.map(tag => emitPublicClass(tag, false)),
     ...runtimeOrder.map(tag => emitPublicClass(tag, true)),
     effectGeneratorClass,
   ].join('\n\n');
   const baseDefinitionText = allTags
     .map(({ tag, runtime }) =>
-      emitBaseDefinitions(
-        tag,
-        contract.operations.get(tag) ?? [],
-        contract,
-        runtime,
-        useTypedSources
-      )
+      emitBaseDefinitions(tag, ownTagOps(tag), contract, runtime, useTypedSources)
     )
     .join('\n\n');
 

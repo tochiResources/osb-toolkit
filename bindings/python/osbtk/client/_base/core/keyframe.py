@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.keyframe_api import KeyframeAPI
 from ....models.channel2d import Channel2d
 from ....models.easing import Easing
@@ -30,10 +32,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Keyframe:
+class Keyframe(ABC):
     """The stateless osb_client `Keyframe` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Keyframe` must be bound to a stateless native bridge.")
@@ -167,7 +170,7 @@ class Keyframe:
             The aligned keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeAlignKeyframesOptions) else KeyframeAlignKeyframesOptions(*args, **kwargs)
-        return cls._api().align_keyframes(KeyframeAlignKeyframesRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).align_keyframes(KeyframeAlignKeyframesRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -217,7 +220,7 @@ class Keyframe:
             The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
         """
         options = args[0] if args and isinstance(args[0], HelperOptions) else HelperOptions(*args, **kwargs)
-        return cls._api().call(HelperRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).call(HelperRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -315,7 +318,7 @@ class Keyframe:
             The re-eased keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeEaseKeyframesOptions) else KeyframeEaseKeyframesOptions(*args, **kwargs)
-        return cls._api().ease_keyframes(KeyframeEaseKeyframesRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).ease_keyframes(KeyframeEaseKeyframesRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -441,7 +444,7 @@ class Keyframe:
             The flattened keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeFlattenOptions) else KeyframeFlattenOptions(*args, **kwargs)
-        return cls._api().flatten(KeyframeFlattenRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).flatten(KeyframeFlattenRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -586,7 +589,7 @@ class Keyframe:
             The looped keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeLoopKeyframesOptions) else KeyframeLoopKeyframesOptions(*args, **kwargs)
-        return cls._api().loop_keyframes(KeyframeLoopKeyframesRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).loop_keyframes(KeyframeLoopKeyframesRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -684,7 +687,7 @@ class Keyframe:
             The merged keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeMergeKeyframesOptions) else KeyframeMergeKeyframesOptions(*args, **kwargs)
-        return cls._api().merge_keyframes(KeyframeMergeKeyframesRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).merge_keyframes(KeyframeMergeKeyframesRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -792,7 +795,7 @@ class Keyframe:
             The mirrored keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeMirrorOptions) else KeyframeMirrorOptions(*args, **kwargs)
-        return cls._api().mirror(KeyframeMirrorRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).mirror(KeyframeMirrorRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -900,7 +903,7 @@ class Keyframe:
             The offset keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeOffsetKeyframesOptions) else KeyframeOffsetKeyframesOptions(*args, **kwargs)
-        return cls._api().offset_keyframes(KeyframeOffsetKeyframesRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).offset_keyframes(KeyframeOffsetKeyframesRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1026,7 +1029,7 @@ class Keyframe:
             The generated pulse channel
         """
         options = args[0] if args and isinstance(args[0], KeyframePulseOptions) else KeyframePulseOptions(*args, **kwargs)
-        return cls._api().pulse(KeyframePulseRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).pulse(KeyframePulseRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1191,7 +1194,7 @@ class Keyframe:
             The randomized keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeRandomizeOptions) else KeyframeRandomizeOptions(*args, **kwargs)
-        return cls._api().randomize(KeyframeRandomizeRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).randomize(KeyframeRandomizeRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1336,7 +1339,7 @@ class Keyframe:
             The repeated keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeRepeatKeyframesOptions) else KeyframeRepeatKeyframesOptions(*args, **kwargs)
-        return cls._api().repeat_keyframes(KeyframeRepeatKeyframesRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).repeat_keyframes(KeyframeRepeatKeyframesRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1444,7 +1447,7 @@ class Keyframe:
             The resampled keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeResampleKeyframesOptions) else KeyframeResampleKeyframesOptions(*args, **kwargs)
-        return cls._api().resample_keyframes(KeyframeResampleKeyframesRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).resample_keyframes(KeyframeResampleKeyframesRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1552,7 +1555,7 @@ class Keyframe:
             The reversed keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeReverseKeyframesOptions) else KeyframeReverseKeyframesOptions(*args, **kwargs)
-        return cls._api().reverse_keyframes(KeyframeReverseKeyframesRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).reverse_keyframes(KeyframeReverseKeyframesRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1633,7 +1636,7 @@ class Keyframe:
             The scaled keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeScaleKeyframesOptions) else KeyframeScaleKeyframesOptions(*args, **kwargs)
-        return cls._api().scale_keyframes(KeyframeScaleKeyframesRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).scale_keyframes(KeyframeScaleKeyframesRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1741,7 +1744,7 @@ class Keyframe:
             The seeded scattered 3D points
         """
         options = args[0] if args and isinstance(args[0], KeyframeScatterOptions) else KeyframeScatterOptions(*args, **kwargs)
-        return cls._api().scatter(KeyframeScatterRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).scatter(KeyframeScatterRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1849,7 +1852,7 @@ class Keyframe:
             The simplified keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeSimplifyKeyframesOptions) else KeyframeSimplifyKeyframesOptions(*args, **kwargs)
-        return cls._api().simplify_keyframes(KeyframeSimplifyKeyframesRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).simplify_keyframes(KeyframeSimplifyKeyframesRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1940,7 +1943,7 @@ class Keyframe:
             The smoothed keyframe channel or command list
         """
         options = args[0] if args and isinstance(args[0], KeyframeSmoothKeyframesOptions) else KeyframeSmoothKeyframesOptions(*args, **kwargs)
-        return cls._api().smooth_keyframes(KeyframeSmoothKeyframesRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).smooth_keyframes(KeyframeSmoothKeyframesRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -1977,4 +1980,4 @@ class Keyframe:
             The stagger offset in milliseconds
         """
         options = args[0] if args and isinstance(args[0], KeyframeStaggerOptions) else KeyframeStaggerOptions(*args, **kwargs)
-        return cls._api().stagger(KeyframeStaggerRequest(**to_kwargs(options))).value
+        return KeyframeAPI(cls._configuration()).stagger(KeyframeStaggerRequest(**to_kwargs(options))).value

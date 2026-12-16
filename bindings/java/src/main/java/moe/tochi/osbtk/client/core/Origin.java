@@ -19,13 +19,4 @@ public abstract class Origin extends moe.tochi.osbtk.client.base.core.Origin {
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Origin` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static OriginAPI api() {
-        return new OriginAPI(configuration());
-    }
 }

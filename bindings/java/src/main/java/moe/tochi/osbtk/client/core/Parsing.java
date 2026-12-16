@@ -19,13 +19,4 @@ public abstract class Parsing extends moe.tochi.osbtk.client.base.core.Parsing {
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Parsing` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static ParsingAPI api() {
-        return new ParsingAPI(configuration());
-    }
 }

@@ -71,7 +71,6 @@ public abstract class Group implements AutoCloseable {
         this.api = api;
         this.handle = handle;
     }
-
     private ClientLease clientLease;
     private boolean clientClosed;
 

@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { BeatmapAPI } from '../../../api/BeatmapAPI';
+import { BeatmapAPI } from '../../../api/BeatmapAPI';
 import type { Beatmap as BeatmapModel } from '../../../models/Beatmap';
 import type { ControlPoint } from '../../../models/ControlPoint';
 import type { ControlPointsResult } from '../../../models/ControlPointsResult';
@@ -13,14 +13,14 @@ import { isBeatmapTimeOptions, isBeatmapValueOptions, isDifficultyRangeOptions, 
 /**
  * The stateless osbClient `Beatmap` base client.
  */
-export class Beatmap {
+export abstract class Beatmap {
     /** The stateless native bridge configuration resolved by the `Beatmap` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Beatmap` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Beatmap` API client bound to the stateless native bridge. */
-    protected static get api(): BeatmapAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Beatmap` must be bound to a stateless native bridge.');
     }
 
@@ -52,7 +52,7 @@ export class Beatmap {
         const options: BeatmapTimeOptions = isBeatmapTimeOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap, time: time } as BeatmapTimeOptions);
-        return (await this.api.beatDurationAt(options)).value;
+        return (await new BeatmapAPI(this.configuration).beatDurationAt(options)).value;
     }
 
     /**
@@ -83,7 +83,7 @@ export class Beatmap {
         const options: BeatmapTimeOptions = isBeatmapTimeOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap, time: time } as BeatmapTimeOptions);
-        return (await this.api.bpmAt(options)).value;
+        return (await new BeatmapAPI(this.configuration).bpmAt(options)).value;
     }
 
     /**
@@ -114,7 +114,7 @@ export class Beatmap {
         const options: BeatmapTimeOptions = isBeatmapTimeOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap, time: time } as BeatmapTimeOptions);
-        return this.api.controlPointAt(options);
+        return new BeatmapAPI(this.configuration).controlPointAt(options);
     }
 
     /**
@@ -144,7 +144,7 @@ export class Beatmap {
         const options: BeatmapValueOptions = isBeatmapValueOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap } as BeatmapValueOptions);
-        return this.api.controlPoints(options);
+        return new BeatmapAPI(this.configuration).controlPoints(options);
     }
 
     /**
@@ -177,7 +177,7 @@ export class Beatmap {
         const options: DifficultyRangeOptions = isDifficultyRangeOptions(optionsOrDifficulty)
             ? optionsOrDifficulty
             : ({ difficulty: optionsOrDifficulty, max: max, mid: mid, min: min } as DifficultyRangeOptions);
-        return (await this.api.difficultyRange(options)).value;
+        return (await new BeatmapAPI(this.configuration).difficultyRange(options)).value;
     }
 
     /**
@@ -207,7 +207,7 @@ export class Beatmap {
         const options: BeatmapValueOptions = isBeatmapValueOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap } as BeatmapValueOptions);
-        return (await this.api.hitObjectCount(options)).value;
+        return (await new BeatmapAPI(this.configuration).hitObjectCount(options)).value;
     }
 
     /**
@@ -237,7 +237,7 @@ export class Beatmap {
         const options: BeatmapValueOptions = isBeatmapValueOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap } as BeatmapValueOptions);
-        return this.api.hitObjects(options);
+        return new BeatmapAPI(this.configuration).hitObjects(options);
     }
 
     /**
@@ -267,7 +267,7 @@ export class Beatmap {
         const options: BeatmapValueOptions = isBeatmapValueOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap } as BeatmapValueOptions);
-        return this.api.info(options);
+        return new BeatmapAPI(this.configuration).info(options);
     }
 
     /**
@@ -298,7 +298,7 @@ export class Beatmap {
         const options: BeatmapTimeOptions = isBeatmapTimeOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap, time: time } as BeatmapTimeOptions);
-        return this.api.timingPointAt(options);
+        return new BeatmapAPI(this.configuration).timingPointAt(options);
     }
 
     /**
@@ -328,7 +328,7 @@ export class Beatmap {
         const options: BeatmapValueOptions = isBeatmapValueOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap } as BeatmapValueOptions);
-        return this.api.timingPoints(options);
+        return new BeatmapAPI(this.configuration).timingPoints(options);
     }
 
     /**
@@ -361,6 +361,6 @@ export class Beatmap {
         const options: TimingTickOptions = isTimingTickOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap, endTime: endTime, snapDivisor: snapDivisor, startTime: startTime } as TimingTickOptions);
-        return this.api.timingTicks(options);
+        return new BeatmapAPI(this.configuration).timingTicks(options);
     }
 }

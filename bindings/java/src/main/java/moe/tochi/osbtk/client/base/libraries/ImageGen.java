@@ -16,9 +16,9 @@ import moe.tochi.osbtk.client.RenderShapesOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `ImageGen` base client.
+ * The abstract stateless OsbClient `ImageGen` base client.
  */
-public class ImageGen {
+public abstract class ImageGen {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -26,15 +26,6 @@ public class ImageGen {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `ImageGen` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static ImageGenAPI api() {
-        return new ImageGenAPI(configuration());
     }
 
     /**
@@ -72,7 +63,7 @@ public class ImageGen {
      * @return The packed atlas
      */
     public static moe.tochi.osbtk.model.AtlasResult packAtlas(AtlasOptions options) throws ApiException {
-        return api().packAtlas(new AtlasRequest()
+        return new ImageGenAPI(configuration()).packAtlas(new AtlasRequest()
             .maxWidth(options.maxWidth)
             .output(options.output)
             .padding(options.padding)
@@ -132,7 +123,7 @@ public class ImageGen {
      * @return The rendered image's metadata
      */
     public static moe.tochi.osbtk.model.ImageInfo renderShapes(RenderShapesOptions options) throws ApiException {
-        return api().renderShapes(new RenderShapesRequest()
+        return new ImageGenAPI(configuration()).renderShapes(new RenderShapesRequest()
             .background(options.background)
             .height(options.height)
             .output(options.output)

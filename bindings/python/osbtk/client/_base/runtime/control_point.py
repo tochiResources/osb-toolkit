@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.control_point_api import ControlPointAPI
 from ....models.control_point import ControlPoint
 from ....models.control_point_value_request import ControlPointValueRequest
@@ -8,10 +10,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class ControlPoint:
+class ControlPoint(ABC):
     """The stateless osb_client `ControlPoint` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `ControlPoint` must be bound to a stateless native bridge.")
@@ -55,7 +58,7 @@ class ControlPoint:
             The BPM for the control point
         """
         options = args[0] if args and isinstance(args[0], ControlPointValueOptions) else ControlPointValueOptions(*args, **kwargs)
-        return cls._api().bpm(ControlPointValueRequest(**to_kwargs(options))).value
+        return ControlPointAPI(cls._configuration()).bpm(ControlPointValueRequest(**to_kwargs(options))).value
 
     @overload
     @classmethod
@@ -91,4 +94,4 @@ class ControlPoint:
             Whether the control point is inherited
         """
         options = args[0] if args and isinstance(args[0], ControlPointValueOptions) else ControlPointValueOptions(*args, **kwargs)
-        return cls._api().is_inherited(ControlPointValueRequest(**to_kwargs(options))).value
+        return ControlPointAPI(cls._configuration()).is_inherited(ControlPointValueRequest(**to_kwargs(options))).value

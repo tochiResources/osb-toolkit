@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { SubdivisionAPI } from '../../../api/SubdivisionAPI';
+import { SubdivisionAPI } from '../../../api/SubdivisionAPI';
 import type { ProjectionContext } from '../../../models/ProjectionContext';
 import type { SpriteProjection } from '../../../models/SpriteProjection';
 import type { SubdivisionResult } from '../../../models/SubdivisionResult';
@@ -10,14 +10,14 @@ import { isSubdivisionOptions } from '../../options';
 /**
  * The stateless osbClient `Subdivision` base client.
  */
-export class Subdivision {
+export abstract class Subdivision {
     /** The stateless native bridge configuration resolved by the `Subdivision` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Subdivision` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Subdivision` API client bound to the stateless native bridge. */
-    protected static get api(): SubdivisionAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Subdivision` must be bound to a stateless native bridge.');
     }
 
@@ -51,6 +51,6 @@ export class Subdivision {
         const options: SubdivisionOptions = isSubdivisionOptions(optionsOrAnchor)
             ? optionsOrAnchor
             : ({ anchor: optionsOrAnchor, bitmapSize: bitmapSize, context: context, projection: projection } as SubdivisionOptions);
-        return this.api.sprite(options);
+        return new SubdivisionAPI(this.configuration).sprite(options);
     }
 }

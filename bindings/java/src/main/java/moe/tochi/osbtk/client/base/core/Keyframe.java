@@ -50,9 +50,9 @@ import moe.tochi.osbtk.client.KeyframeStaggerOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Keyframe` base client.
+ * The abstract stateless OsbClient `Keyframe` base client.
  */
-public class Keyframe {
+public abstract class Keyframe {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -60,15 +60,6 @@ public class Keyframe {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Keyframe` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static KeyframeAPI api() {
-        return new KeyframeAPI(configuration());
     }
 
     /**
@@ -169,7 +160,7 @@ public class Keyframe {
      * @return The aligned keyframe channel or command list
      */
     public static moe.tochi.osbtk.model.KeyframeTransformValue alignKeyframes(KeyframeAlignKeyframesOptions options) throws ApiException {
-        return api().alignKeyframes(new KeyframeAlignKeyframesRequest()
+        return new KeyframeAPI(configuration()).alignKeyframes(new KeyframeAlignKeyframesRequest()
             .beat(options.beat)
             .channel(options.channel)
             .commands(options.commands)
@@ -209,7 +200,7 @@ public class Keyframe {
      * @return The keyframe channel, command list, 3D vector list, or scalar returned by the invoked keyframe helper
      */
     public static Object call(HelperOptions options) throws ApiException {
-        return api().call(new HelperRequest()
+        return new KeyframeAPI(configuration()).call(new HelperRequest()
             .input(options.input)
             .name(options.name)).getValue();
     }
@@ -287,7 +278,7 @@ public class Keyframe {
      * @return The re-eased keyframe channel or command list
      */
     public static moe.tochi.osbtk.model.KeyframeTransformValue easeKeyframes(KeyframeEaseKeyframesOptions options) throws ApiException {
-        return api().easeKeyframes(new KeyframeEaseKeyframesRequest()
+        return new KeyframeAPI(configuration()).easeKeyframes(new KeyframeEaseKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .easing(options.easing)
@@ -393,7 +384,7 @@ public class Keyframe {
      * @return The flattened keyframe channel or command list
      */
     public static moe.tochi.osbtk.model.KeyframeTransformValue flatten(KeyframeFlattenOptions options) throws ApiException {
-        return api().flatten(new KeyframeFlattenRequest()
+        return new KeyframeAPI(configuration()).flatten(new KeyframeFlattenRequest()
             .axis(options.axis)
             .channel(options.channel)
             .commands(options.commands)
@@ -517,7 +508,7 @@ public class Keyframe {
      * @return The looped keyframe channel or command list
      */
     public static moe.tochi.osbtk.model.KeyframeTransformValue loopKeyframes(KeyframeLoopKeyframesOptions options) throws ApiException {
-        return api().loopKeyframes(new KeyframeLoopKeyframesRequest()
+        return new KeyframeAPI(configuration()).loopKeyframes(new KeyframeLoopKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .count(options.count)
@@ -600,7 +591,7 @@ public class Keyframe {
      * @return The merged keyframe channel or command list
      */
     public static moe.tochi.osbtk.model.KeyframeTransformValue mergeKeyframes(KeyframeMergeKeyframesOptions options) throws ApiException {
-        return api().mergeKeyframes(new KeyframeMergeKeyframesRequest()
+        return new KeyframeAPI(configuration()).mergeKeyframes(new KeyframeMergeKeyframesRequest()
             .amount(options.amount)
             .channel(options.channel)
             .commands(options.commands)
@@ -690,7 +681,7 @@ public class Keyframe {
      * @return The mirrored keyframe channel or command list
      */
     public static moe.tochi.osbtk.model.KeyframeTransformValue mirror(KeyframeMirrorOptions options) throws ApiException {
-        return api().mirror(new KeyframeMirrorRequest()
+        return new KeyframeAPI(configuration()).mirror(new KeyframeMirrorRequest()
             .axis(options.axis)
             .channel(options.channel)
             .commands(options.commands)
@@ -780,7 +771,7 @@ public class Keyframe {
      * @return The offset keyframe channel or command list
      */
     public static moe.tochi.osbtk.model.KeyframeTransformValue offsetKeyframes(KeyframeOffsetKeyframesOptions options) throws ApiException {
-        return api().offsetKeyframes(new KeyframeOffsetKeyframesRequest()
+        return new KeyframeAPI(configuration()).offsetKeyframes(new KeyframeOffsetKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .delta(options.delta)
@@ -886,7 +877,7 @@ public class Keyframe {
      * @return The generated pulse channel
      */
     public static moe.tochi.osbtk.model.Channel2d pulse(KeyframePulseOptions options) throws ApiException {
-        return api().pulse(new KeyframePulseRequest()
+        return new KeyframeAPI(configuration()).pulse(new KeyframePulseRequest()
             .amplitude(options.amplitude)
             .base(options.base)
             .duration(options.duration)
@@ -1028,7 +1019,7 @@ public class Keyframe {
      * @return The randomized keyframe channel or command list
      */
     public static moe.tochi.osbtk.model.KeyframeTransformValue randomize(KeyframeRandomizeOptions options) throws ApiException {
-        return api().randomize(new KeyframeRandomizeRequest()
+        return new KeyframeAPI(configuration()).randomize(new KeyframeRandomizeRequest()
             .axis(options.axis)
             .channel(options.channel)
             .commands(options.commands)
@@ -1154,7 +1145,7 @@ public class Keyframe {
      * @return The repeated keyframe channel or command list
      */
     public static moe.tochi.osbtk.model.KeyframeTransformValue repeatKeyframes(KeyframeRepeatKeyframesOptions options) throws ApiException {
-        return api().repeatKeyframes(new KeyframeRepeatKeyframesRequest()
+        return new KeyframeAPI(configuration()).repeatKeyframes(new KeyframeRepeatKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .count(options.count)
@@ -1246,7 +1237,7 @@ public class Keyframe {
      * @return The resampled keyframe channel or command list
      */
     public static moe.tochi.osbtk.model.KeyframeTransformValue resampleKeyframes(KeyframeResampleKeyframesOptions options) throws ApiException {
-        return api().resampleKeyframes(new KeyframeResampleKeyframesRequest()
+        return new KeyframeAPI(configuration()).resampleKeyframes(new KeyframeResampleKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .count(options.count)
@@ -1336,7 +1327,7 @@ public class Keyframe {
      * @return The reversed keyframe channel or command list
      */
     public static moe.tochi.osbtk.model.KeyframeTransformValue reverseKeyframes(KeyframeReverseKeyframesOptions options) throws ApiException {
-        return api().reverseKeyframes(new KeyframeReverseKeyframesRequest()
+        return new KeyframeAPI(configuration()).reverseKeyframes(new KeyframeReverseKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .end(options.end)
@@ -1402,7 +1393,7 @@ public class Keyframe {
      * @return The scaled keyframe channel or command list
      */
     public static moe.tochi.osbtk.model.KeyframeTransformValue scaleKeyframes(KeyframeScaleKeyframesOptions options) throws ApiException {
-        return api().scaleKeyframes(new KeyframeScaleKeyframesRequest()
+        return new KeyframeAPI(configuration()).scaleKeyframes(new KeyframeScaleKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .factor(options.factor)
@@ -1491,7 +1482,7 @@ public class Keyframe {
      * @return The seeded scattered 3D points
      */
     public static List<moe.tochi.osbtk.model.Vector3> scatter(KeyframeScatterOptions options) throws ApiException {
-        return api().scatter(new KeyframeScatterRequest()
+        return new KeyframeAPI(configuration()).scatter(new KeyframeScatterRequest()
             .count(options.count)
             .max(options.max)
             .min(options.min)
@@ -1581,7 +1572,7 @@ public class Keyframe {
      * @return The simplified keyframe channel or command list
      */
     public static moe.tochi.osbtk.model.KeyframeTransformValue simplifyKeyframes(KeyframeSimplifyKeyframesOptions options) throws ApiException {
-        return api().simplifyKeyframes(new KeyframeSimplifyKeyframesRequest()
+        return new KeyframeAPI(configuration()).simplifyKeyframes(new KeyframeSimplifyKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .decimals(options.decimals)
@@ -1656,7 +1647,7 @@ public class Keyframe {
      * @return The smoothed keyframe channel or command list
      */
     public static moe.tochi.osbtk.model.KeyframeTransformValue smoothKeyframes(KeyframeSmoothKeyframesOptions options) throws ApiException {
-        return api().smoothKeyframes(new KeyframeSmoothKeyframesRequest()
+        return new KeyframeAPI(configuration()).smoothKeyframes(new KeyframeSmoothKeyframesRequest()
             .channel(options.channel)
             .commands(options.commands)
             .kind(options.kind)
@@ -1683,7 +1674,7 @@ public class Keyframe {
      * @return The stagger offset in milliseconds
      */
     public static double stagger(KeyframeStaggerOptions options) throws ApiException {
-        return api().stagger(new KeyframeStaggerRequest()
+        return new KeyframeAPI(configuration()).stagger(new KeyframeStaggerRequest()
             .index(options.index)
             .step(options.step)).getValue();
     }

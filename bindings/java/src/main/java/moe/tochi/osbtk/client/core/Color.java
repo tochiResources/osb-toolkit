@@ -19,13 +19,4 @@ public abstract class Color extends moe.tochi.osbtk.client.base.core.Color {
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Color` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static ColorAPI api() {
-        return new ColorAPI(configuration());
-    }
 }

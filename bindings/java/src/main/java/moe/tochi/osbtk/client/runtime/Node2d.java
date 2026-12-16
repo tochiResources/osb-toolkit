@@ -19,13 +19,4 @@ public abstract class Node2d extends moe.tochi.osbtk.client.base.runtime.Node2d 
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Node2d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Node2dAPI api() {
-        return new Node2dAPI(configuration());
-    }
 }

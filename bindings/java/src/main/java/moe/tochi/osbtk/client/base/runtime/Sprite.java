@@ -50,8 +50,10 @@ import java.util.List;
  */
 public abstract class Sprite implements AutoCloseable {
     private final SpriteAPI api;
-    private final int layer;
-    private final int sprite;
+    /** The bound layer handle. */
+    protected final int layer;
+    /** The bound sprite handle. */
+    protected final int sprite;
 
     /**
      * Creates a sprite base client bound to a layer/sprite handle pair.
@@ -65,7 +67,6 @@ public abstract class Sprite implements AutoCloseable {
         this.layer = layer;
         this.sprite = sprite;
     }
-
     private ClientLease clientLease;
     private boolean clientClosed;
 

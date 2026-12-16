@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { LoopAPI } from '../../../api/LoopAPI';
+import { LoopAPI } from '../../../api/LoopAPI';
 import type { LoopDetectResult } from '../../../models/LoopDetectResult';
 import type { LoopSample } from '../../../models/LoopSample';
 import type { LoopDetectOptions } from '../../options';
@@ -8,14 +8,14 @@ import { isLoopDetectOptions } from '../../options';
 /**
  * The stateless osbClient `Loop` base client.
  */
-export class Loop {
+export abstract class Loop {
     /** The stateless native bridge configuration resolved by the `Loop` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Loop` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Loop` API client bound to the stateless native bridge. */
-    protected static get api(): LoopAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Loop` must be bound to a stateless native bridge.');
     }
 
@@ -49,6 +49,6 @@ export class Loop {
         const options: LoopDetectOptions = isLoopDetectOptions(optionsOrMaxPeriod)
             ? optionsOrMaxPeriod
             : ({ maxPeriod: optionsOrMaxPeriod, minPeriod: minPeriod, samples: samples, tolerance: tolerance } as LoopDetectOptions);
-        return this.api.detect(options);
+        return new LoopAPI(this.configuration).detect(options);
     }
 }

@@ -1,5 +1,5 @@
 import type { Configuration } from '../../../runtime';
-import type { DiagnosticsAPI } from '../../../api/DiagnosticsAPI';
+import { DiagnosticsAPI } from '../../../api/DiagnosticsAPI';
 import type { Beatmap } from '../../../models/Beatmap';
 import type { DiagnosticReport } from '../../../models/DiagnosticReport';
 import type { Storyboard } from '../../../models/Storyboard';
@@ -9,14 +9,14 @@ import { isDiagnoseBeatmapOptions, isDiagnoseStoryboardOptions, isTextRequestOpt
 /**
  * The stateless osbClient `Diagnostics` base client.
  */
-export class Diagnostics {
+export abstract class Diagnostics {
     /** The stateless native bridge configuration resolved by the `Diagnostics` superset. */
     protected static get configuration(): Configuration {
         throw new Error('osbClient `Diagnostics` must be bound to a stateless native bridge.');
     }
 
     /** The generated `Diagnostics` API client bound to the stateless native bridge. */
-    protected static get api(): DiagnosticsAPI {
+    protected static get api(): object {
         throw new Error('osbClient `Diagnostics` must be bound to a stateless native bridge.');
     }
 
@@ -47,7 +47,7 @@ export class Diagnostics {
         const options: DiagnoseBeatmapOptions = isDiagnoseBeatmapOptions(optionsOrBeatmap)
             ? optionsOrBeatmap
             : ({ beatmap: optionsOrBeatmap } as DiagnoseBeatmapOptions);
-        return this.api.diagnoseBeatmap(options);
+        return new DiagnosticsAPI(this.configuration).diagnoseBeatmap(options);
     }
 
     /**
@@ -77,7 +77,7 @@ export class Diagnostics {
         const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
             ? optionsOrText
             : ({ text: optionsOrText } as TextRequestOptions);
-        return this.api.diagnoseOsb(options);
+        return new DiagnosticsAPI(this.configuration).diagnoseOsb(options);
     }
 
     /**
@@ -107,7 +107,7 @@ export class Diagnostics {
         const options: TextRequestOptions = isTextRequestOptions(optionsOrText)
             ? optionsOrText
             : ({ text: optionsOrText } as TextRequestOptions);
-        return this.api.diagnoseOsu(options);
+        return new DiagnosticsAPI(this.configuration).diagnoseOsu(options);
     }
 
     /**
@@ -137,6 +137,6 @@ export class Diagnostics {
         const options: DiagnoseStoryboardOptions = isDiagnoseStoryboardOptions(optionsOrStoryboard)
             ? optionsOrStoryboard
             : ({ storyboard: optionsOrStoryboard } as DiagnoseStoryboardOptions);
-        return this.api.diagnoseStoryboard(options);
+        return new DiagnosticsAPI(this.configuration).diagnoseStoryboard(options);
     }
 }

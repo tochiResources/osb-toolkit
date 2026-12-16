@@ -19,13 +19,4 @@ public abstract class StoryboardField extends moe.tochi.osbtk.client.base.core.S
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `StoryboardField` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static StoryboardFieldAPI api() {
-        return new StoryboardFieldAPI(configuration());
-    }
 }

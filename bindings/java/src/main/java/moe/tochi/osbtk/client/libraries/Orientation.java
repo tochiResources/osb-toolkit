@@ -19,13 +19,4 @@ public abstract class Orientation extends moe.tochi.osbtk.client.base.libraries.
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Orientation` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static OrientationAPI api() {
-        return new OrientationAPI(configuration());
-    }
 }

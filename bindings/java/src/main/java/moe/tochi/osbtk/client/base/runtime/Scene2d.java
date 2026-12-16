@@ -35,9 +35,9 @@ import moe.tochi.osbtk.client.Triangle2dCreateOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Scene2d` base client.
+ * The abstract stateless OsbClient `Scene2d` base client.
  */
-public class Scene2d {
+public abstract class Scene2d {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -45,15 +45,6 @@ public class Scene2d {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Scene2d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Scene2dAPI api() {
-        return new Scene2dAPI(configuration());
     }
 
     /**
@@ -100,7 +91,7 @@ public class Scene2d {
      * @return The updated scene
      */
     public static moe.tochi.osbtk.model.Scene2d addChild(Scene2dAddChildOptions options) throws ApiException {
-        return api().addChild(new Scene2dAddChildRequest()
+        return new Scene2dAPI(configuration()).addChild(new Scene2dAddChildRequest()
             .child(options.child)
             .scene(options.scene));
     }
@@ -125,7 +116,7 @@ public class Scene2d {
      * @return The updated scene with all children appended
      */
     public static moe.tochi.osbtk.model.Scene2d addChildren(Scene2dAddChildrenOptions options) throws ApiException {
-        return api().addChildren(new Scene2dAddChildrenRequest()
+        return new Scene2dAPI(configuration()).addChildren(new Scene2dAddChildrenRequest()
             .children(options.children)
             .scene(options.scene));
     }
@@ -150,7 +141,7 @@ public class Scene2d {
      * @return The scene with the timeline added
      */
     public static moe.tochi.osbtk.model.Scene2d addTimeline(Scene2dAddTimelineOptions options) throws ApiException {
-        return api().addTimeline(new Scene2dAddTimelineRequest()
+        return new Scene2dAPI(configuration()).addTimeline(new Scene2dAddTimelineRequest()
             .scene(options.scene)
             .timeline(options.timeline));
     }
@@ -213,7 +204,7 @@ public class Scene2d {
      * @return A new 2D line node
      */
     public static moe.tochi.osbtk.model.Node2d createLine(Line2dCreateOptions options) throws ApiException {
-        return api().createLine(new Line2dCreateRequest()
+        return new Scene2dAPI(configuration()).createLine(new Line2dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
             .origin(options.origin)
@@ -287,7 +278,7 @@ public class Scene2d {
      * @return A new 2D mesh node
      */
     public static moe.tochi.osbtk.model.Node2d createMesh(Mesh2dCreateOptions options) throws ApiException {
-        return api().createMesh(new Mesh2dCreateRequest()
+        return new Scene2dAPI(configuration()).createMesh(new Mesh2dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
             .origin(options.origin)
@@ -334,7 +325,7 @@ public class Scene2d {
      * @return A new group node
      */
     public static moe.tochi.osbtk.model.Node2d createNode(Scene2dCreateNodeOptions options) throws ApiException {
-        return api().createNode(new Scene2dCreateNodeRequest()
+        return new Scene2dAPI(configuration()).createNode(new Scene2dCreateNodeRequest()
             .layer(options.layer)
             .layerHandle(null)
             .name(options.name));
@@ -398,7 +389,7 @@ public class Scene2d {
      * @return A new 2D sprite node
      */
     public static moe.tochi.osbtk.model.Node2d createSprite(Sprite2dCreateOptions options) throws ApiException {
-        return api().createSprite(new Sprite2dCreateRequest()
+        return new Scene2dAPI(configuration()).createSprite(new Sprite2dCreateRequest()
             .additive(options.additive)
             .name(options.name)
             .origin(options.origin)
@@ -463,7 +454,7 @@ public class Scene2d {
      * @return A new 2D triangle node
      */
     public static moe.tochi.osbtk.model.Node2d createTriangle(Triangle2dCreateOptions options) throws ApiException {
-        return api().createTriangle(new Triangle2dCreateRequest()
+        return new Scene2dAPI(configuration()).createTriangle(new Triangle2dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
             .origin(options.origin)
@@ -489,7 +480,7 @@ public class Scene2d {
      * @return The baked 2D storyboard
      */
     public static moe.tochi.osbtk.model.Storyboard generate(Scene2dGenerateOptions options) throws ApiException {
-        return api().generate(new Scene2dGenerateRequest()
+        return new Scene2dAPI(configuration()).generate(new Scene2dGenerateRequest()
             .input(options.input));
     }
 
@@ -512,7 +503,7 @@ public class Scene2d {
      * @return The scene's keyframed span
      */
     public static moe.tochi.osbtk.model.Scene2dTimeRangeResult timeRange(Scene2dTimeRangeOptions options) throws ApiException {
-        return api().timeRange(new Scene2dTimeRangeRequest()
+        return new Scene2dAPI(configuration()).timeRange(new Scene2dTimeRangeRequest()
             .scene(options.scene));
     }
 }

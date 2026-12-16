@@ -11,9 +11,9 @@ import moe.tochi.osbtk.model.Vector2;
 import java.util.List;
 
 /**
- * The stateless OsbClient `StoryboardField` base client.
+ * The abstract stateless OsbClient `StoryboardField` base client.
  */
-public class StoryboardField {
+public abstract class StoryboardField {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -21,15 +21,6 @@ public class StoryboardField {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `StoryboardField` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static StoryboardFieldAPI api() {
-        return new StoryboardFieldAPI(configuration());
     }
 
     /**
@@ -83,7 +74,7 @@ public class StoryboardField {
      * @return The compact storyboard bounds
      */
     public static moe.tochi.osbtk.model.Box2 getBoundsCompact() throws ApiException {
-        return api().getBoundsCompact();
+        return new StoryboardFieldAPI(configuration()).getBoundsCompact();
     }
 
     /**
@@ -92,7 +83,7 @@ public class StoryboardField {
      * @return The widescreen storyboard bounds
      */
     public static moe.tochi.osbtk.model.Box2 getBoundsWidescreen() throws ApiException {
-        return api().getBoundsWidescreen();
+        return new StoryboardFieldAPI(configuration()).getBoundsWidescreen();
     }
 
     /**
@@ -101,7 +92,7 @@ public class StoryboardField {
      * @return The compact storyboard size (640x480)
      */
     public static moe.tochi.osbtk.model.Vector2 getSizeCompact() throws ApiException {
-        return api().getSizeCompact();
+        return new StoryboardFieldAPI(configuration()).getSizeCompact();
     }
 
     /**
@@ -110,6 +101,6 @@ public class StoryboardField {
      * @return The widescreen storyboard size (854x480)
      */
     public static moe.tochi.osbtk.model.Vector2 getSizeWidescreen() throws ApiException {
-        return api().getSizeWidescreen();
+        return new StoryboardFieldAPI(configuration()).getSizeWidescreen();
     }
 }

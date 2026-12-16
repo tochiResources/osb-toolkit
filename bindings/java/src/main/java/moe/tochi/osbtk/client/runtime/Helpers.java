@@ -19,13 +19,4 @@ public abstract class Helpers extends moe.tochi.osbtk.client.base.runtime.Helper
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `Helpers` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static HelpersAPI api() {
-        return new HelpersAPI(configuration());
-    }
 }

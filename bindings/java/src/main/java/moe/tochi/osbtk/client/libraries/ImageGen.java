@@ -19,13 +19,4 @@ public abstract class ImageGen extends moe.tochi.osbtk.client.base.libraries.Ima
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
     }
-
-    /**
-     * Returns the generated `ImageGen` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static ImageGenAPI api() {
-        return new ImageGenAPI(configuration());
-    }
 }

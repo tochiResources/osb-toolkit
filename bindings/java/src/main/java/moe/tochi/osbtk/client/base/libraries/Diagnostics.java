@@ -17,9 +17,9 @@ import moe.tochi.osbtk.client.TextRequestOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Diagnostics` base client.
+ * The abstract stateless OsbClient `Diagnostics` base client.
  */
-public class Diagnostics {
+public abstract class Diagnostics {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -27,15 +27,6 @@ public class Diagnostics {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Diagnostics` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static DiagnosticsAPI api() {
-        return new DiagnosticsAPI(configuration());
     }
 
     /**
@@ -57,7 +48,7 @@ public class Diagnostics {
      * @return Diagnostics for the beatmap model
      */
     public static moe.tochi.osbtk.model.DiagnosticReport diagnoseBeatmap(DiagnoseBeatmapOptions options) throws ApiException {
-        return api().diagnoseBeatmap(new DiagnoseBeatmapRequest()
+        return new DiagnosticsAPI(configuration()).diagnoseBeatmap(new DiagnoseBeatmapRequest()
             .beatmap(options.beatmap));
     }
 
@@ -80,7 +71,7 @@ public class Diagnostics {
      * @return Diagnostics for an `.osb` storyboard
      */
     public static moe.tochi.osbtk.model.DiagnosticReport diagnoseOsb(TextRequestOptions options) throws ApiException {
-        return api().diagnoseOsb(new TextRequest()
+        return new DiagnosticsAPI(configuration()).diagnoseOsb(new TextRequest()
             .text(options.text));
     }
 
@@ -103,7 +94,7 @@ public class Diagnostics {
      * @return Diagnostics for an `.osu` beatmap
      */
     public static moe.tochi.osbtk.model.DiagnosticReport diagnoseOsu(TextRequestOptions options) throws ApiException {
-        return api().diagnoseOsu(new TextRequest()
+        return new DiagnosticsAPI(configuration()).diagnoseOsu(new TextRequest()
             .text(options.text));
     }
 
@@ -126,7 +117,7 @@ public class Diagnostics {
      * @return Diagnostics for the storyboard model
      */
     public static moe.tochi.osbtk.model.DiagnosticReport diagnoseStoryboard(DiagnoseStoryboardOptions options) throws ApiException {
-        return api().diagnoseStoryboard(new DiagnoseStoryboardRequest()
+        return new DiagnosticsAPI(configuration()).diagnoseStoryboard(new DiagnoseStoryboardRequest()
             .storyboard(options.storyboard));
     }
 }

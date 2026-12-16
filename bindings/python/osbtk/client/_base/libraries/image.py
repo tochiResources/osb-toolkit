@@ -1,5 +1,7 @@
 from __future__ import annotations
 
+from abc import ABC, abstractmethod
+
 from ....api.image_api import ImageAPI
 from ....models.image_info import ImageInfo
 from ....models.image_options import ImageOptions
@@ -10,10 +12,11 @@ from typing import Any, Dict, List, Optional
 from typing import overload
 
 
-class Image:
+class Image(ABC):
     """The stateless osb_client `Image` base client."""
 
     @classmethod
+    @abstractmethod
     def _configuration(cls) -> Any:
         """Returns the stateless native bridge configuration resolved by the superset."""
         raise RuntimeError("osb_client `Image` must be bound to a stateless native bridge.")
@@ -57,7 +60,7 @@ class Image:
             The image's metadata
         """
         options = args[0] if args and isinstance(args[0], PathOptions) else PathOptions(*args, **kwargs)
-        return cls._api().info(PathRequest(**to_kwargs(options)))
+        return ImageAPI(cls._configuration()).info(PathRequest(**to_kwargs(options)))
 
     @overload
     @classmethod
@@ -95,4 +98,4 @@ class Image:
             The processed image's metadata
         """
         options = args[0] if args and isinstance(args[0], ImageProcessOptions) else ImageProcessOptions(*args, **kwargs)
-        return cls._api().process(ImageProcessRequest(**to_kwargs(options)))
+        return ImageAPI(cls._configuration()).process(ImageProcessRequest(**to_kwargs(options)))

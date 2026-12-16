@@ -34,9 +34,9 @@ import moe.tochi.osbtk.client.Triangle3dCreateOptions;
 import java.util.List;
 
 /**
- * The stateless OsbClient `Scene3d` base client.
+ * The abstract stateless OsbClient `Scene3d` base client.
  */
-public class Scene3d {
+public abstract class Scene3d {
     /**
      * Returns the stateless native bridge configuration resolved by the superset.
      *
@@ -44,15 +44,6 @@ public class Scene3d {
      */
     protected static ApiClient configuration() {
         return ClientSessions.statelessConfiguration();
-    }
-
-    /**
-     * Returns the generated `Scene3d` API client bound to the stateless native bridge.
-     *
-     * @return the generated API client
-     */
-    protected static Scene3dAPI api() {
-        return new Scene3dAPI(configuration());
     }
 
     /**
@@ -99,7 +90,7 @@ public class Scene3d {
      * @return The updated scene
      */
     public static moe.tochi.osbtk.model.Scene3d addChild(Scene3dAddChildOptions options) throws ApiException {
-        return api().addChild(new Scene3dAddChildRequest()
+        return new Scene3dAPI(configuration()).addChild(new Scene3dAddChildRequest()
             .child(options.child)
             .scene(options.scene));
     }
@@ -124,7 +115,7 @@ public class Scene3d {
      * @return The updated scene with all children appended
      */
     public static moe.tochi.osbtk.model.Scene3d addChildren(Scene3dAddChildrenOptions options) throws ApiException {
-        return api().addChildren(new Scene3dAddChildrenRequest()
+        return new Scene3dAPI(configuration()).addChildren(new Scene3dAddChildrenRequest()
             .children(options.children)
             .scene(options.scene));
     }
@@ -149,7 +140,7 @@ public class Scene3d {
      * @return The scene with the timeline added
      */
     public static moe.tochi.osbtk.model.Scene3d addTimeline(Scene3dAddTimelineOptions options) throws ApiException {
-        return api().addTimeline(new Scene3dAddTimelineRequest()
+        return new Scene3dAPI(configuration()).addTimeline(new Scene3dAddTimelineRequest()
             .scene(options.scene)
             .timeline(options.timeline));
     }
@@ -212,7 +203,7 @@ public class Scene3d {
      * @return A new 3D line node
      */
     public static moe.tochi.osbtk.model.Node3d createLine(Line3dCreateOptions options) throws ApiException {
-        return api().createLine(new Line3dCreateRequest()
+        return new Scene3dAPI(configuration()).createLine(new Line3dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
             .origin(options.origin)
@@ -247,7 +238,7 @@ public class Scene3d {
      * @return A new 3D mesh node
      */
     public static moe.tochi.osbtk.model.Node3d createMesh(Mesh3dCreateOptions options) throws ApiException {
-        return api().createMesh(new Mesh3dCreateRequest()
+        return new Scene3dAPI(configuration()).createMesh(new Mesh3dCreateRequest()
             .name(options.name));
     }
 
@@ -291,7 +282,7 @@ public class Scene3d {
      * @return A new 3D node
      */
     public static moe.tochi.osbtk.model.Node3d createNode(Node3dCreateOptions options) throws ApiException {
-        return api().createNode(new Node3dCreateRequest()
+        return new Scene3dAPI(configuration()).createNode(new Node3dCreateRequest()
             .layer(options.layer)
             .layerHandle(null)
             .name(options.name));
@@ -355,7 +346,7 @@ public class Scene3d {
      * @return A new 3D sprite node
      */
     public static moe.tochi.osbtk.model.Node3d createSprite(Sprite3dCreateOptions options) throws ApiException {
-        return api().createSprite(new Sprite3dCreateRequest()
+        return new Scene3dAPI(configuration()).createSprite(new Sprite3dCreateRequest()
             .additive(options.additive)
             .name(options.name)
             .origin(options.origin)
@@ -420,7 +411,7 @@ public class Scene3d {
      * @return A new 3D triangle node
      */
     public static moe.tochi.osbtk.model.Node3d createTriangle(Triangle3dCreateOptions options) throws ApiException {
-        return api().createTriangle(new Triangle3dCreateRequest()
+        return new Scene3dAPI(configuration()).createTriangle(new Triangle3dCreateRequest()
             .bitmapSize(options.bitmapSize)
             .name(options.name)
             .origin(options.origin)
@@ -446,7 +437,7 @@ public class Scene3d {
      * @return Baked command spans
      */
     public static moe.tochi.osbtk.model.BakedStoryboard generate(Scene3dGenerateOptions options) throws ApiException {
-        return api().generate(new Scene3dGenerateRequest()
+        return new Scene3dAPI(configuration()).generate(new Scene3dGenerateRequest()
             .input(options.input));
     }
 
@@ -469,7 +460,7 @@ public class Scene3d {
      * @return The scene's keyframed span
      */
     public static moe.tochi.osbtk.model.Scene3dTimeRangeResult timeRange(Scene3dTimeRangeOptions options) throws ApiException {
-        return api().timeRange(new Scene3dTimeRangeRequest()
+        return new Scene3dAPI(configuration()).timeRange(new Scene3dTimeRangeRequest()
             .scene(options.scene));
     }
 }
