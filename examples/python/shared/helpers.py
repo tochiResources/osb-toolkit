@@ -17,7 +17,6 @@ if str(_BINDINGS_PYTHON) not in sys.path:
 
 from osbtk import Generator
 from osbtk.libraries._client import STATELESS
-from osbtk.client import Layer as LayerClient
 from osbtk.models import (
     Camera3dState,
     Matrix4,

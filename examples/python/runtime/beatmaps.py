@@ -17,7 +17,7 @@ from osbtk import Generator, StoryboardOptions, create_storyboard
 from osbtk.libraries._client import STATELESS
 from osbtk.api.beatmap_api import BeatmapAPI
 from osbtk.api.control_point_api import ControlPointAPI
-from osbtk.client import Beatmap as BeatmapClient, ControlPoint as ControlPointClient
+from osbtk.client import Beatmap, ControlPoint
 from osbtk.client.options import (
     BeatmapNameOptions,
     BeatmapTimeOptions,
@@ -58,7 +58,7 @@ def main() -> None:
         timing_point_at = generator.timing_point_at(TimeOptions(time=1000))
         control_point_at = generator.control_point_at(TimeOptions(time=1000))
 
-        beatmap_client = BeatmapClient
+        beatmap_client = Beatmap
         beatmap_info = beatmap_client.info(BeatmapValueOptions(beatmap=beatmap))
         beatmap_difficulty = beatmap_client.difficulty_range(
             DifficultyRangeOptions(difficulty=5, max=10, mid=6, min=4)
@@ -96,7 +96,7 @@ def main() -> None:
             )
         )
 
-        control_point_client = ControlPointClient
+        control_point_client = ControlPoint
         control_point = beatmap.timing_points[0]
         cp_bpm = control_point_client.bpm(
             ControlPointValueOptions(controlPoint=control_point)

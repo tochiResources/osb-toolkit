@@ -12,22 +12,30 @@ import (
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
+
 	client, err := clientkit.New()
 	if err != nil {
 		panic(err)
 	}
 
+	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
+	if err != nil {
+		panic(err)
+	}
+	defer sb.Close()
+
 	node, _, err := client.Scene3d.CreateNode(ctx, options.Node3dCreateOptions{Layer: shared.Ptr(osbtk.OSBLAYER_FOREGROUND), Name: shared.Ptr("root3d")})
 	if err != nil {
 		panic(err)
 	}
-	sprite, _, err := client.Generator.CreateSprite(ctx, options.GeneratorSpriteCreateOptions{Dimension: osbtk.SCENEKIND_SCENE3D, TexturePath: "sb/dot3d.png", Origin3d: shared.Ptr(int32(4))})
+	sprite, _, err := sb.CreateSprite(ctx, options.GeneratorSpriteCreateOptions{Dimension: osbtk.SCENEKIND_SCENE3D, TexturePath: "sb/dot3d.png", Origin3d: shared.Ptr(int32(4))})
 	if err != nil {
 		panic(err)
 	}

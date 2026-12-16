@@ -6,8 +6,8 @@
 import { Easing, OsbOrigin, ParameterType, createStoryboard } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
-  await createStoryboard({ width: 640, height: 480 }, async sb => {
-    const foreground = await sb.getLayer('Foreground');
+  await createStoryboard({ width: 640, height: 480 }, async generator => {
+    const foreground = await generator.getLayer('Foreground');
     const sprite = await foreground.createSprite('sb/dot.png', OsbOrigin.Centre, {
       x: 320,
       y: 240,

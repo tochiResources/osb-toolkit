@@ -17,8 +17,8 @@ async function main(): Promise<void> {
   client.io.writeText(projectFile, 'project metadata');
 
   try {
-    await createStoryboard({ width: 640, height: 480 }, async sb => {
-      const context = await sb.configureContext({
+    await createStoryboard({ width: 640, height: 480 }, async generator => {
+      const context = await generator.configureContext({
         name: 'ExampleEffect',
         baseName: 'map',
         storyboardFolder: 'sb',
@@ -27,22 +27,24 @@ async function main(): Promise<void> {
         projectPath: root,
         mapsetPath: root,
       });
-      const info = await sb.contextInfo();
-      await sb.log('runtime example');
-      await sb.log({ text: 'second line' });
-      const logText = await sb.logText();
-      await sb.setLog({ text: 'reset' });
-      await sb.addDependency('dep.txt');
-      const watched = await sb.isWatched('dep.txt');
-      const seeded = await sb.seed(123);
-      const seed = await sb.randomSeed();
-      const random = await sb.random({ max: 10, min: 0 });
-      const randomInt = await sb.randomInt({ max: 10, min: 0 });
-      const audioDuration = await attempt('Generator.loadAudio', () => sb.loadAudio(wavPath));
-      const fft = await sb.getFft({ time: 0, magnitudes: 4 });
-      const fftFrequency = await sb.getFftFrequency({ customFrequency: 800 });
+      const info = await generator.contextInfo();
+      await generator.log('runtime example');
+      await generator.log({ text: 'second line' });
+      const logText = await generator.logText();
+      await generator.setLog({ text: 'reset' });
+      await generator.addDependency('dep.txt');
+      const watched = await generator.isWatched('dep.txt');
+      const seeded = await generator.seed(123);
+      const seed = await generator.randomSeed();
+      const random = await generator.random({ max: 10, min: 0 });
+      const randomInt = await generator.randomInt({ max: 10, min: 0 });
+      const audioDuration = await attempt('Generator.loadAudio', () =>
+        generator.loadAudio(wavPath)
+      );
+      const fft = await generator.getFft({ time: 0, magnitudes: 4 });
+      const fftFrequency = await generator.getFftFrequency({ customFrequency: 800 });
       const projectText = await attempt('Generator.readProjectFile', () =>
-        sb.readProjectFile(projectFile)
+        generator.readProjectFile(projectFile)
       );
 
       console.log({

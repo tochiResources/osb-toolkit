@@ -4,11 +4,11 @@ using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 using Model = tochiRes.osbTK.Model;
-using AnimationClient = global::tochiRes.osbTK.Client.Runtime.Animation;
-using GroupClient = global::tochiRes.osbTK.Client.Runtime.Group;
-using LayerClient = global::tochiRes.osbTK.Client.Runtime.Layer;
-using SampleClient = global::tochiRes.osbTK.Client.Runtime.Sample;
-using SpriteClient = global::tochiRes.osbTK.Client.Runtime.Sprite;
+using AnimationRuntime = global::tochiRes.osbTK.Client.Runtime.Animation;
+using GroupRuntime = global::tochiRes.osbTK.Client.Runtime.Group;
+using LayerRuntime = global::tochiRes.osbTK.Client.Runtime.Layer;
+using SampleRuntime = global::tochiRes.osbTK.Client.Runtime.Sample;
+using SpriteRuntime = global::tochiRes.osbTK.Client.Runtime.Sprite;
 
 namespace tochiRes.osbTK.Client.Base.Runtime;
 
@@ -52,7 +52,7 @@ public abstract class Layer : IDisposable
     /// <summary>
     /// Releases the client's native bridge.
     /// </summary>
-    public void Dispose()
+    public virtual void Dispose()
     {
         if (IsDisposed)
         {
@@ -69,49 +69,49 @@ public abstract class Layer : IDisposable
     public int Handle => handle;
 
     /// <summary>Creates the public sprite client for a layer/sprite handle pair.</summary>
-    protected abstract SpriteClient CreateSpriteClient(int layer, int sprite);
+    protected abstract SpriteRuntime CreateSpriteClient(int layer, int sprite);
 
     /// <summary>Creates the public animation client for a layer/sprite handle pair.</summary>
-    protected abstract AnimationClient CreateAnimationClient(int layer, int sprite);
+    protected abstract AnimationRuntime CreateAnimationClient(int layer, int sprite);
 
     /// <summary>Creates the public sample client for a layer/sample handle pair.</summary>
-    protected abstract SampleClient CreateSampleClient(int layer, int sample);
+    protected abstract SampleRuntime CreateSampleClient(int layer, int sample);
 
     /// <summary>Creates the public group client for a child group handle.</summary>
-    protected abstract GroupClient CreateGroupClient(int handle);
+    protected abstract GroupRuntime CreateGroupClient(int handle);
 
     /// <summary>
     /// Record a depth index on the layer or group for ordering diagnostics and exports.
     /// </summary>
     /// <param name="Index">The index to record.</param>
-    public LayerClient AddIndex(double Index) =>
+    public LayerRuntime AddIndex(double Index) =>
         this.AddIndex(new GroupAddIndexOptions { Index = Index });
 
     /// <summary>
     /// Record a depth index on the layer or group for ordering diagnostics and exports.
     /// </summary>
     /// <param name="options">Record a depth index on a group.</param>
-    public LayerClient AddIndex(GroupAddIndexOptions options)
+    public LayerRuntime AddIndex(GroupAddIndexOptions options)
     {
         api.AddIndex(new Model.GroupAddIndexRequest(options.Index, this.handle));
-        return (LayerClient)this;
+        return (LayerRuntime)this;
     }
 
     /// <summary>
     /// Move the layer or group to a different standard osu! layer.
     /// </summary>
     /// <param name="OsbLayer">The destination osu! layer.</param>
-    public LayerClient ChangePosition(Model.OsbLayer OsbLayer) =>
+    public LayerRuntime ChangePosition(Model.OsbLayer OsbLayer) =>
         this.ChangePosition(new GroupChangePositionOptions { OsbLayer = OsbLayer });
 
     /// <summary>
     /// Move the layer or group to a different standard osu! layer.
     /// </summary>
     /// <param name="options">Move a group to another osu! layer (`ChangePosition`).</param>
-    public LayerClient ChangePosition(GroupChangePositionOptions options)
+    public LayerRuntime ChangePosition(GroupChangePositionOptions options)
     {
         api.ChangePosition(new Model.GroupChangePositionRequest(this.handle, options.OsbLayer));
-        return (LayerClient)this;
+        return (LayerRuntime)this;
     }
 
     /// <summary>
@@ -124,7 +124,7 @@ public abstract class Layer : IDisposable
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="Position">The initial position.</param>
     /// <returns>The new animation handle on the layer or group</returns>
-    public AnimationClient CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position) =>
+    public AnimationRuntime CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position) =>
         this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position });
 
     /// <summary>
@@ -138,7 +138,7 @@ public abstract class Layer : IDisposable
     /// <param name="Position">The initial position.</param>
     /// <param name="Layer">The target layer name.</param>
     /// <returns>The new animation handle on the layer or group</returns>
-    public AnimationClient CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
+    public AnimationRuntime CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
         this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position, Layer = Layer });
 
     /// <summary>
@@ -146,7 +146,7 @@ public abstract class Layer : IDisposable
     /// </summary>
     /// <param name="options">Create an animation sprite.</param>
     /// <returns>The new animation handle on the layer or group</returns>
-    public AnimationClient CreateAnimation(CreateAnimationOptions options)
+    public AnimationRuntime CreateAnimation(CreateAnimationOptions options)
     {
         var handle = api.CreateAnimation(new Model.CreateAnimationRequest(options.FrameDelay, options.Frames, options.Layer, this.handle, options.LoopType, options.Origin, options.Path, options.Position));
         return CreateAnimationClient(handle.Layer, handle.Sprite);
@@ -156,7 +156,7 @@ public abstract class Layer : IDisposable
     /// Create a nested child group under this layer or group and return its handle.
     /// </summary>
     /// <returns>The created group handle inside the parent group</returns>
-    public GroupClient CreateGroup()
+    public GroupRuntime CreateGroup()
     {
         var handle = api.CreateGroup(new Model.GroupRequest(this.handle));
         return CreateGroupClient(handle.Layer);
@@ -168,7 +168,7 @@ public abstract class Layer : IDisposable
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>The new sample handle on the layer or group</returns>
-    public SampleClient CreateSample(string Path, double Time) =>
+    public SampleRuntime CreateSample(string Path, double Time) =>
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time });
 
     /// <summary>
@@ -178,7 +178,7 @@ public abstract class Layer : IDisposable
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
     /// <returns>The new sample handle on the layer or group</returns>
-    public SampleClient CreateSample(string Path, double Time, double? Volume) =>
+    public SampleRuntime CreateSample(string Path, double Time, double? Volume) =>
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
     /// <summary>
@@ -189,7 +189,7 @@ public abstract class Layer : IDisposable
     /// <param name="Volume">The sample volume (`0..=100`).</param>
     /// <param name="Layer">The target layer name.</param>
     /// <returns>The new sample handle on the layer or group</returns>
-    public SampleClient CreateSample(string Path, double Time, double? Volume, string Layer) =>
+    public SampleRuntime CreateSample(string Path, double Time, double? Volume, string Layer) =>
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
     /// <summary>
@@ -197,7 +197,7 @@ public abstract class Layer : IDisposable
     /// </summary>
     /// <param name="options">Create a sound sample on a layer.</param>
     /// <returns>The new sample handle on the layer or group</returns>
-    public SampleClient CreateSample(CreateSampleOptions options)
+    public SampleRuntime CreateSample(CreateSampleOptions options)
     {
         var handle = api.CreateSample(new Model.CreateSampleRequest(options.Layer, this.handle, options.Path, options.Time, options.Volume));
         return CreateSampleClient(handle.Layer, handle.Sample);
@@ -209,7 +209,7 @@ public abstract class Layer : IDisposable
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <returns>The new sprite handle on the layer or group</returns>
-    public SpriteClient CreateSprite(string Path, Model.OsbOrigin Origin) =>
+    public SpriteRuntime CreateSprite(string Path, Model.OsbOrigin Origin) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin });
 
     /// <summary>
@@ -219,7 +219,7 @@ public abstract class Layer : IDisposable
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="Position">The initial position; omitted means the sprite's default.</param>
     /// <returns>The new sprite handle on the layer or group</returns>
-    public SpriteClient CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position) =>
+    public SpriteRuntime CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position });
 
     /// <summary>
@@ -230,7 +230,7 @@ public abstract class Layer : IDisposable
     /// <param name="Position">The initial position; omitted means the sprite's default.</param>
     /// <param name="Layer">The target layer name.</param>
     /// <returns>The new sprite handle on the layer or group</returns>
-    public SpriteClient CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
+    public SpriteRuntime CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position, Layer = Layer });
 
     /// <summary>
@@ -238,7 +238,7 @@ public abstract class Layer : IDisposable
     /// </summary>
     /// <param name="options">Create a sprite.</param>
     /// <returns>The new sprite handle on the layer or group</returns>
-    public SpriteClient CreateSprite(CreateSpriteOptions options)
+    public SpriteRuntime CreateSprite(CreateSpriteOptions options)
     {
         var handle = api.CreateSprite(new Model.CreateSpriteRequest(options.Layer, this.handle, options.Origin, options.Path, options.Position));
         return CreateSpriteClient(handle.Layer, handle.Sprite);
@@ -272,36 +272,36 @@ public abstract class Layer : IDisposable
     /// <summary>
     /// Move the layer or group first among its siblings so it draws below them.
     /// </summary>
-    public LayerClient MoveToBottom()
+    public LayerRuntime MoveToBottom()
     {
         api.MoveToBottom(new Model.GroupRequest(this.handle));
-        return (LayerClient)this;
+        return (LayerRuntime)this;
     }
 
     /// <summary>
     /// Move the layer or group last among its siblings so it draws above them.
     /// </summary>
-    public LayerClient MoveToTop()
+    public LayerRuntime MoveToTop()
     {
         api.MoveToTop(new Model.GroupRequest(this.handle));
-        return (LayerClient)this;
+        return (LayerRuntime)this;
     }
 
     /// <summary>
     /// Set whether the layer or group emits its children in reverse depth order.
     /// </summary>
     /// <param name="Value">Whether children are emitted in reverse order.</param>
-    public LayerClient ReverseDepth(bool Value) =>
+    public LayerRuntime ReverseDepth(bool Value) =>
         this.ReverseDepth(new GroupReverseDepthOptions { Value = Value });
 
     /// <summary>
     /// Set whether the layer or group emits its children in reverse depth order.
     /// </summary>
     /// <param name="options">Set a group's reverse-depth flag.</param>
-    public LayerClient ReverseDepth(GroupReverseDepthOptions options)
+    public LayerRuntime ReverseDepth(GroupReverseDepthOptions options)
     {
         api.ReverseDepth(new Model.GroupReverseDepthRequest(this.handle, options.Value));
-        return (LayerClient)this;
+        return (LayerRuntime)this;
     }
 
     /// <summary>

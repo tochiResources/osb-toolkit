@@ -16,7 +16,7 @@ from typing import overload
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ...runtime.sample import Sample as SampleClient
+    from ...runtime.sample import Sample as SampleRuntime
 
 
 class Sample(Disposable, ABC):
@@ -70,11 +70,11 @@ class Sample(Disposable, ABC):
         """The concrete superset client kind."""
 
     @abstractmethod
-    def _create_sample_client(self, layer: int, sample: int) -> SampleClient:
+    def _create_sample_client(self, layer: int, sample: int) -> SampleRuntime:
         """Creates the public sample client for a layer/sample handle pair."""
 
     @overload
-    def create(self, path: str, time: float) -> SampleClient:
+    def create(self, path: str, time: float) -> SampleRuntime:
         """Create a sound sample on a target layer and return its handle.
 
         Args:
@@ -87,7 +87,7 @@ class Sample(Disposable, ABC):
         ...
 
     @overload
-    def create(self, path: str, time: float, volume: Optional[float]) -> SampleClient:
+    def create(self, path: str, time: float, volume: Optional[float]) -> SampleRuntime:
         """Create a sound sample on a target layer and return its handle.
 
         Args:
@@ -101,7 +101,7 @@ class Sample(Disposable, ABC):
         ...
 
     @overload
-    def create(self, path: str, time: float, volume: Optional[float], layer: Optional[str]) -> SampleClient:
+    def create(self, path: str, time: float, volume: Optional[float], layer: Optional[str]) -> SampleRuntime:
         """Create a sound sample on a target layer and return its handle.
 
         Args:
@@ -116,7 +116,7 @@ class Sample(Disposable, ABC):
         ...
 
     @overload
-    def create(self, options: CreateSampleOptions) -> SampleClient:
+    def create(self, options: CreateSampleOptions) -> SampleRuntime:
         """Create a sound sample on a target layer and return its handle.
 
         Args:
@@ -127,7 +127,7 @@ class Sample(Disposable, ABC):
         """
         ...
 
-    def create(self, *args: object, **kwargs: object) -> SampleClient:
+    def create(self, *args: object, **kwargs: object) -> SampleRuntime:
         """Create a sound sample on a target layer and return its handle.
 
         Returns:

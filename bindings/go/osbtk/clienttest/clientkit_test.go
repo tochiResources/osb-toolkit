@@ -36,8 +36,13 @@ func TestComposedScene2dClient(t *testing.T) {
 	if err != nil {
 		t.Fatal(err)
 	}
+	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer sb.Close()
 	origin := osbtk.OSBORIGIN_CENTRE
-	sprite, _, err := client.Generator.CreateSprite(
+	sprite, _, err := sb.CreateSprite(
 		context.Background(),
 		osbClient.GeneratorSpriteCreateOptions{
 			Dimension:   osbtk.SCENEKIND_SCENE2D,
@@ -133,7 +138,7 @@ func TestComposedHelpersAcceptStructuredInput(t *testing.T) {
 }
 
 func TestComposedRuntimeBindsLayers(t *testing.T) {
-	sb, err := osbClientRuntime.NewGenerator(nil, 640, 480)
+	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
 	if err != nil {
 		t.Fatal(err)
 	}

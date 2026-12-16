@@ -149,14 +149,19 @@ struct per request and one client per tag.
   constructor and no \`Disposable\` implementation, and resolve the generated API
   against the shared stateless native bridge.
 - Only the runtime-bound superset \`Generator\` can be initialized explicitly
-  (with \`Generator::new(width, height)\` or \`Generator::default()\`). Remember to
-  dispose or drop it after use to release its runtime. Its factory methods return
-  the concrete \`Layer\`, \`Group\`, \`Sprite\`, \`Animation\` and \`Sample\` clients, and
-  its \`create_audio()\` factory returns an \`Audio\` client sharing the same runtime.
-  Other runtime clients cannot be constructed explicitly.
+  (with \`Generator::new(options: impl Into<GeneratorOptions>)\` — accepting
+  \`GeneratorOptions\`, a width, a \`(width, height)\` tuple or the default — or
+  \`Generator::default()\`). \`GeneratorOptions\` contains the shared
+  \`GeneratorContextOptions\` (including \`width\`/\`height\`) plus an optional
+  configuration value. Remember to dispose or drop it after use to release its
+  runtime. Its factory methods return the concrete \`Layer\`, \`Group\`, \`Sprite\`,
+  \`Animation\` and \`Sample\` clients, and its \`create_audio()\` factory returns an
+  \`Audio\` client sharing the same runtime. Other runtime clients cannot be
+  constructed explicitly.
 - \`osb_client::create_storyboard\` / \`create_storyboard_with\` run a callback with
   a live \`Generator\` and drop it afterwards unless \`dispose: false\` is set on
-  \`StoryboardOptions\`, including on errors and panics.
+  \`StoryboardOptions\` (which composes \`context: GeneratorContextOptions\` with
+  \`dispose\`), including on errors and panics.
 
 \`\`\`rust
 use osb_sdk::osb_client::*;
@@ -204,19 +209,23 @@ const cppDoc = `# C++ osb_client header
   generated API against that bridge; call their static operations directly, for
   example \`osbtk::osb_client::Text::layout(options)\`. They have no disposal.
 - \`osbtk::osb_client::Generator\` is the only runtime client that can be
-  initialized explicitly. Remember to dispose it after use to release its
-  native runtime. Its \`get_layer\`/\`get_sprite\` factories return concrete
-  \`Layer\`/\`Sprite\` clients, and \`create_audio()\` returns an \`Audio\` client bound
-  to the same runtime bridge. Other runtime clients cannot be initialized
-  explicitly; obtain them from factory methods.
+  initialized explicitly with \`GeneratorOptions\` (inheriting
+  \`GeneratorContextOptions\` and adding an optional configuration library).
+  Remember to dispose it after use to release its native runtime. Its
+  \`get_layer\`/\`get_sprite\` factories return concrete \`Layer\`/\`Sprite\` clients,
+  and \`create_audio()\` returns an \`Audio\` client bound to the same runtime
+  bridge. Other runtime clients cannot be initialized explicitly; obtain them
+  from factory methods. \`EffectGenerator\` is the abstract effect-script
+  subclass with an overridable \`generate()\`.
 - Complex request options are typed structs (\`ImageOptions\`, \`Shape\`,
   \`RgbaColor\`, \`ExtractFramesOptions\`, ...). Only the contract's free-form
   values stay JSON strings (command \`start_json\`/\`end_json\`, helper
   \`input_json\` and the \`Scene3d.generate\` scene \`input_json\`).
 - Optional fields are \`std::optional\` where the contract makes them optional.
 - \`osbtk::osb_client::create_storyboard\` runs a callback with a live
-  \`Generator&\` and destroys it afterwards unless \`dispose: false\` is set on the
-  options, including when the callback throws.
+  \`Generator&\` and destroys it afterwards unless \`dispose: false\` is set on
+  \`StoryboardOptions\` (which inherits \`GeneratorContextOptions\`), including
+  when the callback throws.
 
 \`\`\`cpp
 osbtk::Library library(path);
@@ -270,6 +279,46 @@ export function emitOsbClientDocs(): void {
     sections[section].push(name);
     mkdirSync(join(output, section), { recursive: true });
     const isStatic = !isRuntimeTag(contract, tag);
+    const generatorContext = contract.options.get('GeneratorContextRequest');
+    const generatorContextRows = generatorContext
+      ? orderedProperties(generatorContext).map(property => {
+          const description = (property.description ?? '').replaceAll('|', '\\|');
+          return `| \`${property.name}\` | \`${tsPropertyType(property)}\` | ${property.required ? 'yes' : 'no'} | ${description} |`;
+        })
+      : [];
+    const generatorConstruction =
+      tag === 'Generator'
+        ? [
+            '## Construction',
+            '',
+            '```ts',
+            'new Generator()',
+            'new Generator(width: number, height?: number)',
+            'new Generator(options: GeneratorOptions)',
+            '```',
+            '',
+            '**Options - `GeneratorOptions`**',
+            '',
+            'Extends `GeneratorContextOptions` with the client configuration fallback used to execute generated API requests.',
+            '',
+            '| Property | Type | Required | Description |',
+            '| --- | --- | --- | --- |',
+            ...generatorContextRows,
+            '| `configuration` | `Configuration \\| null` | no | The client configuration used to execute generated API requests. |',
+            '',
+            '**Options - `StoryboardOptions`**',
+            '',
+            'Extends `GeneratorContextOptions` with the scoped-runtime disposal flag used by `createStoryboard` / `client.create`.',
+            '',
+            '| Property | Type | Required | Description |',
+            '| --- | --- | --- | --- |',
+            ...generatorContextRows,
+            '| `dispose` | `boolean` | no | Whether to dispose the runtime after the callback completes (default `true`). |',
+            '',
+            '`EffectGenerator` is the abstract subclass of the generated `Generator` base that effect scripts extend; override `generate()` and call `super.generate()` to build the storyboard model.',
+            '',
+          ]
+        : [];
     const lines = [
       `# ${name}`,
       '',
@@ -289,6 +338,7 @@ export function emitOsbClientDocs(): void {
       'smallest required arity upward, then the `<X>Options` form; results are',
       'unwrapped into ordinary values.',
       '',
+      ...generatorConstruction,
       '## Methods',
       '',
     ];

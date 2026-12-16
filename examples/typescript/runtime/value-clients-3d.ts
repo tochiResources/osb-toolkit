@@ -4,10 +4,10 @@
 //   yarn tsx examples/typescript/runtime/value-clients-3d.ts
 
 import {
-  GeneratorClient,
+  createStoryboard,
   Line3d,
   Mesh3d,
-  Node3dClient,
+  Node3d,
   Object3d,
   OsbLayer,
   SceneKind,
@@ -18,11 +18,13 @@ import { attempt } from '../shared/helpers';
 
 async function main(): Promise<void> {
   const sprite3d = (
-    await new GeneratorClient().createSprite({
-      dimension: SceneKind.Scene3d,
-      texturePath: 'sb/3d.png',
-      origin3d: 4,
-    })
+    await createStoryboard(async generator =>
+      generator.createSprite({
+        dimension: SceneKind.Scene3d,
+        texturePath: 'sb/3d.png',
+        origin3d: 4,
+      })
+    )
   ).node3d!;
   const triangle3d = await Triangle3d.create({
     texturePath: 'sb/tri3d.png',
@@ -39,10 +41,9 @@ async function main(): Promise<void> {
   });
   const mesh3d = await Mesh3d.create({ name: 'mesh' });
 
-  const node3dClient = Node3dClient;
-  const node3d = await node3dClient.create({ name: 'root3d', layer: OsbLayer.Foreground });
-  const node3dWithChild = await node3dClient.addChild({ child: sprite3d, node: node3d });
-  const node3dRange = await node3dClient.timeRange({ node: node3dWithChild });
+  const node3d = await Node3d.create({ name: 'root3d', layer: OsbLayer.Foreground });
+  const node3dWithChild = await Node3d.addChild({ child: sprite3d, node: node3d });
+  const node3dRange = await Node3d.timeRange({ node: node3dWithChild });
   const object3d = Object3d;
   const object3dWithChild = await object3d.addChild({ child: sprite3d, node: node3d });
   const object3dState = await object3d.stateAt({ node: object3dWithChild, time: 0 });

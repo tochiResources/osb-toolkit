@@ -139,6 +139,7 @@ function javaMethodDoc(
 function emitJavaOptions(dir: string, contract: Contract): void {
   for (const option of contract.options.values()) {
     if (option.properties.length === 0) continue;
+    const extensible = option.source === 'GeneratorContextRequest';
     const models = new Set<string>();
     for (const property of option.properties) {
       for (const ref of property.refs) models.add(ref);
@@ -195,8 +196,84 @@ function emitJavaOptions(dir: string, contract: Contract): void {
       .join('\n');
     const text = `package moe.tochi.osbtk.client;\n\n${imports.join('\n')}\n\n${javaDoc(
       option.description ?? `A \`${option.name}\` request.`
-    )}public final class ${option.name} {\n${fields}\n\n    private ${option.name}(Builder builder) {\n${assignments}\n    }\n\n    /**\n     * Creates a new builder for these options.\n     *\n     * @return a new builder\n     */\n    public static Builder builder() {\n        return new Builder();\n    }\n\n    /**\n     * Builder for {@link ${option.name}}.\n     */\n    public static final class Builder {\n${builderFields}\n\n${builderSetters}\n\n        /**\n         * Builds the options.\n         *\n         * @return the built options\n         */\n        public ${option.name} build() {\n${required ? `${required}\n` : ''}            return new ${option.name}(this);\n        }\n    }\n}\n`;
+    )}public ${extensible ? '' : 'final '}class ${option.name} {\n${fields}\n\n${extensible ? '    /**\n     * Creates options from a builder.\n     *\n     * @param builder the options builder\n     */\n' : ''}    ${extensible ? 'protected' : 'private'} ${option.name}(Builder builder) {\n${assignments}\n    }\n\n    /**\n     * Creates a new builder for these options.\n     *\n     * @return a new builder\n     */\n    public static Builder builder() {\n        return new Builder();\n    }\n\n    /**\n     * Builder for {@link ${option.name}}.\n     */\n    public static ${extensible ? '' : 'final '}class Builder {\n${builderFields}\n\n${builderSetters}\n\n        /**\n         * Builds the options.\n         *\n         * @return the built options\n         */\n        public ${option.name} build() {\n${required ? `${required}\n` : ''}            return new ${option.name}(this);\n        }\n    }\n}\n`;
     writeFileSync(join(dir, `${option.name}.java`), text, 'utf8');
+    if (extensible) {
+      const overrides = option.properties
+        .map(property => {
+          const type = javaType({
+            name: property.name,
+            property: property.schema,
+            required: property.required,
+          });
+          return `${javaDoc(
+            property.description ?? `The \`${property.name}\` value.`,
+            '        '
+          )}        @Override
+        public Builder ${property.name}(${type} value) {
+            super.${property.name}(value);
+            return this;
+        }`;
+        })
+        .join('\n\n');
+      const generatedText = `package moe.tochi.osbtk.client;
+
+import moe.tochi.osbtk.ApiClient;
+
+/**
+ * Global options for a Generator runtime.
+ */
+public final class GeneratorOptions extends GeneratorContextOptions {
+    /** The client configuration used to execute generated API requests. */
+    public final ApiClient configuration;
+
+    private GeneratorOptions(Builder builder) {
+        super(builder);
+        this.configuration = builder.configuration;
+    }
+
+    /**
+     * Creates a new builder for these options.
+     *
+     * @return a new builder
+     */
+    public static Builder builder() {
+        return new Builder();
+    }
+
+    /**
+     * Builder for {@link GeneratorOptions}.
+     */
+    public static final class Builder extends GeneratorContextOptions.Builder {
+        private ApiClient configuration;
+
+        /**
+         * Sets the client configuration.
+         *
+         * @param value the client configuration
+         * @return this builder
+         */
+        public Builder configuration(ApiClient value) {
+            this.configuration = value;
+            return this;
+        }
+
+${overrides}
+
+        /**
+         * Builds the options.
+         *
+         * @return the built options
+         */
+        @Override
+        public GeneratorOptions build() {
+            return new GeneratorOptions(this);
+        }
+    }
+}
+`;
+      writeFileSync(join(dir, 'GeneratorOptions.java'), generatedText, 'utf8');
+    }
   }
 }
 
@@ -707,7 +784,7 @@ function emitJava(contract: Contract): void {
     // Public superset class.
     // ---------------------------------------------------------------------
     const doc = (text: string) => javaDoc(text, '    ');
-    const publicHeader = `package moe.tochi.osbtk.client.${section};\n\nimport moe.tochi.osbtk.ApiClient;\nimport moe.tochi.osbtk.ApiException;\nimport moe.tochi.osbtk.ClientLease;\nimport moe.tochi.osbtk.ClientSessions;\nimport moe.tochi.osbtk.api.${tag}API;\nimport java.util.List;\n\n`;
+    const publicHeader = `package moe.tochi.osbtk.client.${section};\n\nimport moe.tochi.osbtk.ApiClient;\nimport moe.tochi.osbtk.ApiException;\nimport moe.tochi.osbtk.ClientLease;\nimport moe.tochi.osbtk.ClientSessions;\n${tag === 'Generator' ? 'import moe.tochi.osbtk.client.GeneratorOptions;\n' : ''}import moe.tochi.osbtk.api.${tag}API;\nimport java.util.List;\n\n`;
     let publicText: string;
     if (!isRuntime) {
       publicText = `${publicHeader}${javaDoc(`The abstract stateless OsbClient \`${className}\` client. Its static methods resolve the generated API against the shared stateless native bridge; it cannot be initialized explicitly.`)}public abstract class ${className} extends moe.tochi.osbtk.client.base.${section}.${className} {\n    /**\n     * Returns the shared stateless native bridge configuration.\n     *\n     * @return the shared stateless API client\n     */\n    protected static ApiClient configuration() {\n        return ClientSessions.statelessConfiguration();\n    }\n\n    /**\n     * Returns the generated \`${tag}\` API client bound to the stateless native bridge.\n     *\n     * @return the generated API client\n     */\n    protected static ${tag}API api() {\n        return new ${tag}API(configuration());\n    }\n}\n`;
@@ -721,7 +798,7 @@ function emitJava(contract: Contract): void {
     let implCtorParams = '';
     let implSuperArgs = '';
     if (tag === 'Generator') {
-      publicCtors = `${ctor('Creates a new `Generator` client bound to a live native runtime. Remember to close or dispose this generator after use when you initialize it explicitly.', '', '        this(ClientSessions.runtime(null, 640.0, 480.0));')}\n\n${ctor('Creates a new `Generator` client with the given storyboard resolution. Remember to close or dispose this generator after use when you initialize it explicitly.', 'double width, double height', '        this(ClientSessions.runtime(null, width, height));')}\n\n${ctor('Creates a new `Generator` client using the given API client. Remember to close or dispose this generator after use when you initialize it explicitly.', 'ApiClient apiClient', '        this(ClientSessions.runtime(apiClient, 640.0, 480.0));')}`;
+      publicCtors = `${ctor('Creates a new `Generator` client bound to a live native runtime. Remember to close or dispose this generator after use when you initialize it explicitly.', '', '        this(GeneratorOptions.builder().build());')}\n\n${ctor('Creates a new `Generator` client with the given storyboard resolution. Remember to close or dispose this generator after use when you initialize it explicitly.', 'double width, double height', '        this(GeneratorOptions.builder().width(width).height(height).build());')}\n\n${ctor('Creates a new `Generator` client with the given storyboard width and the default height. Remember to close or dispose this generator after use when you initialize it explicitly.', 'double width', '        this(width, 480.0);')}\n\n${ctor('Creates a new `Generator` client using the given options. Remember to close or dispose this generator after use when you initialize it explicitly.', 'GeneratorOptions options', '        this(ClientSessions.runtime(\n                java.util.Objects.requireNonNull(options, "options").configuration,\n                options.width != null ? options.width : 640.0,\n                options.height != null ? options.height : 480.0));')}`;
       baseCall = `    private ${className}(ClientLease lease) {\n        super(new ${tag}API(lease.apiClient()));\n        initializeClient(lease);\n    }`;
     } else {
       const factoryParams = isLayer
@@ -761,7 +838,14 @@ function emitJava(contract: Contract): void {
             : isSample
               ? `new SampleAPI(lease.apiClient()), layer, sample`
               : `new ${tag}API(lease.apiClient())`;
-      publicCtors = `    ${className}(${implCtorParams}) {\n        super(${superArgs});\n        initializeClient(lease);\n    }\n\n    static ${className} createClient(ApiClient apiClient${factoryParams ? `, ${factoryParams}` : ''}) {\n        return new ${className}Impl(ClientSessions.runtime(apiClient, 640.0, 480.0)${factoryArgs ? `, ${factoryArgs}` : ''});\n    }`;
+      const createClientParams = isLayer
+        ? '* @param handle the layer or group handle\n     '
+        : isAnimation || isSprite
+          ? '* @param layer the layer handle\n     * @param sprite the sprite handle\n     '
+          : isSample
+            ? '* @param layer the layer handle\n     * @param sample the sample handle\n     '
+            : '';
+      publicCtors = `    ${className}(${implCtorParams}) {\n        super(${superArgs});\n        initializeClient(lease);\n    }\n\n    /**\n     * Creates a ${className} client on a live runtime session.\n     *\n     * @param apiClient the API client\n     ${createClientParams}* @return the ${className} client\n     */\n    public static ${className} createClient(ApiClient apiClient${factoryParams ? `, ${factoryParams}` : ''}) {\n        return new ${className}Impl(ClientSessions.runtime(apiClient, 640.0, 480.0)${factoryArgs ? `, ${factoryArgs}` : ''});\n    }`;
     }
     const publicHooks: string[] = [];
     if (tag === 'Generator') {

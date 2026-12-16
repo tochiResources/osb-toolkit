@@ -22,6 +22,14 @@ pub struct GeneratorContextRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub base_name: Option<Option<String>>,
+    /// The storyboard height in pixels (default `480`).
+    #[serde(
+        rename = "height",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub height: Option<Option<f64>>,
     /// The mapset root directory.
     #[serde(
         rename = "mapsetPath",
@@ -70,6 +78,14 @@ pub struct GeneratorContextRequest {
         skip_serializing_if = "Option::is_none"
     )]
     pub storyboard_folder: Option<Option<String>>,
+    /// The storyboard width in pixels (default `640`).
+    #[serde(
+        rename = "width",
+        default,
+        with = "::serde_with::rust::double_option",
+        skip_serializing_if = "Option::is_none"
+    )]
+    pub width: Option<Option<f64>>,
 }
 
 impl GeneratorContextRequest {
@@ -77,12 +93,14 @@ impl GeneratorContextRequest {
     pub fn new() -> GeneratorContextRequest {
         GeneratorContextRequest {
             base_name: None,
+            height: None,
             mapset_path: None,
             multithreaded: None,
             name: None,
             project_path: None,
             random_seed: None,
             storyboard_folder: None,
+            width: None,
         }
     }
 }

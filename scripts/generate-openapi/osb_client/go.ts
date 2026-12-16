@@ -112,7 +112,26 @@ function emitGoOptions(dir: string, contract: Contract): void {
       return `${goDoc(option.description ?? `A \`${option.name}\` request.`)}type ${option.name} struct {\n${fields}\n}`;
     })
     .join('\n\n');
-  const text = `package options\n\nimport (\n\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n${structs}\n`;
+  const customStructs = `// Global options for a Generator runtime.
+type GeneratorOptions struct {
+\tGeneratorContextOptions
+\t// The client configuration used to execute generated API requests.
+\tConfiguration *osbtk.Configuration
+}
+
+// Global options for a scoped storyboard runtime.
+type StoryboardOptions struct {
+\tGeneratorContextOptions
+\t// Whether to close the runtime after the callback completes (default true).
+\tDispose *bool
+}
+
+// DefaultStoryboardOptions returns storyboard options with the default 640x480 resolution.
+func DefaultStoryboardOptions() StoryboardOptions {
+\twidth, height := 640.0, 480.0
+\treturn StoryboardOptions{GeneratorContextOptions: GeneratorContextOptions{Width: &width, Height: &height}}
+}`;
+  const text = `package options\n\nimport (\n\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n\n${structs}\n\n${customStructs}\n`;
   const outDir = join(dir, 'options');
   mkdirSync(outDir, { recursive: true });
   writeFileSync(join(outDir, 'options.go'), text, 'utf8');
@@ -603,15 +622,63 @@ function emitGo(contract: Contract): void {
       : '';
     let publicCtors = '';
     if (tag === 'Generator') {
-      publicCtors = `// New${className} creates a ${className} client bound to a live native runtime. Remember to close it after use when initialized explicitly.\nfunc New${className}(configuration *osbtk.Configuration, size ...float64) (*${className}, error) {\n\twidth, height := 640.0, 480.0\n\tif len(size) > 0 {\n\t\twidth = size[0]\n\t}\n\tif len(size) > 1 {\n\t\theight = size[1]\n\t}\n\tsession, err := osbtk.NewRuntimeSession(configuration, width, height)\n\tif err != nil {\n\t\treturn nil, err\n\t}\n\treturn New${className}WithSession(session, true), nil\n}\n\n// New${className}WithSession creates a ${className} client sharing an existing bridge session.\nfunc New${className}WithSession(session *osbtk.ClientSession, owns bool) *${className} {\n\treturn new${className}FromSession(session, owns)\n}\n`;
+      publicCtors = `// New${className} creates a ${className} client bound to a live native runtime. Remember to close it after use when initialized explicitly.
+//
+// It accepts a GeneratorOptions value (or pointer) or a numeric width with an
+// optional height (default 480).
+func New${className}(optionsOrWidth any, height ...float64) (*${className}, error) {
+\tvar options osbClientOptions.GeneratorOptions
+\tswitch value := optionsOrWidth.(type) {
+\tcase osbClientOptions.GeneratorOptions:
+\t\toptions = value
+\tcase *osbClientOptions.GeneratorOptions:
+\t\tif value != nil {
+\t\t\toptions = *value
+\t\t}
+\tcase float64:
+\t\toptions.Width = &value
+\t\tif len(height) > 0 {
+\t\t\toptions.Height = &height[0]
+\t\t}
+\tcase int:
+\t\twidth := float64(value)
+\t\toptions.Width = &width
+\t\tif len(height) > 0 {
+\t\t\toptions.Height = &height[0]
+\t\t}
+\tcase nil:
+\tdefault:
+\t\treturn nil, fmt.Errorf("osbtk: unsupported Generator options %T", optionsOrWidth)
+\t}
+\twidth, heightValue := 640.0, 480.0
+\tif options.Width != nil {
+\t\twidth = *options.Width
+\t}
+\tif options.Height != nil {
+\t\theightValue = *options.Height
+\t}
+\tsession, err := osbtk.NewRuntimeSession(options.Configuration, width, heightValue)
+\tif err != nil {
+\t\treturn nil, err
+\t}
+\treturn New${className}WithSession(session, true), nil
+}
+
+// New${className}WithSession creates a ${className} client sharing an existing bridge session.
+func New${className}WithSession(session *osbtk.ClientSession, owns bool) *${className} {
+\treturn new${className}FromSession(session, owns)
+}
+`;
     }
     const publicImports = !isRuntime
       ? tag === 'Helpers'
         ? '\nimport (\n\t"context"\n\t"fmt"\n\n\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n'
         : ''
-      : tag === 'Helpers'
-        ? '\nimport (\n\t"context"\n\t"fmt"\n\n\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n'
-        : '\nimport (\n\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n';
+      : tag === 'Generator'
+        ? '\nimport (\n\t"fmt"\n\n\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n\tosbClientOptions "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"\n)\n'
+        : tag === 'Helpers'
+          ? '\nimport (\n\t"context"\n\t"fmt"\n\n\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n'
+          : '\nimport (\n\tosbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"\n)\n';
     const extraMethods =
       tag === 'Helpers' ? `\n\n${goTypedHelpers().replace(/c\.api\./g, 'c.api().')}` : '';
     const publicText = `package ${section}\n${publicImports}\n${publicStruct}\n${internalCtor}${publicCtors}// Is${className} reports whether \`value\` is a \`*${className}\` client.\nfunc Is${className}(value any) bool {\n\t_, ok := value.(*${className})\n\treturn ok\n}${extraMethods}\n`;
@@ -687,11 +754,13 @@ function emitGoClientkit(contract: Contract): void {
       fields.push(`\t// ${tag} is the ${tag} OsbClient.`, `\t${tag} *core.${tag}`);
     fields.push('');
   }
-  for (const tag of runtime)
+  for (const tag of runtime) {
+    if (tag === 'Generator') continue;
     fields.push(
       `\t// ${tag} is the ${clientName(tag)} OsbClient.`,
       `\t${tag} *osbClientRuntime.${clientName(tag)}`
     );
+  }
   if (runtime.length > 0 && libraries.length > 0) fields.push('');
   for (const tag of libraries)
     fields.push(`\t// ${tag} is the ${tag} OsbClient.`, `\t${tag} *libraries.${tag}`);
@@ -702,11 +771,8 @@ function emitGoClientkit(contract: Contract): void {
     for (const tag of coreExtra) inits.push(`\t\t${tag}: new(core.${tag}),`);
   }
   for (const tag of runtime) {
-    if (tag === 'Generator') {
-      inits.push('\t\tGenerator: generator,');
-    } else {
-      inits.push(`\t\t${tag}: new(osbClientRuntime.${clientName(tag)}),`);
-    }
+    if (tag === 'Generator') continue;
+    inits.push(`\t\t${tag}: new(osbClientRuntime.${clientName(tag)}),`);
   }
   for (const tag of libraries) inits.push(`\t\t${tag}: new(libraries.${tag}),`);
 
@@ -720,6 +786,7 @@ function emitGoClientkit(contract: Contract): void {
     ...(libraries.length > 0
       ? ['\tlibraries "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/libraries"']
       : []),
+    '\tosbClientOptions "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"',
     '\tosbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"',
   ];
 
@@ -744,7 +811,6 @@ ${fields.join('\n')}
 // New builds the stateless client over the native bridge.
 func New() (*Client, error) {
 	session := osbtk.NewStatelessSession(nil)
-	generator := osbClientRuntime.NewGeneratorWithSession(session, false)
 	return &Client{
 ${inits.join('\n')}
 	}, nil
@@ -756,12 +822,12 @@ type Disposable = osbtk.Disposable
 
 // StoryboardOptions holds the global options for the runtime initialized by
 // CreateStoryboard. Zero values use the defaults (640x480, Dispose true).
-type StoryboardOptions = osbtk.StoryboardOptions
+type StoryboardOptions = osbClientOptions.StoryboardOptions
 
 // CreateStoryboard creates a runtime, runs callback with it and closes the
 // runtime afterwards, including when callback returns an error or panics.
 func CreateStoryboard(callback func(*osbClientRuntime.Generator) error) error {
-	return CreateStoryboardWithOptions(osbtk.DefaultStoryboardOptions(), callback)
+	return CreateStoryboardWithOptions(osbClientOptions.DefaultStoryboardOptions(), callback)
 }
 
 // CreateStoryboardWithOptions creates a runtime with options, runs callback
@@ -771,15 +837,9 @@ func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*osbCl
 	if callback == nil {
 		return errors.New("osbtk: createStoryboard requires a callback")
 	}
-	width := options.Width
-	if width == 0 {
-		width = 640
-	}
-	height := options.Height
-	if height == 0 {
-		height = 480
-	}
-	instance, err := osbClientRuntime.NewGenerator(nil, width, height)
+	instance, err := osbClientRuntime.NewGenerator(osbClientOptions.GeneratorOptions{
+		GeneratorContextOptions: options.GeneratorContextOptions,
+	})
 	if err != nil {
 		return err
 	}

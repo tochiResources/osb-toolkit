@@ -17,16 +17,17 @@ public static class ValueClients2d
 {
     public static void Main()
     {
-        Node2dModel sprite2d = GeneratorClient
-            .CreateSprite(
-                new GeneratorSpriteCreateOptions
-                {
-                    Dimension = SceneKind.Scene2d,
-                    TexturePath = "sb/dot.png",
-                    Origin = OsbOrigin.Centre,
-                }
-            )
-            .Node2d!;
+        Node2dModel sprite2d = Storyboarding.CreateStoryboard(sb =>
+            sb.CreateSprite(
+                    new GeneratorSpriteCreateOptions
+                    {
+                        Dimension = SceneKind.Scene2d,
+                        TexturePath = "sb/dot.png",
+                        Origin = OsbOrigin.Centre,
+                    }
+                )
+                .Node2d!
+        );
         Node2dModel triangle2d = tochiRes.osbTK.Client.Runtime.Triangle2d.Create(
             new Triangle2dCreateOptions
             {

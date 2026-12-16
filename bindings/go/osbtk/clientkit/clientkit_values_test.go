@@ -5,6 +5,7 @@ import (
 	"encoding/json"
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	osbClient "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"math"
 	"os"
 	"testing"
@@ -101,9 +102,14 @@ func TestGoldenEasingAndTimeline(t *testing.T) {
 func TestScene3dEmbedsScene2d(t *testing.T) {
 	client := newClient(t)
 	ctx := context.Background()
+	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer sb.Close()
 
 	origin := osbtk.OSBORIGIN_CENTRE
-	leaf, _, err := client.Generator.CreateSprite(ctx, osbClient.GeneratorSpriteCreateOptions{
+	leaf, _, err := sb.CreateSprite(ctx, osbClient.GeneratorSpriteCreateOptions{
 		Dimension:   osbtk.SCENEKIND_SCENE2D,
 		TexturePath: "sb/2d.png",
 		Origin:      &origin,
@@ -119,7 +125,7 @@ func TestScene3dEmbedsScene2d(t *testing.T) {
 		t.Fatal(err)
 	}
 
-	node, _, err := client.Generator.CreateSprite(ctx, osbClient.GeneratorSpriteCreateOptions{
+	node, _, err := sb.CreateSprite(ctx, osbClient.GeneratorSpriteCreateOptions{
 		Dimension:   osbtk.SCENEKIND_SCENE3D,
 		TexturePath: "sb/3d.png",
 	})

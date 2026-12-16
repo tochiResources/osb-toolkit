@@ -145,7 +145,36 @@ function emitTypeScriptOptions(dir: string, contract: Contract): void {
       return `${jsdoc(description)}export interface ${option.name} {\n${properties}\n}${guard}`;
     })
     .join('\n\n');
-  const text = `${imports.length ? `${imports.join('\n')}\n\n` : ''}${interfaces}\n${commandEasingHelpers}`;
+  const customImports = [`import type { Configuration } from '../runtime';`, ...imports];
+  const customInterfaces = `/**
+ * Global options for a Generator runtime.
+ */
+export interface GeneratorOptions extends GeneratorContextOptions {
+    /** The client configuration used to execute generated API requests. */
+    configuration?: Configuration | null;
+}
+
+/** Type guard for {@link GeneratorOptions}. */
+export function isGeneratorOptions(value: unknown): value is GeneratorOptions {
+    return typeof value === 'object' && value !== null && ('baseName' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value || 'configuration' in value);
+}
+
+/**
+ * Global options for a scoped storyboard runtime.
+ */
+export interface StoryboardOptions extends GeneratorContextOptions {
+    /**
+     * Whether to dispose the runtime after the callback completes (default
+     * \`true\`). Set to \`false\` to keep the runtime alive for the caller to manage.
+     */
+    dispose?: boolean;
+}
+
+/** Type guard for {@link StoryboardOptions}. */
+export function isStoryboardOptions(value: unknown): value is StoryboardOptions {
+    return typeof value === 'object' && value !== null && ('baseName' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value || 'dispose' in value);
+}`;
+  const text = `${customImports.length ? `${customImports.join('\n')}\n\n` : ''}${interfaces}\n\n${customInterfaces}\n${commandEasingHelpers}`;
   writeFileSync(join(dir, 'options.ts'), text, 'utf8');
 }
 
@@ -747,9 +776,11 @@ function emitTypeScript(contract: Contract): void {
       }),
       ...[...baseClientRefs]
         .sort()
-        .map(
-          name =>
-            `import type { ${name} as ${name}Client } from '../../${sectionOf(name)}/${name}';`
+        .filter(name => !(isAnimation && name === 'Sprite'))
+        .map(name =>
+          name === className
+            ? `import type { ${name} as ${name}Runtime } from '../../${sectionOf(name)}/${name}';`
+            : `import type { ${name} } from '../../${sectionOf(name)}/${name}';`
         ),
       ...(isAnimation
         ? [
@@ -770,7 +801,7 @@ function emitTypeScript(contract: Contract): void {
       );
       baseImports.push(`import { isCommandEasing, normalizeCommandEasing } from '../../options';`);
     }
-    const clientType = (name: string) => `${name}Client`;
+    const clientType = (name: string) => (name === className ? `${name}Runtime` : name);
     const methods = operations
       .map(op => tsMethod(tag, op, optionFor(contract, op), clientType, !isRuntime, modelType))
       .join('\n\n');
@@ -795,21 +826,21 @@ function emitTypeScript(contract: Contract): void {
     const baseHooks: string[] = [];
     if (tag === 'Generator') {
       baseHooks.push(
-        '    /** Creates the public layer client for a layer handle. */\n    protected abstract createLayerClient(handle: number): LayerClient;',
-        '    /** Creates the public group client for a layer handle. */\n    protected abstract createGroupClient(handle: number): GroupClient;',
-        '    /** Creates the public sprite client for a layer/sprite handle pair. */\n    protected abstract createSpriteClient(layer: number, sprite: number): SpriteClient;',
-        '    /** Creates the public audio client sharing this generator runtime. */\n    protected abstract createAudioClient(): AudioClient;'
+        `    /** Creates the public layer client for a layer handle. */\n    protected abstract createLayerClient(handle: number): ${clientType('Layer')};`,
+        `    /** Creates the public group client for a layer handle. */\n    protected abstract createGroupClient(handle: number): ${clientType('Group')};`,
+        `    /** Creates the public sprite client for a layer/sprite handle pair. */\n    protected abstract createSpriteClient(layer: number, sprite: number): ${clientType('Sprite')};`,
+        `    /** Creates the public audio client sharing this generator runtime. */\n    protected abstract createAudioClient(): ${clientType('Audio')};`
       );
     } else if (isLayer) {
       baseHooks.push(
-        '    /** Creates the public sprite client for a layer/sprite handle pair. */\n    protected abstract createSpriteClient(layer: number, sprite: number): SpriteClient;',
-        '    /** Creates the public animation client for a layer/sprite handle pair. */\n    protected abstract createAnimationClient(layer: number, sprite: number): AnimationClient;',
-        '    /** Creates the public sample client for a layer/sample handle pair. */\n    protected abstract createSampleClient(layer: number, sample: number): SampleClient;',
-        '    /** Creates the public group client for a child group handle. */\n    protected abstract createGroupClient(handle: number): GroupClient;'
+        `    /** Creates the public sprite client for a layer/sprite handle pair. */\n    protected abstract createSpriteClient(layer: number, sprite: number): ${clientType('Sprite')};`,
+        `    /** Creates the public animation client for a layer/sprite handle pair. */\n    protected abstract createAnimationClient(layer: number, sprite: number): ${clientType('Animation')};`,
+        `    /** Creates the public sample client for a layer/sample handle pair. */\n    protected abstract createSampleClient(layer: number, sample: number): ${clientType('Sample')};`,
+        `    /** Creates the public group client for a child group handle. */\n    protected abstract createGroupClient(handle: number): ${clientType('Group')};`
       );
     } else if (isSample) {
       baseHooks.push(
-        '    /** Creates the public sample client for a layer/sample handle pair. */\n    protected abstract createSampleClient(layer: number, sample: number): SampleClient;'
+        `    /** Creates the public sample client for a layer/sample handle pair. */\n    protected abstract createSampleClient(layer: number, sample: number): ${clientType('Sample')};`
       );
     }
     const baseInheritance = isAnimation ? ' extends Sprite' : '';
@@ -827,7 +858,9 @@ function emitTypeScript(contract: Contract): void {
     // Public superset class.
     // ---------------------------------------------------------------------
     const publicImports: string[] = [
-      `import type { Configuration } from '../../runtime';`,
+      ...(isRuntime && tag === 'Generator'
+        ? []
+        : [`import type { Configuration } from '../../runtime';`]),
       isRuntime
         ? tag === 'Generator'
           ? `import {\n    registerClientLifecycle,\n    resolveRuntimeConfiguration,\n    type Disposable,\n} from '../../bridge';`
@@ -857,6 +890,7 @@ function emitTypeScript(contract: Contract): void {
     }
     if (tag === 'Generator') {
       publicImports.push(`import { Audio, AudioImpl } from './Audio';`);
+      publicImports.push(`import type { GeneratorOptions } from '../options';`);
     }
     // Deduplicate imports (Generator imports the same classes it references as hooks).
     const dedupedPublicImports = [...new Set(publicImports)];
@@ -887,14 +921,17 @@ function emitTypeScript(contract: Contract): void {
     constructor();
     /** Creates a new \`Generator\` client with the given storyboard resolution. Remember to dispose it after use when initialized explicitly. */
     constructor(width: number, height?: number);
-    /** Creates a new \`Generator\` client using the given configuration. Remember to dispose it after use when initialized explicitly. */
-    constructor(configuration: Configuration);
+    /** Creates a new \`Generator\` client using the given options. Remember to dispose it after use when initialized explicitly. */
+    constructor(options: GeneratorOptions);
     /** Creates a new \`Generator\` client. Remember to dispose it after use when initialized explicitly. */
-    constructor(...args: [] | [width: number, height?: number] | [configuration: Configuration]) {
-        const configuration = args.length > 0 && typeof args[0] !== 'number' ? args[0] : undefined;
-        const width = typeof args[0] === 'number' ? args[0] : 640;
-        const height = typeof args[0] === 'number' ? (args[1] ?? 480) : 480;
-        const resolved = resolveRuntimeConfiguration(configuration, width, height);
+    constructor(optionsOrWidth?: GeneratorOptions | number, height = 480) {
+        const options: GeneratorOptions =
+            typeof optionsOrWidth === 'number'
+                ? { width: optionsOrWidth, height }
+                : (optionsOrWidth ?? {});
+        const width = options.width ?? 640;
+        const heightValue = options.height ?? 480;
+        const resolved = resolveRuntimeConfiguration(options.configuration ?? undefined, width, heightValue);
         super(resolved.configuration, new ${tag}API(resolved.configuration));
         registerClientLifecycle(this, resolved.dispose);
     }`;
@@ -970,7 +1007,9 @@ function emitTypeScript(contract: Contract): void {
       publicText = `${dedupedPublicImports.join('\n')}\n\n${classDoc}export abstract class ${className} extends ${className}Base implements Disposable {\n    protected constructor(${params}) {\n        super(${superArgs});\n        registerClientLifecycle(this, () => {});\n    }\n\n${instanceDoc}    static instanceOf(value: unknown): value is ${className} {\n        return value instanceof ${baseCheck};\n    }${spriteHasInstance}${publicHooks.length ? `\n\n${publicHooks.join('\n\n')}` : ''}\n}\n\n/** Internal concrete \`${className}\` implementation returned by the superset factories. */\nexport class ${className}Impl extends ${className} {\n    /** Creates the concrete \`${className}\` implementation sharing the parent runtime configuration. */\n    constructor(${implCtorParams}) {\n        super(configuration${handleArgs ? `, ${handleArgs}` : ''});\n    }\n}\n`;
     }
     writeFileSync(join(outDir, `${className}.ts`), publicText, 'utf8');
-    sections[section].push(className);
+    if (!(section === 'runtime' && className === 'Audio')) {
+      sections[section].push(className);
+    }
   }
   for (const [section, tags] of Object.entries(sections)) {
     writeFileSync(

@@ -14,17 +14,19 @@ built live model is read back with `Generator.storyboard()`.
 
 The safe authoring path is `createStoryboard(callback)` or
 `createStoryboard(options, callback)`. It creates the runtime, passes it to the
-callback and disposes it afterwards by default, including when the callback
-throws or rejects. The options set the global runtime options such as `width`
-and `height`, plus `dispose` (default `true`). Set `dispose: false` to keep the
+callback as `generator` and disposes it afterwards by default, including when
+the callback throws or rejects. `StoryboardOptions` extends
+`GeneratorContextOptions` (the generator width, height, paths, name, folder and
+RNG seed) and adds `dispose` (default `true`). Set `dispose: false` to keep the
 runtime alive after the callback for explicit cleanup; the callback's result
-(for example the built storyboard model) is returned.
+(for example the built storyboard model) is returned. The default client also
+exposes this as `client.create(...)`.
 
 ```ts
 import { Easing, OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
 
-const storyboard = await createStoryboard(async sb => {
-  const layer = await sb.getLayer('Foreground');
+const storyboard = await createStoryboard(async generator => {
+  const layer = await generator.getLayer('Foreground');
   const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre, {
     x: 320,
     y: 240,
@@ -32,19 +34,21 @@ const storyboard = await createStoryboard(async sb => {
   await sprite.move(Easing.OutQuad, 0, 1000, { x: 320, y: 240 }, { x: 320, y: 100 });
   await sprite.fade([0.42, 0, 0.58, 1], 0, 1000, 0, 1);
   await sprite.endGroup();
-  return sb.storyboard();
+  return generator.storyboard();
 });
 
 console.log(`layers: ${storyboard.layers.length}`);
 
 // Global runtime options are passed as the first argument:
-const custom = await createStoryboard({ width: 800, height: 600 }, async sb => {
-  return sb.storyboard();
+const custom = await createStoryboard({ width: 800, height: 600 }, async generator => {
+  return generator.storyboard();
 });
 ```
 
-Explicit `new Generator(...)` / `sb.dispose()` remains available for hosts
-that need to manage the runtime lifetime themselves. `Generator` is the only
+Explicit `new Generator(...)` / `generator.dispose()` remains available for
+hosts that need to manage the runtime lifetime themselves.
+`GeneratorOptions` extends `GeneratorContextOptions` with an optional
+`configuration` fallback used by the generated clients. `Generator` is the only
 runtime client that can be initialized explicitly; remember to dispose it after
 use. The public `Generator` owns the runtime bridge and its factory-created
 clients share it.
@@ -135,10 +139,11 @@ let storyboard = create_storyboard(|sb| {
 })?;
 ```
 
-`create_storyboard_with(osb_sdk::StoryboardOptions { width: 800.0, height: 600.0, ..Default::default() }, |sb| ...)`
+`create_storyboard_with(osb_sdk::StoryboardOptions { context: osb_sdk::osb_client::GeneratorContextOptions { width: Some(800.0), height: Some(600.0), ..Default::default() }, ..Default::default() }, |sb| ...)`
 passes non-default options; set `dispose: false` to leave the runtime alive.
-`Generator::new(width, height)` creates the same superset generator directly;
-remember to dispose or drop it after use when initialized explicitly.
+`Generator::new` accepts anything convertible into `GeneratorOptions` (including
+`(width, height)`, a width, or a context options value); remember to dispose or
+drop it after use when initialized explicitly.
 
 For `.osb` text use `Optimize::optimize_osb` (lossless when every option is
 false) and `Parsing::parse_osb`/`parse_osu` for input. The runtime's scene bake
@@ -225,11 +230,13 @@ layers and groups create storyboard sprites.
 ```ts
 const root = await client.scene2d.createNode({ name: 'root' });
 const sprite = (
-  await client.generator.createSprite({
-    dimension: SceneKind.Scene2d,
-    texturePath: 'sb/dot.png',
-    origin: OsbOrigin.Centre,
-  })
+  await createStoryboard(async generator =>
+    generator.createSprite({
+      dimension: SceneKind.Scene2d,
+      texturePath: 'sb/dot.png',
+      origin: OsbOrigin.Centre,
+    })
+  )
 ).node2d!;
 const scene = await client.scene2d.addChild(sprite, { root });
 const storyboard = await client.scene2d.generate(scene); // Storyboard model
@@ -247,17 +254,19 @@ sprite nodes come from `Generator.createSprite` with `dimension:
 SceneKind.Scene3d`:
 
 ```ts
-const sprite = (
-  await client.generator.createSprite({
-    dimension: SceneKind.Scene3d,
-    texturePath: 'sb/dot.png',
-    origin3d: 4,
-  })
-).node3d!;
-const node = (await client.generator.createNode({ dimension: SceneKind.Scene3d, name: 'root' }))
-  .node3d!;
-const scene = await client.generator.generateScene({
-  scene3d: { nodes: [await client.scene3d.addChild(sprite, { nodes: [node] })], camera: {} },
+const values = await createStoryboard(async generator => {
+  const sprite = (
+    await generator.createSprite({
+      dimension: SceneKind.Scene3d,
+      texturePath: 'sb/dot.png',
+      origin3d: 4,
+    })
+  ).node3d!;
+  const node = (await generator.createNode({ dimension: SceneKind.Scene3d, name: 'root' })).node3d!;
+  const scene = await generator.generateScene({
+    scene3d: { nodes: [await client.scene3d.addChild(sprite, { nodes: [node] })], camera: {} },
+  });
+  return { sprite, node, scene };
 });
 ```
 

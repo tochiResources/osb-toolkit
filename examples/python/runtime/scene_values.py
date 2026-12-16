@@ -11,10 +11,9 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import STATELESS
+import shared.helpers  # noqa: F401  (adds bindings/python to sys.path)
 
-from osbtk.api.generator_api import GeneratorAPI
-from osbtk.client import Generator as GeneratorClient
+from osbtk import Generator
 from osbtk.client.options import (
     GeneratorCameraCreateOptions,
     GeneratorNodeCreateOptions,
@@ -37,7 +36,7 @@ from osbtk.models import (
 
 
 def main() -> None:
-    generator = GeneratorClient(STATELESS)
+    generator = Generator()
     sprite = generator.create_sprite(
         GeneratorSpriteCreateOptions(
             dimension=SceneKind.SCENE2D,
@@ -80,6 +79,8 @@ def main() -> None:
             )
         )
     )
+
+    generator.close()
 
     print(
         {

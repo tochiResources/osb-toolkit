@@ -21,8 +21,8 @@ import {
 
 import { OSU } from '../shared/helpers';
 
-async function author(sb: Generator): Promise<void> {
-  const background = await sb.getLayer('Background');
+async function author(generator: Generator): Promise<void> {
+  const background = await generator.getLayer('Background');
   const backdrop = await background.createSprite('sb/bg.png', OsbOrigin.Centre, {
     x: 320,
     y: 240,
@@ -31,7 +31,7 @@ async function author(sb: Generator): Promise<void> {
   await backdrop.scale(Easing.OutSine, 0, 4000, 1.05, 1.0);
   await backdrop.move(Easing.OutQuad, 0, 4000, { x: 320, y: 245 }, { x: 320, y: 235 });
 
-  const foreground = await sb.getLayer('Foreground');
+  const foreground = await generator.getLayer('Foreground');
   const title = await foreground.createSprite('sb/title.png', OsbOrigin.Centre, {
     x: 320,
     y: 220,
@@ -66,7 +66,7 @@ async function author(sb: Generator): Promise<void> {
   await foreground.createSample('audio/hit.wav', 2500, 80);
 
   // A nested group with a transform, reversed depth and custom indices.
-  const group = await sb.getLayer('Group');
+  const group = await generator.getLayer('Group');
   const child = await group.createGroup();
   await child.reverseDepth(true);
   await child.addIndex(3);
@@ -89,12 +89,12 @@ async function author(sb: Generator): Promise<void> {
 }
 
 async function main(): Promise<void> {
-  await createStoryboard(async sb => {
-    await author(sb);
+  await createStoryboard(async generator => {
+    await author(generator);
 
     // Inspect the live model and helper-created handles.
-    const storyboard = await sb.storyboard();
-    const spriteCount = await sb.spriteCount();
+    const storyboard = await generator.storyboard();
+    const spriteCount = await generator.spriteCount();
     const report = await client.diagnostics.diagnoseStoryboard(storyboard);
 
     // Lossless `.osb` export from the live model.
@@ -108,8 +108,8 @@ async function main(): Promise<void> {
     // Round-trip `.osu` text through the parser/exporter, and load it into the
     // live generator context.
     const beatmap = await Parsing.parseOsu({ text: OSU });
-    const loaded = await sb.loadBeatmap({ text: OSU });
-    const beatmapCount = await sb.beatmapCount();
+    const loaded = await generator.loadBeatmap({ text: OSU });
+    const beatmapCount = await generator.beatmapCount();
 
     // Write the generated `.osb` with the toolkit IO surface.
     const outputPath = join(tmpdir(), 'osbtk-simple-storyboard.osb');

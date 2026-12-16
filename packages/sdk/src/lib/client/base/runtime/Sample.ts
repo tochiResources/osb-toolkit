@@ -3,7 +3,7 @@ import { disposeClient, isClientDisposed, type Disposable } from '../../../bridg
 import type { SampleAPI } from '../../../api/SampleAPI';
 import type { ExportSettings } from '../../../models/ExportSettings';
 import type { SampleInfo } from '../../../models/SampleInfo';
-import type { Sample as SampleClient } from '../../runtime/Sample';
+import type { Sample as SampleRuntime } from '../../runtime/Sample';
 import type { CreateSampleOptions, SampleExcludeOptions, SampleWriteOsbOptions } from '../../options';
 import { isCreateSampleOptions, isSampleExcludeOptions, isSampleWriteOsbOptions } from '../../options';
 
@@ -30,7 +30,7 @@ export abstract class Sample implements Disposable {
     }
 
     /** Creates the public sample client for a layer/sample handle pair. */
-    protected abstract createSampleClient(layer: number, sample: number): SampleClient;
+    protected abstract createSampleClient(layer: number, sample: number): SampleRuntime;
 
     /**
      * Create a sound sample on a target layer and return its handle.
@@ -40,7 +40,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The created sample handle
      */
-    async create(path: string, time: number): Promise<SampleClient>;
+    async create(path: string, time: number): Promise<SampleRuntime>;
     /**
      * Create a sound sample on a target layer and return its handle.
      *
@@ -50,7 +50,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The created sample handle
      */
-    async create(path: string, time: number, volume: number | null): Promise<SampleClient>;
+    async create(path: string, time: number, volume: number | null): Promise<SampleRuntime>;
     /**
      * Create a sound sample on a target layer and return its handle.
      *
@@ -61,7 +61,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The created sample handle
      */
-    async create(path: string, time: number, volume: number | null, layer: string | null): Promise<SampleClient>;
+    async create(path: string, time: number, volume: number | null, layer: string | null): Promise<SampleRuntime>;
     /**
      * Create a sound sample on a target layer and return its handle.
      *
@@ -69,7 +69,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The created sample handle
      */
-    async create(options: CreateSampleOptions): Promise<SampleClient>;
+    async create(options: CreateSampleOptions): Promise<SampleRuntime>;
     /**
      * Create a sound sample on a target layer and return its handle.
      *
@@ -77,7 +77,7 @@ export abstract class Sample implements Disposable {
      *
      * @returns The created sample handle
      */
-    async create(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: string | null): Promise<SampleClient> {
+    async create(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: string | null): Promise<SampleRuntime> {
         const options: CreateSampleOptions = isCreateSampleOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath, time: time, volume: volume, layer: layer } as CreateSampleOptions);

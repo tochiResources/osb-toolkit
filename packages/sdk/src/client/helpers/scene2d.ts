@@ -1,5 +1,6 @@
 import type { Color4, OsbOrigin, Storyboard, StoryboardCommand } from '../../lib';
-import type { Axis, Call, Channel } from './types';
+import { callHelper } from './call';
+import type { Axis, Channel } from './types';
 /** A 2D transform: each field is an optional keyframe channel (omitted = identity). */
 export interface Scene2dTransform {
   position?: Channel;
@@ -60,56 +61,124 @@ export interface ResolvedSprite2d {
  * whole set cascades; `resolve` samples the composed transforms into per-sprite
  * command sets.
  */
-export interface Scene2dHelpers {
-  /** Calls any scene2d helper by name with a raw input object. */
-  call<T = unknown>(name: string, input?: unknown): Promise<T>;
-  /** Resolves the scene into per-sprite command sets. */
-  resolve(scene: Scene2dGraph, options?: Scene2dOptions): Promise<ResolvedSprite2d[]>;
-  /** Bakes the scene into a full storyboard model (per-node layers). */
-  bake(scene: Scene2dGraph, options?: Scene2dOptions): Promise<Storyboard>;
-  /** The scene's occupied `[start, end]` range, or `null`. */
-  timeRange(scene: Scene2dGraph): Promise<{ start: number; end: number } | null>;
-  /** Translates the whole scene (children inherit). */
-  translate(scene: Scene2dGraph, delta: [number, number]): Promise<Scene2dGraph>;
-  /** Scales the whole scene about its origin. */
-  scale(scene: Scene2dGraph, factor: number): Promise<Scene2dGraph>;
-  /** Rotates the whole scene (radians). */
-  rotate(scene: Scene2dGraph, radians: number): Promise<Scene2dGraph>;
-  /** Sets a constant opacity on the root (children inherit). */
-  setOpacity(scene: Scene2dGraph, value: number): Promise<Scene2dGraph>;
-  /** Sets a constant tint on the root (children inherit). */
-  setColor(scene: Scene2dGraph, color: Color4): Promise<Scene2dGraph>;
-  /** Flattens the whole scene. */
-  flatten(
+export abstract class Scene2dHelpers {
+  /**
+   * Calls any scene2d helper by name with a raw input object.
+   */
+
+  static call<T = unknown>(name: string, input?: unknown): Promise<T> {
+    return callHelper<T>(name, input);
+  }
+
+  /**
+   * Resolves the scene into per-sprite command sets.
+   */
+
+  static resolve(scene: Scene2dGraph, options: Scene2dOptions = {}): Promise<ResolvedSprite2d[]> {
+    return callHelper('scene2d.resolve', { scene, options });
+  }
+
+  /**
+   * Bakes the scene into a full storyboard model (per-node layers).
+   */
+
+  static bake(scene: Scene2dGraph, options: Scene2dOptions = {}): Promise<Storyboard> {
+    return callHelper('scene2d.bake', { scene, options });
+  }
+
+  /**
+   * The scene's occupied `[start, end]` range, or `null`.
+   */
+
+  static timeRange(scene: Scene2dGraph): Promise<{ start: number; end: number } | null> {
+    return callHelper('scene2d.timeRange', { scene });
+  }
+
+  /**
+   * Translates the whole scene (children inherit).
+   */
+
+  static translate(scene: Scene2dGraph, delta: [number, number]): Promise<Scene2dGraph> {
+    return callHelper('scene2d.translate', { scene, delta });
+  }
+
+  /**
+   * Scales the whole scene about its origin.
+   */
+
+  static scale(scene: Scene2dGraph, factor: number): Promise<Scene2dGraph> {
+    return callHelper('scene2d.scale', { scene, factor });
+  }
+
+  /**
+   * Rotates the whole scene (radians).
+   */
+
+  static rotate(scene: Scene2dGraph, radians: number): Promise<Scene2dGraph> {
+    return callHelper('scene2d.rotate', { scene, radians });
+  }
+
+  /**
+   * Sets a constant opacity on the root (children inherit).
+   */
+
+  static setOpacity(scene: Scene2dGraph, value: number): Promise<Scene2dGraph> {
+    return callHelper('scene2d.setOpacity', { scene, value });
+  }
+
+  /**
+   * Sets a constant tint on the root (children inherit).
+   */
+
+  static setColor(scene: Scene2dGraph, c: Color4): Promise<Scene2dGraph> {
+    return callHelper('scene2d.setColor', { scene, color: c });
+  }
+
+  /**
+   * Flattens the whole scene.
+   */
+
+  static flatten(
     scene: Scene2dGraph,
-    options?: { axis?: Axis; mode?: 'mean' | 'first' | 'last' | 'value'; value?: number }
-  ): Promise<Scene2dGraph>;
-  /** Re-eases the whole scene. */
-  ease(scene: Scene2dGraph, options?: { easing?: string; samples?: number }): Promise<Scene2dGraph>;
-  /** Shifts the whole scene in time. */
-  shift(scene: Scene2dGraph, delta: number): Promise<Scene2dGraph>;
-  /** Scales the whole scene in time. */
-  scaleTime(scene: Scene2dGraph, factor: number, anchor?: number): Promise<Scene2dGraph>;
-  /** Reverses the whole scene in time. */
-  reverse(scene: Scene2dGraph, start?: number, end?: number): Promise<Scene2dGraph>;
+    options: { axis?: Axis; mode?: 'mean' | 'first' | 'last' | 'value'; value?: number } = {}
+  ): Promise<Scene2dGraph> {
+    return callHelper('scene2d.flatten', { scene, ...options });
+  }
+
+  /**
+   * Re-eases the whole scene.
+   */
+
+  static ease(
+    scene: Scene2dGraph,
+    options: { easing?: string; samples?: number } = {}
+  ): Promise<Scene2dGraph> {
+    return callHelper('scene2d.ease', { scene, ...options });
+  }
+
+  /**
+   * Shifts the whole scene in time.
+   */
+
+  static shift(scene: Scene2dGraph, delta: number): Promise<Scene2dGraph> {
+    return callHelper('scene2d.shift', { scene, delta });
+  }
+
+  /**
+   * Scales the whole scene in time.
+   */
+
+  static scaleTime(scene: Scene2dGraph, factor: number, anchor: number = 0): Promise<Scene2dGraph> {
+    return callHelper('scene2d.scaleTime', { scene, factor, anchor });
+  }
+
+  /**
+   * Reverses the whole scene in time.
+   */
+
+  static reverse(scene: Scene2dGraph, start: number = 0, end?: number): Promise<Scene2dGraph> {
+    return callHelper('scene2d.reverse', { scene, start, end });
+  }
 }
 
 /** Builds the 2D scene graph client. */
-export function createScene2dHelpers(call: Call): Scene2dHelpers {
-  return {
-    call: (name, input) => call(name, input),
-    resolve: (scene, options = {}) => call('scene2d.resolve', { scene, options }),
-    bake: (scene, options = {}) => call('scene2d.bake', { scene, options }),
-    timeRange: scene => call('scene2d.timeRange', { scene }),
-    translate: (scene, delta) => call('scene2d.translate', { scene, delta }),
-    scale: (scene, factor) => call('scene2d.scale', { scene, factor }),
-    rotate: (scene, radians) => call('scene2d.rotate', { scene, radians }),
-    setOpacity: (scene, value) => call('scene2d.setOpacity', { scene, value }),
-    setColor: (scene, c) => call('scene2d.setColor', { scene, color: c }),
-    flatten: (scene, options = {}) => call('scene2d.flatten', { scene, ...options }),
-    ease: (scene, options = {}) => call('scene2d.ease', { scene, ...options }),
-    shift: (scene, delta) => call('scene2d.shift', { scene, delta }),
-    scaleTime: (scene, factor, anchor = 0) => call('scene2d.scaleTime', { scene, factor, anchor }),
-    reverse: (scene, start = 0, end = undefined) => call('scene2d.reverse', { scene, start, end }),
-  };
-}

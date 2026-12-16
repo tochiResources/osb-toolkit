@@ -4,10 +4,10 @@ using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 using Model = tochiRes.osbTK.Model;
-using AudioClient = global::tochiRes.osbTK.Client.Runtime.Audio;
-using GroupClient = global::tochiRes.osbTK.Client.Runtime.Group;
-using LayerClient = global::tochiRes.osbTK.Client.Runtime.Layer;
-using SpriteClient = global::tochiRes.osbTK.Client.Runtime.Sprite;
+using AudioRuntime = global::tochiRes.osbTK.Client.Runtime.Audio;
+using GroupRuntime = global::tochiRes.osbTK.Client.Runtime.Group;
+using LayerRuntime = global::tochiRes.osbTK.Client.Runtime.Layer;
+using SpriteRuntime = global::tochiRes.osbTK.Client.Runtime.Sprite;
 
 namespace tochiRes.osbTK.Client.Base.Runtime;
 
@@ -49,7 +49,7 @@ public abstract class Generator : IDisposable
     /// <summary>
     /// Releases the client's native bridge.
     /// </summary>
-    public void Dispose()
+    public virtual void Dispose()
     {
         if (IsDisposed)
         {
@@ -62,16 +62,16 @@ public abstract class Generator : IDisposable
     }
 
     /// <summary>Creates the public layer client for a layer handle.</summary>
-    protected abstract LayerClient CreateLayerClient(int handle);
+    protected abstract LayerRuntime CreateLayerClient(int handle);
 
     /// <summary>Creates the public group client for a layer handle.</summary>
-    protected abstract GroupClient CreateGroupClient(int handle);
+    protected abstract GroupRuntime CreateGroupClient(int handle);
 
     /// <summary>Creates the public sprite client for a layer/sprite handle pair.</summary>
-    protected abstract SpriteClient CreateSpriteClient(int layer, int sprite);
+    protected abstract SpriteRuntime CreateSpriteClient(int layer, int sprite);
 
     /// <summary>Creates the public audio client sharing this generator runtime.</summary>
-    protected abstract AudioClient CreateAudioClient();
+    protected abstract AudioRuntime CreateAudioClient();
 
     /// <summary>
     /// Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
@@ -317,61 +317,76 @@ public abstract class Generator : IDisposable
     /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="BaseName">The script base identifier.</param>
-    /// <param name="MapsetPath">The mapset root directory.</param>
+    /// <param name="Height">The storyboard height in pixels (default `480`).</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string MapsetPath) =>
-        this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, MapsetPath = MapsetPath });
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, double? Height) =>
+        this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Height = Height });
 
     /// <summary>
     /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="BaseName">The script base identifier.</param>
+    /// <param name="Height">The storyboard height in pixels (default `480`).</param>
+    /// <param name="MapsetPath">The mapset root directory.</param>
+    /// <returns>The updated generator context metadata</returns>
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, double? Height, string MapsetPath) =>
+        this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Height = Height, MapsetPath = MapsetPath });
+
+    /// <summary>
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    /// </summary>
+    /// <param name="BaseName">The script base identifier.</param>
+    /// <param name="Height">The storyboard height in pixels (default `480`).</param>
     /// <param name="MapsetPath">The mapset root directory.</param>
     /// <param name="Multithreaded">Whether the effect is marked multithreaded.</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string MapsetPath, bool? Multithreaded) =>
-        this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, MapsetPath = MapsetPath, Multithreaded = Multithreaded });
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, double? Height, string MapsetPath, bool? Multithreaded) =>
+        this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Height = Height, MapsetPath = MapsetPath, Multithreaded = Multithreaded });
 
     /// <summary>
     /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="BaseName">The script base identifier.</param>
+    /// <param name="Height">The storyboard height in pixels (default `480`).</param>
     /// <param name="MapsetPath">The mapset root directory.</param>
     /// <param name="Multithreaded">Whether the effect is marked multithreaded.</param>
     /// <param name="Name">The script name.</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string MapsetPath, bool? Multithreaded, string Name) =>
-        this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name });
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, double? Height, string MapsetPath, bool? Multithreaded, string Name) =>
+        this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Height = Height, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name });
 
     /// <summary>
     /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="BaseName">The script base identifier.</param>
+    /// <param name="Height">The storyboard height in pixels (default `480`).</param>
     /// <param name="MapsetPath">The mapset root directory.</param>
     /// <param name="Multithreaded">Whether the effect is marked multithreaded.</param>
     /// <param name="Name">The script name.</param>
     /// <param name="ProjectPath">The project root directory.</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath) =>
-        this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name, ProjectPath = ProjectPath });
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath) =>
+        this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Height = Height, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name, ProjectPath = ProjectPath });
 
     /// <summary>
     /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="BaseName">The script base identifier.</param>
+    /// <param name="Height">The storyboard height in pixels (default `480`).</param>
     /// <param name="MapsetPath">The mapset root directory.</param>
     /// <param name="Multithreaded">Whether the effect is marked multithreaded.</param>
     /// <param name="Name">The script name.</param>
     /// <param name="ProjectPath">The project root directory.</param>
     /// <param name="RandomSeed">Optionally reseed the deterministic RNG.</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed) =>
-        this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name, ProjectPath = ProjectPath, RandomSeed = RandomSeed });
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed) =>
+        this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Height = Height, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name, ProjectPath = ProjectPath, RandomSeed = RandomSeed });
 
     /// <summary>
     /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="BaseName">The script base identifier.</param>
+    /// <param name="Height">The storyboard height in pixels (default `480`).</param>
     /// <param name="MapsetPath">The mapset root directory.</param>
     /// <param name="Multithreaded">Whether the effect is marked multithreaded.</param>
     /// <param name="Name">The script name.</param>
@@ -379,15 +394,31 @@ public abstract class Generator : IDisposable
     /// <param name="RandomSeed">Optionally reseed the deterministic RNG.</param>
     /// <param name="StoryboardFolder">The storyboard folder name.</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(string BaseName, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed, string StoryboardFolder) =>
-        this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name, ProjectPath = ProjectPath, RandomSeed = RandomSeed, StoryboardFolder = StoryboardFolder });
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed, string StoryboardFolder) =>
+        this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Height = Height, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name, ProjectPath = ProjectPath, RandomSeed = RandomSeed, StoryboardFolder = StoryboardFolder });
+
+    /// <summary>
+    /// Update the generator context paths, name, storyboard folder and RNG seed.
+    /// </summary>
+    /// <param name="BaseName">The script base identifier.</param>
+    /// <param name="Height">The storyboard height in pixels (default `480`).</param>
+    /// <param name="MapsetPath">The mapset root directory.</param>
+    /// <param name="Multithreaded">Whether the effect is marked multithreaded.</param>
+    /// <param name="Name">The script name.</param>
+    /// <param name="ProjectPath">The project root directory.</param>
+    /// <param name="RandomSeed">Optionally reseed the deterministic RNG.</param>
+    /// <param name="StoryboardFolder">The storyboard folder name.</param>
+    /// <param name="Width">The storyboard width in pixels (default `640`).</param>
+    /// <returns>The updated generator context metadata</returns>
+    public Model.GeneratorContextInfo ConfigureContext(string BaseName, double? Height, string MapsetPath, bool? Multithreaded, string Name, string ProjectPath, int? RandomSeed, string StoryboardFolder, double? Width) =>
+        this.ConfigureContext(new GeneratorContextOptions { BaseName = BaseName, Height = Height, MapsetPath = MapsetPath, Multithreaded = Multithreaded, Name = Name, ProjectPath = ProjectPath, RandomSeed = RandomSeed, StoryboardFolder = StoryboardFolder, Width = Width });
 
     /// <summary>
     /// Update the generator context paths, name, storyboard folder and RNG seed.
     /// </summary>
     /// <param name="options">Configure generator context paths and metadata.</param>
     /// <returns>The updated generator context metadata</returns>
-    public Model.GeneratorContextInfo ConfigureContext(GeneratorContextOptions options) => api.ConfigureContext(new Model.GeneratorContextRequest(options.BaseName, options.MapsetPath, options.Multithreaded, options.Name, options.ProjectPath, options.RandomSeed, options.StoryboardFolder));
+    public Model.GeneratorContextInfo ConfigureContext(GeneratorContextOptions options) => api.ConfigureContext(new Model.GeneratorContextRequest(options.BaseName, options.Height, options.MapsetPath, options.Multithreaded, options.Name, options.ProjectPath, options.RandomSeed, options.StoryboardFolder, options.Width));
 
     /// <summary>
     /// Return the generator context metadata, log and tracked dependencies.
@@ -420,7 +451,7 @@ public abstract class Generator : IDisposable
     /// Create an audio client bound to this generator's runtime.
     /// </summary>
     /// <returns>The audio client is ready</returns>
-    public AudioClient CreateAudio()
+    public AudioRuntime CreateAudio()
     {
         api.CreateAudio();
         return CreateAudioClient();
@@ -476,7 +507,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Parent">The parent layer or group handle.</param>
     /// <returns>The created group handle</returns>
-    public GroupClient CreateGroup(Model.LayerHandle Parent) =>
+    public GroupRuntime CreateGroup(Model.LayerHandle Parent) =>
         this.CreateGroup(new GeneratorGroupOptions { Parent = Parent });
 
     /// <summary>
@@ -484,7 +515,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Create an anonymous nested child group beneath the specified parent layer or group.</param>
     /// <returns>The created group handle</returns>
-    public GroupClient CreateGroup(GeneratorGroupOptions options)
+    public GroupRuntime CreateGroup(GeneratorGroupOptions options)
     {
         var handle = api.CreateGroup(new Model.GeneratorGroupRequest(options.Parent));
         return CreateGroupClient(handle.Layer);
@@ -808,7 +839,7 @@ public abstract class Generator : IDisposable
     /// Build and return the storyboard model authored through the generator runtime.
     /// </summary>
     /// <returns>The built storyboard model</returns>
-    public Model.Storyboard Generate() => api.Generate();
+    public virtual Model.Storyboard Generate() => api.Generate();
 
     /// <summary>
     /// Bake a 2D or 3D scene into a storyboard model.
@@ -1029,7 +1060,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Name">The layer name.</param>
     /// <returns>The resolved layer handle</returns>
-    public LayerClient GetLayer(string Name) =>
+    public LayerRuntime GetLayer(string Name) =>
         this.GetLayer(new LayerHandleOptions { Name = Name });
 
     /// <summary>
@@ -1038,7 +1069,7 @@ public abstract class Generator : IDisposable
     /// <param name="Name">The layer name.</param>
     /// <param name="OsbLayer">The osu! layer assignment applied on first creation, or the osu! layer filter for an index lookup.</param>
     /// <returns>The resolved layer handle</returns>
-    public LayerClient GetLayer(string Name, Model.OsbLayer? OsbLayer) =>
+    public LayerRuntime GetLayer(string Name, Model.OsbLayer? OsbLayer) =>
         this.GetLayer(new LayerHandleOptions { Name = Name, OsbLayer = OsbLayer });
 
     /// <summary>
@@ -1046,7 +1077,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">The index to look up.</param>
     /// <returns>The resolved layer handle</returns>
-    public LayerClient GetLayer(int Index) =>
+    public LayerRuntime GetLayer(int Index) =>
         this.GetLayer(new LayerHandleOptions { Index = Index });
 
     /// <summary>
@@ -1055,7 +1086,7 @@ public abstract class Generator : IDisposable
     /// <param name="Index">The index to look up.</param>
     /// <param name="OsbLayer">The osu! layer assignment applied on first creation, or the osu! layer filter for an index lookup.</param>
     /// <returns>The resolved layer handle</returns>
-    public LayerClient GetLayer(int Index, Model.OsbLayer? OsbLayer) =>
+    public LayerRuntime GetLayer(int Index, Model.OsbLayer? OsbLayer) =>
         this.GetLayer(new LayerHandleOptions { Index = Index, OsbLayer = OsbLayer });
 
     /// <summary>
@@ -1063,7 +1094,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="options">Resolve or create a layer by name or index.</param>
     /// <returns>The resolved layer handle</returns>
-    public LayerClient GetLayer(LayerHandleOptions options)
+    public LayerRuntime GetLayer(LayerHandleOptions options)
     {
         var handle = api.GetLayer(new Model.LayerHandleRequest { Index = options.Index, Name = options.Name, OsbLayer = options.OsbLayer });
         return CreateLayerClient(handle.Layer);
@@ -1146,7 +1177,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Index">The object index to look up.</param>
     /// <returns>The matching sprite handle</returns>
-    public SpriteClient GetSprite(int Index)
+    public SpriteRuntime GetSprite(int Index)
     {
         var handle = api.GetSprite(new Model.GeneratorObjectRequest { Index = Index });
         return CreateSpriteClient(handle.Layer, handle.Sprite);
@@ -1157,7 +1188,7 @@ public abstract class Generator : IDisposable
     /// </summary>
     /// <param name="Name">The object name to look up.</param>
     /// <returns>The matching sprite handle</returns>
-    public SpriteClient GetSprite(string Name)
+    public SpriteRuntime GetSprite(string Name)
     {
         var handle = api.GetSprite(new Model.GeneratorObjectRequest { Name = Name });
         return CreateSpriteClient(handle.Layer, handle.Sprite);

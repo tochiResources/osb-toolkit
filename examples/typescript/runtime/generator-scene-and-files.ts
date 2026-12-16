@@ -16,38 +16,40 @@ async function main(): Promise<void> {
   client.io.writeText(projectFile, 'project metadata');
 
   try {
-    await createStoryboard({ width: 640, height: 480 }, async sb => {
-      const generated = await sb.generate();
-      const layer = await sb.getLayer('Foreground');
+    await createStoryboard({ width: 640, height: 480 }, async generator => {
+      const generated = await generator.generate();
+      const layer = await generator.getLayer('Foreground');
       const layerHandle = layer.handle;
-      const groupHandle = await sb.createGroup({
+      const groupHandle = await generator.createGroup({
         parent: { layer: layerHandle },
       });
-      const createdLayer = await sb.getLayer({
+      const createdLayer = await generator.getLayer({
         name: 'Lyrics',
         osbLayer: OsbLayer.Overlay,
       });
-      const gotLayer = await sb.getLayer(createdLayer.handle);
-      const imported = await sb.importOsb(
+      const gotLayer = await generator.getLayer(createdLayer.handle);
+      const imported = await generator.importOsb(
         '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n F,0,0,100,0,1\n'
       );
-      const storyboard = await sb.storyboard();
-      const spriteCount = await sb.spriteCount();
-      const audioDuration = await sb.audioDuration();
-      const generatorFftFrequency = await sb.getFftFrequency({
+      const storyboard = await generator.storyboard();
+      const spriteCount = await generator.spriteCount();
+      const audioDuration = await generator.audioDuration();
+      const generatorFftFrequency = await generator.getFftFrequency({
         customFrequency: 1000,
       });
-      const mapset = await attempt('Generator.loadMapset', () => sb.loadMapset(root));
+      const mapset = await attempt('Generator.loadMapset', () => generator.loadMapset(root));
       const mapsetFile = await attempt('Generator.readMapsetFile', () =>
-        sb.readMapsetFile('map.osu')
+        generator.readMapsetFile('map.osu')
       );
       const mapsetBitmap = await attempt('Generator.getMapsetBitmap', () =>
-        sb.getMapsetBitmap('bg.png')
+        generator.getMapsetBitmap('bg.png')
       );
       const projectBitmap = await attempt('Generator.getProjectBitmap', () =>
-        sb.getProjectBitmap(projectFile)
+        generator.getProjectBitmap(projectFile)
       );
-      const anyBitmap = await attempt('Generator.getBitmap', () => sb.getBitmap(projectFile));
+      const anyBitmap = await attempt('Generator.getBitmap', () =>
+        generator.getBitmap(projectFile)
+      );
 
       console.log({
         generated: generated.layers.length,

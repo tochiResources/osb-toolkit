@@ -5,7 +5,7 @@
 
 import {
   Easing,
-  HelpersClient,
+  Helpers,
   OsbOrigin,
   type StoryboardCommand,
   type TimelineTree,
@@ -58,20 +58,16 @@ async function main(): Promise<void> {
     scene3dCall: await client.helpers.scene3d.orbit({ radius: 10, count: 5 }),
   };
 
-  const helperClient = HelpersClient;
+  const helpers = Helpers;
   const helperService = {
-    call: await helperClient.call({
-      name: 'easing.stretchEasing',
-      input: { easing: Easing.InQuad, t: 50, from: 0, to: 100 },
+    call: await helpers.call('easing.stretchEasing', {
+      easing: Easing.InQuad,
+      t: 50,
+      from: 0,
+      to: 100,
     }),
-    commands: await helperClient.commands({
-      name: 'command.shiftCommands',
-      input: { commands, delta: 50 },
-    }),
-    keyframes: await helperClient.keyframes({
-      name: 'keyframe.scaleKeyframes',
-      input: { channel, factor: 2 },
-    }),
+    commands: await helpers.commands('command.shiftCommands', { commands, delta: 50 }),
+    keyframes: await helpers.keyframes('keyframe.scaleKeyframes', { channel, factor: 2 }),
   };
 
   console.log({ helperResults, helperService });

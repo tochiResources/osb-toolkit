@@ -4,7 +4,7 @@ using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 using Model = tochiRes.osbTK.Model;
-using SampleClient = global::tochiRes.osbTK.Client.Runtime.Sample;
+using SampleRuntime = global::tochiRes.osbTK.Client.Runtime.Sample;
 
 namespace tochiRes.osbTK.Client.Base.Runtime;
 
@@ -50,7 +50,7 @@ public abstract class Sample : IDisposable
     /// <summary>
     /// Releases the client's native bridge.
     /// </summary>
-    public void Dispose()
+    public virtual void Dispose()
     {
         if (IsDisposed)
         {
@@ -72,7 +72,7 @@ public abstract class Sample : IDisposable
     public int SampleIndex => sample;
 
     /// <summary>Creates the public sample client for a layer/sample handle pair.</summary>
-    protected abstract SampleClient CreateSampleClient(int layer, int sample);
+    protected abstract SampleRuntime CreateSampleClient(int layer, int sample);
 
     /// <summary>
     /// Create a sound sample on a target layer and return its handle.
@@ -80,7 +80,7 @@ public abstract class Sample : IDisposable
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>The created sample handle</returns>
-    public SampleClient Create(string Path, double Time) =>
+    public SampleRuntime Create(string Path, double Time) =>
         this.Create(new CreateSampleOptions { Path = Path, Time = Time });
 
     /// <summary>
@@ -90,7 +90,7 @@ public abstract class Sample : IDisposable
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
     /// <returns>The created sample handle</returns>
-    public SampleClient Create(string Path, double Time, double? Volume) =>
+    public SampleRuntime Create(string Path, double Time, double? Volume) =>
         this.Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
     /// <summary>
@@ -101,7 +101,7 @@ public abstract class Sample : IDisposable
     /// <param name="Volume">The sample volume (`0..=100`).</param>
     /// <param name="Layer">The target layer name.</param>
     /// <returns>The created sample handle</returns>
-    public SampleClient Create(string Path, double Time, double? Volume, string Layer) =>
+    public SampleRuntime Create(string Path, double Time, double? Volume, string Layer) =>
         this.Create(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
     /// <summary>
@@ -109,7 +109,7 @@ public abstract class Sample : IDisposable
     /// </summary>
     /// <param name="options">Create a sound sample on a layer.</param>
     /// <returns>The created sample handle</returns>
-    public SampleClient Create(CreateSampleOptions options)
+    public SampleRuntime Create(CreateSampleOptions options)
     {
         var handle = api.Create(new Model.CreateSampleRequest(options.Layer, null, options.Path, options.Time, options.Volume));
         return CreateSampleClient(handle.Layer, handle.Sample);

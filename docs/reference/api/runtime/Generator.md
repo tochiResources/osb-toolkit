@@ -6,6 +6,50 @@ Its overloads take positional values from the
 smallest required arity upward, then the `<X>Options` form; results are
 unwrapped into ordinary values.
 
+## Construction
+
+```ts
+new Generator()
+new Generator(width: number, height?: number)
+new Generator(options: GeneratorOptions)
+```
+
+**Options - `GeneratorOptions`**
+
+Extends `GeneratorContextOptions` with the client configuration fallback used to execute generated API requests.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `baseName` | `string | null` | no | The script base identifier. |
+| `height` | `number | null` | no | The storyboard height in pixels (default `480`). |
+| `mapsetPath` | `string | null` | no | The mapset root directory. |
+| `multithreaded` | `boolean | null` | no | Whether the effect is marked multithreaded. |
+| `name` | `string | null` | no | The script name. |
+| `projectPath` | `string | null` | no | The project root directory. |
+| `randomSeed` | `number | null` | no | Optionally reseed the deterministic RNG. |
+| `storyboardFolder` | `string | null` | no | The storyboard folder name. |
+| `width` | `number | null` | no | The storyboard width in pixels (default `640`). |
+| `configuration` | `Configuration \| null` | no | The client configuration used to execute generated API requests. |
+
+**Options - `StoryboardOptions`**
+
+Extends `GeneratorContextOptions` with the scoped-runtime disposal flag used by `createStoryboard` / `client.create`.
+
+| Property | Type | Required | Description |
+| --- | --- | --- | --- |
+| `baseName` | `string | null` | no | The script base identifier. |
+| `height` | `number | null` | no | The storyboard height in pixels (default `480`). |
+| `mapsetPath` | `string | null` | no | The mapset root directory. |
+| `multithreaded` | `boolean | null` | no | Whether the effect is marked multithreaded. |
+| `name` | `string | null` | no | The script name. |
+| `projectPath` | `string | null` | no | The project root directory. |
+| `randomSeed` | `number | null` | no | Optionally reseed the deterministic RNG. |
+| `storyboardFolder` | `string | null` | no | The storyboard folder name. |
+| `width` | `number | null` | no | The storyboard width in pixels (default `640`). |
+| `dispose` | `boolean` | no | Whether to dispose the runtime after the callback completes (default `true`). |
+
+`EffectGenerator` is the abstract subclass of the generated `Generator` base that effect scripts extend; override `generate()` and call `super.generate()` to build the storyboard model.
+
 ## Methods
 
 ### `activeContext`
@@ -198,12 +242,14 @@ Update the generator context paths, name, storyboard folder and RNG seed.
 ```ts
 configureContext(): GeneratorContextInfo
 configureContext(baseName: string | null): GeneratorContextInfo
-configureContext(baseName: string | null, mapsetPath: string | null): GeneratorContextInfo
-configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null): GeneratorContextInfo
-configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null): GeneratorContextInfo
-configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null): GeneratorContextInfo
-configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null): GeneratorContextInfo
-configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null): GeneratorContextInfo
+configureContext(baseName: string | null, height: number | null): GeneratorContextInfo
+configureContext(baseName: string | null, height: number | null, mapsetPath: string | null): GeneratorContextInfo
+configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null): GeneratorContextInfo
+configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null): GeneratorContextInfo
+configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null): GeneratorContextInfo
+configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null): GeneratorContextInfo
+configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null): GeneratorContextInfo
+configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null, width: number | null): GeneratorContextInfo
 configureContext(options: GeneratorContextOptions): GeneratorContextInfo
 ```
 
@@ -214,12 +260,14 @@ Configure generator context paths and metadata.
 | Property | Type | Required | Description |
 | --- | --- | --- | --- |
 | `baseName` | `string | null` | no | The script base identifier. |
+| `height` | `number | null` | no | The storyboard height in pixels (default `480`). |
 | `mapsetPath` | `string | null` | no | The mapset root directory. |
 | `multithreaded` | `boolean | null` | no | Whether the effect is marked multithreaded. |
 | `name` | `string | null` | no | The script name. |
 | `projectPath` | `string | null` | no | The project root directory. |
 | `randomSeed` | `number | null` | no | Optionally reseed the deterministic RNG. |
 | `storyboardFolder` | `string | null` | no | The storyboard folder name. |
+| `width` | `number | null` | no | The storyboard width in pixels (default `640`). |
 
 ### `contextInfo`
 

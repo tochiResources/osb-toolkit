@@ -1,4 +1,3 @@
-import type { Configuration } from '../../runtime';
 import {
     registerClientLifecycle,
     resolveRuntimeConfiguration,
@@ -10,6 +9,7 @@ import { Audio, AudioImpl } from './Audio';
 import { Group, GroupImpl } from './Group';
 import { Layer, LayerImpl } from './Layer';
 import { Sprite, SpriteImpl } from './Sprite';
+import type { GeneratorOptions } from '../options';
 
 /**
  * The osbClient `Generator` client.
@@ -21,14 +21,17 @@ export class Generator extends GeneratorBase implements Disposable {
     constructor();
     /** Creates a new `Generator` client with the given storyboard resolution. Remember to dispose it after use when initialized explicitly. */
     constructor(width: number, height?: number);
-    /** Creates a new `Generator` client using the given configuration. Remember to dispose it after use when initialized explicitly. */
-    constructor(configuration: Configuration);
+    /** Creates a new `Generator` client using the given options. Remember to dispose it after use when initialized explicitly. */
+    constructor(options: GeneratorOptions);
     /** Creates a new `Generator` client. Remember to dispose it after use when initialized explicitly. */
-    constructor(...args: [] | [width: number, height?: number] | [configuration: Configuration]) {
-        const configuration = args.length > 0 && typeof args[0] !== 'number' ? args[0] : undefined;
-        const width = typeof args[0] === 'number' ? args[0] : 640;
-        const height = typeof args[0] === 'number' ? (args[1] ?? 480) : 480;
-        const resolved = resolveRuntimeConfiguration(configuration, width, height);
+    constructor(optionsOrWidth?: GeneratorOptions | number, height = 480) {
+        const options: GeneratorOptions =
+            typeof optionsOrWidth === 'number'
+                ? { width: optionsOrWidth, height }
+                : (optionsOrWidth ?? {});
+        const width = options.width ?? 640;
+        const heightValue = options.height ?? 480;
+        const resolved = resolveRuntimeConfiguration(options.configuration ?? undefined, width, heightValue);
         super(resolved.configuration, new GeneratorAPI(resolved.configuration));
         registerClientLifecycle(this, resolved.dispose);
     }

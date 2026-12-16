@@ -311,6 +311,11 @@ impl Context {
         self.storyboard_folder = folder.into();
     }
 
+    /// Sets the storyboard resolution in pixels.
+    pub fn set_resolution(&mut self, width: f32, height: f32) {
+        self.resolution = Vec2::new(width as f64, height as f64);
+    }
+
     /// Sets the script display name and base identifier.
     pub fn set_script_info(&mut self, name: impl Into<String>, base_name: impl Into<String>) {
         self.script_name = name.into();

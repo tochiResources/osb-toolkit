@@ -13,7 +13,7 @@ import {
 describe('@tochii/osb-sdk-js (storyboard)', () => {
   it('exports a rich authored storyboard through optimizeStoryboard and round-trips', async () => {
     class Rich extends EffectGenerator {
-      async generate(): Promise<void> {
+      async generate() {
         const background = await this.getLayer('Background');
         const bg = await background.createSprite('sb/bg.png', OsbOrigin.Centre, {
           x: 320,
@@ -98,6 +98,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
         });
         await groupSprite.anchor(Easing.OutQuad, 0, 1000, { x: 0, y: 0 }, { x: 20, y: 10 });
         await groupSprite.fade(Easing.None, 0, 1000, 0, 1);
+        return super.generate();
       }
     }
     const effect = new Rich();
@@ -274,8 +275,10 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
 
   it('runs a generator-backed effect', async () => {
     class Pulse extends EffectGenerator {
-      async generate(): Promise<void> {
-        await this.createSprite('Foreground', 'sb/dot.png', OsbOrigin.Centre);
+      async generate() {
+        const layer = await this.getLayer('Foreground');
+        await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
+        return super.generate();
       }
     }
     const effect = new Pulse();
@@ -289,10 +292,11 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
 
   it('reads back the built storyboard', async () => {
     class Effect extends EffectGenerator {
-      async generate(): Promise<void> {
+      async generate() {
         const layer = await this.getLayer('Foreground');
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
         await sprite.command('fade', 0, 1000, Easing.None, 0, 1);
+        return super.generate();
       }
     }
     const effect = new Effect();
@@ -309,7 +313,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
 
   it('authors a sprite through the layer/sprite facade', async () => {
     class Effect extends EffectGenerator {
-      async generate(): Promise<void> {
+      async generate() {
         const layer = await this.getLayer('Foreground');
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
         await sprite.command('move', 0, 1000, Easing.None, { x: 0, y: 0 }, { x: 100, y: 0 });
@@ -319,6 +323,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
         await sprite.endGroup();
         expect((await sprite.stateAt(500)).position.x).toBeCloseTo(50, 4);
         expect(await this.spriteCount()).toBe(1);
+        return super.generate();
       }
     }
     const effect = new Effect();
@@ -331,13 +336,14 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
 
   it('animates and samples a sprite anchor', async () => {
     class Effect extends EffectGenerator {
-      async generate(): Promise<void> {
+      async generate() {
         const layer = await this.getLayer('Foreground');
         const sprite = await layer.createSprite('sb/dot.png', OsbOrigin.Centre);
         await sprite.command('anchor', 0, 1000, Easing.None, { x: 0, y: 0 }, { x: 100, y: 50 });
         const mid = (await sprite.stateAt(500)).anchor;
         expect(mid.x).toBeCloseTo(50, 4);
         expect(mid.y).toBeCloseTo(25, 4);
+        return super.generate();
       }
     }
     const effect = new Effect();
@@ -350,7 +356,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
 
   it('nests groups through the object facade', async () => {
     class Effect extends EffectGenerator {
-      async generate(): Promise<void> {
+      async generate() {
         const group = await this.getLayer('Group');
         await group.createSprite('sb/group.png', OsbOrigin.Centre);
         const child = await group.createGroup();
@@ -364,6 +370,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
         expect(await this.spriteCount()).toBe(2);
         await child.discard();
         expect(await this.spriteCount()).toBe(1);
+        return super.generate();
       }
     }
     const effect = new Effect();

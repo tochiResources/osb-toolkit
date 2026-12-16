@@ -74,7 +74,7 @@ class SdkTestsScenes(unittest.TestCase):
         captured = []
 
         class Effect(EffectGenerator):
-            def generate(self) -> None:
+            def generate(self):
                 foreground = self.get_layer("Foreground")
                 group = foreground.create_group()
                 group.rotate("None", 0, 1000, 0.0, math.pi / 2)
@@ -85,6 +85,7 @@ class SdkTestsScenes(unittest.TestCase):
                 )
                 captured.append(child.state_at(500))
                 captured.append(group.state_at(500).rotation)
+                return self.storyboard()
 
         effect = Effect()
         try:

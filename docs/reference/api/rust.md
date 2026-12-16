@@ -8,14 +8,19 @@ struct per request and one client per tag.
   constructor and no `Disposable` implementation, and resolve the generated API
   against the shared stateless native bridge.
 - Only the runtime-bound superset `Generator` can be initialized explicitly
-  (with `Generator::new(width, height)` or `Generator::default()`). Remember to
-  dispose or drop it after use to release its runtime. Its factory methods return
-  the concrete `Layer`, `Group`, `Sprite`, `Animation` and `Sample` clients, and
-  its `create_audio()` factory returns an `Audio` client sharing the same runtime.
-  Other runtime clients cannot be constructed explicitly.
+  (with `Generator::new(options: impl Into<GeneratorOptions>)` — accepting
+  `GeneratorOptions`, a width, a `(width, height)` tuple or the default — or
+  `Generator::default()`). `GeneratorOptions` contains the shared
+  `GeneratorContextOptions` (including `width`/`height`) plus an optional
+  configuration value. Remember to dispose or drop it after use to release its
+  runtime. Its factory methods return the concrete `Layer`, `Group`, `Sprite`,
+  `Animation` and `Sample` clients, and its `create_audio()` factory returns an
+  `Audio` client sharing the same runtime. Other runtime clients cannot be
+  constructed explicitly.
 - `osb_client::create_storyboard` / `create_storyboard_with` run a callback with
   a live `Generator` and drop it afterwards unless `dispose: false` is set on
-  `StoryboardOptions`, including on errors and panics.
+  `StoryboardOptions` (which composes `context: GeneratorContextOptions` with
+  `dispose`), including on errors and panics.
 
 ```rust
 use osb_sdk::osb_client::*;

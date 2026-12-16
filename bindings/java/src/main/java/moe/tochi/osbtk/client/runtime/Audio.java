@@ -16,7 +16,13 @@ public abstract class Audio extends moe.tochi.osbtk.client.base.runtime.Audio im
         initializeClient(lease);
     }
 
-    static Audio createClient(ApiClient apiClient) {
+    /**
+     * Creates a Audio client on a live runtime session.
+     *
+     * @param apiClient the API client
+     * @return the Audio client
+     */
+    public static Audio createClient(ApiClient apiClient) {
         return new AudioImpl(ClientSessions.runtime(apiClient, 640.0, 480.0));
     }
 

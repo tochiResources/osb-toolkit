@@ -5,11 +5,15 @@ import java.util.List;
 /**
  * Configure generator context paths and metadata.
  */
-public final class GeneratorContextOptions {
+public class GeneratorContextOptions {
     /**
      * The script base identifier.
      */
     public final String baseName;
+    /**
+     * The storyboard height in pixels (default `480`).
+     */
+    public final Double height;
     /**
      * The mapset root directory.
      */
@@ -34,15 +38,26 @@ public final class GeneratorContextOptions {
      * The storyboard folder name.
      */
     public final String storyboardFolder;
+    /**
+     * The storyboard width in pixels (default `640`).
+     */
+    public final Double width;
 
-    private GeneratorContextOptions(Builder builder) {
+    /**
+     * Creates options from a builder.
+     *
+     * @param builder the options builder
+     */
+    protected GeneratorContextOptions(Builder builder) {
         this.baseName = builder.baseName;
+        this.height = builder.height;
         this.mapsetPath = builder.mapsetPath;
         this.multithreaded = builder.multithreaded;
         this.name = builder.name;
         this.projectPath = builder.projectPath;
         this.randomSeed = builder.randomSeed;
         this.storyboardFolder = builder.storyboardFolder;
+        this.width = builder.width;
     }
 
     /**
@@ -57,20 +72,30 @@ public final class GeneratorContextOptions {
     /**
      * Builder for {@link GeneratorContextOptions}.
      */
-    public static final class Builder {
+    public static class Builder {
         private String baseName;
+        private Double height;
         private String mapsetPath;
         private Boolean multithreaded;
         private String name;
         private String projectPath;
         private Long randomSeed;
         private String storyboardFolder;
+        private Double width;
 
         /**
          * The script base identifier.
          */
         public Builder baseName(String value) {
             this.baseName = value;
+            return this;
+        }
+
+        /**
+         * The storyboard height in pixels (default `480`).
+         */
+        public Builder height(Double value) {
+            this.height = value;
             return this;
         }
 
@@ -119,6 +144,14 @@ public final class GeneratorContextOptions {
          */
         public Builder storyboardFolder(String value) {
             this.storyboardFolder = value;
+            return this;
+        }
+
+        /**
+         * The storyboard width in pixels (default `640`).
+         */
+        public Builder width(Double value) {
+            this.width = value;
             return this;
         }
 

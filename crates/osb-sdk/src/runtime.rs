@@ -52,12 +52,10 @@ macro_rules! impl_layer_index_lookup {
 impl_layer_index_lookup!(usize, isize, u8, u16, u32, u64, i8, i16, i32, i64);
 
 /// Global options for the runtime initialized by [`create_storyboard`].
-#[derive(Clone, Copy, Debug)]
+#[derive(Clone, Debug)]
 pub struct StoryboardOptions {
-    /// The storyboard width in pixels (default `640`).
-    pub width: f64,
-    /// The storyboard height in pixels (default `480`).
-    pub height: f64,
+    /// The shared generator context options (including width and height).
+    pub context: crate::osb_client::GeneratorContextOptions,
     /// Whether to dispose the runtime after the callback completes (default
     /// `true`). Set to `false` to keep the runtime alive for the caller.
     pub dispose: bool,
@@ -66,10 +64,23 @@ pub struct StoryboardOptions {
 impl Default for StoryboardOptions {
     fn default() -> Self {
         StoryboardOptions {
-            width: 640.0,
-            height: 480.0,
+            context: crate::osb_client::GeneratorContextOptions::default(),
             dispose: true,
         }
+    }
+}
+
+impl std::ops::Deref for StoryboardOptions {
+    type Target = crate::osb_client::GeneratorContextOptions;
+
+    fn deref(&self) -> &Self::Target {
+        &self.context
+    }
+}
+
+impl std::ops::DerefMut for StoryboardOptions {
+    fn deref_mut(&mut self) -> &mut Self::Target {
+        &mut self.context
     }
 }
 
@@ -115,8 +126,10 @@ where
     E: From<Error>,
     F: FnOnce(&mut Runtime) -> Result<T, E>,
 {
+    let width = options.context.width.unwrap_or(640.0);
+    let height = options.context.height.unwrap_or(480.0);
     let mut guard = StoryboardRuntimeGuard {
-        runtime: Some(Runtime::new(options.width as f32, options.height as f32)),
+        runtime: Some(Runtime::new(width as f32, height as f32)),
         dispose: options.dispose,
     };
     callback(guard.runtime.as_mut().expect("storyboard runtime"))

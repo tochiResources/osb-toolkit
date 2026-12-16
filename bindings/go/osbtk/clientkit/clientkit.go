@@ -13,6 +13,7 @@ import (
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	core "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/core"
 	libraries "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/libraries"
+	osbClientOptions "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 )
 
@@ -48,8 +49,6 @@ type Client struct {
 	Camera3d *osbClientRuntime.Camera3d
 	// ControlPoint is the ControlPoint OsbClient.
 	ControlPoint *osbClientRuntime.ControlPoint
-	// Generator is the Generator OsbClient.
-	Generator *osbClientRuntime.Generator
 	// Helpers is the Helpers OsbClient.
 	Helpers *osbClientRuntime.Helpers
 	// Line2d is the Line2d OsbClient.
@@ -108,7 +107,6 @@ type Client struct {
 // New builds the stateless client over the native bridge.
 func New() (*Client, error) {
 	session := osbtk.NewStatelessSession(nil)
-	generator := osbClientRuntime.NewGeneratorWithSession(session, false)
 	return &Client{
 		API:             session.API,
 		Core:            new(core.Core),
@@ -124,7 +122,6 @@ func New() (*Client, error) {
 		Camera2d:        new(osbClientRuntime.Camera2d),
 		Camera3d:        new(osbClientRuntime.Camera3d),
 		ControlPoint:    new(osbClientRuntime.ControlPoint),
-		Generator:       generator,
 		Helpers:         new(osbClientRuntime.Helpers),
 		Line2d:          new(osbClientRuntime.Line2d),
 		Line3d:          new(osbClientRuntime.Line3d),
@@ -160,12 +157,12 @@ type Disposable = osbtk.Disposable
 
 // StoryboardOptions holds the global options for the runtime initialized by
 // CreateStoryboard. Zero values use the defaults (640x480, Dispose true).
-type StoryboardOptions = osbtk.StoryboardOptions
+type StoryboardOptions = osbClientOptions.StoryboardOptions
 
 // CreateStoryboard creates a runtime, runs callback with it and closes the
 // runtime afterwards, including when callback returns an error or panics.
 func CreateStoryboard(callback func(*osbClientRuntime.Generator) error) error {
-	return CreateStoryboardWithOptions(osbtk.DefaultStoryboardOptions(), callback)
+	return CreateStoryboardWithOptions(osbClientOptions.DefaultStoryboardOptions(), callback)
 }
 
 // CreateStoryboardWithOptions creates a runtime with options, runs callback
@@ -175,15 +172,9 @@ func CreateStoryboardWithOptions(options StoryboardOptions, callback func(*osbCl
 	if callback == nil {
 		return errors.New("osbtk: createStoryboard requires a callback")
 	}
-	width := options.Width
-	if width == 0 {
-		width = 640
-	}
-	height := options.Height
-	if height == 0 {
-		height = 480
-	}
-	instance, err := osbClientRuntime.NewGenerator(nil, width, height)
+	instance, err := osbClientRuntime.NewGenerator(osbClientOptions.GeneratorOptions{
+		GeneratorContextOptions: options.GeneratorContextOptions,
+	})
 	if err != nil {
 		return err
 	}

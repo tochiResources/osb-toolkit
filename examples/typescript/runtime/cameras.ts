@@ -3,10 +3,10 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/runtime/cameras.ts
 
-import { Camera2dClient, Camera3dClient } from '@tochii/osb-sdk-js';
+import { Camera2d, Camera3d } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
-  const camera2d = Camera2dClient;
+  const camera2d = Camera2d;
   const camera2dValue = await camera2d.create();
   const camera2dState = await camera2d.stateAt({
     camera: {
@@ -18,7 +18,7 @@ async function main(): Promise<void> {
     time: 0,
   });
 
-  const camera3d = Camera3dClient;
+  const camera3d = Camera3d;
   const camera3dValue = await camera3d.create();
   const camera3dState = await camera3d.stateAt({ camera: camera3dValue, time: 0 });
   const screen = await camera3d.toScreenSpace({

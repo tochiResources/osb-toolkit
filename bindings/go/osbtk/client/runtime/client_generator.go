@@ -1,7 +1,10 @@
 package runtime
 
 import (
+	"fmt"
+
 	osbtk "github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
+	osbClientOptions "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
 )
 
 // Generator is the runtime OsbClient client. Remember to close it after use when initialized explicitly.
@@ -14,15 +17,41 @@ func newGeneratorFromSession(session *osbtk.ClientSession, owns bool) *Generator
 }
 
 // NewGenerator creates a Generator client bound to a live native runtime. Remember to close it after use when initialized explicitly.
-func NewGenerator(configuration *osbtk.Configuration, size ...float64) (*Generator, error) {
-	width, height := 640.0, 480.0
-	if len(size) > 0 {
-		width = size[0]
+//
+// It accepts a GeneratorOptions value (or pointer) or a numeric width with an
+// optional height (default 480).
+func NewGenerator(optionsOrWidth any, height ...float64) (*Generator, error) {
+	var options osbClientOptions.GeneratorOptions
+	switch value := optionsOrWidth.(type) {
+	case osbClientOptions.GeneratorOptions:
+		options = value
+	case *osbClientOptions.GeneratorOptions:
+		if value != nil {
+			options = *value
+		}
+	case float64:
+		options.Width = &value
+		if len(height) > 0 {
+			options.Height = &height[0]
+		}
+	case int:
+		width := float64(value)
+		options.Width = &width
+		if len(height) > 0 {
+			options.Height = &height[0]
+		}
+	case nil:
+	default:
+		return nil, fmt.Errorf("osbtk: unsupported Generator options %T", optionsOrWidth)
 	}
-	if len(size) > 1 {
-		height = size[1]
+	width, heightValue := 640.0, 480.0
+	if options.Width != nil {
+		width = *options.Width
 	}
-	session, err := osbtk.NewRuntimeSession(configuration, width, height)
+	if options.Height != nil {
+		heightValue = *options.Height
+	}
+	session, err := osbtk.NewRuntimeSession(options.Configuration, width, heightValue)
 	if err != nil {
 		return nil, err
 	}

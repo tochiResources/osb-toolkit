@@ -19,8 +19,4 @@ public static partial class osb
 
     /// <summary>The native runtime version string.</summary>
     public static string Version => NativeFacade.Version();
-
-    /// <summary>The generated OsbClient Generator client.</summary>
-    public static Client.Runtime.Generator GeneratorClient { get; } =
-        new(DefaultConfiguration);
 }

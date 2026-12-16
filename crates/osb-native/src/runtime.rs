@@ -833,19 +833,19 @@ fn load_mapset(runtime: &mut OsbTKRuntime, value: &Value) -> String {
     let Some(path) = value.get("path").and_then(Value::as_str) else {
         return error_json("Generator.loadMapset requires `path`");
     };
-    let entries = match std::fs::read_dir(path) {
+    let entries = match osb_core::io::read_dir(path) {
         Ok(entries) => entries,
         Err(error) => return error_json(&format!("cannot read mapset directory: {error}")),
     };
     let mut files = Vec::new();
-    for entry in entries.flatten() {
-        let file_path = entry.path();
-        let is_osu = file_path
+    for entry in entries {
+        let is_osu = entry
+            .path
             .extension()
             .and_then(|extension| extension.to_str())
             .is_some_and(|extension| extension.eq_ignore_ascii_case("osu"));
-        if is_osu && file_path.is_file() {
-            files.push(file_path);
+        if is_osu && entry.is_file {
+            files.push(entry.path);
         }
     }
     files.sort();
@@ -1981,6 +1981,11 @@ fn generator_configure_context(runtime: &mut OsbTKRuntime, value: &Value) -> Str
     }
     if let Some(seed) = request.random_seed {
         runtime.context.seed(seed as u64);
+    }
+    if request.width.is_some() || request.height.is_some() {
+        let width = request.width.unwrap_or(runtime.context.resolution.x) as f32;
+        let height = request.height.unwrap_or(runtime.context.resolution.y) as f32;
+        runtime.context.set_resolution(width, height);
     }
     to_json(&context_info(runtime))
 }

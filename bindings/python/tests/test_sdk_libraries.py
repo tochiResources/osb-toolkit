@@ -71,20 +71,24 @@ OSU = (
 
 class SdkTestsLibraries(unittest.TestCase):
     def test_bakes_a_typed_3d_scene_with_a_2d_subtree(self) -> None:
-        leaf = client.generator.create_sprite(
-            GeneratorSpriteCreateOptions(
-                dimension=SceneKind.SCENE2D,
-                texturePath="sb/2d.png",
-                origin=OsbOrigin.CENTRE,
-            )
-        ).node2d
+        leaf = create_storyboard(
+            lambda generator: generator.create_sprite(
+                GeneratorSpriteCreateOptions(
+                    dimension=SceneKind.SCENE2D,
+                    texturePath="sb/2d.png",
+                    origin=OsbOrigin.CENTRE,
+                )
+            ).node2d
+        )
         subtree = client.scene2d.add_child(leaf, Scene2d(root=client.scene2d.create_node(None, "root")))
-        node = client.generator.create_sprite(
-            GeneratorSpriteCreateOptions(
-                dimension=SceneKind.SCENE3D,
-                texturePath="sb/3d.png",
-            )
-        ).node3d
+        node = create_storyboard(
+            lambda generator: generator.create_sprite(
+                GeneratorSpriteCreateOptions(
+                    dimension=SceneKind.SCENE3D,
+                    texturePath="sb/3d.png",
+                )
+            ).node3d
+        )
         node.scene2d = subtree
         scene = client.scene3d.add_child(node, Scene3d(nodes=[]))
         self.assertIsNotNone(client.scene3d.time_range(scene))
@@ -165,8 +169,9 @@ class SdkTestsLibraries(unittest.TestCase):
 
     def test_runs_a_generator_backed_effect(self) -> None:
         class Pulse(EffectGenerator):
-            def generate(self) -> None:
-                self.create_sprite("Foreground", "sb/dot.png", "Centre")
+            def generate(self):
+                self.get_layer("Foreground").create_sprite("sb/dot.png", "Centre")
+                return self.storyboard()
 
         effect = Pulse()
         try:
@@ -179,7 +184,7 @@ class SdkTestsLibraries(unittest.TestCase):
         captured = []
 
         class Effect(EffectGenerator):
-            def generate(self) -> None:
+            def generate(self):
                 layer = self.get_layer("Foreground")
                 sprite = layer.create_sprite("sb/dot.png", "Centre")
                 sprite.move("None", 0, 1000, {"x": 0.0, "y": 0.0}, {"x": 100.0, "y": 0.0})
@@ -188,6 +193,7 @@ class SdkTestsLibraries(unittest.TestCase):
                 sprite.fade(150, 1.0)
                 sprite.end_group()
                 captured.append((sprite.state_at(500).position.x, self.sprite_count()))
+                return self.storyboard()
 
         effect = Effect()
         try:
@@ -201,11 +207,12 @@ class SdkTestsLibraries(unittest.TestCase):
         captured = []
 
         class Effect(EffectGenerator):
-            def generate(self) -> None:
+            def generate(self):
                 layer = self.get_layer("Foreground")
                 sprite = layer.create_sprite("sb/dot.png", "Centre")
                 sprite.anchor("None", 0, 1000, {"x": 0.0, "y": 0.0}, {"x": 100.0, "y": 50.0})
                 captured.append(sprite.state_at(500).anchor)
+                return self.storyboard()
 
         effect = Effect()
         try:
@@ -219,7 +226,7 @@ class SdkTestsLibraries(unittest.TestCase):
         captured = []
 
         class Effect(EffectGenerator):
-            def generate(self) -> None:
+            def generate(self):
                 layer = self.get_layer("Foreground")
                 sprite = layer.create_sprite("sb/dot.png", "Centre")
                 sprite.fade(0, 1000, 0.0, 1.0)
@@ -233,6 +240,7 @@ class SdkTestsLibraries(unittest.TestCase):
                         foreground.sprites[0].commands[0].kind,
                     )
                 )
+                return self.storyboard()
 
         effect = Effect()
         try:
@@ -246,7 +254,7 @@ class SdkTestsLibraries(unittest.TestCase):
         captured = []
 
         class Effect(EffectGenerator):
-            def generate(self) -> None:
+            def generate(self):
                 group = self.get_layer("Group")
                 group.create_sprite("sb/group.png", "Centre")
                 child = group.create_group()
@@ -258,6 +266,7 @@ class SdkTestsLibraries(unittest.TestCase):
                 captured.append((indexes.highest, indexes.lowest, self.sprite_count()))
                 child.discard()
                 captured.append(self.sprite_count())
+                return self.storyboard()
 
         effect = Effect()
         try:

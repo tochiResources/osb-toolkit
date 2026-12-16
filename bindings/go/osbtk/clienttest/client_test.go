@@ -11,7 +11,7 @@ import (
 
 func TestHandleBoundOsbClient(t *testing.T) {
 	ctx := context.Background()
-	sb, err := osbClientRuntime.NewGenerator(nil, 640, 480)
+	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
 	if err != nil {
 		t.Fatal(err)
 	}

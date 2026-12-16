@@ -11,6 +11,7 @@ from .audio import Audio, AudioImpl
 from .group import Group, GroupImpl
 from .layer import Layer, LayerImpl
 from .sprite import Sprite, SpriteImpl
+from ..options import GeneratorOptions
 
 
 class Generator(GeneratorBase):
@@ -27,23 +28,23 @@ class Generator(GeneratorBase):
         ...
 
     @overload
-    def __init__(self, api_client: ApiClient) -> None:
-        """Creates a new `Generator` client using the given API client. Remember to close or dispose it after use when initialized explicitly."""
+    def __init__(self, options: GeneratorOptions) -> None:
+        """Creates a new `Generator` client using the given options. Remember to close or dispose it after use when initialized explicitly."""
         ...
 
-    def __init__(self, client_or_width: Any = None, height: float = 480.0, *, api_client: Optional[ApiClient] = None) -> None:
+    def __init__(self, options_or_width: Any = None, height: float = 480.0) -> None:
         """Creates a new `Generator` client. Remember to close or dispose it after use when initialized explicitly."""
-        if isinstance(client_or_width, (int, float)) and not isinstance(client_or_width, bool):
-            width = float(client_or_width)
-            height = float(height)
-        elif client_or_width is not None:
-            api_client = client_or_width
-            width = 640.0
-            height = 480.0
+        if isinstance(options_or_width, (int, float)) and not isinstance(options_or_width, bool):
+            options = GeneratorOptions(width=float(options_or_width), height=float(height))
+        elif options_or_width is None:
+            options = GeneratorOptions()
+        elif isinstance(options_or_width, GeneratorOptions):
+            options = options_or_width
         else:
-            width = 640.0
-            height = float(height)
-        lease = ClientSessions.runtime(api_client, width, height)
+            raise TypeError("Generator options must be a GeneratorOptions instance or a width number")
+        width = options.width if options.width is not None else 640.0
+        height = options.height if options.height is not None else 480.0
+        lease = ClientSessions.runtime(options.configuration, width, height)
         super().__init__(GeneratorAPI(lease.api_client))
         self._configuration = lease.api_client
         self._client_lease = lease

@@ -210,8 +210,12 @@ class SdkTestsRuntime(unittest.TestCase):
             sb.close()
 
     def test_surfaces_native_errors(self) -> None:
-        with self.assertRaises(ApiException):
-            client.generator.create_audio().fft("does-not-exist.wav")
+        sb = Generator()
+        try:
+            with self.assertRaises(ApiException):
+                sb.create_audio().fft("does-not-exist.wav")
+        finally:
+            sb.close()
 
     def test_osb_client_helpers_accept_structured_input(self) -> None:
         from osbtk.api.helpers_api import HelpersAPI
@@ -238,13 +242,15 @@ class SdkTestsRuntime(unittest.TestCase):
 
     def test_bakes_a_typed_2d_scene(self) -> None:
         root = client.scene2d.create_node(None, "root")
-        sprite = client.generator.create_sprite(
-            GeneratorSpriteCreateOptions(
-                dimension=SceneKind.SCENE2D,
-                texturePath="sb/dot.png",
-                origin=OsbOrigin.CENTRE,
-            )
-        ).node2d
+        sprite = create_storyboard(
+            lambda generator: generator.create_sprite(
+                GeneratorSpriteCreateOptions(
+                    dimension=SceneKind.SCENE2D,
+                    texturePath="sb/dot.png",
+                    origin=OsbOrigin.CENTRE,
+                )
+            ).node2d
+        )
         line = client.line2d.create("sb/line.png", [100.0, 100.0], OsbOrigin.CENTRELEFT)
         self.assertIsNotNone(line.line)
         triangle = client.triangle2d.create("sb/tri.png", [100.0, 100.0], OsbOrigin.TOPLEFT)

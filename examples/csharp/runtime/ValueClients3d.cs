@@ -18,16 +18,17 @@ public static class ValueClients3d
 {
     public static void Main()
     {
-        Node3dModel sprite3d = GeneratorClient
-            .CreateSprite(
-                new GeneratorSpriteCreateOptions
-                {
-                    Dimension = SceneKind.Scene3d,
-                    TexturePath = "sb/3d.png",
-                    Origin3d = 4,
-                }
-            )
-            .Node3d!;
+        Node3dModel sprite3d = Storyboarding.CreateStoryboard(sb =>
+            sb.CreateSprite(
+                    new GeneratorSpriteCreateOptions
+                    {
+                        Dimension = SceneKind.Scene3d,
+                        TexturePath = "sb/3d.png",
+                        Origin3d = 4,
+                    }
+                )
+                .Node3d!
+        );
         Node3dModel triangle3d = Triangle3d.Create(
             new Triangle3dCreateOptions { TexturePath = "sb/tri3d.png" }
         );

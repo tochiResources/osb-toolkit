@@ -15,7 +15,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 from shared.helpers import STATELESS
 
 from osbtk.api.command_api import CommandAPI
-from osbtk.client import Command as CommandClient
+from osbtk.client import Command
 from osbtk.client.options import CommandAlignCommandsOptions, CommandApplyBezierOptions, CommandApplyEasingOptions, CommandDuplicateCommandsOptions, CommandFilterCommandsOptions, CommandFlattenCommandsOptions, CommandMapCommandsOptions, CommandMergeCommandsOptions, CommandQuantizeCommandsOptions, CommandRandomizeCommandsOptions, CommandRemoveCommandsOptions, CommandReverseCommandsOptions, CommandScaleCommandsOptions, CommandSelectCommandsOptions, CommandSetEasingOptions, CommandShiftCommandsOptions, CommandSplitCommandsOptions, HelperOptions
 from osbtk.models import (
     CommandValue,
@@ -48,7 +48,7 @@ def fade_command(
 
 
 def main() -> None:
-    command_client = CommandClient
+    command_client = Command
     commands = [
         fade_command(0, 100, 0, 1),
         fade_command(200, 300, 1, 0),

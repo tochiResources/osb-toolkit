@@ -163,7 +163,10 @@ public partial class SdkTests
     public void SurfacesNativeErrorsAsSdkExceptions()
     {
         osbTKException error = Assert.Throws<osbTKException>(() =>
-            Entry.GeneratorClient.CreateAudio().Fft("does-not-exist.wav")
+            Entry.Storyboarding.CreateStoryboard(sb =>
+            {
+                sb.CreateAudio().Fft("does-not-exist.wav");
+            })
         );
         Assert.IsAssignableFrom<TochiResException>(error);
         Assert.Equal(ErrorCodes.NativeCallFailed, error.Code);
@@ -230,16 +233,17 @@ public partial class SdkTests
     public void BakesATyped2dScene()
     {
         Node2d root = tochiRes.osbTK.Client.Runtime.Scene2d.CreateNode(new Scene2dCreateNodeOptions { Name = "root" });
-        Node2d sprite = Entry.GeneratorClient
-            .CreateSprite(
-                new GeneratorSpriteCreateOptions
-                {
-                    Dimension = SceneKind.Scene2d,
-                    Origin = OsbOrigin.Centre,
-                    TexturePath = "sb/dot.png",
-                }
-            )
-            .Node2d!;
+        Node2d sprite = Entry.Storyboarding.CreateStoryboard(sb =>
+            sb.CreateSprite(
+                    new GeneratorSpriteCreateOptions
+                    {
+                        Dimension = SceneKind.Scene2d,
+                        Origin = OsbOrigin.Centre,
+                        TexturePath = "sb/dot.png",
+                    }
+                )
+                .Node2d!
+        );
         Scene2d withSprite = tochiRes.osbTK.Client.Runtime.Scene2d.AddChild(sprite, new Scene2d(root: root));
         Node2d line = tochiRes.osbTK.Client.Runtime.Line2d.Create(
             new Line2dCreateOptions
@@ -313,16 +317,17 @@ public partial class SdkTests
     public void BakesATypedSceneAndEvaluatesCustomEasing()
     {
         Node3d node = tochiRes.osbTK.Client.Runtime.Scene3d.CreateNode();
-        Node3d sprite = Entry.GeneratorClient
-            .CreateSprite(
-                new GeneratorSpriteCreateOptions
-                {
-                    Dimension = SceneKind.Scene3d,
-                    TexturePath = "sb/dot.png",
-                    Origin3d = 4,
-                }
-            )
-            .Node3d!;
+        Node3d sprite = Entry.Storyboarding.CreateStoryboard(sb =>
+            sb.CreateSprite(
+                    new GeneratorSpriteCreateOptions
+                    {
+                        Dimension = SceneKind.Scene3d,
+                        TexturePath = "sb/dot.png",
+                        Origin3d = 4,
+                    }
+                )
+                .Node3d!
+        );
         Scene3d scene = new(
             nodes: [sprite],
             camera: new Camera3d(position: [new Keyframe3(time: 0, value: [0, 0, 5])]),

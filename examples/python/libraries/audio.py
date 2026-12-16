@@ -18,7 +18,7 @@ from shared.helpers import (
     write_wav,
 )
 
-from osbtk import client
+from osbtk import Generator, client
 from osbtk.client.options import FftFrequencyOptions, FftOptions
 
 
@@ -28,19 +28,20 @@ def main() -> None:
     write_wav(wav_path)
 
     try:
-        audio = client.generator.create_audio()
-        audio_fft = attempt(
-            "Audio.fft",
-            lambda: audio.fft(
-                FftOptions(path=str(wav_path), magnitudes=4)
-            ),
-        )
-        audio_frequency = attempt(
-            "Audio.getFftFrequency",
-            lambda: audio.get_fft_frequency(
-                FftFrequencyOptions(customFrequency=800)
-            ),
-        )
+        with Generator() as generator:
+            audio = generator.create_audio()
+            audio_fft = attempt(
+                "Audio.fft",
+                lambda: audio.fft(
+                    FftOptions(path=str(wav_path), magnitudes=4)
+                ),
+            )
+            audio_frequency = attempt(
+                "Audio.getFftFrequency",
+                lambda: audio.get_fft_frequency(
+                    FftFrequencyOptions(customFrequency=800)
+                ),
+            )
 
         print(
             {

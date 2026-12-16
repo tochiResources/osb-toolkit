@@ -136,7 +136,7 @@ class SdkTestsHelpers(unittest.TestCase):
 
     def test_exports_a_live_storyboard_model_and_round_trips(self) -> None:
         class Rich(EffectGenerator):
-            def generate(self) -> None:
+            def generate(self):
                 layer = self.get_layer("Foreground")
                 dot = layer.create_sprite("sb/dot.png", "Centre", {"x": 320.0, "y": 240.0})
                 dot.move("OutQuad", 0, 1000, {"x": 320.0, "y": 240.0}, {"x": 320.0, "y": 200.0})
@@ -153,11 +153,11 @@ class SdkTestsHelpers(unittest.TestCase):
                 lyrics = self.get_layer("Lyrics")
                 line = lyrics.create_sprite("sb/lyric.png", "Centre", {"x": 100.0, "y": 100.0})
                 line.fade("None", 0, 500, 0.0, 1.0)
+                return self.storyboard()
 
         effect = Rich()
         try:
-            effect.generate()
-            storyboard = effect.storyboard()
+            storyboard = effect.generate()
             result = client.optimize.optimize_storyboard(OptimizeOptions(), storyboard)
             self.assertIn('"sb/lyric.png"', result.osb)
             self.assertIn("L,400,2", result.osb)

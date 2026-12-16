@@ -12,18 +12,20 @@ import (
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
-	client, err := clientkit.New()
+
+	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
 	if err != nil {
 		panic(err)
 	}
+	defer sb.Close()
 
-	sprite, _, err := client.Generator.CreateSprite(ctx, options.GeneratorSpriteCreateOptions{
+	sprite, _, err := sb.CreateSprite(ctx, options.GeneratorSpriteCreateOptions{
 		Dimension:   osbtk.SCENEKIND_SCENE2D,
 		TexturePath: "sb/dot.png",
 		Origin:      shared.Ptr(osbtk.OSBORIGIN_CENTRE),
@@ -31,44 +33,44 @@ func main() {
 	if err != nil {
 		panic(err)
 	}
-	line, _, err := client.Generator.CreateLine(ctx, options.Line3dCreateOptions{
+	line, _, err := sb.CreateLine(ctx, options.Line3dCreateOptions{
 		TexturePath: "sb/line.png",
 	})
 	if err != nil {
 		panic(err)
 	}
-	triangle, _, err := client.Generator.CreateTriangle(ctx, options.Triangle3dCreateOptions{
+	triangle, _, err := sb.CreateTriangle(ctx, options.Triangle3dCreateOptions{
 		TexturePath: "sb/tri.png",
 	})
 	if err != nil {
 		panic(err)
 	}
-	mesh, _, err := client.Generator.CreateMesh(ctx, options.Mesh3dCreateOptions{
+	mesh, _, err := sb.CreateMesh(ctx, options.Mesh3dCreateOptions{
 		Name: shared.Ptr("mesh"),
 	})
 	if err != nil {
 		panic(err)
 	}
-	node, _, err := client.Generator.CreateNode(ctx, options.GeneratorNodeCreateOptions{
+	node, _, err := sb.CreateNode(ctx, options.GeneratorNodeCreateOptions{
 		Dimension: osbtk.SCENEKIND_SCENE3D,
 		Name:      shared.Ptr("root"),
 	})
 	if err != nil {
 		panic(err)
 	}
-	camera, _, err := client.Generator.CreateCamera(ctx, options.GeneratorCameraCreateOptions{
+	camera, _, err := sb.CreateCamera(ctx, options.GeneratorCameraCreateOptions{
 		Dimension: osbtk.SCENEKIND_SCENE3D,
 	})
 	if err != nil {
 		panic(err)
 	}
-	scene2d, _, err := client.Generator.CreateScene(ctx, options.SceneCreateOptions{
+	scene2d, _, err := sb.CreateScene(ctx, options.SceneCreateOptions{
 		Kind: osbtk.SCENEKIND_SCENE2D,
 	})
 	if err != nil {
 		panic(err)
 	}
-	world, _, err := client.Generator.CreateWorld(ctx, options.WorldCreateOptions{
+	world, _, err := sb.CreateWorld(ctx, options.WorldCreateOptions{
 		Kind: shared.Ptr(osbtk.SCENEKIND_SCENE3D),
 	})
 	if err != nil {
@@ -87,7 +89,7 @@ func main() {
 	root.Children = []osbtk.Node2d{child}
 	scene2dInput.Root = &root
 	scene.SetScene2d(scene2dInput)
-	generatedScene, _, err := client.Generator.GenerateScene(ctx, options.SceneGenerateOptions{
+	generatedScene, _, err := sb.GenerateScene(ctx, options.SceneGenerateOptions{
 		Scene: scene,
 	})
 	if err != nil {

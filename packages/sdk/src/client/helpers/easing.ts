@@ -1,66 +1,135 @@
 import type { Easing } from '../../lib';
-import type { Call } from './types';
+import { callHelper } from './call';
 
 /**
  * The easing-curve manipulation helpers: stretch, amplify, reverse,
  * mirror, ping-pong, repeat, compose, blend and sample easings/beziers.
  */
-export interface EasingHelpers {
-  /** Applies an easing to `t`, remapped onto `[from, to]` (stretch over a timeframe). */
-  stretch(easing: Easing, t: number, from: number, to: number): Promise<number>;
-  /** Amplifies an easing about linear by `amount` (`>1` stronger). */
-  amplify(easing: Easing, t: number, amount: number): Promise<number>;
-  /** Time-reverses an easing. */
-  reverse(easing: Easing, t: number): Promise<number>;
-  /** Mirrors an easing about `t = 0.5`. */
-  mirror(easing: Easing, t: number): Promise<number>;
-  /** Ping-pongs an easing. */
-  pingPong(easing: Easing, t: number): Promise<number>;
-  /** Tiles an easing `count` times. */
-  repeat(easing: Easing, t: number, count?: number): Promise<number>;
-  /** Composes two easings: `outer(inner(t))`. */
-  compose(outer: Easing, inner: Easing, t: number): Promise<number>;
-  /** Blends two easings by `amount`. */
-  blend(a: Easing, b: Easing, t: number, amount?: number): Promise<number>;
-  /** Evaluates a cubic-bezier easing. */
-  bezier(x1: number, y1: number, x2: number, y2: number, t: number): Promise<number>;
-  /** Amplifies a cubic-bezier easing about linear. */
-  amplifyBezier(
+export abstract class EasingHelpers {
+  /**
+   * Applies an easing to `t`, remapped onto `[from, to]` (stretch over a timeframe).
+   */
+
+  static stretch(easing: Easing, t: number, from: number, to: number): Promise<number> {
+    return callHelper('easing.stretchEasing', { easing, t, from, to });
+  }
+
+  /**
+   * Amplifies an easing about linear by `amount` (`>1` stronger).
+   */
+
+  static amplify(easing: Easing, t: number, amount: number): Promise<number> {
+    return callHelper('easing.amplifyEasing', { easing, t, amount });
+  }
+
+  /**
+   * Time-reverses an easing.
+   */
+
+  static reverse(easing: Easing, t: number): Promise<number> {
+    return callHelper('easing.reverseEasing', { easing, t });
+  }
+
+  /**
+   * Mirrors an easing about `t = 0.5`.
+   */
+
+  static mirror(easing: Easing, t: number): Promise<number> {
+    return callHelper('easing.mirrorEasing', { easing, t });
+  }
+
+  /**
+   * Ping-pongs an easing.
+   */
+
+  static pingPong(easing: Easing, t: number): Promise<number> {
+    return callHelper('easing.pingPongEasing', { easing, t });
+  }
+
+  /**
+   * Tiles an easing `count` times.
+   */
+
+  static repeat(easing: Easing, t: number, count: number = 2): Promise<number> {
+    return callHelper('easing.repeatEasing', { easing, t, count });
+  }
+
+  /**
+   * Composes two easings: `outer(inner(t))`.
+   */
+
+  static compose(outer: Easing, inner: Easing, t: number): Promise<number> {
+    return callHelper('easing.composeEasing', { outer, inner, t });
+  }
+
+  /**
+   * Blends two easings by `amount`.
+   */
+
+  static blend(a: Easing, b: Easing, t: number, amount: number = 0.5): Promise<number> {
+    return callHelper('easing.blendEasing', { a, b, t, amount });
+  }
+
+  /**
+   * Evaluates a cubic-bezier easing.
+   */
+
+  static bezier(x1: number, y1: number, x2: number, y2: number, t: number): Promise<number> {
+    return callHelper('easing.bezierValue', { x1, y1, x2, y2, t });
+  }
+
+  /**
+   * Amplifies a cubic-bezier easing about linear.
+   */
+
+  static amplifyBezier(
     x1: number,
     y1: number,
     x2: number,
     y2: number,
     t: number,
-    amount?: number
-  ): Promise<number>;
-  /** Samples an easing at `count` points in `[0, 1]`. */
-  sample(easing: Easing, count?: number): Promise<number[]>;
-  /** Samples a cubic-bezier easing at `count` points in `[0, 1]`. */
-  sampleBezier(x1: number, y1: number, x2: number, y2: number, count?: number): Promise<number[]>;
-  /** Evaluates a piecewise easing remap. */
-  remap(segments: unknown[], t: number): Promise<number>;
-  /** A stagger amount for element `index` (`index * step`). */
-  stagger(index: number, step: number): Promise<number>;
+    amount: number = 2
+  ): Promise<number> {
+    return callHelper('easing.amplifyBezier', { x1, y1, x2, y2, t, amount });
+  }
+
+  /**
+   * Samples an easing at `count` points in `[0, 1]`.
+   */
+
+  static sample(easing: Easing, count: number = 8): Promise<number[]> {
+    return callHelper('easing.sampleEasing', { easing, count });
+  }
+
+  /**
+   * Samples a cubic-bezier easing at `count` points in `[0, 1]`.
+   */
+
+  static sampleBezier(
+    x1: number,
+    y1: number,
+    x2: number,
+    y2: number,
+    count: number = 8
+  ): Promise<number[]> {
+    return callHelper('easing.sampleBezier', { x1, y1, x2, y2, count });
+  }
+
+  /**
+   * Evaluates a piecewise easing remap.
+   */
+
+  static remap(segments: unknown[], t: number): Promise<number> {
+    return callHelper('easing.remapEasing', { segments, t });
+  }
+
+  /**
+   * A stagger amount for element `index` (`index * step`).
+   */
+
+  static stagger(index: number, step: number): Promise<number> {
+    return callHelper('easing.staggerEasing', { index, step });
+  }
 }
 
 /** Builds the easing-curve manipulation client. */
-export function createEasingHelpers(call: Call): EasingHelpers {
-  return {
-    stretch: (easing, t, from, to) => call('easing.stretchEasing', { easing, t, from, to }),
-    amplify: (easing, t, amount) => call('easing.amplifyEasing', { easing, t, amount }),
-    reverse: (easing, t) => call('easing.reverseEasing', { easing, t }),
-    mirror: (easing, t) => call('easing.mirrorEasing', { easing, t }),
-    pingPong: (easing, t) => call('easing.pingPongEasing', { easing, t }),
-    repeat: (easing, t, count = 2) => call('easing.repeatEasing', { easing, t, count }),
-    compose: (outer, inner, t) => call('easing.composeEasing', { outer, inner, t }),
-    blend: (a, b, t, amount = 0.5) => call('easing.blendEasing', { a, b, t, amount }),
-    bezier: (x1, y1, x2, y2, t) => call('easing.bezierValue', { x1, y1, x2, y2, t }),
-    amplifyBezier: (x1, y1, x2, y2, t, amount = 2) =>
-      call('easing.amplifyBezier', { x1, y1, x2, y2, t, amount }),
-    sample: (easing, count = 8) => call('easing.sampleEasing', { easing, count }),
-    sampleBezier: (x1, y1, x2, y2, count = 8) =>
-      call('easing.sampleBezier', { x1, y1, x2, y2, count }),
-    remap: (segments, t) => call('easing.remapEasing', { segments, t }),
-    stagger: (index, step) => call('easing.staggerEasing', { index, step }),
-  };
-}

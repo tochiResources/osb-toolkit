@@ -4,7 +4,7 @@ using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 using Model = tochiRes.osbTK.Model;
-using SpriteClient = global::tochiRes.osbTK.Client.Runtime.Sprite;
+using SpriteRuntime = global::tochiRes.osbTK.Client.Runtime.Sprite;
 
 namespace tochiRes.osbTK.Client.Base.Runtime;
 
@@ -56,7 +56,7 @@ public abstract class Sprite : IDisposable
     /// <summary>
     /// Releases the client's native bridge.
     /// </summary>
-    public void Dispose()
+    public virtual void Dispose()
     {
         if (IsDisposed)
         {
@@ -170,7 +170,7 @@ public abstract class Sprite : IDisposable
     /// <param name="StartTime">The command start time in milliseconds.</param>
     /// <param name="EndTime">The command end time in milliseconds.</param>
     /// <param name="Easing">The easing function.</param>
-    public SpriteClient Command(string Kind, double StartTime, double EndTime, Model.Easing Easing) =>
+    public SpriteRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing });
 
     /// <summary>
@@ -181,7 +181,7 @@ public abstract class Sprite : IDisposable
     /// <param name="EndTime">The command end time in milliseconds.</param>
     /// <param name="Easing">The easing function.</param>
     /// <param name="Start">The start value (scalar, point or color).</param>
-    public SpriteClient Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start) =>
+    public SpriteRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start });
 
     /// <summary>
@@ -193,7 +193,7 @@ public abstract class Sprite : IDisposable
     /// <param name="Easing">The easing function.</param>
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
-    public SpriteClient Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End) =>
+    public SpriteRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End });
 
     /// <summary>
@@ -206,7 +206,7 @@ public abstract class Sprite : IDisposable
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
     /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
-    public SpriteClient Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter) =>
+    public SpriteRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter });
 
     /// <summary>
@@ -220,7 +220,7 @@ public abstract class Sprite : IDisposable
     /// <param name="End">The end value (scalar, point or color).</param>
     /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
     /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
-    public SpriteClient Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier) =>
+    public SpriteRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier });
 
     /// <summary>
@@ -235,7 +235,7 @@ public abstract class Sprite : IDisposable
     /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
     /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
     /// <param name="EndValue">A typed end value (preferred over the legacy raw `end` field).</param>
-    public SpriteClient Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue) =>
+    public SpriteRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue });
 
     /// <summary>
@@ -251,17 +251,17 @@ public abstract class Sprite : IDisposable
     /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
     /// <param name="EndValue">A typed end value (preferred over the legacy raw `end` field).</param>
     /// <param name="StartValue">A typed start value (preferred over the legacy raw `start` field).</param>
-    public SpriteClient Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue, Model.CommandValue StartValue) =>
+    public SpriteRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue, Model.CommandValue StartValue) =>
         this.Command(new CommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue, StartValue = StartValue });
 
     /// <summary>
     /// Append a typed sprite command such as move, scale, fade or parameter.
     /// </summary>
     /// <param name="options">A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.</param>
-    public SpriteClient Command(CommandOptions options)
+    public SpriteRuntime Command(CommandOptions options)
     {
         api.Command(new Model.CommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, options.EndValue, options.Kind, this.layer, options.Parameter, this.sprite, options.Start, options.StartTime, options.StartValue));
-        return this is SpriteClient self ? self : SpriteClient.CreateClient(ClientConfiguration, layer, sprite);
+        return this is SpriteRuntime self ? self : SpriteRuntime.CreateClient(ClientConfiguration, layer, sprite);
     }
 
     /// <summary>
@@ -279,10 +279,10 @@ public abstract class Sprite : IDisposable
     /// <summary>
     /// Close the most recent loop or trigger command group on the sprite.
     /// </summary>
-    public SpriteClient EndGroup()
+    public SpriteRuntime EndGroup()
     {
         api.EndGroup(new Model.HandleRequest(this.layer, this.sprite));
-        return this is SpriteClient self ? self : SpriteClient.CreateClient(ClientConfiguration, layer, sprite);
+        return this is SpriteRuntime self ? self : SpriteRuntime.CreateClient(ClientConfiguration, layer, sprite);
     }
 
     /// <summary>
@@ -347,17 +347,17 @@ public abstract class Sprite : IDisposable
     /// Set whether the sprite is excluded from storyboard output.
     /// </summary>
     /// <param name="Exclude">Whether the sprite is excluded from output.</param>
-    public SpriteClient SetExclude(bool Exclude) =>
+    public SpriteRuntime SetExclude(bool Exclude) =>
         this.SetExclude(new SpriteExcludeOptions { Exclude = Exclude });
 
     /// <summary>
     /// Set whether the sprite is excluded from storyboard output.
     /// </summary>
     /// <param name="options">Set a sprite's excluded flag.</param>
-    public SpriteClient SetExclude(SpriteExcludeOptions options)
+    public SpriteRuntime SetExclude(SpriteExcludeOptions options)
     {
         api.SetExclude(new Model.SpriteExcludeRequest(options.Exclude, this.layer, this.sprite));
-        return this is SpriteClient self ? self : SpriteClient.CreateClient(ClientConfiguration, layer, sprite);
+        return this is SpriteRuntime self ? self : SpriteRuntime.CreateClient(ClientConfiguration, layer, sprite);
     }
 
     /// <summary>
@@ -560,17 +560,17 @@ public abstract class Sprite : IDisposable
     /// Set the sprite's display name.
     /// </summary>
     /// <param name="Name">The new sprite name.</param>
-    public SpriteClient SetName(string Name) =>
+    public SpriteRuntime SetName(string Name) =>
         this.SetName(new SpriteNameOptions { Name = Name });
 
     /// <summary>
     /// Set the sprite's display name.
     /// </summary>
     /// <param name="options">Set a sprite's name.</param>
-    public SpriteClient SetName(SpriteNameOptions options)
+    public SpriteRuntime SetName(SpriteNameOptions options)
     {
         api.SetName(new Model.SpriteNameRequest(this.layer, options.Name, this.sprite));
-        return this is SpriteClient self ? self : SpriteClient.CreateClient(ClientConfiguration, layer, sprite);
+        return this is SpriteRuntime self ? self : SpriteRuntime.CreateClient(ClientConfiguration, layer, sprite);
     }
 
     /// <summary>
@@ -578,17 +578,17 @@ public abstract class Sprite : IDisposable
     /// </summary>
     /// <param name="StartTime">The loop start time in milliseconds.</param>
     /// <param name="Count">The number of iterations.</param>
-    public SpriteClient StartLoopGroup(double StartTime, double Count) =>
+    public SpriteRuntime StartLoopGroup(double StartTime, double Count) =>
         this.StartLoopGroup(new StartLoopGroupOptions { StartTime = StartTime, Count = Count });
 
     /// <summary>
     /// Start a loop command group on the sprite with a count and start time.
     /// </summary>
     /// <param name="options">Start a loop group.</param>
-    public SpriteClient StartLoopGroup(StartLoopGroupOptions options)
+    public SpriteRuntime StartLoopGroup(StartLoopGroupOptions options)
     {
         api.StartLoopGroup(new Model.StartLoopGroupRequest(options.Count, this.layer, this.sprite, options.StartTime));
-        return this is SpriteClient self ? self : SpriteClient.CreateClient(ClientConfiguration, layer, sprite);
+        return this is SpriteRuntime self ? self : SpriteRuntime.CreateClient(ClientConfiguration, layer, sprite);
     }
 
     /// <summary>
@@ -598,17 +598,17 @@ public abstract class Sprite : IDisposable
     /// <param name="StartTime">The trigger start time in milliseconds.</param>
     /// <param name="EndTime">The trigger end time in milliseconds.</param>
     /// <param name="Group">The trigger group index.</param>
-    public SpriteClient StartTriggerGroup(string Name, double StartTime, double EndTime, int Group) =>
+    public SpriteRuntime StartTriggerGroup(string Name, double StartTime, double EndTime, int Group) =>
         this.StartTriggerGroup(new StartTriggerGroupOptions { Name = Name, StartTime = StartTime, EndTime = EndTime, Group = Group });
 
     /// <summary>
     /// Start a trigger command group on the sprite with a name, time span and group id.
     /// </summary>
     /// <param name="options">Start a trigger group.</param>
-    public SpriteClient StartTriggerGroup(StartTriggerGroupOptions options)
+    public SpriteRuntime StartTriggerGroup(StartTriggerGroupOptions options)
     {
         api.StartTriggerGroup(new Model.StartTriggerGroupRequest(options.EndTime, options.Group, this.layer, options.Name, this.sprite, options.StartTime));
-        return this is SpriteClient self ? self : SpriteClient.CreateClient(ClientConfiguration, layer, sprite);
+        return this is SpriteRuntime self ? self : SpriteRuntime.CreateClient(ClientConfiguration, layer, sprite);
     }
 
     /// <summary>

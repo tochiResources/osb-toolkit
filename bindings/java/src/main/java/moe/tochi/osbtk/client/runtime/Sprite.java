@@ -16,7 +16,15 @@ public abstract class Sprite extends moe.tochi.osbtk.client.base.runtime.Sprite 
         initializeClient(lease);
     }
 
-    static Sprite createClient(ApiClient apiClient, int layer, int sprite) {
+    /**
+     * Creates a Sprite client on a live runtime session.
+     *
+     * @param apiClient the API client
+     * @param layer the layer handle
+     * @param sprite the sprite handle
+     * @return the Sprite client
+     */
+    public static Sprite createClient(ApiClient apiClient, int layer, int sprite) {
         return new SpriteImpl(ClientSessions.runtime(apiClient, 640.0, 480.0), layer, sprite);
     }
 

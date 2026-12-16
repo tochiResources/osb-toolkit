@@ -32,15 +32,9 @@ public static partial class osb
             DefaultConfiguration
         );
 
-        /// <summary>Global options for the runtime initialized by <see cref="CreateStoryboard(Action{Runtime})"/>.</summary>
-        public sealed class StoryboardOptions
+        /// <summary>Global options for the runtime initialized by <see cref="CreateStoryboard(Action{Client.Runtime.Generator})"/>.</summary>
+        public sealed class StoryboardOptions : Client.GeneratorContextOptions
         {
-            /// <summary>The storyboard width in pixels (default <c>640</c>).</summary>
-            public double Width { get; set; } = 640;
-
-            /// <summary>The storyboard height in pixels (default <c>480</c>).</summary>
-            public double Height { get; set; } = 480;
-
             /// <summary>
             /// Whether to dispose the runtime after the callback completes
             /// (default <c>true</c>). Set to <c>false</c> to keep the runtime
@@ -72,7 +66,11 @@ public static partial class osb
         {
             ArgumentNullException.ThrowIfNull(options);
             ArgumentNullException.ThrowIfNull(callback);
-            Client.Runtime.Generator sb = new(options.Width, options.Height);
+            Client.Runtime.Generator sb = new(new Client.GeneratorOptions
+            {
+                Width = options.Width,
+                Height = options.Height,
+            });
             try
             {
                 callback(sb);
@@ -95,7 +93,11 @@ public static partial class osb
         {
             ArgumentNullException.ThrowIfNull(options);
             ArgumentNullException.ThrowIfNull(callback);
-            Client.Runtime.Generator sb = new(options.Width, options.Height);
+            Client.Runtime.Generator sb = new(new Client.GeneratorOptions
+            {
+                Width = options.Width,
+                Height = options.Height,
+            });
             try
             {
                 return callback(sb);

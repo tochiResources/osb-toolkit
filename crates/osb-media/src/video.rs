@@ -112,7 +112,7 @@ fn load_textures(storyboard: &Storyboard, resource_dir: &str) -> TextureStore {
     let mut textures = TextureStore::new();
     for path in paths {
         let candidate = Path::new(resource_dir).join(&path);
-        let resolved = if candidate.exists() {
+        let resolved = if osb_core::io::exists(&candidate) {
             candidate
         } else {
             Path::new(&path).to_path_buf()

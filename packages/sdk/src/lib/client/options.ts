@@ -1,3 +1,4 @@
+import type { Configuration } from '../runtime';
 import type { BakeOptions } from '../models/BakeOptions';
 import type { Beatmap } from '../models/Beatmap';
 import type { BooleanOperation } from '../models/BooleanOperation';
@@ -2498,6 +2499,10 @@ export interface GeneratorContextOptions {
      */
     baseName?: string | null;
     /**
+     * The storyboard height in pixels (default `480`).
+     */
+    height?: number | null;
+    /**
      * The mapset root directory.
      */
     mapsetPath?: string | null;
@@ -2521,11 +2526,15 @@ export interface GeneratorContextOptions {
      * The storyboard folder name.
      */
     storyboardFolder?: string | null;
+    /**
+     * The storyboard width in pixels (default `640`).
+     */
+    width?: number | null;
 }
 
 /** Type guard for {@link GeneratorContextOptions}. */
 export function isGeneratorContextOptions(value: unknown): value is GeneratorContextOptions {
-    return typeof value === 'object' && value !== null && ('baseName' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value);
+    return typeof value === 'object' && value !== null && ('baseName' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value);
 }
 
 /**
@@ -5950,6 +5959,35 @@ export interface WorldTimeOptions {
 /** Type guard for {@link WorldTimeOptions}. */
 export function isWorldTimeOptions(value: unknown): value is WorldTimeOptions {
     return typeof value === 'object' && value !== null && ('world' in value);
+}
+
+/**
+ * Global options for a Generator runtime.
+ */
+export interface GeneratorOptions extends GeneratorContextOptions {
+    /** The client configuration used to execute generated API requests. */
+    configuration?: Configuration | null;
+}
+
+/** Type guard for {@link GeneratorOptions}. */
+export function isGeneratorOptions(value: unknown): value is GeneratorOptions {
+    return typeof value === 'object' && value !== null && ('baseName' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value || 'configuration' in value);
+}
+
+/**
+ * Global options for a scoped storyboard runtime.
+ */
+export interface StoryboardOptions extends GeneratorContextOptions {
+    /**
+     * Whether to dispose the runtime after the callback completes (default
+     * `true`). Set to `false` to keep the runtime alive for the caller to manage.
+     */
+    dispose?: boolean;
+}
+
+/** Type guard for {@link StoryboardOptions}. */
+export function isStoryboardOptions(value: unknown): value is StoryboardOptions {
+    return typeof value === 'object' && value !== null && ('baseName' in value || 'height' in value || 'mapsetPath' in value || 'multithreaded' in value || 'name' in value || 'projectPath' in value || 'randomSeed' in value || 'storyboardFolder' in value || 'width' in value || 'dispose' in value);
 }
 
 /** A cubic-bezier easing input: the `CubicBezierEasing` model or `[x1, y1, x2, y2]`. */

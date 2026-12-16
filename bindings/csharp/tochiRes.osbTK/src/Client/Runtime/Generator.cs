@@ -17,23 +17,26 @@ public class Generator : GeneratorBase, IDisposable
     /// Creates a new `Generator` client bound to a live native runtime. Remember to dispose this generator after use when you initialize it explicitly.
     /// </summary>
     public Generator()
-        : this(ClientSessions.Runtime(null, 640, 480))
-    {
-    }
-
-    /// <summary>
-    /// Creates a new `Generator` client using the given client configuration. Remember to dispose this generator after use when you initialize it explicitly.
-    /// </summary>
-    public Generator(Configuration configuration)
-        : this(ClientSessions.Runtime(configuration, 640, 480))
+        : this(new GeneratorOptions())
     {
     }
 
     /// <summary>
     /// Creates a new `Generator` client with the given storyboard resolution. Remember to dispose this generator after use when you initialize it explicitly.
     /// </summary>
-    public Generator(double width, double height)
-        : this(ClientSessions.Runtime(null, width, height))
+    public Generator(double width, double height = 480)
+        : this(new GeneratorOptions { Width = width, Height = height })
+    {
+    }
+
+    /// <summary>
+    /// Creates a new `Generator` client using the given options. Remember to dispose this generator after use when you initialize it explicitly.
+    /// </summary>
+    public Generator(GeneratorOptions options)
+        : this(ClientSessions.Runtime(
+            (options ?? throw new ArgumentNullException(nameof(options))).Configuration,
+            options.Width ?? 640,
+            options.Height ?? 480))
     {
     }
 

@@ -18,10 +18,10 @@ import type { SpritesResult } from '../../../models/SpritesResult';
 import type { StoryboardCommandKind } from '../../../models/StoryboardCommandKind';
 import type { TimeRangeResult } from '../../../models/TimeRangeResult';
 import type { Vector2 } from '../../../models/Vector2';
-import type { Animation as AnimationClient } from '../../runtime/Animation';
-import type { Group as GroupClient } from '../../runtime/Group';
-import type { Sample as SampleClient } from '../../runtime/Sample';
-import type { Sprite as SpriteClient } from '../../runtime/Sprite';
+import type { Animation } from '../../runtime/Animation';
+import type { Group as GroupRuntime } from '../../runtime/Group';
+import type { Sample } from '../../runtime/Sample';
+import type { Sprite } from '../../runtime/Sprite';
 import type { CreateAnimationOptions, CreateSampleOptions, CreateSpriteOptions, GroupAddIndexOptions, GroupBoundsOptions, GroupChangePositionOptions, GroupClearCommandsOptions, GroupClearOptions, GroupCommandOptions, GroupInitialStateOptions, GroupReverseDepthOptions, GroupTimeOptions } from '../../options';
 import { isCreateAnimationOptions, isCreateSampleOptions, isCreateSpriteOptions, isGroupAddIndexOptions, isGroupBoundsOptions, isGroupChangePositionOptions, isGroupClearCommandsOptions, isGroupClearOptions, isGroupCommandOptions, isGroupInitialStateOptions, isGroupReverseDepthOptions, isGroupTimeOptions } from '../../options';
 import type { CommandEasing, CubicBezierEasingInput } from '../../options';
@@ -49,16 +49,16 @@ export abstract class Group implements Disposable {
     }
 
     /** Creates the public sprite client for a layer/sprite handle pair. */
-    protected abstract createSpriteClient(layer: number, sprite: number): SpriteClient;
+    protected abstract createSpriteClient(layer: number, sprite: number): Sprite;
 
     /** Creates the public animation client for a layer/sprite handle pair. */
-    protected abstract createAnimationClient(layer: number, sprite: number): AnimationClient;
+    protected abstract createAnimationClient(layer: number, sprite: number): Animation;
 
     /** Creates the public sample client for a layer/sample handle pair. */
-    protected abstract createSampleClient(layer: number, sample: number): SampleClient;
+    protected abstract createSampleClient(layer: number, sample: number): Sample;
 
     /** Creates the public group client for a child group handle. */
-    protected abstract createGroupClient(handle: number): GroupClient;
+    protected abstract createGroupClient(handle: number): GroupRuntime;
 
     /**
      * Record a depth index on the group for ordering diagnostics and exports.
@@ -385,7 +385,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The new animation handle inside the group
      */
-    async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Promise<AnimationClient>;
+    async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2): Promise<Animation>;
     /**
      * Create an animation sprite inside this group and return its layer/sprite handle.
      *
@@ -399,7 +399,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The new animation handle inside the group
      */
-    async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: string | null): Promise<AnimationClient>;
+    async createAnimation(path: string, frames: number, frameDelay: number, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: string | null): Promise<Animation>;
     /**
      * Create an animation sprite inside this group and return its layer/sprite handle.
      *
@@ -407,7 +407,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The new animation handle inside the group
      */
-    async createAnimation(options: CreateAnimationOptions): Promise<AnimationClient>;
+    async createAnimation(options: CreateAnimationOptions): Promise<Animation>;
     /**
      * Create an animation sprite inside this group and return its layer/sprite handle.
      *
@@ -415,7 +415,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The new animation handle inside the group
      */
-    async createAnimation(optionsOrPath?: CreateAnimationOptions | string, frames?: number, frameDelay?: number, loopType?: OsbLoopType, origin?: OsbOrigin, position?: Vector2, layer?: string | null): Promise<AnimationClient> {
+    async createAnimation(optionsOrPath?: CreateAnimationOptions | string, frames?: number, frameDelay?: number, loopType?: OsbLoopType, origin?: OsbOrigin, position?: Vector2, layer?: string | null): Promise<Animation> {
         const options: CreateAnimationOptions = isCreateAnimationOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath, frames: frames, frameDelay: frameDelay, loopType: loopType, origin: origin, position: position, layer: layer } as CreateAnimationOptions);
@@ -428,7 +428,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The created nested group handle under the layer or group
      */
-    async createGroup(): Promise<GroupClient> {
+    async createGroup(): Promise<GroupRuntime> {
         const handle = await this.api.createGroup({ layer: this.handle });
         return this.createGroupClient(handle.layer ?? this.handle);
     }
@@ -441,7 +441,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The new sample handle inside the group
      */
-    async createSample(path: string, time: number): Promise<SampleClient>;
+    async createSample(path: string, time: number): Promise<Sample>;
     /**
      * Create a sound sample inside this group and return its layer/sample handle.
      *
@@ -451,7 +451,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The new sample handle inside the group
      */
-    async createSample(path: string, time: number, volume: number | null): Promise<SampleClient>;
+    async createSample(path: string, time: number, volume: number | null): Promise<Sample>;
     /**
      * Create a sound sample inside this group and return its layer/sample handle.
      *
@@ -462,7 +462,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The new sample handle inside the group
      */
-    async createSample(path: string, time: number, volume: number | null, layer: string | null): Promise<SampleClient>;
+    async createSample(path: string, time: number, volume: number | null, layer: string | null): Promise<Sample>;
     /**
      * Create a sound sample inside this group and return its layer/sample handle.
      *
@@ -470,7 +470,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The new sample handle inside the group
      */
-    async createSample(options: CreateSampleOptions): Promise<SampleClient>;
+    async createSample(options: CreateSampleOptions): Promise<Sample>;
     /**
      * Create a sound sample inside this group and return its layer/sample handle.
      *
@@ -478,7 +478,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The new sample handle inside the group
      */
-    async createSample(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: string | null): Promise<SampleClient> {
+    async createSample(optionsOrPath?: CreateSampleOptions | string, time?: number, volume?: number | null, layer?: string | null): Promise<Sample> {
         const options: CreateSampleOptions = isCreateSampleOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath, time: time, volume: volume, layer: layer } as CreateSampleOptions);
@@ -494,7 +494,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The new sprite handle inside the group
      */
-    async createSprite(path: string, origin: OsbOrigin): Promise<SpriteClient>;
+    async createSprite(path: string, origin: OsbOrigin): Promise<Sprite>;
     /**
      * Create a sprite inside this group and return its layer/sprite handle.
      *
@@ -504,7 +504,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The new sprite handle inside the group
      */
-    async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null): Promise<SpriteClient>;
+    async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null): Promise<Sprite>;
     /**
      * Create a sprite inside this group and return its layer/sprite handle.
      *
@@ -515,7 +515,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The new sprite handle inside the group
      */
-    async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null, layer: string | null): Promise<SpriteClient>;
+    async createSprite(path: string, origin: OsbOrigin, position: Vector2 | null, layer: string | null): Promise<Sprite>;
     /**
      * Create a sprite inside this group and return its layer/sprite handle.
      *
@@ -523,7 +523,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The new sprite handle inside the group
      */
-    async createSprite(options: CreateSpriteOptions): Promise<SpriteClient>;
+    async createSprite(options: CreateSpriteOptions): Promise<Sprite>;
     /**
      * Create a sprite inside this group and return its layer/sprite handle.
      *
@@ -531,7 +531,7 @@ export abstract class Group implements Disposable {
      *
      * @returns The new sprite handle inside the group
      */
-    async createSprite(optionsOrPath?: CreateSpriteOptions | string, origin?: OsbOrigin, position?: Vector2 | null, layer?: string | null): Promise<SpriteClient> {
+    async createSprite(optionsOrPath?: CreateSpriteOptions | string, origin?: OsbOrigin, position?: Vector2 | null, layer?: string | null): Promise<Sprite> {
         const options: CreateSpriteOptions = isCreateSpriteOptions(optionsOrPath)
             ? optionsOrPath
             : ({ path: optionsOrPath, origin: origin, position: position, layer: layer } as CreateSpriteOptions);

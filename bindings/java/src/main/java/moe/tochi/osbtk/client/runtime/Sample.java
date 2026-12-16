@@ -16,7 +16,15 @@ public abstract class Sample extends moe.tochi.osbtk.client.base.runtime.Sample 
         initializeClient(lease);
     }
 
-    static Sample createClient(ApiClient apiClient, int layer, int sample) {
+    /**
+     * Creates a Sample client on a live runtime session.
+     *
+     * @param apiClient the API client
+     * @param layer the layer handle
+     * @param sample the sample handle
+     * @return the Sample client
+     */
+    public static Sample createClient(ApiClient apiClient, int layer, int sample) {
         return new SampleImpl(ClientSessions.runtime(apiClient, 640.0, 480.0), layer, sample);
     }
 

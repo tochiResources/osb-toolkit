@@ -122,7 +122,7 @@ class OsbTKSdkCoreTest {
         Generator[] custom = new Generator[1];
         Storyboard customStoryboard =
                 osb.Storyboarding.createStoryboard(
-                        StoryboardOptions.builder().width(800).height(600).build(),
+                        StoryboardOptions.builder().width(800.0).height(600.0).build(),
                         sb -> {
                             custom[0] = sb;
                             sb.getLayer("Foreground")
@@ -149,8 +149,8 @@ class OsbTKSdkCoreTest {
         Storyboard storyboard =
                 osb.Storyboarding.createStoryboard(
                         StoryboardOptions.builder()
-                                .width(640)
-                                .height(480)
+                                .width(640.0)
+                                .height(480.0)
                                 .dispose(false)
                                 .build(),
                         sb -> {

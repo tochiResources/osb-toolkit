@@ -7,12 +7,26 @@
 //! with 8-bit alpha.
 
 use image::imageops::FilterType;
-use image::{Rgba, RgbaImage};
+use image::{DynamicImage, Rgba, RgbaImage};
 use osb_api::{
     AtlasFrame, AtlasRequest, AtlasResult, ImageInfo, LineCap, PatternFill, RenderShapesRequest,
     RgbaColor, Shape, ShapeKind, ShapePatternKind, Vector2,
 };
 use osb_core::curve::{boolean, Curve, Vec2};
+
+fn load_image(path: &str) -> Result<DynamicImage, String> {
+    let bytes = osb_core::io::read(path).map_err(|error| error.to_string())?;
+    image::load_from_memory(&bytes).map_err(|error| error.to_string())
+}
+
+fn save_image(image: &DynamicImage, output: &str) -> Result<(), String> {
+    let format = image::ImageFormat::from_path(output).map_err(|error| error.to_string())?;
+    let mut bytes = Vec::new();
+    image
+        .write_to(&mut std::io::Cursor::new(&mut bytes), format)
+        .map_err(|error| error.to_string())?;
+    osb_core::io::write(output, bytes).map_err(|error| error.to_string())
+}
 
 /// Renders the requested shapes and writes the image to `output`.
 pub fn render(request: &RenderShapesRequest) -> Result<ImageInfo, String> {
@@ -42,9 +56,7 @@ pub fn render(request: &RenderShapesRequest) -> Result<ImageInfo, String> {
             osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
         }
     }
-    canvas
-        .save(&request.output)
-        .map_err(|error| error.to_string())?;
+    save_image(&DynamicImage::ImageRgba8(canvas), &request.output)?;
     Ok(ImageInfo {
         width: request.width.max(1),
         height: request.height.max(1),
@@ -682,7 +694,7 @@ pub fn pack_atlas(request: &AtlasRequest) -> Result<AtlasResult, String> {
     let max_width = request.max_width.max(1);
     let mut frames: Vec<(usize, String, RgbaImage)> = Vec::new();
     for (index, path) in request.paths.iter().enumerate() {
-        let image = image::open(path).map_err(|error| error.to_string())?;
+        let image = load_image(path)?;
         frames.push((index, path.clone(), image.to_rgba8()));
     }
     frames.sort_by(|a, b| b.2.height().cmp(&a.2.height()).then(a.0.cmp(&b.0)));
@@ -731,9 +743,7 @@ pub fn pack_atlas(request: &AtlasRequest) -> Result<AtlasResult, String> {
             osb_core::io::create_dir_all(parent).map_err(|error| error.to_string())?;
         }
     }
-    atlas
-        .save(&request.output)
-        .map_err(|error| error.to_string())?;
+    save_image(&DynamicImage::ImageRgba8(atlas), &request.output)?;
     Ok(AtlasResult {
         width,
         height,

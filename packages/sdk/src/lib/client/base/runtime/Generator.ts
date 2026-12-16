@@ -33,10 +33,10 @@ import type { TimingPointsResult } from '../../../models/TimingPointsResult';
 import type { TimingTicksResult } from '../../../models/TimingTicksResult';
 import type { World } from '../../../models/World';
 import type { WorldSpace } from '../../../models/WorldSpace';
-import type { Audio as AudioClient } from '../../runtime/Audio';
-import type { Group as GroupClient } from '../../runtime/Group';
-import type { Layer as LayerClient } from '../../runtime/Layer';
-import type { Sprite as SpriteClient } from '../../runtime/Sprite';
+import type { Audio } from '../../runtime/Audio';
+import type { Group } from '../../runtime/Group';
+import type { Layer } from '../../runtime/Layer';
+import type { Sprite } from '../../runtime/Sprite';
 import type { BeatmapNameOptions, FftFrequencyOptions, GeneratorAssignDifficultyOptions, GeneratorAssignMapsetOptions, GeneratorCameraCreateOptions, GeneratorContextOptions, GeneratorGroupOptions, GeneratorNodeCreateOptions, GeneratorSelectDifficultyOptions, GeneratorSelectMapsetOptions, GeneratorSpriteCreateOptions, GeneratorTimelineCreateOptions, GeneratorTimelineInfoOptions, GeneratorTimelineSelectOptions, GetFftOptions, LayerHandleOptions, Line3dCreateOptions, Mesh3dCreateOptions, PathOptions, RandomIntOptions, RandomOptions, RandomSeedOptions, SceneCreateOptions, SceneGenerateOptions, TextRequestOptions, TimeOptions, TimingTickSpanOptions, Triangle3dCreateOptions, WorldCreateOptions } from '../../options';
 import { isBeatmapNameOptions, isFftFrequencyOptions, isGeneratorAssignDifficultyOptions, isGeneratorAssignMapsetOptions, isGeneratorCameraCreateOptions, isGeneratorContextOptions, isGeneratorGroupOptions, isGeneratorNodeCreateOptions, isGeneratorSelectDifficultyOptions, isGeneratorSelectMapsetOptions, isGeneratorSpriteCreateOptions, isGeneratorTimelineCreateOptions, isGeneratorTimelineInfoOptions, isGeneratorTimelineSelectOptions, isGetFftOptions, isLine3dCreateOptions, isMesh3dCreateOptions, isPathOptions, isRandomIntOptions, isRandomOptions, isRandomSeedOptions, isSceneCreateOptions, isSceneGenerateOptions, isTextRequestOptions, isTimeOptions, isTimingTickSpanOptions, isTriangle3dCreateOptions, isWorldCreateOptions } from '../../options';
 
@@ -61,16 +61,16 @@ export abstract class Generator implements Disposable {
     }
 
     /** Creates the public layer client for a layer handle. */
-    protected abstract createLayerClient(handle: number): LayerClient;
+    protected abstract createLayerClient(handle: number): Layer;
 
     /** Creates the public group client for a layer handle. */
-    protected abstract createGroupClient(handle: number): GroupClient;
+    protected abstract createGroupClient(handle: number): Group;
 
     /** Creates the public sprite client for a layer/sprite handle pair. */
-    protected abstract createSpriteClient(layer: number, sprite: number): SpriteClient;
+    protected abstract createSpriteClient(layer: number, sprite: number): Sprite;
 
     /** Creates the public audio client sharing this generator runtime. */
-    protected abstract createAudioClient(): AudioClient;
+    protected abstract createAudioClient(): Audio;
 
     /**
      * Return the active timeline context's mapsets, selected difficulty, beatmap metadata and sampled BPM.
@@ -433,36 +433,49 @@ export abstract class Generator implements Disposable {
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
-     * @param mapsetPath The mapset root directory.
+     * @param height The storyboard height in pixels (default `480`).
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, mapsetPath: string | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, height: number | null): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param height The storyboard height in pixels (default `480`).
+     * @param mapsetPath The mapset root directory.
+     *
+     * @returns The updated generator context metadata
+     */
+    async configureContext(baseName: string | null, height: number | null, mapsetPath: string | null): Promise<GeneratorContextInfo>;
+    /**
+     * Update the generator context paths, name, storyboard folder and RNG seed.
+     *
+     * @param baseName The script base identifier.
+     * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
      * @param name The script name.
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
      * @param name The script name.
@@ -470,11 +483,12 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
      * @param name The script name.
@@ -483,11 +497,12 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
      * @param name The script name.
@@ -497,7 +512,23 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(baseName: string | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null): Promise<GeneratorContextInfo>;
+    async configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null): Promise<GeneratorContextInfo>;
+    /**
+     * Update the generator context paths, name, storyboard folder and RNG seed.
+     *
+     * @param baseName The script base identifier.
+     * @param height The storyboard height in pixels (default `480`).
+     * @param mapsetPath The mapset root directory.
+     * @param multithreaded Whether the effect is marked multithreaded.
+     * @param name The script name.
+     * @param projectPath The project root directory.
+     * @param randomSeed Optionally reseed the deterministic RNG.
+     * @param storyboardFolder The storyboard folder name.
+     * @param width The storyboard width in pixels (default `640`).
+     *
+     * @returns The updated generator context metadata
+     */
+    async configureContext(baseName: string | null, height: number | null, mapsetPath: string | null, multithreaded: boolean | null, name: string | null, projectPath: string | null, randomSeed: number | null, storyboardFolder: string | null, width: number | null): Promise<GeneratorContextInfo>;
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
@@ -513,10 +544,10 @@ export abstract class Generator implements Disposable {
      *
      * @returns The updated generator context metadata
      */
-    async configureContext(optionsOrBaseName?: GeneratorContextOptions | string | null, mapsetPath?: string | null, multithreaded?: boolean | null, name?: string | null, projectPath?: string | null, randomSeed?: number | null, storyboardFolder?: string | null): Promise<GeneratorContextInfo> {
+    async configureContext(optionsOrBaseName?: GeneratorContextOptions | string | null, height?: number | null, mapsetPath?: string | null, multithreaded?: boolean | null, name?: string | null, projectPath?: string | null, randomSeed?: number | null, storyboardFolder?: string | null, width?: number | null): Promise<GeneratorContextInfo> {
         const options: GeneratorContextOptions = isGeneratorContextOptions(optionsOrBaseName)
             ? optionsOrBaseName
-            : ({ baseName: optionsOrBaseName, mapsetPath: mapsetPath, multithreaded: multithreaded, name: name, projectPath: projectPath, randomSeed: randomSeed, storyboardFolder: storyboardFolder } as GeneratorContextOptions);
+            : ({ baseName: optionsOrBaseName, height: height, mapsetPath: mapsetPath, multithreaded: multithreaded, name: name, projectPath: projectPath, randomSeed: randomSeed, storyboardFolder: storyboardFolder, width: width } as GeneratorContextOptions);
         return this.api.configureContext(options);
     }
 
@@ -573,7 +604,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The audio client is ready
      */
-    async createAudio(): Promise<AudioClient> {
+    async createAudio(): Promise<Audio> {
         await this.api.createAudio();
         return this.createAudioClient();
     }
@@ -645,7 +676,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created group handle
      */
-    async createGroup(parent: LayerHandle): Promise<GroupClient>;
+    async createGroup(parent: LayerHandle): Promise<Group>;
     /**
      * Create an anonymous nested child group beneath the specified parent layer or group.
      *
@@ -653,7 +684,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created group handle
      */
-    async createGroup(options: GeneratorGroupOptions): Promise<GroupClient>;
+    async createGroup(options: GeneratorGroupOptions): Promise<Group>;
     /**
      * Create an anonymous nested child group beneath the specified parent layer or group.
      *
@@ -661,7 +692,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The created group handle
      */
-    async createGroup(optionsOrParent?: GeneratorGroupOptions | LayerHandle): Promise<GroupClient> {
+    async createGroup(optionsOrParent?: GeneratorGroupOptions | LayerHandle): Promise<Group> {
         const options: GeneratorGroupOptions = isGeneratorGroupOptions(optionsOrParent)
             ? optionsOrParent
             : ({ parent: optionsOrParent } as GeneratorGroupOptions);
@@ -1418,7 +1449,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The resolved layer handle
      */
-    async getLayer(name: string): Promise<LayerClient>;
+    async getLayer(name: string): Promise<Layer>;
     /**
      * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      *
@@ -1427,7 +1458,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The resolved layer handle
      */
-    async getLayer(name: string, osbLayer: OsbLayer | null): Promise<LayerClient>;
+    async getLayer(name: string, osbLayer: OsbLayer | null): Promise<Layer>;
     /**
      * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      *
@@ -1435,7 +1466,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The resolved layer handle
      */
-    async getLayer(index: number): Promise<LayerClient>;
+    async getLayer(index: number): Promise<Layer>;
     /**
      * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      *
@@ -1444,7 +1475,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The resolved layer handle
      */
-    async getLayer(index: number, osbLayer: OsbLayer | null): Promise<LayerClient>;
+    async getLayer(index: number, osbLayer: OsbLayer | null): Promise<Layer>;
     /**
      * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      *
@@ -1452,7 +1483,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The resolved layer handle
      */
-    async getLayer(options: LayerHandleOptions): Promise<LayerClient>;
+    async getLayer(options: LayerHandleOptions): Promise<Layer>;
     /**
      * Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
      *
@@ -1460,7 +1491,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The resolved layer handle
      */
-    async getLayer(optionsOrName?: LayerHandleOptions | string | number, osbLayer?: OsbLayer | null): Promise<LayerClient> {
+    async getLayer(optionsOrName?: LayerHandleOptions | string | number, osbLayer?: OsbLayer | null): Promise<Layer> {
         const options: LayerHandleOptions =
             typeof optionsOrName === 'string'
                 ? { name: optionsOrName, ...(osbLayer != null ? { osbLayer } : {}) }
@@ -1622,7 +1653,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching sprite handle
      */
-    async getSprite(index: number): Promise<SpriteClient>;
+    async getSprite(index: number): Promise<Sprite>;
     /**
      * Find a storyboard sprite by global index or name across all layers.
      *
@@ -1630,7 +1661,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching sprite handle
      */
-    async getSprite(name: string): Promise<SpriteClient>;
+    async getSprite(name: string): Promise<Sprite>;
     /**
      * Find a storyboard sprite by global index or name across all layers.
      *
@@ -1638,7 +1669,7 @@ export abstract class Generator implements Disposable {
      *
      * @returns The matching sprite handle
      */
-    async getSprite(indexOrName: number | string): Promise<SpriteClient> {
+    async getSprite(indexOrName: number | string): Promise<Sprite> {
         const request = typeof indexOrName === 'number' ? { index: indexOrName } : { name: indexOrName };
         const handle = await this.api.getSprite(request);
         return this.createSpriteClient(handle.layer, handle.sprite);

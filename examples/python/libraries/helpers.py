@@ -15,7 +15,7 @@ from shared.helpers import RGB, STATELESS
 
 from osbtk import client
 from osbtk.api.helpers_api import HelpersAPI
-from osbtk.client import Helpers as HelpersClient
+from osbtk.client import Helpers
 from osbtk.client.options import HelperOptions
 from osbtk.models import Easing, OsbOrigin
 
@@ -65,7 +65,7 @@ def main() -> None:
         ),
     }
 
-    helper_client = HelpersClient
+    helper_client = Helpers
     helper_service = {
         "call": helper_client.call(
             HelperOptions(

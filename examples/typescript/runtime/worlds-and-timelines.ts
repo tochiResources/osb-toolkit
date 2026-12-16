@@ -3,7 +3,7 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/runtime/worlds-and-timelines.ts
 
-import { OsbOrigin, Parsing, SceneKind, client } from '@tochii/osb-sdk-js';
+import { OsbOrigin, Parsing, SceneKind, client, createStoryboard } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
   const world = await client.world.create({ name: 'main' });
@@ -17,11 +17,13 @@ async function main(): Promise<void> {
   });
 
   const sprite = (
-    await client.generator.createSprite({
-      dimension: SceneKind.Scene2d,
-      texturePath: 'sb/dot.png',
-      origin: OsbOrigin.Centre,
-    })
+    await createStoryboard(async generator =>
+      generator.createSprite({
+        dimension: SceneKind.Scene2d,
+        texturePath: 'sb/dot.png',
+        origin: OsbOrigin.Centre,
+      })
+    )
   ).node2d!;
   const scene = await client.scene2d.addChild({ child: sprite, scene: { name: 'scene' } });
   const low = await client.scene2d.createCamera();

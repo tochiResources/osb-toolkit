@@ -1,7 +1,7 @@
 import * as native from '@tochii/osb-toolkit-native/runtime';
 
-import { nativeConfiguration } from '../interceptor';
-import { Configuration, HelpersAPI } from '../lib';
+import { type Configuration } from '../lib';
+import { resolveIO } from '../lib/bridge';
 import {
   Beatmap,
   Camera2d,
@@ -13,7 +13,6 @@ import {
   Curve,
   Diagnostics,
   Easing,
-  Generator,
   Image,
   ImageGen,
   Keyframe,
@@ -42,81 +41,73 @@ import {
   Triangle3d,
   World,
 } from '../lib/client';
-import { createHelpers, type Helpers } from './helpers';
-import { createIO, type IO } from './io';
+import type { StoryboardOptions } from '../lib/client/options';
+import { createStoryboardWithConfiguration, type StoryboardCallback } from './generator';
+import { Helpers } from './helpers';
+import { IO } from './io';
 
 // The runtime SDK: the osbClient generated superset clients plus the
 // conveniences OpenAPI cannot express (the effect `EffectGenerator`, the typed
-// helper namespaces and the file-operations bridge). The osbClient clients are
+// helper classes and the file-operations facade). The osbClient clients are
 // configurable and disposable; the `interceptor` remains the only transport
 // seam.
 export {
-  Generator as GeneratorClient,
-  Audio,
-  Camera2d as Camera2dClient,
-  Camera3d as Camera3dClient,
+  Beatmap,
+  Camera2d,
+  Camera3d,
   Diagnostics,
   Generator,
   Image,
   ImageGen,
-  Line2d as Line2dClient,
+  Line2d,
   Line3d,
   Media,
-  Mesh2d as Mesh2dClient,
+  Mesh2d,
   Mesh3d,
-  Node2d as Node2dClient,
-  Node3d as Node3dClient,
+  Node2d,
+  Node3d,
   Object2d,
   Object3d,
   Optimize,
   Orientation,
   Loop,
   Procedural,
-  Scene2d as Scene2dClient,
-  Scene3d as Scene3dClient,
+  Scene2d,
+  Scene3d,
   Subdivision,
   Text,
-  TimelineContext as TimelineContextClient,
-  Triangle2d as Triangle2dClient,
+  TimelineContext,
+  Triangle2d,
   Triangle3d,
-  World as WorldClient,
+  World,
   Layer,
   Group,
   Sprite,
   Animation,
   Sample,
-  Beatmap as BeatmapClient,
-  ControlPoint as ControlPointClient,
-  Helpers as HelpersClient,
+  ControlPoint,
 } from '../lib/client';
 export * from '../lib/client/options';
 export * from '../lib/models';
 export type { FetchAPI } from '../lib/runtime';
 export type { Disposable } from '../lib/bridge';
 
-export {
-  createStoryboard,
-  EffectGenerator,
-  run,
-  type StoryboardCallback,
-  type StoryboardOptions,
-} from './generator';
+export { createStoryboard, EffectGenerator, run, type StoryboardCallback } from './generator';
 export * from './helpers';
 export * from './io';
 
 /**
- * The runtime SDK: the storyboarding runtime and the non-core libraries, each a
- * generated osbClient superset client (or a convenience over one).
+ * The runtime SDK: the storyboarding runtime factory, the stateless generated
+ * clients and the typed helper/IO classes.
  */
 export interface Client {
   /** The native runtime version string. */
   version(): string;
-  /** The shared motion-graphics helper namespaces. */
-  helpers: Helpers;
-  /** The generated osbClient Generator client. */
-  generator: Generator;
-  /** Releases the runtime resources owned by this client. */
-  dispose(): void;
+  /** The shared motion-graphics helper classes. */
+  helpers: typeof Helpers;
+  /** Creates a scoped storyboard generator using this client's configuration as fallback. */
+  create<T>(callback: StoryboardCallback<T>): Promise<T>;
+  create<T>(options: StoryboardOptions, callback: StoryboardCallback<T>): Promise<T>;
   /** The beatmap query library: inspect metadata, timing and hit objects. */
   beatmap: typeof Beatmap;
   /** The 2D camera value library. */
@@ -192,22 +183,26 @@ export interface Client {
   /** The glyph-atlas text layout service. */
   text: typeof Text;
   /** The file-operations library (`osb-core`): the toolkit's filesystem API. */
-  io: IO;
+  io: typeof IO;
 }
 
 /**
- * Builds the runtime client over a transport. Defaults to the stateless native
- * bridge; pass a `Configuration` (e.g. an HTTP one) to talk to `osb-server`
- * instead.
+ * Builds the runtime client over a transport. Defaults to the shared stateless
+ * native bridge; pass a `Configuration` (e.g. an HTTP one) to talk to
+ * `osb-server` instead, and to use as the fallback configuration for `create`.
  */
-export function createClient(configuration: Configuration = nativeConfiguration()): Client {
-  const generator = new Generator(configuration);
+export function createClient(configuration?: Configuration): Client {
+  // Ensure the shared host-backed IO is installed for every library class.
+  resolveIO();
+
   return {
     version: (): string => (native.Stateless.Core.version() as { version: string }).version,
-    helpers: createHelpers(new HelpersAPI(configuration)),
-    generator,
-    dispose: (): void => {
-      generator.dispose();
+    helpers: Helpers,
+    create<T>(
+      optionsOrCallback: StoryboardOptions | StoryboardCallback<T>,
+      maybeCallback?: StoryboardCallback<T>
+    ): Promise<T> {
+      return createStoryboardWithConfiguration(configuration, optionsOrCallback, maybeCallback);
     },
     beatmap: Beatmap,
     camera2d: Camera2d,
@@ -246,7 +241,7 @@ export function createClient(configuration: Configuration = nativeConfiguration(
     subdivision: Subdivision,
     procedural: Procedural,
     text: Text,
-    io: createIO(),
+    io: IO,
   };
 }
 

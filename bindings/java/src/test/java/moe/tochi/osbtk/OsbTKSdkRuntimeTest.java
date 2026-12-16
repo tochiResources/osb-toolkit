@@ -134,7 +134,10 @@ class OsbTKSdkRuntimeTest {
         assertThrows(
                 ApiException.class,
                 () ->
-                        new Generator(statelessClient())
+                        new Generator(
+                                        moe.tochi.osbtk.client.GeneratorOptions.builder()
+                                                .configuration(statelessClient())
+                                                .build())
                                 .createAudio()
                                 .fft("does-not-exist.wav"));
     }
@@ -143,7 +146,10 @@ class OsbTKSdkRuntimeTest {
     void bakesATyped2dScene() throws Exception {
         Node2d root = osb.Scene2d.createNode(null, "root");
         Node2d sprite =
-                new Generator(statelessClient())
+                new Generator(
+                                moe.tochi.osbtk.client.GeneratorOptions.builder()
+                                        .configuration(statelessClient())
+                                        .build())
                         .createSprite(
                                 GeneratorSpriteCreateOptions.builder()
                                         .dimension(SceneKind.SCENE2D)
@@ -179,7 +185,10 @@ class OsbTKSdkRuntimeTest {
     void bakesA3dSceneThroughValueOps() throws Exception {
         Node3d node = osb.Scene3d.createNode();
         Node3d sprite =
-                new Generator(statelessClient())
+                new Generator(
+                                moe.tochi.osbtk.client.GeneratorOptions.builder()
+                                        .configuration(statelessClient())
+                                        .build())
                         .createSprite(
                                 GeneratorSpriteCreateOptions.builder()
                                         .dimension(SceneKind.SCENE3D)
@@ -324,7 +333,7 @@ class OsbTKSdkRuntimeTest {
 
         class Effect extends osb.Generator {
             @Override
-            public void generate() throws ApiException {
+            public Storyboard generate() throws ApiException {
                 Layer layer = getLayer("Foreground");
                 Sprite sprite = layer.createSprite("sb/dot.png", OsbOrigin.CENTRE);
                 sprite.move(
@@ -337,6 +346,7 @@ class OsbTKSdkRuntimeTest {
                 sprite.fade(Easing.NONE, 0.0, 100.0, 0.0, 1.0);
                 sprite.endGroup();
                 positionX[0] = sprite.stateAt(500.0).getPosition().getX();
+                return super.generate();
             }
         }
 

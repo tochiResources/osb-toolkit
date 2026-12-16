@@ -1,4 +1,5 @@
 #nullable disable
+using System;
 using System.Collections.Generic;
 using tochiRes.osbTK.Model;
 
@@ -2262,12 +2263,17 @@ public sealed class GeneratorCameraCreateOptions
 /// <summary>
 /// Configure generator context paths and metadata.
 /// </summary>
-public sealed class GeneratorContextOptions
+public class GeneratorContextOptions
 {
     /// <summary>
     /// The script base identifier.
     /// </summary>
     public string BaseName { get; set; }
+
+    /// <summary>
+    /// The storyboard height in pixels (default `480`).
+    /// </summary>
+    public double? Height { get; set; }
 
     /// <summary>
     /// The mapset root directory.
@@ -2298,6 +2304,11 @@ public sealed class GeneratorContextOptions
     /// The storyboard folder name.
     /// </summary>
     public string StoryboardFolder { get; set; }
+
+    /// <summary>
+    /// The storyboard width in pixels (default `640`).
+    /// </summary>
+    public double? Width { get; set; }
 }
 
 /// <summary>
@@ -5429,4 +5440,13 @@ public sealed class WorldTimeOptions
     /// The world to inspect.
     /// </summary>
     public World World { get; set; }
+}
+
+/// <summary>
+/// Global options for a Generator runtime.
+/// </summary>
+public sealed class GeneratorOptions : GeneratorContextOptions
+{
+    /// <summary>The client configuration used to execute generated API requests.</summary>
+    public Configuration Configuration { get; set; }
 }

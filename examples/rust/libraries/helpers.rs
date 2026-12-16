@@ -11,7 +11,7 @@ use osb_sdk::helpers::{
     color, easing, keyframe, origin, scene2d, scene3d, timeline, Channel, ChannelKey,
 };
 use osb_sdk::models::{Easing, OsbOrigin, StoryboardCommand, Vector2};
-use osb_sdk::osb_client::{Client as OsbClient, HelperOptions};
+use osb_sdk::osb_client::{Client, HelperOptions};
 use osb_sdk::storyboarding::commands;
 use serde_json::json;
 
@@ -75,7 +75,7 @@ fn main() -> Result<(), Box<dyn std::error::Error>> {
         .len(),
     });
 
-    let _client = OsbClient::new();
+    let _client = Client::new();
     let helper_service = json!({
         "call": osb_sdk::osb_client::Helpers::call(HelperOptions {
             name: "easing.stretchEasing".to_string(),

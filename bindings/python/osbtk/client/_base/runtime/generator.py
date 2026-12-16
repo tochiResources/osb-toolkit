@@ -72,10 +72,10 @@ from typing import overload
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ...runtime.audio import Audio as AudioClient
-    from ...runtime.group import Group as GroupClient
-    from ...runtime.layer import Layer as LayerClient
-    from ...runtime.sprite import Sprite as SpriteClient
+    from ...runtime.audio import Audio
+    from ...runtime.group import Group
+    from ...runtime.layer import Layer
+    from ...runtime.sprite import Sprite
 
 
 class Generator(Disposable, ABC):
@@ -118,19 +118,19 @@ class Generator(Disposable, ABC):
         """The concrete superset client kind."""
 
     @abstractmethod
-    def _create_layer_client(self, handle: int) -> LayerClient:
+    def _create_layer_client(self, handle: int) -> Layer:
         """Creates the public layer client for a layer handle."""
 
     @abstractmethod
-    def _create_group_client(self, handle: int) -> GroupClient:
+    def _create_group_client(self, handle: int) -> Group:
         """Creates the public group client for a layer handle."""
 
     @abstractmethod
-    def _create_sprite_client(self, layer: int, sprite: int) -> SpriteClient:
+    def _create_sprite_client(self, layer: int, sprite: int) -> Sprite:
         """Creates the public sprite client for a layer/sprite handle pair."""
 
     @abstractmethod
-    def _create_audio_client(self) -> AudioClient:
+    def _create_audio_client(self) -> Audio:
         """Creates the public audio client sharing this generator runtime."""
 
     @overload
@@ -547,11 +547,25 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], mapsetPath: Optional[str]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], height: Optional[float]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
+            height: The storyboard height in pixels (default `480`).
+
+        Returns:
+            The updated generator context metadata
+        """
+        ...
+
+    @overload
+    def configure_context(self, baseName: Optional[str], height: Optional[float], mapsetPath: Optional[str]) -> GeneratorContextInfo:
+        """Update the generator context paths, name, storyboard folder and RNG seed.
+
+        Args:
+            baseName: The script base identifier.
+            height: The storyboard height in pixels (default `480`).
             mapsetPath: The mapset root directory.
 
         Returns:
@@ -560,11 +574,12 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], mapsetPath: Optional[str], multithreaded: Optional[bool]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
+            height: The storyboard height in pixels (default `480`).
             mapsetPath: The mapset root directory.
             multithreaded: Whether the effect is marked multithreaded.
 
@@ -574,11 +589,12 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
+            height: The storyboard height in pixels (default `480`).
             mapsetPath: The mapset root directory.
             multithreaded: Whether the effect is marked multithreaded.
             name: The script name.
@@ -589,11 +605,12 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
+            height: The storyboard height in pixels (default `480`).
             mapsetPath: The mapset root directory.
             multithreaded: Whether the effect is marked multithreaded.
             name: The script name.
@@ -605,11 +622,12 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
+            height: The storyboard height in pixels (default `480`).
             mapsetPath: The mapset root directory.
             multithreaded: Whether the effect is marked multithreaded.
             name: The script name.
@@ -622,17 +640,38 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def configure_context(self, baseName: Optional[str], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int], storyboardFolder: Optional[str]) -> GeneratorContextInfo:
+    def configure_context(self, baseName: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int], storyboardFolder: Optional[str]) -> GeneratorContextInfo:
         """Update the generator context paths, name, storyboard folder and RNG seed.
 
         Args:
             baseName: The script base identifier.
+            height: The storyboard height in pixels (default `480`).
             mapsetPath: The mapset root directory.
             multithreaded: Whether the effect is marked multithreaded.
             name: The script name.
             projectPath: The project root directory.
             randomSeed: Optionally reseed the deterministic RNG.
             storyboardFolder: The storyboard folder name.
+
+        Returns:
+            The updated generator context metadata
+        """
+        ...
+
+    @overload
+    def configure_context(self, baseName: Optional[str], height: Optional[float], mapsetPath: Optional[str], multithreaded: Optional[bool], name: Optional[str], projectPath: Optional[str], randomSeed: Optional[int], storyboardFolder: Optional[str], width: Optional[float]) -> GeneratorContextInfo:
+        """Update the generator context paths, name, storyboard folder and RNG seed.
+
+        Args:
+            baseName: The script base identifier.
+            height: The storyboard height in pixels (default `480`).
+            mapsetPath: The mapset root directory.
+            multithreaded: Whether the effect is marked multithreaded.
+            name: The script name.
+            projectPath: The project root directory.
+            randomSeed: Optionally reseed the deterministic RNG.
+            storyboardFolder: The storyboard folder name.
+            width: The storyboard width in pixels (default `640`).
 
         Returns:
             The updated generator context metadata
@@ -709,7 +748,7 @@ class Generator(Disposable, ABC):
         """
         return self._api.control_points()
 
-    def create_audio(self) -> AudioClient:
+    def create_audio(self) -> Audio:
         """Create an audio client bound to this generator's runtime.
 
         Returns:
@@ -794,7 +833,7 @@ class Generator(Disposable, ABC):
         return self._api.create_camera(GeneratorCameraCreateRequest(**to_kwargs(options)))
 
     @overload
-    def create_group(self, parent: LayerHandle) -> GroupClient:
+    def create_group(self, parent: LayerHandle) -> Group:
         """Create an anonymous nested child group beneath the specified parent layer or group.
 
         Args:
@@ -806,7 +845,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def create_group(self, options: GeneratorGroupOptions) -> GroupClient:
+    def create_group(self, options: GeneratorGroupOptions) -> Group:
         """Create an anonymous nested child group beneath the specified parent layer or group.
 
         Args:
@@ -817,7 +856,7 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    def create_group(self, *args: object, **kwargs: object) -> GroupClient:
+    def create_group(self, *args: object, **kwargs: object) -> Group:
         """Create an anonymous nested child group beneath the specified parent layer or group.
 
         Returns:
@@ -1741,7 +1780,7 @@ class Generator(Disposable, ABC):
         return self._api.get_fft_frequency(FftFrequencyRequest(**to_kwargs(options))).value
 
     @overload
-    def get_layer(self, name: str) -> LayerClient:
+    def get_layer(self, name: str) -> Layer:
         """Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
 
         Args:
@@ -1753,7 +1792,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_layer(self, name: str, osbLayer: Optional[OsbLayer]) -> LayerClient:
+    def get_layer(self, name: str, osbLayer: Optional[OsbLayer]) -> Layer:
         """Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
 
         Args:
@@ -1766,7 +1805,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_layer(self, index: int) -> LayerClient:
+    def get_layer(self, index: int) -> Layer:
         """Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
 
         Args:
@@ -1778,7 +1817,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_layer(self, index: int, osbLayer: Optional[OsbLayer]) -> LayerClient:
+    def get_layer(self, index: int, osbLayer: Optional[OsbLayer]) -> Layer:
         """Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
 
         Args:
@@ -1791,7 +1830,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_layer(self, options: LayerHandleOptions) -> LayerClient:
+    def get_layer(self, options: LayerHandleOptions) -> Layer:
         """Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
 
         Args:
@@ -1802,7 +1841,7 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    def get_layer(self, *args: object, **kwargs: object) -> LayerClient:
+    def get_layer(self, *args: object, **kwargs: object) -> Layer:
         """Resolve a layer by name (creating a custom layer on first use with an optional osu! layer assignment) or by index, optionally constrained to an osu! layer.
 
         Args:
@@ -2032,7 +2071,7 @@ class Generator(Disposable, ABC):
         return self._api.get_scene(request)
 
     @overload
-    def get_sprite(self, index: int) -> SpriteClient:
+    def get_sprite(self, index: int) -> Sprite:
         """Find a storyboard sprite by global index or name across all layers.
 
         Args:
@@ -2044,7 +2083,7 @@ class Generator(Disposable, ABC):
         ...
 
     @overload
-    def get_sprite(self, name: str) -> SpriteClient:
+    def get_sprite(self, name: str) -> Sprite:
         """Find a storyboard sprite by global index or name across all layers.
 
         Args:
@@ -2055,7 +2094,7 @@ class Generator(Disposable, ABC):
         """
         ...
 
-    def get_sprite(self, *args: object, **kwargs: object) -> SpriteClient:
+    def get_sprite(self, *args: object, **kwargs: object) -> Sprite:
         """Find a storyboard sprite by global index or name across all layers.
 
         Args:

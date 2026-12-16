@@ -5185,6 +5185,14 @@
               "null"
             ]
           },
+          "height": {
+            "description": "The storyboard height in pixels (default `480`).",
+            "format": "double",
+            "type": [
+              "number",
+              "null"
+            ]
+          },
           "mapsetPath": {
             "description": "The mapset root directory.",
             "type": [
@@ -5225,6 +5233,14 @@
             "description": "The storyboard folder name.",
             "type": [
               "string",
+              "null"
+            ]
+          },
+          "width": {
+            "description": "The storyboard width in pixels (default `640`).",
+            "format": "double",
+            "type": [
+              "number",
               "null"
             ]
           }

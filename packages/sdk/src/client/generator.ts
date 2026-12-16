@@ -1,41 +1,49 @@
-import {
-  type Beatmap,
-  type Configuration,
-  type ControlPoint,
-  type FftResult,
-  type Node3d,
-  type OsbLayer,
-  type OsbOrigin,
-  type SceneCameraValue,
-  type Scene,
-  type SceneNodeValue,
-  type Storyboard,
-} from '../lib';
-import type { Disposable } from '../lib/bridge';
-import type {
-  CreateAnimationOptions,
-  GeneratorSpriteCreateOptions,
-  LayerHandleOptions,
-} from '../lib/client';
-import { Animation, Generator as GeneratorClient, Layer, Sample, Sprite } from '../lib/client';
+import type { Configuration } from '../lib';
+import { GeneratorAPI } from '../lib/api/GeneratorAPI';
+import { registerClientLifecycle, resolveRuntimeConfiguration } from '../lib/bridge';
+import { Generator as GeneratorBase } from '../lib/client/base/runtime/Generator';
+import type { GeneratorOptions, StoryboardOptions } from '../lib/client/options';
+import { Audio, AudioImpl } from '../lib/client/runtime/Audio';
+import { Generator } from '../lib/client/runtime/Generator';
+import { Group, GroupImpl } from '../lib/client/runtime/Group';
+import { Layer, LayerImpl } from '../lib/client/runtime/Layer';
+import { Sprite, SpriteImpl } from '../lib/client/runtime/Sprite';
 
 export type { Disposable } from '../lib/bridge';
 
-/** Global options for the runtime initialized by {@link createStoryboard}. */
-export interface StoryboardOptions {
-  /** The storyboard width in pixels (default `640`). */
-  width?: number;
-  /** The storyboard height in pixels (default `480`). */
-  height?: number;
-  /**
-   * Whether to dispose the runtime after the callback completes (default
-   * `true`). Set to `false` to keep the runtime alive for the caller to manage.
-   */
-  dispose?: boolean;
+/** A callback that authors against a live generator before it is disposed. */
+export type StoryboardCallback<T> = (generator: Generator) => T | Promise<T>;
+
+function generatorOptions(
+  options: StoryboardOptions,
+  configuration?: Configuration
+): GeneratorOptions {
+  return {
+    ...options,
+    configuration: configuration ?? undefined,
+  };
 }
 
-/** A callback that authors against a live generator before it is disposed. */
-export type StoryboardCallback<T> = (sb: GeneratorClient) => T | Promise<T>;
+async function createScopedStoryboard<T>(
+  optionsOrCallback: StoryboardOptions | StoryboardCallback<T>,
+  maybeCallback: StoryboardCallback<T> | undefined,
+  configuration: Configuration | undefined
+): Promise<T> {
+  const callback = typeof optionsOrCallback === 'function' ? optionsOrCallback : maybeCallback;
+  if (typeof callback !== 'function') {
+    throw new TypeError('createStoryboard requires a callback function');
+  }
+  const options: StoryboardOptions =
+    typeof optionsOrCallback === 'function' ? {} : (optionsOrCallback ?? {});
+  const generator = new Generator(generatorOptions(options, configuration));
+  try {
+    return await callback(generator);
+  } finally {
+    if (options.dispose !== false) {
+      generator.dispose();
+    }
+  }
+}
 
 /**
  * Creates a live storyboard generator, runs `callback` with it and always
@@ -53,205 +61,62 @@ export async function createStoryboard<T>(
   optionsOrCallback: StoryboardOptions | StoryboardCallback<T>,
   maybeCallback?: StoryboardCallback<T>
 ): Promise<T> {
-  const callback = typeof optionsOrCallback === 'function' ? optionsOrCallback : maybeCallback;
-  if (typeof callback !== 'function') {
-    throw new TypeError('createStoryboard requires a callback function');
-  }
-  const options = typeof optionsOrCallback === 'function' ? {} : (optionsOrCallback ?? {});
-  const sb = new GeneratorClient(options.width ?? 640, options.height ?? 480);
-  try {
-    return await callback(sb);
-  } finally {
-    if (options.dispose !== false) {
-      sb.dispose();
-    }
-  }
+  return createScopedStoryboard(optionsOrCallback, maybeCallback, undefined);
+}
+
+/** Internal factory-backed form used by `client.create` with fallback configuration. */
+export function createStoryboardWithConfiguration<T>(
+  configuration: Configuration | undefined,
+  optionsOrCallback: StoryboardOptions | StoryboardCallback<T>,
+  maybeCallback?: StoryboardCallback<T>
+): Promise<T> {
+  return createScopedStoryboard(optionsOrCallback, maybeCallback, configuration);
 }
 
 /**
- * A storyboard generator (the `StoryboardObjectGenerator` equivalent).
- * Subclass it, override `generate()` and drive the storyboard through the
- * effect-script API backed by a live superset `Generator` client.
+ * The abstract storyboard effect generator. Subclass it and override
+ * `generate()`; it mirrors the generated superset `Generator` surface while
+ * inheriting the abstract generated base client.
  */
-export abstract class EffectGenerator implements Disposable {
-  private readonly client: GeneratorClient;
-
+export abstract class EffectGenerator extends GeneratorBase {
   /** Creates a generator for a storyboard with the default 640x480 resolution. */
   constructor();
   /** Creates a generator for a storyboard of the given resolution. */
   constructor(width: number, height?: number);
-  /** Creates a generator using the given client configuration. */
-  constructor(configuration: Configuration);
+  /** Creates a generator using the given generator options. */
+  constructor(options: GeneratorOptions);
   /** Creates a generator for a storyboard. */
-  constructor(...args: [] | [width: number, height?: number] | [configuration: Configuration]) {
-    const first = args[0];
-    if (first === undefined || typeof first === 'number') {
-      this.client = new GeneratorClient(first ?? 640, typeof first === 'number' ? args[1] : 480);
-    } else {
-      this.client = new GeneratorClient(first);
-    }
+  constructor(optionsOrWidth?: GeneratorOptions | number, height = 480) {
+    const options: GeneratorOptions =
+      typeof optionsOrWidth === 'number'
+        ? { width: optionsOrWidth, height }
+        : (optionsOrWidth ?? {});
+    const width = options.width ?? 640;
+    const heightValue = options.height ?? 480;
+    const resolved = resolveRuntimeConfiguration(
+      options.configuration ?? undefined,
+      width,
+      heightValue
+    );
+    super(resolved.configuration, new GeneratorAPI(resolved.configuration));
+    registerClientLifecycle(this, resolved.dispose);
   }
 
-  /** Resolves or creates a layer by name. */
-  getLayer(name: string, osbLayer?: OsbLayer | null): Promise<Layer>;
-  /** Resolves a layer by index with an optional osu! layer filter. */
-  getLayer(index: number, osbLayer?: OsbLayer | null): Promise<Layer>;
-  /** Resolves a layer by name or index using options. */
-  getLayer(options: LayerHandleOptions): Promise<Layer>;
-  getLayer(
-    nameOrIndex: string | number | LayerHandleOptions,
-    osbLayer?: OsbLayer | null
-  ): Promise<Layer> {
-    const options: LayerHandleOptions =
-      typeof nameOrIndex === 'string'
-        ? { name: nameOrIndex, ...(osbLayer != null ? { osbLayer } : {}) }
-        : typeof nameOrIndex === 'number'
-          ? { index: nameOrIndex, ...(osbLayer != null ? { osbLayer } : {}) }
-          : nameOrIndex;
-    return this.client.getLayer(options);
+  protected createLayerClient(handle: number): Layer {
+    return new LayerImpl(this.configuration, handle);
   }
 
-  /** Creates a sprite on a layer. */
-  async createSprite(layer: string, path: string, origin?: OsbOrigin): Promise<Sprite>;
-  async createSprite(options: GeneratorSpriteCreateOptions): Promise<SceneNodeValue>;
-  async createSprite(
-    layerOrOptions: string | GeneratorSpriteCreateOptions,
-    path?: string,
-    origin: OsbOrigin = 'Centre' as OsbOrigin
-  ): Promise<Sprite | SceneNodeValue> {
-    if (typeof layerOrOptions === 'string') {
-      return (await this.getLayer(layerOrOptions)).createSprite(path ?? '', origin);
-    }
-    return this.client.createSprite(layerOrOptions);
+  protected createGroupClient(handle: number): Group {
+    return new GroupImpl(this.configuration, handle);
   }
 
-  /** Finds a storyboard sprite by global index. */
-  getSprite(index: number): Promise<Sprite>;
-  /** Finds a storyboard sprite by name. */
-  getSprite(name: string): Promise<Sprite>;
-  getSprite(indexOrName: number | string): Promise<Sprite> {
-    return typeof indexOrName === 'number'
-      ? this.client.getSprite(indexOrName)
-      : this.client.getSprite(indexOrName);
+  protected createSpriteClient(layer: number, sprite: number): Sprite {
+    return new SpriteImpl(this.configuration, layer, sprite);
   }
 
-  /** Finds a generated line node by index. */
-  getLine(index: number): Promise<Node3d>;
-  /** Finds a generated line node by name. */
-  getLine(name: string): Promise<Node3d>;
-  getLine(indexOrName: number | string): Promise<Node3d> {
-    return typeof indexOrName === 'number'
-      ? this.client.getLine(indexOrName)
-      : this.client.getLine(indexOrName);
+  protected createAudioClient(): Audio {
+    return new AudioImpl(this.configuration);
   }
-
-  /** Finds a generated triangle node by index. */
-  getTriangle(index: number): Promise<Node3d>;
-  /** Finds a generated triangle node by name. */
-  getTriangle(name: string): Promise<Node3d>;
-  getTriangle(indexOrName: number | string): Promise<Node3d> {
-    return typeof indexOrName === 'number'
-      ? this.client.getTriangle(indexOrName)
-      : this.client.getTriangle(indexOrName);
-  }
-
-  /** Finds a generated mesh node by index. */
-  getMesh(index: number): Promise<Node3d>;
-  /** Finds a generated mesh node by name. */
-  getMesh(name: string): Promise<Node3d>;
-  getMesh(indexOrName: number | string): Promise<Node3d> {
-    return typeof indexOrName === 'number'
-      ? this.client.getMesh(indexOrName)
-      : this.client.getMesh(indexOrName);
-  }
-
-  /** Finds a generator scene by index. */
-  getScene(index: number): Promise<Scene>;
-  /** Finds a generator scene by name. */
-  getScene(name: string): Promise<Scene>;
-  getScene(indexOrName: number | string): Promise<Scene> {
-    return typeof indexOrName === 'number'
-      ? this.client.getScene(indexOrName)
-      : this.client.getScene(indexOrName);
-  }
-
-  /** Finds a generator or scene camera by index. */
-  getCamera(index: number): Promise<SceneCameraValue>;
-  /** Finds a generator or scene camera by name. */
-  getCamera(name: string): Promise<SceneCameraValue>;
-  getCamera(indexOrName: number | string): Promise<SceneCameraValue> {
-    return typeof indexOrName === 'number'
-      ? this.client.getCamera(indexOrName)
-      : this.client.getCamera(indexOrName);
-  }
-
-  /** Creates an animation sprite on a layer. */
-  async createAnimation(layer: string, options: CreateAnimationOptions): Promise<Animation> {
-    return (await this.getLayer(layer)).createAnimation(options);
-  }
-
-  /** Adds a sound sample to a layer. */
-  async createSample(layer: string, path: string, time: number, volume: number): Promise<Sample> {
-    return (await this.getLayer(layer)).createSample(path, time, volume);
-  }
-
-  /** The loaded beatmap. */
-  getBeatmap(): Promise<Beatmap> {
-    return this.client.beatmap();
-  }
-
-  /** The FFT magnitudes of the loaded audio. */
-  getFft(time: number, magnitudes: number): Promise<FftResult> {
-    return this.client.getFft({ time, magnitudes });
-  }
-
-  /** The active timing point at a time. */
-  getTimingPointAt(time: number): Promise<ControlPoint> {
-    return this.client.timingPointAt({ time });
-  }
-
-  /** The loaded audio duration in milliseconds. */
-  audioDuration(): Promise<number> {
-    return this.client.audioDuration();
-  }
-
-  /** Starts a transaction: changes can be rolled back or committed. */
-  beginTransaction(): Promise<void> {
-    return this.client.beginTransaction();
-  }
-
-  /** Accepts the most recent transaction. */
-  commitTransaction(): Promise<boolean> {
-    return this.client.commitTransaction();
-  }
-
-  /** Restores the storyboard to the most recent transaction's start. */
-  rollbackTransaction(): Promise<boolean> {
-    return this.client.rollbackTransaction();
-  }
-
-  /** The number of sprites on the storyboard. */
-  spriteCount(): Promise<number> {
-    return this.client.spriteCount();
-  }
-
-  /** The built storyboard model. */
-  storyboard(): Promise<Storyboard> {
-    return this.client.storyboard();
-  }
-
-  /** Whether {@link dispose} has released the underlying runtime. */
-  get isDisposed(): boolean {
-    return this.client.isDisposed;
-  }
-
-  /** Releases the underlying runtime. */
-  dispose(): void {
-    this.client.dispose();
-  }
-
-  /** Builds the storyboard (the effect entry point). */
-  abstract generate(): Promise<void>;
 }
 
 /** Runs an effect's `generate()` against a fresh generator. */

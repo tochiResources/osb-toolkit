@@ -2,6 +2,7 @@ from __future__ import annotations
 
 from dataclasses import asdict, dataclass
 from typing import Any, Dict, List, Optional, Union
+from ..api_client import ApiClient
 
 from ..models.bake_options import BakeOptions
 from ..models.beatmap import Beatmap
@@ -1129,6 +1130,8 @@ class GeneratorContextOptions:
     """Configure generator context paths and metadata."""
     # The script base identifier.
     baseName: Optional[str] = None
+    # The storyboard height in pixels (default `480`).
+    height: Optional[float] = None
     # The mapset root directory.
     mapsetPath: Optional[str] = None
     # Whether the effect is marked multithreaded.
@@ -1141,6 +1144,8 @@ class GeneratorContextOptions:
     randomSeed: Optional[int] = None
     # The storyboard folder name.
     storyboardFolder: Optional[str] = None
+    # The storyboard width in pixels (default `640`).
+    width: Optional[float] = None
 
 @dataclass
 class GeneratorGroupOptions:
@@ -2635,6 +2640,18 @@ class WorldTimeOptions:
     world: World
     # The query time in milliseconds (any time when omitted).
     time: Optional[float] = None
+
+@dataclass
+class GeneratorOptions(GeneratorContextOptions):
+    """Global options for a Generator runtime."""
+    # The client configuration used to execute generated API requests.
+    configuration: Optional[ApiClient] = None
+
+@dataclass
+class StoryboardOptions(GeneratorContextOptions):
+    """Global options for a scoped storyboard runtime."""
+    # Whether to close the runtime after the callback completes (default `True`).
+    dispose: bool = True
 
 
 _FIELD_NAMES: Dict[str, str] = {

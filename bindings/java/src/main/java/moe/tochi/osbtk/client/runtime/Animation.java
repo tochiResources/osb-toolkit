@@ -16,7 +16,15 @@ public abstract class Animation extends moe.tochi.osbtk.client.base.runtime.Anim
         initializeClient(lease);
     }
 
-    static Animation createClient(ApiClient apiClient, int layer, int sprite) {
+    /**
+     * Creates a Animation client on a live runtime session.
+     *
+     * @param apiClient the API client
+     * @param layer the layer handle
+     * @param sprite the sprite handle
+     * @return the Animation client
+     */
+    public static Animation createClient(ApiClient apiClient, int layer, int sprite) {
         return new AnimationImpl(ClientSessions.runtime(apiClient, 640.0, 480.0), layer, sprite);
     }
 

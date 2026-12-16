@@ -1639,7 +1639,8 @@ function emitBaseClass(
     .filter(op => !isCppGeneratorLookup(tag, op))
     .map(op => {
       const info = cppMethodInfo(tag, op, optionFor(contract, op), runtime);
-      return `${info.doc}    ${runtime ? '' : 'static '}${info.result} ${info.name}(${info.params})${info.isConst ? ' const' : ''};`;
+      const virtual = runtime && tag === 'Generator' && op.name === 'generate' ? 'virtual ' : '';
+      return `${info.doc}    ${runtime ? virtual : 'static '}${info.result} ${info.name}(${info.params})${info.isConst ? ' const' : ''};`;
     })
     .join('\n\n');
   const hooks = runtime ? cppRuntimeHooks(tag) : '';
@@ -1782,8 +1783,21 @@ inline ${tag}::~${tag}() = default;`;
   switch (tag) {
     case 'Generator':
       ctor = `    /// Creates a generator client bound to a live native runtime. Remember to dispose it after use when initialized explicitly.
-    explicit Generator(const Library& library, double width = 640.0, double height = 480.0)
-        : detail::GeneratorBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height)) {}`;
+    explicit Generator(const Library& library, const GeneratorOptions& options = {})
+        : detail::GeneratorBase(
+              library,
+              std::make_shared<detail::RuntimeBridge>(
+                  options.configuration != nullptr ? *options.configuration : library,
+                  options.width.value_or(640.0),
+                  options.height.value_or(480.0))) {}
+    /// Creates a generator client using options carrying its configuration library.
+    explicit Generator(const GeneratorOptions& options)
+        : detail::GeneratorBase(
+              detail::require_library(options.configuration),
+              std::make_shared<detail::RuntimeBridge>(
+                  detail::require_library(options.configuration),
+                  options.width.value_or(640.0),
+                  options.height.value_or(480.0))) {}`;
       break;
     case 'Audio':
       ctor = `    /// Creates an audio client sharing a generator runtime bridge.
@@ -1844,6 +1858,7 @@ inline ${tag}::~${tag}() = default;`;
   }
   const friendClasses = [
     'Generator',
+    'EffectGenerator',
     'Layer',
     'Group',
     'Sample',
@@ -2046,17 +2061,50 @@ export function emitCppOsbClient(): void {
     ...cppOsbClientTags.map(tag => ({ tag, runtime: false })),
     ...runtimeOrder.map(tag => ({ tag, runtime: true })),
   ];
-  const forwardDecls = runtimeOrder
+  const forwardDecls = `${runtimeOrder
     .map(tag => `/// Forward declaration of the public \`${tag}\` client.\nclass ${tag};`)
-    .join('\n');
+    .join(
+      '\n'
+    )}\n/// Forward declaration of the abstract effect generator.\nclass EffectGenerator;`;
   const baseText = allTags
     .map(({ tag, runtime }) =>
       emitBaseClass(tag, contract.operations.get(tag) ?? [], contract, runtime)
     )
     .join('\n\n');
+  const effectGeneratorClass = `/// The abstract effect-script generator mirroring the concrete Generator.
+class EffectGenerator : public detail::GeneratorBase {
+public:
+    /// Creates an effect generator bound to a live native runtime.
+    explicit EffectGenerator(const Library& library, const GeneratorOptions& options = {})
+        : detail::GeneratorBase(
+              library,
+              std::make_shared<detail::RuntimeBridge>(
+                  options.configuration != nullptr ? *options.configuration : library,
+                  options.width.value_or(640.0),
+                  options.height.value_or(480.0))) {}
+    /// Creates an effect generator using options carrying its configuration library.
+    explicit EffectGenerator(const GeneratorOptions& options)
+        : detail::GeneratorBase(
+              detail::require_library(options.configuration),
+              std::make_shared<detail::RuntimeBridge>(
+                  detail::require_library(options.configuration),
+                  options.width.value_or(640.0),
+                  options.height.value_or(480.0))) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+    /// Creates the public layer client for a layer handle.
+    Layer create_layer_client(int handle) override { return Layer(*library_, bridge_, handle); }
+    /// Creates the public group client for a layer handle.
+    Group create_group_client(int handle) override { return Group(*library_, bridge_, handle); }
+    /// Creates the public sprite client for a layer/sprite handle pair.
+    Sprite create_sprite_client(int layer, int sprite) override { return Sprite(*library_, bridge_, layer, sprite); }
+    /// Builds the storyboard (the effect entry point).
+    Json generate() override = 0;
+};`;
   const publicClassText = [
     ...cppOsbClientTags.map(tag => emitPublicClass(tag, false)),
     ...runtimeOrder.map(tag => emitPublicClass(tag, true)),
+    effectGeneratorClass,
   ].join('\n\n');
   const baseDefinitionText = allTags
     .map(({ tag, runtime }) =>
@@ -2173,6 +2221,14 @@ inline sdk::PointList parse_points(const Json& value) {
     return list;
 }
 
+/// Resolves a required configuration library pointer.
+inline const Library& require_library(const Library* library) {
+    if (library == nullptr) {
+        throw std::runtime_error("osbtk: GeneratorOptions requires a configuration library");
+    }
+    return *library;
+}
+
 /// Owns one native storyboard runtime shared by generated runtime clients.
 struct RuntimeBridge {
     /// The owned low-level runtime.
@@ -2202,6 +2258,18 @@ inline const Library& stateless_library() {
 ${modelText}
 
 ${optionText}
+
+/// Global options for a Generator runtime.
+struct GeneratorOptions : GeneratorContextOptions {
+    /// The optional library configuration used to execute requests.
+    const Library* configuration = nullptr;
+};
+
+/// Global options for a scoped storyboard runtime.
+struct StoryboardOptions : GeneratorContextOptions {
+    /// Whether to destroy the runtime after the callback completes (default \`true\`).
+    bool dispose = true;
+};
 
 ${serializerDecls}
 
@@ -2241,13 +2309,27 @@ struct StoryboardRuntimeGuard {
 /// runtime afterwards unless \`options.dispose\` is false, including when
 /// \`callback\` throws. Returns the callback's result.
 template <typename Callback>
-auto create_storyboard(const Library& library, const sdk::StoryboardOptions& options, Callback&& callback)
+auto create_storyboard(const Library& library, const StoryboardOptions& options, Callback&& callback)
     -> decltype(callback(std::declval<Generator&>())) {
+    GeneratorOptions generator_options;
+    generator_options.width = options.width;
+    generator_options.height = options.height;
     detail::StoryboardRuntimeGuard guard{
-        new Generator(library, options.width, options.height),
+        new Generator(library, generator_options),
         options.dispose,
     };
     return callback(*guard.runtime);
+}
+
+/// Creates a runtime using the legacy SDK storyboard options.
+template <typename Callback>
+auto create_storyboard(const Library& library, const sdk::StoryboardOptions& options, Callback&& callback)
+    -> decltype(callback(std::declval<Generator&>())) {
+    StoryboardOptions converted;
+    converted.width = options.width;
+    converted.height = options.height;
+    converted.dispose = options.dispose;
+    return create_storyboard(library, converted, std::forward<Callback>(callback));
 }
 
 /// Creates a runtime, runs \`callback\` with it and destroys the runtime
@@ -2255,7 +2337,7 @@ auto create_storyboard(const Library& library, const sdk::StoryboardOptions& opt
 template <typename Callback>
 auto create_storyboard(const Library& library, Callback&& callback)
     -> decltype(callback(std::declval<Generator&>())) {
-    return create_storyboard(library, sdk::StoryboardOptions{}, std::forward<Callback>(callback));
+    return create_storyboard(library, StoryboardOptions{}, std::forward<Callback>(callback));
 }
 
 /// Configures the shared stateless native bridge from an explicit library.

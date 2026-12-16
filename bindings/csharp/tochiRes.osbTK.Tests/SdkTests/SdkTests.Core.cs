@@ -35,7 +35,9 @@ public partial class SdkTests
     [Fact]
     public void ExposesTheGeneratedSceneObjectAndTextSurfaces()
     {
-        SceneNodeValue sprite = Entry.GeneratorClient.CreateSprite(SceneKind.Scene3d, "sb/dot.png");
+        SceneNodeValue sprite = Entry.Storyboarding.CreateStoryboard(sb =>
+            sb.CreateSprite(SceneKind.Scene3d, "sb/dot.png")
+        );
         Assert.Equal(Node3dKind.Sprite, sprite.Node3d.Kind);
         var scene = new Scene
         {
@@ -43,7 +45,9 @@ public partial class SdkTests
                 nodes: new List<Node3d> { sprite.Node3d }
             ),
         };
-        Storyboard storyboard = Entry.GeneratorClient.GenerateScene(scene);
+        Storyboard storyboard = Entry.Storyboarding.CreateStoryboard(sb =>
+            sb.GenerateScene(scene)
+        );
         Assert.NotEmpty(storyboard.Layers);
 
         Node3d mesh = tochiRes.osbTK.Client.Runtime.Object3d.ParseObj(

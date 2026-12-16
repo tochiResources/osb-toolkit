@@ -46,7 +46,7 @@ public abstract class Audio : IDisposable
     /// <summary>
     /// Releases the client's native bridge.
     /// </summary>
-    public void Dispose()
+    public virtual void Dispose()
     {
         if (IsDisposed)
         {

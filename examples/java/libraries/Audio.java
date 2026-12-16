@@ -19,7 +19,9 @@ public final class Audio {
             Examples.writeWav(wavPath);
             var audio =
                     new moe.tochi.osbtk.client.runtime.Generator(
-                            Examples.statelessClient()).createAudio();
+                            moe.tochi.osbtk.client.GeneratorOptions.builder()
+                                    .configuration(Examples.statelessClient())
+                                    .build()).createAudio();
 
             Object audioFft =
                     Examples.attempt(

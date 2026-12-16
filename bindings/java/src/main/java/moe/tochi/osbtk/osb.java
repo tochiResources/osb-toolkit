@@ -645,7 +645,18 @@ public final class osb {
                 StoryboardOptions options, StoryboardAction action) throws Exception {
             java.util.Objects.requireNonNull(options, "options");
             java.util.Objects.requireNonNull(action, "action");
-            moe.tochi.osbtk.client.runtime.Generator sb = new moe.tochi.osbtk.client.runtime.Generator(options.width, options.height);
+            moe.tochi.osbtk.client.runtime.Generator sb = new moe.tochi.osbtk.client.runtime.Generator(
+                    moe.tochi.osbtk.client.GeneratorOptions.builder()
+                            .baseName(options.baseName)
+                            .mapsetPath(options.mapsetPath)
+                            .multithreaded(options.multithreaded)
+                            .name(options.name)
+                            .projectPath(options.projectPath)
+                            .randomSeed(options.randomSeed)
+                            .storyboardFolder(options.storyboardFolder)
+                            .width(options.width)
+                            .height(options.height)
+                            .build());
             try {
                 action.accept(sb);
                 return sb.storyboard();
@@ -1406,197 +1417,53 @@ public final class osb {
     }
 
     /**
-     * A storyboard generator (the {@code StoryboardObjectGenerator} equivalent).
-     * Subclass it and override {@link #generate()}. It is backed by a live
-     * superset {@link moe.tochi.osbtk.client.runtime.Generator}.
+     * The abstract storyboard effect generator. Subclass it and override
+     * {@link #generate()}; it mirrors the concrete runtime Generator while
+     * inheriting the generated abstract base generator.
      */
-    public abstract static class Generator implements AutoCloseable {
-        private final moe.tochi.osbtk.client.runtime.Generator client;
-
+    public abstract static class Generator extends moe.tochi.osbtk.client.base.runtime.Generator {
         protected Generator() {
-            this(640.0, 480.0);
+            this(moe.tochi.osbtk.client.GeneratorOptions.builder().build());
         }
 
         protected Generator(double width, double height) {
-            this.client = new moe.tochi.osbtk.client.runtime.Generator(width, height);
+            this(moe.tochi.osbtk.client.GeneratorOptions.builder().width(width).height(height).build());
         }
 
-        protected Generator(ApiClient apiClient) {
-            this.client = new moe.tochi.osbtk.client.runtime.Generator(apiClient);
+        protected Generator(double width) {
+            this(width, 480.0);
         }
 
-        /** The live client surface. */
-        protected final moe.tochi.osbtk.client.runtime.Generator client() {
-            return client;
+        protected Generator(moe.tochi.osbtk.client.GeneratorOptions options) {
+            this(ClientSessions.runtime(
+                    java.util.Objects.requireNonNull(options, "options").configuration,
+                    options.width != null ? options.width : 640.0,
+                    options.height != null ? options.height : 480.0));
         }
 
-        /** {@code CreateSprite}. */
-        public moe.tochi.osbtk.client.runtime.Sprite createSprite(
-                String layer, String path, OsbOrigin origin) throws ApiException {
-            return getLayer(layer).createSprite(path, origin);
+        private Generator(ClientLease lease) {
+            super(new moe.tochi.osbtk.api.GeneratorAPI(lease.apiClient()));
+            initializeClient(lease);
         }
 
-        /** {@code CreateSample}. */
-        public void createSample(String layer, String path, double time, double volume)
-                throws ApiException {
-            getLayer(layer).createSample(path, time, volume);
-        }
-
-        /** {@code GetBeatmap}. */
-        public Beatmap getBeatmap() throws ApiException {
-            return client.beatmap();
-        }
-
-        /** {@code GetFft}. */
-        public FftResult getFft(double time, int magnitudes) throws ApiException {
-            return client.getFft(
-                    moe.tochi.osbtk.client.GetFftOptions.builder()
-                            .time(time)
-                            .magnitudes(magnitudes)
-                            .build());
-        }
-
-        /** {@code GetTimingPointAt}. */
-        public ControlPoint getTimingPointAt(double time) throws ApiException {
-            return client.timingPointAt(
-                    moe.tochi.osbtk.client.TimeOptions.builder().time(time).build());
-        }
-
-        /** The number of sprites on the storyboard. */
-        public int spriteCount() throws ApiException {
-            return client.spriteCount();
-        }
-
-        /** The built storyboard model, so {@code generate()}'s result can be read back. */
-        public moe.tochi.osbtk.model.Storyboard storyboard() throws ApiException {
-            return client.storyboard();
-        }
-
-        /** The loaded audio duration in milliseconds. */
-        public double audioDuration() throws ApiException {
-            return client.audioDuration();
-        }
-
-        /** Starts a transaction: changes can be rolled back or committed. */
-        public void beginTransaction() throws ApiException {
-            client.beginTransaction();
-        }
-
-        /** Accepts the most recent transaction. */
-        public boolean commitTransaction() throws ApiException {
-            return client.commitTransaction();
-        }
-
-        /** Restores the storyboard to the most recent transaction's start. */
-        public boolean rollbackTransaction() throws ApiException {
-            return client.rollbackTransaction();
-        }
-
-        /** Whether the generator has been closed. */
-        public boolean isClosed() {
-            return client.isClosed();
-        }
-
-        /** Frees the underlying runtime. */
         @Override
-        public void close() {
-            client.close();
+        protected moe.tochi.osbtk.client.runtime.Layer createLayerClient(int handle) {
+            return moe.tochi.osbtk.client.runtime.Layer.createClient(clientConfiguration, handle);
         }
 
-        /** {@code GetLayer}: a layer that creates sprites/animations/samples. */
-        public moe.tochi.osbtk.client.runtime.Layer getLayer(String name) throws ApiException {
-            return client.getLayer(name);
+        @Override
+        protected moe.tochi.osbtk.client.runtime.Group createGroupClient(int handle) {
+            return moe.tochi.osbtk.client.runtime.Group.createClient(clientConfiguration, handle);
         }
 
-        /** {@code GetLayer}: creates a layer on first use with the given osu! layer assignment. */
-        public moe.tochi.osbtk.client.runtime.Layer getLayer(String name, OsbLayer osbLayer)
-                throws ApiException {
-            return client.getLayer(name, osbLayer);
+        @Override
+        protected moe.tochi.osbtk.client.runtime.Sprite createSpriteClient(int layer, int sprite) {
+            return moe.tochi.osbtk.client.runtime.Sprite.createClient(clientConfiguration, layer, sprite);
         }
 
-        /** {@code GetLayer}: resolves a layer by index. */
-        public moe.tochi.osbtk.client.runtime.Layer getLayer(int index) throws ApiException {
-            return client.getLayer(index);
+        @Override
+        protected moe.tochi.osbtk.client.runtime.Audio createAudioClient() {
+            return moe.tochi.osbtk.client.runtime.Audio.createClient(clientConfiguration);
         }
-
-        /** {@code GetLayer}: resolves a layer by index constrained to an osu! layer. */
-        public moe.tochi.osbtk.client.runtime.Layer getLayer(int index, OsbLayer osbLayer)
-                throws ApiException {
-            return client.getLayer(index, osbLayer);
-        }
-
-        /** {@code GetLayer}: resolves a layer by name or index using options. */
-        public moe.tochi.osbtk.client.runtime.Layer getLayer(LayerHandleOptions options)
-                throws ApiException {
-            return client.getLayer(options);
-        }
-
-        /** {@code GetLayer}: resolves a standard osu! layer. */
-        public moe.tochi.osbtk.client.runtime.Layer getLayer(OsbLayer layer) throws ApiException {
-            return client.getLayer(layer.toString());
-        }
-
-        /** Finds a storyboard sprite by global index. */
-        public moe.tochi.osbtk.client.runtime.Sprite getSprite(int index) throws ApiException {
-            return client.getSprite(index);
-        }
-
-        /** Finds a storyboard sprite by name. */
-        public moe.tochi.osbtk.client.runtime.Sprite getSprite(String name) throws ApiException {
-            return client.getSprite(name);
-        }
-
-        /** Finds a generated line node by index. */
-        public Node3d getLine(int index) throws ApiException {
-            return client.getLine(index);
-        }
-
-        /** Finds a generated line node by name. */
-        public Node3d getLine(String name) throws ApiException {
-            return client.getLine(name);
-        }
-
-        /** Finds a generated triangle node by index. */
-        public Node3d getTriangle(int index) throws ApiException {
-            return client.getTriangle(index);
-        }
-
-        /** Finds a generated triangle node by name. */
-        public Node3d getTriangle(String name) throws ApiException {
-            return client.getTriangle(name);
-        }
-
-        /** Finds a generated mesh node by index. */
-        public Node3d getMesh(int index) throws ApiException {
-            return client.getMesh(index);
-        }
-
-        /** Finds a generated mesh node by name. */
-        public Node3d getMesh(String name) throws ApiException {
-            return client.getMesh(name);
-        }
-
-        /** Finds a generator scene by index. */
-        public Scene getScene(int index) throws ApiException {
-            return client.getScene(index);
-        }
-
-        /** Finds a generator scene by name. */
-        public Scene getScene(String name) throws ApiException {
-            return client.getScene(name);
-        }
-
-        /** Finds a generator or scene camera by index. */
-        public SceneCameraValue getCamera(int index) throws ApiException {
-            return client.getCamera(index);
-        }
-
-        /** Finds a generator or scene camera by name. */
-        public SceneCameraValue getCamera(String name) throws ApiException {
-            return client.getCamera(name);
-        }
-
-        /** {@code Generate}: build the storyboard. */
-        public abstract void generate() throws ApiException;
     }
 }

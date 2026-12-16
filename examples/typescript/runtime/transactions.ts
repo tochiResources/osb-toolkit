@@ -6,21 +6,21 @@
 import { OsbOrigin, createStoryboard } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
-  await createStoryboard({ width: 640, height: 480 }, async sb => {
-    const foreground = await sb.getLayer('Foreground');
+  await createStoryboard({ width: 640, height: 480 }, async generator => {
+    const foreground = await generator.getLayer('Foreground');
 
-    sb.beginTransaction();
+    generator.beginTransaction();
     await foreground.createSprite('sb/temporary.png', OsbOrigin.Centre);
-    const rolledBack = sb.rollbackTransaction();
+    const rolledBack = generator.rollbackTransaction();
 
-    sb.beginTransaction();
+    generator.beginTransaction();
     await foreground.createSprite('sb/committed.png', OsbOrigin.Centre);
-    const committed = sb.commitTransaction();
+    const committed = generator.commitTransaction();
 
-    await sb.beginTransaction();
-    const generatorRolledBack = await sb.rollbackTransaction();
-    await sb.beginTransaction();
-    const generatorCommitted = await sb.commitTransaction();
+    await generator.beginTransaction();
+    const generatorRolledBack = await generator.rollbackTransaction();
+    await generator.beginTransaction();
+    const generatorCommitted = await generator.commitTransaction();
 
     console.log({ rolledBack, committed, generatorRolledBack, generatorCommitted });
   });

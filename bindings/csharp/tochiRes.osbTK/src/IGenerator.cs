@@ -8,13 +8,13 @@ namespace tochiRes.osbTK;
 public interface IGenerator : IDisposable
 {
     /// <summary>The loaded beatmap.</summary>
-    Beatmap? Beatmap { get; }
+    Beatmap? Beatmap();
 
     /// <summary>The number of sprites on the storyboard.</summary>
-    int SpriteCount { get; }
+    int SpriteCount();
 
     /// <summary>The built storyboard model.</summary>
-    Storyboard Storyboard { get; }
+    Storyboard Storyboard();
 
     /// <summary>Whether <see cref="IDisposable.Dispose"/> has released this generator.</summary>
     bool IsDisposed { get; }
@@ -27,9 +27,6 @@ public interface IGenerator : IDisposable
 
     /// <summary>Resolves a layer by options.</summary>
     Client.Runtime.Layer GetLayer(Client.LayerHandleOptions options);
-
-    /// <summary>Returns a standard layer.</summary>
-    Client.Runtime.Layer GetLayer(OsbLayer layer);
 
     /// <summary>Finds a storyboard sprite by global index.</summary>
     Client.Runtime.Sprite GetSprite(int index);
@@ -68,7 +65,7 @@ public interface IGenerator : IDisposable
     SceneCameraValue GetCamera(string name);
 
     /// <summary>The loaded audio duration in milliseconds.</summary>
-    double AudioDuration { get; }
+    double AudioDuration();
 
     /// <summary>The FFT magnitudes of the loaded audio.</summary>
     FftResult GetFft(double time, int magnitudes);
@@ -86,5 +83,5 @@ public interface IGenerator : IDisposable
     bool RollbackTransaction();
 
     /// <summary>Builds the storyboard (the effect entry point).</summary>
-    void Generate();
+    Storyboard Generate();
 }

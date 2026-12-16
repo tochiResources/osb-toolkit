@@ -25,19 +25,3 @@ func Client() (*ClientAPI, error) {
 type Disposable interface {
 	Close()
 }
-
-// StoryboardOptions holds the global options for the runtime initialized by
-// CreateStoryboard. Zero values use the defaults (640x480, Dispose true).
-type StoryboardOptions struct {
-	Width  float64
-	Height float64
-	// Dispose controls whether the runtime is closed after the callback
-	// completes. Nil uses the default (true); set to false to keep the runtime
-	// alive for the caller to close explicitly.
-	Dispose *bool
-}
-
-// DefaultStoryboardOptions returns the default storyboard options (640x480).
-func DefaultStoryboardOptions() StoryboardOptions {
-	return StoryboardOptions{Width: 640, Height: 480}
-}

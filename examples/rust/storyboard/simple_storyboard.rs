@@ -13,7 +13,7 @@ use helpers::{create_temp_root, v2, OSU};
 use osb_sdk::models::{
     Easing, OptimizeOptions, OsbLoopType, OsbOrigin, SampleHandle, ScalarResult,
 };
-use osb_sdk::osb_client::{Client as OsbClient, OptimizeStoryboardOptions, TextRequestOptions};
+use osb_sdk::osb_client::{Client, OptimizeStoryboardOptions, TextRequestOptions};
 use osb_sdk::{diagnostics, io, run, Error, Generate, Generator};
 
 struct SimpleStoryboard;
@@ -135,12 +135,12 @@ impl Generate for SimpleStoryboard {
 
 fn main() -> Result<(), Box<dyn std::error::Error>> {
     let mut effect = SimpleStoryboard;
-    let mut generator = run(&mut effect, 640.0, 480.0)?;
+    let mut generator = run(&mut effect, (640.0, 480.0))?;
 
     // Inspect the live model and helper-created handles.
     let storyboard = generator.storyboard()?;
     let sprite_count = generator.sprite_count()?;
-    let _client = OsbClient::new();
+    let _client = Client::new();
 
     // Lossless `.osb` export from the live model, then diagnose and parse it.
     let exported = osb_sdk::osb_client::Optimize::optimize_storyboard(OptimizeStoryboardOptions {

@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import shared.helpers  # noqa: F401  (adds bindings/python to sys.path)
 
-from osbtk import client
+from osbtk import Generator, client
 from osbtk.client.options import (
     GeneratorSpriteCreateOptions,
     Line2dCreateOptions,
@@ -34,13 +34,14 @@ def main() -> None:
             name="root",
         )
     )
-    sprite = client.generator.create_sprite(
-        GeneratorSpriteCreateOptions(
-            dimension=SceneKind.SCENE2D,
-            texturePath="sb/dot.png",
-            origin=OsbOrigin.CENTRE,
-        )
-    ).node2d
+    with Generator() as generator:
+        sprite = generator.create_sprite(
+            GeneratorSpriteCreateOptions(
+                dimension=SceneKind.SCENE2D,
+                texturePath="sb/dot.png",
+                origin=OsbOrigin.CENTRE,
+            )
+        ).node2d
     camera = client.scene2d.create_camera()
     line = client.line2d.create(
         Line2dCreateOptions(

@@ -16,7 +16,14 @@ public abstract class Group extends moe.tochi.osbtk.client.base.runtime.Group im
         initializeClient(lease);
     }
 
-    static Group createClient(ApiClient apiClient, int handle) {
+    /**
+     * Creates a Group client on a live runtime session.
+     *
+     * @param apiClient the API client
+     * @param handle the layer or group handle
+     * @return the Group client
+     */
+    public static Group createClient(ApiClient apiClient, int handle) {
         return new GroupImpl(ClientSessions.runtime(apiClient, 640.0, 480.0), handle);
     }
 

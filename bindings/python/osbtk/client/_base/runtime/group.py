@@ -42,10 +42,10 @@ from typing import overload
 from typing import TYPE_CHECKING
 
 if TYPE_CHECKING:
-    from ...runtime.animation import Animation as AnimationClient
-    from ...runtime.group import Group as GroupClient
-    from ...runtime.sample import Sample as SampleClient
-    from ...runtime.sprite import Sprite as SpriteClient
+    from ...runtime.animation import Animation
+    from ...runtime.group import Group as GroupRuntime
+    from ...runtime.sample import Sample
+    from ...runtime.sprite import Sprite
 
 
 class Group(Disposable, ABC):
@@ -93,19 +93,19 @@ class Group(Disposable, ABC):
         """The concrete superset client kind."""
 
     @abstractmethod
-    def _create_sprite_client(self, layer: int, sprite: int) -> SpriteClient:
+    def _create_sprite_client(self, layer: int, sprite: int) -> Sprite:
         """Creates the public sprite client for a layer/sprite handle pair."""
 
     @abstractmethod
-    def _create_animation_client(self, layer: int, sprite: int) -> AnimationClient:
+    def _create_animation_client(self, layer: int, sprite: int) -> Animation:
         """Creates the public animation client for a layer/sprite handle pair."""
 
     @abstractmethod
-    def _create_sample_client(self, layer: int, sample: int) -> SampleClient:
+    def _create_sample_client(self, layer: int, sample: int) -> Sample:
         """Creates the public sample client for a layer/sample handle pair."""
 
     @abstractmethod
-    def _create_group_client(self, handle: int) -> GroupClient:
+    def _create_group_client(self, handle: int) -> GroupRuntime:
         """Creates the public group client for a child group handle."""
 
     @overload
@@ -483,7 +483,7 @@ class Group(Disposable, ABC):
         return self._api.commands(GroupRequest(layer=self._handle))
 
     @overload
-    def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2) -> AnimationClient:
+    def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2) -> Animation:
         """Create an animation sprite inside this group and return its layer/sprite handle.
 
         Args:
@@ -500,7 +500,7 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: Optional[str]) -> AnimationClient:
+    def create_animation(self, path: str, frames: int, frameDelay: float, loopType: OsbLoopType, origin: OsbOrigin, position: Vector2, layer: Optional[str]) -> Animation:
         """Create an animation sprite inside this group and return its layer/sprite handle.
 
         Args:
@@ -518,7 +518,7 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def create_animation(self, options: CreateAnimationOptions) -> AnimationClient:
+    def create_animation(self, options: CreateAnimationOptions) -> Animation:
         """Create an animation sprite inside this group and return its layer/sprite handle.
 
         Args:
@@ -529,7 +529,7 @@ class Group(Disposable, ABC):
         """
         ...
 
-    def create_animation(self, *args: object, **kwargs: object) -> AnimationClient:
+    def create_animation(self, *args: object, **kwargs: object) -> Animation:
         """Create an animation sprite inside this group and return its layer/sprite handle.
 
         Returns:
@@ -539,7 +539,7 @@ class Group(Disposable, ABC):
         handle = self._api.create_animation(CreateAnimationRequest(layer_handle=self._handle, **to_kwargs(options)))
         return self._create_animation_client(handle.layer, handle.sprite)
 
-    def create_group(self) -> GroupClient:
+    def create_group(self) -> GroupRuntime:
         """Create a nested child group inside this group and return its handle.
 
         Returns:
@@ -549,7 +549,7 @@ class Group(Disposable, ABC):
         return self._create_group_client(handle.layer)
 
     @overload
-    def create_sample(self, path: str, time: float) -> SampleClient:
+    def create_sample(self, path: str, time: float) -> Sample:
         """Create a sound sample inside this group and return its layer/sample handle.
 
         Args:
@@ -562,7 +562,7 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def create_sample(self, path: str, time: float, volume: Optional[float]) -> SampleClient:
+    def create_sample(self, path: str, time: float, volume: Optional[float]) -> Sample:
         """Create a sound sample inside this group and return its layer/sample handle.
 
         Args:
@@ -576,7 +576,7 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def create_sample(self, path: str, time: float, volume: Optional[float], layer: Optional[str]) -> SampleClient:
+    def create_sample(self, path: str, time: float, volume: Optional[float], layer: Optional[str]) -> Sample:
         """Create a sound sample inside this group and return its layer/sample handle.
 
         Args:
@@ -591,7 +591,7 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def create_sample(self, options: CreateSampleOptions) -> SampleClient:
+    def create_sample(self, options: CreateSampleOptions) -> Sample:
         """Create a sound sample inside this group and return its layer/sample handle.
 
         Args:
@@ -602,7 +602,7 @@ class Group(Disposable, ABC):
         """
         ...
 
-    def create_sample(self, *args: object, **kwargs: object) -> SampleClient:
+    def create_sample(self, *args: object, **kwargs: object) -> Sample:
         """Create a sound sample inside this group and return its layer/sample handle.
 
         Returns:
@@ -613,7 +613,7 @@ class Group(Disposable, ABC):
         return self._create_sample_client(handle.layer, handle.sample)
 
     @overload
-    def create_sprite(self, path: str, origin: OsbOrigin) -> SpriteClient:
+    def create_sprite(self, path: str, origin: OsbOrigin) -> Sprite:
         """Create a sprite inside this group and return its layer/sprite handle.
 
         Args:
@@ -626,7 +626,7 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def create_sprite(self, path: str, origin: OsbOrigin, position: Optional[Vector2]) -> SpriteClient:
+    def create_sprite(self, path: str, origin: OsbOrigin, position: Optional[Vector2]) -> Sprite:
         """Create a sprite inside this group and return its layer/sprite handle.
 
         Args:
@@ -640,7 +640,7 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def create_sprite(self, path: str, origin: OsbOrigin, position: Optional[Vector2], layer: Optional[str]) -> SpriteClient:
+    def create_sprite(self, path: str, origin: OsbOrigin, position: Optional[Vector2], layer: Optional[str]) -> Sprite:
         """Create a sprite inside this group and return its layer/sprite handle.
 
         Args:
@@ -655,7 +655,7 @@ class Group(Disposable, ABC):
         ...
 
     @overload
-    def create_sprite(self, options: CreateSpriteOptions) -> SpriteClient:
+    def create_sprite(self, options: CreateSpriteOptions) -> Sprite:
         """Create a sprite inside this group and return its layer/sprite handle.
 
         Args:
@@ -666,7 +666,7 @@ class Group(Disposable, ABC):
         """
         ...
 
-    def create_sprite(self, *args: object, **kwargs: object) -> SpriteClient:
+    def create_sprite(self, *args: object, **kwargs: object) -> Sprite:
         """Create a sprite inside this group and return its layer/sprite handle.
 
         Returns:

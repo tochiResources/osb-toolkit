@@ -55,7 +55,10 @@ export function bridgeFetch(exec: BridgeExec): FetchAPI {
  * helpers and the 3D bake.
  */
 export function nativeFetch(): FetchAPI {
-  return bridgeFetch(request => native.invoke(request));
+  return bridgeFetch(request => {
+    resolveIO();
+    return native.invoke(request);
+  });
 }
 
 /**
@@ -79,6 +82,7 @@ let sharedStatelessConfiguration: Configuration | undefined;
  * `configuration` and `api` members through this dynamic getter.
  */
 export function statelessConfiguration(): Configuration {
+  resolveIO();
   sharedStatelessConfiguration ??= nativeConfiguration();
   return sharedStatelessConfiguration;
 }
@@ -164,8 +168,10 @@ export function resolveRuntimeConfiguration(
   height = 480
 ): ResolvedClientConfiguration {
   if (configuration) {
+    resolveIO();
     return { configuration, dispose: () => {} };
   }
+  resolveIO();
   const handle = new native.Runtime(width, height);
   const owned: OwnedRuntime = {
     handle,

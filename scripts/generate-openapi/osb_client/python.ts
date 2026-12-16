@@ -197,6 +197,17 @@ function emitPythonOptions(dir: string, contract: Contract): void {
       return `@dataclass\nclass ${option.name}:\n${title}${properties}`;
     })
     .join('\n\n');
+  const customClasses = `@dataclass
+class GeneratorOptions(GeneratorContextOptions):
+    """Global options for a Generator runtime."""
+    # The client configuration used to execute generated API requests.
+    configuration: Optional[ApiClient] = None
+
+@dataclass
+class StoryboardOptions(GeneratorContextOptions):
+    """Global options for a scoped storyboard runtime."""
+    # Whether to close the runtime after the callback completes (default \`True\`).
+    dispose: bool = True`;
   const renames = [...fieldNames.entries()]
     .sort(([a], [b]) => a.localeCompare(b))
     .map(([identifier, name]) => `    ${JSON.stringify(identifier)}: ${JSON.stringify(name)},`)
@@ -228,14 +239,14 @@ def normalize_command_easing(easing: Any, cubic_bezier: Any = None) -> tuple[Any
         easing = Easing.NONE
     return easing, cubic_bezier
 `;
-  const text = `from __future__ import annotations\n\nfrom dataclasses import asdict, dataclass\nfrom typing import Any, Dict, List, Optional, Union\n${[
+  const text = `from __future__ import annotations\n\nfrom dataclasses import asdict, dataclass\nfrom typing import Any, Dict, List, Optional, Union\nfrom ..api_client import ApiClient\n${[
     ...refs,
   ]
     .sort()
     .map(type => `\nfrom ..models.${snake(type)} import ${type}`)
     .join(
       ''
-    )}\n\n${classes}\n\n\n${mapping}def to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert an osb_client options dataclass to request model keyword arguments."""\n    return {${keyExpression}: value for key, value in asdict(options).items() if value is not None}\n${normalizeHelpers}`;
+    )}\n\n${classes}\n\n${customClasses}\n\n\n${mapping}def to_kwargs(options: object) -> Dict[str, Any]:\n    """Convert an osb_client options dataclass to request model keyword arguments."""\n    return {${keyExpression}: value for key, value in asdict(options).items() if value is not None}\n${normalizeHelpers}`;
   writeFileSync(join(dir, 'options.py'), text, 'utf8');
 }
 
@@ -555,7 +566,7 @@ function emitPython(contract: Contract): void {
       }
     }
     const hasCommand = operations.some(op => op.name === 'command');
-    const clientType = (name: string) => `${name}Client`;
+    const clientType = (name: string) => (name === className ? `${name}Runtime` : name);
     const baseImports = [
       'from __future__ import annotations',
       '',
@@ -580,9 +591,10 @@ function emitPython(contract: Contract): void {
             'if TYPE_CHECKING:',
             ...[...baseClientRefs]
               .sort()
-              .map(
-                name =>
-                  `    from ...${sectionOf(name)}.${snake(name)} import ${name} as ${name}Client`
+              .map(name =>
+                name === className
+                  ? `    from ...${sectionOf(name)}.${snake(name)} import ${name} as ${name}Runtime`
+                  : `    from ...${sectionOf(name)}.${snake(name)} import ${name}`
               ),
           ]
         : []),
@@ -707,21 +719,21 @@ function emitPython(contract: Contract): void {
     const baseHooks: string[] = [];
     if (tag === 'Generator') {
       baseHooks.push(
-        '    @abstractmethod\n    def _create_layer_client(self, handle: int) -> LayerClient:\n        """Creates the public layer client for a layer handle."""',
-        '    @abstractmethod\n    def _create_group_client(self, handle: int) -> GroupClient:\n        """Creates the public group client for a layer handle."""',
-        '    @abstractmethod\n    def _create_sprite_client(self, layer: int, sprite: int) -> SpriteClient:\n        """Creates the public sprite client for a layer/sprite handle pair."""',
-        '    @abstractmethod\n    def _create_audio_client(self) -> AudioClient:\n        """Creates the public audio client sharing this generator runtime."""'
+        '    @abstractmethod\n    def _create_layer_client(self, handle: int) -> Layer:\n        """Creates the public layer client for a layer handle."""',
+        '    @abstractmethod\n    def _create_group_client(self, handle: int) -> Group:\n        """Creates the public group client for a layer handle."""',
+        '    @abstractmethod\n    def _create_sprite_client(self, layer: int, sprite: int) -> Sprite:\n        """Creates the public sprite client for a layer/sprite handle pair."""',
+        '    @abstractmethod\n    def _create_audio_client(self) -> Audio:\n        """Creates the public audio client sharing this generator runtime."""'
       );
     } else if (isLayer) {
       baseHooks.push(
-        '    @abstractmethod\n    def _create_sprite_client(self, layer: int, sprite: int) -> SpriteClient:\n        """Creates the public sprite client for a layer/sprite handle pair."""',
-        '    @abstractmethod\n    def _create_animation_client(self, layer: int, sprite: int) -> AnimationClient:\n        """Creates the public animation client for a layer/sprite handle pair."""',
-        '    @abstractmethod\n    def _create_sample_client(self, layer: int, sample: int) -> SampleClient:\n        """Creates the public sample client for a layer/sample handle pair."""',
-        '    @abstractmethod\n    def _create_group_client(self, handle: int) -> GroupClient:\n        """Creates the public group client for a child group handle."""'
+        `    @abstractmethod\n    def _create_sprite_client(self, layer: int, sprite: int) -> ${clientType('Sprite')}:\n        """Creates the public sprite client for a layer/sprite handle pair."""`,
+        `    @abstractmethod\n    def _create_animation_client(self, layer: int, sprite: int) -> ${clientType('Animation')}:\n        """Creates the public animation client for a layer/sprite handle pair."""`,
+        `    @abstractmethod\n    def _create_sample_client(self, layer: int, sample: int) -> ${clientType('Sample')}:\n        """Creates the public sample client for a layer/sample handle pair."""`,
+        `    @abstractmethod\n    def _create_group_client(self, handle: int) -> ${clientType('Group')}:\n        """Creates the public group client for a child group handle."""`
       );
     } else if (isSample) {
       baseHooks.push(
-        '    @abstractmethod\n    def _create_sample_client(self, layer: int, sample: int) -> SampleClient:\n        """Creates the public sample client for a layer/sample handle pair."""'
+        '    @abstractmethod\n    def _create_sample_client(self, layer: int, sample: int) -> SampleRuntime:\n        """Creates the public sample client for a layer/sample handle pair."""'
       );
     }
     const propertyAccessors = isSprite
@@ -772,7 +784,9 @@ function emitPython(contract: Contract): void {
             ? `from .${snake(name)} import ${name}, ${name}Impl`
             : `from .${snake(name)} import ${name}`
         ),
-      ...(tag === 'Generator' ? ['from .audio import Audio, AudioImpl'] : []),
+      ...(tag === 'Generator'
+        ? ['from .audio import Audio, AudioImpl', 'from ..options import GeneratorOptions']
+        : []),
     ];
     const dedupedPublicImports = [...new Set(publicImports)];
     const classDoc = (text: string) => `    """${text.replace(/\s+/g, ' ').trim()}"""`;
@@ -793,13 +807,26 @@ function emitPython(contract: Contract): void {
         ...
 
     @overload
-    def __init__(self, api_client: ApiClient) -> None:
-        """Creates a new \`Generator\` client using the given API client. Remember to close or dispose it after use when initialized explicitly."""
+    def __init__(self, options: GeneratorOptions) -> None:
+        """Creates a new \`Generator\` client using the given options. Remember to close or dispose it after use when initialized explicitly."""
         ...
 
-    def __init__(self, client_or_width: Any = None, height: float = 480.0, *, api_client: Optional[ApiClient] = None) -> None:
+    def __init__(self, options_or_width: Any = None, height: float = 480.0) -> None:
         """Creates a new \`Generator\` client. Remember to close or dispose it after use when initialized explicitly."""
-        if isinstance(client_or_width, (int, float)) and not isinstance(client_or_width, bool):\n            width = float(client_or_width)\n            height = float(height)\n        elif client_or_width is not None:\n            api_client = client_or_width\n            width = 640.0\n            height = 480.0\n        else:\n            width = 640.0\n            height = float(height)\n        lease = ClientSessions.runtime(api_client, width, height)\n        super().__init__(GeneratorAPI(lease.api_client))\n        self._configuration = lease.api_client\n        self._client_lease = lease`;
+        if isinstance(options_or_width, (int, float)) and not isinstance(options_or_width, bool):
+            options = GeneratorOptions(width=float(options_or_width), height=float(height))
+        elif options_or_width is None:
+            options = GeneratorOptions()
+        elif isinstance(options_or_width, GeneratorOptions):
+            options = options_or_width
+        else:
+            raise TypeError("Generator options must be a GeneratorOptions instance or a width number")
+        width = options.width if options.width is not None else 640.0
+        height = options.height if options.height is not None else 480.0
+        lease = ClientSessions.runtime(options.configuration, width, height)
+        super().__init__(GeneratorAPI(lease.api_client))
+        self._configuration = lease.api_client
+        self._client_lease = lease`;
       const publicHooks = [
         '    def _create_layer_client(self, handle: int) -> Layer:\n        """Creates the public layer client for a layer handle."""\n        return LayerImpl(self._configuration, handle)',
         '    def _create_group_client(self, handle: int) -> Group:\n        """Creates the public group client for a layer handle."""\n        return GroupImpl(self._configuration, handle)',

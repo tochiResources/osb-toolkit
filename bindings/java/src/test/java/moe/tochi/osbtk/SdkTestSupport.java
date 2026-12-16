@@ -4,6 +4,7 @@ import java.util.Map;
 
 import moe.tochi.osbtk.bridge.BridgeInterceptor;
 import moe.tochi.osbtk.model.OsbOrigin;
+import moe.tochi.osbtk.model.Storyboard;
 import moe.tochi.osbtk.bridge.NativeBridge;
 import okhttp3.OkHttpClient;
 
@@ -31,8 +32,9 @@ final class SdkTestSupport {
 
     static final class Pulse extends osb.Generator {
         @Override
-        public void generate() throws ApiException {
-            createSprite("Foreground", "sb/dot.png", OsbOrigin.CENTRE);
+        public Storyboard generate() throws ApiException {
+            getLayer("Foreground").createSprite("sb/dot.png", OsbOrigin.CENTRE);
+            return super.generate();
         }
     }
 }

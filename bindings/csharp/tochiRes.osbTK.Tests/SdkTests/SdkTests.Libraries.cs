@@ -170,17 +170,19 @@ public partial class SdkTests
         using Pulse effect = new();
         Assert.IsAssignableFrom<IDisposable>(effect);
         Assert.IsAssignableFrom<IGenerator>(effect);
-        effect.Generate();
-        Assert.Equal(1, effect.SpriteCount);
+        Storyboard storyboard = effect.Generate();
+        Assert.Equal(1, effect.SpriteCount());
+        Assert.Single(storyboard.Layers.Single(layer => layer.Identifier == "Foreground").Sprites);
     }
 
     private sealed class Pulse : Generator
     {
-        public override void Generate()
+        public override Storyboard Generate()
         {
             Layer layer = GetLayer("Foreground");
             Sprite sprite = layer.CreateSprite("sb/dot.png", OsbOrigin.Centre);
             sprite.Fade(0, 1.0);
+            return base.Generate();
         }
     }
 

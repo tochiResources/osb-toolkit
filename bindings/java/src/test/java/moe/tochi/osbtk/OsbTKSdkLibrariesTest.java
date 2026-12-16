@@ -89,11 +89,11 @@ class OsbTKSdkLibrariesTest {
 
         class Effect extends osb.Generator {
             @Override
-            public void generate() throws ApiException {
+            public Storyboard generate() throws ApiException {
                 Layer layer = getLayer("Foreground");
                 Sprite sprite = layer.createSprite("sb/dot.png", OsbOrigin.CENTRE);
                 sprite.fade(Easing.NONE, 0.0, 1000.0, 0.0, 1.0);
-                moe.tochi.osbtk.model.Storyboard storyboard = storyboard();
+                moe.tochi.osbtk.model.Storyboard storyboard = super.generate();
                 moe.tochi.osbtk.model.StoryboardLayer foreground =
                         storyboard.getLayers().stream()
                                 .filter(entry -> "Foreground".equals(entry.getIdentifier()))
@@ -101,6 +101,7 @@ class OsbTKSdkLibrariesTest {
                                 .orElseThrow();
                 captured[0] = foreground.getSprites().get(0).getTexturePath();
                 captured[1] = foreground.getSprites().get(0).getCommands().get(0).getKind().getValue();
+                return storyboard;
             }
         }
 
@@ -120,7 +121,7 @@ class OsbTKSdkLibrariesTest {
 
         class Effect extends osb.Generator {
             @Override
-            public void generate() throws ApiException {
+            public Storyboard generate() throws ApiException {
                 Layer group = getLayer("Group");
                 group.createSprite("sb/group.png", OsbOrigin.CENTRE);
                 Group child = group.createGroup();
@@ -133,6 +134,7 @@ class OsbTKSdkLibrariesTest {
                 result[1] = indexes.getLowest();
                 result[2] = spriteCount();
                 child.discard();
+                return super.generate();
             }
         }
 

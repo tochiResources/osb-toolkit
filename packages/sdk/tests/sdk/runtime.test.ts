@@ -241,20 +241,32 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
   });
 
   it('surfaces bridge errors', async () => {
-    const audio = await client.generator.createAudio();
-    await expect(audio.fft({ path: 'does-not-exist.wav' })).rejects.toThrow();
+    const sb = new Generator();
+    try {
+      const audio = await sb.createAudio();
+      await expect(audio.fft({ path: 'does-not-exist.wav' })).rejects.toThrow();
+    } finally {
+      sb.dispose();
+    }
   });
 
   it('raises typed errors for bridge failures', async () => {
-    const audio = await client.generator.createAudio();
-    const error = await audio.fft({ path: 'does-not-exist.wav' }).catch((value: unknown) => value);
-    expect(error).toBeInstanceOf(TochiResError);
-    expect(error).toBeInstanceOf(ResponseError);
-    expect(error).toMatchObject({
-      code: ErrorCode.ApiBadRequest,
-      category: 'api',
-      name: 'ResponseError',
-    });
+    const sb = new Generator();
+    try {
+      const audio = await sb.createAudio();
+      const error = await audio
+        .fft({ path: 'does-not-exist.wav' })
+        .catch((value: unknown) => value);
+      expect(error).toBeInstanceOf(TochiResError);
+      expect(error).toBeInstanceOf(ResponseError);
+      expect(error).toMatchObject({
+        code: ErrorCode.ApiBadRequest,
+        category: 'api',
+        name: 'ResponseError',
+      });
+    } finally {
+      sb.dispose();
+    }
   });
 
   it('drives the curve library', async () => {

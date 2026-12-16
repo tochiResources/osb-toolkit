@@ -21,6 +21,8 @@ var _ MappedNullable = &GeneratorContextRequest{}
 type GeneratorContextRequest struct {
 	// The script base identifier.
 	BaseName NullableString `json:"baseName,omitempty"`
+	// The storyboard height in pixels (default `480`).
+	Height NullableFloat64 `json:"height,omitempty"`
 	// The mapset root directory.
 	MapsetPath NullableString `json:"mapsetPath,omitempty"`
 	// Whether the effect is marked multithreaded.
@@ -33,6 +35,8 @@ type GeneratorContextRequest struct {
 	RandomSeed NullableInt64 `json:"randomSeed,omitempty"`
 	// The storyboard folder name.
 	StoryboardFolder NullableString `json:"storyboardFolder,omitempty"`
+	// The storyboard width in pixels (default `640`).
+	Width NullableFloat64 `json:"width,omitempty"`
 }
 
 // NewGeneratorContextRequest instantiates a new GeneratorContextRequest object
@@ -93,6 +97,49 @@ func (o *GeneratorContextRequest) SetBaseNameNil() {
 // UnsetBaseName ensures that no value is present for BaseName, not even an explicit nil
 func (o *GeneratorContextRequest) UnsetBaseName() {
 	o.BaseName.Unset()
+}
+
+// GetHeight returns the Height field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GeneratorContextRequest) GetHeight() float64 {
+	if o == nil || IsNil(o.Height.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.Height.Get()
+}
+
+// GetHeightOk returns a tuple with the Height field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GeneratorContextRequest) GetHeightOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Height.Get(), o.Height.IsSet()
+}
+
+// HasHeight returns a boolean if a field has been set.
+func (o *GeneratorContextRequest) HasHeight() bool {
+	if o != nil && o.Height.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetHeight gets a reference to the given NullableFloat64 and assigns it to the Height field.
+func (o *GeneratorContextRequest) SetHeight(v float64) {
+	o.Height.Set(&v)
+}
+
+// SetHeightNil sets the value for Height to be an explicit nil
+func (o *GeneratorContextRequest) SetHeightNil() {
+	o.Height.Set(nil)
+}
+
+// UnsetHeight ensures that no value is present for Height, not even an explicit nil
+func (o *GeneratorContextRequest) UnsetHeight() {
+	o.Height.Unset()
 }
 
 // GetMapsetPath returns the MapsetPath field value if set, zero value otherwise (both if not set or set to explicit null).
@@ -353,6 +400,49 @@ func (o *GeneratorContextRequest) UnsetStoryboardFolder() {
 	o.StoryboardFolder.Unset()
 }
 
+// GetWidth returns the Width field value if set, zero value otherwise (both if not set or set to explicit null).
+func (o *GeneratorContextRequest) GetWidth() float64 {
+	if o == nil || IsNil(o.Width.Get()) {
+		var ret float64
+		return ret
+	}
+	return *o.Width.Get()
+}
+
+// GetWidthOk returns a tuple with the Width field value if set, nil otherwise
+// and a boolean to check if the value has been set.
+// NOTE: If the value is an explicit nil, `nil, true` will be returned
+func (o *GeneratorContextRequest) GetWidthOk() (*float64, bool) {
+	if o == nil {
+		return nil, false
+	}
+	return o.Width.Get(), o.Width.IsSet()
+}
+
+// HasWidth returns a boolean if a field has been set.
+func (o *GeneratorContextRequest) HasWidth() bool {
+	if o != nil && o.Width.IsSet() {
+		return true
+	}
+
+	return false
+}
+
+// SetWidth gets a reference to the given NullableFloat64 and assigns it to the Width field.
+func (o *GeneratorContextRequest) SetWidth(v float64) {
+	o.Width.Set(&v)
+}
+
+// SetWidthNil sets the value for Width to be an explicit nil
+func (o *GeneratorContextRequest) SetWidthNil() {
+	o.Width.Set(nil)
+}
+
+// UnsetWidth ensures that no value is present for Width, not even an explicit nil
+func (o *GeneratorContextRequest) UnsetWidth() {
+	o.Width.Unset()
+}
+
 func (o GeneratorContextRequest) MarshalJSON() ([]byte, error) {
 	toSerialize, err := o.ToMap()
 	if err != nil {
@@ -365,6 +455,9 @@ func (o GeneratorContextRequest) ToMap() (map[string]interface{}, error) {
 	toSerialize := map[string]interface{}{}
 	if o.BaseName.IsSet() {
 		toSerialize["baseName"] = o.BaseName.Get()
+	}
+	if o.Height.IsSet() {
+		toSerialize["height"] = o.Height.Get()
 	}
 	if o.MapsetPath.IsSet() {
 		toSerialize["mapsetPath"] = o.MapsetPath.Get()
@@ -383,6 +476,9 @@ func (o GeneratorContextRequest) ToMap() (map[string]interface{}, error) {
 	}
 	if o.StoryboardFolder.IsSet() {
 		toSerialize["storyboardFolder"] = o.StoryboardFolder.Get()
+	}
+	if o.Width.IsSet() {
+		toSerialize["width"] = o.Width.Get()
 	}
 	return toSerialize, nil
 }

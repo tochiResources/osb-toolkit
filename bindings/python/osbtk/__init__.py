@@ -9,11 +9,12 @@ parsers/command helpers, the 3D bake and the shared motion-graphics helpers.
 from __future__ import annotations
 
 import inspect
-from dataclasses import dataclass
-from typing import Any, Callable, overload
+from abc import abstractmethod
+from typing import Any, Callable
 
 from osbtk import models  # noqa: F401  (re-export the generated models)
 from osbtk._native import bake3d, exec, fft, parse_osb, parse_osu, version
+from osbtk.api.generator_api import GeneratorAPI
 from osbtk.client import (
     Animation,
     Beatmap,
@@ -60,10 +61,19 @@ from osbtk.client import (
     Triangle3d,
     World,
 )
-from osbtk.client.options import GeneratorGroupOptions
-from osbtk.client_support import Disposable
+from osbtk.client._base.runtime.generator import Generator as GeneratorBase
+from osbtk.client.options import (
+    GeneratorContextOptions,
+    GeneratorGroupOptions,
+    GeneratorOptions,
+    StoryboardOptions,
+)
+from osbtk.client.runtime.audio import AudioImpl
+from osbtk.client.runtime.group import GroupImpl
+from osbtk.client.runtime.layer import LayerImpl
+from osbtk.client.runtime.sprite import SpriteImpl
+from osbtk.client_support import ClientSessions, Disposable
 from osbtk.libraries import Helpers, Storyboarding, Storyboarding3d
-from osbtk.libraries._client import STATELESS
 
 __all__ = [
     "client",
@@ -133,22 +143,20 @@ class _Client:
     subdivision = Subdivision
     procedural = Procedural
     text = Text
-    generator = Generator(api_client=STATELESS)
 
     def version(self) -> str:
         return version()
 
+    def create_storyboard(
+        self,
+        callback_or_options: Callable[[Generator], Any] | StoryboardOptions,
+        callback: Callable[[Generator], Any] | None = None,
+    ) -> Any:
+        """Creates a scoped storyboard generator using the module factory."""
+        return create_storyboard(callback_or_options, callback)
+
 
 client = _Client()
-
-
-@dataclass
-class StoryboardOptions:
-    """Global options for the runtime initialized by :func:`create_storyboard`."""
-
-    width: float = 640.0
-    height: float = 480.0
-    dispose: bool = True
 
 
 def create_storyboard(
@@ -174,14 +182,25 @@ def create_storyboard(
     if not callable(body):
         raise TypeError("create_storyboard requires a callback function")
 
-    sb = Generator(options.width, options.height)
+    generator_options = GeneratorOptions(
+        baseName=options.baseName,
+        mapsetPath=options.mapsetPath,
+        multithreaded=options.multithreaded,
+        name=options.name,
+        projectPath=options.projectPath,
+        randomSeed=options.randomSeed,
+        storyboardFolder=options.storyboardFolder,
+        width=options.width,
+        height=options.height,
+    )
+    generator = Generator(generator_options)
 
     def close() -> None:
         if options.dispose:
-            sb.close()
+            generator.close()
 
     try:
-        result = body(sb)
+        result = body(generator)
     except BaseException:
         close()
         raise
@@ -198,149 +217,55 @@ def create_storyboard(
     return result
 
 
-class EffectGenerator(Disposable):
-    """A storyboard generator (the ``StoryboardObjectGenerator`` equivalent).
-    Subclass it and override ``generate()``."""
+class EffectGenerator(GeneratorBase):
+    """An abstract storyboard effect generator.
 
-    def __init__(self, width: float = 640.0, height: float = 480.0) -> None:
-        self._client = Generator(width, height)
+    Mirrors the superset ``Generator`` while inheriting the abstract generated
+    base generator; subclass it and override :meth:`generate`.
+    """
 
-    def create_sprite(self, layer_or_options: Any, path: str | None = None, origin: str = "Centre") -> Any:
-        """Creates a sprite on a layer, or delegates a scene sprite request."""
-        if isinstance(layer_or_options, str):
-            return self.get_layer(layer_or_options).create_sprite(path or "", origin)
-        return self._client.create_sprite(layer_or_options)
+    def __init__(self, options_or_width: Any = None, height: float = 480.0) -> None:
+        if isinstance(options_or_width, (int, float)) and not isinstance(options_or_width, bool):
+            options = GeneratorOptions(width=float(options_or_width), height=float(height))
+        elif options_or_width is None:
+            options = GeneratorOptions()
+        elif isinstance(options_or_width, GeneratorOptions):
+            options = options_or_width
+        else:
+            raise TypeError(
+                "EffectGenerator options must be a GeneratorOptions instance or a width number"
+            )
+        width = options.width if options.width is not None else 640.0
+        height_value = options.height if options.height is not None else 480.0
+        lease = ClientSessions.runtime(options.configuration, width, height_value)
+        super().__init__(GeneratorAPI(lease.api_client))
+        self._configuration = lease.api_client
+        self._client_lease = lease
 
-    def get_layer(self, name_or_index: Any = None, osb_layer: Any = None, *, index: int | None = None) -> Layer:
-        """Resolves (or creates) a layer by name or index."""
-        if index is not None and name_or_index is None:
-            return self._client.get_layer(index=index, osb_layer=osb_layer)
-        return self._client.get_layer(name_or_index, osb_layer)
+    def _client_kind(self) -> str:
+        """The concrete superset client kind."""
+        return "EffectGenerator"
 
-    @overload
-    def get_sprite(self, index: int) -> Any: ...
-    @overload
-    def get_sprite(self, name: str) -> Any: ...
-    def get_sprite(self, index_or_name: Any) -> Any:
-        """Finds a storyboard sprite by global index or name."""
-        return self._client.get_sprite(index_or_name)
+    def _create_layer_client(self, handle: int) -> Layer:
+        """Creates the public layer client for a layer handle."""
+        return LayerImpl(self._configuration, handle)
 
-    @overload
-    def get_line(self, index: int) -> Any: ...
-    @overload
-    def get_line(self, name: str) -> Any: ...
-    def get_line(self, index_or_name: Any) -> Any:
-        """Finds a generated line node by index or name."""
-        return self._client.get_line(index_or_name)
+    def _create_group_client(self, handle: int) -> Group:
+        """Creates the public group client for a layer handle."""
+        return GroupImpl(self._configuration, handle)
 
-    @overload
-    def get_triangle(self, index: int) -> Any: ...
-    @overload
-    def get_triangle(self, name: str) -> Any: ...
-    def get_triangle(self, index_or_name: Any) -> Any:
-        """Finds a generated triangle node by index or name."""
-        return self._client.get_triangle(index_or_name)
+    def _create_sprite_client(self, layer: int, sprite: int) -> Sprite:
+        """Creates the public sprite client for a layer/sprite handle pair."""
+        return SpriteImpl(self._configuration, layer, sprite)
 
-    @overload
-    def get_mesh(self, index: int) -> Any: ...
-    @overload
-    def get_mesh(self, name: str) -> Any: ...
-    def get_mesh(self, index_or_name: Any) -> Any:
-        """Finds a generated mesh node by index or name."""
-        return self._client.get_mesh(index_or_name)
+    def _create_audio_client(self) -> Any:
+        """Creates the public audio client sharing this generator runtime."""
+        return AudioImpl(self._configuration)
 
-    @overload
-    def get_scene(self, index: int) -> Any: ...
-    @overload
-    def get_scene(self, name: str) -> Any: ...
-    def get_scene(self, index_or_name: Any) -> Any:
-        """Finds a generator scene by index or name."""
-        return self._client.get_scene(index_or_name)
-
-    @overload
-    def get_camera(self, index: int) -> Any: ...
-    @overload
-    def get_camera(self, name: str) -> Any: ...
-    def get_camera(self, index_or_name: Any) -> Any:
-        """Finds a generator or scene camera by index or name."""
-        return self._client.get_camera(index_or_name)
-
-    def create_group(self, parent: int) -> Group:
-        """Creates an anonymous group nested in the given parent handle."""
-        from osbtk.models.layer_handle import LayerHandle
-
-        return self._client.create_group(
-            GeneratorGroupOptions(parent=LayerHandle(layer=parent))
-        )
-
-    def create_animation(self, layer: str, *args: Any, **kwargs: Any) -> Any:
-        """Creates an animation sprite on a layer."""
-        return self.get_layer(layer).create_animation(*args, **kwargs)
-
-    def create_sample(self, layer: str, path: str, time: float, volume: float) -> Any:
-        """Adds a sound sample to a layer."""
-        return self.get_layer(layer).create_sample(path, time, volume)
-
-    def audio_duration(self) -> float:
-        """The loaded audio duration in milliseconds."""
-        return self._client.audio_duration()
-
-    def get_beatmap(self) -> Any:
-        """The loaded beatmap."""
-        return self._client.beatmap()
-
-    def get_fft(self, time: float, magnitudes: int) -> Any:
-        """The FFT magnitudes of the loaded audio."""
-        return self._client.get_fft(time, magnitudes)
-
-    def get_timing_point_at(self, time: float) -> Any:
-        """The active timing point at a time."""
-        return self._client.timing_point_at(time)
-
-    def sprite_count(self) -> int:
-        """The number of sprites on the storyboard."""
-        return self._client.sprite_count()
-
-    def storyboard(self) -> Any:
-        """The built storyboard model, so ``generate()``'s result can be read back."""
-        return self._client.storyboard()
-
-    def begin_transaction(self) -> None:
-        """Starts a transaction: changes can be rolled back or committed."""
-        self._client.begin_transaction()
-
-    def commit_transaction(self) -> bool:
-        """Accepts the most recent transaction."""
-        return self._client.commit_transaction()
-
-    def rollback_transaction(self) -> bool:
-        """Restores the storyboard to the most recent transaction's start."""
-        return self._client.rollback_transaction()
-
-    @property
-    def closed(self) -> bool:
-        """Whether :meth:`close` has released this generator."""
-        return self._client.closed
-
-    def close(self) -> None:
-        """Releases the underlying runtime."""
-        self._client.close()
-
-    def dispose(self) -> None:
-        """Disposes the underlying runtime."""
-        self.close()
-
-    def __enter__(self) -> "EffectGenerator":
-        """Enters the effect generator context."""
-        return self
-
-    def __exit__(self, *_: object) -> None:
-        """Closes the effect generator on context exit."""
-        self.close()
-
-    def generate(self) -> None:
-        """Builds the storyboard (the effect entry point)."""
-        raise NotImplementedError
+    @abstractmethod
+    def generate(self) -> Any:
+        """Builds the storyboard model authored through this runtime."""
+        return self._api.generate()
 
 
 def run(effect: EffectGenerator) -> EffectGenerator:

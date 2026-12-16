@@ -67,8 +67,11 @@ impl crate::Disposable for Generator {
 }
 
 impl Generator {
-    /// Creates a generator for a storyboard of the given resolution.
-    pub fn new(width: f64, height: f64) -> Self {
+    /// Creates a generator from storyboard options or a resolution value.
+    pub fn new(options: impl Into<crate::osb_client::GeneratorOptions>) -> Self {
+        let options = options.into();
+        let width = options.context.width.unwrap_or(640.0);
+        let height = options.context.height.unwrap_or(480.0);
         Generator {
             sb: Runtime::new(width as f32, height as f32),
             width,
@@ -322,8 +325,11 @@ pub trait Generate {
 }
 
 /// Runs an effect's [`Generate`] against a fresh generator and returns it.
-pub fn run<E: Generate>(effect: &mut E, width: f64, height: f64) -> Result<Generator, Error> {
-    let mut generator = Generator::new(width, height);
+pub fn run<E: Generate>(
+    effect: &mut E,
+    options: impl Into<crate::osb_client::GeneratorOptions>,
+) -> Result<Generator, Error> {
+    let mut generator = Generator::new(options);
     effect.generate(&mut generator)?;
     Ok(generator)
 }
@@ -348,14 +354,14 @@ mod tests {
 
     #[test]
     fn runs_a_generator_backed_effect() {
-        let mut generator = run(&mut Pulse, 640.0, 480.0).unwrap();
+        let mut generator = run(&mut Pulse, (640.0, 480.0)).unwrap();
         assert_eq!(generator.width(), 640.0);
         assert_eq!(generator.sprite_count().unwrap(), 1);
     }
 
     #[test]
     fn reads_back_the_built_storyboard() {
-        let mut generator = run(&mut Pulse, 640.0, 480.0).unwrap();
+        let mut generator = run(&mut Pulse, (640.0, 480.0)).unwrap();
         let storyboard = generator.storyboard().unwrap();
         let foreground = storyboard
             .layers
@@ -368,7 +374,7 @@ mod tests {
 
     #[test]
     fn animates_and_samples_the_anchor() {
-        let mut generator = Generator::new(640.0, 480.0);
+        let mut generator = Generator::new((640.0, 480.0));
         let handle = generator
             .create_sprite("Foreground", "sb/dot.png", OsbOrigin::Centre)
             .unwrap();

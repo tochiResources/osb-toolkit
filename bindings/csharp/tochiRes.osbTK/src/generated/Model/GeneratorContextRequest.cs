@@ -38,21 +38,25 @@ namespace tochiRes.osbTK.Model
         /// Initializes a new instance of the <see cref="GeneratorContextRequest" /> class.
         /// </summary>
         /// <param name="baseName">The script base identifier..</param>
+        /// <param name="height">The storyboard height in pixels (default &#x60;480&#x60;)..</param>
         /// <param name="mapsetPath">The mapset root directory..</param>
         /// <param name="multithreaded">Whether the effect is marked multithreaded..</param>
         /// <param name="name">The script name..</param>
         /// <param name="projectPath">The project root directory..</param>
         /// <param name="randomSeed">Optionally reseed the deterministic RNG..</param>
         /// <param name="storyboardFolder">The storyboard folder name..</param>
-        public GeneratorContextRequest(string baseName = default, string mapsetPath = default, bool? multithreaded = default, string name = default, string projectPath = default, long? randomSeed = default, string storyboardFolder = default)
+        /// <param name="width">The storyboard width in pixels (default &#x60;640&#x60;)..</param>
+        public GeneratorContextRequest(string baseName = default, double? height = default, string mapsetPath = default, bool? multithreaded = default, string name = default, string projectPath = default, long? randomSeed = default, string storyboardFolder = default, double? width = default)
         {
             this.BaseName = baseName;
+            this.Height = height;
             this.MapsetPath = mapsetPath;
             this.Multithreaded = multithreaded;
             this.Name = name;
             this.ProjectPath = projectPath;
             this.RandomSeed = randomSeed;
             this.StoryboardFolder = storyboardFolder;
+            this.Width = width;
         }
 
         /// <summary>
@@ -61,6 +65,13 @@ namespace tochiRes.osbTK.Model
         /// <value>The script base identifier.</value>
         [DataMember(Name = "baseName", EmitDefaultValue = true)]
         public string BaseName { get; set; }
+
+        /// <summary>
+        /// The storyboard height in pixels (default &#x60;480&#x60;).
+        /// </summary>
+        /// <value>The storyboard height in pixels (default &#x60;480&#x60;).</value>
+        [DataMember(Name = "height", EmitDefaultValue = true)]
+        public double? Height { get; set; }
 
         /// <summary>
         /// The mapset root directory.
@@ -105,6 +116,13 @@ namespace tochiRes.osbTK.Model
         public string StoryboardFolder { get; set; }
 
         /// <summary>
+        /// The storyboard width in pixels (default &#x60;640&#x60;).
+        /// </summary>
+        /// <value>The storyboard width in pixels (default &#x60;640&#x60;).</value>
+        [DataMember(Name = "width", EmitDefaultValue = true)]
+        public double? Width { get; set; }
+
+        /// <summary>
         /// Returns the string presentation of the object
         /// </summary>
         /// <returns>String presentation of the object</returns>
@@ -113,12 +131,14 @@ namespace tochiRes.osbTK.Model
             StringBuilder sb = new StringBuilder();
             sb.Append("class GeneratorContextRequest {\n");
             sb.Append("  BaseName: ").Append(BaseName).Append("\n");
+            sb.Append("  Height: ").Append(Height).Append("\n");
             sb.Append("  MapsetPath: ").Append(MapsetPath).Append("\n");
             sb.Append("  Multithreaded: ").Append(Multithreaded).Append("\n");
             sb.Append("  Name: ").Append(Name).Append("\n");
             sb.Append("  ProjectPath: ").Append(ProjectPath).Append("\n");
             sb.Append("  RandomSeed: ").Append(RandomSeed).Append("\n");
             sb.Append("  StoryboardFolder: ").Append(StoryboardFolder).Append("\n");
+            sb.Append("  Width: ").Append(Width).Append("\n");
             sb.Append("}\n");
             return sb.ToString();
         }

@@ -235,6 +235,9 @@ func (c *generatorBase) ConfigureContext(ctx context.Context, options osbClient.
 	if options.BaseName != nil {
 		body.SetBaseName(*options.BaseName)
 	}
+	if options.Height != nil {
+		body.SetHeight(*options.Height)
+	}
 	if options.MapsetPath != nil {
 		body.SetMapsetPath(*options.MapsetPath)
 	}
@@ -252,6 +255,9 @@ func (c *generatorBase) ConfigureContext(ctx context.Context, options osbClient.
 	}
 	if options.StoryboardFolder != nil {
 		body.SetStoryboardFolder(*options.StoryboardFolder)
+	}
+	if options.Width != nil {
+		body.SetWidth(*options.Width)
 	}
 	return c.api.ConfigureContext(ctx).GeneratorContextRequest(*body).Execute()
 }

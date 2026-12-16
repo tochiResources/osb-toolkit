@@ -83,8 +83,11 @@ fn create_storyboard_scopes_the_runtime() {
 
     let custom = osb_sdk::create_storyboard_with(
         osb_sdk::StoryboardOptions {
-            width: 800.0,
-            height: 600.0,
+            context: osb_sdk::osb_client::GeneratorContextOptions {
+                width: Some(800.0),
+                height: Some(600.0),
+                ..Default::default()
+            },
             ..Default::default()
         },
         |sb| sb.storyboard(),

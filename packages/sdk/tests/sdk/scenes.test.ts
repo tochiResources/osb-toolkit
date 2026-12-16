@@ -1,7 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
-  Camera3dClient,
+  Camera3d,
   Easing,
   Generator,
   Line3d,
@@ -13,7 +13,7 @@ import {
 } from '../../src/index';
 describe('@tochii/osb-sdk-js (scenes)', () => {
   it('supports 3D rotation, Line3dEx and camera/state helpers', async () => {
-    const camera = Camera3dClient;
+    const camera = Camera3d;
     const state = await camera.stateAt({
       camera: {
         position: [{ time: 0, value: [0, 0, 5] }],

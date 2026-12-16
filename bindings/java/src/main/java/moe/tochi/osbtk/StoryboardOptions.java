@@ -1,16 +1,12 @@
 package moe.tochi.osbtk;
 
+import moe.tochi.osbtk.client.GeneratorContextOptions;
+
 /**
  * Global options for the runtime initialized by
  * {@link osb.Storyboarding#createStoryboard(StoryboardOptions, StoryboardAction)}.
  */
-public final class StoryboardOptions {
-    /** The storyboard width in pixels (default {@code 640}). */
-    public final double width;
-
-    /** The storyboard height in pixels (default {@code 480}). */
-    public final double height;
-
+public final class StoryboardOptions extends GeneratorContextOptions {
     /**
      * Whether to close the runtime after the callback completes (default
      * {@code true}). Set to {@code false} to keep the runtime alive for the
@@ -19,8 +15,7 @@ public final class StoryboardOptions {
     public final boolean dispose;
 
     private StoryboardOptions(Builder builder) {
-        this.width = builder.width;
-        this.height = builder.height;
+        super(builder);
         this.dispose = builder.dispose;
     }
 
@@ -35,20 +30,60 @@ public final class StoryboardOptions {
     }
 
     /** Builder for {@link StoryboardOptions}. */
-    public static final class Builder {
-        private double width = 640.0;
-        private double height = 480.0;
+    public static final class Builder extends GeneratorContextOptions.Builder {
         private boolean dispose = true;
 
-        /** Sets the storyboard width in pixels. */
-        public Builder width(double value) {
-            this.width = value;
+        @Override
+        public Builder baseName(String value) {
+            super.baseName(value);
             return this;
         }
 
-        /** Sets the storyboard height in pixels. */
-        public Builder height(double value) {
-            this.height = value;
+        @Override
+        public Builder mapsetPath(String value) {
+            super.mapsetPath(value);
+            return this;
+        }
+
+        @Override
+        public Builder multithreaded(Boolean value) {
+            super.multithreaded(value);
+            return this;
+        }
+
+        @Override
+        public Builder name(String value) {
+            super.name(value);
+            return this;
+        }
+
+        @Override
+        public Builder projectPath(String value) {
+            super.projectPath(value);
+            return this;
+        }
+
+        @Override
+        public Builder randomSeed(Long value) {
+            super.randomSeed(value);
+            return this;
+        }
+
+        @Override
+        public Builder storyboardFolder(String value) {
+            super.storyboardFolder(value);
+            return this;
+        }
+
+        @Override
+        public Builder width(Double value) {
+            super.width(value);
+            return this;
+        }
+
+        @Override
+        public Builder height(Double value) {
+            super.height(value);
             return this;
         }
 
@@ -59,6 +94,7 @@ public final class StoryboardOptions {
         }
 
         /** Builds the options. */
+        @Override
         public StoryboardOptions build() {
             return new StoryboardOptions(this);
         }

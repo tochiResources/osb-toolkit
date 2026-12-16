@@ -771,13 +771,16 @@ pub struct Generator {
 
 impl Default for Generator {
     fn default() -> Self {
-        Self::new(640.0, 480.0)
+        Self::new(GeneratorOptions::default())
     }
 }
 
 impl Generator {
-    /// Creates a generator runtime with the given storyboard resolution.
-    pub fn new(width: f64, height: f64) -> Self {
+    /// Creates a generator runtime with the given options or storyboard resolution.
+    pub fn new(options: impl Into<GeneratorOptions>) -> Self {
+        let options = options.into();
+        let width = options.context.width.unwrap_or(640.0);
+        let height = options.context.height.unwrap_or(480.0);
         Generator {
             sb: crate::Runtime::new(width as f32, height as f32),
         }
@@ -922,6 +925,11 @@ export function emitRustOsbClient(): void {
     }
   }
 
+  const generatorContext = contract.options.get('GeneratorContextRequest');
+  if (generatorContext && generatorContext.properties.length > 0) {
+    options.set(generatorContext.name, generatorContext);
+  }
+
   const structs = [...options.values()]
     .sort((a, b) => a.name.localeCompare(b.name))
     .map(option => {
@@ -940,7 +948,7 @@ export function emitRustOsbClient(): void {
       const doc = option.description
         ? `/// ${option.description.replace(/\s+/g, ' ').trim()}\n`
         : '';
-      return `${doc}#[derive(Clone, Debug, Serialize)]\n#[serde(rename_all = "camelCase")]\npub struct ${option.name} {\n${fields}\n}`;
+      return `${doc}#[derive(Clone, Debug, Default, Serialize)]\n#[serde(rename_all = "camelCase")]\npub struct ${option.name} {\n${fields}\n}`;
     })
     .join('\n\n');
 
@@ -957,6 +965,44 @@ export function emitRustOsbClient(): void {
   const runtimeClasses = rustRuntimeTags
     .map(tag => emitRuntimeClass(tag, contract.operations.get(tag) ?? [], contract))
     .join('\n\n');
+  const customStructs = `/// Global options for a Generator runtime.
+#[derive(Clone, Debug, Default, Serialize)]
+pub struct GeneratorOptions {
+    /// The shared generator context options.
+    #[serde(flatten)]
+    pub context: GeneratorContextOptions,
+    /// Optional transport configuration value.
+    #[serde(skip)]
+    pub configuration: Option<serde_json::Value>,
+}
+
+impl GeneratorOptions {
+    /// Creates generator options with the given storyboard resolution.
+    pub fn with_size(width: f64, height: f64) -> Self {
+        let mut options = Self::default();
+        options.context.width = Some(width);
+        options.context.height = Some(height);
+        options
+    }
+}
+
+impl From<f64> for GeneratorOptions {
+    fn from(width: f64) -> Self {
+        Self::with_size(width, 480.0)
+    }
+}
+
+impl From<(f64, f64)> for GeneratorOptions {
+    fn from((width, height): (f64, f64)) -> Self {
+        Self::with_size(width, height)
+    }
+}
+
+impl From<GeneratorContextOptions> for GeneratorOptions {
+    fn from(context: GeneratorContextOptions) -> Self {
+        Self { context, configuration: None }
+    }
+}`;
 
   const clientTags = statelessTags;
   const composition = clientTags.map(tag => `    pub ${rustFieldName(tag)}: ${tag},`).join('\n');
@@ -978,6 +1024,8 @@ use crate::error::Error;
 use crate::models;
 
 ${structs}
+
+${customStructs}
 
 ${statelessClasses}
 
@@ -1024,7 +1072,7 @@ where
     F: FnOnce(&mut Generator) -> Result<T, E>,
 {
     let mut guard = StoryboardRuntimeGuard {
-        runtime: Some(Generator::new(options.width, options.height)),
+        runtime: Some(Generator::new(GeneratorOptions::from(options.context))),
         dispose: options.dispose,
     };
     callback(guard.runtime.as_mut().expect("osb_client generator"))

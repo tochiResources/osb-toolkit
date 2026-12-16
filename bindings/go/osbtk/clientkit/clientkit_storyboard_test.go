@@ -34,7 +34,7 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 
 	var custom *osbClientRuntime.Generator
 	err = clientkit.CreateStoryboardWithOptions(
-		clientkit.StoryboardOptions{Width: 800, Height: 600},
+		clientkit.StoryboardOptions{GeneratorContextOptions: osbClient.GeneratorContextOptions{Width: float64Ptr(800), Height: float64Ptr(600)}},
 		func(instance *osbClientRuntime.Generator) error {
 			custom = instance
 			return nil
@@ -63,7 +63,7 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 	keepDispose := false
 	var kept *osbClientRuntime.Generator
 	err = clientkit.CreateStoryboardWithOptions(
-		clientkit.StoryboardOptions{Width: 640, Height: 480, Dispose: &keepDispose},
+		clientkit.StoryboardOptions{GeneratorContextOptions: osbClient.GeneratorContextOptions{Width: float64Ptr(640), Height: float64Ptr(480)}, Dispose: &keepDispose},
 		func(instance *osbClientRuntime.Generator) error {
 			kept = instance
 			var disposable clientkit.Disposable = instance
@@ -102,6 +102,11 @@ func TestCreateStoryboardScopesAndClosesRuntime(t *testing.T) {
 func TestScene2dValueOps(t *testing.T) {
 	client := newClient(t)
 	ctx := context.Background()
+	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
+	if err != nil {
+		t.Fatal(err)
+	}
+	defer sb.Close()
 
 	name := "root"
 	root, _, err := client.Scene2d.CreateNode(ctx, osbClient.Scene2dCreateNodeOptions{Name: &name})
@@ -109,7 +114,7 @@ func TestScene2dValueOps(t *testing.T) {
 		t.Fatal(err)
 	}
 	origin := osbtk.OSBORIGIN_CENTRE
-	sprite, _, err := client.Generator.CreateSprite(ctx, osbClient.GeneratorSpriteCreateOptions{
+	sprite, _, err := sb.CreateSprite(ctx, osbClient.GeneratorSpriteCreateOptions{
 		Dimension:   osbtk.SCENEKIND_SCENE2D,
 		TexturePath: "sb/dot.png",
 		Origin:      &origin,

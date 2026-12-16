@@ -4,10 +4,10 @@ using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
 using Model = tochiRes.osbTK.Model;
-using AnimationClient = global::tochiRes.osbTK.Client.Runtime.Animation;
-using GroupClient = global::tochiRes.osbTK.Client.Runtime.Group;
-using SampleClient = global::tochiRes.osbTK.Client.Runtime.Sample;
-using SpriteClient = global::tochiRes.osbTK.Client.Runtime.Sprite;
+using AnimationRuntime = global::tochiRes.osbTK.Client.Runtime.Animation;
+using GroupRuntime = global::tochiRes.osbTK.Client.Runtime.Group;
+using SampleRuntime = global::tochiRes.osbTK.Client.Runtime.Sample;
+using SpriteRuntime = global::tochiRes.osbTK.Client.Runtime.Sprite;
 
 namespace tochiRes.osbTK.Client.Base.Runtime;
 
@@ -51,7 +51,7 @@ public abstract class Group : IDisposable
     /// <summary>
     /// Releases the client's native bridge.
     /// </summary>
-    public void Dispose()
+    public virtual void Dispose()
     {
         if (IsDisposed)
         {
@@ -68,49 +68,49 @@ public abstract class Group : IDisposable
     public int Handle => handle;
 
     /// <summary>Creates the public sprite client for a layer/sprite handle pair.</summary>
-    protected abstract SpriteClient CreateSpriteClient(int layer, int sprite);
+    protected abstract SpriteRuntime CreateSpriteClient(int layer, int sprite);
 
     /// <summary>Creates the public animation client for a layer/sprite handle pair.</summary>
-    protected abstract AnimationClient CreateAnimationClient(int layer, int sprite);
+    protected abstract AnimationRuntime CreateAnimationClient(int layer, int sprite);
 
     /// <summary>Creates the public sample client for a layer/sample handle pair.</summary>
-    protected abstract SampleClient CreateSampleClient(int layer, int sample);
+    protected abstract SampleRuntime CreateSampleClient(int layer, int sample);
 
     /// <summary>Creates the public group client for a child group handle.</summary>
-    protected abstract GroupClient CreateGroupClient(int handle);
+    protected abstract GroupRuntime CreateGroupClient(int handle);
 
     /// <summary>
     /// Record a depth index on the group for ordering diagnostics and exports.
     /// </summary>
     /// <param name="Index">The index to record.</param>
-    public GroupClient AddIndex(double Index) =>
+    public GroupRuntime AddIndex(double Index) =>
         this.AddIndex(new GroupAddIndexOptions { Index = Index });
 
     /// <summary>
     /// Record a depth index on the group for ordering diagnostics and exports.
     /// </summary>
     /// <param name="options">Record a depth index on a group.</param>
-    public GroupClient AddIndex(GroupAddIndexOptions options)
+    public GroupRuntime AddIndex(GroupAddIndexOptions options)
     {
         api.AddIndex(new Model.GroupAddIndexRequest(options.Index, this.handle));
-        return (GroupClient)this;
+        return (GroupRuntime)this;
     }
 
     /// <summary>
     /// Move the group to a different standard osu! layer.
     /// </summary>
     /// <param name="OsbLayer">The destination osu! layer.</param>
-    public GroupClient ChangePosition(Model.OsbLayer OsbLayer) =>
+    public GroupRuntime ChangePosition(Model.OsbLayer OsbLayer) =>
         this.ChangePosition(new GroupChangePositionOptions { OsbLayer = OsbLayer });
 
     /// <summary>
     /// Move the group to a different standard osu! layer.
     /// </summary>
     /// <param name="options">Move a group to another osu! layer (`ChangePosition`).</param>
-    public GroupClient ChangePosition(GroupChangePositionOptions options)
+    public GroupRuntime ChangePosition(GroupChangePositionOptions options)
     {
         api.ChangePosition(new Model.GroupChangePositionRequest(this.handle, options.OsbLayer));
-        return (GroupClient)this;
+        return (GroupRuntime)this;
     }
 
     /// <summary>
@@ -206,7 +206,7 @@ public abstract class Group : IDisposable
     /// <param name="StartTime">The command start time in milliseconds.</param>
     /// <param name="EndTime">The command end time in milliseconds.</param>
     /// <param name="Easing">The easing function.</param>
-    public GroupClient Command(string Kind, double StartTime, double EndTime, Model.Easing Easing) =>
+    public GroupRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing });
 
     /// <summary>
@@ -217,7 +217,7 @@ public abstract class Group : IDisposable
     /// <param name="EndTime">The command end time in milliseconds.</param>
     /// <param name="Easing">The easing function.</param>
     /// <param name="Start">The start value (scalar, point or color).</param>
-    public GroupClient Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start) =>
+    public GroupRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start });
 
     /// <summary>
@@ -229,7 +229,7 @@ public abstract class Group : IDisposable
     /// <param name="Easing">The easing function.</param>
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
-    public GroupClient Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End) =>
+    public GroupRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End });
 
     /// <summary>
@@ -242,7 +242,7 @@ public abstract class Group : IDisposable
     /// <param name="Start">The start value (scalar, point or color).</param>
     /// <param name="End">The end value (scalar, point or color).</param>
     /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
-    public GroupClient Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter) =>
+    public GroupRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter });
 
     /// <summary>
@@ -256,7 +256,7 @@ public abstract class Group : IDisposable
     /// <param name="End">The end value (scalar, point or color).</param>
     /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
     /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
-    public GroupClient Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier) =>
+    public GroupRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier });
 
     /// <summary>
@@ -271,7 +271,7 @@ public abstract class Group : IDisposable
     /// <param name="Parameter">The parameter kind for a `parameter` command.</param>
     /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
     /// <param name="EndValue">A typed end value (preferred over the legacy raw `end` field).</param>
-    public GroupClient Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue) =>
+    public GroupRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue });
 
     /// <summary>
@@ -287,17 +287,17 @@ public abstract class Group : IDisposable
     /// <param name="CubicBezier">An optional CSS-style cubic-bezier custom easing.</param>
     /// <param name="EndValue">A typed end value (preferred over the legacy raw `end` field).</param>
     /// <param name="StartValue">A typed start value (preferred over the legacy raw `start` field).</param>
-    public GroupClient Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue, Model.CommandValue StartValue) =>
+    public GroupRuntime Command(string Kind, double StartTime, double EndTime, Model.Easing Easing, object Start, object End, Model.ParameterType? Parameter, Model.CubicBezierEasing CubicBezier, Model.CommandValue EndValue, Model.CommandValue StartValue) =>
         this.Command(new GroupCommandOptions { Kind = Kind, StartTime = StartTime, EndTime = EndTime, Easing = Easing, Start = Start, End = End, Parameter = Parameter, CubicBezier = CubicBezier, EndValue = EndValue, StartValue = StartValue });
 
     /// <summary>
     /// Append a transform command to the group that applies vector math to all descendant sprites.
     /// </summary>
     /// <param name="options">Append a transform command to a group.</param>
-    public GroupClient Command(GroupCommandOptions options)
+    public GroupRuntime Command(GroupCommandOptions options)
     {
         api.Command(new Model.GroupCommandRequest(options.CubicBezier, options.Easing, options.End, options.EndTime, options.EndValue, options.Kind, this.handle, options.Parameter, options.Start, options.StartTime, options.StartValue));
-        return (GroupClient)this;
+        return (GroupRuntime)this;
     }
 
     /// <summary>
@@ -322,7 +322,7 @@ public abstract class Group : IDisposable
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="Position">The initial position.</param>
     /// <returns>The new animation handle inside the group</returns>
-    public AnimationClient CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position) =>
+    public AnimationRuntime CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position) =>
         this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position });
 
     /// <summary>
@@ -336,7 +336,7 @@ public abstract class Group : IDisposable
     /// <param name="Position">The initial position.</param>
     /// <param name="Layer">The target layer name.</param>
     /// <returns>The new animation handle inside the group</returns>
-    public AnimationClient CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
+    public AnimationRuntime CreateAnimation(string Path, int Frames, double FrameDelay, Model.OsbLoopType LoopType, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
         this.CreateAnimation(new CreateAnimationOptions { Path = Path, Frames = Frames, FrameDelay = FrameDelay, LoopType = LoopType, Origin = Origin, Position = Position, Layer = Layer });
 
     /// <summary>
@@ -344,7 +344,7 @@ public abstract class Group : IDisposable
     /// </summary>
     /// <param name="options">Create an animation sprite.</param>
     /// <returns>The new animation handle inside the group</returns>
-    public AnimationClient CreateAnimation(CreateAnimationOptions options)
+    public AnimationRuntime CreateAnimation(CreateAnimationOptions options)
     {
         var handle = api.CreateAnimation(new Model.CreateAnimationRequest(options.FrameDelay, options.Frames, options.Layer, this.handle, options.LoopType, options.Origin, options.Path, options.Position));
         return CreateAnimationClient(handle.Layer, handle.Sprite);
@@ -354,7 +354,7 @@ public abstract class Group : IDisposable
     /// Create a nested child group inside this group and return its handle.
     /// </summary>
     /// <returns>The created nested group handle under the layer or group</returns>
-    public GroupClient CreateGroup()
+    public GroupRuntime CreateGroup()
     {
         var handle = api.CreateGroup(new Model.GroupRequest(this.handle));
         return CreateGroupClient(handle.Layer);
@@ -366,7 +366,7 @@ public abstract class Group : IDisposable
     /// <param name="Path">The sample path (relative to the mapset).</param>
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <returns>The new sample handle inside the group</returns>
-    public SampleClient CreateSample(string Path, double Time) =>
+    public SampleRuntime CreateSample(string Path, double Time) =>
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time });
 
     /// <summary>
@@ -376,7 +376,7 @@ public abstract class Group : IDisposable
     /// <param name="Time">The sample time in milliseconds.</param>
     /// <param name="Volume">The sample volume (`0..=100`).</param>
     /// <returns>The new sample handle inside the group</returns>
-    public SampleClient CreateSample(string Path, double Time, double? Volume) =>
+    public SampleRuntime CreateSample(string Path, double Time, double? Volume) =>
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume });
 
     /// <summary>
@@ -387,7 +387,7 @@ public abstract class Group : IDisposable
     /// <param name="Volume">The sample volume (`0..=100`).</param>
     /// <param name="Layer">The target layer name.</param>
     /// <returns>The new sample handle inside the group</returns>
-    public SampleClient CreateSample(string Path, double Time, double? Volume, string Layer) =>
+    public SampleRuntime CreateSample(string Path, double Time, double? Volume, string Layer) =>
         this.CreateSample(new CreateSampleOptions { Path = Path, Time = Time, Volume = Volume, Layer = Layer });
 
     /// <summary>
@@ -395,7 +395,7 @@ public abstract class Group : IDisposable
     /// </summary>
     /// <param name="options">Create a sound sample on a layer.</param>
     /// <returns>The new sample handle inside the group</returns>
-    public SampleClient CreateSample(CreateSampleOptions options)
+    public SampleRuntime CreateSample(CreateSampleOptions options)
     {
         var handle = api.CreateSample(new Model.CreateSampleRequest(options.Layer, this.handle, options.Path, options.Time, options.Volume));
         return CreateSampleClient(handle.Layer, handle.Sample);
@@ -407,7 +407,7 @@ public abstract class Group : IDisposable
     /// <param name="Path">The texture path (relative to the mapset).</param>
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <returns>The new sprite handle inside the group</returns>
-    public SpriteClient CreateSprite(string Path, Model.OsbOrigin Origin) =>
+    public SpriteRuntime CreateSprite(string Path, Model.OsbOrigin Origin) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin });
 
     /// <summary>
@@ -417,7 +417,7 @@ public abstract class Group : IDisposable
     /// <param name="Origin">The sprite anchor origin.</param>
     /// <param name="Position">The initial position; omitted means the sprite's default.</param>
     /// <returns>The new sprite handle inside the group</returns>
-    public SpriteClient CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position) =>
+    public SpriteRuntime CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position });
 
     /// <summary>
@@ -428,7 +428,7 @@ public abstract class Group : IDisposable
     /// <param name="Position">The initial position; omitted means the sprite's default.</param>
     /// <param name="Layer">The target layer name.</param>
     /// <returns>The new sprite handle inside the group</returns>
-    public SpriteClient CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
+    public SpriteRuntime CreateSprite(string Path, Model.OsbOrigin Origin, Model.Vector2 Position, string Layer) =>
         this.CreateSprite(new CreateSpriteOptions { Path = Path, Origin = Origin, Position = Position, Layer = Layer });
 
     /// <summary>
@@ -436,7 +436,7 @@ public abstract class Group : IDisposable
     /// </summary>
     /// <param name="options">Create a sprite.</param>
     /// <returns>The new sprite handle inside the group</returns>
-    public SpriteClient CreateSprite(CreateSpriteOptions options)
+    public SpriteRuntime CreateSprite(CreateSpriteOptions options)
     {
         var handle = api.CreateSprite(new Model.CreateSpriteRequest(options.Layer, this.handle, options.Origin, options.Path, options.Position));
         return CreateSpriteClient(handle.Layer, handle.Sprite);
@@ -522,36 +522,36 @@ public abstract class Group : IDisposable
     /// <summary>
     /// Move the group first among its siblings so it draws below them.
     /// </summary>
-    public GroupClient MoveToBottom()
+    public GroupRuntime MoveToBottom()
     {
         api.MoveToBottom(new Model.GroupRequest(this.handle));
-        return (GroupClient)this;
+        return (GroupRuntime)this;
     }
 
     /// <summary>
     /// Move the group last among its siblings so it draws above them.
     /// </summary>
-    public GroupClient MoveToTop()
+    public GroupRuntime MoveToTop()
     {
         api.MoveToTop(new Model.GroupRequest(this.handle));
-        return (GroupClient)this;
+        return (GroupRuntime)this;
     }
 
     /// <summary>
     /// Set whether the group's children are emitted in reverse depth order.
     /// </summary>
     /// <param name="Value">Whether children are emitted in reverse order.</param>
-    public GroupClient ReverseDepth(bool Value) =>
+    public GroupRuntime ReverseDepth(bool Value) =>
         this.ReverseDepth(new GroupReverseDepthOptions { Value = Value });
 
     /// <summary>
     /// Set whether the group's children are emitted in reverse depth order.
     /// </summary>
     /// <param name="options">Set a group's reverse-depth flag.</param>
-    public GroupClient ReverseDepth(GroupReverseDepthOptions options)
+    public GroupRuntime ReverseDepth(GroupReverseDepthOptions options)
     {
         api.ReverseDepth(new Model.GroupReverseDepthRequest(this.handle, options.Value));
-        return (GroupClient)this;
+        return (GroupRuntime)this;
     }
 
     /// <summary>

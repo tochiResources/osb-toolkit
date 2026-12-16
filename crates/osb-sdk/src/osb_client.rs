@@ -12,7 +12,7 @@ use crate::error::Error;
 use crate::models;
 
 /// An easing evaluation request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ApplyEasingOptions {
     /// The easing function.
@@ -22,7 +22,7 @@ pub struct ApplyEasingOptions {
 }
 
 /// A circular-arc sampling request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ArcOptions {
     /// The arc centre.
@@ -39,7 +39,7 @@ pub struct ArcOptions {
 }
 
 /// A sprite-atlas packing request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct AtlasOptions {
     /// The maximum atlas width in pixels.
@@ -54,7 +54,7 @@ pub struct AtlasOptions {
 }
 
 /// A timing query against a beatmap model.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct BeatmapTimeOptions {
     /// The beatmap model whose timing is queried.
@@ -64,7 +64,7 @@ pub struct BeatmapTimeOptions {
 }
 
 /// A request that carries a beatmap model for property inspection.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct BeatmapValueOptions {
     /// The beatmap model.
@@ -72,7 +72,7 @@ pub struct BeatmapValueOptions {
 }
 
 /// A polygon boolean request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct BooleanOptions {
     /// The clip polygon.
@@ -84,7 +84,7 @@ pub struct BooleanOptions {
 }
 
 /// A request to sample a 2D camera.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera2dStateOptions {
     /// The camera to sample.
@@ -94,7 +94,7 @@ pub struct Camera2dStateOptions {
 }
 
 /// Create an empty 3D camera value of the requested kind.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera3dCreateOptions {
     /// The camera projection (default perspective).
@@ -103,7 +103,7 @@ pub struct Camera3dCreateOptions {
 }
 
 /// Linearize a normalized device depth value through the camera's clip planes.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera3dLinearizeZOptions {
     /// The sampled camera state.
@@ -113,7 +113,7 @@ pub struct Camera3dLinearizeZOptions {
 }
 
 /// Evaluate the camera's near/far distance fade opacity at a depth.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera3dOpacityAtOptions {
     /// The sampled camera state.
@@ -123,7 +123,7 @@ pub struct Camera3dOpacityAtOptions {
 }
 
 /// A request to sample a 3D camera.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera3dStateOptions {
     /// The camera to sample.
@@ -133,7 +133,7 @@ pub struct Camera3dStateOptions {
 }
 
 /// Project a 3D point through the camera into screen-space x, y, depth and w.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Camera3dToScreenSpaceOptions {
     /// The sampled camera state.
@@ -145,7 +145,7 @@ pub struct Camera3dToScreenSpaceOptions {
 }
 
 /// Rotate a color's HSL hue by the given angle in degrees.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorAdjustHueOptions {
     /// The input color.
@@ -155,7 +155,7 @@ pub struct ColorAdjustHueOptions {
 }
 
 /// Apply a named color operation to every keyframe in a color channel.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorApplyChannelOptions {
     /// The color keyframe channel.
@@ -189,7 +189,7 @@ pub struct ColorApplyChannelOptions {
 }
 
 /// Apply a named color operation to a single color.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorApplyOptions {
     /// The input color.
@@ -223,7 +223,7 @@ pub struct ColorApplyOptions {
 }
 
 /// Return the color with its HSL hue rotated by 180 degrees.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorComplementOptions {
     /// The input color.
@@ -231,7 +231,7 @@ pub struct ColorComplementOptions {
 }
 
 /// Reduce a color's HSL lightness by the given amount.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorDarkenOptions {
     /// The operation amount.
@@ -241,7 +241,7 @@ pub struct ColorDarkenOptions {
 }
 
 /// Reduce a color's HSL saturation by the given amount.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorDesaturateOptions {
     /// The operation amount.
@@ -251,7 +251,7 @@ pub struct ColorDesaturateOptions {
 }
 
 /// Raise a color's alpha channel by the given amount.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorFadeInOptions {
     /// The operation amount.
@@ -261,7 +261,7 @@ pub struct ColorFadeInOptions {
 }
 
 /// Set a color's alpha channel to the given alpha value.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorFadeOptions {
     /// The target alpha.
@@ -271,7 +271,7 @@ pub struct ColorFadeOptions {
 }
 
 /// Lower a color's alpha channel by the given amount.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorFadeOutOptions {
     /// The operation amount.
@@ -281,7 +281,7 @@ pub struct ColorFadeOutOptions {
 }
 
 /// Convert an (x, y, z, w) tuple from the chosen color space back to a color.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorFromSpaceOptions {
     /// The color components in the source space.
@@ -292,7 +292,7 @@ pub struct ColorFromSpaceOptions {
 }
 
 /// Build a color keyframe channel by sampling a gradient across a time range.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorGradientChannelOptions {
     /// The gradient stops.
@@ -315,7 +315,7 @@ pub struct ColorGradientChannelOptions {
 }
 
 /// Sample a multi-stop gradient at a normalized time in the chosen color space.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorGradientOptions {
     /// The gradient stops.
@@ -331,7 +331,7 @@ pub struct ColorGradientOptions {
 }
 
 /// Drop HSL saturation to zero while preserving lightness and alpha.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorGrayscaleOptions {
     /// The input color.
@@ -339,7 +339,7 @@ pub struct ColorGrayscaleOptions {
 }
 
 /// Invert RGB channels while keeping alpha unchanged.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorInvertOptions {
     /// The input color.
@@ -347,7 +347,7 @@ pub struct ColorInvertOptions {
 }
 
 /// Raise a color's HSL lightness by the given amount.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorLightenOptions {
     /// The operation amount.
@@ -357,7 +357,7 @@ pub struct ColorLightenOptions {
 }
 
 /// Blend two colors using a weighted mix that accounts for alpha.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorMixOptions {
     /// The input color.
@@ -373,7 +373,7 @@ pub struct ColorMixOptions {
 }
 
 /// Offset every keyframe in a color channel by a per-component delta.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorOffsetChannelOptions {
     /// The color keyframe channel.
@@ -386,7 +386,7 @@ pub struct ColorOffsetChannelOptions {
 }
 
 /// Add a per-component (x, y, z, w) delta to a color in the chosen color space.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorOffsetOptions {
     /// The input color.
@@ -399,7 +399,7 @@ pub struct ColorOffsetOptions {
 }
 
 /// Increase a color's alpha channel by the given amount.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorOpacifyOptions {
     /// The operation amount.
@@ -409,7 +409,7 @@ pub struct ColorOpacifyOptions {
 }
 
 /// Jitter every keyframe of a color channel within seeded per-component ranges.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorRandomizeChannelOptions {
     /// The color keyframe channel.
@@ -429,7 +429,7 @@ pub struct ColorRandomizeChannelOptions {
 }
 
 /// Jitter a color's components within seeded per-component ranges in the chosen space.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorRandomizeOptions {
     /// The input color.
@@ -449,7 +449,7 @@ pub struct ColorRandomizeOptions {
 }
 
 /// Rotate a color's HSL hue by the given angle in degrees.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorRotateHueOptions {
     /// The input color.
@@ -459,7 +459,7 @@ pub struct ColorRotateHueOptions {
 }
 
 /// Raise a color's HSL saturation by the given amount.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorSaturateOptions {
     /// The operation amount.
@@ -469,7 +469,7 @@ pub struct ColorSaturateOptions {
 }
 
 /// Multiply every keyframe of a color channel by a per-component factor.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorScaleChannelOptions {
     /// The color keyframe channel.
@@ -482,7 +482,7 @@ pub struct ColorScaleChannelOptions {
 }
 
 /// Multiply a color's components by a per-component factor in the chosen color space.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorScaleOptions {
     /// The input color.
@@ -495,7 +495,7 @@ pub struct ColorScaleOptions {
 }
 
 /// Replace one component of a color in the chosen color space.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorSetComponentOptions {
     /// The input color.
@@ -510,7 +510,7 @@ pub struct ColorSetComponentOptions {
 }
 
 /// Mix a color toward black by the given weight.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorShadeOptions {
     /// The input color.
@@ -524,7 +524,7 @@ pub struct ColorShadeOptions {
 }
 
 /// Mix a color toward white by the given weight.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorTintOptions {
     /// The input color.
@@ -538,7 +538,7 @@ pub struct ColorTintOptions {
 }
 
 /// Convert a color to an (x, y, z, w) tuple in the chosen color space.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorToSpaceOptions {
     /// The input color.
@@ -549,7 +549,7 @@ pub struct ColorToSpaceOptions {
 }
 
 /// Decrease a color's alpha channel by the given amount.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorTransparentizeOptions {
     /// The operation amount.
@@ -559,7 +559,7 @@ pub struct ColorTransparentizeOptions {
 }
 
 /// Return a color with its alpha channel set to the given value.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ColorWithAlphaOptions {
     /// The target alpha.
@@ -569,7 +569,7 @@ pub struct ColorWithAlphaOptions {
 }
 
 /// Snap command times to a beat grid and quantize scalar values to a step.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandAlignCommandsOptions {
     /// The input commands.
@@ -589,7 +589,7 @@ pub struct CommandAlignCommandsOptions {
 }
 
 /// Re-ease command spans using a cubic-bezier control curve.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandApplyBezierOptions {
     /// The input commands.
@@ -610,7 +610,7 @@ pub struct CommandApplyBezierOptions {
 }
 
 /// Re-ease command spans using the requested easing function.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandApplyEasingOptions {
     /// The input commands.
@@ -625,7 +625,7 @@ pub struct CommandApplyEasingOptions {
 }
 
 /// Clone a command set several times, shifting each copy by an offset in milliseconds.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandDuplicateCommandsOptions {
     /// The input commands.
@@ -639,7 +639,7 @@ pub struct CommandDuplicateCommandsOptions {
 }
 
 /// Keep only commands matching the kind or time range.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandFilterCommandsOptions {
     /// The input commands.
@@ -656,7 +656,7 @@ pub struct CommandFilterCommandsOptions {
 }
 
 /// Collapse commands to a single constant span using the chosen flatten mode.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandFlattenCommandsOptions {
     /// The input commands.
@@ -673,7 +673,7 @@ pub struct CommandFlattenCommandsOptions {
 }
 
 /// Map scalar command values through a scale and offset transform.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandMapCommandsOptions {
     /// The input commands.
@@ -687,7 +687,7 @@ pub struct CommandMapCommandsOptions {
 }
 
 /// Merge adjacent continuous commands of the same kind within a tolerance.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandMergeCommandsOptions {
     /// The input commands.
@@ -698,7 +698,7 @@ pub struct CommandMergeCommandsOptions {
 }
 
 /// A sprite command. `start`/`end` are a scalar, a `Vector2`, or a `Color4` depending on `kind`.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandOptions {
     /// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
@@ -730,7 +730,7 @@ pub struct CommandOptions {
 }
 
 /// Round command times and scalar values to the requested steps.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandQuantizeCommandsOptions {
     /// The input commands.
@@ -744,7 +744,7 @@ pub struct CommandQuantizeCommandsOptions {
 }
 
 /// Add seeded jitter to command endpoint values within a range.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandRandomizeCommandsOptions {
     /// The input commands.
@@ -761,7 +761,7 @@ pub struct CommandRandomizeCommandsOptions {
 }
 
 /// Remove commands matching the kind or time range.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandRemoveCommandsOptions {
     /// The input commands.
@@ -778,7 +778,7 @@ pub struct CommandRemoveCommandsOptions {
 }
 
 /// Reverse command order and values in time about a span.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandReverseCommandsOptions {
     /// The input commands.
@@ -790,7 +790,7 @@ pub struct CommandReverseCommandsOptions {
 }
 
 /// Scale command times about an anchor by a factor.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandScaleCommandsOptions {
     /// The input commands.
@@ -803,7 +803,7 @@ pub struct CommandScaleCommandsOptions {
 }
 
 /// Select commands matching a kind and/or time range without mutating the input.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandSelectCommandsOptions {
     /// The input commands.
@@ -820,7 +820,7 @@ pub struct CommandSelectCommandsOptions {
 }
 
 /// Set the easing function on every command in the set.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandSetEasingOptions {
     /// The input commands.
@@ -830,7 +830,7 @@ pub struct CommandSetEasingOptions {
 }
 
 /// Shift every command's start and end time by a delta in milliseconds.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandShiftCommandsOptions {
     /// The input commands.
@@ -840,7 +840,7 @@ pub struct CommandShiftCommandsOptions {
 }
 
 /// Split commands spanning a time into two linear pieces.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CommandSplitCommandsOptions {
     /// The split time.
@@ -850,7 +850,7 @@ pub struct CommandSplitCommandsOptions {
 }
 
 /// A property query against a control point.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ControlPointValueOptions {
     /// The control point whose properties are queried.
@@ -858,7 +858,7 @@ pub struct ControlPointValueOptions {
 }
 
 /// Create an animation sprite.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CreateAnimationOptions {
     /// The texture path (relative to the mapset).
@@ -879,7 +879,7 @@ pub struct CreateAnimationOptions {
 }
 
 /// Create a sound sample on a layer.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CreateSampleOptions {
     /// The sample path (relative to the mapset).
@@ -895,7 +895,7 @@ pub struct CreateSampleOptions {
 }
 
 /// Create a sprite.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CreateSpriteOptions {
     /// The texture path (relative to the mapset).
@@ -911,7 +911,7 @@ pub struct CreateSpriteOptions {
 }
 
 /// A curve hit-test request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CurveDistanceOptions {
     /// The curve.
@@ -921,7 +921,7 @@ pub struct CurveDistanceOptions {
 }
 
 /// A curve offset request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CurveOffsetOptions {
     /// The curve.
@@ -931,7 +931,7 @@ pub struct CurveOffsetOptions {
 }
 
 /// A curve query.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CurveOptions {
     /// The curve.
@@ -939,7 +939,7 @@ pub struct CurveOptions {
 }
 
 /// A curve query at a parametric or arc-length position.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CurvePointOptions {
     /// The curve.
@@ -952,7 +952,7 @@ pub struct CurvePointOptions {
 }
 
 /// A curve sampling request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct CurveSampleOptions {
     /// The number of points to sample.
@@ -965,7 +965,7 @@ pub struct CurveSampleOptions {
 }
 
 /// A diagnostics request for the beatmap model.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DiagnoseBeatmapOptions {
     /// The beatmap model.
@@ -973,7 +973,7 @@ pub struct DiagnoseBeatmapOptions {
 }
 
 /// A diagnostics request for the storyboard model.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DiagnoseStoryboardOptions {
     /// The storyboard model.
@@ -981,7 +981,7 @@ pub struct DiagnoseStoryboardOptions {
 }
 
 /// Scale a difficulty setting between min, mid and max across difficulty 0..10.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct DifficultyRangeOptions {
     /// The difficulty setting value in `0..=10`.
@@ -995,7 +995,7 @@ pub struct DifficultyRangeOptions {
 }
 
 /// Evaluate a cubic-bezier curve with its deviation from linear scaled by amount.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingAmplifyBezierOptions {
     /// The normalized time.
@@ -1014,7 +1014,7 @@ pub struct EasingAmplifyBezierOptions {
 }
 
 /// Strengthen or relax an easing curve toward linear while keeping its endpoints fixed.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingAmplifyEasingOptions {
     /// The amplification amount.
@@ -1026,7 +1026,7 @@ pub struct EasingAmplifyEasingOptions {
 }
 
 /// Evaluate a cubic-bezier easing curve at normalized time t.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingBezierValueOptions {
     /// The normalized time.
@@ -1042,7 +1042,7 @@ pub struct EasingBezierValueOptions {
 }
 
 /// Blend the outputs of two easing functions by an amount in 0..1.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingBlendEasingOptions {
     /// The first easing.
@@ -1057,7 +1057,7 @@ pub struct EasingBlendEasingOptions {
 }
 
 /// Compose two easing functions as outer(inner(t)).
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingComposeEasingOptions {
     /// The inner easing.
@@ -1069,7 +1069,7 @@ pub struct EasingComposeEasingOptions {
 }
 
 /// Mirror an easing about t = 0.5 while keeping the endpoints fixed.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingMirrorEasingOptions {
     /// The easing function.
@@ -1079,7 +1079,7 @@ pub struct EasingMirrorEasingOptions {
 }
 
 /// Run an easing forward over the first half and backward over the second.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingPingPongEasingOptions {
     /// The easing function.
@@ -1089,7 +1089,7 @@ pub struct EasingPingPongEasingOptions {
 }
 
 /// Evaluate a piecewise easing remap defined by segments.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingRemapEasingOptions {
     /// The piecewise remap segments.
@@ -1099,7 +1099,7 @@ pub struct EasingRemapEasingOptions {
 }
 
 /// Tile an easing function a number of times across normalized time.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingRepeatEasingOptions {
     /// The easing function.
@@ -1112,7 +1112,7 @@ pub struct EasingRepeatEasingOptions {
 }
 
 /// Time-reverse an easing function while keeping the endpoints fixed.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingReverseEasingOptions {
     /// The easing function.
@@ -1122,7 +1122,7 @@ pub struct EasingReverseEasingOptions {
 }
 
 /// Sample a cubic-bezier easing curve into a list of values.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingSampleBezierOptions {
     /// The cubic-bezier x1 control point.
@@ -1139,7 +1139,7 @@ pub struct EasingSampleBezierOptions {
 }
 
 /// Sample a named easing function into a list of evenly spaced values.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingSampleEasingOptions {
     /// The easing function.
@@ -1150,7 +1150,7 @@ pub struct EasingSampleEasingOptions {
 }
 
 /// Return the stagger offset for an element index and step.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingStaggerEasingOptions {
     /// The stagger index.
@@ -1160,7 +1160,7 @@ pub struct EasingStaggerEasingOptions {
 }
 
 /// Evaluate an easing over a subrange by remapping normalized time before applying it.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingStretchEasingOptions {
     /// The easing function.
@@ -1174,7 +1174,7 @@ pub struct EasingStretchEasingOptions {
 }
 
 /// A named-or-custom easing evaluation request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EasingValueOptions {
     /// The normalized time in `0.0..=1.0`.
@@ -1188,7 +1188,7 @@ pub struct EasingValueOptions {
 }
 
 /// An ellipse sampling request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EllipseOptions {
     /// The ellipse centre.
@@ -1203,7 +1203,7 @@ pub struct EllipseOptions {
 }
 
 /// An image-sequence encoding request (frames -> video).
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct EncodeVideoOptions {
     /// The input filename pattern (e.g. `frames/frame_%04d.png`).
@@ -1224,7 +1224,7 @@ pub struct EncodeVideoOptions {
 }
 
 /// A direct `.osb` export request from raw text.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ExportOsbOptions {
     /// The `.osb` storyboard text to re-export.
@@ -1235,7 +1235,7 @@ pub struct ExportOsbOptions {
 }
 
 /// A request to export a beatmap as `.osu` text.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ExportOsuOptions {
     /// The beatmap to serialize.
@@ -1243,7 +1243,7 @@ pub struct ExportOsuOptions {
 }
 
 /// A direct `.osb` export request from a storyboard model.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ExportStoryboardOptions {
     /// The storyboard model to export.
@@ -1254,7 +1254,7 @@ pub struct ExportStoryboardOptions {
 }
 
 /// An audio-extraction request (media -> audio file).
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ExtractAudioOptions {
     /// The input media path.
@@ -1264,7 +1264,7 @@ pub struct ExtractAudioOptions {
 }
 
 /// A frame-extraction request (video -> image sequence).
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ExtractFramesOptions {
     /// The input media path.
@@ -1295,7 +1295,7 @@ pub struct ExtractFramesOptions {
 }
 
 /// Query the FFT frequency for an audio path or custom override.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FftFrequencyOptions {
     /// A positive custom frequency override in hertz.
@@ -1307,7 +1307,7 @@ pub struct FftFrequencyOptions {
 }
 
 /// An FFT request against a `.wav` file.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FftOptions {
     /// Path to the audio file.
@@ -1342,7 +1342,7 @@ pub struct FftOptions {
 }
 
 /// A curve-fitting request: approximate a polyline with cubic Béziers.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct FitOptions {
     /// The points to fit.
@@ -1351,8 +1351,41 @@ pub struct FitOptions {
     pub tolerance: f64,
 }
 
+/// Configure generator context paths and metadata.
+#[derive(Clone, Debug, Default, Serialize)]
+#[serde(rename_all = "camelCase")]
+pub struct GeneratorContextOptions {
+    /// The script base identifier.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub base_name: Option<String>,
+    /// The storyboard height in pixels (default `480`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
+    /// The mapset root directory.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub mapset_path: Option<String>,
+    /// Whether the effect is marked multithreaded.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub multithreaded: Option<bool>,
+    /// The script name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub name: Option<String>,
+    /// The project root directory.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub project_path: Option<String>,
+    /// Optionally reseed the deterministic RNG.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub random_seed: Option<i32>,
+    /// The storyboard folder name.
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub storyboard_folder: Option<String>,
+    /// The storyboard width in pixels (default `640`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+}
+
 /// Create an anonymous nested child group beneath the specified parent layer or group.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GeneratorGroupOptions {
     /// The parent layer or group handle.
@@ -1360,7 +1393,7 @@ pub struct GeneratorGroupOptions {
 }
 
 /// An FFT request against the runtime's loaded audio.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GetFftOptions {
     /// Sample time in milliseconds.
@@ -1394,7 +1427,7 @@ pub struct GetFftOptions {
 }
 
 /// The anchor offset for an origin.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GetOriginVectorOptions {
     /// The sprite anchor origin.
@@ -1406,7 +1439,7 @@ pub struct GetOriginVectorOptions {
 }
 
 /// Record a depth index on a group.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GroupAddIndexOptions {
     /// The index to record.
@@ -1414,7 +1447,7 @@ pub struct GroupAddIndexOptions {
 }
 
 /// Check whether a group's sampled bounds intersect the screen.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GroupBoundsOptions {
     /// The group bitmap size in pixels.
@@ -1430,7 +1463,7 @@ pub struct GroupBoundsOptions {
 }
 
 /// Move a group to another osu! layer (`ChangePosition`).
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GroupChangePositionOptions {
     /// The destination osu! layer.
@@ -1438,7 +1471,7 @@ pub struct GroupChangePositionOptions {
 }
 
 /// Clear commands of one kind on a group, optionally within a time range.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GroupClearCommandsOptions {
     /// The command kind to clear.
@@ -1455,7 +1488,7 @@ pub struct GroupClearCommandsOptions {
 }
 
 /// Clear all commands on a group, optionally within a time range.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GroupClearOptions {
     /// Split/trim overlapping commands at the cut boundaries (default `true`).
@@ -1470,7 +1503,7 @@ pub struct GroupClearOptions {
 }
 
 /// Append a transform command to a group.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GroupCommandOptions {
     /// The command kind (`move`, `moveX`, `moveY`, `scale`, `scaleVec`, `rotate`, `fade`, `color`, `colorHsb`, `anchor`, `parameter`, `flipH`, `flipV`, `additive`).
@@ -1502,7 +1535,7 @@ pub struct GroupCommandOptions {
 }
 
 /// Update a group's initial transform state.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GroupInitialStateOptions {
     /// The new initial additive flag.
@@ -1535,7 +1568,7 @@ pub struct GroupInitialStateOptions {
 }
 
 /// Set a group's reverse-depth flag.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GroupReverseDepthOptions {
     /// Whether children are emitted in reverse order.
@@ -1543,7 +1576,7 @@ pub struct GroupReverseDepthOptions {
 }
 
 /// Sample a group's transform at a time.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct GroupTimeOptions {
     /// The sample time in milliseconds.
@@ -1551,7 +1584,7 @@ pub struct GroupTimeOptions {
 }
 
 /// A motion-graphics helper call: a helper `name` plus its input.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct HelperOptions {
     /// The helper name, e.g. `flatten`, `orbit`, `selectCommands`.
@@ -1562,7 +1595,7 @@ pub struct HelperOptions {
 }
 
 /// An image processing request: read `path`, apply `options`, write `output`.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ImageProcessOptions {
     /// The processing options.
@@ -1574,7 +1607,7 @@ pub struct ImageProcessOptions {
 }
 
 /// Whether a rotated sprite's bounding box intersects the widescreen storyboard area.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct InScreenBoundsOptions {
     /// The sprite centre position.
@@ -1588,7 +1621,7 @@ pub struct InScreenBoundsOptions {
 }
 
 /// A request to copy or rename a path.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct IoTransferOptions {
     /// The source path.
@@ -1598,7 +1631,7 @@ pub struct IoTransferOptions {
 }
 
 /// A request to write raw bytes to a file.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct IoWriteOptions {
     /// The bytes to write.
@@ -1608,7 +1641,7 @@ pub struct IoWriteOptions {
 }
 
 /// A request to write UTF-8 text to a file.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct IoWriteTextOptions {
     /// The UTF-8 text to write.
@@ -1618,7 +1651,7 @@ pub struct IoWriteTextOptions {
 }
 
 /// Snap keyframe times to a beat grid with optional offset and subdivision.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeAlignKeyframesOptions {
     /// The alignment beat duration.
@@ -1642,7 +1675,7 @@ pub struct KeyframeAlignKeyframesOptions {
 }
 
 /// Re-ease keyframe spans by inserting intermediate samples for the requested easing.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeEaseKeyframesOptions {
     /// The easing function.
@@ -1662,7 +1695,7 @@ pub struct KeyframeEaseKeyframesOptions {
 }
 
 /// Collapse a keyframe channel to a constant value using the chosen mode.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeFlattenOptions {
     /// The channel axis.
@@ -1686,7 +1719,7 @@ pub struct KeyframeFlattenOptions {
 }
 
 /// Repeat a keyframe channel several times, optionally ping-ponging copies.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeLoopKeyframesOptions {
     /// The keyframe channel to transform.
@@ -1713,7 +1746,7 @@ pub struct KeyframeLoopKeyframesOptions {
 }
 
 /// Blend a second keyframe channel into the first by the requested amount.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeMergeKeyframesOptions {
     /// The second keyframe channel.
@@ -1733,7 +1766,7 @@ pub struct KeyframeMergeKeyframesOptions {
 }
 
 /// Reflect keyframe values about a pivot value.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeMirrorOptions {
     /// The channel axis.
@@ -1754,7 +1787,7 @@ pub struct KeyframeMirrorOptions {
 }
 
 /// Offset keyframe values by a scalar delta or a delta channel.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeOffsetKeyframesOptions {
     /// The keyframe channel to transform.
@@ -1775,7 +1808,7 @@ pub struct KeyframeOffsetKeyframesOptions {
 }
 
 /// Build a sinusoidal pulse channel around a base value with amplitude, frequency and phase.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframePulseOptions {
     /// The pulse amplitude.
@@ -1799,7 +1832,7 @@ pub struct KeyframePulseOptions {
 }
 
 /// Add seeded jitter to keyframe values within the requested range and step.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeRandomizeOptions {
     /// The channel axis.
@@ -1829,7 +1862,7 @@ pub struct KeyframeRandomizeOptions {
 }
 
 /// Repeat a keyframe channel several times across a time span.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeRepeatKeyframesOptions {
     /// The keyframe channel to transform.
@@ -1856,7 +1889,7 @@ pub struct KeyframeRepeatKeyframesOptions {
 }
 
 /// Resample a keyframe channel to a fixed time step or sample count.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeResampleKeyframesOptions {
     /// The keyframe channel to transform.
@@ -1877,7 +1910,7 @@ pub struct KeyframeResampleKeyframesOptions {
 }
 
 /// Reverse keyframe timing within a time range while preserving values.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeReverseKeyframesOptions {
     /// The keyframe channel to transform.
@@ -1898,7 +1931,7 @@ pub struct KeyframeReverseKeyframesOptions {
 }
 
 /// Multiply keyframe values by a scaling factor.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeScaleKeyframesOptions {
     /// The scaling factor.
@@ -1915,7 +1948,7 @@ pub struct KeyframeScaleKeyframesOptions {
 }
 
 /// Generate seeded scattered 3D points around a center with a spread.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeScatterOptions {
     /// The point count.
@@ -1936,7 +1969,7 @@ pub struct KeyframeScatterOptions {
 }
 
 /// Simplify a keyframe channel with Douglas-Peucker tolerance and decimal precision.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeSimplifyKeyframesOptions {
     /// The keyframe channel to transform.
@@ -1957,7 +1990,7 @@ pub struct KeyframeSimplifyKeyframesOptions {
 }
 
 /// Smooth keyframe values with a moving-average window.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeSmoothKeyframesOptions {
     /// The keyframe channel to transform.
@@ -1975,7 +2008,7 @@ pub struct KeyframeSmoothKeyframesOptions {
 }
 
 /// Return the stagger offset for an element index and step.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct KeyframeStaggerOptions {
     /// The stagger index.
@@ -1985,7 +2018,7 @@ pub struct KeyframeStaggerOptions {
 }
 
 /// Resolve or create a layer by name or index.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LayerHandleOptions {
     /// The layer name. When supplied without an index, the layer is created on first use.
@@ -2000,7 +2033,7 @@ pub struct LayerHandleOptions {
 }
 
 /// Create a 2D line node referencing a line texture with optional origin and bitmap size.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Line2dCreateOptions {
     /// The line texture path.
@@ -2014,7 +2047,7 @@ pub struct Line2dCreateOptions {
 }
 
 /// Create a 3D line node referencing a line texture with optional origin and bitmap size.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Line3dCreateOptions {
     /// The line texture path.
@@ -2031,7 +2064,7 @@ pub struct Line3dCreateOptions {
 }
 
 /// A `Line3d.createEx` request (extended line with separate start/end thickness).
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Line3dExCreateOptions {
     /// The body texture path.
@@ -2072,7 +2105,7 @@ pub struct Line3dExCreateOptions {
 }
 
 /// A line-segment intersection request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LineIntersectOptions {
     /// The first segment's start.
@@ -2086,7 +2119,7 @@ pub struct LineIntersectOptions {
 }
 
 /// Detect a repeating loop period in a channel or sample sequence.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct LoopDetectOptions {
     /// Maximum candidate period.
@@ -2100,7 +2133,7 @@ pub struct LoopDetectOptions {
 }
 
 /// A stateless math operation: a function name plus its positional arguments.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct MathOptions {
     /// The function name, e.g. `vector.add`, `matrix.multiply`, `curve.length`.
@@ -2111,7 +2144,7 @@ pub struct MathOptions {
 }
 
 /// Create a 2D mesh node with optional texture, origin and bitmap size.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Mesh2dCreateOptions {
     /// The texture size used for scale conversion.
@@ -2129,7 +2162,7 @@ pub struct Mesh2dCreateOptions {
 }
 
 /// Create a 3D mesh node with optional name, texture, origin and bitmap size.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Mesh3dCreateOptions {
     /// A label for debugging.
@@ -2138,7 +2171,7 @@ pub struct Mesh3dCreateOptions {
 }
 
 /// Append a child node to a 2D group node and return the updated node.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node2dAddChildOptions {
     /// The child to append.
@@ -2148,7 +2181,7 @@ pub struct Node2dAddChildOptions {
 }
 
 /// Create an empty 2D group node with an optional name and layer.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node2dCreateOptions {
     /// The osu! layer this node writes to.
@@ -2160,7 +2193,7 @@ pub struct Node2dCreateOptions {
 }
 
 /// Return the 2D node subtree's keyframed time span.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node2dTimeRangeOptions {
     /// The node to inspect.
@@ -2168,7 +2201,7 @@ pub struct Node2dTimeRangeOptions {
 }
 
 /// Append a child node to a 3D group node and return the updated node.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node3dAddChildOptions {
     /// The child to append.
@@ -2178,7 +2211,7 @@ pub struct Node3dAddChildOptions {
 }
 
 /// A `Node3d.create` request: an empty group node.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node3dCreateOptions {
     /// The osu! layer this node writes to.
@@ -2190,7 +2223,7 @@ pub struct Node3dCreateOptions {
 }
 
 /// Return the 3D node subtree's keyframed time span.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Node3dTimeRangeOptions {
     /// The node to inspect.
@@ -2198,7 +2231,7 @@ pub struct Node3dTimeRangeOptions {
 }
 
 /// A request to sample a 2D node.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Object2dStateOptions {
     /// The node to sample.
@@ -2208,7 +2241,7 @@ pub struct Object2dStateOptions {
 }
 
 /// An `Object3d.rotationFlip` request: optionally negates a state's rotation.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Object3dRotationFlipOptions {
     /// The state to update.
@@ -2219,7 +2252,7 @@ pub struct Object3dRotationFlipOptions {
 }
 
 /// A request to sample a 3D node.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Object3dStateOptions {
     /// The node to sample.
@@ -2229,7 +2262,7 @@ pub struct Object3dStateOptions {
 }
 
 /// An `.osu` optimization request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OptimizeOsuOptions {
     /// The `.osu` beatmap text.
@@ -2237,7 +2270,7 @@ pub struct OptimizeOsuOptions {
 }
 
 /// An `.osb` optimization request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OptimizeRequestOptions {
     /// The optimization options.
@@ -2250,7 +2283,7 @@ pub struct OptimizeRequestOptions {
 }
 
 /// A live-model optimization/export request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OptimizeStoryboardOptions {
     /// The optimization options.
@@ -2263,7 +2296,7 @@ pub struct OptimizeStoryboardOptions {
 }
 
 /// Resolve a sprite's screen-space rotation and scale from its orientation mode and projection context.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OrientationResolveOptions {
     /// The projected sprite context.
@@ -2273,7 +2306,7 @@ pub struct OrientationResolveOptions {
 }
 
 /// Return an anchor origin's offset vector for an image size.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OriginGetOriginVectorOptions {
     /// The image height.
@@ -2285,7 +2318,7 @@ pub struct OriginGetOriginVectorOptions {
 }
 
 /// Check whether a rotated sprite's bounds intersect the screen.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OriginInScreenBoundsOptions {
     /// The resolved origin offset.
@@ -2299,7 +2332,7 @@ pub struct OriginInScreenBoundsOptions {
 }
 
 /// Resolve a 3D anchor point relative to an image size and origin.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OriginResolveAnchor3dOptions {
     /// The anchor offset in texture pixels.
@@ -2313,7 +2346,7 @@ pub struct OriginResolveAnchor3dOptions {
 }
 
 /// Resolve a 2D anchor point relative to an image size and origin.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OriginResolveAnchorOptions {
     /// The anchor offset in texture pixels.
@@ -2327,7 +2360,7 @@ pub struct OriginResolveAnchorOptions {
 }
 
 /// An `.osz` export request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OszExportOptions {
     /// The files to pack (they are stored under their base names).
@@ -2337,7 +2370,7 @@ pub struct OszExportOptions {
 }
 
 /// An `.osz` import request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct OszImportOptions {
     /// The directory to extract into.
@@ -2347,7 +2380,7 @@ pub struct OszImportOptions {
 }
 
 /// A binary STL/GLB parsing request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ParseBytesOptions {
     /// The file bytes.
@@ -2358,7 +2391,7 @@ pub struct ParseBytesOptions {
 }
 
 /// A text-based OBJ parsing request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct ParseObjOptions {
     /// The OBJ text.
@@ -2369,7 +2402,7 @@ pub struct ParseObjOptions {
 }
 
 /// A request carrying a single file path.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct PathOptions {
     /// The input file path.
@@ -2377,7 +2410,7 @@ pub struct PathOptions {
 }
 
 /// A deterministic random request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RandomOptions {
     /// The exclusive upper bound.
@@ -2387,7 +2420,7 @@ pub struct RandomOptions {
 }
 
 /// A shape-rendering request: a canvas, a background and a shape list.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct RenderShapesOptions {
     /// The canvas width in pixels.
@@ -2407,7 +2440,7 @@ pub struct RenderShapesOptions {
 }
 
 /// Set a sample's excluded flag.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SampleExcludeOptions {
     /// Whether the sample is excluded from output.
@@ -2415,7 +2448,7 @@ pub struct SampleExcludeOptions {
 }
 
 /// Write one sample to its `.osb` text line with writer settings.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SampleWriteOsbOptions {
     /// Optional writer/export settings.
@@ -2424,7 +2457,7 @@ pub struct SampleWriteOsbOptions {
 }
 
 /// Wire request for `Scene2d.activeCamera` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dActiveCameraOptions {
     /// The scene to inspect.
@@ -2435,7 +2468,7 @@ pub struct Scene2dActiveCameraOptions {
 }
 
 /// Wire request for `Scene2d.addCamera` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dAddCameraOptions {
     /// The camera to add.
@@ -2445,7 +2478,7 @@ pub struct Scene2dAddCameraOptions {
 }
 
 /// A `Scene2d.addChild` request: append a node to a scene's root.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dAddChildOptions {
     /// The node to append.
@@ -2455,7 +2488,7 @@ pub struct Scene2dAddChildOptions {
 }
 
 /// Wire request for `Scene2d.addTimeline` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dAddTimelineOptions {
     /// The scene to update.
@@ -2465,7 +2498,7 @@ pub struct Scene2dAddTimelineOptions {
 }
 
 /// A `Scene2d.createNode` request: an empty group node.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dCreateNodeOptions {
     /// The osu! layer this node writes to.
@@ -2477,7 +2510,7 @@ pub struct Scene2dCreateNodeOptions {
 }
 
 /// A `Scene2d.generate` request: a plain 2D scene.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dGenerateOptions {
     /// The 2D scene.
@@ -2485,7 +2518,7 @@ pub struct Scene2dGenerateOptions {
 }
 
 /// A `Scene2d.timeRange` request: read a scene's keyframed span.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene2dTimeRangeOptions {
     /// The scene to inspect.
@@ -2493,7 +2526,7 @@ pub struct Scene2dTimeRangeOptions {
 }
 
 /// Wire request for `Scene3d.activeCamera` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene3dActiveCameraOptions {
     /// The scene to inspect.
@@ -2504,7 +2537,7 @@ pub struct Scene3dActiveCameraOptions {
 }
 
 /// Wire request for `Scene3d.addCamera` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene3dAddCameraOptions {
     /// The camera to add.
@@ -2514,7 +2547,7 @@ pub struct Scene3dAddCameraOptions {
 }
 
 /// A `Scene3d.addChild` request: append a node to a scene's root list.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene3dAddChildOptions {
     /// The node to append.
@@ -2524,7 +2557,7 @@ pub struct Scene3dAddChildOptions {
 }
 
 /// Wire request for `Scene3d.addTimeline` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene3dAddTimelineOptions {
     /// The scene to update.
@@ -2534,7 +2567,7 @@ pub struct Scene3dAddTimelineOptions {
 }
 
 /// A `Scene3d.generate` request: a plain 3D scene.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene3dGenerateOptions {
     /// The 3D scene.
@@ -2542,7 +2575,7 @@ pub struct Scene3dGenerateOptions {
 }
 
 /// A `Scene3d.timeRange` request: read a scene's keyframed span.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Scene3dTimeRangeOptions {
     /// The scene to inspect.
@@ -2550,7 +2583,7 @@ pub struct Scene3dTimeRangeOptions {
 }
 
 /// A Douglas-Peucker simplification request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SimplifyOptions {
     /// The polyline to simplify.
@@ -2560,7 +2593,7 @@ pub struct SimplifyOptions {
 }
 
 /// Generate procedural sprite resources and return the manifest of written files.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SpriteGenerateOptions {
     /// The sprite anchor in local `0..1` space.
@@ -2578,7 +2611,7 @@ pub struct SpriteGenerateOptions {
 }
 
 /// A sprite handle pair plus a sample time.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SpriteTimeOptions {
     /// The sample time in milliseconds.
@@ -2586,7 +2619,7 @@ pub struct SpriteTimeOptions {
 }
 
 /// Start a loop group.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct StartLoopGroupOptions {
     /// The loop start time in milliseconds.
@@ -2596,7 +2629,7 @@ pub struct StartLoopGroupOptions {
 }
 
 /// Start a trigger group.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct StartTriggerGroupOptions {
     /// The trigger name (matches a hit object).
@@ -2610,7 +2643,7 @@ pub struct StartTriggerGroupOptions {
 }
 
 /// A storyboard-to-video export request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct StoryboardVideoOptions {
     /// The output height in pixels.
@@ -2650,7 +2683,7 @@ pub struct StoryboardVideoOptions {
 }
 
 /// A polyline stroking request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct StrokeOptions {
     /// The centreline points.
@@ -2663,7 +2696,7 @@ pub struct StrokeOptions {
 }
 
 /// Subdivide a sprite into cells across a grid for rendering or spatial indexing.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct SubdivisionOptions {
     /// The sprite anchor in local `0..1` space.
@@ -2677,7 +2710,7 @@ pub struct SubdivisionOptions {
 }
 
 /// A text layout/plane request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TextLayoutOptions {
     /// The glyph atlas.
@@ -2690,7 +2723,7 @@ pub struct TextLayoutOptions {
 }
 
 /// A request carrying a block of text (an effect script, `.osu` or `.osb`).
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TextRequestOptions {
     /// The text payload.
@@ -2698,7 +2731,7 @@ pub struct TextRequestOptions {
 }
 
 /// Add a keyframe channel clip to a timeline at a start time.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineAddOptions {
     /// The channel to add as a clip.
@@ -2711,7 +2744,7 @@ pub struct TimelineAddOptions {
 }
 
 /// Return every clip in a timeline tree in shared time coordinates.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineAllClipsOptions {
     /// The timeline tree.
@@ -2719,7 +2752,7 @@ pub struct TimelineAllClipsOptions {
 }
 
 /// Return the number of direct child timelines.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineChildCountOptions {
     /// The timeline tree.
@@ -2727,7 +2760,7 @@ pub struct TimelineChildCountOptions {
 }
 
 /// Return the total number of clips across a timeline tree.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineClipCountOptions {
     /// The timeline tree.
@@ -2735,7 +2768,7 @@ pub struct TimelineClipCountOptions {
 }
 
 /// Wire request for `TimelineContext.addCamera` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineContextAddCameraOptions {
     /// The camera to add.
@@ -2745,7 +2778,7 @@ pub struct TimelineContextAddCameraOptions {
 }
 
 /// Wire request for `TimelineContext.addScene` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineContextAddSceneOptions {
     /// The scene to add.
@@ -2755,7 +2788,7 @@ pub struct TimelineContextAddSceneOptions {
 }
 
 /// Wire request for `TimelineContext.assignDifficulty` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineContextAssignDifficultyOptions {
     /// The `.osu` beatmap to assign as a difficulty.
@@ -2771,7 +2804,7 @@ pub struct TimelineContextAssignDifficultyOptions {
 }
 
 /// Wire request for `TimelineContext.assignMapset` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineContextAssignMapsetOptions {
     /// The mapset to assign (replaces a same-named mapset).
@@ -2784,7 +2817,7 @@ pub struct TimelineContextAssignMapsetOptions {
 }
 
 /// Wire request for `TimelineContext.create` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineContextCreateOptions {
     /// The timeline's end time in milliseconds.
@@ -2802,7 +2835,7 @@ pub struct TimelineContextCreateOptions {
 }
 
 /// A timeline inspection request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineContextOptions {
     /// The timeline to inspect.
@@ -2810,7 +2843,7 @@ pub struct TimelineContextOptions {
 }
 
 /// Wire request for `TimelineContext.selectDifficulty` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineContextSelectDifficultyOptions {
     /// The difficulty name (`.osu` `version`) to activate.
@@ -2823,7 +2856,7 @@ pub struct TimelineContextSelectDifficultyOptions {
 }
 
 /// Wire request for `TimelineContext.selectMapset` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineContextSelectMapsetOptions {
     /// The mapset name to activate.
@@ -2833,7 +2866,7 @@ pub struct TimelineContextSelectMapsetOptions {
 }
 
 /// A timeline context info query at a time.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineContextTimeOptions {
     /// The timeline to inspect.
@@ -2844,7 +2877,7 @@ pub struct TimelineContextTimeOptions {
 }
 
 /// Return a timeline tree's latest clip end time.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineDurationOptions {
     /// The timeline tree.
@@ -2852,7 +2885,7 @@ pub struct TimelineDurationOptions {
 }
 
 /// Flatten a timeline tree and resolve every clip to absolute time.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineFlushOptions {
     /// The timeline tree.
@@ -2860,7 +2893,7 @@ pub struct TimelineFlushOptions {
 }
 
 /// Add a child timeline group and return the updated timeline.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineGroupOptions {
     /// The timeline tree.
@@ -2871,7 +2904,7 @@ pub struct TimelineGroupOptions {
 }
 
 /// Overlay another timeline's clips and children onto a timeline.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineMergeOptions {
     /// The other timeline.
@@ -2881,7 +2914,7 @@ pub struct TimelineMergeOptions {
 }
 
 /// Tile a timeline several times, optionally ping-ponging alternate copies.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineRepeatOptions {
     /// The timeline tree.
@@ -2895,7 +2928,7 @@ pub struct TimelineRepeatOptions {
 }
 
 /// Reverse a timeline in time about a start and end time.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineReverseOptions {
     /// The timeline tree.
@@ -2909,7 +2942,7 @@ pub struct TimelineReverseOptions {
 }
 
 /// Scale a timeline in time about an anchor by a factor.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineScaleOptions {
     /// The scaling factor.
@@ -2922,7 +2955,7 @@ pub struct TimelineScaleOptions {
 }
 
 /// Shift a timeline and its children by a delta in milliseconds.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineShiftOptions {
     /// The shift delta.
@@ -2932,7 +2965,7 @@ pub struct TimelineShiftOptions {
 }
 
 /// Extract a sub-timeline over a time range and rebase it to zero.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineSliceOptions {
     /// The slice start.
@@ -2945,7 +2978,7 @@ pub struct TimelineSliceOptions {
 }
 
 /// Offset each clip in a timeline by an index times a step.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineStaggerOptions {
     /// The stagger step.
@@ -2955,7 +2988,7 @@ pub struct TimelineStaggerOptions {
 }
 
 /// Return a timeline's occupied start and end time, or null when empty.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimelineTimeRangeOptions {
     /// The timeline tree.
@@ -2963,7 +2996,7 @@ pub struct TimelineTimeRangeOptions {
 }
 
 /// A time query.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimeOptions {
     /// The time in milliseconds.
@@ -2971,7 +3004,7 @@ pub struct TimeOptions {
 }
 
 /// A stateless `Beatmap.timingTicks` request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct TimingTickOptions {
     /// The beatmap model.
@@ -2985,7 +3018,7 @@ pub struct TimingTickOptions {
 }
 
 /// Create a 2D triangle node with optional texture, origin and bitmap size.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Triangle2dCreateOptions {
     /// The triangle texture path.
@@ -2999,7 +3032,7 @@ pub struct Triangle2dCreateOptions {
 }
 
 /// Create a 3D triangle node with optional texture, origin and bitmap size.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct Triangle3dCreateOptions {
     /// The triangle texture path.
@@ -3016,7 +3049,7 @@ pub struct Triangle3dCreateOptions {
 }
 
 /// Wire request for `World.addCamera` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WorldAddCameraOptions {
     /// The camera to add.
@@ -3026,7 +3059,7 @@ pub struct WorldAddCameraOptions {
 }
 
 /// Wire request for `World.addScene` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WorldAddSceneOptions {
     /// The scene to add.
@@ -3036,7 +3069,7 @@ pub struct WorldAddSceneOptions {
 }
 
 /// Wire request for `World.addTimeline` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WorldAddTimelineOptions {
     /// The timeline to add.
@@ -3046,7 +3079,7 @@ pub struct WorldAddTimelineOptions {
 }
 
 /// Wire request for `World.create` / `Generator.createWorld` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WorldCreateOptions {
     /// Optionally create an initial empty scene of this dimension in the world.
@@ -3061,7 +3094,7 @@ pub struct WorldCreateOptions {
 }
 
 /// A world distance query (LOD/DOF).
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WorldDistanceOptions {
     /// The distance in world units.
@@ -3071,7 +3104,7 @@ pub struct WorldDistanceOptions {
 }
 
 /// Wire request for `World.generate` with its payload fields.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WorldGenerateOptions {
     /// The world to bake.
@@ -3082,7 +3115,7 @@ pub struct WorldGenerateOptions {
 }
 
 /// A world inspection request.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WorldOptions {
     /// The world to inspect.
@@ -3090,7 +3123,7 @@ pub struct WorldOptions {
 }
 
 /// A world active-selection query at a time.
-#[derive(Clone, Debug, Serialize)]
+#[derive(Clone, Debug, Default, Serialize)]
 #[serde(rename_all = "camelCase")]
 pub struct WorldTimeOptions {
     /// The world to inspect.
@@ -3098,6 +3131,48 @@ pub struct WorldTimeOptions {
     /// The query time in milliseconds (any time when omitted).
     #[serde(skip_serializing_if = "Option::is_none")]
     pub time: Option<f64>,
+}
+
+/// Global options for a Generator runtime.
+#[derive(Clone, Debug, Default, Serialize)]
+pub struct GeneratorOptions {
+    /// The shared generator context options.
+    #[serde(flatten)]
+    pub context: GeneratorContextOptions,
+    /// Optional transport configuration value.
+    #[serde(skip)]
+    pub configuration: Option<serde_json::Value>,
+}
+
+impl GeneratorOptions {
+    /// Creates generator options with the given storyboard resolution.
+    pub fn with_size(width: f64, height: f64) -> Self {
+        let mut options = Self::default();
+        options.context.width = Some(width);
+        options.context.height = Some(height);
+        options
+    }
+}
+
+impl From<f64> for GeneratorOptions {
+    fn from(width: f64) -> Self {
+        Self::with_size(width, 480.0)
+    }
+}
+
+impl From<(f64, f64)> for GeneratorOptions {
+    fn from((width, height): (f64, f64)) -> Self {
+        Self::with_size(width, height)
+    }
+}
+
+impl From<GeneratorContextOptions> for GeneratorOptions {
+    fn from(context: GeneratorContextOptions) -> Self {
+        Self {
+            context,
+            configuration: None,
+        }
+    }
 }
 
 /// The stateless osb_client `Beatmap` client. Call its associated functions directly; it has no instance state and does not need disposal.
@@ -6357,13 +6432,16 @@ pub struct Generator {
 
 impl Default for Generator {
     fn default() -> Self {
-        Self::new(640.0, 480.0)
+        Self::new(GeneratorOptions::default())
     }
 }
 
 impl Generator {
-    /// Creates a generator runtime with the given storyboard resolution.
-    pub fn new(width: f64, height: f64) -> Self {
+    /// Creates a generator runtime with the given options or storyboard resolution.
+    pub fn new(options: impl Into<GeneratorOptions>) -> Self {
+        let options = options.into();
+        let width = options.context.width.unwrap_or(640.0);
+        let height = options.context.height.unwrap_or(480.0);
         Generator {
             sb: crate::Runtime::new(width as f32, height as f32),
         }
@@ -7280,7 +7358,7 @@ where
     F: FnOnce(&mut Generator) -> Result<T, E>,
 {
     let mut guard = StoryboardRuntimeGuard {
-        runtime: Some(Generator::new(options.width, options.height)),
+        runtime: Some(Generator::new(GeneratorOptions::from(options.context))),
         dispose: options.dispose,
     };
     callback(guard.runtime.as_mut().expect("osb_client generator"))

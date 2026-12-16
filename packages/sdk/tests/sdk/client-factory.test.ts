@@ -3,16 +3,52 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { createClient, createIO, client } from '../../src/index';
+import { createClient, createStoryboard, client, Generator, Helpers, IO } from '../../src/index';
 import { IO as GeneratedIO } from '../../src/lib/client/libraries/IO';
+import { Configuration } from '../../src/lib/runtime';
+
 describe('handwritten client factory and context IO', () => {
-  it('disposes the generator runtime through the client factory', () => {
+  it('exposes stateless helpers/io classes and no runtime generator or dispose', () => {
     const created = createClient();
     expect('audio' in created).toBe(false);
-    expect(created.generator.isDisposed).toBe(false);
-    created.dispose();
-    expect(created.generator.isDisposed).toBe(true);
-    expect(() => created.dispose()).not.toThrow();
+    expect('generator' in created).toBe(false);
+    expect('dispose' in created).toBe(false);
+    expect(created.helpers).toBe(Helpers);
+    expect(created.io).toBe(IO);
+  });
+
+  it('creates a scoped storyboard through client.create', async () => {
+    const created = createClient();
+    let captured: Generator | undefined;
+    const storyboard = await created.create(async generator => {
+      captured = generator;
+      expect(generator).toBeInstanceOf(Generator);
+      await (await generator.getLayer('Foreground')).createSprite('sb/dot.png', 'Centre' as never);
+      return generator.storyboard();
+    });
+    expect(
+      storyboard.layers.find(layer => layer.identifier === 'Foreground')?.sprites
+    ).toHaveLength(1);
+    expect(captured?.isDisposed).toBe(true);
+  });
+
+  it('uses the client configuration as the create fallback', async () => {
+    let requests = 0;
+    const configuration = new Configuration({
+      basePath: 'http://osbtk.invalid/bridge',
+      fetchApi: async () => {
+        requests += 1;
+        return new Response(JSON.stringify({ layer: 0 }), {
+          status: 200,
+          headers: { 'Content-Type': 'application/json' },
+        });
+      },
+    });
+    const created = createClient(configuration);
+    await created.create(async generator => {
+      await generator.getLayer('Foreground');
+    });
+    expect(requests).toBeGreaterThan(0);
   });
 
   it('prefers the Node IO host in a mixed context', () => {
@@ -23,7 +59,7 @@ describe('handwritten client factory and context IO', () => {
         configurable: true,
         writable: true,
       });
-      expect(createIO().environment()).toBe('node');
+      expect(IO.environment()).toBe('node');
       expect(client.io.environment()).toBe('node');
     } finally {
       if (descriptor) Object.defineProperty(globalThis, 'window', descriptor);
@@ -47,8 +83,10 @@ describe('handwritten client factory and context IO', () => {
   });
 
   it('exposes audio as a generator operation', async () => {
-    const audio = await client.generator.createAudio();
-    expect(audio).toBeDefined();
-    await expect(audio.fft({ path: 'does-not-exist.wav' })).rejects.toThrow();
+    await createStoryboard(async generator => {
+      const audio = await generator.createAudio();
+      expect(audio).toBeDefined();
+      await expect(audio.fft({ path: 'does-not-exist.wav' })).rejects.toThrow();
+    });
   });
 });

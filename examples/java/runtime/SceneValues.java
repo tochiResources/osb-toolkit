@@ -27,7 +27,9 @@ public final class SceneValues {
     public static void main(String[] args) throws Exception {
         var generator =
                 new moe.tochi.osbtk.client.runtime.Generator(
-                        Examples.statelessClient());
+                        moe.tochi.osbtk.client.GeneratorOptions.builder()
+                                .configuration(Examples.statelessClient())
+                                .build());
 
         SceneNodeValue sprite =
                 generator.createSprite(

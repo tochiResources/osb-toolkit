@@ -13,7 +13,7 @@ import (
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
-	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
@@ -26,11 +26,13 @@ func main() {
 		panic(err)
 	}
 
-	client, err := clientkit.New()
+
+	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
 	if err != nil {
 		panic(err)
 	}
-	audio, _, err := client.Generator.CreateAudio(ctx)
+	defer sb.Close()
+	audio, _, err := sb.CreateAudio(ctx)
 	if err != nil {
 		panic(err)
 	}

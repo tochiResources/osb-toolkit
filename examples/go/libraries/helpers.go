@@ -91,7 +91,7 @@ func main() {
 		panic(err)
 	}
 
-	helperClient := map[string]any{
+	helperService := map[string]any{
 		"call": call("easing.stretchEasing", map[string]any{
 			"easing": osbtk.EASING_IN_QUAD, "t": 50.0, "from": 0.0, "to": 100.0,
 		}),
@@ -101,7 +101,7 @@ func main() {
 
 	shared.Print(map[string]any{
 		"helperResults": helperResults,
-		"helperService": helperClient,
+		"helperService": helperService,
 		"typedFacade": map[string]any{
 			"amplify":  typedAmplify,
 			"lighten":  typedLighten,

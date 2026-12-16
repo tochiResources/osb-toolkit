@@ -22,7 +22,9 @@ public final class Scene3d {
         Node3d node = moe.tochi.osbtk.client.runtime.Scene3d.createNode(OsbLayer.FOREGROUND, "root3d");
         var generator =
                 new moe.tochi.osbtk.client.runtime.Generator(
-                        Examples.statelessClient());
+                        moe.tochi.osbtk.client.GeneratorOptions.builder()
+                                .configuration(Examples.statelessClient())
+                                .build());
         Node3d sprite =
                 generator.createSprite(
                                 GeneratorSpriteCreateOptions.builder()

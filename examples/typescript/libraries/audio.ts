@@ -5,7 +5,7 @@
 
 import { join } from 'node:path';
 
-import { client } from '@tochii/osb-sdk-js';
+import { client, createStoryboard } from '@tochii/osb-sdk-js';
 
 import { attempt, createTempRoot, writeWav } from '../shared/helpers';
 
@@ -15,16 +15,20 @@ async function main(): Promise<void> {
   writeWav(wavPath);
 
   try {
-    const audio = await client.generator.createAudio();
-    const audioFft = await attempt('Audio.fft', () => audio.fft({ path: wavPath, magnitudes: 4 }));
-    const audioFrequency = await attempt('Audio.getFftFrequency', () =>
-      audio.getFftFrequency({ customFrequency: 800 })
-    );
+    await createStoryboard(async generator => {
+      const audio = await generator.createAudio();
+      const audioFft = await attempt('Audio.fft', () =>
+        audio.fft({ path: wavPath, magnitudes: 4 })
+      );
+      const audioFrequency = await attempt('Audio.getFftFrequency', () =>
+        audio.getFftFrequency({ customFrequency: 800 })
+      );
 
-    console.log({
-      audioFft: 'unavailable' in audioFft ? audioFft.unavailable : audioFft.magnitudes.length,
-      audioFrequency:
-        typeof audioFrequency === 'number' ? audioFrequency : audioFrequency.unavailable,
+      console.log({
+        audioFft: 'unavailable' in audioFft ? audioFft.unavailable : audioFft.magnitudes.length,
+        audioFrequency:
+          typeof audioFrequency === 'number' ? audioFrequency : audioFrequency.unavailable,
+      });
     });
   } finally {
     client.io.removeDirAll(root);

@@ -11,22 +11,15 @@ from pathlib import Path
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
-from shared.helpers import STATELESS
+import shared.helpers  # noqa: F401  (adds bindings/python to sys.path)
 
-from osbtk.api.generator_api import GeneratorAPI
 from osbtk.api.line2d_api import Line2dAPI
 from osbtk.api.mesh2d_api import Mesh2dAPI
 from osbtk.api.node2d_api import Node2dAPI
 from osbtk.api.object2d_api import Object2dAPI
 from osbtk.api.triangle2d_api import Triangle2dAPI
-from osbtk.client import (
-    Generator as GeneratorClient,
-    Line2d,
-    Mesh2d,
-    Node2d,
-    Object2d,
-    Triangle2d,
-)
+from osbtk import Generator
+from osbtk.client import Line2d, Mesh2d, Node2d, Object2d, Triangle2d
 from osbtk.client.options import (
     GeneratorSpriteCreateOptions,
     Line2dCreateOptions,
@@ -41,7 +34,7 @@ from osbtk.models import OsbLayer, OsbOrigin, SceneKind
 
 
 def main() -> None:
-    generator = GeneratorClient(STATELESS)
+    generator = Generator()
     sprite2d = generator.create_sprite(
         GeneratorSpriteCreateOptions(
             dimension=SceneKind.SCENE2D,
@@ -49,6 +42,7 @@ def main() -> None:
             origin=OsbOrigin.CENTRE,
         )
     ).node2d
+    generator.close()
     triangle2d = Triangle2d.create(
         Triangle2dCreateOptions(
             texturePath="sb/tri.png",

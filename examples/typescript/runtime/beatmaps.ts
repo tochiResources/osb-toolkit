@@ -5,7 +5,7 @@
 
 import { join } from 'node:path';
 
-import { BeatmapClient, ControlPointClient, createStoryboard, client } from '@tochii/osb-sdk-js';
+import { Beatmap, ControlPoint, createStoryboard, client } from '@tochii/osb-sdk-js';
 
 import { OSU, attempt, createTempRoot } from '../shared/helpers';
 
@@ -14,54 +14,52 @@ async function main(): Promise<void> {
   const osuPath = join(root, 'map.osu');
   client.io.writeText(osuPath, OSU);
   try {
-    await createStoryboard({ width: 640, height: 480 }, async sb => {
-      const loaded = await sb.loadBeatmap({ text: OSU });
+    await createStoryboard({ width: 640, height: 480 }, async generator => {
+      const loaded = await generator.loadBeatmap({ text: OSU });
       const loadedFile = await attempt('Generator.loadBeatmapFile', () =>
-        sb.loadBeatmapFile(osuPath)
+        generator.loadBeatmapFile(osuPath)
       );
-      const beatmapCount = await sb.beatmapCount();
-      const beatmaps = await sb.beatmaps();
-      const selected = await sb.selectBeatmap('Normal');
-      const beatmap = await sb.getBeatmap('Normal');
-      const activeBeatmap = await sb.beatmap();
-      const hitObjects = await sb.hitObjects();
-      const controlPoints = await sb.controlPoints();
-      const timingPoints = await sb.timingPoints();
-      const timingTicks = await sb.timingTicks({
+      const beatmapCount = await generator.beatmapCount();
+      const beatmaps = await generator.beatmaps();
+      const selected = await generator.selectBeatmap('Normal');
+      const beatmap = await generator.getBeatmap('Normal');
+      const activeBeatmap = await generator.beatmap();
+      const hitObjects = await generator.hitObjects();
+      const controlPoints = await generator.controlPoints();
+      const timingPoints = await generator.timingPoints();
+      const timingTicks = await generator.timingTicks({
         startTime: 0,
         endTime: 2000,
         snapDivisor: 4,
       });
-      const timingPointAt = await sb.timingPointAt(1000);
-      const controlPointAt = await sb.controlPointAt(1000);
+      const timingPointAt = await generator.timingPointAt(1000);
+      const controlPointAt = await generator.controlPointAt(1000);
 
-      const beatmapClient = BeatmapClient;
-      const beatmapInfo = await beatmapClient.info({ beatmap });
-      const beatmapDifficulty = await beatmapClient.difficultyRange({
+      const beatmapInfo = await Beatmap.info({ beatmap });
+      const beatmapDifficulty = await Beatmap.difficultyRange({
         difficulty: 5,
         max: 10,
         mid: 6,
         min: 4,
       });
-      const bpmAt = await beatmapClient.bpmAt({ beatmap, time: 1000 });
-      const beatDurationAt = await beatmapClient.beatDurationAt({ beatmap, time: 1000 });
-      const beatmapControlPoint = await beatmapClient.controlPointAt({ beatmap, time: 1000 });
-      const beatmapControlPoints = await beatmapClient.controlPoints({ beatmap });
-      const beatmapTimingPoint = await beatmapClient.timingPointAt({ beatmap, time: 1000 });
-      const beatmapTimingPoints = await beatmapClient.timingPoints({ beatmap });
-      const beatmapHitObjects = await beatmapClient.hitObjects({ beatmap });
-      const beatmapHitObjectCount = await beatmapClient.hitObjectCount({ beatmap });
-      const beatmapTicks = await beatmapClient.timingTicks({
+      const bpmAt = await Beatmap.bpmAt({ beatmap, time: 1000 });
+      const beatDurationAt = await Beatmap.beatDurationAt({ beatmap, time: 1000 });
+      const beatmapControlPoint = await Beatmap.controlPointAt({ beatmap, time: 1000 });
+      const beatmapControlPoints = await Beatmap.controlPoints({ beatmap });
+      const beatmapTimingPoint = await Beatmap.timingPointAt({ beatmap, time: 1000 });
+      const beatmapTimingPoints = await Beatmap.timingPoints({ beatmap });
+      const beatmapHitObjects = await Beatmap.hitObjects({ beatmap });
+      const beatmapHitObjectCount = await Beatmap.hitObjectCount({ beatmap });
+      const beatmapTicks = await Beatmap.timingTicks({
         beatmap,
         startTime: 0,
         endTime: 1000,
         snapDivisor: 4,
       });
 
-      const controlPointClient = ControlPointClient;
       const controlPoint = beatmap.timingPoints[0]!;
-      const cpBpm = await controlPointClient.bpm({ controlPoint });
-      const cpInherited = await controlPointClient.isInherited({ controlPoint });
+      const cpBpm = await ControlPoint.bpm({ controlPoint });
+      const cpInherited = await ControlPoint.isInherited({ controlPoint });
 
       console.log({
         loaded: loaded.hitObjects,

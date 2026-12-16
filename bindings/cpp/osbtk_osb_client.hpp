@@ -107,6 +107,14 @@ inline sdk::PointList parse_points(const Json& value) {
     return list;
 }
 
+/// Resolves a required configuration library pointer.
+inline const Library& require_library(const Library* library) {
+    if (library == nullptr) {
+        throw std::runtime_error("osbtk: GeneratorOptions requires a configuration library");
+    }
+    return *library;
+}
+
 /// Owns one native storyboard runtime shared by generated runtime clients.
 struct RuntimeBridge {
     /// The owned low-level runtime.
@@ -2480,6 +2488,8 @@ struct GeneratorCameraCreateOptions {
 struct GeneratorContextOptions {
     /// The script base identifier.
     std::optional<std::string> base_name;
+    /// The storyboard height in pixels (default `480`).
+    std::optional<double> height;
     /// The mapset root directory.
     std::optional<std::string> mapset_path;
     /// Whether the effect is marked multithreaded.
@@ -2492,6 +2502,8 @@ struct GeneratorContextOptions {
     std::optional<int> random_seed;
     /// The storyboard folder name.
     std::optional<std::string> storyboard_folder;
+    /// The storyboard width in pixels (default `640`).
+    std::optional<double> width;
 };
 
 /// Create an anonymous nested child group beneath the specified parent layer or group.
@@ -3984,6 +3996,18 @@ struct WorldTimeOptions {
     std::optional<double> time;
     /// The world to inspect.
     WorldModel world = {};
+};
+
+/// Global options for a Generator runtime.
+struct GeneratorOptions : GeneratorContextOptions {
+    /// The optional library configuration used to execute requests.
+    const Library* configuration = nullptr;
+};
+
+/// Global options for a scoped storyboard runtime.
+struct StoryboardOptions : GeneratorContextOptions {
+    /// Whether to destroy the runtime after the callback completes (default `true`).
+    bool dispose = true;
 };
 
 inline std::string json(const BeatmapBreak& value);
@@ -7013,12 +7037,14 @@ inline std::string request_json(const GeneratorContextOptions& value) {
         body += "\"" + std::string(key) + "\":" + encoded;
     };
     if (value.base_name) add("baseName", sdk::detail::quote(*value.base_name));
+    if (value.height) add("height", sdk::detail::number(*value.height));
     if (value.mapset_path) add("mapsetPath", sdk::detail::quote(*value.mapset_path));
     if (value.multithreaded) add("multithreaded", (*value.multithreaded ? "true" : "false"));
     if (value.name) add("name", sdk::detail::quote(*value.name));
     if (value.project_path) add("projectPath", sdk::detail::quote(*value.project_path));
     if (value.random_seed) add("randomSeed", std::to_string(*value.random_seed));
     if (value.storyboard_folder) add("storyboardFolder", sdk::detail::quote(*value.storyboard_folder));
+    if (value.width) add("width", sdk::detail::number(*value.width));
     body += "}";
     return body;
 }
@@ -9045,6 +9071,8 @@ class Layer;
 class Audio;
 /// Forward declaration of the public `Generator` client.
 class Generator;
+/// Forward declaration of the abstract effect generator.
+class EffectGenerator;
 
 namespace detail {
 
@@ -10641,7 +10669,7 @@ public:
     Json create_world(const WorldCreateOptions& options);
 
     /// Build and return the storyboard model authored through the generator runtime.
-    Json generate();
+    virtual Json generate();
 
     /// Bake a 2D or 3D scene into a storyboard model.
     Json generate_scene(const SceneGenerateOptions& options);
@@ -11228,6 +11256,7 @@ public:
 
 private:
     friend class Generator;
+    friend class EffectGenerator;
     friend class Layer;
     friend class Group;
     friend class Sample;
@@ -11257,6 +11286,7 @@ public:
 
 private:
     friend class Generator;
+    friend class EffectGenerator;
     friend class Layer;
     friend class Group;
     friend class Sample;
@@ -11288,6 +11318,7 @@ public:
     Sample create_sample_client(int layer, int sample) override { return Sample(*library_, bridge_, layer, sample); }
 private:
     friend class Generator;
+    friend class EffectGenerator;
     friend class Layer;
     friend class Group;
     friend class Animation;
@@ -11325,6 +11356,7 @@ public:
     Group create_group_client(int handle) override { return Group(*library_, bridge_, handle); }
 private:
     friend class Generator;
+    friend class EffectGenerator;
     friend class Layer;
     friend class Sample;
     friend class Animation;
@@ -11362,6 +11394,7 @@ public:
     Group create_group_client(int handle) override { return Group(*library_, bridge_, handle); }
 private:
     friend class Generator;
+    friend class EffectGenerator;
     friend class Group;
     friend class Sample;
     friend class Animation;
@@ -11391,6 +11424,7 @@ public:
 
 private:
     friend class Generator;
+    friend class EffectGenerator;
     friend class Layer;
     friend class Group;
     friend class Sample;
@@ -11413,8 +11447,21 @@ private:
 class Generator : public detail::GeneratorBase {
 public:
     /// Creates a generator client bound to a live native runtime. Remember to dispose it after use when initialized explicitly.
-    explicit Generator(const Library& library, double width = 640.0, double height = 480.0)
-        : detail::GeneratorBase(library, std::make_shared<detail::RuntimeBridge>(library, width, height)) {}
+    explicit Generator(const Library& library, const GeneratorOptions& options = {})
+        : detail::GeneratorBase(
+              library,
+              std::make_shared<detail::RuntimeBridge>(
+                  options.configuration != nullptr ? *options.configuration : library,
+                  options.width.value_or(640.0),
+                  options.height.value_or(480.0))) {}
+    /// Creates a generator client using options carrying its configuration library.
+    explicit Generator(const GeneratorOptions& options)
+        : detail::GeneratorBase(
+              detail::require_library(options.configuration),
+              std::make_shared<detail::RuntimeBridge>(
+                  detail::require_library(options.configuration),
+                  options.width.value_or(640.0),
+                  options.height.value_or(480.0))) {}
     /// Whether this is a concrete superset client.
     bool is_client_superset() const override { return true; }
 
@@ -11424,6 +11471,37 @@ public:
     Group create_group_client(int handle) override { return Group(*library_, bridge_, handle); }
     /// Creates the public sprite client for a layer/sprite handle pair.
     Sprite create_sprite_client(int layer, int sprite) override { return Sprite(*library_, bridge_, layer, sprite); }
+};
+
+/// The abstract effect-script generator mirroring the concrete Generator.
+class EffectGenerator : public detail::GeneratorBase {
+public:
+    /// Creates an effect generator bound to a live native runtime.
+    explicit EffectGenerator(const Library& library, const GeneratorOptions& options = {})
+        : detail::GeneratorBase(
+              library,
+              std::make_shared<detail::RuntimeBridge>(
+                  options.configuration != nullptr ? *options.configuration : library,
+                  options.width.value_or(640.0),
+                  options.height.value_or(480.0))) {}
+    /// Creates an effect generator using options carrying its configuration library.
+    explicit EffectGenerator(const GeneratorOptions& options)
+        : detail::GeneratorBase(
+              detail::require_library(options.configuration),
+              std::make_shared<detail::RuntimeBridge>(
+                  detail::require_library(options.configuration),
+                  options.width.value_or(640.0),
+                  options.height.value_or(480.0))) {}
+    /// Whether this is a concrete superset client.
+    bool is_client_superset() const override { return true; }
+    /// Creates the public layer client for a layer handle.
+    Layer create_layer_client(int handle) override { return Layer(*library_, bridge_, handle); }
+    /// Creates the public group client for a layer handle.
+    Group create_group_client(int handle) override { return Group(*library_, bridge_, handle); }
+    /// Creates the public sprite client for a layer/sprite handle pair.
+    Sprite create_sprite_client(int layer, int sprite) override { return Sprite(*library_, bridge_, layer, sprite); }
+    /// Builds the storyboard (the effect entry point).
+    Json generate() override = 0;
 };
 
 namespace detail {
@@ -13170,13 +13248,27 @@ struct StoryboardRuntimeGuard {
 /// runtime afterwards unless `options.dispose` is false, including when
 /// `callback` throws. Returns the callback's result.
 template <typename Callback>
-auto create_storyboard(const Library& library, const sdk::StoryboardOptions& options, Callback&& callback)
+auto create_storyboard(const Library& library, const StoryboardOptions& options, Callback&& callback)
     -> decltype(callback(std::declval<Generator&>())) {
+    GeneratorOptions generator_options;
+    generator_options.width = options.width;
+    generator_options.height = options.height;
     detail::StoryboardRuntimeGuard guard{
-        new Generator(library, options.width, options.height),
+        new Generator(library, generator_options),
         options.dispose,
     };
     return callback(*guard.runtime);
+}
+
+/// Creates a runtime using the legacy SDK storyboard options.
+template <typename Callback>
+auto create_storyboard(const Library& library, const sdk::StoryboardOptions& options, Callback&& callback)
+    -> decltype(callback(std::declval<Generator&>())) {
+    StoryboardOptions converted;
+    converted.width = options.width;
+    converted.height = options.height;
+    converted.dispose = options.dispose;
+    return create_storyboard(library, converted, std::forward<Callback>(callback));
 }
 
 /// Creates a runtime, runs `callback` with it and destroys the runtime
@@ -13184,7 +13276,7 @@ auto create_storyboard(const Library& library, const sdk::StoryboardOptions& opt
 template <typename Callback>
 auto create_storyboard(const Library& library, Callback&& callback)
     -> decltype(callback(std::declval<Generator&>())) {
-    return create_storyboard(library, sdk::StoryboardOptions{}, std::forward<Callback>(callback));
+    return create_storyboard(library, StoryboardOptions{}, std::forward<Callback>(callback));
 }
 
 /// Configures the shared stateless native bridge from an explicit library.

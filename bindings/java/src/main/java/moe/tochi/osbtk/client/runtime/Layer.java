@@ -16,7 +16,14 @@ public abstract class Layer extends moe.tochi.osbtk.client.base.runtime.Layer im
         initializeClient(lease);
     }
 
-    static Layer createClient(ApiClient apiClient, int handle) {
+    /**
+     * Creates a Layer client on a live runtime session.
+     *
+     * @param apiClient the API client
+     * @param handle the layer or group handle
+     * @return the Layer client
+     */
+    public static Layer createClient(ApiClient apiClient, int handle) {
         return new LayerImpl(ClientSessions.runtime(apiClient, 640.0, 480.0), handle);
     }
 

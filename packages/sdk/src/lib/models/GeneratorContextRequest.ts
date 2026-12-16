@@ -24,6 +24,10 @@ export interface GeneratorContextRequest {
      */
     baseName?: string | null;
     /**
+     * The storyboard height in pixels (default `480`).
+     */
+    height?: number | null;
+    /**
      * The mapset root directory.
      */
     mapsetPath?: string | null;
@@ -47,6 +51,10 @@ export interface GeneratorContextRequest {
      * The storyboard folder name.
      */
     storyboardFolder?: string | null;
+    /**
+     * The storyboard width in pixels (default `640`).
+     */
+    width?: number | null;
 }
 
 /**
@@ -73,12 +81,14 @@ export function GeneratorContextRequestFromJSONTyped(json: any, ignoreDiscrimina
     return {
         
         'baseName': json['baseName'] === undefined ? undefined : json['baseName'] === null ? null : json['baseName'],
+        'height': json['height'] === undefined ? undefined : json['height'] === null ? null : json['height'],
         'mapsetPath': json['mapsetPath'] === undefined ? undefined : json['mapsetPath'] === null ? null : json['mapsetPath'],
         'multithreaded': json['multithreaded'] === undefined ? undefined : json['multithreaded'] === null ? null : json['multithreaded'],
         'name': json['name'] === undefined ? undefined : json['name'] === null ? null : json['name'],
         'projectPath': json['projectPath'] === undefined ? undefined : json['projectPath'] === null ? null : json['projectPath'],
         'randomSeed': json['randomSeed'] === undefined ? undefined : json['randomSeed'] === null ? null : json['randomSeed'],
         'storyboardFolder': json['storyboardFolder'] === undefined ? undefined : json['storyboardFolder'] === null ? null : json['storyboardFolder'],
+        'width': json['width'] === undefined ? undefined : json['width'] === null ? null : json['width'],
     };
 }
 
@@ -100,12 +110,14 @@ export function GeneratorContextRequestToJSONTyped(value?: GeneratorContextReque
     return {
         
         'baseName': value['baseName'],
+        'height': value['height'],
         'mapsetPath': value['mapsetPath'],
         'multithreaded': value['multithreaded'],
         'name': value['name'],
         'projectPath': value['projectPath'],
         'randomSeed': value['randomSeed'],
         'storyboardFolder': value['storyboardFolder'],
+        'width': value['width'],
     };
 }
 

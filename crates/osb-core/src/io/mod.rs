@@ -21,11 +21,78 @@
 
 pub mod path;
 
-use std::fs::{File, Metadata, OpenOptions};
-use std::io::{Read, Write};
+use std::cell::RefCell;
+#[cfg(not(target_arch = "wasm32"))]
+use std::fs::OpenOptions;
+use std::fs::{File, Metadata};
+use std::io::Read;
+#[cfg(not(target_arch = "wasm32"))]
+use std::io::Write;
 use std::path::{Path, PathBuf};
+use std::rc::Rc;
 
 use thiserror::Error;
+
+/// A global filesystem host. When installed, every `osb_core::io` operation
+/// (and therefore every runtime/library class that uses it) routes through the
+/// host instead of the native filesystem. This is how the WASM/JS SDK shares
+/// one host across `IO`, `Parsing`, `Image`, `ImageGen`, `Media`, `Optimize`,
+/// the runtime context and gameplay asset lookups.
+pub trait Host {
+    fn read(&self, path: &str) -> std::result::Result<Vec<u8>, String>;
+    fn write(&self, path: &str, bytes: &[u8]) -> std::result::Result<(), String>;
+    fn exists(&self, path: &str) -> bool;
+    fn is_file(&self, path: &str) -> bool;
+    fn is_dir(&self, path: &str) -> bool;
+    fn file_size(&self, path: &str) -> std::result::Result<u64, String>;
+    fn list(&self, path: &str) -> std::result::Result<Vec<String>, String>;
+    fn create_dir_all(&self, path: &str) -> std::result::Result<(), String>;
+    fn remove_file(&self, path: &str) -> std::result::Result<(), String>;
+    fn remove_dir_all(&self, path: &str) -> std::result::Result<(), String>;
+    fn copy(&self, from: &str, to: &str) -> std::result::Result<(), String>;
+    fn rename(&self, from: &str, to: &str) -> std::result::Result<(), String>;
+}
+
+thread_local! {
+    static HOST: RefCell<Option<Rc<dyn Host>>> = const { RefCell::new(None) };
+}
+
+/// Installs the process/thread-global filesystem host used by every
+/// `osb_core::io` operation.
+pub fn install_host(host: Rc<dyn Host>) {
+    HOST.with(|slot| *slot.borrow_mut() = Some(host));
+}
+
+/// Removes the installed global filesystem host, restoring native access.
+pub fn clear_host() {
+    HOST.with(|slot| *slot.borrow_mut() = None);
+}
+
+fn host() -> Option<Rc<dyn Host>> {
+    HOST.with(|slot| slot.borrow().clone())
+}
+
+fn display(path: &Path) -> String {
+    path.to_string_lossy().into_owned()
+}
+
+fn host_error(path: &Path, message: String) -> Error {
+    Error::new(
+        path,
+        std::io::Error::new(std::io::ErrorKind::Other, message),
+    )
+}
+
+#[cfg(target_arch = "wasm32")]
+fn unsupported<T>(path: &Path) -> Result<T> {
+    Err(Error::new(
+        path,
+        std::io::Error::new(
+            std::io::ErrorKind::Unsupported,
+            "file operations are not available in this environment",
+        ),
+    ))
+}
 
 pub use path::{
     extension, file_name, file_stem, is_absolute, join, normalize, normalize_separators, parent,
@@ -93,13 +160,34 @@ pub struct Entry {
 /// Read a file into a byte vector.
 pub fn read(path: impl AsRef<Path>) -> Result<Vec<u8>> {
     let path = path.as_ref();
-    std::fs::read(path).map_err(|source| Error::new(path, source))
+    if let Some(host) = host() {
+        return host
+            .read(&display(path))
+            .map_err(|error| host_error(path, error));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        std::fs::read(path).map_err(|source| Error::new(path, source))
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        unsupported(path)
+    }
 }
 
 /// Read a file into a UTF-8 string.
 pub fn read_string(path: impl AsRef<Path>) -> Result<String> {
     let path = path.as_ref();
-    std::fs::read_to_string(path).map_err(|source| Error::new(path, source))
+    let bytes = read(path)?;
+    String::from_utf8(bytes).map_err(|error| {
+        Error::new(
+            path,
+            std::io::Error::new(
+                std::io::ErrorKind::InvalidData,
+                format!("invalid UTF-8: {error}"),
+            ),
+        )
+    })
 }
 
 /// Read a file's lines, without trailing line terminators.
@@ -130,7 +218,19 @@ pub fn read_all<R: Read>(mut reader: R) -> Result<Vec<u8>> {
 /// Write bytes to a file, creating or truncating it.
 pub fn write(path: impl AsRef<Path>, bytes: impl AsRef<[u8]>) -> Result<()> {
     let path = path.as_ref();
-    std::fs::write(path, bytes).map_err(|source| Error::new(path, source))
+    if let Some(host) = host() {
+        return host
+            .write(&display(path), bytes.as_ref())
+            .map_err(|error| host_error(path, error));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        std::fs::write(path, bytes).map_err(|source| Error::new(path, source))
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        unsupported(path)
+    }
 }
 
 /// Write a string to a file, creating or truncating it.
@@ -147,13 +247,29 @@ pub fn create(path: impl AsRef<Path>) -> Result<File> {
 /// Append bytes to a file, creating it when missing.
 pub fn append(path: impl AsRef<Path>, bytes: impl AsRef<[u8]>) -> Result<()> {
     let path = path.as_ref();
-    let mut file = OpenOptions::new()
-        .create(true)
-        .append(true)
-        .open(path)
-        .map_err(|source| Error::new(path, source))?;
-    file.write_all(bytes.as_ref())
-        .map_err(|source| Error::new(path, source))
+    if host().is_some() {
+        let mut existing = if exists(path) {
+            read(path)?
+        } else {
+            Vec::new()
+        };
+        existing.extend_from_slice(bytes.as_ref());
+        return write(path, existing);
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let mut file = OpenOptions::new()
+            .create(true)
+            .append(true)
+            .open(path)
+            .map_err(|source| Error::new(path, source))?;
+        file.write_all(bytes.as_ref())
+            .map_err(|source| Error::new(path, source))
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        unsupported(path)
+    }
 }
 
 /// Write bytes atomically: to a sibling temp file, then rename over the target.
@@ -177,17 +293,50 @@ pub fn write_atomic(path: impl AsRef<Path>, bytes: impl AsRef<[u8]>) -> Result<(
 
 /// Whether a path exists (file or directory).
 pub fn exists(path: impl AsRef<Path>) -> bool {
-    path.as_ref().exists()
+    let path = path.as_ref();
+    if let Some(host) = host() {
+        return host.exists(&display(path));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        path.exists()
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        false
+    }
 }
 
 /// Whether a path is an existing regular file.
 pub fn is_file(path: impl AsRef<Path>) -> bool {
-    path.as_ref().is_file()
+    let path = path.as_ref();
+    if let Some(host) = host() {
+        return host.is_file(&display(path));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        path.is_file()
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        false
+    }
 }
 
 /// Whether a path is an existing directory.
 pub fn is_dir(path: impl AsRef<Path>) -> bool {
-    path.as_ref().is_dir()
+    let path = path.as_ref();
+    if let Some(host) = host() {
+        return host.is_dir(&display(path));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        path.is_dir()
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        false
+    }
 }
 
 /// Metadata for a path.
@@ -198,7 +347,20 @@ pub fn metadata(path: impl AsRef<Path>) -> Result<Metadata> {
 
 /// The size of a file in bytes.
 pub fn file_size(path: impl AsRef<Path>) -> Result<u64> {
-    Ok(metadata(path)?.len())
+    let path = path.as_ref();
+    if let Some(host) = host() {
+        return host
+            .file_size(&display(path))
+            .map_err(|error| host_error(path, error));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        Ok(metadata(path)?.len())
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        unsupported(path)
+    }
 }
 
 /// Resolve a path to an absolute, canonical form.
@@ -210,23 +372,50 @@ pub fn canonicalize(path: impl AsRef<Path>) -> Result<PathBuf> {
 /// List a directory's entries, sorted by name.
 pub fn read_dir(path: impl AsRef<Path>) -> Result<Vec<Entry>> {
     let path = path.as_ref();
-    let reader = std::fs::read_dir(path).map_err(|source| Error::new(path, source))?;
-    let mut entries = Vec::new();
-    for entry in reader {
-        let entry = entry.map_err(|source| Error::new(path, source))?;
-        let entry_path = entry.path();
-        let file_type = entry
-            .file_type()
-            .map_err(|source| Error::new(path, source))?;
-        entries.push(Entry {
-            name: entry.file_name().to_string_lossy().into_owned(),
-            path: entry_path,
-            is_dir: file_type.is_dir(),
-            is_file: file_type.is_file(),
-        });
+    if let Some(host) = host() {
+        let names = host
+            .list(&display(path))
+            .map_err(|error| host_error(path, error))?;
+        let mut entries: Vec<Entry> = names
+            .into_iter()
+            .map(|name| {
+                let entry_path = path.join(&name);
+                let entry_text = display(&entry_path);
+                Entry {
+                    is_dir: host.is_dir(&entry_text),
+                    is_file: host.is_file(&entry_text),
+                    name,
+                    path: entry_path,
+                }
+            })
+            .collect();
+        entries.sort_by(|a, b| a.name.cmp(&b.name));
+        return Ok(entries);
     }
-    entries.sort_by(|a, b| a.name.cmp(&b.name));
-    Ok(entries)
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        let reader = std::fs::read_dir(path).map_err(|source| Error::new(path, source))?;
+        let mut entries = Vec::new();
+        for entry in reader {
+            let entry = entry.map_err(|source| Error::new(path, source))?;
+            let entry_path = entry.path();
+            let file_type = entry
+                .file_type()
+                .map_err(|source| Error::new(path, source))?;
+            entries.push(Entry {
+                name: entry.file_name().to_string_lossy().into_owned(),
+                path: entry_path,
+                is_dir: file_type.is_dir(),
+                is_file: file_type.is_file(),
+            });
+        }
+        entries.sort_by(|a, b| a.name.cmp(&b.name));
+        Ok(entries)
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        unsupported(path)
+    }
 }
 
 // ---------------------------------------------------------------- mutating
@@ -234,32 +423,95 @@ pub fn read_dir(path: impl AsRef<Path>) -> Result<Vec<Entry>> {
 /// Create a directory.
 pub fn create_dir(path: impl AsRef<Path>) -> Result<()> {
     let path = path.as_ref();
-    std::fs::create_dir(path).map_err(|source| Error::new(path, source))
+    if let Some(host) = host() {
+        return host
+            .create_dir_all(&display(path))
+            .map_err(|error| host_error(path, error));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        std::fs::create_dir(path).map_err(|source| Error::new(path, source))
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        unsupported(path)
+    }
 }
 
 /// Create a directory and any missing parents.
 pub fn create_dir_all(path: impl AsRef<Path>) -> Result<()> {
     let path = path.as_ref();
-    std::fs::create_dir_all(path).map_err(|source| Error::new(path, source))
+    if let Some(host) = host() {
+        return host
+            .create_dir_all(&display(path))
+            .map_err(|error| host_error(path, error));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        std::fs::create_dir_all(path).map_err(|source| Error::new(path, source))
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        unsupported(path)
+    }
 }
 
 /// Copy a file, returning the number of bytes copied.
 pub fn copy(from: impl AsRef<Path>, to: impl AsRef<Path>) -> Result<u64> {
     let from = from.as_ref();
     let to = to.as_ref();
-    std::fs::copy(from, to).map_err(|source| Error::new(from, source))
+    if let Some(host) = host() {
+        host.copy(&display(from), &display(to))
+            .map_err(|error| host_error(from, error))?;
+        return host
+            .file_size(&display(to))
+            .map_err(|error| host_error(to, error));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        std::fs::copy(from, to).map_err(|source| Error::new(from, source))
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        unsupported(from)
+    }
 }
 
 /// Rename (or move) a file or directory.
 pub fn rename(from: impl AsRef<Path>, to: impl AsRef<Path>) -> Result<()> {
     let from = from.as_ref();
-    std::fs::rename(from, to).map_err(|source| Error::new(from, source))
+    let to = to.as_ref();
+    if let Some(host) = host() {
+        return host
+            .rename(&display(from), &display(to))
+            .map_err(|error| host_error(from, error));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        std::fs::rename(from, to).map_err(|source| Error::new(from, source))
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        unsupported(from)
+    }
 }
 
 /// Remove a file.
 pub fn remove_file(path: impl AsRef<Path>) -> Result<()> {
     let path = path.as_ref();
-    std::fs::remove_file(path).map_err(|source| Error::new(path, source))
+    if let Some(host) = host() {
+        return host
+            .remove_file(&display(path))
+            .map_err(|error| host_error(path, error));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        std::fs::remove_file(path).map_err(|source| Error::new(path, source))
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        unsupported(path)
+    }
 }
 
 /// Remove an empty directory.
@@ -271,7 +523,19 @@ pub fn remove_dir(path: impl AsRef<Path>) -> Result<()> {
 /// Remove a directory and everything inside it.
 pub fn remove_dir_all(path: impl AsRef<Path>) -> Result<()> {
     let path = path.as_ref();
-    std::fs::remove_dir_all(path).map_err(|source| Error::new(path, source))
+    if let Some(host) = host() {
+        return host
+            .remove_dir_all(&display(path))
+            .map_err(|error| host_error(path, error));
+    }
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        std::fs::remove_dir_all(path).map_err(|source| Error::new(path, source))
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        unsupported(path)
+    }
 }
 
 /// Set a file's Unix permission bits (no-op on other platforms).
@@ -293,7 +557,14 @@ pub fn set_mode(_path: impl AsRef<Path>, _mode: u32) -> Result<()> {
 
 /// The system temporary directory.
 pub fn temp_dir() -> PathBuf {
-    std::env::temp_dir()
+    #[cfg(not(target_arch = "wasm32"))]
+    {
+        std::env::temp_dir()
+    }
+    #[cfg(target_arch = "wasm32")]
+    {
+        PathBuf::from("/tmp")
+    }
 }
 
 /// A unique path inside the temp directory, prefixed with `prefix`.

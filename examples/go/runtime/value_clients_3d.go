@@ -12,18 +12,26 @@ import (
 
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk"
 	options "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/options"
+	osbClientRuntime "github.com/tochiResources/osb-toolkit/bindings/go/osbtk/client/runtime"
 	"github.com/tochiResources/osb-toolkit/bindings/go/osbtk/clientkit"
 	"github.com/tochiResources/osb-toolkit/examples/go/shared"
 )
 
 func main() {
 	ctx := context.Background()
+
 	client, err := clientkit.New()
 	if err != nil {
 		panic(err)
 	}
 
-	sprite3dResult, _, err := client.Generator.CreateSprite(ctx, options.GeneratorSpriteCreateOptions{
+	sb, err := osbClientRuntime.NewGenerator(640.0, 480)
+	if err != nil {
+		panic(err)
+	}
+	defer sb.Close()
+
+	sprite3dResult, _, err := sb.CreateSprite(ctx, options.GeneratorSpriteCreateOptions{
 		Dimension:   osbtk.SCENEKIND_SCENE3D,
 		TexturePath: "sb/3d.png",
 		Origin3d:    shared.Ptr(int32(4)),

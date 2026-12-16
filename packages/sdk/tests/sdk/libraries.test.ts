@@ -15,7 +15,7 @@ import {
 describe('@tochii/osb-sdk-js (libraries)', () => {
   it('applies group transforms to descendant sprites', async () => {
     class Effect extends EffectGenerator {
-      async generate(): Promise<void> {
+      async generate() {
         const foreground = await this.getLayer('Foreground');
         const group = await foreground.createGroup();
         await group.move(Easing.None, 0, 1000, { x: 0, y: 0 }, { x: 100, y: 0 });
@@ -39,6 +39,7 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
         expect(await group.isActive(500)).toBe(true);
         await group.clearAllCommands();
         expect(await group.isActive(500)).toBe(false);
+        return super.generate();
       }
     }
     const effect = new Effect();

@@ -4,9 +4,10 @@ import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 
 import {
-  BeatmapClient,
+  Beatmap,
   Easing,
   Generator,
+  createStoryboard,
   OsbOrigin,
   client,
   Parsing,
@@ -72,11 +73,13 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
   it('bakes a typed 2D scene through Scene2d.generate', async () => {
     const root = await client.scene2d.createNode({ name: 'root' });
     const sprite = (
-      await client.generator.createSprite({
-        dimension: SceneKind.Scene2d,
-        texturePath: 'sb/dot.png',
-        origin: OsbOrigin.Centre,
-      })
+      await createStoryboard(async generator =>
+        generator.createSprite({
+          dimension: SceneKind.Scene2d,
+          texturePath: 'sb/dot.png',
+          origin: OsbOrigin.Centre,
+        })
+      )
     ).node2d!;
     const line = await client.line2d.create({
       texturePath: 'sb/line.png',
@@ -121,11 +124,13 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
   it('builds and bakes a 3D scene through Scene3d value ops', async () => {
     await client.scene3d.createNode();
     const sprite = (
-      await client.generator.createSprite({
-        dimension: SceneKind.Scene3d,
-        texturePath: 'sb/3d.png',
-        origin3d: 4,
-      })
+      await createStoryboard(async generator =>
+        generator.createSprite({
+          dimension: SceneKind.Scene3d,
+          texturePath: 'sb/3d.png',
+          origin3d: 4,
+        })
+      )
     ).node3d!;
     const scene = await client.scene3d.addChild({ child: sprite, scene: { nodes: [] } });
     const range = await client.scene3d.timeRange(scene);
@@ -140,11 +145,13 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
 
   it('embeds a 2D scene inside a 3D node', async () => {
     const leaf = (
-      await client.generator.createSprite({
-        dimension: SceneKind.Scene2d,
-        texturePath: 'sb/2d.png',
-        origin: OsbOrigin.Centre,
-      })
+      await createStoryboard(async generator =>
+        generator.createSprite({
+          dimension: SceneKind.Scene2d,
+          texturePath: 'sb/2d.png',
+          origin: OsbOrigin.Centre,
+        })
+      )
     ).node2d!;
     const scene2d = await client.scene2d.addChild(leaf, { root: { name: 'root' } });
     const baked = await client.scene3d.generate({
@@ -310,19 +317,19 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
     expect(beatmap.breaks).toHaveLength(1);
     expect(beatmap.timingPoints[0]?.volume).toBe(100);
 
-    const beatmapClient = BeatmapClient;
+    expect(await Beatmap.difficultyRange({ difficulty: 5, max: 10, mid: 6, min: 4 })).toBeCloseTo(
+      6,
+      6
+    );
+    expect(await Beatmap.bpmAt({ beatmap, time: 100 })).toBeCloseTo(120, 6);
+    expect(await Beatmap.beatDurationAt({ beatmap, time: 100 })).toBeCloseTo(500, 6);
+    expect((await Beatmap.info({ beatmap })).title).toBe('Test');
+    expect((await Beatmap.hitObjects({ beatmap })).hitObjects).toHaveLength(1);
+    expect((await Beatmap.controlPoints({ beatmap })).controlPoints).toHaveLength(2);
+    expect((await Beatmap.timingPoints({ beatmap })).timingPoints).toHaveLength(1);
     expect(
-      await beatmapClient.difficultyRange({ difficulty: 5, max: 10, mid: 6, min: 4 })
-    ).toBeCloseTo(6, 6);
-    expect(await beatmapClient.bpmAt({ beatmap, time: 100 })).toBeCloseTo(120, 6);
-    expect(await beatmapClient.beatDurationAt({ beatmap, time: 100 })).toBeCloseTo(500, 6);
-    expect((await beatmapClient.info({ beatmap })).title).toBe('Test');
-    expect((await beatmapClient.hitObjects({ beatmap })).hitObjects).toHaveLength(1);
-    expect((await beatmapClient.controlPoints({ beatmap })).controlPoints).toHaveLength(2);
-    expect((await beatmapClient.timingPoints({ beatmap })).timingPoints).toHaveLength(1);
-    expect(
-      (await beatmapClient.timingTicks({ beatmap, startTime: 0, endTime: 1000, snapDivisor: 4 }))
-        .ticks.length
+      (await Beatmap.timingTicks({ beatmap, startTime: 0, endTime: 1000, snapDivisor: 4 })).ticks
+        .length
     ).toBeGreaterThanOrEqual(5);
 
     const sb = new Generator();

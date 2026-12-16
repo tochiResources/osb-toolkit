@@ -17,8 +17,8 @@ import pprint
 import re  # noqa: F401
 import json
 
-from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictInt, StrictStr
-from typing import Any, ClassVar, Dict, List, Optional
+from pydantic import BaseModel, ConfigDict, Field, StrictBool, StrictFloat, StrictInt, StrictStr
+from typing import Any, ClassVar, Dict, List, Optional, Union
 from typing import Optional, Set
 from typing_extensions import Self
 from pydantic_core import to_jsonable_python
@@ -28,13 +28,15 @@ class GeneratorContextRequest(BaseModel):
     Configure generator context paths and metadata.
     """ # noqa: E501
     base_name: Optional[StrictStr] = Field(default=None, description="The script base identifier.", alias="baseName")
+    height: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The storyboard height in pixels (default `480`).")
     mapset_path: Optional[StrictStr] = Field(default=None, description="The mapset root directory.", alias="mapsetPath")
     multithreaded: Optional[StrictBool] = Field(default=None, description="Whether the effect is marked multithreaded.")
     name: Optional[StrictStr] = Field(default=None, description="The script name.")
     project_path: Optional[StrictStr] = Field(default=None, description="The project root directory.", alias="projectPath")
     random_seed: Optional[StrictInt] = Field(default=None, description="Optionally reseed the deterministic RNG.", alias="randomSeed")
     storyboard_folder: Optional[StrictStr] = Field(default=None, description="The storyboard folder name.", alias="storyboardFolder")
-    __properties: ClassVar[List[str]] = ["baseName", "mapsetPath", "multithreaded", "name", "projectPath", "randomSeed", "storyboardFolder"]
+    width: Optional[Union[StrictFloat, StrictInt]] = Field(default=None, description="The storyboard width in pixels (default `640`).")
+    __properties: ClassVar[List[str]] = ["baseName", "height", "mapsetPath", "multithreaded", "name", "projectPath", "randomSeed", "storyboardFolder", "width"]
 
     model_config = ConfigDict(
         validate_by_name=True,
@@ -80,6 +82,11 @@ class GeneratorContextRequest(BaseModel):
         if self.base_name is None and "base_name" in self.model_fields_set:
             _dict['baseName'] = None
 
+        # set to None if height (nullable) is None
+        # and model_fields_set contains the field
+        if self.height is None and "height" in self.model_fields_set:
+            _dict['height'] = None
+
         # set to None if mapset_path (nullable) is None
         # and model_fields_set contains the field
         if self.mapset_path is None and "mapset_path" in self.model_fields_set:
@@ -110,6 +117,11 @@ class GeneratorContextRequest(BaseModel):
         if self.storyboard_folder is None and "storyboard_folder" in self.model_fields_set:
             _dict['storyboardFolder'] = None
 
+        # set to None if width (nullable) is None
+        # and model_fields_set contains the field
+        if self.width is None and "width" in self.model_fields_set:
+            _dict['width'] = None
+
         return _dict
 
     @classmethod
@@ -123,12 +135,14 @@ class GeneratorContextRequest(BaseModel):
 
         _obj = cls.model_validate({
             "baseName": obj.get("baseName"),
+            "height": obj.get("height"),
             "mapsetPath": obj.get("mapsetPath"),
             "multithreaded": obj.get("multithreaded"),
             "name": obj.get("name"),
             "projectPath": obj.get("projectPath"),
             "randomSeed": obj.get("randomSeed"),
-            "storyboardFolder": obj.get("storyboardFolder")
+            "storyboardFolder": obj.get("storyboardFolder"),
+            "width": obj.get("width")
         })
         return _obj
 

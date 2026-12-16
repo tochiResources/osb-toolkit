@@ -1,109 +1,61 @@
+#nullable disable
+using System;
+using tochiRes.osbTK.Api;
 using tochiRes.osbTK.Client;
 using tochiRes.osbTK.Model;
-using ClientGenerator = tochiRes.osbTK.Client.Runtime.Generator;
+using GeneratorBase = global::tochiRes.osbTK.Client.Base.Runtime.Generator;
 
 namespace tochiRes.osbTK;
 
 /// <summary>
-/// A storyboard generator (the <c>StoryboardObjectGenerator</c> equivalent).
-/// Subclass it, override <see cref="Generate"/> and drive the storyboard through
-/// the effect-script API backed by a live superset <see cref="Client.Runtime.Generator"/>.
+/// The abstract storyboard effect generator. Subclass it, override
+/// <see cref="Generate"/> and drive the storyboard through the generated
+/// effect-script surface. It mirrors the concrete
+/// <see cref="Client.Runtime.Generator"/> while inheriting the generated
+/// abstract base generator.
 /// </summary>
-public abstract class Generator : IGenerator
+public abstract class Generator : GeneratorBase, IGenerator
 {
-    private readonly ClientGenerator _client;
+    /// <summary>Creates a generator for a storyboard with the default 640x480 resolution.</summary>
+    protected Generator()
+        : this(new GeneratorOptions())
+    {
+    }
 
     /// <summary>Creates a generator for a storyboard of the given resolution.</summary>
-    protected Generator(double width = 640, double height = 480) =>
-        _client = new ClientGenerator(width, height);
+    protected Generator(double width, double height = 480)
+        : this(new GeneratorOptions { Width = width, Height = height })
+    {
+    }
 
-    /// <summary>Whether <see cref="Dispose"/> has released this generator.</summary>
-    public bool IsDisposed => _client.IsDisposed;
+    /// <summary>Creates a generator using the given generator options.</summary>
+    protected Generator(GeneratorOptions options)
+        : this(ClientSessions.Runtime(
+            (options ?? throw new ArgumentNullException(nameof(options))).Configuration,
+            options.Width ?? 640,
+            options.Height ?? 480))
+    {
+    }
 
-    /// <summary>Resolves or creates a layer by name.</summary>
-    public Client.Runtime.Layer GetLayer(string name, OsbLayer? osbLayer = null) =>
-        _client.GetLayer(name, osbLayer);
+    private Generator(ClientLease lease)
+        : base(new GeneratorAPI(lease.Transport, lease.Transport, lease.Configuration))
+    {
+        InitializeClient(lease.Configuration, lease);
+    }
 
-    /// <summary>Resolves a layer by index with an optional osu! layer filter.</summary>
-    public Client.Runtime.Layer GetLayer(int index, OsbLayer? osbLayer = null) =>
-        _client.GetLayer(index, osbLayer);
+    /// <summary>Creates the public layer client for a layer handle.</summary>
+    protected override Client.Runtime.Layer CreateLayerClient(int handle) =>
+        Client.Runtime.Layer.CreateClient(ClientConfiguration, handle);
 
-    /// <summary>Resolves a layer by options.</summary>
-    public Client.Runtime.Layer GetLayer(LayerHandleOptions options) => _client.GetLayer(options);
+    /// <summary>Creates the public group client for a layer handle.</summary>
+    protected override Client.Runtime.Group CreateGroupClient(int handle) =>
+        Client.Runtime.Group.CreateClient(ClientConfiguration, handle);
 
-    /// <summary>Returns a standard layer.</summary>
-    public Client.Runtime.Layer GetLayer(OsbLayer layer) => _client.GetLayer(layer.ToString());
+    /// <summary>Creates the public sprite client for a layer/sprite handle pair.</summary>
+    protected override Client.Runtime.Sprite CreateSpriteClient(int layer, int sprite) =>
+        Client.Runtime.Sprite.CreateClient(ClientConfiguration, layer, sprite);
 
-    /// <summary>Finds a storyboard sprite by global index.</summary>
-    public Client.Runtime.Sprite GetSprite(int index) => _client.GetSprite(index);
-
-    /// <summary>Finds a storyboard sprite by name.</summary>
-    public Client.Runtime.Sprite GetSprite(string name) => _client.GetSprite(name);
-
-    /// <summary>Finds a generated line node by index.</summary>
-    public Node3d GetLine(int index) => _client.GetLine(index);
-
-    /// <summary>Finds a generated line node by name.</summary>
-    public Node3d GetLine(string name) => _client.GetLine(name);
-
-    /// <summary>Finds a generated triangle node by index.</summary>
-    public Node3d GetTriangle(int index) => _client.GetTriangle(index);
-
-    /// <summary>Finds a generated triangle node by name.</summary>
-    public Node3d GetTriangle(string name) => _client.GetTriangle(name);
-
-    /// <summary>Finds a generated mesh node by index.</summary>
-    public Node3d GetMesh(int index) => _client.GetMesh(index);
-
-    /// <summary>Finds a generated mesh node by name.</summary>
-    public Node3d GetMesh(string name) => _client.GetMesh(name);
-
-    /// <summary>Finds a generator scene by index.</summary>
-    public Scene GetScene(int index) => _client.GetScene(index);
-
-    /// <summary>Finds a generator scene by name.</summary>
-    public Scene GetScene(string name) => _client.GetScene(name);
-
-    /// <summary>Finds a generator or scene camera by index.</summary>
-    public SceneCameraValue GetCamera(int index) => _client.GetCamera(index);
-
-    /// <summary>Finds a generator or scene camera by name.</summary>
-    public SceneCameraValue GetCamera(string name) => _client.GetCamera(name);
-
-    /// <summary>Creates a sprite on a layer.</summary>
-    public Client.Runtime.Sprite CreateSprite(string layer, string path, OsbOrigin origin = OsbOrigin.Centre) =>
-        GetLayer(layer).CreateSprite(path, origin);
-
-    /// <summary>The loaded audio duration in milliseconds.</summary>
-    public double AudioDuration => _client.AudioDuration();
-
-    /// <summary>The loaded beatmap.</summary>
-    public Beatmap? Beatmap => _client.Beatmap();
-
-    /// <summary>The FFT magnitudes of the loaded audio.</summary>
-    public FftResult GetFft(double time, int magnitudes) => _client.GetFft(time, magnitudes);
-
-    /// <summary>The active timing point at a time.</summary>
-    public ControlPoint TimingPointAt(double time) => _client.TimingPointAt(time);
-
-    /// <summary>The number of sprites on the storyboard.</summary>
-    public int SpriteCount => _client.SpriteCount();
-
-    /// <summary>The built storyboard model.</summary>
-    public Storyboard Storyboard => _client.Storyboard();
-
-    /// <summary>Starts a transaction: changes can be rolled back or committed.</summary>
-    public void BeginTransaction() => _client.BeginTransaction();
-
-    /// <summary>Accepts the most recent transaction.</summary>
-    public bool CommitTransaction() => _client.CommitTransaction();
-
-    /// <summary>Restores the storyboard to the most recent transaction's start.</summary>
-    public bool RollbackTransaction() => _client.RollbackTransaction();
-
-    /// <summary>Releases the underlying runtime.</summary>
-    public void Dispose() => _client.Dispose();
-
-    /// <summary>Builds the storyboard (the effect entry point).</summary>
-    public abstract void Generate();
+    /// <summary>Creates the public audio client sharing this generator runtime.</summary>
+    protected override Client.Runtime.Audio CreateAudioClient() =>
+        Client.Runtime.Audio.CreateClient(ClientConfiguration);
 }

@@ -57,6 +57,11 @@ public class GeneratorContextRequest {
   @javax.annotation.Nullable
   private String baseName;
 
+  public static final String SERIALIZED_NAME_HEIGHT = "height";
+  @SerializedName(SERIALIZED_NAME_HEIGHT)
+  @javax.annotation.Nullable
+  private Double height;
+
   public static final String SERIALIZED_NAME_MAPSET_PATH = "mapsetPath";
   @SerializedName(SERIALIZED_NAME_MAPSET_PATH)
   @javax.annotation.Nullable
@@ -87,6 +92,11 @@ public class GeneratorContextRequest {
   @javax.annotation.Nullable
   private String storyboardFolder;
 
+  public static final String SERIALIZED_NAME_WIDTH = "width";
+  @SerializedName(SERIALIZED_NAME_WIDTH)
+  @javax.annotation.Nullable
+  private Double width;
+
   public GeneratorContextRequest() {
   }
 
@@ -106,6 +116,25 @@ public class GeneratorContextRequest {
 
   public void setBaseName(@javax.annotation.Nullable String baseName) {
     this.baseName = baseName;
+  }
+
+
+  public GeneratorContextRequest height(@javax.annotation.Nullable Double height) {
+    this.height = height;
+    return this;
+  }
+
+  /**
+   * The storyboard height in pixels (default &#x60;480&#x60;).
+   * @return height
+   */
+  @javax.annotation.Nullable
+  public Double getHeight() {
+    return height;
+  }
+
+  public void setHeight(@javax.annotation.Nullable Double height) {
+    this.height = height;
   }
 
 
@@ -223,6 +252,25 @@ public class GeneratorContextRequest {
   }
 
 
+  public GeneratorContextRequest width(@javax.annotation.Nullable Double width) {
+    this.width = width;
+    return this;
+  }
+
+  /**
+   * The storyboard width in pixels (default &#x60;640&#x60;).
+   * @return width
+   */
+  @javax.annotation.Nullable
+  public Double getWidth() {
+    return width;
+  }
+
+  public void setWidth(@javax.annotation.Nullable Double width) {
+    this.width = width;
+  }
+
+
 
   @Override
   public boolean equals(Object o) {
@@ -234,12 +282,14 @@ public class GeneratorContextRequest {
     }
     GeneratorContextRequest generatorContextRequest = (GeneratorContextRequest) o;
     return Objects.equals(this.baseName, generatorContextRequest.baseName) &&
+        Objects.equals(this.height, generatorContextRequest.height) &&
         Objects.equals(this.mapsetPath, generatorContextRequest.mapsetPath) &&
         Objects.equals(this.multithreaded, generatorContextRequest.multithreaded) &&
         Objects.equals(this.name, generatorContextRequest.name) &&
         Objects.equals(this.projectPath, generatorContextRequest.projectPath) &&
         Objects.equals(this.randomSeed, generatorContextRequest.randomSeed) &&
-        Objects.equals(this.storyboardFolder, generatorContextRequest.storyboardFolder);
+        Objects.equals(this.storyboardFolder, generatorContextRequest.storyboardFolder) &&
+        Objects.equals(this.width, generatorContextRequest.width);
   }
 
   private static <T> boolean equalsNullable(JsonNullable<T> a, JsonNullable<T> b) {
@@ -248,7 +298,7 @@ public class GeneratorContextRequest {
 
   @Override
   public int hashCode() {
-    return Objects.hash(baseName, mapsetPath, multithreaded, name, projectPath, randomSeed, storyboardFolder);
+    return Objects.hash(baseName, height, mapsetPath, multithreaded, name, projectPath, randomSeed, storyboardFolder, width);
   }
 
   private static <T> int hashCodeNullable(JsonNullable<T> a) {
@@ -263,12 +313,14 @@ public class GeneratorContextRequest {
     StringBuilder sb = new StringBuilder();
     sb.append("class GeneratorContextRequest {\n");
     sb.append("    baseName: ").append(toIndentedString(baseName)).append("\n");
+    sb.append("    height: ").append(toIndentedString(height)).append("\n");
     sb.append("    mapsetPath: ").append(toIndentedString(mapsetPath)).append("\n");
     sb.append("    multithreaded: ").append(toIndentedString(multithreaded)).append("\n");
     sb.append("    name: ").append(toIndentedString(name)).append("\n");
     sb.append("    projectPath: ").append(toIndentedString(projectPath)).append("\n");
     sb.append("    randomSeed: ").append(toIndentedString(randomSeed)).append("\n");
     sb.append("    storyboardFolder: ").append(toIndentedString(storyboardFolder)).append("\n");
+    sb.append("    width: ").append(toIndentedString(width)).append("\n");
     sb.append("}");
     return sb.toString();
   }
@@ -287,7 +339,7 @@ public class GeneratorContextRequest {
 
   static {
     // a set of all properties/fields (JSON key names)
-    openapiFields = new HashSet<String>(Arrays.asList("baseName", "mapsetPath", "multithreaded", "name", "projectPath", "randomSeed", "storyboardFolder"));
+    openapiFields = new HashSet<String>(Arrays.asList("baseName", "height", "mapsetPath", "multithreaded", "name", "projectPath", "randomSeed", "storyboardFolder", "width"));
 
     // a set of required properties/fields (JSON key names)
     openapiRequiredFields = new HashSet<String>(0);

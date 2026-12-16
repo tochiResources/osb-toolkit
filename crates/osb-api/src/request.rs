@@ -426,6 +426,12 @@ pub struct GeneratorContextRequest {
     /// Optionally reseed the deterministic RNG.
     #[serde(skip_serializing_if = "Option::is_none")]
     pub random_seed: Option<i64>,
+    /// The storyboard width in pixels (default `640`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub width: Option<f64>,
+    /// The storyboard height in pixels (default `480`).
+    #[serde(skip_serializing_if = "Option::is_none")]
+    pub height: Option<f64>,
 }
 
 /// A time query.

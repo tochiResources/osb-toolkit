@@ -533,45 +533,61 @@ public abstract class Generator implements AutoCloseable {
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
-     * @param mapsetPath The mapset root directory.
+     * @param height The storyboard height in pixels (default `480`).
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath) throws ApiException {
-        return configureContext(GeneratorContextOptions.builder().baseName(baseName).mapsetPath(mapsetPath).build());
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, Double height) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).height(height).build());
     }
 
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param height The storyboard height in pixels (default `480`).
+     * @param mapsetPath The mapset root directory.
+     *
+     * @return The updated generator context metadata
+     */
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, Double height, String mapsetPath) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).height(height).mapsetPath(mapsetPath).build());
+    }
+
+    /**
+     * Update the generator context paths, name, storyboard folder and RNG seed.
+     *
+     * @param baseName The script base identifier.
+     * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath, Boolean multithreaded) throws ApiException {
-        return configureContext(GeneratorContextOptions.builder().baseName(baseName).mapsetPath(mapsetPath).multithreaded(multithreaded).build());
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, Double height, String mapsetPath, Boolean multithreaded) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).height(height).mapsetPath(mapsetPath).multithreaded(multithreaded).build());
     }
 
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
      * @param name The script name.
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath, Boolean multithreaded, String name) throws ApiException {
-        return configureContext(GeneratorContextOptions.builder().baseName(baseName).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).build());
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, Double height, String mapsetPath, Boolean multithreaded, String name) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).height(height).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).build());
     }
 
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
      * @param name The script name.
@@ -579,14 +595,15 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath, Boolean multithreaded, String name, String projectPath) throws ApiException {
-        return configureContext(GeneratorContextOptions.builder().baseName(baseName).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).build());
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).height(height).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).build());
     }
 
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
      * @param name The script name.
@@ -595,14 +612,15 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed) throws ApiException {
-        return configureContext(GeneratorContextOptions.builder().baseName(baseName).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).randomSeed(randomSeed).build());
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).height(height).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).randomSeed(randomSeed).build());
     }
 
     /**
      * Update the generator context paths, name, storyboard folder and RNG seed.
      *
      * @param baseName The script base identifier.
+     * @param height The storyboard height in pixels (default `480`).
      * @param mapsetPath The mapset root directory.
      * @param multithreaded Whether the effect is marked multithreaded.
      * @param name The script name.
@@ -612,8 +630,27 @@ public abstract class Generator implements AutoCloseable {
      *
      * @return The updated generator context metadata
      */
-    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder) throws ApiException {
-        return configureContext(GeneratorContextOptions.builder().baseName(baseName).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).randomSeed(randomSeed).storyboardFolder(storyboardFolder).build());
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).height(height).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).randomSeed(randomSeed).storyboardFolder(storyboardFolder).build());
+    }
+
+    /**
+     * Update the generator context paths, name, storyboard folder and RNG seed.
+     *
+     * @param baseName The script base identifier.
+     * @param height The storyboard height in pixels (default `480`).
+     * @param mapsetPath The mapset root directory.
+     * @param multithreaded Whether the effect is marked multithreaded.
+     * @param name The script name.
+     * @param projectPath The project root directory.
+     * @param randomSeed Optionally reseed the deterministic RNG.
+     * @param storyboardFolder The storyboard folder name.
+     * @param width The storyboard width in pixels (default `640`).
+     *
+     * @return The updated generator context metadata
+     */
+    public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(String baseName, Double height, String mapsetPath, Boolean multithreaded, String name, String projectPath, Long randomSeed, String storyboardFolder, Double width) throws ApiException {
+        return configureContext(GeneratorContextOptions.builder().baseName(baseName).height(height).mapsetPath(mapsetPath).multithreaded(multithreaded).name(name).projectPath(projectPath).randomSeed(randomSeed).storyboardFolder(storyboardFolder).width(width).build());
     }
 
     /**
@@ -626,12 +663,14 @@ public abstract class Generator implements AutoCloseable {
     public moe.tochi.osbtk.model.GeneratorContextInfo configureContext(GeneratorContextOptions options) throws ApiException {
         return api.configureContext(new GeneratorContextRequest()
             .baseName(options.baseName)
+            .height(options.height)
             .mapsetPath(options.mapsetPath)
             .multithreaded(options.multithreaded)
             .name(options.name)
             .projectPath(options.projectPath)
             .randomSeed(options.randomSeed)
-            .storyboardFolder(options.storyboardFolder));
+            .storyboardFolder(options.storyboardFolder)
+            .width(options.width));
     }
 
     /**

@@ -1,5 +1,4 @@
 export { Animation } from './Animation';
-export { Audio } from './Audio';
 export { Beatmap } from './Beatmap';
 export { Camera2d } from './Camera2d';
 export { Camera3d } from './Camera3d';

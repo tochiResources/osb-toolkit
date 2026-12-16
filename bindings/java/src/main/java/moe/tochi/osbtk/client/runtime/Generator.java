@@ -4,6 +4,7 @@ import moe.tochi.osbtk.ApiClient;
 import moe.tochi.osbtk.ApiException;
 import moe.tochi.osbtk.ClientLease;
 import moe.tochi.osbtk.ClientSessions;
+import moe.tochi.osbtk.client.GeneratorOptions;
 import moe.tochi.osbtk.api.GeneratorAPI;
 import java.util.List;
 
@@ -15,21 +16,31 @@ public class Generator extends moe.tochi.osbtk.client.base.runtime.Generator imp
      * Creates a new `Generator` client bound to a live native runtime. Remember to close or dispose this generator after use when you initialize it explicitly.
      */
     public Generator() {
-        this(ClientSessions.runtime(null, 640.0, 480.0));
+        this(GeneratorOptions.builder().build());
     }
 
     /**
      * Creates a new `Generator` client with the given storyboard resolution. Remember to close or dispose this generator after use when you initialize it explicitly.
      */
     public Generator(double width, double height) {
-        this(ClientSessions.runtime(null, width, height));
+        this(GeneratorOptions.builder().width(width).height(height).build());
     }
 
     /**
-     * Creates a new `Generator` client using the given API client. Remember to close or dispose this generator after use when you initialize it explicitly.
+     * Creates a new `Generator` client with the given storyboard width and the default height. Remember to close or dispose this generator after use when you initialize it explicitly.
      */
-    public Generator(ApiClient apiClient) {
-        this(ClientSessions.runtime(apiClient, 640.0, 480.0));
+    public Generator(double width) {
+        this(width, 480.0);
+    }
+
+    /**
+     * Creates a new `Generator` client using the given options. Remember to close or dispose this generator after use when you initialize it explicitly.
+     */
+    public Generator(GeneratorOptions options) {
+        this(ClientSessions.runtime(
+                java.util.Objects.requireNonNull(options, "options").configuration,
+                options.width != null ? options.width : 640.0,
+                options.height != null ? options.height : 480.0));
     }
 
     private Generator(ClientLease lease) {

@@ -1075,6 +1075,8 @@ type GeneratorCameraCreateOptions struct {
 type GeneratorContextOptions struct {
 	// The script base identifier.
 	BaseName *string
+	// The storyboard height in pixels (default `480`).
+	Height *float64
 	// The mapset root directory.
 	MapsetPath *string
 	// Whether the effect is marked multithreaded.
@@ -1087,6 +1089,8 @@ type GeneratorContextOptions struct {
 	RandomSeed *int64
 	// The storyboard folder name.
 	StoryboardFolder *string
+	// The storyboard width in pixels (default `640`).
+	Width *float64
 }
 
 // Create an anonymous nested child group beneath the specified parent layer or group.
@@ -2581,4 +2585,24 @@ type WorldTimeOptions struct {
 	Time *float64
 	// The world to inspect.
 	World osbtk.World
+}
+
+// Global options for a Generator runtime.
+type GeneratorOptions struct {
+	GeneratorContextOptions
+	// The client configuration used to execute generated API requests.
+	Configuration *osbtk.Configuration
+}
+
+// Global options for a scoped storyboard runtime.
+type StoryboardOptions struct {
+	GeneratorContextOptions
+	// Whether to close the runtime after the callback completes (default true).
+	Dispose *bool
+}
+
+// DefaultStoryboardOptions returns storyboard options with the default 640x480 resolution.
+func DefaultStoryboardOptions() StoryboardOptions {
+	width, height := 640.0, 480.0
+	return StoryboardOptions{GeneratorContextOptions: GeneratorContextOptions{Width: &width, Height: &height}}
 }
