@@ -3,16 +3,16 @@ import { join } from 'node:path';
 
 import { describe, expect, it } from 'vitest';
 
-import { createClient, createIO, osb } from '../../src/index';
+import { createClient, createIO, client } from '../../src/index';
 import { IO as GeneratedIO } from '../../src/lib/client/libraries/IO';
 describe('handwritten client factory and context IO', () => {
   it('disposes the generator runtime through the client factory', () => {
-    const client = createClient();
-    expect('audio' in client).toBe(false);
-    expect(client.generator.isDisposed).toBe(false);
-    client.dispose();
-    expect(client.generator.isDisposed).toBe(true);
-    expect(() => client.dispose()).not.toThrow();
+    const created = createClient();
+    expect('audio' in created).toBe(false);
+    expect(created.generator.isDisposed).toBe(false);
+    created.dispose();
+    expect(created.generator.isDisposed).toBe(true);
+    expect(() => created.dispose()).not.toThrow();
   });
 
   it('prefers the Node IO host in a mixed context', () => {
@@ -24,7 +24,7 @@ describe('handwritten client factory and context IO', () => {
         writable: true,
       });
       expect(createIO().environment()).toBe('node');
-      expect(osb.io.environment()).toBe('node');
+      expect(client.io.environment()).toBe('node');
     } finally {
       if (descriptor) Object.defineProperty(globalThis, 'window', descriptor);
       else delete (globalThis as Record<string, unknown>).window;
@@ -47,7 +47,7 @@ describe('handwritten client factory and context IO', () => {
   });
 
   it('exposes audio as a generator operation', async () => {
-    const audio = await osb.generator.createAudio();
+    const audio = await client.generator.createAudio();
     expect(audio).toBeDefined();
     await expect(audio.fft({ path: 'does-not-exist.wav' })).rejects.toThrow();
   });

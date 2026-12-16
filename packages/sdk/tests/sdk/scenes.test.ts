@@ -7,7 +7,7 @@ import {
   Line3d,
   Object3d,
   OsbOrigin,
-  osb,
+  client,
   Parsing,
   SceneKind,
 } from '../../src/index';
@@ -98,7 +98,7 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
       const splitText = await split.writeOsb();
       expect(splitText.match(/^Sprite,/gm)).toHaveLength(3);
 
-      const exported = await osb.optimize.exportOsb({
+      const exported = await client.optimize.exportOsb({
         text: 'osu file format v14\n\n[Events]\nSprite,Foreground,Centre,"sb/dot.png",10.26,40.74\n M,0,0,100.4,10.55,20.45,30.25,40.75\n',
         exportSettings: {
           useFloatForMove: false,
@@ -113,14 +113,14 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
   });
 
   it('supports worlds, camera selection and timeline mapset/difficulty context', async () => {
-    const created = await osb.world.create({ name: 'main' });
-    const space = await osb.world.space({ world: created });
+    const created = await client.world.create({ name: 'main' });
+    const space = await client.world.space({ world: created });
     expect(space.scale).toBeGreaterThanOrEqual(10);
     expect(space.scale).toBeLessThanOrEqual(50);
     expect(space.lodLevels).toBeGreaterThan(1);
-    const sharp = await osb.world.dofAt({ world: created, distance: space.dofFocus });
+    const sharp = await client.world.dofAt({ world: created, distance: space.dofFocus });
     expect(sharp.opacity).toBe(1);
-    const blurred = await osb.world.dofAt({
+    const blurred = await client.world.dofAt({
       world: created,
       distance: space.dofFocus + space.dofRange * 2,
     });
@@ -138,15 +138,15 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
         },
       },
     });
-    let world = await osb.world.addCamera({
+    let world = await client.world.addCamera({
       world: created,
       camera: animated(1, 'low', 0, 100),
     });
-    world = await osb.world.addCamera({
+    world = await client.world.addCamera({
       world,
       camera: animated(5, 'high', 0, 100),
     });
-    const active = await osb.world.activeCamera({ world, time: 50 });
+    const active = await client.world.activeCamera({ world, time: 50 });
     expect(active.found).toBe(true);
     expect(active.name).toBe('high');
     expect(active.index).toBe(5);
@@ -155,17 +155,17 @@ describe('@tochii/osb-sdk-js (scenes)', () => {
       `osu file format v14\n\n[General]\nAudioFilename: a.mp3\n[Metadata]\nTitle:Song\nArtist:Artist\nCreator:Mapper\nVersion:${version}\n[TimingPoints]\n0,${beatMs},4,1,1,100,1,0\n`;
     const easy = await Parsing.parseOsu({ text: beatmapText('Easy', 500) });
     const hard = await Parsing.parseOsu({ text: beatmapText('Hard', 400) });
-    let timeline = await osb.timelineContext.create({ name: 'context' });
-    timeline = await osb.timelineContext.assignMapset({
+    let timeline = await client.timelineContext.create({ name: 'context' });
+    timeline = await client.timelineContext.assignMapset({
       timeline,
       mapset: { name: 'set', beatmaps: [easy, hard] },
     });
     expect(timeline.activeDifficulty).toBe('Easy');
-    timeline = await osb.timelineContext.selectDifficulty({ timeline, difficulty: 'Hard' });
-    const info = await osb.timelineContext.contextInfo({ timeline, time: 0 });
+    timeline = await client.timelineContext.selectDifficulty({ timeline, difficulty: 'Hard' });
+    const info = await client.timelineContext.contextInfo({ timeline, time: 0 });
     expect(info.activeDifficulty).toBe('Hard');
     expect(info.bpm).toBeCloseTo(150, 6);
-    const activeMap = await osb.timelineContext.activeBeatmap({ timeline });
+    const activeMap = await client.timelineContext.activeBeatmap({ timeline });
     expect(activeMap.beatmap?.version).toBe('Hard');
 
     const sb = new Generator();

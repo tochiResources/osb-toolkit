@@ -18,7 +18,7 @@ import {
   Generator,
   Layer as OsbClientLayer,
   OsbOrigin,
-  osb,
+  client,
   Parsing,
   ResponseError,
   Sprite as OsbClientSprite,
@@ -241,12 +241,12 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
   });
 
   it('surfaces bridge errors', async () => {
-    const audio = await osb.generator.createAudio();
+    const audio = await client.generator.createAudio();
     await expect(audio.fft({ path: 'does-not-exist.wav' })).rejects.toThrow();
   });
 
   it('raises typed errors for bridge failures', async () => {
-    const audio = await osb.generator.createAudio();
+    const audio = await client.generator.createAudio();
     const error = await audio.fft({ path: 'does-not-exist.wav' }).catch((value: unknown) => value);
     expect(error).toBeInstanceOf(TochiResError);
     expect(error).toBeInstanceOf(ResponseError);
@@ -362,14 +362,14 @@ describe('@tochii/osb-sdk-js (runtime)', () => {
   });
 
   it('diagnoses storyboards and mapsets', async () => {
-    const report = await osb.diagnostics.diagnoseOsu({
+    const report = await client.diagnostics.diagnoseOsu({
       text: 'osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n',
     });
     expect(report.errorCount).toBeGreaterThanOrEqual(1);
   });
 
   it('optimizes storyboards', async () => {
-    const result = await osb.optimize.optimizeOsb({
+    const result = await client.optimize.optimizeOsb({
       text: '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n F,0,0,100,0,1\n F,0,0,100,0,1\n',
       options: { deduplicate: true },
     });

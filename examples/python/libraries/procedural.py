@@ -20,7 +20,7 @@ from shared.helpers import (
     remove_tree,
 )
 
-from osbtk import osb
+from osbtk import client
 from osbtk.api.procedural_api import ProceduralAPI
 from osbtk.client import Procedural
 from osbtk.client.options import RenderShapesOptions, SpriteGenerateOptions
@@ -42,7 +42,7 @@ def main() -> None:
 
     try:
         def run_procedural() -> object:
-            osb.image_gen.render_shapes(
+            client.image_gen.render_shapes(
                 RenderShapesOptions(
                     width=32,
                     height=32,

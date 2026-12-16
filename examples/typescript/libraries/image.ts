@@ -5,7 +5,7 @@
 
 import { join } from 'node:path';
 
-import { ShapeKind, osb } from '@tochii/osb-sdk-js';
+import { ShapeKind, client } from '@tochii/osb-sdk-js';
 
 import { attempt, createTempRoot } from '../shared/helpers';
 
@@ -16,7 +16,7 @@ async function main(): Promise<void> {
 
   try {
     const results = await attempt('Image/ImageGen', async () => {
-      const rendered = await osb.imageGen.renderShapes({
+      const rendered = await client.imageGen.renderShapes({
         width: 32,
         height: 32,
         output: shapeOutput,
@@ -31,13 +31,13 @@ async function main(): Promise<void> {
         background: { r: 0, g: 0, b: 0, a: 0 },
         supersample: 2,
       });
-      const processed = await osb.image.process({
+      const processed = await client.image.process({
         path: shapeOutput,
         output: processedPath,
         options: { grayscale: true },
       });
-      const info = await osb.image.info({ path: processedPath });
-      const atlas = await osb.imageGen.packAtlas({
+      const info = await client.image.info({ path: processedPath });
+      const atlas = await client.imageGen.packAtlas({
         maxWidth: 64,
         output: join(root, 'atlas.png'),
         paths: [shapeOutput, processedPath],
@@ -53,7 +53,7 @@ async function main(): Promise<void> {
 
     console.log(results);
   } finally {
-    osb.io.removeDirAll(root);
+    client.io.removeDirAll(root);
   }
 }
 

@@ -20,7 +20,7 @@ from shared.helpers import (
     write_text,
 )
 
-from osbtk import osb
+from osbtk import client
 from osbtk.client.options import (
     ExportOsuOptions,
     OszExportOptions,
@@ -41,13 +41,13 @@ def main() -> None:
     osz_dir.mkdir(parents=True, exist_ok=True)
 
     try:
-        beatmap = osb.parsing.parse_osu(TextRequestOptions(text=OSU))
+        beatmap = client.parsing.parse_osu(TextRequestOptions(text=OSU))
         parsed_file = attempt(
             "Parsing.parseOsuFile",
-            lambda: osb.parsing.parse_osu_file(PathOptions(path=str(osu_path))),
+            lambda: client.parsing.parse_osu_file(PathOptions(path=str(osu_path))),
         )
-        parsed_osb = osb.parsing.parse_osb(TextRequestOptions(text=OSB))
-        simplified = osb.parsing.simplify(
+        parsed_osb = client.parsing.parse_osb(TextRequestOptions(text=OSB))
+        simplified = client.parsing.simplify(
             SimplifyOptions(
                 points=[
                     Vector2(x=0, y=0),
@@ -57,16 +57,16 @@ def main() -> None:
                 tolerance=0.1,
             )
         )
-        exported_osu = osb.parsing.export_osu(ExportOsuOptions(beatmap=beatmap))
+        exported_osu = client.parsing.export_osu(ExportOsuOptions(beatmap=beatmap))
         export_archive = attempt(
             "Parsing.exportOsz",
-            lambda: osb.parsing.export_osz(
+            lambda: client.parsing.export_osz(
                 OszExportOptions(output=str(osz_path), files=[str(osu_path)])
             ),
         )
         import_archive = attempt(
             "Parsing.importOsz",
-            lambda: osb.parsing.import_osz(
+            lambda: client.parsing.import_osz(
                 OszImportOptions(path=str(osz_path), outputDir=str(osz_dir))
             ),
         )

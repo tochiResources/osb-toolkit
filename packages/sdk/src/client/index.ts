@@ -179,4 +179,4 @@ export function createClient(configuration: Configuration = nativeConfiguration(
 }
 
 /** The default runtime SDK, bound to the stateless native bridge. */
-export const osb: Client = createClient();
+export const client: Client = createClient();

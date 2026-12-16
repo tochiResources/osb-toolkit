@@ -6,7 +6,7 @@ import {
   Generator,
   OsbLoopType,
   OsbOrigin,
-  osb,
+  client,
   Parsing,
   type StoryboardCommand,
 } from '../../src/index';
@@ -104,18 +104,18 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
     try {
       await effect.generate();
       const storyboard = await effect.storyboard();
-      const result = await osb.optimize.optimizeStoryboard({}, storyboard);
+      const result = await client.optimize.optimizeStoryboard({}, storyboard);
       expect(result.osb).toContain('"sb/hello.png"');
       expect(result.osb).toContain('L,');
       expect(result.osb).toContain('T,Passing');
       expect(result.osb).toContain('P,');
-      const report = await osb.diagnostics.diagnoseOsb(result.osb);
+      const report = await client.diagnostics.diagnoseOsb(result.osb);
       expect(report.errorCount).toBe(0);
       expect(report.warningCount).toBe(0);
       const parsed = await Parsing.parseOsb({ text: result.osb });
       expect(parsed.spriteCount).toBe(10);
 
-      const flat = await osb.optimize.optimizeStoryboard(
+      const flat = await client.optimize.optimizeStoryboard(
         { flattenLoops: true, flattenTriggers: true, sortSprites: true },
         storyboard
       );
@@ -128,7 +128,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
       try {
         await sb.importOsb(result.osb);
         const reimported = await sb.storyboard();
-        const again = await osb.optimize.optimizeStoryboard({}, reimported);
+        const again = await client.optimize.optimizeStoryboard({}, reimported);
         expect(again.osb).toBe(result.osb);
       } finally {
         sb.dispose();
@@ -157,7 +157,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
         end: { kind: 'parameter', value: { flipHorizontal: 1 } },
       },
     ] as unknown as StoryboardCommand[];
-    const scaled = await osb.helpers.keyframe.transformCommands(
+    const scaled = await client.helpers.keyframe.transformCommands(
       commands,
       'parameter',
       'keyframe.scaleKeyframes',
@@ -208,7 +208,7 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
         ],
       },
     };
-    const resolved = await osb.helpers.scene2d.resolve(scene, {
+    const resolved = await client.helpers.scene2d.resolve(scene, {
       startTime: 0,
       endTime: 100,
       timeStep: 100,
@@ -260,16 +260,16 @@ describe('@tochii/osb-sdk-js (storyboard)', () => {
     expect(reparsed.hitObjects[0]?.slider?.tipPosition).toEqual(
       beatmap.hitObjects[0]?.slider?.tipPosition
     );
-    const report = await osb.diagnostics.diagnoseOsu({ text: exported.text });
+    const report = await client.diagnostics.diagnoseOsu({ text: exported.text });
     expect(report.errorCount).toBe(0);
   });
 
   it('surfaces image errors', async () => {
-    await expect(osb.image.info({ path: 'does-not-exist.png' })).rejects.toThrow();
+    await expect(client.image.info({ path: 'does-not-exist.png' })).rejects.toThrow();
   });
 
   it('surfaces media errors', async () => {
-    await expect(osb.media.info({ path: 'does-not-exist.mp4' })).rejects.toThrow();
+    await expect(client.media.info({ path: 'does-not-exist.mp4' })).rejects.toThrow();
   });
 
   it('runs a generator-backed effect', async () => {

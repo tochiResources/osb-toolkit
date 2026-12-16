@@ -85,16 +85,16 @@ python -m compileall -q examples/python
 
 ## Notes and SDK limitations
 
-- The Python SDK does not expose a filesystem IO library (`osb.io`), so there is
+- The Python SDK does not expose a filesystem IO library (`client.io`), so there is
   no `libraries/io.py` mirror. Examples stage and remove temporary files through
   standard-library `pathlib`/`tempfile` helpers in `shared/helpers.py`.
-- Some generated clients are not attached to the `osb` singleton on the Python
+- Some generated clients are not attached to the `client` singleton on the Python
   SDK (`Generator`, `Loop`, `Orientation`, `Subdivision`, `Procedural`, `Text`,
   camera and 3D value clients). Those examples build the generated client with
   the exported `STATELESS` client binding and its `*API` class.
 - `Color.apply` and `Color.applyChannel` hit the same flattened `op` key
   collision as the TypeScript examples, so [`color.py`](./libraries/color.py)
-  reports them through `attempt`; the `osb.helpers.lighten(...)`-style helpers
+  reports them through `attempt`; the `client.helpers.lighten(...)`-style helpers
   are the working equivalent.
 - `Audio.getFftFrequency` is not wired to an operation in the native bridge, so
   [`audio.py`](./libraries/audio.py) reports it through `attempt`. Live generator

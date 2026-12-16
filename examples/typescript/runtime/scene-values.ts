@@ -3,22 +3,22 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/runtime/scene-values.ts
 
-import { OsbOrigin, SceneKind, osb } from '@tochii/osb-sdk-js';
+import { OsbOrigin, SceneKind, client } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
-  const sprite = await osb.generator.createSprite({
+  const sprite = await client.generator.createSprite({
     dimension: SceneKind.Scene2d,
     texturePath: 'sb/dot.png',
     origin: OsbOrigin.Centre,
   });
-  const line = await osb.generator.createLine({ texturePath: 'sb/line.png' });
-  const triangle = await osb.generator.createTriangle({ texturePath: 'sb/tri.png' });
-  const mesh = await osb.generator.createMesh({ name: 'mesh' });
-  const node = await osb.generator.createNode({ dimension: SceneKind.Scene3d, name: 'root' });
-  const camera = await osb.generator.createCamera({ dimension: SceneKind.Scene3d });
-  const scene2d = await osb.generator.createScene(SceneKind.Scene2d);
-  const world = await osb.generator.createWorld(SceneKind.Scene3d);
-  const generatedScene = await osb.generator.generateScene({
+  const line = await client.generator.createLine({ texturePath: 'sb/line.png' });
+  const triangle = await client.generator.createTriangle({ texturePath: 'sb/tri.png' });
+  const mesh = await client.generator.createMesh({ name: 'mesh' });
+  const node = await client.generator.createNode({ dimension: SceneKind.Scene3d, name: 'root' });
+  const camera = await client.generator.createCamera({ dimension: SceneKind.Scene3d });
+  const scene2d = await client.generator.createScene(SceneKind.Scene2d);
+  const world = await client.generator.createWorld(SceneKind.Scene3d);
+  const generatedScene = await client.generator.generateScene({
     scene2d: {
       root: {
         name: 'root',

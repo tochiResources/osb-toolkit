@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import RGB, STATELESS
 
-from osbtk import osb
+from osbtk import client
 from osbtk.api.helpers_api import HelpersAPI
 from osbtk.client import Helpers as HelpersClient
 from osbtk.client.options import HelperOptions
@@ -40,7 +40,7 @@ def main() -> None:
     timeline = {"clips": []}
 
     helper_results = {
-        "call": osb.helpers.call(
+        "call": client.helpers.call(
             "easing.stretchEasing",
             {
                 "easing": Easing.INQUAD.value,
@@ -49,18 +49,18 @@ def main() -> None:
                 "to": 100,
             },
         ),
-        "keyframeCall": osb.helpers.scale_keyframes(channel, 2),
-        "commandCall": osb.storyboarding.Commands.shift_commands(commands, 50),
-        "colorCall": osb.helpers.lighten(RGB, 0.2),
-        "originCall": osb.helpers.resolve_anchor(
+        "keyframeCall": client.helpers.scale_keyframes(channel, 2),
+        "commandCall": client.storyboarding.Commands.shift_commands(commands, 50),
+        "colorCall": client.helpers.lighten(RGB, 0.2),
+        "originCall": client.helpers.resolve_anchor(
             "Centre", {"x": 10, "y": -5}, 100, 100
         ),
-        "easingCall": osb.helpers.amplify_easing("InQuad", 0.5, 2),
-        "timelineCall": osb.helpers.timeline_duration(timeline),
-        "scene2dCall": osb.helpers.resolve_scene2d(
+        "easingCall": client.helpers.amplify_easing("InQuad", 0.5, 2),
+        "timelineCall": client.helpers.timeline_duration(timeline),
+        "scene2dCall": client.helpers.resolve_scene2d(
             {"root": {"name": "root", "children": []}}
         ),
-        "scene3dCall": osb.storyboarding3d.Helpers.orbit(
+        "scene3dCall": client.storyboarding3d.Helpers.orbit(
             radius_x=10, radius_y=10, count=5
         ),
     }

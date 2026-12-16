@@ -8,7 +8,7 @@ import {
   Easing,
   Generator,
   OsbOrigin,
-  osb,
+  client,
   Parsing,
   SceneKind,
   type StoryboardCommand,
@@ -18,16 +18,16 @@ import {
 describe('@tochii/osb-sdk-js (libraries-2)', () => {
   it('manipulates colors across spaces and gradients', async () => {
     const gray = { r: 0.5, g: 0.5, b: 0.5, a: 1 };
-    const lighter = await osb.helpers.color.lighten(gray, 0.25);
+    const lighter = await client.helpers.color.lighten(gray, 0.25);
     expect(lighter.r).toBeCloseTo(0.75, 6);
 
     const red = { r: 1, g: 0, b: 0, a: 1 };
-    const green = await osb.helpers.color.adjustHue(red, 120);
+    const green = await client.helpers.color.adjustHue(red, 120);
     expect(green.g).toBeGreaterThan(0.9);
     expect(green.r).toBeLessThan(0.1);
 
     // Offset in HSB (brightness +0.2).
-    const offset = await osb.helpers.color.offset(
+    const offset = await client.helpers.color.offset(
       { r: 0.2, g: 0.2, b: 0.2, a: 1 },
       { space: 'hsb', delta: [0, 0, 0.2, 0] }
     );
@@ -38,10 +38,10 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
       { offset: 0, color: { r: 0, g: 0, b: 0, a: 1 } },
       { offset: 1, color: { r: 1, g: 1, b: 1, a: 1 } },
     ];
-    const mid = await osb.helpers.color.gradient(stops, 0.5, { space: 'rgb' });
+    const mid = await client.helpers.color.gradient(stops, 0.5, { space: 'rgb' });
     expect(mid.r).toBeCloseTo(0.5, 6);
 
-    const gradientChannel = await osb.helpers.color.gradientChannel(stops, {
+    const gradientChannel = await client.helpers.color.gradientChannel(stops, {
       count: 5,
       start: 0,
       end: 100,
@@ -60,7 +60,7 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
         end: { kind: 'color', value: { r: 1, g: 1, b: 1, a: 1 } },
       },
     ] as unknown as StoryboardCommand[];
-    const flattened = await osb.helpers.keyframe.transformCommands(
+    const flattened = await client.helpers.keyframe.transformCommands(
       colorCommands,
       'color',
       'keyframe.flatten',
@@ -70,15 +70,15 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
   });
 
   it('bakes a typed 2D scene through Scene2d.generate', async () => {
-    const root = await osb.scene2d.createNode({ name: 'root' });
+    const root = await client.scene2d.createNode({ name: 'root' });
     const sprite = (
-      await osb.generator.createSprite({
+      await client.generator.createSprite({
         dimension: SceneKind.Scene2d,
         texturePath: 'sb/dot.png',
         origin: OsbOrigin.Centre,
       })
     ).node2d!;
-    const line = await osb.line2d.create({
+    const line = await client.line2d.create({
       texturePath: 'sb/line.png',
       origin: OsbOrigin.CentreLeft,
       bitmapSize: [100, 100],
@@ -86,7 +86,7 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
     line.line!.start = { keys: [{ time: 0, value: [10, 20] }] };
     line.line!.end = { keys: [{ time: 0, value: [110, 20] }] };
     line.line!.thickness = { keys: [{ time: 0, value: [4] }] };
-    const triangle = await osb.triangle2d.create({
+    const triangle = await client.triangle2d.create({
       texturePath: 'sb/tri.png',
       origin: OsbOrigin.TopLeft,
       bitmapSize: [100, 100],
@@ -96,7 +96,7 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
       { keys: [{ time: 0, value: [100, 0] }] },
       { keys: [{ time: 0, value: [0, 100] }] },
     ];
-    const mesh = await osb.mesh2d.create({
+    const mesh = await client.mesh2d.create({
       texturePath: 'sb/mesh.png',
       origin: OsbOrigin.TopLeft,
       bitmapSize: [100, 100],
@@ -107,30 +107,30 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
       { x: 0, y: 100 },
     ];
     mesh.mesh!.faces = [{ indices: [0, 1, 2] }];
-    const withSprite = await osb.scene2d.addChild(sprite, { root });
-    const withLine = await osb.scene2d.addChild(line, { root: withSprite.root });
-    const withTriangle = await osb.scene2d.addChild(triangle, { root: withLine.root });
-    const scene = await osb.scene2d.addChild(mesh, { root: withTriangle.root });
-    const range = await osb.scene2d.timeRange(scene);
+    const withSprite = await client.scene2d.addChild(sprite, { root });
+    const withLine = await client.scene2d.addChild(line, { root: withSprite.root });
+    const withTriangle = await client.scene2d.addChild(triangle, { root: withLine.root });
+    const scene = await client.scene2d.addChild(mesh, { root: withTriangle.root });
+    const range = await client.scene2d.timeRange(scene);
     expect(range).toBeDefined();
-    const storyboard = await osb.scene2d.generate(scene);
+    const storyboard = await client.scene2d.generate(scene);
     const total = storyboard.layers.reduce((sum, layer) => sum + layer.sprites.length, 0);
     expect(total).toBe(6);
   });
 
   it('builds and bakes a 3D scene through Scene3d value ops', async () => {
-    await osb.scene3d.createNode();
+    await client.scene3d.createNode();
     const sprite = (
-      await osb.generator.createSprite({
+      await client.generator.createSprite({
         dimension: SceneKind.Scene3d,
         texturePath: 'sb/3d.png',
         origin3d: 4,
       })
     ).node3d!;
-    const scene = await osb.scene3d.addChild({ child: sprite, scene: { nodes: [] } });
-    const range = await osb.scene3d.timeRange(scene);
+    const scene = await client.scene3d.addChild({ child: sprite, scene: { nodes: [] } });
+    const range = await client.scene3d.timeRange(scene);
     expect(range).toBeDefined();
-    const baked = await osb.scene3d.generate({
+    const baked = await client.scene3d.generate({
       ...scene,
       camera: { position: [{ time: 0, value: [0, 0, 5] }] },
       options: { endTime: 0 },
@@ -140,14 +140,14 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
 
   it('embeds a 2D scene inside a 3D node', async () => {
     const leaf = (
-      await osb.generator.createSprite({
+      await client.generator.createSprite({
         dimension: SceneKind.Scene2d,
         texturePath: 'sb/2d.png',
         origin: OsbOrigin.Centre,
       })
     ).node2d!;
-    const scene2d = await osb.scene2d.addChild(leaf, { root: { name: 'root' } });
-    const baked = await osb.scene3d.generate({
+    const scene2d = await client.scene2d.addChild(leaf, { root: { name: 'root' } });
+    const baked = await client.scene3d.generate({
       nodes: [{ sprite: 'sb/3d.png', scene2d }],
       camera: { position: [{ time: 0, value: [0, 0, 5] }] },
       options: { endTime: 0 },
@@ -179,13 +179,13 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
         ],
       },
     };
-    const resolved = await osb.helpers.scene2d.resolve(scene);
+    const resolved = await client.helpers.scene2d.resolve(scene);
     expect(resolved).toHaveLength(1);
     expect(resolved[0]?.texturePath).toBe('sb/dot.png');
 
     // Translating the root cascades into the nested leaf.
-    const moved = await osb.helpers.scene2d.translate(scene, [10, 20]);
-    const after = await osb.helpers.scene2d.resolve(moved);
+    const moved = await client.helpers.scene2d.translate(scene, [10, 20]);
+    const after = await client.helpers.scene2d.resolve(moved);
     const move = after[0]?.commands.find(c => c.kind === 'move');
     expect(move).toBeTruthy();
     if (!move) {
@@ -206,18 +206,18 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
       },
     });
     const tree: TimelineTree = { clips: [clip(0)], children: [{ clips: [clip(100)] }] };
-    expect(await osb.helpers.timeline.clipCount(tree)).toBe(2);
-    const flushed = await osb.helpers.timeline.flush(tree);
+    expect(await client.helpers.timeline.clipCount(tree)).toBe(2);
+    const flushed = await client.helpers.timeline.flush(tree);
     expect(flushed.clips).toHaveLength(2);
     expect(flushed.children ?? []).toHaveLength(0);
 
     // Baking a 2D scene yields a full storyboard with the sprite on its layer.
-    const baked = await osb.helpers.scene2d.bake(scene);
+    const baked = await client.helpers.scene2d.bake(scene);
     const total = baked.layers.reduce((sum, layer) => sum + layer.sprites.length, 0);
     expect(total).toBe(1);
 
     // A unified 2D + 3D bake composes into one storyboard.
-    const combined = await osb.helpers.scene3d.bakeScene({
+    const combined = await client.helpers.scene3d.bakeScene({
       worlds2d: [scene],
       worlds3d: [
         {
@@ -233,28 +233,28 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
   });
 
   it('exposes the file-operations library', () => {
-    expect(osb.io.environment()).toBe('node');
+    expect(client.io.environment()).toBe('node');
 
     const path = join(tmpdir(), `osbtk-io-${Date.now()}.txt`);
     try {
-      const written = osb.io.writeText(path, 'hello');
+      const written = client.io.writeText(path, 'hello');
       expect(written.content).toBe('hello');
       expect(written.filepath).toBe(path);
-      expect(osb.io.exists(path)).toBe(true);
-      expect(osb.io.isFile(path)).toBe(true);
-      expect(osb.io.isDir(path)).toBe(false);
-      expect(osb.io.readText(path)).toBe('hello');
-      expect(osb.io.fileSize(path)).toBe(5);
+      expect(client.io.exists(path)).toBe(true);
+      expect(client.io.isFile(path)).toBe(true);
+      expect(client.io.isDir(path)).toBe(false);
+      expect(client.io.readText(path)).toBe('hello');
+      expect(client.io.fileSize(path)).toBe(5);
     } finally {
-      osb.io.removeFile(path);
+      client.io.removeFile(path);
     }
-    expect(osb.io.exists(path)).toBe(false);
+    expect(client.io.exists(path)).toBe(false);
   });
 
   it('resolves orientation and detects loops', async () => {
     expect(typeof Parsing.parseOsuFile).toBe('function');
     const identity = { m: [1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1] };
-    const orientation = await osb.orientation.resolve({
+    const orientation = await client.orientation.resolve({
       orientation: { mode: 'legacy', axis: 'unitX' },
       context: {
         wvp: identity,
@@ -280,7 +280,7 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
     expect(Number.isFinite(orientation.rotation)).toBe(true);
     expect(orientation.scale.x).toBeCloseTo(1, 6);
 
-    const detected = await osb.loop.detect({
+    const detected = await client.loop.detect({
       samples: [
         { time: 0, value: 0 },
         { time: 10, value: 0 },
@@ -310,20 +310,19 @@ describe('@tochii/osb-sdk-js (libraries-2)', () => {
     expect(beatmap.breaks).toHaveLength(1);
     expect(beatmap.timingPoints[0]?.volume).toBe(100);
 
-    const client = BeatmapClient;
-    expect(await client.difficultyRange({ difficulty: 5, max: 10, mid: 6, min: 4 })).toBeCloseTo(
-      6,
-      6
-    );
-    expect(await client.bpmAt({ beatmap, time: 100 })).toBeCloseTo(120, 6);
-    expect(await client.beatDurationAt({ beatmap, time: 100 })).toBeCloseTo(500, 6);
-    expect((await client.info({ beatmap })).title).toBe('Test');
-    expect((await client.hitObjects({ beatmap })).hitObjects).toHaveLength(1);
-    expect((await client.controlPoints({ beatmap })).controlPoints).toHaveLength(2);
-    expect((await client.timingPoints({ beatmap })).timingPoints).toHaveLength(1);
+    const beatmapClient = BeatmapClient;
     expect(
-      (await client.timingTicks({ beatmap, startTime: 0, endTime: 1000, snapDivisor: 4 })).ticks
-        .length
+      await beatmapClient.difficultyRange({ difficulty: 5, max: 10, mid: 6, min: 4 })
+    ).toBeCloseTo(6, 6);
+    expect(await beatmapClient.bpmAt({ beatmap, time: 100 })).toBeCloseTo(120, 6);
+    expect(await beatmapClient.beatDurationAt({ beatmap, time: 100 })).toBeCloseTo(500, 6);
+    expect((await beatmapClient.info({ beatmap })).title).toBe('Test');
+    expect((await beatmapClient.hitObjects({ beatmap })).hitObjects).toHaveLength(1);
+    expect((await beatmapClient.controlPoints({ beatmap })).controlPoints).toHaveLength(2);
+    expect((await beatmapClient.timingPoints({ beatmap })).timingPoints).toHaveLength(1);
+    expect(
+      (await beatmapClient.timingTicks({ beatmap, startTime: 0, endTime: 1000, snapDivisor: 4 }))
+        .ticks.length
     ).toBeGreaterThanOrEqual(5);
 
     const sb = new Generator();

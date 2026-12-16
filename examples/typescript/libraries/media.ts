@@ -5,7 +5,7 @@
 
 import { join } from 'node:path';
 
-import { ShapeKind, osb } from '@tochii/osb-sdk-js';
+import { ShapeKind, client } from '@tochii/osb-sdk-js';
 
 import { OSB, attempt, createTempRoot } from '../shared/helpers';
 
@@ -15,7 +15,7 @@ async function main(): Promise<void> {
 
   try {
     const results = await attempt('Media', async () => {
-      await osb.imageGen.renderShapes({
+      await client.imageGen.renderShapes({
         width: 32,
         height: 32,
         output: shapeOutput,
@@ -29,22 +29,22 @@ async function main(): Promise<void> {
         ],
       });
 
-      const info = await osb.media.info({ path: shapeOutput });
+      const info = await client.media.info({ path: shapeOutput });
       const framesDir = join(root, 'frames');
-      osb.io.createDirAll(framesDir);
-      const frames = await osb.media.extractFrames({
+      client.io.createDirAll(framesDir);
+      const frames = await client.media.extractFrames({
         input: shapeOutput,
         outputDir: framesDir,
       });
       const clipPath = join(root, 'clip.mp4');
-      const clip = await osb.media.encodeVideo({
+      const clip = await client.media.encodeVideo({
         inputPattern: join(framesDir, 'frame_%04d.png'),
         output: clipPath,
         fps: 2,
       });
       const audioPath = join(root, 'extracted.wav');
-      await osb.media.extractAudio({ input: clipPath, output: audioPath });
-      const storyboard = await osb.media.exportStoryboard({
+      await client.media.extractAudio({ input: clipPath, output: audioPath });
+      const storyboard = await client.media.exportStoryboard({
         text: OSB,
         resourceDir: root,
         output: join(root, 'storyboard.mp4'),
@@ -64,7 +64,7 @@ async function main(): Promise<void> {
 
     console.log(results);
   } finally {
-    osb.io.removeDirAll(root);
+    client.io.removeDirAll(root);
   }
 }
 

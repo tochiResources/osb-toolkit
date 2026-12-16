@@ -3,7 +3,7 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/text.ts
 
-import { osb } from '@tochii/osb-sdk-js';
+import { client } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
   const atlas = {
@@ -13,8 +13,8 @@ async function main(): Promise<void> {
       B: { sprite: 'sb/b.png', advance: 11, width: 10, height: 12 },
     },
   };
-  const layout = await osb.text.layout({ atlas, text: 'AB' });
-  const plane = await osb.text.plane({ atlas, text: 'AB' });
+  const layout = await client.text.layout({ atlas, text: 'AB' });
+  const plane = await client.text.plane({ atlas, text: 'AB' });
 
   console.log({ layout: layout.glyphs.length, plane: plane.kind });
 }

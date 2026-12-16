@@ -16,7 +16,7 @@ import {
   Parsing,
   type Generator,
   createStoryboard,
-  osb,
+  client,
 } from '@tochii/osb-sdk-js';
 
 import { OSU } from '../shared/helpers';
@@ -95,10 +95,10 @@ async function main(): Promise<void> {
     // Inspect the live model and helper-created handles.
     const storyboard = await sb.storyboard();
     const spriteCount = await sb.spriteCount();
-    const report = await osb.diagnostics.diagnoseStoryboard(storyboard);
+    const report = await client.diagnostics.diagnoseStoryboard(storyboard);
 
     // Lossless `.osb` export from the live model.
-    const exported = await osb.optimize.optimizeStoryboard({
+    const exported = await client.optimize.optimizeStoryboard({
       storyboard,
       options: {},
       exportSettings: { useFloatForTime: false, numberPrecision: 3 },
@@ -113,7 +113,7 @@ async function main(): Promise<void> {
 
     // Write the generated `.osb` with the toolkit IO surface.
     const outputPath = join(tmpdir(), 'osbtk-simple-storyboard.osb');
-    osb.io.writeText(outputPath, exported.osb);
+    client.io.writeText(outputPath, exported.osb);
 
     console.log({
       outputPath,
@@ -127,7 +127,7 @@ async function main(): Promise<void> {
         warnings: report.warningCount,
       },
       stats: exported.stats,
-      bytes: osb.io.fileSize(outputPath),
+      bytes: client.io.fileSize(outputPath),
     });
   });
 }

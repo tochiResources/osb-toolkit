@@ -28,10 +28,10 @@ yarn openapi        # regenerate the contract and every SDK
 ## Use an SDK
 
 ```ts
-import { Core, osb } from '@tochii/osb-sdk-js';
+import { Core, client } from '@tochii/osb-sdk-js';
 
 const beatmap = await Core.parsing.parseOsu({ text });
-const report = await osb.diagnostics.diagnoseOsu({ text });
+const report = await client.diagnostics.diagnoseOsu({ text });
 ```
 
 The same surface is generated for C#, Python, Go, Java, C++ and Rust.

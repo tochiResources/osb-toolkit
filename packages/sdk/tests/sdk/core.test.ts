@@ -11,7 +11,7 @@ import {
   OsbLayer,
   OsbLoopType,
   OsbOrigin,
-  osb,
+  client,
   Parsing,
   Sample,
   Sprite as OsbClientSprite,
@@ -19,7 +19,7 @@ import {
 import { OSU } from './helpers';
 describe('@tochii/osb-sdk-js (core)', () => {
   it('exposes the native version', () => {
-    expect(osb.version()).toBeTruthy();
+    expect(client.version()).toBeTruthy();
   });
 
   it('parses a beatmap into the typed model', async () => {
@@ -29,9 +29,9 @@ describe('@tochii/osb-sdk-js (core)', () => {
   });
 
   it('exposes the generated scene, object and text surfaces', async () => {
-    const sprite = await osb.generator.createSprite('scene3d', 'sb/dot.png');
+    const sprite = await client.generator.createSprite('scene3d', 'sb/dot.png');
     expect(sprite.node3d?.kind).toBe('sprite');
-    const storyboard = await osb.generator.generateScene({
+    const storyboard = await client.generator.generateScene({
       scene3d: {
         nodes: [sprite.node3d!],
         camera: { position: [{ time: 0, value: [0, 0, 5] }] },
@@ -40,11 +40,11 @@ describe('@tochii/osb-sdk-js (core)', () => {
     });
     expect(storyboard.layers.length).toBeGreaterThan(0);
 
-    const mesh = await osb.object3d.parseObj('v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n');
+    const mesh = await client.object3d.parseObj('v 0 0 0\nv 1 0 0\nv 0 1 0\nf 1 2 3\n');
     expect(mesh.kind).toBe('mesh');
     expect(mesh.vertices).toHaveLength(3);
 
-    const layout = await osb.text.layout({
+    const layout = await client.text.layout({
       text: 'a',
       atlas: {
         lineHeight: 10,

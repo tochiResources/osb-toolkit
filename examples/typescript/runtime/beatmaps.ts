@@ -5,14 +5,14 @@
 
 import { join } from 'node:path';
 
-import { BeatmapClient, ControlPointClient, createStoryboard, osb } from '@tochii/osb-sdk-js';
+import { BeatmapClient, ControlPointClient, createStoryboard, client } from '@tochii/osb-sdk-js';
 
 import { OSU, attempt, createTempRoot } from '../shared/helpers';
 
 async function main(): Promise<void> {
   const root = createTempRoot('runtime-beatmaps');
   const osuPath = join(root, 'map.osu');
-  osb.io.writeText(osuPath, OSU);
+  client.io.writeText(osuPath, OSU);
   try {
     await createStoryboard({ width: 640, height: 480 }, async sb => {
       const loaded = await sb.loadBeatmap({ text: OSU });
@@ -92,7 +92,7 @@ async function main(): Promise<void> {
       });
     });
   } finally {
-    osb.io.removeDirAll(root);
+    client.io.removeDirAll(root);
   }
 }
 

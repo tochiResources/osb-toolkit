@@ -16,7 +16,7 @@ from osbtk import (
     Generator,
     StoryboardOptions,
     create_storyboard,
-    osb,
+    client,
 )
 from osbtk.api.easing_api import EasingAPI
 from osbtk.client import (
@@ -103,17 +103,17 @@ class SdkTestsScenes(unittest.TestCase):
                 {"time": 100.0, "value": [3.0, 4.0]},
             ]
         }
-        scaled = osb.storyboarding3d.Helpers.scale_keyframes(channel, 2.0)
+        scaled = client.storyboarding3d.Helpers.scale_keyframes(channel, 2.0)
         self.assertAlmostEqual(scaled["keys"][1]["value"][0], 6.0, 6)
         self.assertAlmostEqual(scaled["keys"][1]["value"][1], 8.0, 6)
 
-        orbit = osb.storyboarding3d.Helpers.orbit(radius_x=10.0, radius_y=10.0, count=5)
+        orbit = client.storyboarding3d.Helpers.orbit(radius_x=10.0, radius_y=10.0, count=5)
         self.assertEqual(len(orbit["keys"]), 5)
 
-        points = osb.storyboarding3d.Helpers.scatter(seed=1, count=3)
+        points = client.storyboarding3d.Helpers.scatter(seed=1, count=3)
         self.assertEqual(len(points), 3)
 
-        self.assertAlmostEqual(osb.storyboarding3d.Helpers.stagger(3, 100.0), 300.0, 6)
+        self.assertAlmostEqual(client.storyboarding3d.Helpers.stagger(3, 100.0), 300.0, 6)
 
     def test_runs_the_command_helpers(self) -> None:
         commands = [
@@ -134,17 +134,17 @@ class SdkTestsScenes(unittest.TestCase):
                 "end": {"kind": "scalar", "value": 0.0},
             },
         ]
-        shifted = osb.storyboarding.Commands.shift_commands(commands, 50.0)
+        shifted = client.storyboarding.Commands.shift_commands(commands, 50.0)
         self.assertEqual(shifted[0].start_time, 50.0)
 
-        selected = osb.storyboarding.Commands.select_commands(commands, start=150.0)
+        selected = client.storyboarding.Commands.select_commands(commands, start=150.0)
         self.assertEqual(len(selected), 1)
         self.assertEqual(selected[0].start_time, 200.0)
 
-        merged = osb.storyboarding.Commands.merge_commands(commands)
+        merged = client.storyboarding.Commands.merge_commands(commands)
         self.assertEqual(len(merged), 2)
 
-        duplicated = osb.storyboarding.Commands.duplicate_commands(commands, offset=1000.0, count=2)
+        duplicated = client.storyboarding.Commands.duplicate_commands(commands, offset=1000.0, count=2)
         self.assertEqual(len(duplicated), 4)
 
     def test_matches_the_easing_and_timeline_golden_corpus(self) -> None:
@@ -160,7 +160,7 @@ class SdkTestsScenes(unittest.TestCase):
             ).read_text(encoding="utf-8")
         )
         for case in corpus["easing"]:
-            actual = osb.helpers.call(f"easing.{case['name']}", case["input"])
+            actual = client.helpers.call(f"easing.{case['name']}", case["input"])
             expected = case["expected"]
             if isinstance(expected, list):
                 self.assertEqual(len(expected), len(actual))
@@ -171,9 +171,9 @@ class SdkTestsScenes(unittest.TestCase):
 
         timeline = corpus["timeline"]["input"]
         self.assertAlmostEqual(
-            osb.helpers.timeline_duration(timeline), corpus["timeline"]["duration"], 6
+            client.helpers.timeline_duration(timeline), corpus["timeline"]["duration"], 6
         )
-        flushed = osb.helpers.flush_timeline(timeline)
+        flushed = client.helpers.flush_timeline(timeline)
         self.assertEqual(
             [
                 [round(key["time"], 6) for key in clip["channel"]["keys"]]
@@ -212,15 +212,15 @@ class SdkTestsScenes(unittest.TestCase):
                 ]
             },
         }
-        eased = osb.helpers.apply_easing_to_scene(scene, "InQuad", 4)
+        eased = client.helpers.apply_easing_to_scene(scene, "InQuad", 4)
         self.assertGreater(len(eased["nodes"][0]["children"][0]["zDepth"]), 2)
         self.assertGreater(len(eased["camera"]["position"]), 2)
-        retimed = osb.helpers.retime(eased, 2.0)
+        retimed = client.helpers.retime(eased, 2.0)
         self.assertEqual(retimed["nodes"][0]["position"][-1]["time"], 200.0)
-        bezier = osb.helpers.apply_bezier(scene, samples=4)
+        bezier = client.helpers.apply_bezier(scene, samples=4)
         self.assertGreater(len(bezier["nodes"][0]["position"]), 2)
 
-        look = osb.helpers.look_at([0.0, 0.0, 0.0], [0.0, 0.0, 10.0], [0.0, 1.0, 0.0])
+        look = client.helpers.look_at([0.0, 0.0, 0.0], [0.0, 0.0, 10.0], [0.0, 1.0, 0.0])
         self.assertTrue(all(abs(component) < 1e-6 for component in look))
         positions = {
             "keys": [
@@ -228,14 +228,14 @@ class SdkTestsScenes(unittest.TestCase):
                 {"time": 100.0, "value": [10.0, 0.0, 0.0]},
             ]
         }
-        facing = osb.helpers.look_at_channel(positions, [0.0, 0.0, 10.0])
+        facing = client.helpers.look_at_channel(positions, [0.0, 0.0, 10.0])
         self.assertEqual(len(facing["keys"]), 2)
-        trails = osb.helpers.trail(positions, count=3, spacing=100.0)
+        trails = client.helpers.trail(positions, count=3, spacing=100.0)
         self.assertEqual(len(trails), 3)
         self.assertEqual(trails[2]["keys"][0]["time"], 200.0)
-        billboard = osb.helpers.billboard([0.0, 0.0, 0.0], [0.0, 0.0, 5.0])
+        billboard = client.helpers.billboard([0.0, 0.0, 0.0], [0.0, 0.0, 5.0])
         self.assertTrue(all(abs(component) < 1e-6 for component in billboard))
-        text = osb.helpers.text(
+        text = client.helpers.text(
             "AB",
             {
                 "lineHeight": 16,

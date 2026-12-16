@@ -22,7 +22,7 @@ async function main(): Promise<void> {
     adjustHue: await CoreColor.adjustHue({ color: RGB, degrees: 120 }),
     // The typed `Color.apply` request `op` field collides with the flattened bridge
     // operation key, so these two calls are reported as unavailable; the
-    // equivalent working path is `osb.helpers.color.lighten(...)`.
+    // equivalent working path is `client.helpers.color.lighten(...)`.
     apply: await attempt('Color.apply', () =>
       CoreColor.apply({ color: RGB, op: 'lighten', amount: 0.2 })
     ),

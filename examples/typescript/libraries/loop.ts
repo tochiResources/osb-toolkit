@@ -3,10 +3,10 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/loop.ts
 
-import { osb } from '@tochii/osb-sdk-js';
+import { client } from '@tochii/osb-sdk-js';
 
 async function main(): Promise<void> {
-  const loop = await osb.loop.detect({
+  const loop = await client.loop.detect({
     samples: [
       { time: 0, value: 0 },
       { time: 10, value: 0.5 },

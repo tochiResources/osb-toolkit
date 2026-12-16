@@ -5,17 +5,17 @@
 
 import { join } from 'node:path';
 
-import { Parsing, osb } from '@tochii/osb-sdk-js';
+import { Parsing, client } from '@tochii/osb-sdk-js';
 
 import { OSB, OSU, attempt, createTempRoot } from '../shared/helpers';
 
 async function main(): Promise<void> {
   const root = createTempRoot('libraries-parsing');
   const osuPath = join(root, 'map.osu');
-  osb.io.writeText(osuPath, OSU);
+  client.io.writeText(osuPath, OSU);
   const oszPath = join(root, 'map.osz');
   const oszDir = join(root, 'osz');
-  osb.io.createDirAll(oszDir);
+  client.io.createDirAll(oszDir);
 
   try {
     const beatmap = await Parsing.parseOsu({ text: OSU });
@@ -51,7 +51,7 @@ async function main(): Promise<void> {
       exportArchive,
     });
   } finally {
-    osb.io.removeDirAll(root);
+    client.io.removeDirAll(root);
   }
 }
 

@@ -7,7 +7,7 @@ import {
   Easing,
   EffectGenerator,
   OsbOrigin,
-  osb,
+  client,
   type StoryboardCommand,
   type TimelineClipItem,
   type TimelineTree,
@@ -50,7 +50,7 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
   });
 
   it('runs the 3D motion-graphics keyframe helpers', async () => {
-    const scaled = await osb.helpers.keyframe.scaleKeyframes(
+    const scaled = await client.helpers.keyframe.scaleKeyframes(
       {
         keys: [
           { time: 0, value: [1, 2] },
@@ -62,7 +62,7 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
     expect(scaled.keys[1]?.value[0]).toBeCloseTo(6, 6);
     expect(scaled.keys[1]?.value[1]).toBeCloseTo(8, 6);
 
-    const mirrored = await osb.helpers.keyframe.mirror(
+    const mirrored = await client.helpers.keyframe.mirror(
       {
         keys: [
           { time: 0, value: [10] },
@@ -73,13 +73,13 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
     );
     expect(mirrored.keys[0]?.value[0]).toBeCloseTo(190, 6);
 
-    const orbit = await osb.helpers.scene3d.orbit({ radius: 10, count: 5 });
+    const orbit = await client.helpers.scene3d.orbit({ radius: 10, count: 5 });
     expect(orbit.keys).toHaveLength(5);
 
-    const points = await osb.helpers.keyframe.scatter({ seed: 1, count: 3 });
+    const points = await client.helpers.keyframe.scatter({ seed: 1, count: 3 });
     expect(points).toHaveLength(3);
 
-    expect(await osb.helpers.keyframe.stagger(3, 100)).toBe(300);
+    expect(await client.helpers.keyframe.stagger(3, 100)).toBe(300);
   });
 
   it('matches the shared easing and timeline golden corpus', async () => {
@@ -106,14 +106,14 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
       let actual: number | number[];
       switch (testCase.name) {
         case 'amplifyEasing':
-          actual = await osb.helpers.easing.amplify(
+          actual = await client.helpers.easing.amplify(
             easing,
             testCase.input.t,
             testCase.input.amount
           );
           break;
         case 'stretchEasing':
-          actual = await osb.helpers.easing.stretch(
+          actual = await client.helpers.easing.stretch(
             easing,
             testCase.input.t,
             testCase.input.from,
@@ -121,19 +121,19 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
           );
           break;
         case 'reverseEasing':
-          actual = await osb.helpers.easing.reverse(easing, testCase.input.t);
+          actual = await client.helpers.easing.reverse(easing, testCase.input.t);
           break;
         case 'mirrorEasing':
-          actual = await osb.helpers.easing.mirror(easing, testCase.input.t);
+          actual = await client.helpers.easing.mirror(easing, testCase.input.t);
           break;
         case 'pingPongEasing':
-          actual = await osb.helpers.easing.pingPong(easing, testCase.input.t);
+          actual = await client.helpers.easing.pingPong(easing, testCase.input.t);
           break;
         case 'sampleEasing':
-          actual = await osb.helpers.easing.sample(easing, testCase.input.count);
+          actual = await client.helpers.easing.sample(easing, testCase.input.count);
           break;
         case 'sampleBezier':
-          actual = await osb.helpers.easing.sampleBezier(
+          actual = await client.helpers.easing.sampleBezier(
             testCase.input.x1,
             testCase.input.y1,
             testCase.input.x2,
@@ -155,8 +155,11 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
     }
 
     const timeline = corpus.timeline.input as never;
-    expect(await osb.helpers.timeline.duration(timeline)).toBeCloseTo(corpus.timeline.duration, 6);
-    const flushed = await osb.helpers.timeline.flush(timeline);
+    expect(await client.helpers.timeline.duration(timeline)).toBeCloseTo(
+      corpus.timeline.duration,
+      6
+    );
+    const flushed = await client.helpers.timeline.flush(timeline);
     expect((flushed.clips ?? []).map(clip => clip.channel.keys.map(key => key.time))).toEqual(
       corpus.timeline.flush.clips.map(clip => clip.channel.keys.map(key => key.time))
     );
@@ -189,17 +192,17 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
         ],
       },
     };
-    const eased = (await osb.helpers.scene3d.applyEasing(scene, {
+    const eased = (await client.helpers.scene3d.applyEasing(scene, {
       easing: 'InQuad',
       samples: 4,
     })) as typeof scene;
     expect(eased.nodes[0]!.children[0]!.zDepth.length).toBeGreaterThan(2);
     expect(eased.camera.position.length).toBeGreaterThan(2);
-    const retimed = (await osb.helpers.scene3d.retime(eased, {
+    const retimed = (await client.helpers.scene3d.retime(eased, {
       factor: 2,
     })) as typeof scene;
     expect(retimed.nodes[0]!.position.at(-1)!.time).toBe(200);
-    const bezier = (await osb.helpers.scene3d.applyBezier(scene, {
+    const bezier = (await client.helpers.scene3d.applyBezier(scene, {
       x1: 0.42,
       y1: 0,
       x2: 0.58,
@@ -208,7 +211,7 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
     })) as typeof scene;
     expect(bezier.nodes[0]!.position.length).toBeGreaterThan(2);
 
-    const look = await osb.helpers.scene3d.lookAt([0, 0, 0], [0, 0, 10], {
+    const look = await client.helpers.scene3d.lookAt([0, 0, 0], [0, 0, 10], {
       up: [0, 1, 0],
     });
     expect(look[0]).toBeCloseTo(0, 6);
@@ -220,14 +223,16 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
         { time: 100, value: [10, 0, 0] },
       ],
     };
-    const facing = await osb.helpers.scene3d.lookAtChannel(positions, [0, 0, 10]);
+    const facing = await client.helpers.scene3d.lookAtChannel(positions, [0, 0, 10]);
     expect(facing.keys).toHaveLength(2);
-    const trails = await osb.helpers.scene3d.trail(positions, { count: 3, spacing: 100 });
+    const trails = await client.helpers.scene3d.trail(positions, { count: 3, spacing: 100 });
     expect(trails).toHaveLength(3);
     expect(trails[2]!.keys[0]!.time).toBe(200);
-    const billboard = await osb.helpers.scene3d.billboard([0, 0, 0], [0, 0, 5], { up: [0, 1, 0] });
+    const billboard = await client.helpers.scene3d.billboard([0, 0, 0], [0, 0, 5], {
+      up: [0, 1, 0],
+    });
     expect(billboard.every(value => Math.abs(value) < 1e-6)).toBe(true);
-    const text = (await osb.helpers.scene3d.text('AB', {
+    const text = (await client.helpers.scene3d.text('AB', {
       lineHeight: 16,
       glyphs: {
         A: { sprite: 'sb/a.png', advance: 10, width: 8, height: 12 },
@@ -257,19 +262,19 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
       },
     ] as unknown as StoryboardCommand[];
 
-    const shifted = await osb.helpers.command.shiftCommands(commands, 50);
+    const shifted = await client.helpers.command.shiftCommands(commands, 50);
     expect(shifted[0]?.startTime).toBe(50);
 
-    const selected = await osb.helpers.command.selectCommands(commands, {
+    const selected = await client.helpers.command.selectCommands(commands, {
       start: 150,
     });
     expect(selected).toHaveLength(1);
     expect(selected[0]?.startTime).toBe(200);
 
-    const merged = await osb.helpers.command.mergeCommands(commands);
+    const merged = await client.helpers.command.mergeCommands(commands);
     expect(merged).toHaveLength(2);
 
-    const duplicated = await osb.helpers.command.duplicateCommands(commands, {
+    const duplicated = await client.helpers.command.duplicateCommands(commands, {
       offset: 1000,
       count: 2,
     });
@@ -278,7 +283,7 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
 
   it('shares the motion-graphics helpers between 2D and 3D', async () => {
     // A 2D channel (no Z): the Z axis is optional.
-    const scaled = await osb.helpers.keyframe.scaleKeyframes(
+    const scaled = await client.helpers.keyframe.scaleKeyframes(
       {
         keys: [
           { time: 0, value: [1, 2] },
@@ -290,16 +295,16 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
     expect(scaled.keys[1]?.value).toEqual([6, 8]);
 
     // A 3D channel uses the same helper.
-    const moved = await osb.helpers.keyframe.offsetKeyframes(
+    const moved = await client.helpers.keyframe.offsetKeyframes(
       { keys: [{ time: 0, value: [1, 2, 3] }] },
       1
     );
     expect(moved.keys[0]?.value).toEqual([2, 3, 4]);
 
     // The 3D constructor and the shared origin/anchor helper.
-    const orbit = await osb.helpers.scene3d.orbit({ radius: 10, count: 5 });
+    const orbit = await client.helpers.scene3d.orbit({ radius: 10, count: 5 });
     expect(orbit.keys).toHaveLength(5);
-    const resolved = await osb.helpers.origin.resolveAnchor(
+    const resolved = await client.helpers.origin.resolveAnchor(
       OsbOrigin.Centre,
       { x: 10, y: -5 },
       100,
@@ -327,7 +332,7 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
         end: { kind: 'scalar', value: 0 },
       },
     ] as unknown as StoryboardCommand[];
-    const flattened = await osb.helpers.keyframe.transformCommands(
+    const flattened = await client.helpers.keyframe.transformCommands(
       commands,
       'fade',
       'keyframe.flatten',
@@ -338,13 +343,13 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
     expect(flattened[0]?.endTime).toBe(200);
 
     // The command group is the same object as the shared helper group.
-    expect(typeof osb.helpers.command.shiftCommands).toBe('function');
+    expect(typeof client.helpers.command.shiftCommands).toBe('function');
   });
 
   it('manipulates easings, timelines and depth anchors', async () => {
     // InQuad at 0.5 is 0.25; amplifying about linear gives 0.5 + (0.25-0.5)*2.
-    expect(await osb.helpers.easing.amplify(Easing.InQuad, 0.5, 2)).toBeCloseTo(0, 6);
-    expect((await osb.helpers.easing.sample(Easing.OutQuad, 5)).length).toBe(5);
+    expect(await client.helpers.easing.amplify(Easing.InQuad, 0.5, 2)).toBeCloseTo(0, 6);
+    expect((await client.helpers.easing.sample(Easing.OutQuad, 5)).length).toBe(5);
 
     const clip = (start: number): TimelineClipItem => ({
       start,
@@ -356,12 +361,12 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
       },
     });
     const timeline: TimelineTree = { clips: [clip(0), clip(200)] };
-    expect(await osb.helpers.timeline.duration(timeline)).toBeCloseTo(300, 6);
-    const flushed = await osb.helpers.timeline.flush(timeline);
+    expect(await client.helpers.timeline.duration(timeline)).toBeCloseTo(300, 6);
+    const flushed = await client.helpers.timeline.flush(timeline);
     expect(flushed.clips?.[1]?.channel.keys[0]?.time).toBe(200);
-    expect((await osb.helpers.timeline.merge(timeline, timeline)).clips).toHaveLength(4);
+    expect((await client.helpers.timeline.merge(timeline, timeline)).clips).toHaveLength(4);
 
-    const anchor = await osb.helpers.origin.resolveAnchor3d(
+    const anchor = await client.helpers.origin.resolveAnchor3d(
       OsbOrigin.Centre,
       { x: 10, y: -5, z: 42 },
       100,
@@ -379,10 +384,10 @@ describe('@tochii/osb-sdk-js (libraries)', () => {
         end: { kind: 'scalar', value: 1 },
       },
     ] as unknown as StoryboardCommand[];
-    const withEasing = await osb.helpers.command.setEasing(commands, Easing.InQuad);
+    const withEasing = await client.helpers.command.setEasing(commands, Easing.InQuad);
     expect(withEasing[0]?.easing).toBe(Easing.InQuad);
     expect(
-      (await osb.helpers.command.applyEasing(commands, 'fade', Easing.InQuad, 4)).length
+      (await client.helpers.command.applyEasing(commands, 'fade', Easing.InQuad, 4)).length
     ).toBeGreaterThan(1);
   });
 });

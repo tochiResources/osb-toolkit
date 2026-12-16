@@ -3,7 +3,7 @@ library (``keyframe.*``, ``scene3d.*``, ``command.*``, ``origin.*``, ``easing.*`
 ``timeline.*``, ``color.*``, ``scene2d.*``).
 
 The surface is code-split by namespace into this package; ``Helpers`` composes the
-mixins so ``osb.helpers.call(...)`` and the namespaced methods all live on one
+mixins so ``client.helpers.call(...)`` and the namespaced methods all live on one
 object.
 """
 

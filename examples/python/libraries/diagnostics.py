@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import OSB, OSU
 
-from osbtk import osb
+from osbtk import client
 from osbtk.client.options import (
     DiagnoseBeatmapOptions,
     DiagnoseStoryboardOptions,
@@ -31,21 +31,21 @@ def summarize(report: object) -> dict[str, object]:
 
 
 def main() -> None:
-    beatmap = osb.parsing.parse_osu(TextRequestOptions(text=OSU))
+    beatmap = client.parsing.parse_osu(TextRequestOptions(text=OSU))
     results = {
         "osu": summarize(
-            osb.diagnostics.diagnose_osu(TextRequestOptions(text=OSU))
+            client.diagnostics.diagnose_osu(TextRequestOptions(text=OSU))
         ),
         "osb": summarize(
-            osb.diagnostics.diagnose_osb(TextRequestOptions(text=OSB))
+            client.diagnostics.diagnose_osb(TextRequestOptions(text=OSB))
         ),
         "beatmap": summarize(
-            osb.diagnostics.diagnose_beatmap(
+            client.diagnostics.diagnose_beatmap(
                 DiagnoseBeatmapOptions(beatmap=beatmap)
             )
         ),
         "storyboard": summarize(
-            osb.diagnostics.diagnose_storyboard(
+            client.diagnostics.diagnose_storyboard(
                 DiagnoseStoryboardOptions(storyboard=Storyboard(layers=[]))
             )
         ),

@@ -5,7 +5,7 @@
 
 import { join } from 'node:path';
 
-import { ShapeKind, osb } from '@tochii/osb-sdk-js';
+import { ShapeKind, client } from '@tochii/osb-sdk-js';
 
 import { attempt, cameraContext, createTempRoot } from '../shared/helpers';
 
@@ -15,7 +15,7 @@ async function main(): Promise<void> {
 
   try {
     const procedural = await attempt('Procedural.generate', async () => {
-      await osb.imageGen.renderShapes({
+      await client.imageGen.renderShapes({
         width: 32,
         height: 32,
         output: shapeOutput,
@@ -28,7 +28,7 @@ async function main(): Promise<void> {
           },
         ],
       });
-      return osb.procedural.generate({
+      return client.procedural.generate({
         anchor: [0.5, 0.5],
         bitmapSize: { x: 100, y: 100 },
         context: cameraContext,
@@ -42,7 +42,7 @@ async function main(): Promise<void> {
       procedural: 'unavailable' in procedural ? procedural.unavailable : procedural.cells.length,
     });
   } finally {
-    osb.io.removeDirAll(root);
+    client.io.removeDirAll(root);
   }
 }
 

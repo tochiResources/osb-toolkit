@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import shared.helpers  # noqa: F401  (adds bindings/python to sys.path)
 
-from osbtk import osb
+from osbtk import client
 from osbtk.client.options import (
     ApplyEasingOptions,
     EasingValueOptions,
@@ -25,15 +25,15 @@ from osbtk.models import CubicBezierEasing, Easing, OsbOrigin, Vector2
 
 
 def main() -> None:
-    version = osb.version()
-    eased = osb.core.apply_easing(ApplyEasingOptions(easing=Easing.INQUAD, t=0.5))
-    custom_eased = osb.core.easing_value(
+    version = client.version()
+    eased = client.core.apply_easing(ApplyEasingOptions(easing=Easing.INQUAD, t=0.5))
+    custom_eased = client.core.easing_value(
         EasingValueOptions(t=0.5, cubicBezier=CubicBezierEasing(0.42, 0, 0.58, 1))
     )
-    origin_vector = osb.core.get_origin_vector(
+    origin_vector = client.core.get_origin_vector(
         GetOriginVectorOptions(origin=OsbOrigin.CENTRE, width=100, height=100)
     )
-    in_bounds = osb.core.in_screen_bounds(
+    in_bounds = client.core.in_screen_bounds(
         InScreenBoundsOptions(
             position=Vector2(x=427, y=240),
             size=Vector2(x=100, y=100),
@@ -41,7 +41,7 @@ def main() -> None:
             origin=origin_vector,
         )
     )
-    math = osb.core.math(
+    math = client.core.math(
         MathOptions(
             name="vec2.add",
             args=[{"x": 1, "y": 2}, {"x": 3, "y": 4}],

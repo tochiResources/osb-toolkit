@@ -3,7 +3,7 @@
 // Run from the repository root:
 //   yarn tsx examples/typescript/libraries/optimize.ts
 
-import { osb } from '@tochii/osb-sdk-js';
+import { client } from '@tochii/osb-sdk-js';
 
 import { OSB, OSU } from '../shared/helpers';
 
@@ -18,17 +18,17 @@ async function main(): Promise<void> {
     deduplicateSprites: false,
     sortSprites: false,
   };
-  const optimizedOsb = await osb.optimize.optimizeOsb({ text: OSB, options: optimizeOptions });
-  const optimizedOsu = await osb.optimize.optimizeOsu({ text: OSU });
-  const exportedOsb = await osb.optimize.exportOsb({
+  const optimizedOsb = await client.optimize.optimizeOsb({ text: OSB, options: optimizeOptions });
+  const optimizedOsu = await client.optimize.optimizeOsu({ text: OSU });
+  const exportedOsb = await client.optimize.exportOsb({
     text: OSB,
     exportSettings: { numberPrecision: 3 },
   });
-  const exportedStoryboard = await osb.optimize.exportStoryboard({
+  const exportedStoryboard = await client.optimize.exportStoryboard({
     storyboard: { layers: [] },
     exportSettings: { useFloatForMove: true },
   });
-  const optimizedStoryboard = await osb.optimize.optimizeStoryboard({
+  const optimizedStoryboard = await client.optimize.optimizeStoryboard({
     storyboard: { layers: [] },
     options: optimizeOptions,
     exportSettings: { numberPrecision: 3 },

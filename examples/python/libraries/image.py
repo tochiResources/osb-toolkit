@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import attempt, create_temp_root, remove_tree
 
-from osbtk import osb
+from osbtk import client
 from osbtk.client.options import (
     AtlasOptions,
     ImageProcessOptions,
@@ -36,7 +36,7 @@ def main() -> None:
 
     try:
         def render_and_process() -> dict[str, object]:
-            rendered = osb.image_gen.render_shapes(
+            rendered = client.image_gen.render_shapes(
                 RenderShapesOptions(
                     width=32,
                     height=32,
@@ -53,15 +53,15 @@ def main() -> None:
                     supersample=2,
                 )
             )
-            processed = osb.image.process(
+            processed = client.image.process(
                 ImageProcessOptions(
                     path=str(shape_output),
                     output=str(processed_path),
                     options=ImageOptions(grayscale=True),
                 )
             )
-            info = osb.image.info(PathOptions(path=str(processed_path)))
-            atlas = osb.image_gen.pack_atlas(
+            info = client.image.info(PathOptions(path=str(processed_path)))
+            atlas = client.image_gen.pack_atlas(
                 AtlasOptions(
                     maxWidth=64,
                     output=str(root / "atlas.png"),

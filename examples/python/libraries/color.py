@@ -38,7 +38,7 @@ def main() -> None:
         ),
         # The typed Color.apply request `op` field collides with the flattened bridge
         # operation key, so these two calls report unavailable; the equivalent
-        # working path is `osb.helpers.lighten(...)`.
+        # working path is `client.helpers.lighten(...)`.
         "apply": attempt(
             "Color.apply",
             lambda: color_client.apply(

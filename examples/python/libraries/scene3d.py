@@ -13,7 +13,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 import shared.helpers  # noqa: F401  (adds bindings/python to sys.path)
 
-from osbtk import osb
+from osbtk import client
 from osbtk.client.options import (
     GeneratorSpriteCreateOptions,
     Line3dCreateOptions,
@@ -28,37 +28,37 @@ from osbtk.models import Keyframe3, OsbLayer, Scene3d, SceneKind
 
 
 def main() -> None:
-    node = osb.scene3d.create_node(
+    node = client.scene3d.create_node(
         Node3dCreateOptions(
             layer=OsbLayer.FOREGROUND,
             name="root3d",
         )
     )
-    sprite = osb.generator.create_sprite(
+    sprite = client.generator.create_sprite(
         GeneratorSpriteCreateOptions(
             dimension=SceneKind.SCENE3D,
             texturePath="sb/dot3d.png",
             origin3d=4,
         )
     ).node3d
-    line = osb.scene3d.create_line(
+    line = client.scene3d.create_line(
         Line3dCreateOptions(texturePath="sb/line3d.png")
     )
-    triangle = osb.scene3d.create_triangle(
+    triangle = client.scene3d.create_triangle(
         Triangle3dCreateOptions(texturePath="sb/tri3d.png")
     )
-    mesh = osb.scene3d.create_mesh(Mesh3dCreateOptions(name="mesh3d"))
-    camera = osb.scene3d.create_camera()
+    mesh = client.scene3d.create_mesh(Mesh3dCreateOptions(name="mesh3d"))
+    camera = client.scene3d.create_camera()
     # Give the camera a position so the bake produces a concrete projected depth.
     camera.position = [Keyframe3(time=0.0, value=[0.0, 0.0, 5.0])]
 
     scene = Scene3d(nodes=[node], camera=camera)
     for child in (sprite, line, triangle, mesh):
-        scene = osb.scene3d.add_child(
+        scene = client.scene3d.add_child(
             Scene3dAddChildOptions(child=child, scene=scene)
         )
-    baked = osb.scene3d.generate(Scene3dGenerateOptions(input=scene))
-    time_range = osb.scene3d.time_range(
+    baked = client.scene3d.generate(Scene3dGenerateOptions(input=scene))
+    time_range = client.scene3d.time_range(
         Scene3dTimeRangeOptions(scene=scene)
     )
 

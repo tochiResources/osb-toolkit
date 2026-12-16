@@ -5,15 +5,15 @@
 
 import { join } from 'node:path';
 
-import { OsbLayer, createStoryboard, osb } from '@tochii/osb-sdk-js';
+import { OsbLayer, createStoryboard, client } from '@tochii/osb-sdk-js';
 
 import { OSU, attempt, createTempRoot } from '../shared/helpers';
 
 async function main(): Promise<void> {
   const root = createTempRoot('runtime-generator');
-  osb.io.writeText(join(root, 'map.osu'), OSU);
+  client.io.writeText(join(root, 'map.osu'), OSU);
   const projectFile = join(root, 'project.txt');
-  osb.io.writeText(projectFile, 'project metadata');
+  client.io.writeText(projectFile, 'project metadata');
 
   try {
     await createStoryboard({ width: 640, height: 480 }, async sb => {
@@ -68,7 +68,7 @@ async function main(): Promise<void> {
       });
     });
   } finally {
-    osb.io.removeDirAll(root);
+    client.io.removeDirAll(root);
   }
 }
 

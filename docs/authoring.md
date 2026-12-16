@@ -52,22 +52,22 @@ clients share it.
 ## `.osb` parsing and export
 
 ```ts
-import { osb } from '@tochii/osb-sdk-js';
+import { client } from '@tochii/osb-sdk-js';
 
-const text = osb.io.readText('storyboard.osb');
+const text = client.io.readText('storyboard.osb');
 
 // Parse into the typed model (summary/validation path).
-const parsed = await osb.parsing.parseOsb(text);
+const parsed = await client.parsing.parseOsb(text);
 
 // Losslessly re-serialize, or optimize with the same pass.
-const { osb: exported, stats } = await osb.optimize.optimizeOsb(text, {
+const { osb: exported, stats } = await client.optimize.optimizeOsb(text, {
   options: {
     removeRedundant: false,
     deduplicate: false,
     mergeAdjacent: false,
   },
 });
-osb.io.writeText('storyboard.out.osb', exported);
+client.io.writeText('storyboard.out.osb', exported);
 console.log(parsed.spriteCount, stats);
 ```
 
@@ -77,7 +77,7 @@ To export the **live authored model** (the object returned by
 
 ```ts
 const model = await sb.storyboard();
-const { osb: text, stats } = await osb.optimize.optimizeStoryboard({}, model);
+const { osb: text, stats } = await client.optimize.optimizeStoryboard({}, model);
 ```
 
 With all options off it serializes the model to `.osb`; the same options as
@@ -86,7 +86,7 @@ triggers, sprite de-duplication and ordering).
 
 The same operations are `Parsing.ParseOsb` / `Optimize.OptimizeOsb` (C#),
 `osb.Parsing.parseOsb` / `osb.Optimize.optimizeOsb` (Java),
-`osb.parsing.parse_osb` / `osb.optimize.optimize_osb` (Python),
+`client.parsing.parse_osb` / `client.optimize.optimize_osb` (Python),
 `Parsing.ParseOsb` / `Optimize.OptimizeOsb` (Go), and
 `Parsing::parse_osb` / `Optimize::optimize_osb` (C++). Stateless clients are
 static and cannot be instantiated; runtime clients other than `Generator` come
@@ -223,16 +223,16 @@ only places that create sprites: the generator creates scene sprite nodes, while
 layers and groups create storyboard sprites.
 
 ```ts
-const root = await osb.scene2d.createNode({ name: 'root' });
+const root = await client.scene2d.createNode({ name: 'root' });
 const sprite = (
-  await osb.generator.createSprite({
+  await client.generator.createSprite({
     dimension: SceneKind.Scene2d,
     texturePath: 'sb/dot.png',
     origin: OsbOrigin.Centre,
   })
 ).node2d!;
-const scene = await osb.scene2d.addChild(sprite, { root });
-const storyboard = await osb.scene2d.generate(scene); // Storyboard model
+const scene = await client.scene2d.addChild(sprite, { root });
+const storyboard = await client.scene2d.generate(scene); // Storyboard model
 ```
 
 `Scene2d` also accepts `Line2d`, `Triangle2d` and `Mesh2d` leaves. `Line2d`
@@ -248,16 +248,16 @@ SceneKind.Scene3d`:
 
 ```ts
 const sprite = (
-  await osb.generator.createSprite({
+  await client.generator.createSprite({
     dimension: SceneKind.Scene3d,
     texturePath: 'sb/dot.png',
     origin3d: 4,
   })
 ).node3d!;
-const node = (await osb.generator.createNode({ dimension: SceneKind.Scene3d, name: 'root' }))
+const node = (await client.generator.createNode({ dimension: SceneKind.Scene3d, name: 'root' }))
   .node3d!;
-const scene = await osb.generator.generateScene({
-  scene3d: { nodes: [await osb.scene3d.addChild(sprite, { nodes: [node] })], camera: {} },
+const scene = await client.generator.generateScene({
+  scene3d: { nodes: [await client.scene3d.addChild(sprite, { nodes: [node] })], camera: {} },
 });
 ```
 
@@ -317,10 +317,10 @@ const world = await sb.createWorld({ name: 'main' });
 const scene = await sb.createScene(SceneKind.Scene2d);
 const timeline = await sb.createTimeline({ name: 'context' });
 
-const camA = await osb.scene2d.createCamera();
-const camB = { ...(await osb.scene2d.createCamera()), index: 10 };
-const withCamera = await osb.scene2d.addCamera({ scene: scene.scene2d!, camera: camB });
-const active = await osb.scene2d.activeCamera({ scene: withCamera, time: 0 });
+const camA = await client.scene2d.createCamera();
+const camB = { ...(await client.scene2d.createCamera()), index: 10 };
+const withCamera = await client.scene2d.addCamera({ scene: scene.scene2d!, camera: camB });
+const active = await client.scene2d.activeCamera({ scene: withCamera, time: 0 });
 ```
 
 `World.addScene`, `World.addCamera`, `World.addTimeline`, `Scene2d.addCamera`/

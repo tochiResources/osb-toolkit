@@ -16,7 +16,7 @@ from osbtk import (
     Generator,
     StoryboardOptions,
     create_storyboard,
-    osb,
+    client,
 )
 from osbtk.api.easing_api import EasingAPI
 from osbtk.client import (
@@ -71,7 +71,7 @@ OSU = (
 
 class SdkTestsHelpers(unittest.TestCase):
     def test_shares_the_motion_graphics_helpers(self) -> None:
-        scaled = osb.helpers.call(            "keyframe.scaleKeyframes",
+        scaled = client.helpers.call(            "keyframe.scaleKeyframes",
             {
                 "channel": {
                     "keys": [
@@ -85,7 +85,7 @@ class SdkTestsHelpers(unittest.TestCase):
         self.assertAlmostEqual(scaled["keys"][1]["value"][0], 6.0, 6)
         self.assertAlmostEqual(scaled["keys"][1]["value"][1], 8.0, 6)
 
-        resolved = osb.helpers.resolve_anchor("Centre", {"x": 10.0, "y": -5.0}, 100.0, 100.0)
+        resolved = client.helpers.resolve_anchor("Centre", {"x": 10.0, "y": -5.0}, 100.0, 100.0)
         self.assertAlmostEqual(resolved["x"], 60.0, 6)
         self.assertAlmostEqual(resolved["y"], 45.0, 6)
 
@@ -107,7 +107,7 @@ class SdkTestsHelpers(unittest.TestCase):
                 "end": {"kind": "scalar", "value": 0.0},
             },
         ]
-        flattened = osb.helpers.transform_commands(
+        flattened = client.helpers.transform_commands(
             commands, "fade", "keyframe.flatten", {"mode": "mean"}
         )
         self.assertEqual(len(flattened), 1)
@@ -116,7 +116,7 @@ class SdkTestsHelpers(unittest.TestCase):
 
     def test_manipulates_easings_timelines_and_depth_anchors(self) -> None:
         # InQuad at 0.5 is 0.25; amplifying about linear gives 0.5 + (0.25-0.5)*2.
-        self.assertAlmostEqual(osb.helpers.amplify_easing("InQuad", 0.5, 2.0), 0.0, 6)
+        self.assertAlmostEqual(client.helpers.amplify_easing("InQuad", 0.5, 2.0), 0.0, 6)
 
         timeline = {
             "clips": [
@@ -124,12 +124,12 @@ class SdkTestsHelpers(unittest.TestCase):
                 {"start": 200.0, "channel": {"keys": [{"time": 0.0, "value": [0.0]}, {"time": 100.0, "value": [1.0]}]}},
             ]
         }
-        self.assertAlmostEqual(osb.helpers.timeline_duration(timeline), 300.0, 6)
-        flushed = osb.helpers.flush_timeline(timeline)
+        self.assertAlmostEqual(client.helpers.timeline_duration(timeline), 300.0, 6)
+        flushed = client.helpers.flush_timeline(timeline)
         self.assertEqual(flushed["clips"][1]["channel"]["keys"][0]["time"], 200.0)
-        self.assertEqual(len(osb.helpers.merge_timelines(timeline, timeline)["clips"]), 4)
+        self.assertEqual(len(client.helpers.merge_timelines(timeline, timeline)["clips"]), 4)
 
-        anchor = osb.helpers.resolve_anchor_3d(
+        anchor = client.helpers.resolve_anchor_3d(
             "Centre", {"x": 10.0, "y": -5.0, "z": 42.0}, 100.0, 100.0
         )
         self.assertAlmostEqual(anchor["z"], 42.0, 6)
@@ -158,17 +158,17 @@ class SdkTestsHelpers(unittest.TestCase):
         try:
             effect.generate()
             storyboard = effect.storyboard()
-            result = osb.optimize.optimize_storyboard(OptimizeOptions(), storyboard)
+            result = client.optimize.optimize_storyboard(OptimizeOptions(), storyboard)
             self.assertIn('"sb/lyric.png"', result.osb)
             self.assertIn("L,400,2", result.osb)
             self.assertIn("T,Passing", result.osb)
             self.assertIn("P,", result.osb)
-            report = osb.diagnostics.diagnose_osb(result.osb)
+            report = client.diagnostics.diagnose_osb(result.osb)
             self.assertEqual(report.error_count, 0)
             self.assertEqual(report.warning_count, 0)
-            self.assertGreaterEqual(osb.parsing.parse_osb(result.osb).sprite_count, 2)
+            self.assertGreaterEqual(client.parsing.parse_osb(result.osb).sprite_count, 2)
 
-            flat = osb.optimize.optimize_storyboard(
+            flat = client.optimize.optimize_storyboard(
                 OptimizeOptions(flatten_loops=True, flatten_triggers=True), storyboard
             )
             self.assertNotIn("\n L,", flat.osb)
@@ -180,7 +180,7 @@ class SdkTestsHelpers(unittest.TestCase):
             try:
                 sb.import_osb(result.osb)
                 reimported = sb.storyboard()
-                again = osb.optimize.optimize_storyboard(OptimizeOptions(), reimported)
+                again = client.optimize.optimize_storyboard(OptimizeOptions(), reimported)
                 self.assertEqual(again.osb, result.osb)
             finally:
                 sb.close()
@@ -206,7 +206,7 @@ class SdkTestsHelpers(unittest.TestCase):
                 "end": {"kind": "parameter", "value": {"flipHorizontal": 1.0}},
             },
         ]
-        scaled = osb.helpers.transform_commands(
+        scaled = client.helpers.transform_commands(
             commands, "parameter", "keyframe.scaleKeyframes", {"factor": 2.0}
         )
         self.assertEqual(len(scaled), 2)
@@ -242,7 +242,7 @@ class SdkTestsHelpers(unittest.TestCase):
                 ],
             }
         }
-        resolved = osb.helpers.resolve_scene2d(
+        resolved = client.helpers.resolve_scene2d(
             scene, {"startTime": 0.0, "endTime": 100.0, "timeStep": 100.0}
         )
         commands = resolved[0]["commands"]
@@ -253,7 +253,7 @@ class SdkTestsHelpers(unittest.TestCase):
         self.assertAlmostEqual(fade["start"]["value"], 1.0, 6)
 
     def test_renders_shapes(self) -> None:
-        info = osb.image_gen.render_shapes(
+        info = client.image_gen.render_shapes(
             32,
             32,
             [

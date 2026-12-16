@@ -17,7 +17,7 @@ sys.path.insert(0, str(Path(__file__).resolve().parents[1]))
 
 from shared.helpers import OSU, create_temp_root, remove_tree, sb_layer, write_text
 
-from osbtk import Generator, StoryboardOptions, create_storyboard, osb
+from osbtk import Generator, StoryboardOptions, create_storyboard, client
 from osbtk.client.options import (
     CommandOptions,
     CreateAnimationOptions,
@@ -136,12 +136,12 @@ def main() -> None:
             # Inspect the live model and handles.
             storyboard = sb.storyboard()
             sprite_count = sb.sprite_count()
-            report = osb.diagnostics.diagnose_storyboard(
+            report = client.diagnostics.diagnose_storyboard(
                 DiagnoseStoryboardOptions(storyboard=storyboard)
             )
 
             # Lossless `.osb` export from the live model.
-            exported = osb.optimize.optimize_storyboard(
+            exported = client.optimize.optimize_storyboard(
                 OptimizeStoryboardOptions(
                     storyboard=storyboard,
                     options=OptimizeOptions(),
@@ -150,11 +150,11 @@ def main() -> None:
                     ),
                 )
             )
-            parsed = osb.parsing.parse_osb(TextRequestOptions(text=exported.osb))
+            parsed = client.parsing.parse_osb(TextRequestOptions(text=exported.osb))
 
             # Round-trip `.osu` text through the parser/exporter, and load it
             # into the live generator context.
-            beatmap = osb.parsing.parse_osu(TextRequestOptions(text=OSU))
+            beatmap = client.parsing.parse_osu(TextRequestOptions(text=OSU))
             loaded = sb.load_beatmap(TextRequestOptions(text=OSU))
             beatmap_count = sb.beatmap_count()
 

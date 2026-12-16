@@ -5,7 +5,7 @@
 
 import { join } from 'node:path';
 
-import { createStoryboard, osb } from '@tochii/osb-sdk-js';
+import { createStoryboard, client } from '@tochii/osb-sdk-js';
 
 import { attempt, createTempRoot, writeWav } from '../shared/helpers';
 
@@ -14,7 +14,7 @@ async function main(): Promise<void> {
   const wavPath = join(root, 'tone.wav');
   writeWav(wavPath);
   const projectFile = join(root, 'project.txt');
-  osb.io.writeText(projectFile, 'project metadata');
+  client.io.writeText(projectFile, 'project metadata');
 
   try {
     await createStoryboard({ width: 640, height: 480 }, async sb => {
@@ -62,7 +62,7 @@ async function main(): Promise<void> {
       });
     });
   } finally {
-    osb.io.removeDirAll(root);
+    client.io.removeDirAll(root);
   }
 }
 

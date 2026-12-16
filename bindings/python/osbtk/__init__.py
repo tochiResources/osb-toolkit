@@ -1,7 +1,7 @@
 """osb SDK: typed, OpenAPI-generated models and clients over the native engine.
 
 Rust (``crates/osb-api``) is the source of truth. The generated superset clients in
-``osbtk.client`` are the primary surface; ``osb`` composes them with the handful
+``osbtk.client`` are the primary surface; ``client`` composes them with the handful
 of domain conveniences the contract cannot express - the effect generator, the
 parsers/command helpers, the 3D bake and the shared motion-graphics helpers.
 """
@@ -42,7 +42,7 @@ from osbtk.libraries import Helpers, Storyboarding, Storyboarding3d
 from osbtk.libraries._client import STATELESS
 
 __all__ = [
-    "osb",
+    "client",
     "Disposable",
     "StoryboardOptions",
     "create_storyboard",
@@ -64,7 +64,7 @@ __all__ = [
 ]
 
 
-class _Osb:
+class _Client:
     """The SDK entry point: the generated osb_client clients plus the domain surfaces."""
 
     storyboarding = Storyboarding
@@ -90,7 +90,7 @@ class _Osb:
         return version()
 
 
-osb = _Osb()
+client = _Client()
 
 
 @dataclass

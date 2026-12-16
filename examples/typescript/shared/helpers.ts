@@ -3,7 +3,7 @@
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
-import { osb } from '@tochii/osb-sdk-js';
+import { client } from '@tochii/osb-sdk-js';
 
 export const OSU = `osu file format v14
 
@@ -73,7 +73,7 @@ export async function attempt<T>(
 /** Creates a temporary directory for an example and returns its path. */
 export function createTempRoot(name: string): string {
   const root = join(tmpdir(), `osbtk-ts-${name}-${Date.now()}`);
-  osb.io.createDirAll(root);
+  client.io.createDirAll(root);
   return root;
 }
 
@@ -102,5 +102,5 @@ export function writeWav(path: string): void {
     const value = Math.round(Math.sin((i / sampleRate) * 2 * Math.PI * 440) * 12000);
     view.setInt16(44 + i * 2, value, true);
   }
-  osb.io.write(path, bytes);
+  client.io.write(path, bytes);
 }

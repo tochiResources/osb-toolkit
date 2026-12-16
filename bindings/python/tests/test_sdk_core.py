@@ -16,7 +16,7 @@ from osbtk import (
     Generator,
     StoryboardOptions,
     create_storyboard,
-    osb,
+    client,
 )
 from osbtk.api.easing_api import EasingAPI
 from osbtk.client import (
@@ -71,22 +71,22 @@ OSU = (
 
 class SdkTestsCore(unittest.TestCase):
     def test_exposes_the_native_version(self) -> None:
-        self.assertTrue(osb.version())
+        self.assertTrue(client.version())
 
     def test_parses_a_beatmap_into_the_typed_model(self) -> None:
-        beatmap = osb.parsing.parse_osu(OSU)
+        beatmap = client.parsing.parse_osu(OSU)
         self.assertEqual(beatmap.audio_filename, "song.mp3")
         self.assertEqual(beatmap.hit_objects[0].kind.value, "Circle")
 
     def test_storyboarding3d_reuses_the_storyboarding_surface(self) -> None:
-        beatmap = osb.parsing.parse_osu(OSU)
+        beatmap = client.parsing.parse_osu(OSU)
         self.assertEqual(beatmap.audio_filename, "song.mp3")
 
     def test_computes_origin_vectors_and_screen_bounds(self) -> None:
-        origin = osb.core.get_origin_vector("Centre", 100.0, 100.0)
+        origin = client.core.get_origin_vector("Centre", 100.0, 100.0)
         self.assertAlmostEqual(origin.x, 50.0, places=6)
         self.assertTrue(
-            osb.core.in_screen_bounds(
+            client.core.in_screen_bounds(
                 {"x": 427.0, "y": 240.0},
                 {"x": 100.0, "y": 100.0},
                 0.0,
@@ -95,7 +95,7 @@ class SdkTestsCore(unittest.TestCase):
         )
 
     def test_applies_easing(self) -> None:
-        self.assertAlmostEqual(osb.core.apply_easing("InQuad", 0.5), 0.25, places=6)
+        self.assertAlmostEqual(client.core.apply_easing("InQuad", 0.5), 0.25, places=6)
 
     def test_drives_the_storyboard_through_the_generated_client(self) -> None:
         sb = Generator()

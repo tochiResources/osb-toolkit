@@ -19,10 +19,10 @@ structured context and an optional cause chain. The C# binding uses the matching
 
 ```ts
 import { ErrorCode, TochiResError } from '@tochii/errors';
-import { ResponseError, osb } from '@tochii/osb-sdk-js';
+import { ResponseError, client } from '@tochii/osb-sdk-js';
 
 try {
-  const audio = await osb.generator.createAudio();
+  const audio = await client.generator.createAudio();
   await audio.fft({ path: 'missing.wav' });
 } catch (error) {
   if (error instanceof TochiResError) {

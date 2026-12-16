@@ -5,7 +5,7 @@
 
 import { join } from 'node:path';
 
-import { osb } from '@tochii/osb-sdk-js';
+import { client } from '@tochii/osb-sdk-js';
 
 import { attempt, createTempRoot, writeWav } from '../shared/helpers';
 
@@ -15,7 +15,7 @@ async function main(): Promise<void> {
   writeWav(wavPath);
 
   try {
-    const audio = await osb.generator.createAudio();
+    const audio = await client.generator.createAudio();
     const audioFft = await attempt('Audio.fft', () => audio.fft({ path: wavPath, magnitudes: 4 }));
     const audioFrequency = await attempt('Audio.getFftFrequency', () =>
       audio.getFftFrequency({ customFrequency: 800 })
@@ -27,7 +27,7 @@ async function main(): Promise<void> {
         typeof audioFrequency === 'number' ? audioFrequency : audioFrequency.unavailable,
     });
   } finally {
-    osb.io.removeDirAll(root);
+    client.io.removeDirAll(root);
   }
 }
 

@@ -5,39 +5,39 @@
 
 import { join } from 'node:path';
 
-import { osb } from '@tochii/osb-sdk-js';
+import { client } from '@tochii/osb-sdk-js';
 
 import { createTempRoot } from '../shared/helpers';
 
 async function main(): Promise<void> {
   const root = createTempRoot('libraries-io');
   const ioDir = join(root, 'io');
-  osb.io.createDirAll(ioDir);
+  client.io.createDirAll(ioDir);
   const ioPath = join(ioDir, 'a.txt');
-  osb.io.writeText(ioPath, 'hello');
+  client.io.writeText(ioPath, 'hello');
   const copied = join(ioDir, 'b.txt');
-  osb.io.copy(ioPath, copied);
+  client.io.copy(ioPath, copied);
   const renamed = join(ioDir, 'c.txt');
-  osb.io.rename(copied, renamed);
+  client.io.rename(copied, renamed);
 
   try {
     const summary = {
-      environment: osb.io.environment(),
-      globalHost: osb.io.installGlobalHost(),
-      exists: osb.io.exists(renamed),
-      isFile: osb.io.isFile(renamed),
-      isDir: osb.io.isDir(ioDir),
-      size: osb.io.fileSize(renamed),
-      text: osb.io.readText(renamed),
-      bytes: osb.io.read(renamed).length,
-      entries: osb.io.list(ioDir),
+      environment: client.io.environment(),
+      globalHost: client.io.installGlobalHost(),
+      exists: client.io.exists(renamed),
+      isFile: client.io.isFile(renamed),
+      isDir: client.io.isDir(ioDir),
+      size: client.io.fileSize(renamed),
+      text: client.io.readText(renamed),
+      bytes: client.io.read(renamed).length,
+      entries: client.io.list(ioDir),
     };
 
     console.log(summary);
   } finally {
-    osb.io.removeFile(join(ioDir, 'c.txt'));
-    osb.io.removeFile(join(ioDir, 'a.txt'));
-    osb.io.removeDirAll(root);
+    client.io.removeFile(join(ioDir, 'c.txt'));
+    client.io.removeFile(join(ioDir, 'a.txt'));
+    client.io.removeDirAll(root);
   }
 }
 

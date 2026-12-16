@@ -9,7 +9,7 @@ import {
   OsbOrigin,
   type StoryboardCommand,
   type TimelineTree,
-  osb,
+  client,
 } from '@tochii/osb-sdk-js';
 
 import { RGB } from '../shared/helpers';
@@ -35,27 +35,27 @@ async function main(): Promise<void> {
   const timeline: TimelineTree = { clips: [] };
 
   const helperResults = {
-    call: await osb.helpers.call('easing.stretchEasing', {
+    call: await client.helpers.call('easing.stretchEasing', {
       easing: Easing.InQuad,
       t: 50,
       from: 0,
       to: 100,
     }),
-    keyframeCall: await osb.helpers.keyframe.scaleKeyframes(channel, 2),
-    commandCall: await osb.helpers.command.shiftCommands(commands, 50),
-    colorCall: await osb.helpers.color.lighten(RGB, 0.2),
-    originCall: await osb.helpers.origin.resolveAnchor(
+    keyframeCall: await client.helpers.keyframe.scaleKeyframes(channel, 2),
+    commandCall: await client.helpers.command.shiftCommands(commands, 50),
+    colorCall: await client.helpers.color.lighten(RGB, 0.2),
+    originCall: await client.helpers.origin.resolveAnchor(
       OsbOrigin.Centre,
       { x: 10, y: -5 },
       100,
       100
     ),
-    easingCall: await osb.helpers.easing.stretch(Easing.InQuad, 50, 0, 100),
-    timelineCall: await osb.helpers.timeline.duration(timeline),
-    scene2dCall: await osb.helpers.scene2d.resolve({
+    easingCall: await client.helpers.easing.stretch(Easing.InQuad, 50, 0, 100),
+    timelineCall: await client.helpers.timeline.duration(timeline),
+    scene2dCall: await client.helpers.scene2d.resolve({
       root: { name: 'root', children: [] },
     }),
-    scene3dCall: await osb.helpers.scene3d.orbit({ radius: 10, count: 5 }),
+    scene3dCall: await client.helpers.scene3d.orbit({ radius: 10, count: 5 }),
   };
 
   const helperClient = HelpersClient;

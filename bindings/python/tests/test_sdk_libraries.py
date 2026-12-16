@@ -16,7 +16,7 @@ from osbtk import (
     Generator,
     StoryboardOptions,
     create_storyboard,
-    osb,
+    client,
 )
 from osbtk.api.easing_api import EasingAPI
 from osbtk.client import (
@@ -71,24 +71,24 @@ OSU = (
 
 class SdkTestsLibraries(unittest.TestCase):
     def test_bakes_a_typed_3d_scene_with_a_2d_subtree(self) -> None:
-        leaf = osb.generator.create_sprite(
+        leaf = client.generator.create_sprite(
             GeneratorSpriteCreateOptions(
                 dimension=SceneKind.SCENE2D,
                 texturePath="sb/2d.png",
                 origin=OsbOrigin.CENTRE,
             )
         ).node2d
-        subtree = osb.scene2d.add_child(leaf, Scene2d(root=osb.scene2d.create_node(None, "root")))
-        node = osb.generator.create_sprite(
+        subtree = client.scene2d.add_child(leaf, Scene2d(root=client.scene2d.create_node(None, "root")))
+        node = client.generator.create_sprite(
             GeneratorSpriteCreateOptions(
                 dimension=SceneKind.SCENE3D,
                 texturePath="sb/3d.png",
             )
         ).node3d
         node.scene2d = subtree
-        scene = osb.scene3d.add_child(node, Scene3d(nodes=[]))
-        self.assertIsNotNone(osb.scene3d.time_range(scene))
-        baked = osb.scene3d.generate(
+        scene = client.scene3d.add_child(node, Scene3d(nodes=[]))
+        self.assertIsNotNone(client.scene3d.time_range(scene))
+        baked = client.scene3d.generate(
             Scene3d(
                 nodes=scene.nodes,
                 camera=Camera3d(
@@ -105,11 +105,11 @@ class SdkTestsLibraries(unittest.TestCase):
             kind=CurveKind("Linear"),
             points=[Vector2(x=0.0, y=0.0), Vector2(x=100.0, y=0.0)],
         )
-        self.assertAlmostEqual(osb.curve.length(curve), 100.0, places=6)
-        self.assertAlmostEqual(osb.curve.point(curve, 0.5).x, 50.0, places=6)
-        self.assertEqual(len(osb.curve.sample(3, curve).points), 3)
-        self.assertAlmostEqual(osb.curve.bounding_box(curve).max.x, 100.0, places=6)
-        simplified = osb.parsing.simplify(
+        self.assertAlmostEqual(client.curve.length(curve), 100.0, places=6)
+        self.assertAlmostEqual(client.curve.point(curve, 0.5).x, 50.0, places=6)
+        self.assertEqual(len(client.curve.sample(3, curve).points), 3)
+        self.assertAlmostEqual(client.curve.bounding_box(curve).max.x, 100.0, places=6)
+        simplified = client.parsing.simplify(
             [
                 Vector2(x=0.0, y=0.0),
                 Vector2(x=1.0, y=0.05),
@@ -119,15 +119,15 @@ class SdkTestsLibraries(unittest.TestCase):
             0.1,
         )
         self.assertEqual(len(simplified.points), 2)
-        self.assertAlmostEqual(osb.curve.normal(curve, 0.5).x, 0.0, places=6)
-        self.assertAlmostEqual(osb.curve.curvature(curve, 0.5), 0.0, places=6)
+        self.assertAlmostEqual(client.curve.normal(curve, 0.5).x, 0.0, places=6)
+        self.assertAlmostEqual(client.curve.curvature(curve, 0.5), 0.0, places=6)
         self.assertAlmostEqual(
-            osb.curve.distance_to(curve, Vector2(x=50.0, y=10.0)), 10.0, places=6
+            client.curve.distance_to(curve, Vector2(x=50.0, y=10.0)), 10.0, places=6
         )
-        self.assertEqual(len(osb.curve.offset(curve, 5.0).points), 2)
-        self.assertEqual(len(osb.curve.arc(Vector2(x=0.0, y=0.0), 10.0, 0.0, 180.0, 3).points), 3)
-        self.assertEqual(len(osb.curve.ellipse(Vector2(x=0.0, y=0.0), 4.0, 2.0, 4).points), 4)
-        hit = osb.curve.line_intersect(
+        self.assertEqual(len(client.curve.offset(curve, 5.0).points), 2)
+        self.assertEqual(len(client.curve.arc(Vector2(x=0.0, y=0.0), 10.0, 0.0, 180.0, 3).points), 3)
+        self.assertEqual(len(client.curve.ellipse(Vector2(x=0.0, y=0.0), 4.0, 2.0, 4).points), 4)
+        hit = client.curve.line_intersect(
             Vector2(x=0.0, y=0.0),
             Vector2(x=10.0, y=10.0),
             Vector2(x=0.0, y=10.0),
@@ -137,17 +137,17 @@ class SdkTestsLibraries(unittest.TestCase):
         self.assertAlmostEqual(hit.x, 5.0, places=6)
 
     def test_diagnoses_storyboards_and_mapsets(self) -> None:
-        report = osb.diagnostics.diagnose_osu(
+        report = client.diagnostics.diagnose_osu(
             "osu file format v14\n\n[General]\nAudioFilename: song.mp3\nMode: 0\n"
         )
         self.assertGreaterEqual(report.error_count, 1)
-        osb_report = osb.diagnostics.diagnose_osb(
+        osb_report = client.diagnostics.diagnose_osb(
             '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n F,0,0,100,0,1\n'
         )
         self.assertEqual(osb_report.diagnostics, [])
 
     def test_optimizes_storyboards(self) -> None:
-        result = osb.optimize.optimize_osb(
+        result = client.optimize.optimize_osb(
             OptimizeOptions(deduplicate=True),
             '[Events]\nSprite,Foreground,Centre,"sb/dot.png",320,240\n'
             " F,0,0,100,0,1\n F,0,0,100,0,1\n",
@@ -157,11 +157,11 @@ class SdkTestsLibraries(unittest.TestCase):
 
     def test_surfaces_image_errors(self) -> None:
         with self.assertRaises(ApiException):
-            osb.image.info("does-not-exist.png")
+            client.image.info("does-not-exist.png")
 
     def test_surfaces_media_errors(self) -> None:
         with self.assertRaises(ApiException):
-            osb.media.info("does-not-exist.mp4")
+            client.media.info("does-not-exist.mp4")
 
     def test_runs_a_generator_backed_effect(self) -> None:
         class Pulse(EffectGenerator):

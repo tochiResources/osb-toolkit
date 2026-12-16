@@ -16,7 +16,7 @@ from osbtk import (
     Generator,
     StoryboardOptions,
     create_storyboard,
-    osb,
+    client,
 )
 from osbtk.api.easing_api import EasingAPI
 from osbtk.client import (
@@ -211,7 +211,7 @@ class SdkTestsRuntime(unittest.TestCase):
 
     def test_surfaces_native_errors(self) -> None:
         with self.assertRaises(ApiException):
-            osb.generator.create_audio().fft("does-not-exist.wav")
+            client.generator.create_audio().fft("does-not-exist.wav")
 
     def test_osb_client_helpers_accept_structured_input(self) -> None:
         from osbtk.api.helpers_api import HelpersAPI
@@ -237,28 +237,28 @@ class SdkTestsRuntime(unittest.TestCase):
         self.assertAlmostEqual(scaled["keys"][1]["value"][1], 8.0, 6)
 
     def test_bakes_a_typed_2d_scene(self) -> None:
-        root = osb.scene2d.create_node(None, "root")
-        sprite = osb.generator.create_sprite(
+        root = client.scene2d.create_node(None, "root")
+        sprite = client.generator.create_sprite(
             GeneratorSpriteCreateOptions(
                 dimension=SceneKind.SCENE2D,
                 texturePath="sb/dot.png",
                 origin=OsbOrigin.CENTRE,
             )
         ).node2d
-        line = osb.line2d.create("sb/line.png", [100.0, 100.0], OsbOrigin.CENTRELEFT)
+        line = client.line2d.create("sb/line.png", [100.0, 100.0], OsbOrigin.CENTRELEFT)
         self.assertIsNotNone(line.line)
-        triangle = osb.triangle2d.create("sb/tri.png", [100.0, 100.0], OsbOrigin.TOPLEFT)
+        triangle = client.triangle2d.create("sb/tri.png", [100.0, 100.0], OsbOrigin.TOPLEFT)
         self.assertIsNotNone(triangle.triangle)
-        mesh = osb.mesh2d.create(
+        mesh = client.mesh2d.create(
             texturePath="sb/mesh.png", bitmapSize=[100.0, 100.0], origin=OsbOrigin.TOPLEFT
         )
         self.assertIsNotNone(mesh.mesh)
-        scene = osb.scene2d.add_child(sprite, Scene2d(root=root))
-        scene = osb.scene2d.add_child(line, scene)
-        scene = osb.scene2d.add_child(triangle, scene)
-        scene = osb.scene2d.add_child(mesh, scene)
-        self.assertIsNotNone(osb.scene2d.time_range(scene))
-        storyboard = osb.scene2d.generate(scene)
+        scene = client.scene2d.add_child(sprite, Scene2d(root=root))
+        scene = client.scene2d.add_child(line, scene)
+        scene = client.scene2d.add_child(triangle, scene)
+        scene = client.scene2d.add_child(mesh, scene)
+        self.assertIsNotNone(client.scene2d.time_range(scene))
+        storyboard = client.scene2d.generate(scene)
         self.assertEqual(4, sum(len(layer.sprites) for layer in storyboard.layers))
 
 
