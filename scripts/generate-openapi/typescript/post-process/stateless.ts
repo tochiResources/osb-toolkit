@@ -32,14 +32,6 @@ export function emitStatelessWasmApi(): void {
   rmSync(statelessDir, { recursive: true, force: true });
   mkdirSync(statelessDir, { recursive: true });
 
-  writeFileSync(
-    join(statelessDir, 'request.ts'),
-    `${header}/** A request object merged with the operation id sent through the bridge. */
-export type StatelessRequest = Record<string, unknown>;
-`,
-    'utf8'
-  );
-
   const tags = [...contract.operations]
     .map(([tag, operations]) => ({
       tag,
@@ -63,9 +55,9 @@ export type StatelessRequest = Record<string, unknown>;
       .join('\n\n');
     writeFileSync(
       join(statelessDir, `${tag}.ts`),
-      `${header}import type { Json } from '../wasm.js';
+      `${header}import type { Json } from '../../types/runtime.js';
+import type { StatelessRequest } from '../../types/stateless.js';
 import { invoke } from '../wasm.js';
-import type { StatelessRequest } from './request.js';
 
 /**
  * Stateless \`${tag}\` bridge operations.
@@ -86,7 +78,6 @@ ${methods}
     `${header}${imports}
 
 export { ${exports} };
-export type { StatelessRequest } from './request.js';
 
 /**
  * The generated stateless WASM bridge surface, grouped by operation noun.

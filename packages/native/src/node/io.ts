@@ -1,5 +1,6 @@
-import { setGlobalIOHost, StatelessIO, type IO, type IOFileHost } from '../io/index.js';
+import { setGlobalIOHost, StatelessIO } from '../io/index.js';
 import { Stateless } from '../runtime/stateless/index.js';
+import type { IO, IOFileHost } from '../types/node.js';
 
 type NodeFs = typeof import('node:fs');
 
@@ -80,5 +81,3 @@ export class NodeIO extends StatelessIO {
 export function createNodeIO(): IO {
   return new NodeIO();
 }
-
-export type { IO, BytesWriteResult, TextWriteResult, IOFileHost } from '../io/index.js';

@@ -1,5 +1,6 @@
-import { setGlobalIOHost, StatelessIO, type IO, type IOFileHost } from '../io/index.js';
+import { setGlobalIOHost, StatelessIO } from '../io/index.js';
 import { Stateless } from '../runtime/stateless/index.js';
+import type { IO, IOFileHost } from '../types/browser.js';
 
 function normalizePath(path: string): string {
   const parts: string[] = [];
@@ -191,5 +192,3 @@ export function createBrowserIO(): IO {
 export function browserBasename(path: string): string {
   return baseName(path);
 }
-
-export type { IO, BytesWriteResult, TextWriteResult, IOFileHost } from '../io/index.js';

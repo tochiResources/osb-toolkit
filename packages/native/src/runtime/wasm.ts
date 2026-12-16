@@ -4,9 +4,7 @@
 // avoids a static `node:` import so the module graph can still be inspected in
 // browser-oriented builds.
 import type * as Wasm from '../../wasm/osb_wasm.js';
-
-/** Any JSON-serializable request or result value flowing over the bridge. */
-export type Json = unknown;
+import type { Json } from '../types/runtime.js';
 
 interface NodeProcess {
   getBuiltinModule?: (id: string) => unknown;

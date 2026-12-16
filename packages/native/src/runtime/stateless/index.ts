@@ -82,7 +82,6 @@ export {
   Triangle3d,
   World,
 };
-export type { StatelessRequest } from './request.js';
 
 /**
  * The generated stateless WASM bridge surface, grouped by operation noun.

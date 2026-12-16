@@ -5,15 +5,11 @@
  * generated stateless bridge API plus the live `Runtime` class. Context-specific
  * filesystem hosts live in the `node` and `browser` subpaths.
  */
-import { createNativeRuntime, type Json } from './wasm.js';
+import type { Disposable, Json } from '../types/runtime.js';
+import { createNativeRuntime } from './wasm.js';
 
 export { invoke } from './wasm.js';
-export type { Json } from './wasm.js';
 export * from './stateless/index.js';
-
-export interface Disposable {
-  dispose(): void;
-}
 
 /** A live runtime (storyboard + context) - the storyboard API. */
 export class Runtime implements Disposable {
