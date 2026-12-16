@@ -1,4 +1,7 @@
+import { spawnSync } from 'node:child_process';
+
 import { DEFAULT_FMT_IGNORE_PATTERNS } from '@deltabox/toolchain';
+import type { GitHubWorkflowSetting } from '@deltabox/toolchain';
 import { dbx } from '@deltabox/toolchain/vite';
 import { defineConfig } from 'vite-plus';
 
@@ -6,9 +9,67 @@ const vscode = {
   exclude: ['*.formatOnSave', '*.formatOnSaveMode', '*.fixAll', '*.format'],
 };
 
+function quoteShellArgument(value: string): string {
+    return `"${value.replaceAll('"', '\\"')}"`;
+}
+
+const changelogWorkflow: GitHubWorkflowSetting = {
+    provider: 'github',
+    workflow: {
+        name: 'Changelog',
+        on: {
+            push: { branches: ['dev'] },
+        },
+        permissions: { contents: 'write' },
+        concurrency: { group: 'changelog-dev', 'cancel-in-progress': false },
+        jobs: {
+            'generate-changelog': {
+                'runs-on': 'ubuntu-latest',
+                if: "!startsWith(github.event.head_commit.message, 'chore: version packages ') && !startsWith(github.event.head_commit.message, 'release: ')",
+                env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' },
+                steps: [
+                    {
+                        name: 'Checkout',
+                        uses: 'actions/checkout@v5',
+                        with: {
+                            'fetch-depth': 0,
+                            token: '${{ secrets.GITHUB_TOKEN }}',
+                        },
+                    },
+                    {
+                        name: 'Setup Vite+',
+                        uses: 'voidzero-dev/setup-vp@v1.22.0',
+                        with: { 'node-version': '22', cache: true },
+                    },
+                    {
+                        name: 'Generate changelog + bump versions',
+                        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' },
+                        run: `set -euo pipefail
+after="\${{ github.event.after }}"; [ -n "$after" ] || after="HEAD"
+boundary="\$(git log --format=%H --grep='^chore: version packages ' -1 || true)"
+if [ -n "$boundary" ]; then range="$boundary..$after"; else range="$after"; fi
+yarn dbx changelog --range "$range"`,
+                    },
+                    {
+                        name: 'Commit + push changelog updates',
+                        env: { GITHUB_TOKEN: '${{ secrets.GITHUB_TOKEN }}' },
+                        run: `set -euo pipefail
+if [ -z "$(git status --porcelain)" ]; then echo "No changelog changes."; exit 0; fi
+git config user.name "github-actions[bot]"
+git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+git add -A
+git commit -m "chore: version packages (\$(node -p "require('./package.json').version"))"
+git push origin dev`,
+                    },
+                ],
+            },
+        },
+    },
+};
+
 const nativeSdkComponents = 'native,dotnet,java,python,go,rust,cpp';
 const sdkNativeBuild = `yarn sdk:build --platform`;
-const sdkWorkflow = {
+const sdkWorkflow: GitHubWorkflowSetting['workflow'] = {
   name: 'SDK cross-platform build',
   on: {
     push: { branches: ['dev'] },
@@ -200,24 +261,64 @@ export default defineConfig({
         },
         changelog: {
           commitlint: {
-            scopes: ['docs', 'csharp', 'codegen', 'ci', 'release', 'deps'],
+            scopes: [
+              'docs',
+              'csharp',
+              'java',
+              'python',
+              'go',
+              'rust',
+              'cpp',
+              'js',
+              'wasm',
+              'sdk',
+              'api',
+              'core',
+              'native',
+              'runtime',
+              'openapi',
+              'codegen',
+              'ci',
+              'release',
+              'deps',
+            ],
           },
-        },
-        ci: {
-          changelog: {
-            branches: { main: 'dev', dev: 'dev' },
+          versioning: {
+            target: 'individual',
             // Never publish a major from Conventional Commits: breaking
             // changes and feats bump minor, everything else bumps patch.
             // A major release needs this rule changed deliberately.
-            versioning: {
-              bump: {
-                major: false,
-                minor: [{ breaking: true }, { type: 'feat' }],
-                patch: true,
-              },
+            bump: {
+              major: false,
+              minor: [{ breaking: true }, { type: 'feat' }],
+              patch: true,
             },
           },
+        },
+        hooks: {
+          afterVersion: info => {
+            const payload = JSON.stringify(info);
+            const args = [
+              'sdk:changelog',
+              '--hook-info',
+              process.platform === 'win32' ? quoteShellArgument(payload) : payload,
+            ];
+            const result = spawnSync('yarn', args, {
+              cwd: info.cwd,
+              env: process.env,
+              stdio: 'inherit',
+              shell: process.platform === 'win32',
+            });
+            if (result.error) throw result.error;
+            if (result.status !== 0) {
+              throw new Error(`yarn sdk:changelog failed with exit code ${result.status ?? 1}`);
+            }
+          },
+        },
+        ci: {
+          changelog: changelogWorkflow,
           ci: {
+            pushBranches: ['dev'],
             steps: {
               before: [
                 {
@@ -250,7 +351,7 @@ export default defineConfig({
               ],
             },
           },
-          sync: true,
+          sync: { pushBranches: ['dev'] },
           custom: {
             sdk: {
               provider: 'github',

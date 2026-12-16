@@ -104,6 +104,19 @@ from workspace sources to the built artifacts). The dbx-managed
 `.github/workflows/sdk.yml` matrix runs the same build/test flow on Windows,
 Linux, macOS and WASM runners.
 
+Changelog versioning uses the `individual` target so each workspace only bumps
+when its own source or a dependency changed. The top-level `changelog` config
+defines the shared commitlint scopes (including each SDK) and bump rules, while
+`toolchain.hooks.afterVersion` runs `yarn sdk:changelog` after dbx writes the
+root and Yarn workspace changelogs. `scripts/changelog.ts` reads the new root
+version and latest root changelog entry, matches its commits by scope or by
+SDK/shared source paths, and updates the non-workspace SDK manifests plus
+per-SDK release notes under `packages/csharp/tochiRes.osbTK/`,
+`packages/java/`, `packages/python/`, `packages/go/`, `packages/cpp/` and
+`crates/osb-sdk/`. SDKs with no related commits are skipped. The hook payload
+(`cwd`, `version`, `changelog`) is passed as JSON via `--hook-info`; run
+`yarn sdk:changelog --dry-run` to preview changes without writing.
+
 Clean client classes are split by runtime-ness and category:
 
 - Stateless classes live under `client/libraries/<category>/` (the core

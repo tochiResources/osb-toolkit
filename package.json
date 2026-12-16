@@ -19,6 +19,7 @@
         "build": "yarn clean:rust:if-large && dbx run -r build",
         "build:native": "yarn clean:rust:if-large && tsx scripts/cargo.ts build -p osb-native --release",
         "sdk:build": "tsx scripts/build.ts",
+        "sdk:changelog": "tsx ./scripts/changelog.ts",
         "sdk:test": "tsx scripts/test-sdk.ts",
         "fmt": "dbx fmt && yarn fmt:rust",
         "fmt:rust": "cargo fmt --all",

@@ -35,6 +35,7 @@
 
   <ItemGroup>
     <None Include="README.md" Pack="true" PackagePath="/" />
+    <None Include="CHANGELOG.md" Condition="Exists('CHANGELOG.md')" Pack="true" PackagePath="/" />
     <None Include="$(OsbtkNativeLibrary)" Condition="'$(OsbtkNativeLibrary)' != '' And Exists('$(OsbtkNativeLibrary)')" Pack="true" PackagePath="runtimes/$(OsbtkNativeRid)/native/" Visible="false" />
     <None Include="$(OsbtkNativeWinX64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeWinX64)')" Pack="true" PackagePath="runtimes/win-x64/native/" Visible="false" />
     <None Include="$(OsbtkNativeLinuxX64)" Condition="'$(OsbtkNativeLibrary)' == '' And Exists('$(OsbtkNativeLinuxX64)')" Pack="true" PackagePath="runtimes/linux-x64/native/" Visible="false" />
